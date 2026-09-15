@@ -1311,7 +1311,7 @@ function Actualites() {
                   <div>Page {page} / {totalPages}</div>
                 </div>
               </div>
-              <div className="columns-1 md:columns-2 2xl:columns-3 gap-5 md:gap-6 space-y-5 md:space-y-6">
+              <div className={`columns-1 md:columns-2 gap-5 md:gap-6 space-y-5 md:space-y-6 ${INTERNAL_WIDGETS ? "2xl:columns-3" : "xl:columns-3 2xl:columns-4"}`}>
                 {listing.items.map((item) => (
                   <NewsCard key={item.slug} item={item} testId={`actualites-grid-card-${item.slug}`} />
                 ))}
@@ -1335,6 +1335,7 @@ function Actualites() {
             </CardContent>
           </Card>
 
+          {INTERNAL_WIDGETS && (
           <Card className="theme-panel-surface rounded-[1.9rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="actualites-source-matrix">
             <CardContent className="space-y-5 p-5 sm:p-6">
               <div>
@@ -1359,6 +1360,7 @@ function Actualites() {
               </div>
             </CardContent>
           </Card>
+          )}
         </section>
 
         <ActusVideoBanner src="/actus-banner-2.mp4" testId="actualites-video-banner-bottom" size="bottom" />
