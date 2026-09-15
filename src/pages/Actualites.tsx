@@ -39,6 +39,11 @@ import { getSiteOrigin } from "@/lib/siteOrigin";
 import { API_BASE as API } from "@/lib/apiBase";
 const PRIMARY_SITE = getSiteOrigin();
 
+// Panneaux internes (Etat des flux, Radar AniList, Top momentum, Sources) :
+// conservés dans le code mais invisibles au public. Activation interne via ?widgets=1
+const INTERNAL_WIDGETS = typeof window !== "undefined"
+  && new URLSearchParams(window.location.search).has("widgets");
+
 function ActusVideoBanner({ src, testId, size = "top" }: { src: string; testId: string; size?: "top" | "bottom" }) {
   // Desktop: la bannière du bas est plus réduite que celle du haut.
   // Mobile: pleine largeur dans les deux cas.
@@ -1075,7 +1080,7 @@ function Actualites() {
         {collectionLd && <script type="application/ld+json">{JSON.stringify(collectionLd)}</script>}
       </Helmet>
 
-      <section className="container mx-auto space-y-6 px-4 py-8 sm:space-y-8 sm:py-10 lg:px-8" data-testid="actualites-page">
+      <section className="w-full max-w-none space-y-6 px-3 py-8 sm:space-y-8 sm:px-6 sm:py-10 lg:px-10 2xl:px-14" data-testid="actualites-page">
         <header className="theme-panel-surface relative overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] p-5 sm:p-7 lg:p-9" data-testid="actualites-premium-hero">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_18%,rgba(244,114,182,0.16),transparent_24%),radial-gradient(circle_at_82%_16%,rgba(56,189,248,0.16),transparent_22%),linear-gradient(135deg,rgba(255,255,255,0.03),transparent_42%)]" />
           <div className="relative grid xl:grid-cols-1">
@@ -1133,7 +1138,7 @@ function Actualites() {
           </div>
         </section>
 
-        <section className="grid gap-6 xl:grid-cols-[1fr_.4fr]" id="actualites-trending">
+        <section className={`grid gap-6 ${INTERNAL_WIDGETS ? "xl:grid-cols-[1fr_.4fr]" : "grid-cols-1"}`} id="actualites-trending">
           <div className="space-y-6">
             <Card className="theme-panel-surface rounded-[1.8rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="actualites-filter-panel">
               <CardContent className="grid gap-4 p-4 sm:p-5 md:grid-cols-[1.2fr_.7fr_.7fr_.7fr_auto] md:items-center">
@@ -1184,7 +1189,7 @@ function Actualites() {
               </CardContent>
             </Card>
 
-            <div className="grid gap-6 lg:grid-cols-[1.08fr_.92fr]">
+            <div className={`grid gap-6 ${INTERNAL_WIDGETS ? "lg:grid-cols-[1.08fr_.92fr]" : "grid-cols-1"}`}>
               <div className="theme-panel-surface rounded-[1.9rem] border border-[var(--theme-border-soft)] p-5 sm:p-6" data-testid="actualites-trending-bento">
                 <div className="mb-5 flex items-center justify-between gap-3">
                   <div>
@@ -1194,13 +1199,14 @@ function Actualites() {
                     {listing.total} articles indexés
                   </Badge>
                 </div>
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className={`grid gap-4 md:grid-cols-2 ${INTERNAL_WIDGETS ? "" : "xl:grid-cols-4"}`}>
                   {listing.items.slice(0, 4).map((item, index) => (
                     <NewsCard key={item.slug} item={item} priority={index < 2} testId={`actualites-bento-card-${item.slug}`} />
                   ))}
                 </div>
               </div>
 
+              {INTERNAL_WIDGETS && (
               <div className="space-y-6">
                 <Card className="theme-panel-surface rounded-[1.9rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="actualites-source-radar-widget">
                   <CardContent className="space-y-4 p-5 sm:p-6">
@@ -1254,9 +1260,11 @@ function Actualites() {
                   </CardContent>
                 </Card>
               </div>
+              )}
             </div>
           </div>
 
+          {INTERNAL_WIDGETS && (
           <aside className="space-y-6 xl:sticky xl:top-24 xl:self-start" data-testid="actualites-sidebar-widgets">
             <Card className="theme-panel-surface rounded-[1.8rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="actualites-trending-widget">
               <CardContent className="space-y-4 p-5 sm:p-6">
@@ -1282,6 +1290,7 @@ function Actualites() {
 
             {/* Widget insights supprimé */}
           </aside>
+          )}
         </section>
 
         {/*
@@ -1290,7 +1299,7 @@ function Actualites() {
         ))}
         */}
 
-        <section className="grid gap-6 xl:grid-cols-[1fr_.42fr]" data-testid="actualites-source-wall-section">
+        <section className={`grid gap-6 ${INTERNAL_WIDGETS ? "xl:grid-cols-[1fr_.42fr]" : "grid-cols-1"}`} data-testid="actualites-source-wall-section">
           <Card className="theme-panel-surface rounded-[1.9rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="actualites-feed-wall">
             <CardContent className="space-y-5 p-5 sm:p-6">
               <div className="flex items-center justify-between gap-3">
@@ -1302,7 +1311,7 @@ function Actualites() {
                   <div>Page {page} / {totalPages}</div>
                 </div>
               </div>
-              <div className="columns-1 md:columns-2 2xl:columns-3 gap-5 md:gap-6 space-y-5 md:space-y-6">
+              <div className={`columns-1 md:columns-2 gap-5 md:gap-6 space-y-5 md:space-y-6 ${INTERNAL_WIDGETS ? "2xl:columns-3" : "xl:columns-3 2xl:columns-4"}`}>
                 {listing.items.map((item) => (
                   <NewsCard key={item.slug} item={item} testId={`actualites-grid-card-${item.slug}`} />
                 ))}
@@ -1326,6 +1335,7 @@ function Actualites() {
             </CardContent>
           </Card>
 
+          {INTERNAL_WIDGETS && (
           <Card className="theme-panel-surface rounded-[1.9rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="actualites-source-matrix">
             <CardContent className="space-y-5 p-5 sm:p-6">
               <div>
@@ -1350,6 +1360,7 @@ function Actualites() {
               </div>
             </CardContent>
           </Card>
+          )}
         </section>
 
         <ActusVideoBanner src="/actus-banner-2.mp4" testId="actualites-video-banner-bottom" size="bottom" />
