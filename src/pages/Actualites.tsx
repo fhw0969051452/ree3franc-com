@@ -1080,7 +1080,7 @@ function Actualites() {
         {collectionLd && <script type="application/ld+json">{JSON.stringify(collectionLd)}</script>}
       </Helmet>
 
-      <section className="container mx-auto space-y-6 px-4 py-8 sm:space-y-8 sm:py-10 lg:px-8" data-testid="actualites-page">
+      <section className="w-full max-w-none space-y-6 px-3 py-8 sm:space-y-8 sm:px-6 sm:py-10 lg:px-10 2xl:px-14" data-testid="actualites-page">
         <header className="theme-panel-surface relative overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] p-5 sm:p-7 lg:p-9" data-testid="actualites-premium-hero">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_18%,rgba(244,114,182,0.16),transparent_24%),radial-gradient(circle_at_82%_16%,rgba(56,189,248,0.16),transparent_22%),linear-gradient(135deg,rgba(255,255,255,0.03),transparent_42%)]" />
           <div className="relative grid xl:grid-cols-1">
