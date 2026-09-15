@@ -218,13 +218,6 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
       data-testid="aihub-glass-music-player"
       className={`glass3d-panel glass3d-surface audio-shell relative w-full overflow-hidden rounded-[2.2rem] p-5 sm:p-7 ${className}`}
     >
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>
-        <img
-          className="absolute left-1/2 top-1/2 h-[86%] w-[89%] -translate-x-1/2 -translate-y-1/2 rounded-[1.2rem] object-cover object-center opacity-74"
-          src={AI_HUB_PLAYER_BOTTOM_IMAGE}
-          alt=""
-        />
-      </div>
 
       <header className="relative flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
