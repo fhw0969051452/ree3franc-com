@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import NeonFooterBar from "@/components/NeonFooterBar";
 import YoutubeBrandCover from "@/components/YoutubeBrandCover";
 import TopVideoBanner from "@/components/TopVideoBanner";
+import { PageShell } from "@/components/PageShell";
 
 type Media = {
   id: number;
@@ -342,10 +343,7 @@ export default function AnimeCountdown() {
   }, [rewards]);
 
   return (
-    <main
-      className="min-h-screen pb-20 relative overflow-hidden transition-colors nav-theme-shell"
-      style={{ color: theme.text }}
-    >
+    <PageShell className="min-h-screen pb-20 relative overflow-hidden transition-colors nav-theme-shell">
       <span className="nav-cloud nav-cloud-1" aria-hidden="true" />
       <span className="nav-cloud nav-cloud-2" aria-hidden="true" />
       <span className="nav-cloud nav-cloud-3" aria-hidden="true" />
@@ -920,6 +918,6 @@ export default function AnimeCountdown() {
       </section>
 
       <NeonFooterBar />
-    </main>
+    </PageShell>
   );
 }
