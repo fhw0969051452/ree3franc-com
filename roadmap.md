@@ -7,3 +7,5 @@
 - [x] Replier automatiquement la barre après 10 secondes.
 - [x] Refaire la forme et la couleur des deux chevrons, avec celui de droite centré en hauteur.
 - [x] Vérifier l’affichage, les interactions et publier.
+- [x] Remplacer l’ancienne cartographie SEO par les huit rubriques ree3franc fournies.
+- [x] Préparer l’image de partage social de la page d’accueil.

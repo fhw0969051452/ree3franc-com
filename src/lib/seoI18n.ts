@@ -43,40 +43,40 @@ type Meta = { title: string; description: string };
 
 // Route-level snippets used by search engines for each service page.
 const ROUTE_DESCRIPTIONS: Record<RouteKey, string> = {
-  "/": "Toute la culture anime et manga sur ree3franc : cinéma, prochaines sorties, sélections, prépare ta Game Station et explore les jeux et les avantages à venir.",
+  "/": "Accueil ree3franc.",
   "/moments": "Retrouvez les Moments Anime de ree3franc : sélections, scènes marquantes, nouveautés et découvertes autour de vos univers préférés.",
-  "/monde": "Explorez le Monde ree3franc : anime, manga, cinéma, jeux, sélections, actualités et expériences réunis au même endroit.",
-  "/magasin": "Découvrez le Magasin ree3franc : posters, collectors, vêtements et produits inspirés de la culture anime et manga.",
+  "/monde": "Monde ree3franc.",
+  "/magasin": "Magasin ree3franc.",
   "/selection": "Parcourez la Sélection ree3franc : fiches, bandes-annonces et recherche de séries et films anime à découvrir.",
   "/prochainement": "Suivez les prochaines sorties anime sur ree3franc avec le calendrier et les comptes à rebours des épisodes et saisons.",
-  "/cinema": "Découvrez le Cinéma ree3franc : une sélection de films, séries anime et recommandations par univers.",
-  "/actus": "Suivez les Actus ree3franc : nouveautés anime, manga, gaming, cinéma et culture pop japonaise.",
+  "/cinema": "ree3franc : films, séries et animés.",
+  "/actus": "Toute l'actualité et les nouveautés ree3franc.",
   "/studio-ia": "Prépare ta Game Station avec le Studio IA ree3franc et explore les jeux, créations et avantages à venir.",
-  "/podium": "Découvrez le Podium ree3franc : classements, points, progression et activités de la communauté.",
+  "/podium": "Podium ree3franc.",
   "/profil": "Espace client ree3franc : profil, préférences, favoris et paramètres de compte utilisateur.",
   "/login": "Connexion ree3franc : accès sécurisé à votre compte, à vos favoris et à vos services personnalisés.",
-  "/nous-ecrire": "Écrivez à ree3franc pour toute demande liée au site, au compte, au magasin ou aux informations générales.",
-  "/legals": "Mentions légales ree3franc : informations éditeur, conditions d'utilisation et politique de confidentialité.",
+  "/nous-ecrire": "Support client et assistance technique pour la communauté ree3franc.",
+  "/legals": "Informations légales et politique de confidentialité dédiées à ree3franc.",
 };
 
 // Titles use " : " as separator (never em-dash). Homepage title matches the
 // exact wording requested by the brand.
 const TITLES: Record<Locale, Record<RouteKey, string>> = {
   fr: {
-    "/": "ree3franc : anime, manga, cinéma et gaming",
+    "/": "Accueil ree3franc",
     "/moments": "Moments Anime : sélections et nouveautés | ree3franc",
-    "/monde": "Monde anime et manga | ree3franc",
-    "/magasin": "Magasin anime et manga | ree3franc",
+    "/monde": "Monde ree3franc",
+    "/magasin": "Magasin ree3franc",
     "/selection": "Sélection anime : séries et films | ree3franc",
     "/prochainement": "Prochainement : sorties anime | ree3franc",
-    "/cinema": "Cinéma anime : films et séries | ree3franc",
-    "/actus": "Actus anime, manga et gaming | ree3franc",
+    "/cinema": "Cinéma ree3franc : films, séries et animés",
+    "/actus": "Actus nouveautés | ree3franc",
     "/studio-ia": "Studio IA et Game Station | ree3franc",
-    "/podium": "Podium de la communauté | ree3franc",
+    "/podium": "Podium ree3franc",
     "/profil": "Espace client : Profil ree3franc",
     "/login": "Connexion : Compte ree3franc",
-    "/nous-ecrire": "Nous écrire | ree3franc",
-    "/legals": "Mentions légales | ree3franc",
+    "/nous-ecrire": "Support client ree3franc",
+    "/legals": "Informations légales | ree3franc",
   },
   en: {
     "/": "ree3franc : official anime manga portal",

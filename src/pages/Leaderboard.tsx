@@ -47,7 +47,7 @@ export default function Podium() {
   return (
     <PageShell className="actualites-monochrome">
       <Helmet>
-        <title>Podium de la communauté | ree3franc</title>
+        <title>Podium ree3franc</title>
       </Helmet>
       
       <section className="container mx-auto px-4 lg:px-8 py-12 md:py-20 max-w-5xl">

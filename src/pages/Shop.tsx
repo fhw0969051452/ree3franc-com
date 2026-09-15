@@ -308,7 +308,7 @@ const Shop = () => {
   return (
     <PageShell>
       <Helmet>
-        <title>Magasin anime et manga | ree3franc</title>
+        <title>Magasin ree3franc</title>
         <script type="application/ld+json">{JSON.stringify(shopStructuredData)}</script>
       </Helmet>
       <section className="container mx-auto px-3 sm:px-4 lg:px-8 pt-6 sm:pt-8 pb-5" data-testid="shop-train-station-hub-section">
