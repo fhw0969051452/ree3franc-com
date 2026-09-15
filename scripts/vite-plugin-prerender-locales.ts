@@ -134,15 +134,16 @@ export default function prerenderLocalesPlugin(): Plugin {
       }
       const html = readFileSync(indexPath, "utf8");
       let count = 0;
-      // For every non-default locale × every indexable route, emit
-      // dist/{lang}{route}/index.html so hosting serves it directly on
-      // matching URLs (e.g. /en/shop → dist/en/shop/index.html).
+      // For every locale × every indexable route, emit a static route document
+      // so crawlers receive the correct title and description without JS.
       for (const locale of SUPPORTED_LOCALES) {
-        if (locale === DEFAULT_LOCALE) continue;
         for (const route of ROUTES) {
+          if (locale === DEFAULT_LOCALE && route === "/") continue;
           const meta = SEO_I18N?.[locale]?.[route as RouteKey];
           if (!meta) continue;
-          const rel = route === "/" ? `/${locale}` : `/${locale}${route}`;
+          const rel = locale === DEFAULT_LOCALE
+            ? route
+            : route === "/" ? `/${locale}` : `/${locale}${route}`;
           const outDir = join(distDir, rel);
           mkdirSync(outDir, { recursive: true });
           writeFileSync(join(outDir, "index.html"), rewriteHead(html, locale, route, meta), "utf8");
