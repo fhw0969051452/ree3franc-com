@@ -656,6 +656,7 @@ const PrimeVideo = () => {
                   activeLang={trailerLang}
                   languages={availableTrailerLangs}
                   sources={trailerSources}
+                  className="rgb-color-exclusion h-10 border-cyan-300/60 bg-cyan-500/25 text-cyan-100 hover:bg-cyan-500/35"
                   onLanguageChange={(lang) => {
                     setActiveLang(lang);
                     // Switch language -> reload the embed with that version's trailer.
