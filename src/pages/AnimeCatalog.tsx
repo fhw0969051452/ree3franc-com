@@ -245,6 +245,7 @@ export default function AnimeCatalog() {
   const playerInstanceRef = useRef<any>(null);
   const pipWindowRef = useRef<Window | null>(null);
   const suggestionPreparedRef = useRef(false);
+  const randomStartPreparedRef = useRef(false);
 
   useEffect(() => {
     warmVideoAvailability().finally(() => setAvailabilityReady(true));
@@ -944,6 +945,17 @@ export default function AnimeCatalog() {
     return candidates.find((media) => media.id !== currentId) ?? candidates[0] ?? null;
   };
 
+  const pickRandomUnplayedCatalog = (currentId: number | null): Media | null => {
+    const playable = allMedia.filter((media) => hasTrailer(media) && media.id !== currentId);
+    if (!playable.length) return null;
+    let candidates = playable.filter((media) => !playedQueueRef.current.has(media.id));
+    if (!candidates.length) {
+      playedQueueRef.current = new Set(currentId != null ? [currentId] : []);
+      candidates = playable;
+    }
+    return candidates[Math.floor(Math.random() * candidates.length)] ?? null;
+  };
+
   const goToQueueItem = (media: Media | null) => {
     if (!media) return;
     playedQueueRef.current.add(media.id);
@@ -1086,10 +1098,10 @@ export default function AnimeCatalog() {
 
   useEffect(() => {
     if (!allMedia.length) return;
-    if (selectedSeoMedia && activePlayerId !== selectedSeoMedia.id) {
+    if ((forcedTrailerId || wantsAutoplay) && selectedSeoMedia && activePlayerId !== selectedSeoMedia.id) {
       setActivePlayerId(selectedSeoMedia.id);
     }
-  }, [activePlayerId, allMedia, selectedSeoMedia]);
+  }, [activePlayerId, allMedia, forcedTrailerId, selectedSeoMedia, wantsAutoplay]);
 
   // Deep link from the portal trailer strip: /selection?anime=..&trailer=..&autoplay=1
   useEffect(() => {
@@ -1130,7 +1142,17 @@ export default function AnimeCatalog() {
     setIsMuted(!soundUnlocked);
   }, [activePlayer?.id, availabilityReady, soundUnlocked, wantsAutoplay]);
 
-  // Plus de présélection automatique : l'utilisateur choisit lui-même un titre.
+  // Comme sur Cinéma, le lecteur démarre sur un trailer tiré au hasard et
+  // continue ensuite avec un autre titre non lu, sans imposer de favori.
+  useEffect(() => {
+    if (randomStartPreparedRef.current || !allMedia.length || forcedTrailerId || wantsAutoplay || deepLinkTrailerId) return;
+    const requestedAnimeId = seoAnimeId ? Number(seoAnimeId) : null;
+    const randomMedia = pickRandomUnplayedCatalog(Number.isFinite(requestedAnimeId) ? requestedAnimeId : null);
+    if (!randomMedia) return;
+    randomStartPreparedRef.current = true;
+    playedQueueRef.current.add(randomMedia.id);
+    void activatePlayer(randomMedia);
+  }, [allMedia, deepLinkTrailerId, forcedTrailerId, seoAnimeId, wantsAutoplay]);
 
   useEffect(() => {
     setRenderCount(PAGE_SIZE);
@@ -1309,13 +1331,11 @@ export default function AnimeCatalog() {
                               if (state === 2) setIsPlaying(false);
                               if (state === 0) {
                                 setIsPlaying(false);
-                                if (playerQueue.length > 1) {
-                                  const next = pickNextUnplayed(activePlayer.id);
-                                  if (next) {
-                                    playedQueueRef.current.add(next.id);
-                                    suggestedHistoryRef.current.add(next.id);
-                                    activatePlayer(next, { unlockSound: soundUnlocked });
-                                  }
+                                const next = pickRandomUnplayedCatalog(activePlayer.id);
+                                if (next) {
+                                  playedQueueRef.current.add(next.id);
+                                  suggestedHistoryRef.current.add(next.id);
+                                  activatePlayer(next, { unlockSound: soundUnlocked });
                                 }
                               }
                             }}
@@ -1323,20 +1343,15 @@ export default function AnimeCatalog() {
                             onExhausted={handleCatalogTrailerUnavailable}
                           />
                           {!soundUnlocked && (
-                            <>
-                              <div className="absolute bottom-4 left-4 z-10 max-w-sm rounded-2xl border border-white/10 bg-[rgba(8,12,24,0.6)] px-4 py-3 text-sm text-white/78 backdrop-blur-md" data-testid="catalog-player-sound-hint">
-                                Lecture auto activée en muet. Cliquez sur Lecture, Son, une carte ou le grand écran pour activer le son.
-                              </div>
-                              <button
-                                type="button"
-                                onClick={unlockSound}
-                                className="absolute inset-0 z-[1] bg-transparent"
-                                style={{ background: "transparent", border: "none", boxShadow: "none" }}
-                                data-no-glass
-                                aria-label="Activer le son du lecteur vidéo"
-                                data-testid="catalog-player-activate-sound-overlay"
-                              />
-                            </>
+                            <button
+                              type="button"
+                              onClick={unlockSound}
+                              className="absolute inset-0 z-[1] bg-transparent"
+                              style={{ background: "transparent", border: "none", boxShadow: "none" }}
+                              data-no-glass
+                              aria-label="Activer le son du lecteur vidéo"
+                              data-testid="catalog-player-activate-sound-overlay"
+                            />
                           )}
 
                         </div>
