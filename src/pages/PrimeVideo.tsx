@@ -7,7 +7,8 @@ import { HoverPreview } from "@/components/HoverPreview";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { TranslateCardButton } from "@/components/TranslateCardButton";
 import { AudioLanguageSwitcher } from "@/components/AudioLanguageSwitcher";
-import { Carousel3DSection } from "@/components/Carousel3DSection";
+import PosterCoverflow from "@/components/PosterCoverflow";
+import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -124,6 +125,47 @@ const PrimeVideo = () => {
   const playerContainerRef = useRef<HTMLDivElement>(null);
   const pipWindowRef = useRef<Window | null>(null);
   const [primeFormat, setPrimeFormat] = useState<string>("all");
+  const [floatingPlayer, setFloatingPlayer] = useState<{ x: number; y: number; w: number } | null>(null);
+
+  /** Ouvre le lecteur en mode flottant au-dessus de la carte cliquée. */
+  const openFloatingFromCard = (anime: any) => {
+    setSelectedPrimeId(anime.id);
+    setMainVideoUnavailable(false);
+    setCandidateIndex(0);
+    setIsPlaying(true);
+    const w = Math.min(560, window.innerWidth - 24);
+    const h = w * 0.68;
+    let x = Math.max(12, (window.innerWidth - w) / 2);
+    let y = Math.max(12, (window.innerHeight - h) / 2);
+    const card = document.querySelector(`[data-testid="coverflow-card-${anime.id}"]`) as HTMLElement | null;
+    if (card) {
+      const r = card.getBoundingClientRect();
+      x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
+      y = Math.min(Math.max(12, r.top - h - 16), window.innerHeight - h - 12);
+    }
+    setFloatingPlayer({ x, y, w });
+  };
+
+  const startFloatingDrag = (event: React.PointerEvent) => {
+    if (!floatingPlayer) return;
+    event.preventDefault();
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const origin = floatingPlayer;
+    const move = (ev: PointerEvent) => {
+      setFloatingPlayer({
+        ...origin,
+        x: Math.min(Math.max(0, origin.x + ev.clientX - startX), Math.max(0, window.innerWidth - origin.w)),
+        y: Math.max(0, origin.y + ev.clientY - startY),
+      });
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  };
 
   
   const [multiTrailers, setMultiTrailers] = useState<Record<string, any[]>>({});
