@@ -193,10 +193,7 @@ export default function PosterCoverflow({
               onMouseLeave={() => {
                 holding.current = false;
               }}
-              onClick={() => {
-                if (!centered) setOffsetClamped(index);
-                onSelect?.(item);
-              }}
+              onPointerDown={() => { pendingIndex.current = index; }}
               className="absolute left-1/2 top-1/2 overflow-hidden rounded-2xl border bg-[#0b1020] text-left shadow-2xl"
               style={{
                 width: 220,
