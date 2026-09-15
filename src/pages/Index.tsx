@@ -233,19 +233,8 @@ const Index = () => {
     return () => { cancelled = true; };
   }, []);
 
-  const ytForYoutube = ytIds.slice(0, 6);
-  const ytForPrime = ytIds.slice(6, 12).length ? ytIds.slice(6, 12) : ytIds.slice(0, 6);
 
-  const platforms = [
-    { to: "/chaine-youtube", title: "YouTube", desc: "Vidéos anime et shorts officiels", icon: Youtube,
-      preview: { kind: "youtube" as const, sources: ytForYoutube } },
-    { to: "/prime-video", title: "Cinéma", desc: "Lecture multi-plateforme premium", icon: Play,
-      preview: { kind: "youtube" as const, sources: ytForPrime } },
-    { to: "/tiktok", title: "TikTok", desc: "Posts courts et réactions rapides", icon: Music2,
-      preview: { kind: "tiktok" as const, sources: [], loadTiktokFromDB: true } },
-    { to: "/shop", title: "Shop", desc: "Drops manga liés aux contenus", icon: ShoppingBag,
-      preview: { kind: "mp4" as const, sources: [SHOP_REEL_MP4] } },
-  ];
+
 
   return (
     <PageShell>

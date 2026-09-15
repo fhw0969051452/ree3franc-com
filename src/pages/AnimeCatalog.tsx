@@ -1,6 +1,7 @@
 import { OPEN_QUICKNAV_EVENT } from "@/components/QuickNavCarousel";
 import catalogTopBanner from "@/assets/short-banner.mp4.asset.json";
 import { safeLovableVideoSource } from "@/lib/lovableVideoSources";
+import { PageShell } from "@/components/PageShell";
 
 const CATALOG_TOP_VIDEO = "/videos/catalog-top.mp4";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -1178,7 +1179,7 @@ export default function AnimeCatalog() {
         )}
       </Helmet>
 
-      <main className="page-nav-glass catalogue-monochrome actualites-monochrome min-h-screen overflow-hidden text-foreground" style={{ background: "transparent" }}>
+      <PageShell className="page-nav-glass catalogue-monochrome actualites-monochrome min-h-screen overflow-hidden text-foreground">
         <section className="px-4 pb-5 pt-4 md:px-8 xl:px-10" data-testid="catalog-premium-player-section">
           <div className="mx-auto max-w-[1120px] space-y-6">
             <header className="theme-panel-surface glass3d-panel glass3d-surface relative overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] p-5 sm:p-6 lg:p-8" data-testid="catalog-premium-hero">
@@ -2051,7 +2052,7 @@ export default function AnimeCatalog() {
         </Dialog>
 
         <NeonFooterBar />
-      </main>
+      </PageShell>
     </>
   );
 }

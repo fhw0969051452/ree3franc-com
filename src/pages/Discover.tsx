@@ -42,9 +42,9 @@ const Discover = () => {
       if (!el) { el = document.createElement("meta"); prop ? el.setAttribute("property", name) : el.setAttribute("name", name); document.head.appendChild(el); }
       el.content = value;
     };
-    meta("description", "Monde ree3franc : la porte d'entrée vers Moments Anime, la chaîne YouTube, les shorts TikTok, Cinéma, le catalogue 1500+ titres, les sorties prochainement et le magasin collector.");
+    meta("description", "Monde ree3franc : la porte d'entrée vers Moments Anime, Cinéma, la Sélection de 1500+ titres, les sorties Prochainement, les Actus et le Magasin collector.");
     meta("og:title", "Monde ree3franc", true);
-    meta("og:description", "Monde ree3franc : vidéos, shorts, catalogue anime, sorties prochainement et magasin collector.", true);
+    meta("og:description", "Monde ree3franc : Moments Anime, Cinéma, Sélection, Prochainement, Actus et Magasin collector.", true);
       meta("og:url", `${PRIMARY_SITE}/univers`, true);
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
@@ -55,8 +55,7 @@ const Discover = () => {
     to: string; label: string; tagline: string; desc: string; icon: any;
     grad: string; accent: string; emoji: string;
   }> = [
-    { to: "/chaine-youtube", label: "AnimemomentsAnimeofficiel", tagline: "YouTube officiel", desc: "Edits, trailers & épisodes en HD", icon: Youtube, grad: "from-red-500/40 via-rose-500/20 to-transparent", accent: "#ef4444", emoji: "▶️" },
-    { to: "/tiktok", label: "Anime.Moments.officiel", tagline: "TikTok · shorts viraux", desc: "Shorts verticaux, edits & moments cultes", icon: Music2, grad: "from-fuchsia-500/40 via-cyan-400/20 to-transparent", accent: "#e879f9", emoji: "🎵" },
+    { to: "/actualites", label: "Actus", tagline: "Anime, manga & gaming", desc: "Les dernières news de la culture japonaise", icon: Sparkles, grad: "from-fuchsia-500/40 via-cyan-400/20 to-transparent", accent: "#e879f9", emoji: "📰" },
     { to: "/prime-video", label: "Cinéma", tagline: "Séances premium", desc: "Lecture cinéma en pleine page", icon: Play, grad: "from-sky-500/40 via-blue-500/20 to-transparent", accent: "#38bdf8", emoji: "🎬" },
     { to: "/anime-countdown", label: "Prochainement", tagline: "Countdown live", desc: "Prochaines sorties anime en direct", icon: Calendar, grad: "from-amber-500/40 via-orange-500/20 to-transparent", accent: "#fbbf24", emoji: "⏳" },
     { to: "/anime-catalog", label: "Sélection", tagline: "1500+ animés", desc: "Fiches, trailers, synopsis complets", icon: Sparkles, grad: "from-violet-500/40 via-indigo-500/20 to-transparent", accent: "#a78bfa", emoji: "📚" },
@@ -67,7 +66,7 @@ const Discover = () => {
   const itemListLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Sélection AnimemomentsAnimeofficiel",
+    name: "Sélection ree3franc",
     itemListElement: SHOP_PRODUCTS.slice(0, 76).map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,

@@ -152,7 +152,7 @@ export default function MiniCatalogOrb({
   return (
     <Link
       to="/anime-catalog"
-      aria-label="Explorer le catalogue animé"
+      aria-label="Explorer la Sélection animé"
       className="relative block select-none group"
       style={{ width: size, height: size, perspective: 900 }}
       onMouseEnter={() => { hoveredRef.current = true; }}
@@ -259,7 +259,7 @@ export default function MiniCatalogOrb({
         })}
       </div>
       <span className="absolute -bottom-5 left-0 right-0 text-center text-[10px] uppercase tracking-[0.3em] text-white/70">
-        Catalogue
+        Sélection
       </span>
     </Link>
   );

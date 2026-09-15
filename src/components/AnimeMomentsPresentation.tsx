@@ -60,12 +60,12 @@ const services = [
     cta: "Voir le planning",
   },
   {
-    to: "/chaine-youtube",
+    to: "/actualites",
     icon: Flame,
-    title: "Tendances YouTube",
+    title: "Tendances",
     desc: "Moments forts du moment",
     accent: "from-red-500 to-rose-500",
-    cta: "Regarder",
+    cta: "Lire les actus",
   },
   {
     to: "/shop",
@@ -493,7 +493,7 @@ export const AnimeMomentsPresentation = () => {
             {/* Primary CTAs */}
             <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
               <Link
-                to="/lecteurs-video"
+                to="/anime-moments"
                 className="group relative px-7 py-4 rounded-full text-zinc-900 font-black text-base inline-flex items-center justify-center gap-3 bg-white hover:bg-zinc-100 shadow-[0_15px_40px_-10px_rgba(255,255,255,0.5)] hover:shadow-[0_20px_50px_-8px_rgba(255,255,255,0.7)] hover:scale-[1.04] active:scale-[0.97] transition-all duration-300"
                 aria-label="Lancer la lecture"
               >

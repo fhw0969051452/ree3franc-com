@@ -40,12 +40,10 @@ const GROUPS: { id: string; label: string; items: Item[] }[] = [
   },
   {
     id: "watch",
-    label: "Vidéos & plateformes",
+    label: "Vidéos",
     items: [
-      { to: "/chaine-youtube", label: "YouTube", icon: Youtube },
-      { to: "/tiktok", label: "TikTok", icon: Music2 },
-      { to: "/lecteurs-video", label: "Lecteur", icon: Film },
       { to: "/anime-moments", label: "Moments", icon: Sparkles },
+      { to: "/anime-countdown", label: "Prochainement", icon: Play },
     ],
   },
   {

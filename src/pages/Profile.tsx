@@ -1,3 +1,4 @@
+import { PageShell } from "@/components/PageShell";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
@@ -100,7 +101,7 @@ export default function Profile() {
   const progressPercent = (rewards.xp % 1000) / 10; // Assuming 1000 XP per level
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden font-sans">
+    <PageShell className="min-h-screen bg-background text-foreground overflow-x-hidden font-sans">
       {/* IDEA 1: Bannière animée personnalisable */}
       <div className="relative h-[250px] md:h-[350px] w-full overflow-hidden">
         <img 
@@ -159,7 +160,7 @@ export default function Profile() {
         </div>
       </div>
 
-      <main className="max-w-[1200px] mx-auto px-4 md:px-8 py-8 grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-8">
+      <div className="max-w-[1200px] mx-auto px-4 md:px-8 py-8 grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-8">
         
         {/* Left Column */}
         <div className="space-y-8">
@@ -382,9 +383,9 @@ export default function Profile() {
           </Card>
 
         </div>
-      </main>
+      </div>
 
       <NeonFooterBar />
-    </div>
+    </PageShell>
   );
 }

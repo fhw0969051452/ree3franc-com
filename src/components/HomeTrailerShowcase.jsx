@@ -18,14 +18,13 @@ import { motion } from "framer-motion";
 
 const rotatingPortalDestinations = [
   { to: "/anime-moments", label: "Moments Anime", icon: Film },
-  { to: "/decouvrir", label: "Monde ree3franc", icon: Compass },
+  { to: "/univers", label: "Monde ree3franc", icon: Compass },
   { to: "/actualites", label: "Actus", icon: Newspaper },
   { to: "/shop", label: "Magasin", icon: ShoppingBag },
   { to: "/prime-video", label: "Cinéma", icon: Play },
-  { to: "/tiktok", label: "TikTok", icon: Play },
   { to: "/anime-catalog", label: "Sélection", icon: Star },
   { to: "/anime-countdown", label: "Prochainement", icon: Play },
-  { to: "/lecteurs-video", label: "Lecteurs vidéo", icon: Film },
+  { to: "/leaderboard", label: "Podium", icon: Star },
   { to: "/contact", label: "Nous écrire", icon: Newspaper },
 ];
 
