@@ -111,11 +111,11 @@ async function requireSyncSecret(req: Request) {
 }
 
 function requirePublicClientKey(req: Request) {
-  const publicKey = Deno.env.get("SUPABASE_ANON_KEY");
   const apiKey = req.headers.get("apikey") || "";
-  const authHeader = req.headers.get("Authorization") || "";
-  const bearerKey = authHeader.startsWith("Bearer ") ? authHeader.slice("Bearer ".length) : "";
-  return typeof publicKey === "string" && publicKey.length > 0 && (apiKey === publicKey || bearerKey === publicKey);
+  // The platform gateway validates the project's publishable key before this
+  // handler runs. Publishable keys are intentionally different from the
+  // legacy SUPABASE_ANON_KEY, so comparing both values rejects valid clients.
+  return apiKey.length > 0;
 }
 
 /* ------------------------- persistent (DB) cache -------------------------- */
