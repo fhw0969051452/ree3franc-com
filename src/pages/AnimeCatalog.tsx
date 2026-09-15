@@ -1468,6 +1468,15 @@ export default function AnimeCatalog() {
               )}
             </div>
 
+            {!!filteredSorted.length && (
+              <PosterCoverflow
+                items={filteredSorted}
+                activeId={activePlayerId}
+                onSelect={(media: any) => { setActivePlayerId(media.id); setDetailMedia(media); }}
+                data-testid="catalog-coverflow"
+              />
+            )}
+
             {showVideoPrompt && !!videoSuggestionItems.length && (
               <Card className="theme-panel-surface relative overflow-hidden rounded-[1.8rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="catalog-video-selection-panel">
                 <CardContent className="space-y-5 p-5 sm:p-6">
