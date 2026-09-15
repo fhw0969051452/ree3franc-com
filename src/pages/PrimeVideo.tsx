@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useRef } from "react";
+import { createPortal } from "react-dom";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { PageShell } from "@/components/PageShell";
 import { CalendarRange, Clapperboard, ExternalLink, Heart, Play, PlayCircle, Search, Info, SkipForward, Sparkles, Volume2, VolumeX, Maximize, PictureInPicture2, Pause, Star, Globe, Loader2, Captions } from "lucide-react";
@@ -135,14 +136,9 @@ const PrimeVideo = () => {
     setIsPlaying(true);
     const w = Math.min(560, window.innerWidth - 24);
     const h = w * 0.68;
-    let x = Math.max(12, (window.innerWidth - w) / 2);
-    let y = Math.max(12, (window.innerHeight - h) / 2);
-    const card = document.querySelector(`[data-testid="coverflow-card-${anime.id}"]`) as HTMLElement | null;
-    if (card) {
-      const r = card.getBoundingClientRect();
-      x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
-      y = Math.min(Math.max(12, r.top - h - 16), window.innerHeight - h - 12);
-    }
+    // Centré dans la fenêtre visible (jamais masqué en haut par le menu).
+    const x = Math.max(12, (window.innerWidth - w) / 2);
+    const y = Math.max(12, (window.innerHeight - h) / 2);
     setFloatingPlayer({ x, y, w });
   };
 
@@ -152,19 +148,22 @@ const PrimeVideo = () => {
     const startX = event.clientX;
     const startY = event.clientY;
     const origin = floatingPlayer;
+    const h = origin.w * 0.68;
     const move = (ev: PointerEvent) => {
       setFloatingPlayer({
         ...origin,
         x: Math.min(Math.max(0, origin.x + ev.clientX - startX), Math.max(0, window.innerWidth - origin.w)),
-        y: Math.max(0, origin.y + ev.clientY - startY),
+        y: Math.min(Math.max(0, origin.y + ev.clientY - startY), Math.max(0, window.innerHeight - h)),
       });
     };
     const up = () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
     };
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
   };
 
   
@@ -668,6 +667,9 @@ const PrimeVideo = () => {
             </div>
           </div>
 
+          {(() => {
+            const primePlayerBlock = (
+            <>
           {floatingPlayer && (
             <div
               className="fixed z-[81] flex items-center gap-2"
@@ -676,7 +678,7 @@ const PrimeVideo = () => {
               <button
                 type="button"
                 onPointerDown={startFloatingDrag}
-                className="flex-1 cursor-grab rounded-full border border-white/15 bg-black/70 px-3 py-1 text-left text-[11px] uppercase tracking-widest text-white/70 backdrop-blur-md active:cursor-grabbing"
+                className="flex-1 cursor-grab touch-none select-none rounded-full border border-white/15 bg-black/70 px-3 py-2 text-left text-[11px] uppercase tracking-widest text-white/70 backdrop-blur-md active:cursor-grabbing"
                 data-testid="prime-floating-player-drag"
               >
                 Déplacer le lecteur
@@ -826,6 +828,10 @@ const PrimeVideo = () => {
               )}
             </div>
           </div>
+            </>
+            );
+            return floatingPlayer ? createPortal(primePlayerBlock, document.body) : primePlayerBlock;
+          })()}
 
           <div className="mt-4 max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <Button type="button" variant="glass" className={cn("rounded-full text-sm", autoplayNext ? "border-sky-500/60 text-sky-300" : "")} onClick={() => setAutoplayNext((value) => !value)} data-testid="prime-autoplay-toggle-button">
