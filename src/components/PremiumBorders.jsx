@@ -54,7 +54,26 @@ export const PremiumBorders = () => {
     }
   });
 
-  // React to toggle changes via body attribute mutations
+  const backgroundVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  // Wait 20 seconds after the video ends before looping it again
+  useEffect(() => {
+    const video = backgroundVideoRef.current;
+    if (!video) return;
+    let delayTimer: number | null = null;
+    const handleEnded = () => {
+      delayTimer = window.setTimeout(() => {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }, BACKGROUND_VIDEO_LOOP_DELAY_MS);
+    };
+    video.addEventListener('ended', handleEnded);
+    return () => {
+      video.removeEventListener('ended', handleEnded);
+      if (delayTimer !== null) window.clearTimeout(delayTimer);
+    };
+  }, []);
+
   useEffect(() => {
     const obs = new MutationObserver(() => {
       setHidden(document.body.hasAttribute("data-hide-decors"));
