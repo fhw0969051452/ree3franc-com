@@ -54,13 +54,13 @@ export const PremiumBorders = () => {
     }
   });
 
-  const backgroundVideoRef = useRef<HTMLVideoElement | null>(null);
+  const backgroundVideoRef = useRef(null);
 
   // Wait 20 seconds after the video ends before looping it again
   useEffect(() => {
     const video = backgroundVideoRef.current;
     if (!video) return;
-    let delayTimer: number | null = null;
+    let delayTimer = null;
     const handleEnded = () => {
       delayTimer = window.setTimeout(() => {
         video.currentTime = 0;
