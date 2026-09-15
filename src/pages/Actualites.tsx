@@ -38,6 +38,26 @@ import { getSiteOrigin } from "@/lib/siteOrigin";
 
 import { API_BASE as API } from "@/lib/apiBase";
 const PRIMARY_SITE = getSiteOrigin();
+
+function ActusVideoBanner({ src, testId }: { src: string; testId: string }) {
+  return (
+    <div
+      className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-black/20 shadow-[0_15px_80px_rgba(0,0,0,0.15)] backdrop-blur-xl"
+      data-testid={testId}
+    >
+      <video
+        src={src}
+        autoPlay
+        muted
+        loop
+        playsInline
+        data-bg-video
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="relative p-5 sm:p-6" style={{ minHeight: 460 }} />
+    </div>
+  );
+}
 const PAGE_SIZE = 24;
 
 const ACTUALITES_BANNER_VIDEO = "https://drive.google.com/uc?export=download&id=1Rf2nvttvwP8pLXhgT5pU8vFkPwkwy92N";
@@ -1053,28 +1073,10 @@ function Actualites() {
       <section className="container mx-auto space-y-6 px-4 py-8 sm:space-y-8 sm:py-10 lg:px-8" data-testid="actualites-page">
         <header className="theme-panel-surface relative overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] p-5 sm:p-7 lg:p-9" data-testid="actualites-premium-hero">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_18%,rgba(244,114,182,0.16),transparent_24%),radial-gradient(circle_at_82%_16%,rgba(56,189,248,0.16),transparent_22%),linear-gradient(135deg,rgba(255,255,255,0.03),transparent_42%)]" />
-          <div className="relative grid gap-5 xl:grid-cols-[1.1fr_.9fr] xl:items-stretch">
-            <div className="space-y-4 sm:space-y-5">
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-black/20 shadow-[0_15px_80px_rgba(0,0,0,0.15)] backdrop-blur-xl">
-                <video
-                  src="/actualites-banner.mp4"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  data-bg-video
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-                <div className="relative grid gap-5 lg:grid-cols-[0.72fr_1fr] xl:grid-cols-[0.72fr_1fr] p-5 sm:p-6">
-                  <div className="flex flex-col justify-end rounded-[1.8rem] border border-white/10 bg-[rgba(0,0,0,0.32)] p-4" style={{ minHeight: 460 }} />
-                  <div>
-                    <h1 className="sr-only" data-testid="actualites-page-title">
-                      Actus anime, manga
-                    </h1>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="relative grid xl:grid-cols-1">
+            <h1 className="sr-only" data-testid="actualites-page-title">
+              Actus anime, manga
+            </h1>
 
             <div className="grid gap-4 xl:grid-rows-[1fr_1fr]">
               <NewsCard item={rotatingHero || topHero} priority testId={`actualites-hero-card-${(rotatingHero || topHero).slug}`} />
@@ -1099,6 +1101,8 @@ function Actualites() {
             </div>
           </div>
         </header>
+
+        <ActusVideoBanner src="/actus-banner-1.mp4" testId="actualites-video-banner-top" />
 
         {autoReaderItems.length > 0 && <AutoArticleViewer items={autoReaderItems} />}
 
@@ -1342,6 +1346,8 @@ function Actualites() {
             </CardContent>
           </Card>
         </section>
+
+        <ActusVideoBanner src="/actus-banner-2.mp4" testId="actualites-video-banner-bottom" />
       </section>
     </PageShell>
   );
