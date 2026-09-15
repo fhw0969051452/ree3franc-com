@@ -887,14 +887,9 @@ export default function AnimeCatalog() {
     void activatePlayer(media, { unlockSound: true });
     const w = Math.min(560, window.innerWidth - 24);
     const h = w * 0.68;
-    let x = Math.max(12, (window.innerWidth - w) / 2);
-    let y = Math.max(12, (window.innerHeight - h) / 2);
-    const card = document.querySelector(`[data-testid="coverflow-card-${media.id}"]`) as HTMLElement | null;
-    if (card) {
-      const r = card.getBoundingClientRect();
-      x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
-      y = Math.min(Math.max(12, r.top - h - 16), window.innerHeight - h - 12);
-    }
+    // Centré dans la fenêtre visible (jamais masqué en haut par le menu).
+    const x = Math.max(12, (window.innerWidth - w) / 2);
+    const y = Math.max(12, (window.innerHeight - h) / 2);
     setFloatingPlayer({ x, y, w });
   };
 
@@ -904,19 +899,22 @@ export default function AnimeCatalog() {
     const startX = event.clientX;
     const startY = event.clientY;
     const origin = floatingPlayer;
+    const h = origin.w * 0.68;
     const move = (ev: PointerEvent) => {
       setFloatingPlayer({
         ...origin,
         x: Math.min(Math.max(0, origin.x + ev.clientX - startX), Math.max(0, window.innerWidth - origin.w)),
-        y: Math.max(0, origin.y + ev.clientY - startY),
+        y: Math.min(Math.max(0, origin.y + ev.clientY - startY), Math.max(0, window.innerHeight - h)),
       });
     };
     const up = () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
     };
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
   };
 
 
