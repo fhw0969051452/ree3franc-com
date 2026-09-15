@@ -1243,22 +1243,22 @@ export default function AnimeCatalog() {
               const playerShell = (
             <div
               id="catalog-reader"
-              className={`relative overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] bg-black/90 p-4 sm:p-5 lg:p-6 scroll-mt-24 glass3d-panel glass3d-surface ${floatingPlayer ? "shadow-[0_30px_80px_rgba(0,0,0,0.65)]" : ""}`}
-              style={floatingPlayer ? { position: "fixed", left: floatingPlayer.x, top: floatingPlayer.y, width: floatingPlayer.w, maxHeight: "calc(100vh - 24px)", overflowY: "auto", zIndex: 80 } : undefined}
+              className={`relative rounded-[2rem] border border-[var(--theme-border-soft)] bg-black/90 scroll-mt-24 glass3d-panel glass3d-surface ${floatingPlayer ? "overflow-visible p-0 shadow-[0_30px_80px_rgba(0,0,0,0.65)] [&_[data-floating-hide]]:hidden" : "overflow-hidden p-4 sm:p-5 lg:p-6"}`}
+              style={floatingPlayer ? { position: "fixed", left: floatingPlayer.x, top: floatingPlayer.y, width: floatingPlayer.w, zIndex: 80 } : undefined}
               data-testid="catalog-giant-player-shell"
             >
               {floatingPlayer && (
-                <div className="mb-3 flex items-center justify-between gap-3">
+                <div className="absolute inset-x-0 -top-11 z-[81] flex h-10 items-center justify-between gap-2">
                   <button
                     type="button"
                     onPointerDown={startFloatingDrag}
-                    className="flex-1 cursor-grab touch-none select-none rounded-full border border-white/15 bg-white/5 px-3 py-2 text-left text-[11px] uppercase tracking-widest text-white/70 active:cursor-grabbing"
+                    className="flex-1 cursor-grab touch-none select-none rounded-full border border-border bg-card/90 px-3 py-2 text-left text-[11px] uppercase tracking-widest text-muted-foreground backdrop-blur-md active:cursor-grabbing"
                     data-testid="catalog-floating-player-drag"
                   >
                     Déplacer le lecteur
                   </button>
                   <Button type="button" size="icon" variant="glass" className="h-8 w-8 rounded-full text-white" onClick={() => setFloatingPlayer(null)} data-testid="catalog-floating-player-close">
-                    <X className="h-4 w-4" />
+                    <X className="h-4 w-4" /><span className="sr-only">Fermer le lecteur</span>
                   </Button>
                 </div>
               )}
@@ -1277,7 +1277,7 @@ export default function AnimeCatalog() {
                 <div className="relative space-y-5">
                   
                   {availableCatalogLangs.length > 1 && (
-                    <div className="mb-4 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 rounded-xl border-2 border-amber-500/80 bg-amber-500/20 p-4 shadow-[0_0_20px_rgba(245,158,11,0.3)] z-20 relative">
+                    <div data-floating-hide className="mb-4 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 rounded-xl border-2 border-amber-500/80 bg-amber-500/20 p-4 shadow-[0_0_20px_rgba(245,158,11,0.3)] z-20 relative">
                       <span className="text-sm sm:text-base font-black uppercase tracking-widest text-amber-400 flex items-center gap-2">
                         <Sparkles className="w-5 h-5" /> Choisir la langue / Sous-titres du Trailer :
                       </span>
@@ -1397,7 +1397,7 @@ export default function AnimeCatalog() {
                     </div>
                   </div>
 
-                  <div className="grid gap-4 xl:grid-cols-[1fr_.56fr]">
+                  <div data-floating-hide className="grid gap-4 xl:grid-cols-[1fr_.56fr]">
                     <div className="rounded-[1.75rem] border border-white/10 bg-[rgba(255,255,255,0.03)] text-white shadow-[0_20px_40px_rgba(6,12,24,0.28)] glass3d-panel glass3d-surface" data-testid="catalog-player-meta-card">
                       <CardContent className="space-y-4 p-5 sm:p-6">
                         <div className="flex flex-wrap items-center gap-2">
