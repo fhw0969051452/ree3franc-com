@@ -492,12 +492,19 @@ export default function AnimeCatalog() {
   useEffect(() => {
     (async () => {
       try {
-        const [topIdb, gridIdb] = await Promise.all([idbGet<Media[]>("catalog.top"), idbGet<Media[]>("catalog.grid")]);
+        const [topIdb, masterIdb, gridIdb] = await Promise.all([
+          idbGet<Media[]>("catalog.top"),
+          readCatalogStore<Media>("catalog.master"),
+          idbGet<Media[]>("catalog.grid"),
+        ]);
         if (topIdb?.length) {
           setItems(topIdb);
           setLoading(false);
         }
-        if (gridIdb?.length) {
+        if (masterIdb?.length) {
+          setGridItems(masterIdb as Media[]);
+          setGridLoading(false);
+        } else if (gridIdb?.length) {
           setGridItems(gridIdb);
           setGridLoading(false);
         }
