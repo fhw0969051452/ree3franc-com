@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Compass, Film, Newspaper, Play, Pause, ShoppingBag, Star, Volume2, VolumeX, X, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { API_BASE as API } from "@/lib/apiBase";
+import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
 import { SEO_NEWS } from "@/data/seoNews";
 import { HoverPreview } from "@/components/HoverPreview";
 import { createImageFallbackHandler, siteFallbackImage } from "@/lib/mediaFallback";
@@ -293,7 +293,7 @@ export default function HomeTrailerShowcase() {
       panelTop: top,
     }));
 
-    fetch(`${API}/prime/multilingual-trailers?q=${encodeURIComponent(item.title)}`)
+    fetch(`${API}/prime/multilingual-trailers?q=${encodeURIComponent(item.title)}`, { headers: API_HEADERS })
       .then((res) => res.json())
       .then((data) => {
         const versions = Object.entries(data?.results || {}).reduce((acc, [code, values]) => {
