@@ -21,7 +21,7 @@ const RAW_SEO_NEWS = [
       "anime",
       "AnimemomentsAnimeofficiel"
     ],
-    "sourcePath": "/chaine-youtube",
+    "sourcePath": "/actualites",
     "author": "Rédaction ree3franc"
   },
   {
@@ -42,7 +42,7 @@ const RAW_SEO_NEWS = [
       "anime",
       "AnimemomentsAnimeofficiel"
     ],
-    "sourcePath": "/chaine-youtube",
+    "sourcePath": "/actualites",
     "author": "Rédaction ree3franc"
   },
   {
@@ -63,7 +63,7 @@ const RAW_SEO_NEWS = [
       "anime",
       "AnimemomentsAnimeofficiel"
     ],
-    "sourcePath": "/chaine-youtube",
+    "sourcePath": "/actualites",
     "author": "Rédaction ree3franc"
   },
   {
@@ -84,7 +84,7 @@ const RAW_SEO_NEWS = [
       "anime",
       "AnimemomentsAnimeofficiel"
     ],
-    "sourcePath": "/chaine-youtube",
+    "sourcePath": "/actualites",
     "author": "Rédaction ree3franc"
   },
   {
@@ -105,7 +105,7 @@ const RAW_SEO_NEWS = [
       "anime",
       "AnimemomentsAnimeofficiel"
     ],
-    "sourcePath": "/chaine-youtube",
+    "sourcePath": "/actualites",
     "author": "Rédaction ree3franc"
   },
   {
@@ -126,7 +126,7 @@ const RAW_SEO_NEWS = [
       "anime",
       "AnimemomentsAnimeofficiel"
     ],
-    "sourcePath": "/chaine-youtube",
+    "sourcePath": "/actualites",
     "author": "Rédaction ree3franc"
   },
   {
@@ -147,7 +147,7 @@ const RAW_SEO_NEWS = [
       "anime",
       "AnimemomentsAnimeofficiel"
     ],
-    "sourcePath": "/chaine-youtube",
+    "sourcePath": "/actualites",
     "author": "Rédaction ree3franc"
   },
   {
@@ -168,7 +168,7 @@ const RAW_SEO_NEWS = [
       "anime",
       "AnimemomentsAnimeofficiel"
     ],
-    "sourcePath": "/chaine-youtube",
+    "sourcePath": "/actualites",
     "author": "Rédaction ree3franc"
   },
   {
@@ -189,7 +189,7 @@ const RAW_SEO_NEWS = [
       "anime",
       "AnimemomentsAnimeofficiel"
     ],
-    "sourcePath": "/chaine-youtube",
+    "sourcePath": "/actualites",
     "author": "Rédaction ree3franc"
   },
   {
@@ -210,7 +210,7 @@ const RAW_SEO_NEWS = [
       "anime",
       "AnimemomentsAnimeofficiel"
     ],
-    "sourcePath": "/chaine-youtube",
+    "sourcePath": "/actualites",
     "author": "Rédaction ree3franc"
   },
   {
@@ -231,7 +231,7 @@ const RAW_SEO_NEWS = [
       "anime",
       "AnimemomentsAnimeofficiel"
     ],
-    "sourcePath": "/chaine-youtube",
+    "sourcePath": "/actualites",
     "author": "Rédaction ree3franc"
   },
   {
@@ -252,7 +252,7 @@ const RAW_SEO_NEWS = [
       "anime",
       "AnimemomentsAnimeofficiel"
     ],
-    "sourcePath": "/chaine-youtube",
+    "sourcePath": "/actualites",
     "author": "Rédaction ree3franc"
   },
   {

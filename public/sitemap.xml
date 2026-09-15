@@ -397,76 +397,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/lecteurs-video</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/bGFUthZjGd4/hqdefault.jpg</image:loc>
-      <image:title>So It&apos;s Something Else 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/5Fr9M1GBDBo/hqdefault.jpg</image:loc>
-      <image:title>You Did A Good Job 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/i0Pz8tmOy8o/hqdefault.jpg</image:loc>
-      <image:title>I Was Working So Much Harder! 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/E6X7VsKuMsM/hqdefault.jpg</image:loc>
-      <image:title>I&apos;m Just So Impressed With Your Determination 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/DtEDLCrliHs/hqdefault.jpg</image:loc>
-      <image:title>You Haven&apos;t Forgotten About The Task At Hand 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/S0BmS2xG8tg/hqdefault.jpg</image:loc>
-      <image:title>What Do You Want The Most ? GOLD 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://ree3franc.com/chaine-youtube</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/bGFUthZjGd4/hqdefault.jpg</image:loc>
-      <image:title>So It&apos;s Something Else 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/5Fr9M1GBDBo/hqdefault.jpg</image:loc>
-      <image:title>You Did A Good Job 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/i0Pz8tmOy8o/hqdefault.jpg</image:loc>
-      <image:title>I Was Working So Much Harder! 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/E6X7VsKuMsM/hqdefault.jpg</image:loc>
-      <image:title>I&apos;m Just So Impressed With Your Determination 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/DtEDLCrliHs/hqdefault.jpg</image:loc>
-      <image:title>You Haven&apos;t Forgotten About The Task At Hand 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/S0BmS2xG8tg/hqdefault.jpg</image:loc>
-      <image:title>What Do You Want The Most ? GOLD 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://ree3franc.com/prime-video</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -502,11 +432,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://ree3franc.com/tiktok</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://ree3franc.com/anime-countdown</loc>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -520,11 +445,6 @@
     <loc>https://ree3franc.com/anime-moments</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ree3franc.com/chaine-youtube/manga</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ree3franc.com/actualites</loc>
