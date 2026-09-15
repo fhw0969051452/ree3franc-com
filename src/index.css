@@ -3,7 +3,7 @@
 /* ─── Formulaire Nous écrire : exclusion du thème bleu global ─────────────── */
 /* Le formulaire reste neutre/menthe : variables de thème bleu surchargées
    localement et fond opaque qui masque le bleu de la page derrière le verre. */
-.contact-form-exclude {
+form.contact-form-exclude {
   --primary: 156 100% 50%;
   --primary-foreground: 150 45% 4%;
   --accent: 156 100% 50%;
@@ -12,8 +12,8 @@
   background: linear-gradient(180deg, rgba(8, 16, 12, 0.94), rgba(5, 10, 8, 0.92)) !important;
 }
 
-.contact-form-exclude input:focus-visible,
-.contact-form-exclude textarea:focus-visible {
+form.contact-form-exclude input:focus-visible,
+form.contact-form-exclude textarea:focus-visible {
   border-color: hsl(var(--primary) / 0.5) !important;
   box-shadow: 0 0 0 2px hsl(var(--primary) / 0.25) !important;
   outline: none !important;
