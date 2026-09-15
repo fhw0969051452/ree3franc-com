@@ -953,7 +953,7 @@ function Actualites() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild className="btn-neon-rainbow rounded-full text-white" data-testid="actualites-detail-source-link">
                   <a href={item.source_path || PRIMARY_SITE} target="_blank" rel="noopener noreferrer">
-                    Lire la source originale <ExternalLink className="h-4 w-4" />
+                    Lire l'article original <ExternalLink className="h-4 w-4" />
                   </a>
                 </Button>
                 <Button asChild variant="glass" className="rounded-full text-white" data-testid="actualites-detail-back-link">
