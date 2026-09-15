@@ -39,6 +39,11 @@ import { getSiteOrigin } from "@/lib/siteOrigin";
 import { API_BASE as API } from "@/lib/apiBase";
 const PRIMARY_SITE = getSiteOrigin();
 
+// Panneaux internes (Etat des flux, Radar AniList, Top momentum, Sources) :
+// conservés dans le code mais invisibles au public. Activation interne via ?widgets=1
+const INTERNAL_WIDGETS = typeof window !== "undefined"
+  && new URLSearchParams(window.location.search).has("widgets");
+
 function ActusVideoBanner({ src, testId, size = "top" }: { src: string; testId: string; size?: "top" | "bottom" }) {
   // Desktop: la bannière du bas est plus réduite que celle du haut.
   // Mobile: pleine largeur dans les deux cas.
