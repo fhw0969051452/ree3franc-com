@@ -235,7 +235,7 @@ export default function AnimeCatalog() {
     }, 6000);
     return () => clearInterval(interval);
   }, []);
-    const [showVideoPrompt, setShowVideoPrompt] = useState(true);
+    const [showVideoPrompt, setShowVideoPrompt] = useState(false);
   const [recommendations, setRecommendations] = useState<Media[]>([]);
   const PAGE_SIZE = 48;
   const [renderCount, setRenderCount] = useState<number>(PAGE_SIZE);
@@ -294,33 +294,48 @@ export default function AnimeCatalog() {
       const flush = () => setGridItems(Array.from(dedup.values()));
       const sorts: string[][] = [["TRENDING_DESC"], ["POPULARITY_DESC"], ["SCORE_DESC"], ["START_DATE_DESC"]];
 
+      // AniList limite le débit : on interroge page par page avec ré-essais
+      // pour ne jamais interrompre le catalogue sur une simple erreur 429.
+      const fetchAniListPage = async (page: number, sort: string[]): Promise<any[] | null> => {
+        for (let attempt = 0; attempt < 4; attempt += 1) {
+          try {
+            const r = await fetch("https://graphql.anilist.co", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify({ query: QUERY_SORTED, variables: { page, perPage: 50, sort } }),
+            });
+            if (r.status === 429 || r.status >= 500) {
+              await new Promise((resolve) => setTimeout(resolve, 1500 * (attempt + 1)));
+              continue;
+            }
+            const j = await r.json().catch(() => null);
+            return j?.data?.Page?.media ?? [];
+          } catch {
+            await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
+          }
+        }
+        return null;
+      };
+
       for (const sort of sorts) {
-        const pages = Array.from({ length: 100 }, (_, i) => i + 1);
-        for (let i = 0; i < pages.length; i += 2) {
-          const batch = pages.slice(i, i + 2);
-          const results = await Promise.all(
-            batch.map((p) =>
-              fetch("https://graphql.anilist.co", {
-                method: "POST",
-                headers: { "Content-Type": "application/json", Accept: "application/json" },
-                body: JSON.stringify({ query: QUERY_SORTED, variables: { page: p, perPage: 50, sort } }),
-              })
-                .then((r) => r.json())
-                .catch(() => null),
-            ),
-          );
-          let stop = false;
-          for (const j of results) {
-            const list = j?.data?.Page?.media ?? [];
-            if (!list.length) stop = true;
+        let emptyStreak = 0;
+        for (let page = 1; page <= 120; page += 1) {
+          const list = await fetchAniListPage(page, sort);
+          if (list === null) {
+            emptyStreak += 1;
+          } else if (!list.length) {
+            emptyStreak += 1;
+          } else {
+            emptyStreak = 0;
             for (const m of list) {
               tryInsert({ ...m, status: normalizeStatus(m.status) });
             }
           }
-          flush();
-          if (stop) break;
-          await new Promise((resolve) => setTimeout(resolve, 120));
+          if (page % 4 === 0) flush();
+          if (emptyStreak >= 2) break;
+          await new Promise((resolve) => setTimeout(resolve, 700));
         }
+        flush();
       }
 
       try {
@@ -837,11 +852,7 @@ export default function AnimeCatalog() {
   };
 
   const activatePlayer = async (media: Media, options?: { forceFavorite?: boolean; unlockSound?: boolean }) => {
-    if (options?.forceFavorite) {
-      if (!favoriteIds.includes(media.id)) {
-        authToggleFavorite(media.id);
-      }
-    }
+    // Aucun ajout automatique aux favoris : seuls les favoris choisis manuellement comptent.
     if (options?.unlockSound) {
       setSoundUnlocked(true);
     }
@@ -1032,15 +1043,8 @@ export default function AnimeCatalog() {
     if (!allMedia.length) return;
     if (selectedSeoMedia && activePlayerId !== selectedSeoMedia.id) {
       setActivePlayerId(selectedSeoMedia.id);
-      return;
     }
-    if (activePlayerId == null && favoriteIds.length) {
-      const nextFavorite = favoriteIds.find((id) => allMedia.some((media) => media.id === id));
-      if (typeof nextFavorite === "number") {
-        setActivePlayerId(nextFavorite);
-      }
-    }
-  }, [activePlayerId, allMedia, favoriteIds, selectedSeoMedia]);
+  }, [activePlayerId, allMedia, selectedSeoMedia]);
 
   // Deep link from the portal trailer strip: /selection?anime=..&trailer=..&autoplay=1
   useEffect(() => {
@@ -1060,11 +1064,10 @@ export default function AnimeCatalog() {
     const stillExists = allMedia.some((media) => media.id === activePlayerId);
     if (!stillExists) {
       if (seoAnimeId && forcedTrailerId && activePlayerId === Number(seoAnimeId)) return;
-      const nextId = favoriteIds[0] ?? videoSuggestionItems[0]?.id ?? null;
-      setActivePlayerId(nextId);
-      syncSearchParam(nextId ? allMedia.find((entry) => entry.id === nextId) ?? null : null);
+      setActivePlayerId(null);
+      syncSearchParam(null);
     }
-  }, [activePlayerId, allMedia, favoriteIds, forcedTrailerId, seoAnimeId, videoSuggestionItems]);
+  }, [activePlayerId, allMedia, forcedTrailerId, seoAnimeId]);
 
   useEffect(() => {
     if (!activePlayer) {
@@ -1082,16 +1085,7 @@ export default function AnimeCatalog() {
     setIsMuted(!soundUnlocked);
   }, [activePlayer?.id, availabilityReady, soundUnlocked, wantsAutoplay]);
 
-  useEffect(() => {
-    if (suggestionPreparedRef.current) return;
-    if (loading || gridLoading || !promptPreviewItems.length) return;
-    suggestionPreparedRef.current = true;
-    if (!activePlayerId && !deepLinkTrailerId && !seoAnimeId) {
-      setActivePlayerId(promptPreviewItems[0].id);
-      syncSearchParam(promptPreviewItems[0]);
-    }
-    setShowVideoPrompt(true);
-  }, [activePlayerId, deepLinkTrailerId, gridLoading, loading, promptPreviewItems, seoAnimeId]);
+  // Plus de présélection automatique : l'utilisateur choisit lui-même un titre.
 
   useEffect(() => {
     setRenderCount(PAGE_SIZE);
