@@ -846,9 +846,9 @@ const PRIME_PROVIDERS: Record<string, { name: string; logo: string; native?: boo
 };
 
 const ANILIST_QUERY = `
-query ($page: Int) {
+query ($page: Int, $sort: [MediaSort]) {
   Page(page: $page, perPage: 50) {
-    media(type: ANIME, sort: POPULARITY_DESC, isAdult: false) {
+    media(type: ANIME, sort: $sort, isAdult: false) {
       id
       title { romaji english }
       coverImage { large color }
