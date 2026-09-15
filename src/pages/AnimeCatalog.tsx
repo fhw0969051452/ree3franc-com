@@ -1,9 +1,5 @@
-import { OPEN_QUICKNAV_EVENT } from "@/components/QuickNavCarousel";
-import catalogTopBanner from "@/assets/short-banner.mp4.asset.json";
-import { safeLovableVideoSource } from "@/lib/lovableVideoSources";
 import { PageShell } from "@/components/PageShell";
 
-const CATALOG_TOP_VIDEO = "/videos/catalog-top.mp4";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -27,7 +23,6 @@ import {
   CalendarRange,
   Check,
   Clapperboard,
-  Compass,
   Heart,
   Info,
   Pause,
@@ -1182,82 +1177,6 @@ export default function AnimeCatalog() {
       <PageShell className="page-nav-glass catalogue-monochrome actualites-monochrome min-h-screen overflow-hidden text-foreground">
         <section className="px-4 pb-5 pt-4 md:px-8 xl:px-10" data-testid="catalog-premium-player-section">
           <div className="mx-auto max-w-[1120px] space-y-6">
-            <header className="theme-panel-surface glass3d-panel glass3d-surface relative overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] p-5 sm:p-6 lg:p-8" data-testid="catalog-premium-hero">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),transparent_42%)] opacity-90" />
-              <div className="absolute right-4 top-4 z-20 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => window.dispatchEvent(new Event(OPEN_QUICKNAV_EVENT))}
-                  className="glass3d-btn inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/40 text-white shadow-[0_14px_35px_rgba(0,0,0,0.24)] transition hover:border-white/25 hover:bg-black/50"
-                  aria-label="Ouvrir la navigation rapide"
-                  data-testid="catalog-quicknav-open-button"
-                >
-                  <Compass className="h-5 w-5" />
-                </button>
-              </div>
-              <div className="relative flex justify-center">
-                <div className="relative mx-auto w-full max-w-[854px] overflow-hidden rounded-[1.5rem] border border-white/10 bg-black" style={{ aspectRatio: "854 / 480" }} data-testid="catalog-premium-hero-spacer">
-                  <video
-                    src={CATALOG_TOP_VIDEO}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    className="absolute inset-0 h-full w-full object-contain"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                </div>
-              </div>
-            </header>
-
-            {showVideoPrompt && !!videoSuggestionItems.length && (
-              <Card className="theme-panel-surface relative overflow-hidden rounded-[1.8rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="catalog-video-selection-panel">
-                <CardContent className="space-y-5 p-5 sm:p-6">
-                  <div className="flex flex-wrap items-start justify-end gap-4">
-                    <Button
-                      type="button"
-                      size="icon"
-                      variant="glass"
-                      className="h-11 w-11 rounded-full text-white"
-                      onClick={() => setShowVideoPrompt(false)}
-                      data-testid="catalog-video-selection-close-button"
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
-                  </div>
-
-                  <div className="grid grid-cols-4 gap-2 sm:gap-3" data-testid="catalog-video-selection-grid">
-                    {(promptPreviewItems.length ? promptPreviewItems : pagedItems.slice(0, 16)).slice(0, topCardCount).map((media) => (
-                      <button
-                        key={`suggestion-${media.id}`}
-                        type="button"
-                        onClick={() => activatePlayer(media, { unlockSound: true, forceFavorite: true })}
-                        className="rounded-[1.35rem] border border-white/12 bg-[rgba(255,255,255,0.03)] p-2 text-left transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-white/28 hover:shadow-[0_18px_36px_rgba(6,12,24,0.26)]"
-                        data-testid={`catalog-video-selection-item-${media.id}`}
-                      >
-                        <div className="relative aspect-[5/8] overflow-hidden rounded-[1.1rem] border border-white/10 bg-[rgba(255,255,255,0.04)]">
-                          <img src={mediaImage(media)} alt={mediaTitle(media)} className="h-full w-full object-cover brightness-[1.04] saturate-[1.05]" loading="lazy" />
-                          <div className="pointer-events-none absolute inset-0 rounded-[1.1rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_26px_rgba(255,255,255,0.14)]" />
-                          <BlisterFrame radius={16} intensity={0.9} />
-                        </div>
-                        <p className="mt-3 line-clamp-2 text-sm font-semibold text-white">{showTranslatedCards ? translatedMediaTitle(media) : mediaTitle(media)}</p>
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap gap-3">
-                    <Button className="btn-neon-rainbow rounded-full text-white" onClick={addSuggestedSelectionToFavorites} data-testid="catalog-video-selection-add-button">
-                      <Check className="h-4 w-4" /> Ajouter la sélection aux favoris
-                    </Button>
-                    <Button variant="glass" className="rounded-full text-white" onClick={playSuggestedSelectionNow} data-testid="catalog-video-selection-play-button">
-                      <Play className="h-4 w-4" /> Lire maintenant
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
             <div id="catalog-reader" className="relative overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] bg-black/90 p-4 sm:p-5 lg:p-6 scroll-mt-24 glass3d-panel glass3d-surface" data-testid="catalog-giant-player-shell">
 
               {loading && !items.length ? (
@@ -1548,6 +1467,38 @@ export default function AnimeCatalog() {
                 </div>
               )}
             </div>
+
+            {showVideoPrompt && !!videoSuggestionItems.length && (
+              <Card className="theme-panel-surface relative overflow-hidden rounded-[1.8rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="catalog-video-selection-panel">
+                <CardContent className="space-y-5 p-5 sm:p-6">
+                  <div className="flex flex-wrap items-start justify-end gap-4">
+                    <Button type="button" size="icon" variant="glass" className="h-11 w-11 rounded-full text-white" onClick={() => setShowVideoPrompt(false)} data-testid="catalog-video-selection-close-button">
+                      <X className="h-4 w-4" />
+                    </Button>
+                  </div>
+                  <div className="grid grid-cols-4 gap-2 sm:gap-3" data-testid="catalog-video-selection-grid">
+                    {(promptPreviewItems.length ? promptPreviewItems : pagedItems.slice(0, 16)).slice(0, topCardCount).map((media) => (
+                      <button key={`suggestion-${media.id}`} type="button" onClick={() => activatePlayer(media, { unlockSound: true, forceFavorite: true })} className="rounded-[1.35rem] border border-white/12 bg-[rgba(255,255,255,0.03)] p-2 text-left transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-white/28 hover:shadow-[0_18px_36px_rgba(6,12,24,0.26)]" data-testid={`catalog-video-selection-item-${media.id}`}>
+                        <div className="relative aspect-[5/8] overflow-hidden rounded-[1.1rem] border border-white/10 bg-[rgba(255,255,255,0.04)]">
+                          <img src={mediaImage(media)} alt={mediaTitle(media)} className="h-full w-full object-cover brightness-[1.04] saturate-[1.05]" loading="lazy" />
+                          <div className="pointer-events-none absolute inset-0 rounded-[1.1rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_26px_rgba(255,255,255,0.14)]" />
+                          <BlisterFrame radius={16} intensity={0.9} />
+                        </div>
+                        <p className="mt-3 line-clamp-2 text-sm font-semibold text-white">{showTranslatedCards ? translatedMediaTitle(media) : mediaTitle(media)}</p>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap gap-3">
+                    <Button className="btn-neon-rainbow rounded-full text-white" onClick={addSuggestedSelectionToFavorites} data-testid="catalog-video-selection-add-button">
+                      <Check className="h-4 w-4" /> Ajouter la sélection aux favoris
+                    </Button>
+                    <Button variant="glass" className="rounded-full text-white" onClick={playSuggestedSelectionNow} data-testid="catalog-video-selection-play-button">
+                      <Play className="h-4 w-4" /> Lire maintenant
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
 
             {!!favoriteItems.length && (
               <div className="rounded-[1.75rem] border border-white/10 bg-[rgba(255,255,255,0.03)] p-4 text-white shadow-[0_20px_40px_rgba(6,12,24,0.28)] sm:p-5" data-testid="catalog-favorites-strip">
