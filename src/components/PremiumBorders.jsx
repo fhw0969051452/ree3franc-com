@@ -1,6 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import firstBackgroundVideo from '@/assets/background-video-premier.mp4.asset.json';
+
+const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
 
 const Leaf = ({ delay, x, duration }) => (
   <motion.div
