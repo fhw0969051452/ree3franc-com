@@ -823,6 +823,26 @@ function Actualites() {
     return [heroPool[start], heroPool[(start + 1) % heroPool.length]].filter(Boolean);
   }, [heroPool, heroIndex, sideHero]);
   const autoReaderItems = useMemo(() => buildAutoReaderItems(home, listing), [home, listing]);
+  // Empêche l'affichage de deux fois le même article (même slug, même titre ou même lien).
+  const uniqueListingItems = useMemo(() => {
+    const seen = new Set<string>();
+    const out: NewsItem[] = [];
+    const keysOf = (item: NewsItem) =>
+      [
+        item.slug ? `s:${item.slug}` : "",
+        item.title ? `t:${item.title.trim().toLowerCase().replace(/\s+/g, " ")}` : "",
+        (item as any)?.url ? `u:${String((item as any).url).split("?")[0].toLowerCase()}` : "",
+      ].filter(Boolean);
+    for (const item of listing?.items || []) {
+      const keys = keysOf(item);
+      if (keys.some((key) => seen.has(key))) continue;
+      keys.forEach((key) => seen.add(key));
+      out.push(item);
+    }
+    return out;
+  }, [listing?.items]);
+  const bentoItems = useMemo(() => uniqueListingItems.slice(0, 4), [uniqueListingItems]);
+  const gridItems = useMemo(() => uniqueListingItems.slice(4), [uniqueListingItems]);
   const totalPages = listing ? Math.max(1, Math.ceil((listing.total || 0) / PAGE_SIZE)) : 1;
   const sourceOptions = useMemo(
     () => Array.from(new Map((home?.sources || []).map((source) => [source.id, source])).values()),
