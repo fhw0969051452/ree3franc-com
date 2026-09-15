@@ -1,9 +1,9 @@
 import { PageShell } from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+
 import { Textarea } from "@/components/ui/textarea";
-import { Mail } from "lucide-react";
+import { Mail, MessageSquare, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import leftCharacter from "@/assets/contact-left-character.png";
 import rightCharacter from "@/assets/contact-right-character.png";
@@ -53,17 +53,17 @@ const Contact = () => {
               className="contact-form-exclude trailer-no-theme tilt-card space-y-5 p-6 rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 shadow-[0_24px_80px_-28px_rgba(0,0,0,0.75)]"
               data-testid="contact-form"
             >
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" required placeholder="Ton adresse email..." className="bg-white/[0.05] border-white/15 backdrop-blur-md" data-testid="contact-email-input" />
+              <div className="relative space-y-2">
+                <Input id="email" type="email" required placeholder="Ton adresse email..." className="bg-white/[0.05] border-white/15 backdrop-blur-md pl-10" data-testid="contact-email-input" />
+                <Mail className="field-icon pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4" aria-hidden="true" data-testid="contact-email-icon" />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="message">Message</Label>
+              <div className="space-y-2 relative">
                 <Textarea id="message" required rows={9} placeholder="Ton message, ta question ou ta demande..." className="min-h-[220px] bg-white/[0.05] border-white/15 backdrop-blur-md" data-testid="contact-message-input" />
+                <MessageSquare className="field-icon pointer-events-none absolute right-3 bottom-7 h-4 w-4" aria-hidden="true" data-testid="contact-message-icon" />
               </div>
               <div className="pt-1">
-                <Button type="submit" size="sm" className="h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white px-6 text-sm" data-testid="contact-submit-button">
-                  Transmettre
+                <Button type="submit" size="icon" aria-label="Envoyer" className="inline-flex items-center justify-center h-9 w-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white [&_svg]:m-0" data-testid="contact-submit-button">
+                  <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </Button>
               </div>
             </form>
