@@ -1474,7 +1474,7 @@ export default function AnimeCatalog() {
                 items={filteredSorted}
                 activeId={activePlayerId}
                 onSelect={(media: any) => { setActivePlayerId(media.id); setDetailMedia(media); }}
-                data-testid="catalog-coverflow"
+                
               />
             )}
 
