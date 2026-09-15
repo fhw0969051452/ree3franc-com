@@ -9,7 +9,7 @@ import {
   MUSIC_GENRES, MusicTrack, fetchGenreTracks, fetchCloudTracks, makeLocalTrack, uploadCloudTrack,
 } from "@/lib/musicLibrary";
 
-const AI_HUB_PLAYER_BOTTOM_IMAGE = "/images/aihub-player-bottom.png";
+
 
 function formatTime(sec: number) {
   if (!Number.isFinite(sec) || sec <= 0) return "00:00";
