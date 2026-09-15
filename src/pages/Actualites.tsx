@@ -1198,7 +1198,7 @@ function Actualites() {
                   </Badge>
                 </div>
                 <div className={`grid gap-4 md:grid-cols-2 ${INTERNAL_WIDGETS ? "" : "xl:grid-cols-4"}`}>
-                  {listing.items.slice(0, 4).map((item, index) => (
+                  {bentoItems.map((item, index) => (
                     <NewsCard key={item.slug} item={item} priority={index < 2} testId={`actualites-bento-card-${item.slug}`} />
                   ))}
                 </div>
