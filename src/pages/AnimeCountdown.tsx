@@ -121,18 +121,8 @@ export default function AnimeCountdown() {
     "⭐ Top animés à ne pas manquer",
   ];
 
-  const smartBadges = (m: Media): string[] => {
-    const badges: string[] = [];
-    if (m.nextAiringEpisode!.episode === 1) badges.push("🆕 Nouvelle série");
-    if ((m.averageScore ?? 0) >= 85) badges.push("⭐ Top-rated");
-    if ((m.episodes ?? 0) >= 24) badges.push("📺 Longue série");
-    if ((m.format || "").toLowerCase().includes("movie")) badges.push("🎞️ Film");
-    const hasPopularGenre = m.genres?.some(g => 
-      ["action", "adventure", "romance"].includes(g.toLowerCase())
-    );
-    if (hasPopularGenre) badges.push("🔥 Tendance");
-    return badges.slice(0, 3);
-  };
+  // Plus aucune pastille (Tendance, Top-rated, etc.) sur les cartes.
+  const smartBadges = (_m: Media): string[] => [];
 
   const handleInteraction = (mediaId: number) => {
     if (!interactedItems.has(mediaId)) {

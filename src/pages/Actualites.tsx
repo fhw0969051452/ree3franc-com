@@ -254,9 +254,7 @@ async function translateText(text: string, targetLanguage: string): Promise<stri
 }
 
 function formatArticleReadStatus(item?: NewsItem) {
-  const sourceLabel = item?.source_group || item?.source_name || "Source premium";
-  const published = formatDate(item?.published_at);
-  return `${sourceLabel} · ${published}`;
+  return formatDate(item?.published_at);
 }
 
 function AutoArticleViewer({ items }: { items: NewsItem[] }) {
@@ -482,19 +480,10 @@ function articleJsonLd(item: NewsItem) {
   };
 }
 
-function ArticleBadge({ item }: { item: NewsItem }) {
-  return (
-    <div className="flex flex-wrap gap-2" data-testid={`news-card-badges-${item.slug}`}>
-      <Badge variant="outline" className="rounded-full border-[var(--theme-border-soft)] bg-[rgba(255,255,255,0.04)] px-3 py-1 text-white/80">
-        {item.source_group || item.source_name || "Source éditoriale"}
-      </Badge>
-      {item.verified && (
-        <Badge variant="outline" className="rounded-full border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-emerald-200">
-          <BadgeCheck className="mr-1 h-3.5 w-3.5" /> Vérifiée
-        </Badge>
-      )}
-    </div>
-  );
+// Les pastilles de source et la mention « Vérifiée » ne sont plus affichées
+// sur les cartes ni sur les articles.
+function ArticleBadge(_props: { item: NewsItem }) {
+  return null;
 }
 
 function NewsCard({ item, priority = false, testId }: { item: NewsItem; priority?: boolean; testId: string }) {
@@ -531,14 +520,6 @@ function NewsCard({ item, priority = false, testId }: { item: NewsItem; priority
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[rgba(5,10,24,0.96)] via-[rgba(5,10,24,0.28)] to-transparent" />
-          <div className="absolute left-4 top-4 right-4 flex items-start justify-between gap-3 z-10 pointer-events-none">
-            <ArticleBadge item={item} />
-            {item.is_breaking && (
-              <span className="inline-flex min-h-[36px] items-center rounded-full border border-white/20 bg-[rgba(8,10,18,0.44)] px-3 text-xs font-semibold text-white/90 backdrop-blur-xl" data-testid={`news-breaking-badge-${item.slug}`}>
-                <Flame className="mr-1.5 h-3.5 w-3.5 text-amber-300" /> Pulse
-              </span>
-            )}
-          </div>
           {item.embed_video && (
             <button
               onClick={(e) => {
@@ -916,7 +897,7 @@ function Actualites() {
                 </p>
                 <div className="flex flex-wrap gap-3 text-sm text-white/64">
                   <span className="theme-glass-chip rounded-full px-4 py-2" data-testid="actualites-detail-date">{formatDate(item.published_at)}</span>
-                  <span className="theme-glass-chip rounded-full px-4 py-2" data-testid="actualites-detail-source">{item.source_name || item.source_group || "Source premium"}</span>
+                  
                   <span className="theme-glass-chip rounded-full px-4 py-2" data-testid="actualites-detail-relative">{relativeTime(item.published_at)}</span>
                 </div>
                 <div className="flex gap-2 flex-wrap">
@@ -970,7 +951,7 @@ function Actualites() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild className="btn-neon-rainbow rounded-full text-white" data-testid="actualites-detail-source-link">
                   <a href={item.source_path || PRIMARY_SITE} target="_blank" rel="noopener noreferrer">
-                    Lire la source originale <ExternalLink className="h-4 w-4" />
+                    Lire l'article original <ExternalLink className="h-4 w-4" />
                   </a>
                 </Button>
                 <Button asChild variant="glass" className="rounded-full text-white" data-testid="actualites-detail-back-link">
@@ -982,15 +963,10 @@ function Actualites() {
             <aside className="space-y-6 xl:sticky xl:top-24 xl:self-start" data-testid="actualites-detail-sidebar">
               <Card className="theme-panel-surface rounded-[1.8rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="actualites-detail-source-widget">
                 <CardContent className="space-y-4 p-6">
-                  <p className="text-[11px] uppercase tracking-[0.32em] text-white/50">Widget source</p>
-                  <div>
-                    <h2 className="font-display text-2xl font-black">{item.source_name || item.source_group}</h2>
-                    <p className="mt-2 text-sm text-white/66">{item.source_domain || "source éditoriale publique"}</p>
-                  </div>
+                  <p className="text-[11px] uppercase tracking-[0.32em] text-white/50">Publication</p>
                   <div className="space-y-2 text-sm text-white/72">
-                    <div className="flex items-center justify-between"><span>Publication</span><span>{formatDate(item.published_at)}</span></div>
+                    <div className="flex items-center justify-between"><span>Date</span><span>{formatDate(item.published_at)}</span></div>
                     <div className="flex items-center justify-between"><span>Fraîcheur</span><span>{relativeTime(item.published_at)}</span></div>
-                    <div className="flex items-center justify-between"><span>Statut</span><span>{item.verified ? "Vérifiée" : "Publique"}</span></div>
                   </div>
                 </CardContent>
               </Card>
@@ -1002,7 +978,7 @@ function Actualites() {
                     <div className="space-y-3">
                       {detail.related.slice(0, 5).map((related) => (
                         <Link key={related.slug} to={`/actus/${related.slug}`} className="theme-subpanel block rounded-[1.2rem] border-none bg-transparent p-4 hover-lift" data-testid={`actualites-detail-related-link-${related.slug}`}>
-                          <p className="text-[11px] uppercase tracking-[0.22em] text-white/48">{related.source_group || related.source_name}</p>
+                          <p className="text-[11px] uppercase tracking-[0.22em] text-white/48">{relativeTime(related.published_at)}</p>
                           <p className="mt-2 line-clamp-2 text-sm font-semibold text-white/88">{related.title}</p>
                         </Link>
                       ))}
