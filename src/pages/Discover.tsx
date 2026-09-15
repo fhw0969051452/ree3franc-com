@@ -9,7 +9,7 @@ import { ShoppingBag, Youtube, Music2, Play, Film, Calendar, Sparkles, ArrowRigh
 import { getSiteOrigin } from "@/lib/siteOrigin";
 
 /**
- * /univers — Page Monde (accès rapides).
+ * /monde — Page Monde (accès rapides).
  * Purpose: give Google / Bing / image & video search a single,
  * crawlable index of everything ree3franc offers — products with real
  * <img> thumbnails, video previews with VideoObject JSON-LD, and
@@ -45,22 +45,22 @@ const Discover = () => {
     meta("description", "Monde ree3franc : la porte d'entrée vers Moments Anime, Cinéma, la Sélection de 1500+ titres, les sorties Prochainement, les Actus et le Magasin collector.");
     meta("og:title", "Monde ree3franc", true);
     meta("og:description", "Monde ree3franc : Moments Anime, Cinéma, Sélection, Prochainement, Actus et Magasin collector.", true);
-      meta("og:url", `${PRIMARY_SITE}/univers`, true);
+      meta("og:url", `${PRIMARY_SITE}/monde`, true);
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
-      canonical.href = `${PRIMARY_SITE}/univers`;
+      canonical.href = `${PRIMARY_SITE}/monde`;
   }, []);
 
   const sections: Array<{
     to: string; label: string; tagline: string; desc: string; icon: any;
     grad: string; accent: string; emoji: string;
   }> = [
-    { to: "/actualites", label: "Actus", tagline: "Anime, manga & gaming", desc: "Les dernières news de la culture japonaise", icon: Sparkles, grad: "from-fuchsia-500/40 via-cyan-400/20 to-transparent", accent: "#e879f9", emoji: "📰" },
-    { to: "/prime-video", label: "Cinéma", tagline: "Séances premium", desc: "Lecture cinéma en pleine page", icon: Play, grad: "from-sky-500/40 via-blue-500/20 to-transparent", accent: "#38bdf8", emoji: "🎬" },
-    { to: "/anime-countdown", label: "Prochainement", tagline: "Countdown live", desc: "Prochaines sorties anime en direct", icon: Calendar, grad: "from-amber-500/40 via-orange-500/20 to-transparent", accent: "#fbbf24", emoji: "⏳" },
-    { to: "/anime-catalog", label: "Sélection", tagline: "1500+ animés", desc: "Fiches, trailers, synopsis complets", icon: Sparkles, grad: "from-violet-500/40 via-indigo-500/20 to-transparent", accent: "#a78bfa", emoji: "📚" },
-    { to: "/anime-moments", label: "Moments Anime", tagline: "Expérience premium", desc: "La page originale avec hologrammes et carrousel vivant", icon: Film, grad: "from-emerald-500/40 via-teal-500/20 to-transparent", accent: "#34d399", emoji: "🌌" },
-    { to: "/shop", label: "Shop", tagline: "Collector officiel", desc: `${SHOP_PRODUCTS.length} pièces exclusives · édition limitée`, icon: ShoppingBag, grad: "from-pink-500/40 via-rose-500/20 to-transparent", accent: "#f472b6", emoji: "🛍️" },
+    { to: "/actus", label: "Actus", tagline: "Anime, manga & gaming", desc: "Les dernières news de la culture japonaise", icon: Sparkles, grad: "from-fuchsia-500/40 via-cyan-400/20 to-transparent", accent: "#e879f9", emoji: "📰" },
+    { to: "/cinema", label: "Cinéma", tagline: "Séances premium", desc: "Lecture cinéma en pleine page", icon: Play, grad: "from-sky-500/40 via-blue-500/20 to-transparent", accent: "#38bdf8", emoji: "🎬" },
+    { to: "/prochainement", label: "Prochainement", tagline: "Countdown live", desc: "Prochaines sorties anime en direct", icon: Calendar, grad: "from-amber-500/40 via-orange-500/20 to-transparent", accent: "#fbbf24", emoji: "⏳" },
+    { to: "/selection", label: "Sélection", tagline: "1500+ animés", desc: "Fiches, trailers, synopsis complets", icon: Sparkles, grad: "from-violet-500/40 via-indigo-500/20 to-transparent", accent: "#a78bfa", emoji: "📚" },
+    { to: "/moments", label: "Moments Anime", tagline: "Expérience premium", desc: "La page originale avec hologrammes et carrousel vivant", icon: Film, grad: "from-emerald-500/40 via-teal-500/20 to-transparent", accent: "#34d399", emoji: "🌌" },
+    { to: "/magasin", label: "Shop", tagline: "Collector officiel", desc: `${SHOP_PRODUCTS.length} pièces exclusives · édition limitée`, icon: ShoppingBag, grad: "from-pink-500/40 via-rose-500/20 to-transparent", accent: "#f472b6", emoji: "🛍️" },
   ];
 
   const itemListLd = {
@@ -75,7 +75,7 @@ const Discover = () => {
         name: p.name,
         description: p.description,
           image: `${getSiteOrigin()}/products/${p.id}.svg`,
-          url: `${getSiteOrigin()}/shop#${p.id}`,
+          url: `${getSiteOrigin()}/magasin#${p.id}`,
         brand: { "@type": "Brand", name: "AnimemomentsAnimeofficiel" },
         offers: { "@type": "Offer", price: p.price.toFixed(2), priceCurrency: "EUR", availability: "https://schema.org/InStock" },
       },
@@ -160,7 +160,7 @@ const Discover = () => {
           ))}
           {SHOP_PRODUCTS.map((p) => (
             <li key={`seo-p-${p.id}`} itemScope itemType="https://schema.org/Product">
-              <a href={`${getSiteOrigin()}/shop#${p.id}`}>
+              <a href={`${getSiteOrigin()}/magasin#${p.id}`}>
                 <img src={`/products/${p.id}.svg`} alt={`${p.name} — ${categoryLabel(p.category)}`} itemProp="image" />
                 <span itemProp="name">{p.name}</span>
                 <span itemProp="description">{p.description}</span>
@@ -187,13 +187,13 @@ const Discover = () => {
                 </h1>
                 <div className="flex flex-wrap justify-center gap-3 pt-2">
                   <Link
-                    to="/shop"
+                    to="/magasin"
                     className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-extrabold text-white backdrop-blur-xl transition-colors hover:bg-white/16"
                   >
                     <ShoppingBag className="w-4 h-4" /> Magasin
                   </Link>
                   <Link
-                    to="/anime-moments"
+                    to="/moments"
                     className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-extrabold text-white backdrop-blur-xl transition-colors hover:bg-white/16"
                   >
                     <Play className="w-4 h-4" /> Moments Anime
@@ -279,7 +279,7 @@ const Discover = () => {
             style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.14), transparent 60%)" }} />
           <div />
           <Link
-            to="/anime-moments"
+            to="/moments"
             className="relative inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-extrabold text-white backdrop-blur-xl transition-transform hover:scale-105 hover:bg-white/16"
           >
             Aller vers Moments Anime <ArrowRight className="w-4 h-4" />

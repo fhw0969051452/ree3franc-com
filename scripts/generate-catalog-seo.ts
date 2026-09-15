@@ -94,14 +94,14 @@ async function main() {
       cover: m.coverImage.extraLarge || m.coverImage.large,
       banner: m.bannerImage,
       trailerId: m.trailer?.site === "youtube" ? m.trailer.id : null,
-      url: `${BASE_URL}/anime-catalog#anime-${m.id}`,
+      url: `${BASE_URL}/selection#anime-${m.id}`,
     };
   });
 
   writeFileSync(OUT_JSON, JSON.stringify(slim));
 
-  // NOTE: the catalog entries are anchors on /anime-catalog (e.g.
-  // /anime-catalog#anime-123). Google strips fragments, so listing them in a
+  // NOTE: the catalog entries are anchors on /selection (e.g.
+  // /selection#anime-123). Google strips fragments, so listing them in a
   // sitemap produced ~1500 duplicate URLs reported as "Explorée, actuellement
   // non indexée". We no longer emit sitemap-catalog.xml; the catalog data is
   // still exposed to crawlers through catalog-seo.json + on-page JSON-LD.

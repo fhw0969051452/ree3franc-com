@@ -5,7 +5,7 @@
 // WITHOUT depending on client-side JS execution.
 //
 // Lovable hosting serves the bare file when the URL matches an existing
-// file in dist/, so /en/shop/index.html is delivered as-is; only URLs with
+// file in dist/, so /en/magasin/index.html is delivered as-is; only URLs with
 // no matching file fall back to the SPA index.html. This gives Google a
 // distinct, static, fully-translated document per language + route.
 

@@ -79,7 +79,7 @@ export const RecentEpisodesCarousel = () => {
         external_id: v.id,
         title: v.title,
         thumbnail_url: ytThumb(v.id),
-        video_url: "/anime-moments",
+        video_url: "/moments",
         published_at: v.date ?? null,
         episode: v.episode ?? null,
       }));
@@ -134,7 +134,7 @@ export const RecentEpisodesCarousel = () => {
 
   const linkFor = (v: ImportedVideo): { to: string; external: boolean } => {
     if (v.source === "youtube" && v.external_id) {
-      return { to: "/anime-moments", external: false };
+      return { to: "/moments", external: false };
     }
     return { to: v.video_url, external: true };
   };

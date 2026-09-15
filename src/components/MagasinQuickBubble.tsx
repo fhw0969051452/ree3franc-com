@@ -105,7 +105,7 @@ export const MagasinQuickBubble = () => {
 
             <div className="space-y-3 p-3">
               <Link
-                to="/shop"
+                to="/magasin"
                 className="glass3d-btn flex items-center justify-between rounded-2xl px-4 py-3"
                 onClick={() => setOpen(false)}
               >
@@ -124,7 +124,7 @@ export const MagasinQuickBubble = () => {
                   {SHOP_CATEGORIES.map((cat) => (
                     <Link
                       key={cat.id}
-                      to={`/shop?category=${cat.id}`}
+                      to={`/magasin?category=${cat.id}`}
                       className="glass3d-btn flex min-h-[58px] flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-center"
                       onClick={() => setOpen(false)}
                     >

@@ -76,7 +76,7 @@ const Legals = () => {
             <h2 className="text-xl font-semibold mb-2 text-primary">Contact</h2>
             <p>
               Pour toute demande relative aux présentes mentions légales :{" "}
-              <Link to="/contact" className="text-primary underline underline-offset-2 hover:opacity-80">
+              <Link to="/nous-ecrire" className="text-primary underline underline-offset-2 hover:opacity-80">
                 formulaire de contact
               </Link>.
             </p>

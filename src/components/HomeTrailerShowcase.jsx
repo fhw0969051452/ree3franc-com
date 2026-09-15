@@ -17,15 +17,15 @@ import { motion } from "framer-motion";
 
 
 const rotatingPortalDestinations = [
-  { to: "/anime-moments", label: "Moments Anime", icon: Film },
-  { to: "/univers", label: "Monde ree3franc", icon: Compass },
-  { to: "/actualites", label: "Actus", icon: Newspaper },
-  { to: "/shop", label: "Magasin", icon: ShoppingBag },
-  { to: "/prime-video", label: "Cinéma", icon: Play },
-  { to: "/anime-catalog", label: "Sélection", icon: Star },
-  { to: "/anime-countdown", label: "Prochainement", icon: Play },
-  { to: "/leaderboard", label: "Podium", icon: Star },
-  { to: "/contact", label: "Nous écrire", icon: Newspaper },
+  { to: "/moments", label: "Moments Anime", icon: Film },
+  { to: "/monde", label: "Monde ree3franc", icon: Compass },
+  { to: "/actus", label: "Actus", icon: Newspaper },
+  { to: "/magasin", label: "Magasin", icon: ShoppingBag },
+  { to: "/cinema", label: "Cinéma", icon: Play },
+  { to: "/selection", label: "Sélection", icon: Star },
+  { to: "/prochainement", label: "Prochainement", icon: Play },
+  { to: "/podium", label: "Podium", icon: Star },
+  { to: "/nous-ecrire", label: "Nous écrire", icon: Newspaper },
 ];
 
 
@@ -37,7 +37,7 @@ const portalCards = [
     image: "",
     video: "",
     testId: "home-portal-card-1",
-    to: "/shop",
+    to: "/magasin",
   },
   {
     title: "Cinéma & vidéos",
@@ -46,7 +46,7 @@ const portalCards = [
     image: "",
     video: "",
     testId: "home-portal-card-2",
-    to: "/prime-video",
+    to: "/cinema",
   },
 ];
 
@@ -70,7 +70,7 @@ const shuffleArray = (list) => {
 
 const featuredNews = SEO_NEWS.slice(0, 3).map((item, index) => ({
   ...item,
-  href: item.category === "product" ? "/shop" : item.sourcePath || "/actualites",
+  href: item.category === "product" ? "/magasin" : item.sourcePath || "/actus",
   testId: `home-news-card-${index + 1}`,
 }));
 
@@ -147,7 +147,7 @@ export default function HomeTrailerShowcase() {
               image: resolveCatalogImage(item, index),
               trailerId: String(item.trailerId || "").trim(),
               genres: Array.isArray(item.genres) ? item.genres.slice(0, 3) : [],
-              href: `/anime-catalog?anime=${item.id}&trailer=${String(item.trailerId || "").trim()}&autoplay=1`,
+              href: `/selection?anime=${item.id}&trailer=${String(item.trailerId || "").trim()}&autoplay=1`,
               year: item.seasonYear || item.year || "Sélection",
             })),
         );

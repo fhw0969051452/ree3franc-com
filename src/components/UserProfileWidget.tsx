@@ -25,7 +25,7 @@ export function UserProfileWidget() {
 
   return (
     <button
-      onClick={() => navigate("/profile")}
+      onClick={() => navigate("/profil")}
       className="flex h-10 items-center justify-center gap-2 rounded-full border border-white/10 bg-black/40 px-3 text-white/80 transition-all hover:border-white/30 hover:bg-white/10 hover:text-white hover:scale-105"
       title="Mon Profil"
     >

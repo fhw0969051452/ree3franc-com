@@ -192,23 +192,23 @@ const Shop = () => {
         {
           "@type": "CollectionPage",
           name: "Magasin ree3franc",
-          url: `${origin}/shop`,
+          url: `${origin}/magasin`,
           image: shopImage,
           description: "Magasin ree3franc avec produits anime, manga et culture pop japonaise.",
           mainEntity: {
-            "@id": `${origin}/shop#item-list`,
+            "@id": `${origin}/magasin#item-list`,
           },
         },
         {
           "@type": "ItemList",
-          "@id": `${origin}/shop#item-list`,
+          "@id": `${origin}/magasin#item-list`,
           name: "Magasin ree3franc",
           numberOfItems: uniqueProducts.length,
           itemListElement: uniqueProducts.slice(0, 200).map((p, i) => {
             const ratingValue = Number((p.rating ?? 4.7).toFixed(1));
             const reviewCount = p.reviews ?? Math.max(12, Math.round((p.sold ?? 100) / 4));
             const productImage = p.id.startsWith("am-") ? `${origin}/products/${p.id}.svg` : fallbackImage;
-            const productUrl = `${origin}/shop#${p.id}`;
+            const productUrl = `${origin}/magasin#${p.id}`;
             const brandName = "ree3franc";
             const mpn = `${p.id.toUpperCase()}-${String(p.category).toUpperCase()}`;
             const stockCount = p.stock ?? 25;

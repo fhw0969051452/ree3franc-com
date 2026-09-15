@@ -44,7 +44,7 @@ const reactions = [
 
 const services = [
   {
-    to: "/anime-catalog",
+    to: "/selection",
     icon: Search,
     title: "Explorer le catalogue",
     desc: "1500+ animés à découvrir",
@@ -52,7 +52,7 @@ const services = [
     cta: "Ouvrir",
   },
   {
-    to: "/anime-countdown",
+    to: "/prochainement",
     icon: Calendar,
     title: "Countdown sorties",
     desc: "Prochains épisodes & saisons",
@@ -60,7 +60,7 @@ const services = [
     cta: "Voir le planning",
   },
   {
-    to: "/actualites",
+    to: "/actus",
     icon: Flame,
     title: "Tendances",
     desc: "Moments forts du moment",
@@ -68,7 +68,7 @@ const services = [
     cta: "Lire les actus",
   },
   {
-    to: "/shop",
+    to: "/magasin",
     icon: ShoppingBag,
     title: "Shop créateur",
     desc: "Drops manga exclusifs",
@@ -493,7 +493,7 @@ export const AnimeMomentsPresentation = () => {
             {/* Primary CTAs */}
             <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
               <Link
-                to="/anime-moments"
+                to="/moments"
                 className="group relative px-7 py-4 rounded-full text-zinc-900 font-black text-base inline-flex items-center justify-center gap-3 bg-white hover:bg-zinc-100 shadow-[0_15px_40px_-10px_rgba(255,255,255,0.5)] hover:shadow-[0_20px_50px_-8px_rgba(255,255,255,0.7)] hover:scale-[1.04] active:scale-[0.97] transition-all duration-300"
                 aria-label="Lancer la lecture"
               >
@@ -502,7 +502,7 @@ export const AnimeMomentsPresentation = () => {
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
-                to="/shop"
+                to="/magasin"
                 className="group px-6 py-4 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2 bg-white text-zinc-900 hover:bg-fuchsia-100 shadow-lg hover:scale-[1.03] transition-all"
                 aria-label="Ouvrir la magasin officielle"
               >
@@ -511,7 +511,7 @@ export const AnimeMomentsPresentation = () => {
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
-                to="/anime-catalog"
+                to="/selection"
                 className="group px-6 py-4 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/15 text-white border border-white/25 backdrop-blur-md transition-all hover:scale-[1.03]"
                 aria-label="Explorer le catalogue d'animés"
               >

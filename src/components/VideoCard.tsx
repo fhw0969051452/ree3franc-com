@@ -4,7 +4,7 @@ import { HoverPreview } from "@/components/HoverPreview";
 
 export const VideoCard = ({ video }: { video: Video }) => (
   <Link
-    to="/anime-moments"
+    to="/moments"
     className="rgb-card group block rounded-2xl overflow-hidden bg-card border border-border transition-all"
   >
     <HoverPreview videoId={video.id} title={video.title} thumbnail={thumb(video.id)}>

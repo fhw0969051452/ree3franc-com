@@ -145,7 +145,7 @@ export const MangaUniverseBanner = ({ videoIds }: { videoIds?: string[] } = {}) 
 
         {/* Content overlay + CTA link */}
         <Link
-          to="/univers"
+          to="/monde"
           aria-label="Découvrir l'Monde Manga & Anime"
           className="absolute inset-0 flex flex-col md:flex-row items-center justify-between gap-4 p-6 sm:p-10 z-10 focus:outline-none focus:ring-4 focus:ring-primary/60 rounded-3xl"
         >

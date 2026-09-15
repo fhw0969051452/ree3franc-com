@@ -12,16 +12,16 @@ const LOCALES = ["fr", "en", "es", "de", "it", "pt", "ja", "zh"] as const;
 // Keep in sync with APP_ROUTES in src/App.tsx (public, indexable routes only).
 const ROUTES: Array<{ path: string; changefreq: string; priority: string }> = [
   { path: "/", changefreq: "daily", priority: "1.0" },
-  { path: "/anime-moments", changefreq: "daily", priority: "0.9" },
-  { path: "/prime-video", changefreq: "daily", priority: "0.9" },
-  { path: "/univers", changefreq: "weekly", priority: "0.9" },
-  { path: "/shop", changefreq: "weekly", priority: "0.9" },
-  { path: "/anime-catalog", changefreq: "weekly", priority: "0.8" },
-  { path: "/anime-countdown", changefreq: "weekly", priority: "0.7" },
-  { path: "/actualites", changefreq: "daily", priority: "0.8" },
-  { path: "/ai-hub", changefreq: "weekly", priority: "0.7" },
-  { path: "/leaderboard", changefreq: "weekly", priority: "0.5" },
-  { path: "/contact", changefreq: "monthly", priority: "0.5" },
+  { path: "/moments", changefreq: "daily", priority: "0.9" },
+  { path: "/cinema", changefreq: "daily", priority: "0.9" },
+  { path: "/monde", changefreq: "weekly", priority: "0.9" },
+  { path: "/magasin", changefreq: "weekly", priority: "0.9" },
+  { path: "/selection", changefreq: "weekly", priority: "0.8" },
+  { path: "/prochainement", changefreq: "weekly", priority: "0.7" },
+  { path: "/actus", changefreq: "daily", priority: "0.8" },
+  { path: "/studio-ia", changefreq: "weekly", priority: "0.7" },
+  { path: "/podium", changefreq: "weekly", priority: "0.5" },
+  { path: "/nous-ecrire", changefreq: "monthly", priority: "0.5" },
   { path: "/legals", changefreq: "yearly", priority: "0.3" },
 ];
 

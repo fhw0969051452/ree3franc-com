@@ -17,30 +17,30 @@ interface QuickSuggestion {
 
 const contextualSuggestions: Record<string, QuickSuggestion[]> = {
   default: [
-    { to: "/anime-catalog", label: "Sélection", emoji: "📺", type: "quick-link" },
-    { to: "/actualites", label: "Actus", emoji: "📰", type: "trending" },
-    { to: "/univers", label: "Monde", emoji: "🌍", type: "recommended" },
-    { to: "/leaderboard", label: "Podium", emoji: "🏆", type: "trending" },
+    { to: "/selection", label: "Sélection", emoji: "📺", type: "quick-link" },
+    { to: "/actus", label: "Actus", emoji: "📰", type: "trending" },
+    { to: "/monde", label: "Monde", emoji: "🌍", type: "recommended" },
+    { to: "/podium", label: "Podium", emoji: "🏆", type: "trending" },
   ],
-  "/anime-moments": [
-    { to: "/anime-catalog", label: "Plus d'anime", emoji: "📺", type: "context" },
-    { to: "/actualites", label: "Prochainement", emoji: "⏰", type: "context" },
-    { to: "/shop", label: "Merchandise", emoji: "🛍️", type: "recommended" },
+  "/moments": [
+    { to: "/selection", label: "Plus d'anime", emoji: "📺", type: "context" },
+    { to: "/actus", label: "Prochainement", emoji: "⏰", type: "context" },
+    { to: "/magasin", label: "Merchandise", emoji: "🛍️", type: "recommended" },
   ],
-  "/anime-catalog": [
-    { to: "/prime-video", label: "Cinéma", emoji: "🎬", type: "context" },
-    { to: "/anime-moments", label: "Moments", emoji: "✨", type: "recommended" },
-    { to: "/leaderboard", label: "Tendances", emoji: "📊", type: "trending" },
+  "/selection": [
+    { to: "/cinema", label: "Cinéma", emoji: "🎬", type: "context" },
+    { to: "/moments", label: "Moments", emoji: "✨", type: "recommended" },
+    { to: "/podium", label: "Tendances", emoji: "📊", type: "trending" },
   ],
-  "/shop": [
-    { to: "/anime-catalog", label: "Inspirations", emoji: "🎨", type: "context" },
-    { to: "/actualites", label: "Nouveautés", emoji: "🆕", type: "trending" },
+  "/magasin": [
+    { to: "/selection", label: "Inspirations", emoji: "🎨", type: "context" },
+    { to: "/actus", label: "Nouveautés", emoji: "🆕", type: "trending" },
     { to: "/", label: "Accueil", emoji: "🏠", type: "quick-link" },
   ],
-  "/actualites": [
-    { to: "/anime-catalog", label: "Sélection", emoji: "📺", type: "recommended" },
-    { to: "/univers", label: "Monde", emoji: "🎪", type: "context" },
-    { to: "/leaderboard", label: "Trending", emoji: "🔥", type: "trending" },
+  "/actus": [
+    { to: "/selection", label: "Sélection", emoji: "📺", type: "recommended" },
+    { to: "/monde", label: "Monde", emoji: "🎪", type: "context" },
+    { to: "/podium", label: "Trending", emoji: "🔥", type: "trending" },
   ],
 };
 

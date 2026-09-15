@@ -6,7 +6,7 @@ const H = {
   "Content-Type": "application/json",
 };
 const LOCALES = ["fr","en","es","de","it","pt","ja","zh"];
-const ROUTES = ["/","/shop","/anime-catalog","/anime-countdown","/decouvrir","/chaine-youtube","/prime-video","/tiktok"];
+const ROUTES = ["/","/magasin","/selection","/prochainement","/decouvrir","/chaine-youtube","/cinema","/tiktok"];
 
 function url(loc, r) {
   if (loc === "fr") return `https://ree3franc.com${r}`;

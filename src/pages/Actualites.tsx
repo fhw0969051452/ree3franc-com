@@ -410,7 +410,7 @@ function collectionJsonLd(items: NewsItem[]) {
     "@type": "CollectionPage",
     name: "Actus premium ree3franc",
     description: "Flux premium anime, manga, gaming et culture pop japonaise alimentés par de vraies sources publiques.",
-    url: `${PRIMARY_SITE}/actualites`,
+    url: `${PRIMARY_SITE}/actus`,
     hasPart: items.slice(0, 18).map((item) => ({
       "@type": "NewsArticle",
       headline: item.title,
@@ -419,7 +419,7 @@ function collectionJsonLd(items: NewsItem[]) {
       inLanguage: "fr-FR",
       image: [seoImage(item.image)],
       datePublished: item.published_at,
-      url: `${PRIMARY_SITE}/actualites/${item.slug}`,
+      url: `${PRIMARY_SITE}/actus/${item.slug}`,
       author: { "@type": "Organization", name: item.source_name || item.author || "ree3franc" },
       publisher: { "@type": "Organization", name: "ree3franc", logo: { "@type": "ImageObject", url: `${PRIMARY_SITE}/lovanet-logo-custom.png` } },
     })),
@@ -435,8 +435,8 @@ function articleJsonLd(item: NewsItem) {
     image: [seoImage(item.image)],
     datePublished: item.published_at,
     dateModified: item.published_at,
-    url: `${PRIMARY_SITE}/actualites/${item.slug}`,
-    mainEntityOfPage: `${PRIMARY_SITE}/actualites/${item.slug}`,
+    url: `${PRIMARY_SITE}/actus/${item.slug}`,
+    mainEntityOfPage: `${PRIMARY_SITE}/actus/${item.slug}`,
     author: { "@type": "Organization", name: item.source_name || item.author || "ree3franc" },
     publisher: {
       "@type": "Organization",
@@ -475,7 +475,7 @@ function NewsCard({ item, priority = false, testId }: { item: NewsItem; priority
   const cardDescription = t(stripHtml(item.description || item.excerpt || item.content).slice(0, 220));
 
   return (
-    <Link to={`/actualites/${item.slug}`} data-testid={testId} className="group block h-full break-inside-avoid">
+    <Link to={`/actus/${item.slug}`} data-testid={testId} className="group block h-full break-inside-avoid">
       <Card
         className="theme-panel-surface hover-lift h-full overflow-hidden rounded-[1.7rem] border border-[var(--theme-border-soft)] bg-transparent text-left transition-[transform,border-color,box-shadow] duration-300"
         style={{ boxShadow: `0 18px 54px -34px ${theme.glow}, var(--theme-glow-2)` }}
@@ -566,7 +566,7 @@ function NewsRail({ category, items }: { category: string; items: NewsItem[] }) 
             </p>
           </div>
           <Button asChild variant="glass" className="rounded-full border-white/20 text-white" data-testid={`news-rail-more-${category}`}>
-            <Link to={`/actualites?category=${category}`}>Explorer la section <ArrowRight className="h-4 w-4" /></Link>
+            <Link to={`/actus?category=${category}`}>Explorer la section <ArrowRight className="h-4 w-4" /></Link>
           </Button>
         </div>
       </div>
@@ -660,7 +660,7 @@ function Actualites() {
           const detailRes = await fetch(`${API}/news/${slug}`, { signal: controller.signal });
           if (detailRes.status === 404) {
             // Article retiré (source supprimée / flux régénéré) : retour à la liste au lieu d'un écran blanc
-            navigate("/actualites", { replace: true });
+            navigate("/actus", { replace: true });
             setDetail(null);
             setError("Cet article n'est plus disponible. Voici les actus les plus récentes.");
             return;
@@ -791,7 +791,7 @@ function Actualites() {
     ? stripHtml(detail.item.description || detail.item.excerpt || detail.item.content).slice(0, 180)
     : "Suivez les Actus ree3franc : nouveautés anime, manga, gaming, cinéma et culture pop japonaise.";
 
-  const canonical = detail?.item ? `${PRIMARY_SITE}/actualites/${detail.item.slug}` : `${PRIMARY_SITE}/actualites`;
+  const canonical = detail?.item ? `${PRIMARY_SITE}/actus/${detail.item.slug}` : `${PRIMARY_SITE}/actus`;
   const detailParagraphs = useMemo(() => articleParagraphs(detail?.item), [detail]);
   const topHero = home?.hero?.[0];
   const sideHero = home?.hero?.slice(1, 3) || [];
@@ -862,7 +862,7 @@ function Actualites() {
         <section className="container mx-auto space-y-8 px-4 py-10 lg:px-8" data-testid="actualites-detail-page">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Button asChild variant="glass" className="rounded-full text-white" data-testid="actualites-back-button">
-              <Link to="/actualites">Retour aux actus</Link>
+              <Link to="/actus">Retour aux actus</Link>
             </Button>
             <Button type="button" variant="outline" className="rounded-full text-white" onClick={handleSync} data-testid="actualites-detail-sync-button">
               <RefreshCcw className={`h-4 w-4 ${syncing ? "animate-spin" : ""}`} /> Mettre à jour les flux
@@ -942,7 +942,7 @@ function Actualites() {
                   </a>
                 </Button>
                 <Button asChild variant="glass" className="rounded-full text-white" data-testid="actualites-detail-back-link">
-                  <Link to="/actualites">Retour aux actus</Link>
+                  <Link to="/actus">Retour aux actus</Link>
                 </Button>
               </div>
             </article>
@@ -969,7 +969,7 @@ function Actualites() {
                     <p className="text-[11px] uppercase tracking-[0.32em] text-white/50">Liés à ce flux</p>
                     <div className="space-y-3">
                       {detail.related.slice(0, 5).map((related) => (
-                        <Link key={related.slug} to={`/actualites/${related.slug}`} className="theme-subpanel block rounded-[1.2rem] border-none bg-transparent p-4 hover-lift" data-testid={`actualites-detail-related-link-${related.slug}`}>
+                        <Link key={related.slug} to={`/actus/${related.slug}`} className="theme-subpanel block rounded-[1.2rem] border-none bg-transparent p-4 hover-lift" data-testid={`actualites-detail-related-link-${related.slug}`}>
                           <p className="text-[11px] uppercase tracking-[0.22em] text-white/48">{related.source_group || related.source_name}</p>
                           <p className="mt-2 line-clamp-2 text-sm font-semibold text-white/88">{related.title}</p>
                         </Link>
@@ -1111,7 +1111,7 @@ function Actualites() {
                 {[...home.latest.slice(0, 8), ...home.latest.slice(0, 8)].map((item, index) => (
                   <Link
                     key={`${item.slug}-${index}`}
-                    to={`/actualites/${item.slug}`}
+                    to={`/actus/${item.slug}`}
                     className="inline-flex min-h-[42px] items-center gap-3 rounded-full border border-white/10 bg-[rgba(255,255,255,0.04)] px-4 text-sm text-white/74 backdrop-blur-xl transition-colors hover:text-white"
                     data-testid={`actualites-live-chip-${item.slug}-${index}`}
                   >
@@ -1235,7 +1235,7 @@ function Actualites() {
                     </div>
                     <div className="space-y-3">
                       {home.calendar.slice(0, 4).map((item) => (
-                        <Link key={item.slug} to={`/actualites/${item.slug}`} className="theme-subpanel block rounded-[1.3rem] border-none bg-transparent p-4 hover-lift" data-testid={`actualites-calendar-item-${item.slug}`}>
+                        <Link key={item.slug} to={`/actus/${item.slug}`} className="theme-subpanel block rounded-[1.3rem] border-none bg-transparent p-4 hover-lift" data-testid={`actualites-calendar-item-${item.slug}`}>
                           <p className="text-[11px] uppercase tracking-[0.26em] text-white/50">{item.anime_ref?.nextEpisode ? `Épisode ${item.anime_ref.nextEpisode}` : item.source_group}</p>
                           <p className="mt-2 text-sm font-semibold text-white/90">{item.title}</p>
                           <p className="mt-2 text-xs text-white/64">{item.anime_ref?.nextAiringAt ? formatDate(item.anime_ref.nextAiringAt) : formatDate(item.published_at)}</p>
@@ -1259,7 +1259,7 @@ function Actualites() {
                 </div>
                 <div className="space-y-3">
                   {home.trending.slice(0, 6).map((item, index) => (
-                    <Link key={item.slug} to={`/actualites/${item.slug}`} className="theme-subpanel flex items-start gap-3 rounded-[1.3rem] border-none bg-transparent p-4 hover-lift" data-testid={`actualites-trending-item-${item.slug}`}>
+                    <Link key={item.slug} to={`/actus/${item.slug}`} className="theme-subpanel flex items-start gap-3 rounded-[1.3rem] border-none bg-transparent p-4 hover-lift" data-testid={`actualites-trending-item-${item.slug}`}>
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] font-display text-sm font-black text-white/86">{index + 1}</div>
                       <div>
                         <p className="line-clamp-2 text-sm font-semibold text-white/88">{item.title}</p>

@@ -21,42 +21,42 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     keywords: ["catalogue", "anime catalog", "carrousel 3d", "trailer", "trailers", "series", "films", "filtre", "filtres"],
     answer:
       "La Sélection regroupe les animes avec un carrousel 3D, des filtres par genre/année/statut, un lecteur multi-langues (VO, VF, VOSTFR) et le scroll infini. Astuce : tu peux changer la couleur des cartes via la bulle Palette dans la barre de rattachement à gauche.",
-    link: { label: "Ouvrir la Sélection", to: "/anime-catalog" },
+    link: { label: "Ouvrir la Sélection", to: "/selection" },
   },
   {
     id: "selection",
     keywords: ["selection", "sélection", "catalogue", "animes", "fiches", "series", "séries"],
     answer:
       "La page Sélection regroupe plus de 1500 animés avec fiches, trailers, synopsis et notes. Utilise la recherche et les filtres pour trouver une série.",
-    link: { label: "Ouvrir Sélection", to: "/anime-catalog" },
+    link: { label: "Ouvrir Sélection", to: "/selection" },
   },
   {
     id: "moments",
     keywords: ["moments", "moments anime", "trailers", "extraits"],
     answer:
       "Moments Anime rassemble les trailers et extraits marquants, avec lecture en plein écran.",
-    link: { label: "Ouvrir Moments Anime", to: "/anime-moments" },
+    link: { label: "Ouvrir Moments Anime", to: "/moments" },
   },
   {
     id: "prime",
     keywords: ["prime", "prime video", "amazon", "streaming", "vod"],
     answer:
       "Cinéma présente le catalogue de trailers et fiches avec lecteur multi-doublage (VO / VF / VOSTFR) et sous-titres.",
-    link: { label: "Ouvrir Cinéma", to: "/prime-video" },
+    link: { label: "Ouvrir Cinéma", to: "/cinema" },
   },
   {
     id: "shop",
     keywords: ["magasin", "boutique", "shop", "acheter", "poster", "collector", "produit", "produits", "panier", "commande", "livraison", "prix"],
     answer:
       "La Magasin propose posters, éditions collector, textiles et goodies. Ajoute au panier depuis une fiche produit : le panier s'ouvre dans un panneau transparent. Tu peux aussi ouvrir l'accès rapide Magasin depuis la barre de bulles à gauche.",
-    link: { label: "Voir la magasin", to: "/shop" },
+    link: { label: "Voir la magasin", to: "/magasin" },
   },
   {
     id: "commande",
     keywords: ["suivi", "suivre ma commande", "tracking", "colis", "expedition", "livree"],
     answer:
       "Le suivi de commande est disponible depuis ton profil : entre ton numéro de commande pour voir la timeline animée (préparation, expédition, livraison).",
-    link: { label: "Mon profil", to: "/profile" },
+    link: { label: "Mon profil", to: "/profil" },
   },
   {
     id: "compte",
@@ -70,28 +70,28 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     keywords: ["actualite", "actus", "news", "article", "articles", "traduction", "langue", "langues"],
     answer:
       "La page Actus agrège les flux d'infos anime/manga. Une barre de langues permet de traduire un article à la volée en 8 langues.",
-    link: { label: "Lire les actus", to: "/actualites" },
+    link: { label: "Lire les actus", to: "/actus" },
   },
   {
     id: "aihub",
     keywords: ["ai", "ai hub", "ia", "intelligence", "hub"],
     answer:
       "L'Studio IA réunit les outils et expériences IA de ree3franc, avec sa bannière vidéo immersive.",
-    link: { label: "Ouvrir l'Studio IA", to: "/ai-hub" },
+    link: { label: "Ouvrir l'Studio IA", to: "/studio-ia" },
   },
   {
     id: "leaderboard",
     keywords: ["podium", "leaderboard", "score", "points", "jeu", "jeux", "snake", "quiz", "memory"],
     answer:
       "Les mini-jeux (Snake, Memory, Quiz) rapportent des points et le podium global se consulte sur la page Podium.",
-    link: { label: "Voir le podium", to: "/leaderboard" },
+    link: { label: "Voir le podium", to: "/podium" },
   },
   {
     id: "countdown",
     keywords: ["countdown", "sortie", "sorties", "a venir", "prochain episode", "calendrier"],
     answer:
       "La page Anime Countdown affiche les prochaines sorties avec un compte à rebours en temps réel.",
-    link: { label: "Voir les sorties", to: "/anime-countdown" },
+    link: { label: "Voir les sorties", to: "/prochainement" },
   },
   {
     id: "theme",
@@ -134,7 +134,7 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     keywords: ["contact", "aide", "support", "probleme", "bug", "partenariat", "email"],
     answer:
       "Pour une demande, un bug ou un partenariat, passe par la page Contact : on répond par e-mail.",
-    link: { label: "Nous contacter", to: "/contact" },
+    link: { label: "Nous contacter", to: "/nous-ecrire" },
   },
   {
     id: "legal",

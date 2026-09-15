@@ -6,52 +6,52 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/anime-moments</loc>
+    <loc>https://ree3franc.com/moments</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/prime-video</loc>
+    <loc>https://ree3franc.com/cinema</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/anime-countdown</loc>
+    <loc>https://ree3franc.com/prochainement</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/anime-catalog</loc>
+    <loc>https://ree3franc.com/selection</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/ai-hub</loc>
+    <loc>https://ree3franc.com/studio-ia</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/univers</loc>
+    <loc>https://ree3franc.com/monde</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/actualites</loc>
+    <loc>https://ree3franc.com/actus</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/shop</loc>
+    <loc>https://ree3franc.com/magasin</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/contact</loc>
+    <loc>https://ree3franc.com/nous-ecrire</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/leaderboard</loc>
+    <loc>https://ree3franc.com/podium</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
