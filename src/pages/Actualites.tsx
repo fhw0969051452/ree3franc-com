@@ -785,11 +785,11 @@ function Actualites() {
 
   const pageTitle = detail?.item
     ? `${detail.item.title} | Actus ree3franc`
-    : "Actus anime, manga et gaming | ree3franc";
+    : "Actus nouveautés | ree3franc";
 
   const pageDescription = detail?.item
     ? stripHtml(detail.item.description || detail.item.excerpt || detail.item.content).slice(0, 180)
-    : "Suivez les Actus ree3franc : nouveautés anime, manga, gaming, cinéma et culture pop japonaise.";
+    : "Toute l'actualité et les nouveautés ree3franc.";
 
   const canonical = detail?.item ? `${PRIMARY_SITE}/actus/${detail.item.slug}` : `${PRIMARY_SITE}/actus`;
   const detailParagraphs = useMemo(() => articleParagraphs(detail?.item), [detail]);

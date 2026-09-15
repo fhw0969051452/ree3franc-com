@@ -5,9 +5,9 @@ import { getSiteOrigin } from "@/lib/siteOrigin";
 
 const Legals = () => {
   useEffect(() => {
-    document.title = "Mentions légales — ree3franc";
+    document.title = "Informations légales | ree3franc";
     const desc =
-      "Mentions légales de ree3franc : éditeur, hébergement, propriété intellectuelle, données personnelles et contact.";
+      "Informations légales et politique de confidentialité dédiées à ree3franc.";
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) {
       meta = document.createElement("meta");
