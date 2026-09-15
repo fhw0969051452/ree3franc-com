@@ -43,6 +43,7 @@ import {
   X,
 } from "lucide-react";
 import { idbGet, idbSet, normalizeTitle } from "@/lib/animeCache";
+import { mergeCatalogStore, readCatalogStore } from "@/lib/catalogStore";
 import { warmVideoAvailability, getVideoStatusSync, setVideoStatus } from "@/lib/videoAvailability";
 import { useFrenchTranslation } from "@/hooks/useFrenchTranslation";
 import { useAuth } from "@/contexts/AuthContext";
