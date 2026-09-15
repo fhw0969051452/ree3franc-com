@@ -899,7 +899,7 @@ function Actualites() {
                 </p>
                 <div className="flex flex-wrap gap-3 text-sm text-white/64">
                   <span className="theme-glass-chip rounded-full px-4 py-2" data-testid="actualites-detail-date">{formatDate(item.published_at)}</span>
-                  <span className="theme-glass-chip rounded-full px-4 py-2" data-testid="actualites-detail-source">{item.source_name || item.source_group || "Source premium"}</span>
+                  
                   <span className="theme-glass-chip rounded-full px-4 py-2" data-testid="actualites-detail-relative">{relativeTime(item.published_at)}</span>
                 </div>
                 <div className="flex gap-2 flex-wrap">
