@@ -5544,6 +5544,45 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   -webkit-text-fill-color: initial;
 }
 
+/* Les boutons dont le libellé est un nœud texte (langues, compteurs, petits
+   filtres) gardent leur fond verre et utilisent le cycle lumineux RGB. */
+.site-rgb-controls :where(
+  .site-rgb-control,
+  button[class*="bg-primary"],
+  button[class*="bg-secondary"],
+  button[class*="bg-accent"],
+  button[class*="bg-sky"],
+  button[class*="bg-blue"],
+  button[class*="bg-cyan"],
+  button[class*="bg-amber"],
+  button[class*="bg-purple"],
+  button[class*="bg-fuchsia"],
+  button[class*="bg-pink"],
+  button[class*="bg-emerald"],
+  button[class*="bg-green"],
+  [role="button"][class*="bg-"],
+  a[class*="rounded-full"][class*="bg-"],
+  span[class*="rounded-full"][class*="bg-"]
+):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) {
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.035)) !important;
+  background-size: auto !important;
+  background-clip: padding-box !important;
+  -webkit-background-clip: padding-box !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: rgba(255,255,255,0.96) !important;
+  animation: neon-rgb-cycle 6s ease-in-out infinite;
+}
+
+.site-rgb-controls :where(
+  .site-rgb-control,
+  button[class*="bg-"],
+  [role="button"][class*="bg-"],
+  a[class*="rounded-full"][class*="bg-"],
+  span[class*="rounded-full"][class*="bg-"]
+):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) :where(span, strong, em) {
+  font-family: var(--font-display) !important;
+}
+
 .site-rgb-controls :where(
   .site-rgb-control,
   button[class*="bg-"],
