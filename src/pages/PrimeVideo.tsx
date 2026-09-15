@@ -674,7 +674,7 @@ const PrimeVideo = () => {
               <button
                 type="button"
                 onPointerDown={startFloatingDrag}
-                className="flex-1 cursor-grab rounded-full border border-white/15 bg-black/70 px-3 py-1 text-left text-[11px] uppercase tracking-widest text-white/70 backdrop-blur-md active:cursor-grabbing"
+                className="flex-1 cursor-grab touch-none select-none rounded-full border border-white/15 bg-black/70 px-3 py-2 text-left text-[11px] uppercase tracking-widest text-white/70 backdrop-blur-md active:cursor-grabbing"
                 data-testid="prime-floating-player-drag"
               >
                 Déplacer le lecteur
