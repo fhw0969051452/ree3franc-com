@@ -1127,10 +1127,10 @@ export default function AnimeCatalog() {
     };
   }, []);
 
-  const seoTitle = selectedSeoMedia ? `${mediaTitle(selectedSeoMedia)} · Lecteur Sélection anime ree3franc` : "Sélection Anime ree3franc";
+  const seoTitle = selectedSeoMedia ? `${mediaTitle(selectedSeoMedia)} | Sélection ree3franc` : "Sélection anime : séries et films | ree3franc";
   const seoDescription = selectedSeoMedia
     ? mediaDescription(selectedSeoMedia)
-    : "Sélection anime/manga ree3franc avec lecteur géant, lecture auto, favoris persistants et fiches vidéo indexables.";
+    : "Parcourez la Sélection ree3franc : fiches, bandes-annonces et recherche de séries et films anime à découvrir.";
   const seoCanonical = selectedSeoMedia ? `${PRIMARY_SITE}/anime-catalog?anime=${selectedSeoMedia.id}` : `${PRIMARY_SITE}/anime-catalog`;
 
   return (

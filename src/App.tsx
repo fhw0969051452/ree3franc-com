@@ -71,6 +71,7 @@ const APP_ROUTES: Array<{ path: string; element: JSX.Element }> = [
   { path: "/anime-catalog", element: <AnimeCatalog /> },
   { path: "/actualites", element: <Actualites /> },
   { path: "/actualites/:slug", element: <Actualites /> },
+  { path: "/ai-hub", element: <AiHub /> },
   { path: "/univers", element: <Discover /> },
   { path: "/hub/train-station", element: <HubTrainStationStandalone /> },
   { path: "/hub/ferry", element: <HubFerryStandalone /> },
@@ -182,7 +183,6 @@ const AppShell = () => {
               <Route path="/admin/sync" element={<motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} transition={{ duration: 0.3 }} className="w-full h-full"><SyncDashboard /></motion.div>} />
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
               <Route path="/login" element={<motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} transition={{ duration: 0.3 }} className="w-full h-full"><Login /></motion.div>} />
-              <Route path="/ai-hub" element={<motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} transition={{ duration: 0.3 }} className="w-full h-full"><AiHub /></motion.div>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </AnimatePresence>

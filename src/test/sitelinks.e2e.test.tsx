@@ -14,9 +14,9 @@ const InternalSitelinks: Array<[RegExp, string]> = [
   [/^Prochainement$/i, "/anime-countdown"],
   [/^Sélection$/i, "/anime-catalog"],
   [/^Studio IA$/i, "/ai-hub"],
-  [/^News$/i, "/actualites"],
+  [/^Actus$/i, "/actualites"],
   [/^Magasin$/i, "/shop"],
-  [/^Contact$/i, "/contact"],
+  [/^Nous écrire$/i, "/contact"],
   [/^Podium$/i, "/leaderboard"],
 ];
 
