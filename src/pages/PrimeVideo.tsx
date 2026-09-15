@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useRef } from "react";
+import { createPortal } from "react-dom";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { PageShell } from "@/components/PageShell";
 import { CalendarRange, Clapperboard, ExternalLink, Heart, Play, PlayCircle, Search, Info, SkipForward, Sparkles, Volume2, VolumeX, Maximize, PictureInPicture2, Pause, Star, Globe, Loader2, Captions } from "lucide-react";
@@ -666,6 +667,9 @@ const PrimeVideo = () => {
             </div>
           </div>
 
+          {(() => {
+            const primePlayerBlock = (
+            <>
           {floatingPlayer && (
             <div
               className="fixed z-[81] flex items-center gap-2"
@@ -824,6 +828,10 @@ const PrimeVideo = () => {
               )}
             </div>
           </div>
+            </>
+            );
+            return floatingPlayer ? createPortal(primePlayerBlock, document.body) : primePlayerBlock;
+          })()}
 
           <div className="mt-4 max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <Button type="button" variant="glass" className={cn("rounded-full text-sm", autoplayNext ? "border-sky-500/60 text-sky-300" : "")} onClick={() => setAutoplayNext((value) => !value)} data-testid="prime-autoplay-toggle-button">
