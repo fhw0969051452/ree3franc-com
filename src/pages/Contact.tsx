@@ -50,7 +50,7 @@ const Contact = () => {
                 toast({ title: "Message envoyé", description: "ree3franc te répond rapidement." });
                 (e.target as HTMLFormElement).reset();
               }}
-              className="tilt-card space-y-4 p-6 rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 shadow-[0_24px_80px_-28px_rgba(0,0,0,0.75)]"
+              className="contact-form-exclude tilt-card space-y-4 p-6 rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 shadow-[0_24px_80px_-28px_rgba(0,0,0,0.75)]"
               data-testid="contact-form"
             >
               <div className="space-y-2">
