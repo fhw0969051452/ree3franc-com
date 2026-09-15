@@ -17,7 +17,7 @@ const trendingTopics: TrendingTopic[] = [
   { id: "upcoming", label: "Prochainement", emoji: "⏰", to: "/anime-countdown", trend: "featured" },
   { id: "trending", label: "Tendances", emoji: "🔥", to: "/leaderboard", trend: "hot" },
   { id: "exclusive", label: "Exclu Premium", emoji: "👑", to: "/prime-video", trend: "new" },
-  { id: "manga", label: "Nouvelles Séries", emoji: "📖", to: "/chaine-youtube/manga", trend: "new" },
+  { id: "manga", label: "Nouvelles Séries", emoji: "📖", to: "/univers", trend: "new" },
 ];
 
 const contextualChips: Record<string, TrendingTopic[]> = {
