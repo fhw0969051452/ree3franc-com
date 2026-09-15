@@ -17,6 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useCardTranslator } from "@/hooks/useCardTranslator";
 import { useAuth } from "@/contexts/AuthContext";
+import { API_HEADERS } from "@/lib/apiBase";
 
 
 type PrimeSource = {
@@ -359,7 +360,7 @@ const PrimeVideo = () => {
     if (!selectedPrimeId || !selectedPrime) return;
     
     // Fetch multilingual trailers
-    fetch(`${API}/prime/multilingual-trailers?q=${encodeURIComponent(selectedPrime.title)}`)
+    fetch(`${API}/prime/multilingual-trailers?q=${encodeURIComponent(selectedPrime.title)}`, { headers: API_HEADERS })
       .then(res => res.json())
       .then(data => {
         if (data.results) {

@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo, useCallback } from "react";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
-import { API_BASE as API } from "@/lib/apiBase";
+import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
 import { Palette, ChevronDown, Sparkles, Award, Zap, Heart, Play, Loader2, X, Languages } from "lucide-react";
 import { motion } from "framer-motion";
 import NeonFooterBar from "@/components/NeonFooterBar";
@@ -165,7 +165,9 @@ export default function AnimeCountdown() {
   const fetchFavoriteVersions = useCallback(async (item: Media) => {
     setVersionPanelState({ loading: true, availableVersions: {}, selectedVersion: "vo", error: "" });
     try {
-      const response = await fetch(`${API}/prime/multilingual-trailers?q=${encodeURIComponent(item.title.english || item.title.romaji || "")}`);
+      const response = await fetch(`${API}/prime/multilingual-trailers?q=${encodeURIComponent(item.title.english || item.title.romaji || "")}`, {
+        headers: API_HEADERS,
+      });
       const data = await response.json();
       const versions = Object.entries(data?.results || {}).reduce((acc, [code, values]) => {
         if (Array.isArray(values) && values.length > 0) {
