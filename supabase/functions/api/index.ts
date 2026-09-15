@@ -846,9 +846,9 @@ const PRIME_PROVIDERS: Record<string, { name: string; logo: string; native?: boo
 };
 
 const ANILIST_QUERY = `
-query ($page: Int) {
+query ($page: Int, $sort: [MediaSort]) {
   Page(page: $page, perPage: 50) {
-    media(type: ANIME, sort: POPULARITY_DESC, isAdult: false) {
+    media(type: ANIME, sort: $sort, isAdult: false) {
       id
       title { romaji english }
       coverImage { large color }
@@ -867,18 +867,18 @@ query ($page: Int) {
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function anilistPage(page: number, attempt = 0): Promise<any[]> {
+async function anilistPage(page: number, sort: string[] = ["POPULARITY_DESC"], attempt = 0): Promise<any[]> {
   try {
     const res = await fetch("https://graphql.anilist.co", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ query: ANILIST_QUERY, variables: { page } }),
+      body: JSON.stringify({ query: ANILIST_QUERY, variables: { page, sort } }),
     });
     if (res.status === 429 || res.status >= 500) {
       if (attempt >= 4) return [];
       const retryAfter = Number(res.headers.get("retry-after") || 0);
       await sleep(retryAfter > 0 ? retryAfter * 1000 : 1500 * (attempt + 1));
-      return await anilistPage(page, attempt + 1);
+      return await anilistPage(page, sort, attempt + 1);
     }
     if (!res.ok) return [];
     const data = await res.json();
@@ -886,7 +886,7 @@ async function anilistPage(page: number, attempt = 0): Promise<any[]> {
   } catch {
     if (attempt >= 3) return [];
     await sleep(1000 * (attempt + 1));
-    return await anilistPage(page, attempt + 1);
+    return await anilistPage(page, sort, attempt + 1);
   }
 }
 
@@ -934,19 +934,32 @@ function mapPrimeMedia(media: any) {
 const PRIME_CACHE_KEY = "prime_catalog";
 const PRIME_TTL_MS = 12 * 60 * 60_000;
 
+// Plusieurs axes de tri pour couvrir à la fois les nouveautés, les tendances,
+// les classiques anciens et les titres populaires.
+const PRIME_SORT_PLAN: { sort: string[]; pages: number }[] = [
+  { sort: ["POPULARITY_DESC"], pages: 56 },
+  { sort: ["START_DATE_DESC"], pages: 24 },
+  { sort: ["TRENDING_DESC"], pages: 12 },
+  { sort: ["SCORE_DESC"], pages: 20 },
+];
+
 async function buildPrimeCatalog() {
-  const pages = Array.from({ length: 56 }, (_, index) => index + 1);
-  const items: any[] = [];
+  const byId = new Map<number, any>();
   const chunkSize = 3;
-  for (let index = 0; index < pages.length; index += chunkSize) {
-    const batch = await Promise.all(pages.slice(index, index + chunkSize).map((page) => anilistPage(page)));
-    for (const media of batch.flat()) {
-      const mapped = mapPrimeMedia(media);
-      if (mapped?.title) items.push(mapped);
+  for (const plan of PRIME_SORT_PLAN) {
+    const pages = Array.from({ length: plan.pages }, (_, index) => index + 1);
+    for (let index = 0; index < pages.length; index += chunkSize) {
+      const batch = await Promise.all(
+        pages.slice(index, index + chunkSize).map((page) => anilistPage(page, plan.sort)),
+      );
+      for (const media of batch.flat()) {
+        const mapped = mapPrimeMedia(media);
+        if (mapped?.title && !byId.has(mapped.id)) byId.set(mapped.id, mapped);
+      }
+      await sleep(700);
     }
-    await sleep(700);
   }
-  return items;
+  return Array.from(byId.values());
 }
 
 async function loadPrimeCatalog(force = false) {

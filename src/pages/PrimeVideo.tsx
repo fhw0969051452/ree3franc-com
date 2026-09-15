@@ -18,6 +18,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useCardTranslator } from "@/hooks/useCardTranslator";
 import { useAuth } from "@/contexts/AuthContext";
 import { API_HEADERS } from "@/lib/apiBase";
+import { mergeCatalogStore, readCatalogStore } from "@/lib/catalogStore";
 
 
 type PrimeSource = {
@@ -268,18 +269,31 @@ const PrimeVideo = () => {
   }, [recentPrimeIds]);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(PRIME_CACHE);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length) {
-          setPrimeAnime(parsed);
+    // Hydratation : magasin local persistant d'abord, puis cache rapide.
+    (async () => {
+      try {
+        const stored = await readCatalogStore<PrimeAnime>("cinema.master");
+        if (stored.length) {
+          setPrimeAnime(stored as PrimeAnime[]);
           setPrimeLoading(false);
+          return;
         }
+      } catch {
+        // ignore local store failures
       }
-    } catch {
-      // ignore cache hydration failures
-    }
+      try {
+        const raw = localStorage.getItem(PRIME_CACHE);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) {
+            setPrimeAnime(parsed);
+            setPrimeLoading(false);
+          }
+        }
+      } catch {
+        // ignore cache hydration failures
+      }
+    })();
 
     const fetchPrime = async () => {
       try {
@@ -290,7 +304,18 @@ const PrimeVideo = () => {
         const json = await response.json().catch(() => null);
         const snapshot = Array.isArray(json?.items) ? json.items : [];
         if (snapshot.length) {
-          setPrimeAnime(snapshot);
+          // Fusion avec les titres déjà importés : les nouveautés passent en tête.
+          try {
+            const { all, fresh } = await mergeCatalogStore<PrimeAnime>(
+              "cinema.master",
+              snapshot as PrimeAnime[],
+              (item) => item.title,
+            );
+            setPrimeAnime(all as PrimeAnime[]);
+            if (fresh.length) console.info(`Cinéma : ${fresh.length} nouveaux titres importés`);
+          } catch {
+            setPrimeAnime(snapshot);
+          }
           try {
             localStorage.setItem(PRIME_CACHE, JSON.stringify(snapshot.slice(0, 2000)));
           } catch {
