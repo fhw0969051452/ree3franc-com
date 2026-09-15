@@ -73,9 +73,10 @@ function breadcrumbFor(route: string, canonical: string) {
 
 export function LocalizedHead() {
   const location = useLocation();
-  const navLang = typeof navigator !== "undefined" ? navigator.language : undefined;
   const pathLocale = localeFromPathname(location.pathname);
-  const locale = pathLocale ?? detectLocale(location.search, navLang);
+  // Localized URLs are authoritative. Unprefixed URLs always remain French,
+  // regardless of the visitor's browser language.
+  const locale = pathLocale ?? detectLocale(location.search, undefined);
   const route = normalizeRoute(location.pathname);
   const seoParams = new URLSearchParams(location.search);
   const isShopPage = location.pathname.includes("/shop");
