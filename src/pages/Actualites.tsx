@@ -980,7 +980,7 @@ function Actualites() {
                     <div className="space-y-3">
                       {detail.related.slice(0, 5).map((related) => (
                         <Link key={related.slug} to={`/actus/${related.slug}`} className="theme-subpanel block rounded-[1.2rem] border-none bg-transparent p-4 hover-lift" data-testid={`actualites-detail-related-link-${related.slug}`}>
-                          <p className="text-[11px] uppercase tracking-[0.22em] text-white/48">{related.source_group || related.source_name}</p>
+                          <p className="text-[11px] uppercase tracking-[0.22em] text-white/48">{relativeTime(related.published_at)}</p>
                           <p className="mt-2 line-clamp-2 text-sm font-semibold text-white/88">{related.title}</p>
                         </Link>
                       ))}
