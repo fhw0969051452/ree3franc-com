@@ -880,6 +880,47 @@ export default function AnimeCatalog() {
     }
   };
 
+  /** Clic sur une carte du carrousel : charge le bon trailer et ouvre le lecteur flottant au-dessus de la carte. */
+  const openFloatingFromCard = (media: Media) => {
+    setPlayerMode("video");
+    setIsPlaying(true);
+    void activatePlayer(media, { unlockSound: true });
+    const w = Math.min(560, window.innerWidth - 24);
+    const h = w * 0.68;
+    let x = Math.max(12, (window.innerWidth - w) / 2);
+    let y = Math.max(12, (window.innerHeight - h) / 2);
+    const card = document.querySelector(`[data-testid="coverflow-card-${media.id}"]`) as HTMLElement | null;
+    if (card) {
+      const r = card.getBoundingClientRect();
+      x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
+      y = Math.min(Math.max(12, r.top - h - 16), window.innerHeight - h - 12);
+    }
+    setFloatingPlayer({ x, y, w });
+  };
+
+  const startFloatingDrag = (event: React.PointerEvent) => {
+    if (!floatingPlayer) return;
+    event.preventDefault();
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const origin = floatingPlayer;
+    const move = (ev: PointerEvent) => {
+      setFloatingPlayer({
+        ...origin,
+        x: Math.min(Math.max(0, origin.x + ev.clientX - startX), Math.max(0, window.innerWidth - origin.w)),
+        y: Math.max(0, origin.y + ev.clientY - startY),
+      });
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  };
+
+
+
   // toggleFavorite is now defined at line 137 using authToggleFavorite from useAuth context
   // Removed duplicate declaration to fix compilation error
 
