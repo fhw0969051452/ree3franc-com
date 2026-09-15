@@ -91,5 +91,6 @@ const LegacyNeonFooterBar = ({ inline = false, height = 28, className = "" }: Ne
     </div>
   );
 };
+void LegacyNeonFooterBar;
 
 export default NeonFooterBar;
