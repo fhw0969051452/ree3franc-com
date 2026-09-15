@@ -81,19 +81,29 @@ const APP_ROUTES: Array<{ path: string; element: JSX.Element }> = [
 const REDIRECTS: Array<{ from: string; to: string }> = [
   { from: "/home", to: "/moments" },
   { from: "/accueil", to: "/moments" },
+  { from: "/anime-moments", to: "/moments" },
   { from: "/decouvrir", to: "/monde" },
   { from: "/discover", to: "/monde" },
+  { from: "/univers", to: "/monde" },
   { from: "/prime", to: "/cinema" },
   { from: "/amazon-prime", to: "/cinema" },
-
-  { from: "/podium", to: "/podium" },
+  { from: "/prime-video", to: "/cinema" },
+  { from: "/leaderboard", to: "/podium" },
   { from: "/boutique", to: "/magasin" },
+  { from: "/shop", to: "/magasin" },
   { from: "/catalogue", to: "/selection" },
   { from: "/anime", to: "/selection" },
+  { from: "/anime-catalog", to: "/selection" },
   { from: "/a-venir", to: "/prochainement" },
   { from: "/countdown", to: "/prochainement" },
+  { from: "/anime-countdown", to: "/prochainement" },
+  { from: "/ai-hub", to: "/studio-ia" },
+  { from: "/actualites", to: "/actus" },
+  { from: "/contact", to: "/nous-ecrire" },
+  { from: "/profile", to: "/profil" },
   { from: "/admin", to: "/admin/sync" },
 ];
+
 
 const AppShell = () => {
   usePushNotifications();
