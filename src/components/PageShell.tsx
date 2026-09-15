@@ -9,7 +9,7 @@ export const PageShell = ({ children, className = "" }: { children: ReactNode; c
     <PremiumBorders />
     <Navbar />
     <div className="theme-shell min-h-screen flex flex-col relative z-0" style={{ background: "transparent" }} data-testid="page-shell">
-      <main className={`theme-main-content flex-1 ${className}`}>{children}</main>
+      <main className={`theme-main-content site-rgb-controls flex-1 ${className}`}>{children}</main>
       <Footer />
       <ThemeDecorOverlay />
     </div>
