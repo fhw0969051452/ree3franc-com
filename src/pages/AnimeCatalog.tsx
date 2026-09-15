@@ -882,6 +882,7 @@ export default function AnimeCatalog() {
 
   /** Clic sur une carte du carrousel : charge le bon trailer et ouvre le lecteur flottant au-dessus de la carte. */
   const openFloatingFromCard = (media: Media) => {
+    console.log("[cf] openFloating", media?.id);
     setPlayerMode("video");
     setIsPlaying(true);
     void activatePlayer(media, { unlockSound: true });
