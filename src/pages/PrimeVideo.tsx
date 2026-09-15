@@ -1072,13 +1072,10 @@ const PrimeVideo = () => {
 
         {filteredPrime.length > 0 && (
           <div className="mb-12" data-testid="prime-carousel-3d">
-            <Carousel3DSection
-              items={filteredPrime.slice(0, 20)}
+            <PosterCoverflow
+              items={filteredPrime}
               activeId={selectedPrimeId}
-              onSelect={(anime) => {
-                setSelectedPrimeId(anime.id);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
+              onSelect={(anime: any) => openFloatingFromCard(anime)}
             />
           </div>
         )}
