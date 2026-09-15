@@ -2,9 +2,49 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>ree3franc — Actus anime, manga, cinéma et gaming</title>
   <id>https://ree3franc.com/actus</id>
-  <updated>2026-09-15T08:47:01.842Z</updated>
+  <updated>2026-09-15T09:06:18.484Z</updated>
   <link href="https://ree3franc.com/atom.xml" rel="self" />
   <link href="https://ree3franc.com/actus" />
+  <entry>
+    <title>Julius Faces Reid Again in Re:ZERO Season 4 Episode 17 Preview</title>
+    <id>https://ree3franc.com/actus/anime-corner-julius-faces-reid-again-in-re-zero-season-4-episode-17-preview</id>
+    <updated>2026-09-15T08:59:57.000Z</updated>
+    <published>2026-09-15T08:59:57.000Z</published>
+    <link href="https://ree3franc.com/actus/anime-corner-julius-faces-reid-again-in-re-zero-season-4-episode-17-preview" />
+    <summary>Re:ZERO Season 4 has revealed the Episode 17 (Episode 83 overall) preview ahead of its September 16, 2026 premiere.</summary>
+  </entry>
+  <entry>
+    <title>Liam McIntyre, aka Wolverine, n'est pas touché plus que ça par les retours négatifs des joueurs sur le jeu</title>
+    <id>https://ree3franc.com/actus/ign-fr-liam-mcintyre-aka-wolverine-n-est-pas-touche-plus-que-ca-par-les-retours-negatifs-des-joue</id>
+    <updated>2026-09-15T08:39:05.000Z</updated>
+    <published>2026-09-15T08:39:05.000Z</published>
+    <link href="https://ree3franc.com/actus/ign-fr-liam-mcintyre-aka-wolverine-n-est-pas-touche-plus-que-ca-par-les-retours-negatifs-des-joue" />
+    <summary>&quot;J'espère juste que tout le monde passera un bon moment.&quot;</summary>
+  </entry>
+  <entry>
+    <title>Injustice 3 is seemingly the mysterious, unannounced fighting game that's been hosting playtests in California</title>
+    <id>https://ree3franc.com/actus/eurogamer-injustice-3-is-seemingly-the-mysterious-unannounced-fighting-game-that-s-been-hosting-play</id>
+    <updated>2026-09-15T08:35:05.000Z</updated>
+    <published>2026-09-15T08:35:05.000Z</published>
+    <link href="https://ree3franc.com/actus/eurogamer-injustice-3-is-seemingly-the-mysterious-unannounced-fighting-game-that-s-been-hosting-play" />
+    <summary>NetherRealm's next project has yet to be officially announced, but many believe it to be the third entry in the studio's superhero fighting game series Injustice. Now, there are new signs that select few outside the stud</summary>
+  </entry>
+  <entry>
+    <title>5 Near-Perfect PS2 Games Nobody Played</title>
+    <id>https://ree3franc.com/actus/polygon-5-near-perfect-ps2-games-nobody-played</id>
+    <updated>2026-09-15T08:30:14.000Z</updated>
+    <published>2026-09-15T08:30:14.000Z</published>
+    <link href="https://ree3franc.com/actus/polygon-5-near-perfect-ps2-games-nobody-played" />
+    <summary>The PlayStation 2 has thousands of games, and many of them are hidden gems that don't get the praise they deserve today.</summary>
+  </entry>
+  <entry>
+    <title>Oppo Find X10 Series : un triple capteur de 200 MP sur la version Pro Max</title>
+    <id>https://ree3franc.com/actus/ign-fr-oppo-find-x10-series-un-triple-capteur-de-200-mp-sur-la-version-pro-max</id>
+    <updated>2026-09-15T08:27:55.000Z</updated>
+    <published>2026-09-15T08:27:55.000Z</published>
+    <link href="https://ree3franc.com/actus/ign-fr-oppo-find-x10-series-un-triple-capteur-de-200-mp-sur-la-version-pro-max" />
+    <summary>Ça ne rigole plus.</summary>
+  </entry>
   <entry>
     <title>The Dangers in My Heart Manga Has Officially Ended After 8 Years of Serialization</title>
     <id>https://ree3franc.com/actus/anime-corner-the-dangers-in-my-heart-manga-has-officially-ended-after-8-years-of-serialization</id>
@@ -44,6 +84,14 @@
     <published>2026-09-15T08:00:14.000Z</published>
     <link href="https://ree3franc.com/actus/polygon-22-years-later-jason-momoa-s-overlooked-sc-fi-series-is-officially-free-on-youtube" />
     <summary>For a spinoff of a spinoff, Stargate Atlantis is a surprisingly easy watch</summary>
+  </entry>
+  <entry>
+    <title>Yuka Ōshima's 'Haru to Gen ~70-sai, Hajimete Kosodate~' Manga Gets Short TV Anime</title>
+    <id>https://ree3franc.com/actus/anime-news-network-fr-yuka-oshima-s-haru-to-gen-70-sai-hajimete-kosodate-manga-gets-short-tv-anime</id>
+    <updated>2026-09-15T07:57:26.000Z</updated>
+    <published>2026-09-15T07:57:26.000Z</published>
+    <link href="https://ree3franc.com/actus/anime-news-network-fr-yuka-oshima-s-haru-to-gen-70-sai-hajimete-kosodate-manga-gets-short-tv-anime" />
+    <summary>Kōdai Satō directs anime about 70-year-old man raising his young granddaughter at Imagica Infos/Imageworks Studio</summary>
   </entry>
   <entry>
     <title>C'est Asha Sharma, la PDG de Xbox elle-même, qui répondrait personnellement à certains tickets de service client</title>
@@ -156,14 +204,6 @@
     <published>2026-09-15T04:01:15.000Z</published>
     <link href="https://ree3franc.com/actus/polygon-all-suits-in-marvel-s-wolverine-and-how-to-get-them" />
     <summary>A list of all suits available for Logan in Marvel's Wolverine, along with how to get each one.</summary>
-  </entry>
-  <entry>
-    <title>Where to find the code for Shiro's keypad in Marvel's Wolverine</title>
-    <id>https://ree3franc.com/actus/polygon-where-to-find-the-code-for-shiro-s-keypad-in-marvel-s-wolverine</id>
-    <updated>2026-09-15T04:01:15.000Z</updated>
-    <published>2026-09-15T04:01:15.000Z</published>
-    <link href="https://ree3franc.com/actus/polygon-where-to-find-the-code-for-shiro-s-keypad-in-marvel-s-wolverine" />
-    <summary>A guide explaining where to find the code for Shiro's closet keypad in Marvel's Wolverine.</summary>
   </entry>
   <entry>
     <title>Marvel’s Wolverine Post-Credits Scene, Explained</title>
@@ -764,45 +804,5 @@
     <published>2026-09-14T17:48:06.000Z</published>
     <link href="https://ree3franc.com/actus/kotaku-anime-marathon-looks-like-helldivers-in-first-peek-at-the-game-s-pve-future-we-will-be-evolving-" />
     <summary>The extraction shooter is banking on a pivot</summary>
-  </entry>
-  <entry>
-    <title>I Play Rocky Review</title>
-    <id>https://ree3franc.com/actus/ign-en-i-play-rocky-review</id>
-    <updated>2026-09-14T17:41:46.000Z</updated>
-    <published>2026-09-14T17:41:46.000Z</published>
-    <link href="https://ree3franc.com/actus/ign-en-i-play-rocky-review" />
-    <summary>I Play Rocky review: Which came first, the Rocky or the Sly?</summary>
-  </entry>
-  <entry>
-    <title>Making the latest social media snack sensation in Japan, Dot Butter</title>
-    <id>https://ree3franc.com/actus/sora-news-24-making-the-latest-social-media-snack-sensation-in-japan-dot-butter</id>
-    <updated>2026-09-14T17:30:42.000Z</updated>
-    <published>2026-09-14T17:30:42.000Z</published>
-    <link href="https://ree3franc.com/actus/sora-news-24-making-the-latest-social-media-snack-sensation-in-japan-dot-butter" />
-    <summary>High in both cuteness and calories. The advent of the Internet enabled sharing of strange ways to eat food to a degree never before seen in human history. Whether it’s putting pudding in ramen, eating ramen in a bathtub,</summary>
-  </entry>
-  <entry>
-    <title>The Elusive Samurai Season 2 ‒ Episode 9</title>
-    <id>https://ree3franc.com/actus/anime-news-network-fr-the-elusive-samurai-season-2-episode-9</id>
-    <updated>2026-09-14T17:30:00.000Z</updated>
-    <published>2026-09-14T17:30:00.000Z</published>
-    <link href="https://ree3franc.com/actus/anime-news-network-fr-the-elusive-samurai-season-2-episode-9" />
-    <summary>It's neat to see a grown-up mirror of Tokiyuki, and their crazed head-bobbing duel is the single funniest moment of the whole episode.</summary>
-  </entry>
-  <entry>
-    <title>How WoW Forever Handles Its Massive Set Of New Quests</title>
-    <id>https://ree3franc.com/actus/gamespot-how-wow-forever-handles-its-massive-set-of-new-quests</id>
-    <updated>2026-09-14T17:27:07.000Z</updated>
-    <published>2026-09-14T17:27:07.000Z</published>
-    <link href="https://ree3franc.com/actus/gamespot-how-wow-forever-handles-its-massive-set-of-new-quests" />
-    <summary>One of the big announcements at BlizzCon was WoW Forever , the next iteration of offering a classic-style WoW experience. Blizzard is hoping to draw players back to the OG WoW in a number of ways, including with the intr</summary>
-  </entry>
-  <entry>
-    <title>Crazy Taxi Gets Crazier With Crazy Ex-Girlfriend Writers For New Movie</title>
-    <id>https://ree3franc.com/actus/gamespot-crazy-taxi-gets-crazier-with-crazy-ex-girlfriend-writers-for-new-movie</id>
-    <updated>2026-09-14T17:26:01.000Z</updated>
-    <published>2026-09-14T17:26:01.000Z</published>
-    <link href="https://ree3franc.com/actus/gamespot-crazy-taxi-gets-crazier-with-crazy-ex-girlfriend-writers-for-new-movie" />
-    <summary>The Crazy Taxi franchise isn't just getting a brand-new game next year ; it's also getting a live-action movie. Netflix and Sega have announced a new partnership that will see a Crazy Taxi film coming to the streaming se</summary>
   </entry>
 </feed>
