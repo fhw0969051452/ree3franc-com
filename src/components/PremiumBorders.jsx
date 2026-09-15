@@ -1,5 +1,18 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import firstBackgroundVideo from '@/assets/background-video-premier.mp4.asset.json';
+import backgroundVideoOne from '@/assets/bg-loop-1.mp4.asset.json';
+import backgroundVideoTwo from '@/assets/bg-loop-2.mp4.asset.json';
+import backgroundVideoThree from '@/assets/bg-loop-3.mp4.asset.json';
+import backgroundVideoFour from '@/assets/bg-loop-4.mp4.asset.json';
+
+const BACKGROUND_VIDEO_PLAYLIST = [
+  firstBackgroundVideo.url,
+  backgroundVideoOne.url,
+  backgroundVideoTwo.url,
+  backgroundVideoThree.url,
+  backgroundVideoFour.url,
+];
 
 const Leaf = ({ delay, x, duration }) => (
   <motion.div
@@ -41,6 +54,7 @@ const Cloud = ({ delay, y, duration, scale }) => (
 );
 
 export const PremiumBorders = () => {
+  const [backgroundVideoIndex, setBackgroundVideoIndex] = useState(0);
   const [hidden, setHidden] = useState(() => document.body.hasAttribute("data-hide-decors"));
   const [customDecors, setCustomDecors] = useState(() => {
     if (document.body.hasAttribute("data-custom-decors")) return true;
@@ -79,6 +93,19 @@ export const PremiumBorders = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background">
+      <video
+        key={BACKGROUND_VIDEO_PLAYLIST[backgroundVideoIndex]}
+        src={BACKGROUND_VIDEO_PLAYLIST[backgroundVideoIndex]}
+        className="absolute inset-0 h-full w-full object-cover opacity-45"
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        data-bg-video
+        aria-hidden="true"
+        onEnded={() => setBackgroundVideoIndex((index) => (index + 1) % BACKGROUND_VIDEO_PLAYLIST.length)}
+        onError={() => setBackgroundVideoIndex((index) => (index + 1) % BACKGROUND_VIDEO_PLAYLIST.length)}
+      />
       {/* All animated décors hidden when toggle is active or when custom decors are used elsewhere */}
       {!hidden && !customDecors && (<div className="absolute inset-0 z-10" data-3d-decor data-animated-bg>
       {/* Ciel & Nuages (Haut) */}
