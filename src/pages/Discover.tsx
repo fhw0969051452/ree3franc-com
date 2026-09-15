@@ -42,9 +42,9 @@ const Discover = () => {
       if (!el) { el = document.createElement("meta"); prop ? el.setAttribute("property", name) : el.setAttribute("name", name); document.head.appendChild(el); }
       el.content = value;
     };
-    meta("description", "Monde ree3franc : la porte d'entrée vers Moments Anime, la chaîne YouTube, les shorts TikTok, Cinéma, le catalogue 1500+ titres, les sorties prochainement et le magasin collector.");
+    meta("description", "Monde ree3franc : la porte d'entrée vers Moments Anime, Cinéma, la Sélection de 1500+ titres, les sorties Prochainement, les Actus et le Magasin collector.");
     meta("og:title", "Monde ree3franc", true);
-    meta("og:description", "Monde ree3franc : vidéos, shorts, catalogue anime, sorties prochainement et magasin collector.", true);
+    meta("og:description", "Monde ree3franc : Moments Anime, Cinéma, Sélection, Prochainement, Actus et Magasin collector.", true);
       meta("og:url", `${PRIMARY_SITE}/univers`, true);
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
