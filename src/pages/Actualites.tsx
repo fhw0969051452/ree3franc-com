@@ -39,10 +39,15 @@ import { getSiteOrigin } from "@/lib/siteOrigin";
 import { API_BASE as API } from "@/lib/apiBase";
 const PRIMARY_SITE = getSiteOrigin();
 
-function ActusVideoBanner({ src, testId }: { src: string; testId: string }) {
+function ActusVideoBanner({ src, testId, size = "top" }: { src: string; testId: string; size?: "top" | "bottom" }) {
+  // Desktop: la bannière du bas est plus réduite que celle du haut.
+  // Mobile: pleine largeur dans les deux cas.
+  const widthClass = size === "bottom"
+    ? "mx-auto w-full max-w-full sm:max-w-3xl"
+    : "mx-auto w-full max-w-full sm:max-w-6xl";
   return (
     <div
-      className="relative aspect-video w-full overflow-hidden rounded-[2rem] border border-white/10 bg-black/20 shadow-[0_15px_80px_rgba(0,0,0,0.15)] backdrop-blur-xl"
+      className={`relative aspect-video ${widthClass} overflow-hidden rounded-[2rem] border border-white/10 bg-black/20 shadow-[0_15px_80px_rgba(0,0,0,0.15)] backdrop-blur-xl`}
       data-testid={testId}
     >
       <video
@@ -549,11 +554,11 @@ function NewsCard({ item, priority = false, testId }: { item: NewsItem; priority
             </div>
           </div>
         </div>
-        <CardContent className="space-y-3 p-5">
-          <h3 className="font-display text-xl font-black leading-tight text-white transition-colors group-hover:text-[var(--theme-link-hover)]">
+        <CardContent className="space-y-3 p-5 md:p-6 lg:p-7">
+          <h3 className="font-display text-xl font-black leading-tight text-white transition-colors group-hover:text-[var(--theme-link-hover)] md:text-2xl lg:text-[1.7rem]">
             {cardTitle}
           </h3>
-          <p className="line-clamp-3 text-sm leading-7 text-white/72">
+          <p className="line-clamp-3 text-sm leading-7 text-white/72 md:text-base lg:leading-8">
             {cardDescription}
           </p>
           <div className="flex items-center justify-between gap-3 text-xs text-white/60">
@@ -1297,7 +1302,7 @@ function Actualites() {
                   <div>Page {page} / {totalPages}</div>
                 </div>
               </div>
-              <div className="columns-1 md:columns-2 xl:columns-3 gap-4 space-y-4">
+              <div className="columns-1 md:columns-2 2xl:columns-3 gap-5 md:gap-6 space-y-5 md:space-y-6">
                 {listing.items.map((item) => (
                   <NewsCard key={item.slug} item={item} testId={`actualites-grid-card-${item.slug}`} />
                 ))}
@@ -1347,7 +1352,7 @@ function Actualites() {
           </Card>
         </section>
 
-        <ActusVideoBanner src="/actus-banner-2.mp4" testId="actualites-video-banner-bottom" />
+        <ActusVideoBanner src="/actus-banner-2.mp4" testId="actualites-video-banner-bottom" size="bottom" />
       </section>
     </PageShell>
   );
