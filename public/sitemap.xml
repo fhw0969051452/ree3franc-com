@@ -1,545 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ree3franc.com/</loc>
-    <changefreq>weekly</changefreq>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/anime-moments</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/prime-video</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/anime-countdown</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/anime-catalog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/ai-hub</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/univers</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://ree3franc.com/shop</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-001.svg</image:loc>
-      <image:title>Affiche Néon Ruri no Houseki</image:title>
-      <image:caption>Tirage giclée 50×70 cm sur papier mat 250g, finition néon magenta. Numérotée et signée AnimemomentsAnimeofficiel.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-002.svg</image:loc>
-      <image:title>Poster Holographique Moments Anime</image:title>
-      <image:caption>Poster A2 imprimé sur film holographique, reflets arc-en-ciel selon l&apos;angle. Tube cartonné inclus.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-003.svg</image:loc>
-      <image:title>Affiche Glow-in-Dark TikTok Drop</image:title>
-      <image:caption>Encre phosphorescente activée à la lumière, brille pendant 6h dans le noir. Format 60×90 cm.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-004.svg</image:loc>
-      <image:title>Triptyque Moments Forts S1</image:title>
-      <image:caption>Trois posters 30×40 cm formant une scène panoramique. Best-of saison 1 de la chaîne YouTube.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-005.svg</image:loc>
-      <image:title>Affiche Minimaliste Madoka</image:title>
-      <image:caption>Style art déco minimaliste, papier coton 300g. Édition open de 500 exemplaires.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-006.svg</image:loc>
-      <image:title>Poster Vintage Manga Animé</image:title>
-      <image:caption>Inspiration affiche cinéma japonaise des années 80, papier vieilli kraft. 50×70 cm.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-007.svg</image:loc>
-      <image:title>Affiche XXL Mur ree3franc</image:title>
-      <image:caption>Format mural 100×140 cm, idéal pour chambre gamer. Impression haute résolution.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-008.svg</image:loc>
-      <image:title>Poster Lenticulaire 3D Anime</image:title>
-      <image:caption>Effet 3D et changement d&apos;image selon l&apos;angle. Encadré bois noir 30×40 cm.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-009.svg</image:loc>
-      <image:title>Affiche Calligraphie Kanji ree3franc</image:title>
-      <image:caption>Calligraphie kanji à l&apos;encre de Chine, hommage à la chaîne ree3franc. Papier washi 40×60 cm.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-010.svg</image:loc>
-      <image:title>Set Mini-Posters Episodes Cultes</image:title>
-      <image:caption>Six mini-posters A4 des épisodes les plus vus de la chaîne. Tube collector inclus.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-011.svg</image:loc>
-      <image:title>Poster Cyberpunk TikTok Edit</image:title>
-      <image:caption>Composition cyberpunk inspirée des edits TikTok viraux. Finition mate 50×70 cm.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-012.svg</image:loc>
-      <image:title>Affiche Premium Encadrée Alu</image:title>
-      <image:caption>Tirage Hahnemühle 70×100 cm encadré aluminium brossé. Prêt à accrocher.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-013.svg</image:loc>
-      <image:title>Figurine LED Anime Glow 24cm</image:title>
-      <image:caption>Figurine PVC 24 cm, socle LED RGB pilotable. Édition limitée à 500 exemplaires numérotés.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-014.svg</image:loc>
-      <image:title>Statue Premium ÑLLÑ Resin</image:title>
-      <image:caption>Statue résine peinte main, hauteur 32 cm, socle marbre. Certificat d&apos;authenticité.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-015.svg</image:loc>
-      <image:title>Nendoroid Moments Anime</image:title>
-      <image:caption>Figurine chibi 10 cm articulée avec 3 visages interchangeables et accessoires.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-016.svg</image:loc>
-      <image:title>Bust Half-Scale Madoka</image:title>
-      <image:caption>Buste demi-échelle, 20 cm de haut, finition mate premium. Boîte collector incluse.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-017.svg</image:loc>
-      <image:title>Set Pin&apos;s Émail Officiels</image:title>
-      <image:caption>10 pin&apos;s émail dur, design exclusif AnimemomentsAnimeofficiel. Carte support cartonnée.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-018.svg</image:loc>
-      <image:title>Vinyle Picture Disc ree3franc</image:title>
-      <image:caption>Vinyle picture disc 33 tours avec artwork anime, bande-son officielle ree3franc.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-019.svg</image:loc>
-      <image:title>Carte Holo Tirage Limité</image:title>
-      <image:caption>Carte holographique format trading, scellée. Tirage 1000 exemplaires numérotés.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-020.svg</image:loc>
-      <image:title>Funko Style Anime Officiel</image:title>
-      <image:caption>Figurine vinyle stylisée 10 cm, boîte fenêtre. Première édition signée.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-021.svg</image:loc>
-      <image:title>Diorama LED Scène Culte</image:title>
-      <image:caption>Diorama 25×25 cm avec éclairage LED intégré, télécommande RGB. Pièce unique.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-022.svg</image:loc>
-      <image:title>Médaille Métal Anniversaire</image:title>
-      <image:caption>Médaille zamak finition or brossé, coffret velours. Édition anniversaire chaîne.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-023.svg</image:loc>
-      <image:title>Manga Artbook Officiel</image:title>
-      <image:caption>200 pages d&apos;illustrations, storyboards et croquis exclusifs. Couverture rigide.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-024.svg</image:loc>
-      <image:title>Boule de Cristal Hologramme</image:title>
-      <image:caption>Boule cristal gravée laser avec personnage en 3D et socle LED. Diamètre 8 cm.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-025.svg</image:loc>
-      <image:title>Coffret Collector Saison 1</image:title>
-      <image:caption>Coffret rigide contenant artbook, pin&apos;s, poster, médaille et carte. Édition fans.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-026.svg</image:loc>
-      <image:title>Hoodie Oversize Néon ree3franc</image:title>
-      <image:caption>Sweat capuche oversize 320g, broderie néon dos. Coton bio certifié. Tailles XS à XXL.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-027.svg</image:loc>
-      <image:title>T-shirt Heavyweight ÑLLÑ</image:title>
-      <image:caption>T-shirt épais 240g coupe boxy, sérigraphie poitrine + dos. 100% coton peigné.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-028.svg</image:loc>
-      <image:title>Crewneck Moments Anime Vintage</image:title>
-      <image:caption>Sweat ras-du-cou délavage stone wash. Patch brodé manche gauche.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-029.svg</image:loc>
-      <image:title>Veste Bomber Reversible Manga</image:title>
-      <image:caption>Bomber réversible noir/magenta, doublure satin imprimée. Manches élastiquées.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-030.svg</image:loc>
-      <image:title>Tee Long Sleeve Glitch Edit</image:title>
-      <image:caption>Manches longues coupe oversize, print glitch sur manche. Sérigraphie haute densité.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-031.svg</image:loc>
-      <image:title>Hoodie Zip-Up Cyberpunk</image:title>
-      <image:caption>Sweat zippé technique avec poches latérales, capuche doublée. Print dos all-over.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-032.svg</image:loc>
-      <image:title>Shorts Cargo Streetwear</image:title>
-      <image:caption>Short cargo ample avec poches latérales zippées. Imprimé katakana cuisse.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-033.svg</image:loc>
-      <image:title>Casquette Brodée ree3franc</image:title>
-      <image:caption>Casquette 6 panneaux structurée, broderie 3D logo ree3franc. Snapback ajustable.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-034.svg</image:loc>
-      <image:title>Bonnet Beanie Magenta Glow</image:title>
-      <image:caption>Bonnet maille côtelée, patch tissé Moments Anime. Acrylique doux.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-035.svg</image:loc>
-      <image:title>Tee Tie-Dye Magenta Cyan</image:title>
-      <image:caption>T-shirt tie-dye réalisé à la main, chaque pièce est unique. Coton lourd 220g.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-036.svg</image:loc>
-      <image:title>Veste Coach Anime Officiel</image:title>
-      <image:caption>Veste coach nylon léger, pressions devant, broderie dos AnimemomentsAnimeofficiel.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-037.svg</image:loc>
-      <image:title>Pantalon Jogger Tech Néon</image:title>
-      <image:caption>Pantalon tech-fleece coupe slim, bandes réfléchissantes latérales. Cheville zippée.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-038.svg</image:loc>
-      <image:title>Chaussettes Pack x3 Logo</image:title>
-      <image:caption>Trois paires de chaussettes hautes coton, broderie logo cheville. Taille unique 39-45.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-039.svg</image:loc>
-      <image:title>Polo Rétro Anime Club</image:title>
-      <image:caption>Polo piqué coton, broderie poitrine style college japonais. Coupe ajustée.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-040.svg</image:loc>
-      <image:title>Robe T-Shirt Oversize Tokyo</image:title>
-      <image:caption>Robe t-shirt longue oversize, print Tokyo nuit dos. Coton bio fluide.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-041.svg</image:loc>
-      <image:title>Sneakers High-Top LED Glow</image:title>
-      <image:caption>Baskets montantes avec semelle LED rechargeable USB, 7 modes lumineux. Tailles 36-46.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-042.svg</image:loc>
-      <image:title>Runners Tech Neon Mesh</image:title>
-      <image:caption>Runner technique mesh respirant, semelle EVA légère, accents néon magenta.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-043.svg</image:loc>
-      <image:title>Skate Shoes Anime Print</image:title>
-      <image:caption>Toile vulcanisée style skate, print intégral anime sur la tige. Renforts orteils.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-044.svg</image:loc>
-      <image:title>Boots Cyberpunk Platform</image:title>
-      <image:caption>Bottes plateforme 5 cm, finition vinyle noir, lacets rouges. Édition capsule.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-045.svg</image:loc>
-      <image:title>Mules Slides Logo Embossé</image:title>
-      <image:caption>Claquettes EVA injecté, logo embossé sur la bride. Confort absolu été.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-046.svg</image:loc>
-      <image:title>Sneakers Low Magenta Suede</image:title>
-      <image:caption>Baskets basses daim magenta, semelle gomme blanche. Boîte collector.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-047.svg</image:loc>
-      <image:title>Trainers Bicolore Cyan/Noir</image:title>
-      <image:caption>Trainer vintage bicolore, languette épaisse, semelle gum. Coupe rétro 90s.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-048.svg</image:loc>
-      <image:title>Chunky Sneakers Anime Beast</image:title>
-      <image:caption>Chunky sole 6 cm, multi-couches mesh et cuir, broderie créature anime talon.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-049.svg</image:loc>
-      <image:title>Sneakers Co-Lab ree3franc</image:title>
-      <image:caption>Collaboration exclusive ree3franc. Numérotées sur la semelle.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-050.svg</image:loc>
-      <image:title>Chaussons Maison Anime Plush</image:title>
-      <image:caption>Chaussons peluche imprimés personnages anime, semelle antidérapante.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-051.svg</image:loc>
-      <image:title>Vinyle OST Ruri no Houseki</image:title>
-      <image:caption>Bande originale officielle pressée sur vinyle 180g coloré magenta translucide.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-052.svg</image:loc>
-      <image:title>Cassette Mixtape TikTok Edits</image:title>
-      <image:caption>Mixtape K7 audio limitée à 300 ex, compilation des edits TikTok viraux.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-053.svg</image:loc>
-      <image:title>EP Digital ree3franc Lo-Fi</image:title>
-      <image:caption>EP 6 titres lo-fi anime téléchargeable en FLAC et MP3 320kbps. Artwork HD inclus.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-054.svg</image:loc>
-      <image:title>CD Collector Box Anime Beats</image:title>
-      <image:caption>Double CD digipack, 24 titres remasterisés, livret 24 pages.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-055.svg</image:loc>
-      <image:title>Casque Audio Néon NLNQ</image:title>
-      <image:caption>Casque circum-aural sans-fil 40h d&apos;autonomie, anneaux LED réactifs au son.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-056.svg</image:loc>
-      <image:title>Platine Vinyle Compact Magenta</image:title>
-      <image:caption>Platine vinyle Bluetooth coloris magenta, capot transparent, pré-ampli intégré.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-057.svg</image:loc>
-      <image:title>Single 7&quot; Opening Cyber</image:title>
-      <image:caption>Single 7 pouces avec opening + ending, jaquette holographique.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-058.svg</image:loc>
-      <image:title>Synthwave Pack Sample NLNQ</image:title>
-      <image:caption>150 samples synthwave royalty-free, kicks, snares, leads, presets Serum.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-059.svg</image:loc>
-      <image:title>Manga Tome 1 Moments Anime</image:title>
-      <image:caption>Premier tome 192 pages, format poche, jaquette réversible et marque-page collector.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-060.svg</image:loc>
-      <image:title>BD Hardcover ree3franc Saga</image:title>
-      <image:caption>Roman graphique cartonné 120 pages couleur, papier mat 150g.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-061.svg</image:loc>
-      <image:title>Light Novel ree3franc Chronicles</image:title>
-      <image:caption>Light novel illustré 320 pages, 12 illustrations couleur pleine page.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-062.svg</image:loc>
-      <image:title>Doujinshi Édition Fan-Club</image:title>
-      <image:caption>Doujinshi A5 64 pages, tirage limité 500 ex numérotés à la main.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-063.svg</image:loc>
-      <image:title>Manga Box Set Saison 1</image:title>
-      <image:caption>Coffret carton rigide 6 premiers tomes + poster exclusif double face.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-064.svg</image:loc>
-      <image:title>Webtoon Print Anniversaire</image:title>
-      <image:caption>Première impression papier d&apos;un webtoon viral, format vertical 21×40 cm.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-065.svg</image:loc>
-      <image:title>Artbook Storyboard Edition</image:title>
-      <image:caption>Artbook 180 pages de storyboards bruts, croquis et planches d&apos;animation.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-066.svg</image:loc>
-      <image:title>Comics One-Shot ÑLLÑ Origin</image:title>
-      <image:caption>Comics one-shot format US 32 pages couleur, couverture variante exclusive.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-067.svg</image:loc>
-      <image:title>Mug Thermoréactif Anime</image:title>
-      <image:caption>Mug céramique 350ml qui révèle son artwork avec une boisson chaude.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-068.svg</image:loc>
-      <image:title>Gourde Inox Néon 750ml</image:title>
-      <image:caption>Gourde double paroi inox, garde froid 24h / chaud 12h. Bouchon sport.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-069.svg</image:loc>
-      <image:title>Tote Bag Canvas Manga</image:title>
-      <image:caption>Sac tote 320g coton recyclé, sérigraphie deux couleurs grand format.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-070.svg</image:loc>
-      <image:title>Tapis de Souris XXL RGB</image:title>
-      <image:caption>Tapis 90×40 cm, contour LED RGB USB, surface micro-tissée pour souris gaming.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-071.svg</image:loc>
-      <image:title>Bougie Parfumée Tokyo Rain</image:title>
-      <image:caption>Bougie cire de soja 200g, senteurs pluie, cèdre et yuzu. Mèche en bois.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-072.svg</image:loc>
-      <image:title>Plaid Sherpa Moments Anime</image:title>
-      <image:caption>Plaid sherpa 150×200 cm ultra doux, imprimé all-over, doublure peluche.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-073.svg</image:loc>
-      <image:title>Stickers Pack Holographiques</image:title>
-      <image:caption>20 stickers holographiques découpés, vinyle waterproof résistant UV.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-074.svg</image:loc>
-      <image:title>Carnet A5 Pages Pointillées</image:title>
-      <image:caption>Carnet bullet journal 192 pages, papier 100g, élastique et marque-page.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-075.svg</image:loc>
-      <image:title>Lampe LED Akari Cube Anime</image:title>
-      <image:caption>Cube lumineux 15 cm, 16 millions de couleurs, télécommande et appli mobile.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ree3franc.com/products/am-076.svg</image:loc>
-      <image:title>Coque Smartphone Holo Magenta</image:title>
-      <image:caption>Coque silicone renforcée effet holographique, compatible MagSafe.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://ree3franc.com/decouvrir</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://ree3franc.com/lecteurs-video</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/bGFUthZjGd4/hqdefault.jpg</image:loc>
-      <image:title>So It&apos;s Something Else 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/5Fr9M1GBDBo/hqdefault.jpg</image:loc>
-      <image:title>You Did A Good Job 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/i0Pz8tmOy8o/hqdefault.jpg</image:loc>
-      <image:title>I Was Working So Much Harder! 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/E6X7VsKuMsM/hqdefault.jpg</image:loc>
-      <image:title>I&apos;m Just So Impressed With Your Determination 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/DtEDLCrliHs/hqdefault.jpg</image:loc>
-      <image:title>You Haven&apos;t Forgotten About The Task At Hand 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/S0BmS2xG8tg/hqdefault.jpg</image:loc>
-      <image:title>What Do You Want The Most ? GOLD 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://ree3franc.com/chaine-youtube</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/bGFUthZjGd4/hqdefault.jpg</image:loc>
-      <image:title>So It&apos;s Something Else 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/5Fr9M1GBDBo/hqdefault.jpg</image:loc>
-      <image:title>You Did A Good Job 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/i0Pz8tmOy8o/hqdefault.jpg</image:loc>
-      <image:title>I Was Working So Much Harder! 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/E6X7VsKuMsM/hqdefault.jpg</image:loc>
-      <image:title>I&apos;m Just So Impressed With Your Determination 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/DtEDLCrliHs/hqdefault.jpg</image:loc>
-      <image:title>You Haven&apos;t Forgotten About The Task At Hand 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/S0BmS2xG8tg/hqdefault.jpg</image:loc>
-      <image:title>What Do You Want The Most ? GOLD 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://ree3franc.com/prime-video</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/bGFUthZjGd4/hqdefault.jpg</image:loc>
-      <image:title>So It&apos;s Something Else 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/5Fr9M1GBDBo/hqdefault.jpg</image:loc>
-      <image:title>You Did A Good Job 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/i0Pz8tmOy8o/hqdefault.jpg</image:loc>
-      <image:title>I Was Working So Much Harder! 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/E6X7VsKuMsM/hqdefault.jpg</image:loc>
-      <image:title>I&apos;m Just So Impressed With Your Determination 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/DtEDLCrliHs/hqdefault.jpg</image:loc>
-      <image:title>You Haven&apos;t Forgotten About The Task At Hand 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://i.ytimg.com/vi/S0BmS2xG8tg/hqdefault.jpg</image:loc>
-      <image:title>What Do You Want The Most ? GOLD 😂</image:title>
-      <image:caption>Ruri no Houseki — AnimemomentsAnimeofficiel</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://ree3franc.com/tiktok</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ree3franc.com/anime-countdown</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ree3franc.com/anime-catalog</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ree3franc.com/anime-moments</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ree3franc.com/chaine-youtube/manga</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ree3franc.com/actualites</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ree3franc.com/leaderboard</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://ree3franc.com/ai-hub</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ree3franc.com/contact</loc>
@@ -547,8 +51,13 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://ree3franc.com/leaderboard</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ree3franc.com/legals</loc>
     <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
+    <priority>0.3</priority>
   </url>
 </urlset>
