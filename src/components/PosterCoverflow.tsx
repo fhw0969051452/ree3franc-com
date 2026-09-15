@@ -110,7 +110,6 @@ export default function PosterCoverflow({
       /* ignore */
     }
     // Tap sur une carte : la centrer et ouvrir son trailer.
-    console.log("[cf] endDrag", pendingIndex.current, movedDistance.current);
     const idx = pendingIndex.current;
     pendingIndex.current = null;
     if (idx != null && movedDistance.current < 8 && items[idx]) {
