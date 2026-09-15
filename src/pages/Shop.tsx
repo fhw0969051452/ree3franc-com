@@ -209,7 +209,7 @@ const Shop = () => {
             const reviewCount = p.reviews ?? Math.max(12, Math.round((p.sold ?? 100) / 4));
             const productImage = p.id.startsWith("am-") ? `${origin}/products/${p.id}.svg` : fallbackImage;
             const productUrl = `${origin}/shop#${p.id}`;
-            const brandName = p.brand ?? "ree3franc";
+            const brandName = "ree3franc";
             const mpn = `${p.id.toUpperCase()}-${String(p.category).toUpperCase()}`;
             const stockCount = p.stock ?? 25;
             const availability = stockCount > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock";
@@ -538,7 +538,7 @@ const Shop = () => {
                     </TabsContent>
                     <TabsContent value="specs" className="mt-3">
                       <dl className="text-sm grid grid-cols-[max-content,1fr] gap-x-4 gap-y-1">
-                        {Object.entries(active.specs ?? { Référence: active.id, Marque: active.brand ?? "AnimemomentsAnimeofficiel", Catégorie: categoryLabel(active.category), Tag: active.tag }).map(([k, v]) => (
+                        {Object.entries(active.specs ?? { Référence: active.id, Marque: "ree3franc", Catégorie: categoryLabel(active.category), Tag: active.tag }).map(([k, v]) => (
                           <div key={k} className="contents">
                             <dt className="text-muted-foreground">{k}</dt>
                             <dd>{v}</dd>
