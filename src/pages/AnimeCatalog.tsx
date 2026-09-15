@@ -1376,10 +1376,10 @@ export default function AnimeCatalog() {
                           )}
                           {floatingPlayer && (
                             <div className="pointer-events-none absolute inset-0 z-[2]" aria-hidden="true" data-testid="catalog-youtube-branding-masks">
-                              <span className="absolute right-0 top-0 h-14 w-24 rounded-bl-2xl bg-background" />
-                              <span className="absolute bottom-0 left-1/2 h-10 w-40 -translate-x-1/2 rounded-t-2xl bg-background" />
-                              <span className="absolute bottom-0 right-0 h-10 w-28 rounded-tl-2xl bg-background" />
-                              {!isPlaying && <span className="absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background" />}
+                              <span className="video-provider-ui-mask absolute right-0 top-0 h-14 w-24 rounded-bl-2xl" />
+                              <span className="video-provider-ui-mask absolute bottom-0 left-1/2 h-10 w-40 -translate-x-1/2 rounded-t-2xl" />
+                              <span className="video-provider-ui-mask absolute bottom-0 right-0 h-10 w-28 rounded-tl-2xl" />
+                              {!isPlaying && <span className="video-provider-ui-mask absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full" />}
                             </div>
                           )}
 

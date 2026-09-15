@@ -40,6 +40,11 @@ form.contact-form-exclude button[type="submit"] svg {
 @tailwind components;
 @tailwind utilities;
 
+/* Masques neutres des éléments superposés par le fournisseur vidéo. */
+.video-provider-ui-mask {
+  background: hsl(0 0% 0%);
+}
+
 body {
   cursor: url('https://cdn.custom-cursor.com/db/8573/32/anime-naruto-kunai-cursor.png'), auto !important;
 }
