@@ -192,15 +192,6 @@ const PrimeVideo = () => {
   const [quickPlayList, setQuickPlayList] = useState<PrimeAnime[]>([]);
 
   const [visibleCount, setVisibleCount] = useState(48);
-  const [playerSearchQuery, setPlayerSearchQuery] = useState("");
-  const playerSearchResults = useMemo(() => {
-    if (!playerSearchQuery.trim()) return [];
-    const query = normalizeText(playerSearchQuery);
-    return primeAnime.filter(anime => {
-      const haystack = `${normalizeText(anime.title)}|${normalizeText(anime.description)}`;
-      return haystack.includes(query);
-    }).slice(0, 5);
-  }, [primeAnime, playerSearchQuery]);
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
   const primeGenres = useMemo(() => Array.from(new Set(primeAnime.flatMap((anime) => anime.genres))).sort(), [primeAnime]);
@@ -652,6 +643,17 @@ const PrimeVideo = () => {
                   }}
                 />
               )}
+              <Button
+                type="button"
+                variant="glass"
+                className={cn("rounded-full text-xs h-8 px-3", forceFrSubs && "border-primary text-primary")}
+                onClick={() => setForceFrSubs((value) => !value)}
+                title="Forcer les sous-titres français si disponibles"
+                aria-pressed={forceFrSubs}
+                data-testid="prime-subtitle-toggle"
+              >
+                <Captions className="w-3.5 h-3.5 mr-1" /> ST FR
+              </Button>
               
               <Button type="button" variant="glass" className="rounded-full text-xs h-8 px-3" onClick={() => setMuted((value) => !value)} data-testid="prime-mute-toggle-button">
                 {muted ? <VolumeX className="w-3.5 h-3.5 mr-1.5" /> : <Volume2 className="w-3.5 h-3.5 mr-1.5" />}
@@ -717,55 +719,6 @@ const PrimeVideo = () => {
                   />
                   <div className="absolute inset-0 z-10 cursor-pointer" onClick={togglePlay} />
 
-                  {/* Current version badge + FR subtitles toggle overlay */}
-                  <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-30 flex items-center gap-2">
-                    <span
-                      data-testid="prime-version-badge"
-                      className="rounded-full bg-black/60 backdrop-blur-md border border-white/20 px-3 py-1 text-[11px] font-black tracking-wider text-white shadow-lg"
-                    >
-                      {TRAILER_VERSION_LABEL[trailerLang] || trailerLang.toUpperCase()}
-                    </span>
-                    <button
-                      type="button"
-                      data-testid="prime-subtitle-toggle"
-                      onClick={(e) => { e.stopPropagation(); setForceFrSubs((v) => !v); }}
-                      title="Forcer les sous-titres français (si disponibles)"
-                      className={`inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold border backdrop-blur-md transition ${forceFrSubs ? "bg-sky-500/80 border-sky-300 text-white" : "bg-black/60 border-white/20 text-white/80 hover:bg-white/10"}`}
-                    >
-                      <Captions className="w-3.5 h-3.5 mr-1" /> ST FR
-                    </button>
-                  </div>
-                  
-                  {/* Smart Search Bar Overlay */}
-                  <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-30 w-full max-w-xs transition-opacity duration-300 opacity-0 group-hover:opacity-100 focus-within:opacity-100">
-                    <div className="relative">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/60" />
-                      <Input 
-                        value={playerSearchQuery}
-                        onChange={(e) => setPlayerSearchQuery(e.target.value)}
-                        placeholder="Recherche rapide d'un titre..." 
-                        className="h-10 pl-9 rounded-full bg-black/40 border border-white/20 text-white placeholder:text-white/50 backdrop-blur-md focus-visible:ring-sky-500 focus-visible:border-sky-500"
-                      />
-                      {playerSearchQuery && playerSearchResults.length > 0 && (
-                        <div className="absolute top-full mt-2 left-0 right-0 max-h-64 overflow-y-auto bg-black/80 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl p-2 z-40">
-                          {playerSearchResults.map(result => (
-                            <button
-                              key={`search-res-${result.id}`}
-                              className="flex items-center gap-3 w-full text-left p-2 rounded-xl hover:bg-white/10 transition-colors"
-                              onClick={() => { selectPrimeAnime(result); setPlayerSearchQuery(''); }}
-                            >
-                              {result.cover ? <img src={result.cover} className="w-8 h-10 object-cover rounded shadow" alt=""/> : <div className="w-8 h-10 bg-white/10 rounded"/>}
-                              <div className="min-w-0 flex-1">
-                                <p className="text-[11px] font-bold text-white line-clamp-1">{displayCardTitle(result)}</p>
-                                <p className="text-[9px] text-white/60">{result.format || "Anime"}</p>
-                              </div>
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                  
                   <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
                     <div className="flex items-center gap-6 text-white max-w-7xl mx-auto w-full">
                       <button onClick={togglePlay} className="hover:text-sky-400 transition transform hover:scale-110">
