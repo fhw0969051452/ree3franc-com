@@ -79,15 +79,22 @@ export default function PosterCoverflow({
     };
   }, [setOffsetClamped]);
 
+  const pendingIndex = useRef<number | null>(null);
+  const pointerStartX = useRef(0);
+  const movedDistance = useRef(0);
+
   const onPointerDown = (e: React.PointerEvent) => {
     dragging.current = true;
     engaged.current = true;
     velocity.current = 0;
+    pointerStartX.current = e.clientX;
+    movedDistance.current = 0;
     last.current = { x: e.clientX, t: performance.now() };
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
   };
   const onPointerMove = (e: React.PointerEvent) => {
     if (!dragging.current) return;
+    movedDistance.current = Math.abs(e.clientX - pointerStartX.current);
     const dx = e.clientX - last.current.x;
     if (!dx) return;
     const step = dx / 150;
@@ -101,6 +108,14 @@ export default function PosterCoverflow({
       (e.currentTarget as HTMLElement).releasePointerCapture?.(e.pointerId);
     } catch {
       /* ignore */
+    }
+    // Tap sur une carte : la centrer et ouvrir son trailer.
+    const idx = pendingIndex.current;
+    pendingIndex.current = null;
+    if (idx != null && movedDistance.current < 8 && items[idx]) {
+      velocity.current = 0;
+      setOffsetClamped(idx);
+      onSelect?.(items[idx]);
     }
   };
 
