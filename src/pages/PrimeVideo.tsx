@@ -687,6 +687,22 @@ const PrimeVideo = () => {
               >
                 Déplacer le lecteur
               </button>
+              <Button
+                type="button"
+                size="icon"
+                variant="glass"
+                className="h-8 w-8 rounded-full"
+                onClick={() => {
+                  if (muted) playerRef.current?.unMute?.();
+                  else playerRef.current?.mute?.();
+                  setMuted((value) => !value);
+                }}
+                aria-label={muted ? "Activer le son" : "Couper le son"}
+                title={muted ? "Activer le son" : "Couper le son"}
+                data-testid="prime-floating-mute-button"
+              >
+                {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+              </Button>
               <Button type="button" size="icon" variant="glass" className="h-8 w-8 rounded-full text-white" onClick={() => setFloatingPlayer(null)} data-testid="prime-floating-player-close">
                 <X className="h-4 w-4" />
               </Button>
@@ -721,7 +737,16 @@ const PrimeVideo = () => {
                   />
                   <div className="absolute inset-0 z-10 cursor-pointer" onClick={togglePlay} />
 
-                  <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                  {floatingPlayer && (
+                    <div className="pointer-events-none absolute inset-0 z-[15]" aria-hidden="true" data-testid="prime-youtube-branding-masks">
+                      <span className="video-provider-ui-mask absolute right-0 top-0 h-14 w-24 rounded-bl-2xl" />
+                      <span className="video-provider-ui-mask absolute bottom-0 left-1/2 h-10 w-40 -translate-x-1/2 rounded-t-2xl" />
+                      <span className="video-provider-ui-mask absolute bottom-0 right-0 h-10 w-28 rounded-tl-2xl" />
+                      {!isPlaying && <span className="video-provider-ui-mask absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full" />}
+                    </div>
+                  )}
+
+                  <div className={cn("absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6", floatingPlayer && "hidden")}>
                     <div className="flex items-center gap-6 text-white max-w-7xl mx-auto w-full">
                       <button onClick={togglePlay} className="hover:text-sky-400 transition transform hover:scale-110">
                         {isPlaying ? <Pause className="w-10 h-10 fill-current" /> : <Play className="w-10 h-10 fill-current" />}
