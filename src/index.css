@@ -5568,7 +5568,7 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   background-size: auto !important;
   background-clip: padding-box !important;
   -webkit-background-clip: padding-box !important;
-  -webkit-text-fill-color: currentColor !important;
+  -webkit-text-fill-color: rgba(255,255,255,0.96) !important;
   color: rgba(255,255,255,0.96) !important;
   animation: neon-rgb-cycle 6s ease-in-out infinite;
 }
