@@ -1146,12 +1146,13 @@ export default function AnimeCatalog() {
   // continue ensuite avec un autre titre non lu, sans imposer de favori.
   useEffect(() => {
     if (randomStartPreparedRef.current || !allMedia.length || forcedTrailerId || wantsAutoplay || deepLinkTrailerId) return;
-    const randomMedia = pickRandomUnplayedCatalog(null);
+    const requestedAnimeId = seoAnimeId ? Number(seoAnimeId) : null;
+    const randomMedia = pickRandomUnplayedCatalog(Number.isFinite(requestedAnimeId) ? requestedAnimeId : null);
     if (!randomMedia) return;
     randomStartPreparedRef.current = true;
     playedQueueRef.current.add(randomMedia.id);
     void activatePlayer(randomMedia);
-  }, [allMedia, deepLinkTrailerId, forcedTrailerId, wantsAutoplay]);
+  }, [allMedia, deepLinkTrailerId, forcedTrailerId, seoAnimeId, wantsAutoplay]);
 
   useEffect(() => {
     setRenderCount(PAGE_SIZE);
