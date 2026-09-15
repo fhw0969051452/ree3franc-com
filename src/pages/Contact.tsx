@@ -43,27 +43,29 @@ const Contact = () => {
             </div>
           </div>
 
-          <div className="mx-auto max-w-xl">
+          <div className="mx-auto max-w-md">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                toast({ title: "Message envoyé", description: "ree3franc te répond rapidement." });
+                toast({ title: "Message transmis", description: "ree3franc te répond rapidement." });
                 (e.target as HTMLFormElement).reset();
               }}
-              className="contact-form-exclude trailer-no-theme tilt-card space-y-4 p-6 rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 shadow-[0_24px_80px_-28px_rgba(0,0,0,0.75)]"
+              className="contact-form-exclude trailer-no-theme tilt-card space-y-5 p-6 rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 shadow-[0_24px_80px_-28px_rgba(0,0,0,0.75)]"
               data-testid="contact-form"
             >
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" required placeholder="toi@email.com" className="bg-white/[0.05] border-white/15 backdrop-blur-md" data-testid="contact-email-input" />
+                <Input id="email" type="email" required placeholder="Ton adresse email..." className="bg-white/[0.05] border-white/15 backdrop-blur-md" data-testid="contact-email-input" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="message">Message</Label>
-                <Textarea id="message" required rows={5} placeholder="Ton message..." className="bg-white/[0.05] border-white/15 backdrop-blur-md" data-testid="contact-message-input" />
+                <Textarea id="message" required rows={9} placeholder="Écris-nous ton message, ta question ou ta demande..." className="min-h-[220px] bg-white/[0.05] border-white/15 backdrop-blur-md" data-testid="contact-message-input" />
               </div>
-              <Button type="submit" className="w-full rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white" data-testid="contact-submit-button">
-                Envoyer
-              </Button>
+              <div className="pt-1">
+                <Button type="submit" size="sm" className="h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white px-6 text-sm" data-testid="contact-submit-button">
+                  Transmettre
+                </Button>
+              </div>
             </form>
           </div>
         </div>
