@@ -19,6 +19,15 @@ form.contact-form-exclude textarea:focus-visible {
   outline: none !important;
 }
 
+form.contact-form-exclude input::placeholder,
+form.contact-form-exclude textarea::placeholder {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+form.contact-form-exclude label {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
