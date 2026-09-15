@@ -482,19 +482,10 @@ function articleJsonLd(item: NewsItem) {
   };
 }
 
-function ArticleBadge({ item }: { item: NewsItem }) {
-  return (
-    <div className="flex flex-wrap gap-2" data-testid={`news-card-badges-${item.slug}`}>
-      <Badge variant="outline" className="rounded-full border-[var(--theme-border-soft)] bg-[rgba(255,255,255,0.04)] px-3 py-1 text-white/80">
-        {item.source_group || item.source_name || "Source éditoriale"}
-      </Badge>
-      {item.verified && (
-        <Badge variant="outline" className="rounded-full border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-emerald-200">
-          <BadgeCheck className="mr-1 h-3.5 w-3.5" /> Vérifiée
-        </Badge>
-      )}
-    </div>
-  );
+// Les pastilles de source et la mention « Vérifiée » ne sont plus affichées
+// sur les cartes ni sur les articles.
+function ArticleBadge(_props: { item: NewsItem }) {
+  return null;
 }
 
 function NewsCard({ item, priority = false, testId }: { item: NewsItem; priority?: boolean; testId: string }) {
