@@ -32,8 +32,11 @@ export default function PosterCoverflow({
   activeId?: any;
   className?: string;
 }) {
-  const [offset, setOffset] = useState(0);
-  const offsetRef = useRef(0);
+  // Démarre décalé : plusieurs affiches visibles, aucune carte « en attente »
+  // au centre avant le premier geste de défilement.
+  const [offset, setOffset] = useState(3.5);
+  const offsetRef = useRef(3.5);
+  const engaged = useRef(false);
   const velocity = useRef(0);
   const raf = useRef<number>();
   const dragging = useRef(false);
@@ -61,7 +64,7 @@ export default function PosterCoverflow({
         if (Math.abs(velocity.current) > 0.0008) {
           setOffsetClamped(offsetRef.current + velocity.current);
           velocity.current *= 0.92;
-        } else if (!holding.current) {
+        } else if (!holding.current && engaged.current) {
           velocity.current = 0;
           const target = Math.round(offsetRef.current);
           const diff = target - offsetRef.current;
@@ -78,6 +81,7 @@ export default function PosterCoverflow({
 
   const onPointerDown = (e: React.PointerEvent) => {
     dragging.current = true;
+    engaged.current = true;
     velocity.current = 0;
     last.current = { x: e.clientX, t: performance.now() };
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
@@ -107,6 +111,7 @@ export default function PosterCoverflow({
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       if (!delta) return;
       e.preventDefault();
+      engaged.current = true;
       velocity.current = 0;
       setOffsetClamped(offsetRef.current + delta / 240);
     };
@@ -135,6 +140,7 @@ export default function PosterCoverflow({
       role="listbox"
       aria-label="Défilement 3D du catalogue"
       onKeyDown={(e) => {
+        engaged.current = true;
         if (e.key === "ArrowRight") setOffsetClamped(Math.round(offsetRef.current) + 1);
         if (e.key === "ArrowLeft") setOffsetClamped(Math.round(offsetRef.current) - 1);
         if (e.key === "Enter") onSelect?.(items[centerIndex]);
