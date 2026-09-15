@@ -965,15 +965,10 @@ function Actualites() {
             <aside className="space-y-6 xl:sticky xl:top-24 xl:self-start" data-testid="actualites-detail-sidebar">
               <Card className="theme-panel-surface rounded-[1.8rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="actualites-detail-source-widget">
                 <CardContent className="space-y-4 p-6">
-                  <p className="text-[11px] uppercase tracking-[0.32em] text-white/50">Widget source</p>
-                  <div>
-                    <h2 className="font-display text-2xl font-black">{item.source_name || item.source_group}</h2>
-                    <p className="mt-2 text-sm text-white/66">{item.source_domain || "source éditoriale publique"}</p>
-                  </div>
+                  <p className="text-[11px] uppercase tracking-[0.32em] text-white/50">Publication</p>
                   <div className="space-y-2 text-sm text-white/72">
-                    <div className="flex items-center justify-between"><span>Publication</span><span>{formatDate(item.published_at)}</span></div>
+                    <div className="flex items-center justify-between"><span>Date</span><span>{formatDate(item.published_at)}</span></div>
                     <div className="flex items-center justify-between"><span>Fraîcheur</span><span>{relativeTime(item.published_at)}</span></div>
-                    <div className="flex items-center justify-between"><span>Statut</span><span>{item.verified ? "Vérifiée" : "Publique"}</span></div>
                   </div>
                 </CardContent>
               </Card>
