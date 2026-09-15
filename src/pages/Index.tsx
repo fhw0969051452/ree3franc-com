@@ -250,53 +250,6 @@ const Index = () => {
             WebkitBackdropFilter: "blur(20px) saturate(1.1)",
           }}
         />
-        <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-          <div className="absolute bottom-0 left-1/3 w-80 h-80 rounded-full blur-3xl opacity-[0.05] animate-blob animation-delay-4000"
-            style={{ background: "radial-gradient(circle, hsl(var(--neon-cyan)), transparent 70%)" }} />
-        </div>
-        <div className="absolute inset-0 -z-10 pointer-events-none">
-          {[...Array(6)].map((_, i) => (
-            <span
-              key={i}
-              className="sparkle absolute w-1 h-1 rounded-full bg-white/40"
-              style={{
-                left: `${10 + i * 15}%`,
-                bottom: "10%",
-                animationDelay: `${i * 0.9}s`,
-              }}
-            />
-          ))}
-        </div>
-
-        <div className="relative w-full pt-6 lg:pt-8">
-          <div className="container mx-auto px-4 lg:px-8 mb-4">
-            <div
-              className="mx-auto max-w-[854px] overflow-hidden rounded-[1.5rem] border border-white/10 bg-black"
-              style={{ aspectRatio: "854 / 480" }}
-            >
-              <video
-                src={animeMomentsTopVideo}
-                className="h-full w-full object-cover"
-                onLoadedData={() => setAnimeMomentsTopReady(true)}
-                onError={() => {
-                  if (animeMomentsTopVideo !== ANIME_MOMENTS_TOP_VIDEO_FALLBACK) {
-                    setAnimeMomentsTopVideo(ANIME_MOMENTS_TOP_VIDEO_FALLBACK);
-                  }
-                }}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label="Bannière vidéo Moments Anime"
-              />
-            </div>
-          </div>
-          <TabletTrailerPlayer />
-          <div className="container mx-auto px-4 lg:px-8 mt-3">
-            <MangaNeonBar height={26} className="rounded-full overflow-hidden" />
-          </div>
-        </div>
       </section>
 
       <HomeTrailerShowcase />
