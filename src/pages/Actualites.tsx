@@ -1189,7 +1189,7 @@ function Actualites() {
               </CardContent>
             </Card>
 
-            <div className="grid gap-6 lg:grid-cols-[1.08fr_.92fr]">
+            <div className={`grid gap-6 ${INTERNAL_WIDGETS ? "lg:grid-cols-[1.08fr_.92fr]" : "grid-cols-1"}`}>
               <div className="theme-panel-surface rounded-[1.9rem] border border-[var(--theme-border-soft)] p-5 sm:p-6" data-testid="actualites-trending-bento">
                 <div className="mb-5 flex items-center justify-between gap-3">
                   <div>
@@ -1199,13 +1199,14 @@ function Actualites() {
                     {listing.total} articles indexés
                   </Badge>
                 </div>
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className={`grid gap-4 md:grid-cols-2 ${INTERNAL_WIDGETS ? "" : "xl:grid-cols-4"}`}>
                   {listing.items.slice(0, 4).map((item, index) => (
                     <NewsCard key={item.slug} item={item} priority={index < 2} testId={`actualites-bento-card-${item.slug}`} />
                   ))}
                 </div>
               </div>
 
+              {INTERNAL_WIDGETS && (
               <div className="space-y-6">
                 <Card className="theme-panel-surface rounded-[1.9rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="actualites-source-radar-widget">
                   <CardContent className="space-y-4 p-5 sm:p-6">
@@ -1259,9 +1260,11 @@ function Actualites() {
                   </CardContent>
                 </Card>
               </div>
+              )}
             </div>
           </div>
 
+          {INTERNAL_WIDGETS && (
           <aside className="space-y-6 xl:sticky xl:top-24 xl:self-start" data-testid="actualites-sidebar-widgets">
             <Card className="theme-panel-surface rounded-[1.8rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="actualites-trending-widget">
               <CardContent className="space-y-4 p-5 sm:p-6">
@@ -1287,6 +1290,7 @@ function Actualites() {
 
             {/* Widget insights supprimé */}
           </aside>
+          )}
         </section>
 
         {/*
@@ -1295,7 +1299,7 @@ function Actualites() {
         ))}
         */}
 
-        <section className="grid gap-6 xl:grid-cols-[1fr_.42fr]" data-testid="actualites-source-wall-section">
+        <section className={`grid gap-6 ${INTERNAL_WIDGETS ? "xl:grid-cols-[1fr_.42fr]" : "grid-cols-1"}`} data-testid="actualites-source-wall-section">
           <Card className="theme-panel-surface rounded-[1.9rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="actualites-feed-wall">
             <CardContent className="space-y-5 p-5 sm:p-6">
               <div className="flex items-center justify-between gap-3">
