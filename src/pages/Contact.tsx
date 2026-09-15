@@ -1,7 +1,7 @@
 import { PageShell } from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+
 import { Textarea } from "@/components/ui/textarea";
 import { Mail, MessageSquare, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -53,9 +53,9 @@ const Contact = () => {
               className="contact-form-exclude trailer-no-theme tilt-card space-y-5 p-6 rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 shadow-[0_24px_80px_-28px_rgba(0,0,0,0.75)]"
               data-testid="contact-form"
             >
-              <div className="space-y-2">
+              <div className="relative space-y-2">
                 <Input id="email" type="email" required placeholder="Ton adresse email..." className="bg-white/[0.05] border-white/15 backdrop-blur-md pl-10" data-testid="contact-email-input" />
-                <Mail className="pointer-events-none absolute ml-3 mt-3 h-4 w-4 text-white/50" aria-hidden="true" data-testid="contact-email-icon" />
+                <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/50" aria-hidden="true" data-testid="contact-email-icon" />
               </div>
               <div className="space-y-2 relative">
                 <Textarea id="message" required rows={9} placeholder="Ton message, ta question ou ta demande..." className="min-h-[220px] bg-white/[0.05] border-white/15 backdrop-blur-md" data-testid="contact-message-input" />
