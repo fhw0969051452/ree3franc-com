@@ -1285,6 +1285,18 @@ export default function AnimeCatalog() {
                   >
                     Déplacer le lecteur
                   </button>
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="glass"
+                    className="h-8 w-8 rounded-full"
+                    onClick={toggleMute}
+                    aria-label={isMuted ? "Activer le son" : "Couper le son"}
+                    title={isMuted ? "Activer le son" : "Couper le son"}
+                    data-testid="catalog-floating-mute-button"
+                  >
+                    {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                  </Button>
                   <Button type="button" size="icon" variant="glass" className="h-8 w-8 rounded-full text-white" onClick={() => setFloatingPlayer(null)} data-testid="catalog-floating-player-close">
                     <X className="h-4 w-4" /><span className="sr-only">Fermer le lecteur</span>
                   </Button>
@@ -1361,6 +1373,14 @@ export default function AnimeCatalog() {
                               aria-label="Activer le son du lecteur vidéo"
                               data-testid="catalog-player-activate-sound-overlay"
                             />
+                          )}
+                          {floatingPlayer && (
+                            <div className="pointer-events-none absolute inset-0 z-[2]" aria-hidden="true" data-testid="catalog-youtube-branding-masks">
+                              <span className="absolute right-0 top-0 h-14 w-24 rounded-bl-2xl bg-background" />
+                              <span className="absolute bottom-0 left-1/2 h-10 w-40 -translate-x-1/2 rounded-t-2xl bg-background" />
+                              <span className="absolute bottom-0 right-0 h-10 w-28 rounded-tl-2xl bg-background" />
+                              {!isPlaying && <span className="absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background" />}
+                            </div>
                           )}
 
                         </div>
