@@ -1736,17 +1736,12 @@ export default function AnimeCatalog() {
 
             {pagedItems.length ? (
               viewMode === "carousel" ? (
-              <div className="theme-panel-surface w-full h-[600px] relative mt-10 rounded-[2rem] overflow-hidden border border-[var(--theme-border-soft)]">
-                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08),transparent)]" />
-                 <ErrorBoundary fallback={<div className="flex h-full items-center justify-center"><p>Impossible de charger la 3D.</p><Button onClick={() => setViewMode("grid")}>Retour à la grille</Button></div>}>
-                   <Canvas camera={{ position: [0, 2, 8], fov: 45 }}>
-                      <ambientLight intensity={0.5} />
-                      <pointLight position={[10, 10, 10]} intensity={1} />
-                      <Carousel3D items={pagedItems.slice(0, 20)} onSelect={(media: any) => { setActivePlayerId(media.id); setDetailMedia(media); }} activeId={activePlayerId} />
-                      <OrbitControls enableZoom={false} maxPolarAngle={Math.PI / 2} minPolarAngle={Math.PI / 2.5} />
-                   </Canvas>
-                 </ErrorBoundary>
-                 <div className="absolute top-4 left-4 text-xs text-white/50 bg-black/50 px-3 py-1 rounded-full backdrop-blur-sm border border-white/10 pointer-events-none">Faites glisser pour tourner</div>
+              <div className="mt-10">
+                <PosterCoverflow
+                  items={filteredSorted}
+                  activeId={activePlayerId}
+                  onSelect={(media: any) => { setActivePlayerId(media.id); setDetailMedia(media); }}
+                />
               </div>
             ) : (
               <div className="grid grid-cols-4 gap-2 sm:gap-3 xl:gap-4" data-testid="catalog-grid">
