@@ -13,8 +13,8 @@ import { getSiteOrigin } from "@/lib/siteOrigin";
 
 const PRIMARY_SITE = getSiteOrigin();
 const ALTERNATE_SITES: string[] = [];
-const OG_IMAGE = `${PRIMARY_SITE}/lovanet-logo-custom.png`;
-const LOGO = `${PRIMARY_SITE}/lovanet-logo-custom.png`;
+const OG_IMAGE = `${PRIMARY_SITE}/favicon.png`;
+const LOGO = `${PRIMARY_SITE}/favicon.png`;
 const GOOGLE_SITE_VERIFICATION = (import.meta.env.VITE_GOOGLE_SITE_VERIFICATION ?? "");
 const BING_SITE_VERIFICATION = (import.meta.env.VITE_BING_SITE_VERIFICATION ?? "");
 const YANDEX_SITE_VERIFICATION = (import.meta.env.VITE_YANDEX_SITE_VERIFICATION ?? "");
@@ -23,21 +23,16 @@ const NAVER_SITE_VERIFICATION = (import.meta.env.VITE_NAVER_SITE_VERIFICATION ??
 
 const KEYWORDS = [
   "anime",
-  "AnimeMoments",
-  "Animer officiel",
-  "Anime.Moments.officiel",
-  "AnimemomentsAnimeofficiel",
   "ree3franc",
   "ree3franc.com",
-  "ree3franc.com",
   "manga animé",
-  "catalogue anime",
+  "sélection anime",
   "magasin manga",
-  "vidéos anime",
-  "YouTube anime",
-  "TikTok anime",
   "Cinéma anime",
   "actus anime",
+  "gaming anime",
+  "Game Station",
+  "Studio IA",
   "poster anime",
   "figurine anime",
   "manga",
@@ -58,10 +53,11 @@ function breadcrumbFor(route: string, canonical: string) {
     "/anime-countdown": "Anime prochainement",
     "/prime-video": "Cinéma",
     "/actualites": "Actus",
+    "/ai-hub": "Studio IA",
     "/leaderboard": "Podium",
     "/profile": "Espace client",
     "/login": "Connexion",
-    "/contact": "Contact",
+    "/contact": "Nous écrire",
     "/legals": "Mentions légales",
   };
   return {
@@ -103,10 +99,11 @@ export function LocalizedHead() {
     { name: "Sélection Anime", url: `${PRIMARY_SITE}/anime-catalog` },
     { name: "Cinéma", url: `${PRIMARY_SITE}/prime-video` },
     { name: "Actus", url: `${PRIMARY_SITE}/actualites` },
+    { name: "Studio IA", url: `${PRIMARY_SITE}/ai-hub` },
     { name: "Podium", url: `${PRIMARY_SITE}/leaderboard` },
     { name: "Espace client", url: `${PRIMARY_SITE}/profile` },
     { name: "Connexion", url: `${PRIMARY_SITE}/login` },
-    { name: "Contact", url: `${PRIMARY_SITE}/contact` },
+    { name: "Nous écrire", url: `${PRIMARY_SITE}/contact` },
   ];
 
   const graph = {
@@ -115,16 +112,11 @@ export function LocalizedHead() {
       {
         "@type": "Organization",
         "@id": `${PRIMARY_SITE}/#organization`,
-        name: "ree3franc Anime.Moments.officiel",
-        alternateName: ["AnimemomentsAnimeofficiel", "Moments Anime Officiel", "Animer officiel"],
+        name: "ree3franc",
         url: PRIMARY_SITE,
         logo: LOGO,
         image: OG_IMAGE,
-        sameAs: [
-          "https://www.youtube.com/@animemomentsanimeofficiel",
-          "https://www.tiktok.com/@anime.moments.officiel",
-          ...ALTERNATE_SITES,
-        ],
+        sameAs: ALTERNATE_SITES,
         contactPoint: [
           {
             "@type": "ContactPoint",
@@ -159,14 +151,6 @@ export function LocalizedHead() {
             { "@type": "Offer", name: "Sélection anime", url: `${PRIMARY_SITE}/anime-catalog` },
             { "@type": "Offer", name: "Espace client", url: `${PRIMARY_SITE}/profile` },
           ],
-        },
-        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", reviewCount: "1284", bestRating: "5" },
-        review: {
-          "@type": "Review",
-          name: "Avis éditorial ree3franc",
-          reviewBody: "Plateforme anime complète réunissant vidéos, catalogue, magasin manga et actus Anime.Moments.officiel.",
-          reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-          author: { "@type": "Organization", name: "ree3franc" },
         },
       },
       {
@@ -212,7 +196,6 @@ export function LocalizedHead() {
         inLanguage: HREFLANG_MAP[locale],
         isPartOf: { "@id": `${PRIMARY_SITE}/#website` },
         primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE },
-        dateModified: new Date().toISOString(),
       },
       breadcrumbFor(route, canonical),
     ],
@@ -228,9 +211,9 @@ export function LocalizedHead() {
       <meta name="keywords" content={KEYWORDS} />
       <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1" />
       <meta name="googlebot" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1" />
-      <meta name="author" content="ree3franc Anime.Moments.officiel" />
+      <meta name="author" content="ree3franc" />
       <meta name="publisher" content="ree3franc" />
-      <meta name="news_keywords" content="anime, manga, AnimeMoments, ree3franc, YouTube anime, TikTok anime, Cinéma anime" />
+      <meta name="news_keywords" content="anime, manga, ree3franc, gaming, Game Station, Studio IA, Cinéma anime" />
       {GOOGLE_SITE_VERIFICATION ? <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} /> : null}
       {BING_SITE_VERIFICATION ? <meta name="msvalidate.01" content={BING_SITE_VERIFICATION} /> : null}
       {YANDEX_SITE_VERIFICATION ? <meta name="yandex-verification" content={YANDEX_SITE_VERIFICATION} /> : null}

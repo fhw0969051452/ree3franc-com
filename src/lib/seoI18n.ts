@@ -15,6 +15,7 @@ export type RouteKey =
   | "/anime-countdown"
   | "/prime-video"
   | "/actualites"
+  | "/ai-hub"
   | "/leaderboard"
   | "/profile"
   | "/login"
@@ -30,6 +31,7 @@ export const ROUTES: RouteKey[] = [
   "/anime-countdown",
   "/prime-video",
   "/actualites",
+  "/ai-hub",
   "/leaderboard",
   "/profile",
   "/login",
@@ -41,18 +43,19 @@ type Meta = { title: string; description: string };
 
 // Route-level snippets used by search engines for each service page.
 const ROUTE_DESCRIPTIONS: Record<RouteKey, string> = {
-  "/": "ree3franc  Accueil anime, manga, gaming, pop culture japonaise.",
-  "/anime-moments": "Moments Anime : page officielle avec sélections vidéo, aperçus, nouveautés et accès direct aux services ree3franc.",
-  "/univers": "Monde ree3franc : entrée rapide vers les vidéos, le magasin, le catalogue, les actus et les services du compte.",
-  "/shop": "Magasin ree3franc : posters, collectors, vêtements et produits manga, avec accès panier et parcours client.",
-  "/anime-catalog": "Sélection anime ree3franc : fiches, trailers et recherche de titres pour explorer les séries et films.",
-  "/anime-countdown": "Anime prochainement : calendrier et compte à rebours des prochaines sorties d'épisodes et de saisons.",
-  "/prime-video": "Cinéma ree3franc : sélection d'anime, lecture continue et recommandations par univers.",
-  "/actualites": "Actus ree3franc : annonces, nouveautés vidéo, sorties produits et informations de la plateforme.",
-  "/leaderboard": "Podium ree3franc : top membres, points, progression et activités de la communauté.",
+  "/": "Toute la culture anime et manga sur ree3franc : cinéma, prochaines sorties, sélections, prépare ta Game Station et explore les jeux et les avantages à venir.",
+  "/anime-moments": "Retrouvez les Moments Anime de ree3franc : sélections, scènes marquantes, nouveautés et découvertes autour de vos univers préférés.",
+  "/univers": "Explorez le Monde ree3franc : anime, manga, cinéma, jeux, sélections, actualités et expériences réunis au même endroit.",
+  "/shop": "Découvrez le Magasin ree3franc : posters, collectors, vêtements et produits inspirés de la culture anime et manga.",
+  "/anime-catalog": "Parcourez la Sélection ree3franc : fiches, bandes-annonces et recherche de séries et films anime à découvrir.",
+  "/anime-countdown": "Suivez les prochaines sorties anime sur ree3franc avec le calendrier et les comptes à rebours des épisodes et saisons.",
+  "/prime-video": "Découvrez le Cinéma ree3franc : une sélection de films, séries anime et recommandations par univers.",
+  "/actualites": "Suivez les Actus ree3franc : nouveautés anime, manga, gaming, cinéma et culture pop japonaise.",
+  "/ai-hub": "Prépare ta Game Station avec le Studio IA ree3franc et explore les jeux, créations et avantages à venir.",
+  "/leaderboard": "Découvrez le Podium ree3franc : classements, points, progression et activités de la communauté.",
   "/profile": "Espace client ree3franc : profil, préférences, favoris et paramètres de compte utilisateur.",
   "/login": "Connexion ree3franc : accès sécurisé à votre compte, à vos favoris et à vos services personnalisés.",
-  "/contact": "Contact ree3franc : support, assistance compte, demandes magasin et informations générales.",
+  "/contact": "Écrivez à ree3franc pour toute demande liée au site, au compte, au magasin ou aux informations générales.",
   "/legals": "Mentions légales ree3franc : informations éditeur, conditions d'utilisation et politique de confidentialité.",
 };
 
@@ -60,19 +63,20 @@ const ROUTE_DESCRIPTIONS: Record<RouteKey, string> = {
 // exact wording requested by the brand.
 const TITLES: Record<Locale, Record<RouteKey, string>> = {
   fr: {
-    "/": "ree3franc : accueil anime manga officiel",
-    "/anime-moments": "ree3franc : page officielle ree3franc",
-    "/univers": "Monde ree3franc : vidéos, shorts, catalogue anime et magasin",
-    "/shop": "Magasin ree3franc : Posters, collectors et vêtements anime",
-    "/anime-catalog": "Sélection Anime : 1500+ animés avec trailers",
-    "/anime-countdown": "Anime prochainement : Countdown live des sorties",
-    "/prime-video": "Cinéma : ree3franc streaming",
-    "/actualites": "Actus Anime : nouveautés vidéos, produits et manga",
-    "/leaderboard": "Podium : Podium ree3franc",
+    "/": "ree3franc : anime, manga, cinéma et gaming",
+    "/anime-moments": "Moments Anime : sélections et nouveautés | ree3franc",
+    "/univers": "Monde anime et manga | ree3franc",
+    "/shop": "Magasin anime et manga | ree3franc",
+    "/anime-catalog": "Sélection anime : séries et films | ree3franc",
+    "/anime-countdown": "Prochainement : sorties anime | ree3franc",
+    "/prime-video": "Cinéma anime : films et séries | ree3franc",
+    "/actualites": "Actus anime, manga et gaming | ree3franc",
+    "/ai-hub": "Studio IA et Game Station | ree3franc",
+    "/leaderboard": "Podium de la communauté | ree3franc",
     "/profile": "Espace client : Profil ree3franc",
     "/login": "Connexion : Compte ree3franc",
-    "/contact": "Contact : ree3franc ree3franc",
-    "/legals": "Mentions légales : ree3franc ree3franc",
+    "/contact": "Nous écrire | ree3franc",
+    "/legals": "Mentions légales | ree3franc",
   },
   en: {
     "/": "ree3franc : official anime manga portal",
@@ -83,6 +87,7 @@ const TITLES: Record<Locale, Record<RouteKey, string>> = {
     "/anime-countdown": "Upcoming Anime : Live release countdown",
     "/prime-video": "Cinéma : ree3franc streaming",
     "/actualites": "Anime News : videos, products and manga updates",
+    "/ai-hub": "AI Studio and Game Station | ree3franc",
     "/leaderboard": "Podium : ree3franc ranking",
     "/profile": "Client Area : ree3franc profile",
     "/login": "Sign in : ree3franc account",
@@ -98,6 +103,7 @@ const TITLES: Record<Locale, Record<RouteKey, string>> = {
     "/anime-countdown": "Próximos anime : cuenta atrás en directo",
     "/prime-video": "Cinéma : ree3franc streaming",
     "/actualites": "Noticias Anime : novedades de vídeos, productos y manga",
+    "/ai-hub": "Estudio IA y Game Station | ree3franc",
     "/leaderboard": "Podium : clasificación ree3franc",
     "/profile": "Área cliente : perfil ree3franc",
     "/login": "Iniciar sesión : cuenta ree3franc",
@@ -113,6 +119,7 @@ const TITLES: Record<Locale, Record<RouteKey, string>> = {
     "/anime-countdown": "Kommende Anime : Live-Countdown",
     "/prime-video": "Cinéma : ree3franc Streaming",
     "/actualites": "Anime News : Videos, Produkte und Manga Updates",
+    "/ai-hub": "KI-Studio und Game Station | ree3franc",
     "/leaderboard": "Podium : ree3franc Rangliste",
     "/profile": "Kundenbereich : ree3franc Profil",
     "/login": "Anmeldung : ree3franc Konto",
@@ -128,6 +135,7 @@ const TITLES: Record<Locale, Record<RouteKey, string>> = {
     "/anime-countdown": "Anime in arrivo : countdown live",
     "/prime-video": "Cinéma : ree3franc streaming",
     "/actualites": "News Anime : novità video, prodotti e manga",
+    "/ai-hub": "Studio IA e Game Station | ree3franc",
     "/leaderboard": "Podium : classifica ree3franc",
     "/profile": "Area cliente : profilo ree3franc",
     "/login": "Accesso : account ree3franc",
@@ -143,6 +151,7 @@ const TITLES: Record<Locale, Record<RouteKey, string>> = {
     "/anime-countdown": "Próximos anime : contagem regressiva ao vivo",
     "/prime-video": "Cinéma : ree3franc streaming",
     "/actualites": "Notícias Anime : novidades de vídeos, produtos e manga",
+    "/ai-hub": "Estúdio de IA e Game Station | ree3franc",
     "/leaderboard": "Podium : ranking ree3franc",
     "/profile": "Área do cliente : perfil ree3franc",
     "/login": "Entrar : conta ree3franc",
@@ -158,6 +167,7 @@ const TITLES: Record<Locale, Record<RouteKey, string>> = {
     "/anime-countdown": "配信予定アニメ : ライブ カウントダウン",
     "/prime-video": "Cinéma : ree3franc 配信",
     "/actualites": "アニメニュース : 動画・商品・マンガ最新情報",
+    "/ai-hub": "AIスタジオとゲームステーション | ree3franc",
     "/leaderboard": "Podium : ree3franc ランキング",
     "/profile": "会員ページ : ree3franc プロフィール",
     "/login": "ログイン : ree3franc アカウント",
@@ -173,6 +183,7 @@ const TITLES: Record<Locale, Record<RouteKey, string>> = {
     "/anime-countdown": "即将上线动漫 : 实时倒计时",
     "/prime-video": "Cinéma : ree3franc 流媒体",
     "/actualites": "动漫新闻 : 视频、商品与漫画更新",
+    "/ai-hub": "AI 工作室与游戏空间 | ree3franc",
     "/leaderboard": "Podium : ree3franc 排行榜",
     "/profile": "用户空间 : ree3franc 个人资料",
     "/login": "登录 : ree3franc 账户",

@@ -784,12 +784,12 @@ function Actualites() {
   }, [slug, detail?.item]);
 
   const pageTitle = detail?.item
-    ? `${detail.item.title} — Actus premium ree3franc`
-    : "Actus premium anime, manga, gaming et pop culture — ree3franc";
+    ? `${detail.item.title} | Actus ree3franc`
+    : "Actus anime, manga et gaming | ree3franc";
 
   const pageDescription = detail?.item
     ? stripHtml(detail.item.description || detail.item.excerpt || detail.item.content).slice(0, 180)
-    : "Vraies actus premium issues de sources publiques anime, manga, gaming et culture pop japonaise, agrégées automatiquement par ree3franc.";
+    : "Suivez les Actus ree3franc : nouveautés anime, manga, gaming, cinéma et culture pop japonaise.";
 
   const canonical = detail?.item ? `${PRIMARY_SITE}/actualites/${detail.item.slug}` : `${PRIMARY_SITE}/actualites`;
   const detailParagraphs = useMemo(() => articleParagraphs(detail?.item), [detail]);

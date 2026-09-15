@@ -47,8 +47,6 @@ Host: ree3franc.com
 Sitemap: https://ree3franc.com/sitemap.xml
 Sitemap: https://ree3franc.com/sitemap-pages.xml
 Sitemap: https://ree3franc.com/sitemap-locales.xml
-Sitemap: https://ree3franc.com/sitemap.xml
-Sitemap: https://ree3franc.com/sitemap.xml
 Sitemap: https://ree3franc.com/sitemap-index.xml
 Sitemap: https://ree3franc.com/sitemap-i18n.xml
 Sitemap: https://ree3franc.com/sitemap-actualites.xml
