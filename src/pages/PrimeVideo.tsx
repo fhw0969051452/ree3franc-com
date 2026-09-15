@@ -135,8 +135,9 @@ const PrimeVideo = () => {
     setMainVideoUnavailable(false);
     setCandidateIndex(0);
     setIsPlaying(true);
+    setOrientation("cinema");
     const w = Math.min(560, window.innerWidth - 24);
-    const h = w * 0.68;
+    const h = w * (9 / 16);
     // Centré dans la fenêtre visible (jamais masqué en haut par le menu).
     const x = Math.max(12, (window.innerWidth - w) / 2);
     const y = Math.max(12, (window.innerHeight - h) / 2);
@@ -149,7 +150,7 @@ const PrimeVideo = () => {
     const startX = event.clientX;
     const startY = event.clientY;
     const origin = floatingPlayer;
-    const h = origin.w * 0.68;
+    const h = origin.w * (9 / 16);
     const move = (ev: PointerEvent) => {
       setFloatingPlayer({
         ...origin,
@@ -693,7 +694,8 @@ const PrimeVideo = () => {
           )}
           <div
             ref={playerContainerRef}
-            className={cn("mx-auto w-full max-w-[1600px] rounded-[2rem] overflow-hidden bg-black border border-sky-500/30 shadow-[0_40px_120px_-40px_hsl(211_100%_50%/0.5)] relative transition-all duration-300", orientation === "cinema" ? "aspect-video" : "aspect-[9/16] max-w-md")}
+            data-testid="prime-main-player"
+            className={cn("mx-auto w-full max-w-[1600px] rounded-[2rem] overflow-hidden bg-black border border-sky-500/30 shadow-[0_40px_120px_-40px_hsl(211_100%_50%/0.5)] relative transition-all duration-300", floatingPlayer || orientation === "cinema" ? "aspect-video" : "aspect-[9/16] max-w-md")}
             style={floatingPlayer ? { position: "fixed", left: floatingPlayer.x, top: floatingPlayer.y, width: floatingPlayer.w, maxWidth: floatingPlayer.w, zIndex: 80 } : undefined}
           >
             <div className="relative h-full w-full bg-black flex items-center justify-center group">

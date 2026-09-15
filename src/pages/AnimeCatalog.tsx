@@ -893,7 +893,7 @@ export default function AnimeCatalog() {
     setIsPlaying(true);
     void activatePlayer(media, { unlockSound: true });
     const w = Math.min(560, window.innerWidth - 24);
-    const h = w * 0.68;
+    const h = w * (9 / 16);
     // Centré dans la fenêtre visible (jamais masqué en haut par le menu).
     const x = Math.max(12, (window.innerWidth - w) / 2);
     const y = Math.max(12, (window.innerHeight - h) / 2);
@@ -906,7 +906,7 @@ export default function AnimeCatalog() {
     const startX = event.clientX;
     const startY = event.clientY;
     const origin = floatingPlayer;
-    const h = origin.w * 0.68;
+    const h = origin.w * (9 / 16);
     const move = (ev: PointerEvent) => {
       setFloatingPlayer({
         ...origin,
@@ -1304,8 +1304,8 @@ export default function AnimeCatalog() {
               ) : activePlayer ? (
                 <div className="relative space-y-5">
                   
-<div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-black" data-testid="catalog-giant-player-stage">
-                    <div className="aspect-[16/9] min-h-[280px] sm:min-h-[440px]">
+<div className={`relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-black ${floatingPlayer ? "aspect-video w-full" : ""}`} data-testid="catalog-giant-player-stage">
+                    <div className={floatingPlayer ? "absolute inset-0 h-full w-full" : "aspect-video min-h-[280px] sm:min-h-[440px]"}>
                       
                       {playerMode !== "hidden" && catalogActiveTrailerId ? (
 
