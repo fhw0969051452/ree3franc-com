@@ -235,7 +235,7 @@ export default function AnimeCatalog() {
     }, 6000);
     return () => clearInterval(interval);
   }, []);
-    const [showVideoPrompt, setShowVideoPrompt] = useState(true);
+    const [showVideoPrompt, setShowVideoPrompt] = useState(false);
   const [recommendations, setRecommendations] = useState<Media[]>([]);
   const PAGE_SIZE = 48;
   const [renderCount, setRenderCount] = useState<number>(PAGE_SIZE);
@@ -837,11 +837,7 @@ export default function AnimeCatalog() {
   };
 
   const activatePlayer = async (media: Media, options?: { forceFavorite?: boolean; unlockSound?: boolean }) => {
-    if (options?.forceFavorite) {
-      if (!favoriteIds.includes(media.id)) {
-        authToggleFavorite(media.id);
-      }
-    }
+    // Aucun ajout automatique aux favoris : seuls les favoris choisis manuellement comptent.
     if (options?.unlockSound) {
       setSoundUnlocked(true);
     }
@@ -1032,15 +1028,8 @@ export default function AnimeCatalog() {
     if (!allMedia.length) return;
     if (selectedSeoMedia && activePlayerId !== selectedSeoMedia.id) {
       setActivePlayerId(selectedSeoMedia.id);
-      return;
     }
-    if (activePlayerId == null && favoriteIds.length) {
-      const nextFavorite = favoriteIds.find((id) => allMedia.some((media) => media.id === id));
-      if (typeof nextFavorite === "number") {
-        setActivePlayerId(nextFavorite);
-      }
-    }
-  }, [activePlayerId, allMedia, favoriteIds, selectedSeoMedia]);
+  }, [activePlayerId, allMedia, selectedSeoMedia]);
 
   // Deep link from the portal trailer strip: /selection?anime=..&trailer=..&autoplay=1
   useEffect(() => {
@@ -1060,11 +1049,10 @@ export default function AnimeCatalog() {
     const stillExists = allMedia.some((media) => media.id === activePlayerId);
     if (!stillExists) {
       if (seoAnimeId && forcedTrailerId && activePlayerId === Number(seoAnimeId)) return;
-      const nextId = favoriteIds[0] ?? videoSuggestionItems[0]?.id ?? null;
-      setActivePlayerId(nextId);
-      syncSearchParam(nextId ? allMedia.find((entry) => entry.id === nextId) ?? null : null);
+      setActivePlayerId(null);
+      syncSearchParam(null);
     }
-  }, [activePlayerId, allMedia, favoriteIds, forcedTrailerId, seoAnimeId, videoSuggestionItems]);
+  }, [activePlayerId, allMedia, forcedTrailerId, seoAnimeId]);
 
   useEffect(() => {
     if (!activePlayer) {
@@ -1082,16 +1070,7 @@ export default function AnimeCatalog() {
     setIsMuted(!soundUnlocked);
   }, [activePlayer?.id, availabilityReady, soundUnlocked, wantsAutoplay]);
 
-  useEffect(() => {
-    if (suggestionPreparedRef.current) return;
-    if (loading || gridLoading || !promptPreviewItems.length) return;
-    suggestionPreparedRef.current = true;
-    if (!activePlayerId && !deepLinkTrailerId && !seoAnimeId) {
-      setActivePlayerId(promptPreviewItems[0].id);
-      syncSearchParam(promptPreviewItems[0]);
-    }
-    setShowVideoPrompt(true);
-  }, [activePlayerId, deepLinkTrailerId, gridLoading, loading, promptPreviewItems, seoAnimeId]);
+  // Plus de présélection automatique : l'utilisateur choisit lui-même un titre.
 
   useEffect(() => {
     setRenderCount(PAGE_SIZE);
