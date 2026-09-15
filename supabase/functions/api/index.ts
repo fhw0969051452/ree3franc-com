@@ -1038,7 +1038,10 @@ Deno.serve(async (req) => {
       return await handleTranslate(req);
     }
     if (route === "prime/multilingual-trailers") {
-      if (!(await requireSyncSecret(req))) return json({ error: "unauthorized" }, 401);
+      // Lecture publique (même niveau que prime/catalog) : la clé publique suffit.
+      if (!requirePublicClientKey(req) && !(await requireSyncSecret(req))) {
+        return json({ error: "unauthorized" }, 401);
+      }
       return await handleMultilingualTrailers(url);
     }
     if (route === "prime/catalog") return await handlePrimeCatalog(url);
