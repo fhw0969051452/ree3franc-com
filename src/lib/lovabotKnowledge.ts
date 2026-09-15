@@ -24,18 +24,18 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     link: { label: "Ouvrir la Sélection", to: "/anime-catalog" },
   },
   {
-    id: "youtube",
-    keywords: ["youtube", "chaine", "chaîne", "video youtube", "abonner", "abonnement"],
+    id: "selection",
+    keywords: ["selection", "sélection", "catalogue", "animes", "fiches", "series", "séries"],
     answer:
-      "La page Chaîne YouTube affiche les dernières vidéos synchronisées automatiquement (toutes les 5 minutes). Si une vidéo récente manque, utilise le bouton de synchronisation manuelle en haut de la page.",
-    link: { label: "Voir la chaîne", to: "/chaine-youtube" },
+      "La page Sélection regroupe plus de 1500 animés avec fiches, trailers, synopsis et notes. Utilise la recherche et les filtres pour trouver une série.",
+    link: { label: "Ouvrir Sélection", to: "/anime-catalog" },
   },
   {
-    id: "tiktok",
-    keywords: ["tiktok", "tik tok", "shorts", "miniature", "vertical"],
+    id: "moments",
+    keywords: ["moments", "moments anime", "trailers", "extraits"],
     answer:
-      "La page TikTok liste les vidéos courtes avec leurs miniatures. La synchro est automatique ; le bouton de sync manuel force la mise à jour et régénère les miniatures manquantes.",
-    link: { label: "Ouvrir TikTok", to: "/tiktok" },
+      "Moments Anime rassemble les trailers et extraits marquants, avec lecture en plein écran.",
+    link: { label: "Ouvrir Moments Anime", to: "/anime-moments" },
   },
   {
     id: "prime",
