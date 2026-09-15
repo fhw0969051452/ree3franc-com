@@ -209,6 +209,7 @@ export default function AnimeCatalog() {
   const [activeTrailerLang, setActiveTrailerLang] = useState<string>("vostfr");
   const [catalogCandidateIndex, setCatalogCandidateIndex] = useState(0);
   const [playerMode, setPlayerMode] = useState<PlayerMode>("video");
+  const [floatingPlayer, setFloatingPlayer] = useState<{ x: number; y: number; w: number } | null>(null);
     const { favorites: favoriteIds, toggleFavorite: authToggleFavorite, ratings, rateAnime } = useAuth();
   const toggleFavorite = (media: Media) => { authToggleFavorite(media.id); };
   const [isMuted, setIsMuted] = useState(true);
