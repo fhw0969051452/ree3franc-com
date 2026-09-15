@@ -208,6 +208,7 @@ export default function AnimeCatalog() {
   const [detailMedia, setDetailMedia] = useState<Media | null>(null);
   const [detailTrailers, setDetailTrailers] = useState<Record<string, any[]>>({});
   const [activeTrailerLang, setActiveTrailerLang] = useState<string>("vostfr");
+  const [forceFrSubs, setForceFrSubs] = useState(false);
   const [catalogCandidateIndex, setCatalogCandidateIndex] = useState(0);
   const [playerMode, setPlayerMode] = useState<PlayerMode>("video");
   const [floatingPlayer, setFloatingPlayer] = useState<{ x: number; y: number; w: number } | null>(null);
@@ -1239,6 +1240,33 @@ export default function AnimeCatalog() {
       <PageShell className="page-nav-glass catalogue-monochrome actualites-monochrome min-h-screen overflow-hidden text-foreground">
         <section className="px-4 pb-5 pt-4 md:px-8 xl:px-10" data-testid="catalog-premium-player-section">
           <div className="mx-auto max-w-[1120px] space-y-6">
+            {activePlayer && (
+              <div className="flex flex-wrap items-center justify-end gap-2" data-testid="catalog-external-language-controls">
+                {availableCatalogLangs.length > 1 && (
+                  <AudioLanguageSwitcher
+                    activeLang={activeTrailerLang || "vo"}
+                    languages={availableCatalogLangs}
+                    sources={catalogTrailerSources}
+                    onLanguageChange={(lang) => {
+                      releaseDeepLink();
+                      setActiveTrailerLang(lang);
+                      setIsPlaying(true);
+                    }}
+                  />
+                )}
+                <Button
+                  type="button"
+                  variant="glass"
+                  className={`h-9 rounded-full px-3 text-xs ${forceFrSubs ? "border-primary text-primary" : ""}`}
+                  onClick={() => setForceFrSubs((value) => !value)}
+                  aria-pressed={forceFrSubs}
+                  title="Forcer les sous-titres français si disponibles"
+                  data-testid="catalog-subtitle-toggle"
+                >
+                  ST FR
+                </Button>
+              </div>
+            )}
             {(() => {
               const playerShell = (
             <div
@@ -1276,25 +1304,6 @@ export default function AnimeCatalog() {
               ) : activePlayer ? (
                 <div className="relative space-y-5">
                   
-                  {availableCatalogLangs.length > 1 && (
-                    <div data-floating-hide className="mb-4 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 rounded-xl border-2 border-amber-500/80 bg-amber-500/20 p-4 shadow-[0_0_20px_rgba(245,158,11,0.3)] z-20 relative">
-                      <span className="text-sm sm:text-base font-black uppercase tracking-widest text-amber-400 flex items-center gap-2">
-                        <Sparkles className="w-5 h-5" /> Choisir la langue / Sous-titres du Trailer :
-                      </span>
-                      <Select value={activeTrailerLang} onValueChange={(val) => { releaseDeepLink(); setActiveTrailerLang(val); setIsPlaying(true); }}>
-                        <SelectTrigger className="w-full sm:w-[220px] h-10 bg-black/80 border-amber-500/50 text-white font-bold text-sm">
-                          <SelectValue placeholder="Changer la langue..." />
-                        </SelectTrigger>
-                        <SelectContent className="bg-black/95 border-amber-500/50 text-white">
-                          {availableCatalogLangs.map(lang => (
-                            <SelectItem key={lang} value={lang} className="focus:bg-amber-500/20 focus:text-amber-400 cursor-pointer">
-                              {CATALOG_VERSION_LABELS[lang] || lang.toUpperCase()}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  )}
 <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-black" data-testid="catalog-giant-player-stage">
                     <div className="aspect-[16/9] min-h-[280px] sm:min-h-[440px]">
                       
@@ -1304,7 +1313,7 @@ export default function AnimeCatalog() {
                           <YouTubeEmbed
                             key={`catalog-player-${activePlayer.id}-${deepLinkTrailerId || "default"}-${playerMode}-${activeTrailerLang}-${catalogCandidateIndex}`}
                             videoId={playerMode === "video" ? catalogActiveTrailerId : undefined}
-                            captionLang={activeTrailerLang === "vostfr" ? "fr" : undefined}
+                            captionLang={(forceFrSubs || activeTrailerLang === "vostfr") ? "fr" : undefined}
                             title={activeTrailerLang && detailTrailers[activeTrailerLang]?.[0]?.title ? detailTrailers[activeTrailerLang][0].title : mediaTitle(activePlayer)}
                             autoplay
                             muted={!soundUnlocked}
@@ -1475,20 +1484,6 @@ export default function AnimeCatalog() {
                             {isMuted ? "Activer" : "Couper"}
                           </Button>
                           
-                          {activePlayer && availableCatalogLangs.length > 1 && (
-                            <div className="flex w-full">
-                              <AudioLanguageSwitcher 
-                                activeLang={activeTrailerLang || "ja"}
-                                languages={availableCatalogLangs}
-                                sources={catalogTrailerSources}
-                                onLanguageChange={(lang) => {
-                                  releaseDeepLink();
-                                  setActiveTrailerLang(lang);
-                                  setIsPlaying(true);
-                                }}
-                              />
-                            </div>
-                          )}
                           <Button type="button" variant="glass" className="min-h-[48px] rounded-2xl text-white" onClick={openMiniPlayer} disabled={!activePlayer} data-testid="catalog-player-pip-button">
                             <PictureInPicture2 className="h-4 w-4" /> {pipOpen ? "Fermer PiP" : "Ouvrir PiP"}
                           </Button>
