@@ -50,3 +50,5 @@ Sitemap: https://ree3franc.com/sitemap-locales.xml
 Sitemap: https://ree3franc.com/sitemap-index.xml
 Sitemap: https://ree3franc.com/sitemap-i18n.xml
 Sitemap: https://ree3franc.com/sitemap-actualites.xml
+Sitemap: https://ree3franc.com/sitemap-images.xml
+Sitemap: https://ree3franc.com/news-sitemap.xml

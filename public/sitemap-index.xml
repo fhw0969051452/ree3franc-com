@@ -2,4 +2,7 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap><loc>https://ree3franc.com/sitemap.xml</loc></sitemap>
   <sitemap><loc>https://ree3franc.com/sitemap-i18n.xml</loc></sitemap>
+  <sitemap><loc>https://ree3franc.com/sitemap-images.xml</loc></sitemap>
+  <sitemap><loc>https://ree3franc.com/news-sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://ree3franc.com/sitemap-actualites.xml</loc></sitemap>
 </sitemapindex>

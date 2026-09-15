@@ -1,213 +1,2354 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://ree3franc.com/actualites/video-attack-on-titan-1</loc>
-    <lastmod>2026-07-19T16:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/anime-corner-the-dangers-in-my-heart-manga-has-officially-ended-after-8-years-of-serialization</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T08:21:34.000Z</news:publication_date>
+      <news:title>The Dangers in My Heart Manga Has Officially Ended After 8 Years of Serialization</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789460444-cdae023eb1f282029c1f58da862f4c0f-1024x576.png</image:loc><image:title>The Dangers in My Heart Manga Has Officially Ended After 8 Years of Serialization</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/video-demon-slayer-kimetsu-no-yaiba-2</loc>
-    <lastmod>2026-07-19T13:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/ign-fr-marathon-reporte-sa-prochaine-mise-a-jour-majeure-donne-la-priorite-au-pve-et-abandonne-du</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T08:19:05.000Z</news:publication_date>
+      <news:title>Marathon reporte sa prochaine mise à jour majeure, donne la priorité au PvE et abandonne du contenu saisonnier sur fond de difficultés chez Bungie</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/news/m/marathon-d/marathon-delays-next-major-update-puts-focus-on-pve-and-move_dtjh.640.png</image:loc><image:title>Marathon reporte sa prochaine mise à jour majeure, donne la priorité au PvE et abandonne du contenu saisonnier sur fond de difficultés chez Bungie</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/video-jujutsu-kaisen-3</loc>
-    <lastmod>2026-07-19T10:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/ign-fr-le-directeur-de-marvel-vs-capcom-fighting-souls-s-excuse-pour-le-lancement-difficile-du-je</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T08:08:39.000Z</news:publication_date>
+      <news:title>Le directeur de Marvel vs. Capcom: Fighting Souls s'excuse pour le lancement difficile du jeu sur PC et présente les prochains ajustements d'équilibrage</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/news/m/marvel-tok/marvel-tokon-fighting-souls-director-apologizes-for-rough-pc_xnxv.640.png</image:loc><image:title>Le directeur de Marvel vs. Capcom: Fighting Souls s'excuse pour le lancement difficile du jeu sur PC et présente les prochains ajustements d'équilibrage</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/video-death-note-4</loc>
-    <lastmod>2026-07-19T07:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/polygon-7-best-classic-noir-movies-to-watch-if-you-loved-spider-noir</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T08:00:14.000Z</news:publication_date>
+      <news:title>7 Best Classic Noir Movies to Watch if You Loved 'Spider-Noir'</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/04/nore_still_7_3000.jpg</image:loc><image:title>7 Best Classic Noir Movies to Watch if You Loved 'Spider-Noir'</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/video-my-hero-academia-5</loc>
-    <lastmod>2026-07-19T04:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/polygon-22-years-later-jason-momoa-s-overlooked-sc-fi-series-is-officially-free-on-youtube</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T08:00:14.000Z</news:publication_date>
+      <news:title>22 Years Later, Jason Momoa's Overlooked Sc-Fi Series Is Officially Free on YouTube</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/09/tcdstat_ec088-1.jpg</image:loc><image:title>22 Years Later, Jason Momoa's Overlooked Sc-Fi Series Is Officially Free on YouTube</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/video-hunter-x-hunter-2011-6</loc>
-    <lastmod>2026-07-19T01:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/ign-fr-c-est-asha-sharma-la-pdg-de-xbox-elle-meme-qui-repondrait-personnellement-a-certains-ticke</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T07:50:28.000Z</news:publication_date>
+      <news:title>C'est Asha Sharma, la PDG de Xbox elle-même, qui répondrait personnellement à certains tickets de service client</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/news/x/xbox-ceo-a/xbox-ceo-asha-sharma-may-have-personally-responded-to-your-c_duzn.640.jpg</image:loc><image:title>C'est Asha Sharma, la PDG de Xbox elle-même, qui répondrait personnellement à certains tickets de service client</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/video-one-punch-man-7</loc>
-    <lastmod>2026-07-18T22:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/ign-fr-la-legislation-europeenne-sur-la-protection-des-enfants-pourrait-obliger-les-joueurs-a-pro</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T07:36:22.000Z</news:publication_date>
+      <news:title>La législation européenne sur la protection des enfants pourrait obliger les joueurs à prouver leur âge avant de jouer à certains jeux</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/news/e/eu-kids-ac/eu-kids-act-could-require-gamers-to-prove-their-age-before-p_tvj9.640.jpg</image:loc><image:title>La législation européenne sur la protection des enfants pourrait obliger les joueurs à prouver leur âge avant de jouer à certains jeux</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/video-tokyo-ghoul-8</loc>
-    <lastmod>2026-07-18T19:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/ign-fr-steam-frame-photos-du-casque</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T07:27:19.000Z</news:publication_date>
+      <news:title>Steam Frame – Photos du casque</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/gallery/s/steam-fram/steam-frame-hands-on-photos_m5hk.640.jpg</image:loc><image:title>Steam Frame – Photos du casque</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/video-attack-on-titan-season-2-9</loc>
-    <lastmod>2026-07-18T16:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/ign-fr-valve-affirme-que-la-crise-de-la-ram-n-a-pas-affecte-ses-plans-concernant-le-steam-deck-2</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T07:27:19.000Z</news:publication_date>
+      <news:title>Valve affirme que la crise de la RAM n'a pas affecté ses plans concernant le Steam Deck 2</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/news/v/valve-says/valve-says-ram-crisis-hasnt-affected-plans-for-steam-deck-2_pr7s.640.jpg</image:loc><image:title>Valve affirme que la crise de la RAM n'a pas affecté ses plans concernant le Steam Deck 2</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/video-naruto-10</loc>
-    <lastmod>2026-07-18T13:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/anime-corner-even-a-replica-can-fall-in-love-manga-concludes-with-7th-volume</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T07:09:59.000Z</news:publication_date>
+      <news:title>Even a Replica Can Fall in Love Manga Concludes With 7th Volume</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789455832-a936557e5a748d29e793bec8ed1d62a0.png</image:loc><image:title>Even a Replica Can Fall in Love Manga Concludes With 7th Volume</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/video-sword-art-online-11</loc>
-    <lastmod>2026-07-18T10:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/polygon-walton-goggins-s-performance-is-a-standout-in-hbo-s-overlooked-near-perfect-comedy</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T07:03:14.000Z</news:publication_date>
+      <news:title>Walton Goggins's Performance is a Standout in HBO's Overlooked, Near-Perfect Comedy</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/09/screenshot-2026-09-14-at-2-19-25-pm.png</image:loc><image:title>Walton Goggins's Performance is a Standout in HBO's Overlooked, Near-Perfect Comedy</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/video-your-name-12</loc>
-    <lastmod>2026-07-18T07:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-funbarus-posture-support-plush-toys-get-short-tv-anime</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T07:01:06.000Z</news:publication_date>
+      <news:title>Funbarus Posture Support Plush Toys Get Short TV Anime</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gGE/cms/news.9/241792/funbarus.jpg</image:loc><image:title>Funbarus Posture Support Plush Toys Get Short TV Anime</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/product-produit-anime-manga-lovanet-am-001-13</loc>
-    <lastmod>2026-07-18T04:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/polygon-fourth-wing-officially-returns-in-2-weeks-but-there-s-a-catch</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T07:00:15.000Z</news:publication_date>
+      <news:title>Fourth Wing Officially Returns in 2 Weeks — But There's a Catch</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/08/fourth-wing-book-one.jpg</image:loc><image:title>Fourth Wing Officially Returns in 2 Weeks — But There's a Catch</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/product-produit-anime-manga-lovanet-am-002-14</loc>
-    <lastmod>2026-07-18T01:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/sora-news-24-starbucks-and-clothing-brand-beams-team-up-for-launch-of-second-collaborative-core-collect</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T05:00:15.000Z</news:publication_date>
+      <news:title>Starbucks and clothing brand Beams team up for launch of second collaborative core collection</news:title>
+    </news:news>
+    <image:image><image:loc>https://soranews24.com/wp-content/uploads/sites/3/2026/09/kf-1.jpg</image:loc><image:title>Starbucks and clothing brand Beams team up for launch of second collaborative core collection</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/product-produit-anime-manga-lovanet-am-003-15</loc>
-    <lastmod>2026-07-17T22:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/polygon-27-years-later-1-of-the-best-detective-thriller-series-of-all-time-is-officially-free-on-s</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T04:41:14.000Z</news:publication_date>
+      <news:title>27 Years Later, 1 of the Best Detective Thriller Series of All Time is Officially Free on Streaming</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/09/cordelia-charisma-carpenter-on-angel.jpg</image:loc><image:title>27 Years Later, 1 of the Best Detective Thriller Series of All Time is Officially Free on Streaming</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/product-produit-anime-manga-lovanet-am-004-16</loc>
-    <lastmod>2026-07-17T19:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/polygon-all-bosses-in-marvel-s-wolverine</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T04:01:15.000Z</news:publication_date>
+      <news:title>All bosses in Marvel's Wolverine</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/08/mw_previews_omegared_4k_2026.jpg</image:loc><image:title>All bosses in Marvel's Wolverine</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/product-produit-anime-manga-lovanet-am-005-17</loc>
-    <lastmod>2026-07-17T16:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/polygon-marvel-s-wolverine-mission-list-and-length-explained</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T04:01:15.000Z</news:publication_date>
+      <news:title>Marvel's Wolverine mission list and length, explained</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/09/marvels-wolverine-parry-fight.png</image:loc><image:title>Marvel's Wolverine mission list and length, explained</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/product-produit-anime-manga-lovanet-am-006-18</loc>
-    <lastmod>2026-07-17T13:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/polygon-all-whisky-bottle-locations-in-marvel-s-wolverine</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T04:01:15.000Z</news:publication_date>
+      <news:title>All whisky bottle locations in Marvel's Wolverine</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/09/marvels-wolverine-whisky-bottles-blood-and-bourbon-2.jpg</image:loc><image:title>All whisky bottle locations in Marvel's Wolverine</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/product-produit-anime-manga-lovanet-am-007-19</loc>
-    <lastmod>2026-07-17T10:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/polygon-all-suits-in-marvel-s-wolverine-and-how-to-get-them</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T04:01:15.000Z</news:publication_date>
+      <news:title>All suits in Marvel's Wolverine and how to get them</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/09/marvels-wolverine-suits-header.jpg</image:loc><image:title>All suits in Marvel's Wolverine and how to get them</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/product-produit-anime-manga-lovanet-am-008-20</loc>
-    <lastmod>2026-07-17T07:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/polygon-where-to-find-the-code-for-shiro-s-keypad-in-marvel-s-wolverine</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T04:01:15.000Z</news:publication_date>
+      <news:title>Where to find the code for Shiro's keypad in Marvel's Wolverine</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/09/marvels-wolverine-shiros-keypad-header.jpg</image:loc><image:title>Where to find the code for Shiro's keypad in Marvel's Wolverine</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/catalog-attack-on-titan-21</loc>
-    <lastmod>2026-07-17T04:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-marvel-s-wolverine-post-credits-scene-explained</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T04:00:27.000Z</news:publication_date>
+      <news:title>Marvel’s Wolverine Post-Credits Scene, Explained</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/wolfie-1280x720.jpg</image:loc><image:title>Marvel’s Wolverine Post-Credits Scene, Explained</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/catalog-demon-slayer-kimetsu-no-yaiba-22</loc>
-    <lastmod>2026-07-17T01:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-marvel-s-wolverine-post-credits-scene-explained</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T04:00:27.000Z</news:publication_date>
+      <news:title>Marvel’s Wolverine Post-Credits Scene, Explained</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/wolfie-1280x720.jpg</image:loc><image:title>Marvel’s Wolverine Post-Credits Scene, Explained</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/catalog-jujutsu-kaisen-23</loc>
-    <lastmod>2026-07-16T22:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/gamespot-every-marvel-s-wolverine-costume-and-claw-showcase</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T04:00:00.000Z</news:publication_date>
+      <news:title>Every Marvel’s Wolverine Costume and Claw Showcase</news:title>
+    </news:news>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/catalog-death-note-24</loc>
-    <lastmod>2026-07-16T19:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-get-your-very-own-pokemon-spam-in-south-korea</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T03:59:00.000Z</news:publication_date>
+      <news:title>Get Your Very Own Pokémon Spam in South Korea</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gHM/cms/interest.3/241764/pokemon-spam.jpg</image:loc><image:title>Get Your Very Own Pokémon Spam in South Korea</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/catalog-my-hero-academia-25</loc>
-    <lastmod>2026-07-16T16:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/comic-book-resources-anime-gundam-00-brings-back-its-transforming-mecha-with-a-major-new-power-up</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T03:05:11.000Z</news:publication_date>
+      <news:title>Gundam 00 Brings Back Its Transforming Mecha With a Major New Power-Up</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.cbrimages.com/wordpress/wp-content/uploads/2026/09/gundam-00-gives-its-transforming-mecha-a-major-new-power-boost.jpg</image:loc><image:title>Gundam 00 Brings Back Its Transforming Mecha With a Major New Power-Up</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/catalog-hunter-x-hunter-2011-26</loc>
-    <lastmod>2026-07-16T13:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/sora-news-24-ghibli-kyoto-crossover-artwork-decorates-goshuin-papers-for-zen-and-ghibli-art-exhibition-</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T03:00:22.000Z</news:publication_date>
+      <news:title>Ghibli/Kyoto crossover artwork decorates goshuin papers for Zen and Ghibli art exhibition [Pics]</news:title>
+    </news:news>
+    <image:image><image:loc>https://soranews24.com/wp-content/uploads/sites/3/2026/09/3_e680a5.jpg</image:loc><image:title>Ghibli/Kyoto crossover artwork decorates goshuin papers for Zen and Ghibli art exhibition [Pics]</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/catalog-one-punch-man-27</loc>
-    <lastmod>2026-07-16T10:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/comic-book-resources-anime-10-best-detectives-in-anime-history-ranked</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T02:45:11.000Z</news:publication_date>
+      <news:title>10 Best Detectives in Anime History, Ranked</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.cbrimages.com/wordpress/wp-content/uploads/2026/02/conan-edogawa-being-cornered-near-a-bookshelf-in-case-closed.jpg</image:loc><image:title>10 Best Detectives in Anime History, Ranked</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/catalog-one-piece-28</loc>
-    <lastmod>2026-07-16T07:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-we-are-aliens-film-s-new-trailer-highlights-heroine-konatsu</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T02:11:32.000Z</news:publication_date>
+      <news:title>We Are Aliens Film's New Trailer Highlights Heroine Konatsu</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gNH/youtube/P5bpfinInwQ.jpg</image:loc><image:title>We Are Aliens Film's New Trailer Highlights Heroine Konatsu</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/catalog-tokyo-ghoul-29</loc>
-    <lastmod>2026-07-16T04:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/comic-book-resources-anime-5-anime-series-where-the-main-character-never-gets-a-happy-ending</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T02:00:21.000Z</news:publication_date>
+      <news:title>5 Anime Series Where the Main Character Never Gets a Happy Ending</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.cbrimages.com/wordpress/wp-content/uploads/2026/05/madoka-greets-homura-in-puella-magi-madoka-magica-rebellion-1.jpg</image:loc><image:title>5 Anime Series Where the Main Character Never Gets a Happy Ending</image:title></image:image>
   </url>
-
   <url>
-    <loc>https://ree3franc.com/actualites/catalog-attack-on-titan-season-2-30</loc>
-    <lastmod>2026-07-16T01:11:04.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://ree3franc.com/actualites/anime-corner-lycoris-recoil-manga-to-conclude-in-two-chapters</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T01:57:52.000Z</news:publication_date>
+      <news:title>Lycoris Recoil Manga To Conclude in Two Chapters</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789436775-09767e43a912199fd8db8f7b075a5cd7-1024x576.png</image:loc><image:title>Lycoris Recoil Manga To Conclude in Two Chapters</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/comic-book-resources-anime-5-ways-sai-improved-naruto-s-team-7</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T01:25:11.000Z</news:publication_date>
+      <news:title>5 Ways Sai Improved Naruto's Team 7</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.cbrimages.com/wordpress/wp-content/uploads/2026/03/sai.jpg</image:loc><image:title>5 Ways Sai Improved Naruto's Team 7</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/sora-news-24-japan-s-new-delicious-dark-horse-sweet-potato-dessert-drink-is-waiting-at-a-beef-bowl-chai</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T01:00:21.000Z</news:publication_date>
+      <news:title>Japan’s new delicious dark horse sweet potato dessert drink is waiting at a beef bowl chain</news:title>
+    </news:news>
+    <image:image><image:loc>https://soranews24.com/wp-content/uploads/sites/3/2026/09/2_9eb9df.jpg</image:loc><image:title>Japan’s new delicious dark horse sweet potato dessert drink is waiting at a beef bowl chain</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-cyberpunk-edgerunners-joins-overwatch-fortnite-battle-royale-games</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T01:00:00.000Z</news:publication_date>
+      <news:title>Cyberpunk: Edgerunners Joins Overwatch, Fortnite Battle Royale Games</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gJ7/encyc/A25775-1606880264.1654746135.jpg</image:loc><image:title>Cyberpunk: Edgerunners Joins Overwatch, Fortnite Battle Royale Games</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-marvel-s-wolverine-actor-liam-mcintyre-isn-t-fazed-by-players-brutal-comments-about-the-ga</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T00:21:43.000Z</news:publication_date>
+      <news:title>Marvel's Wolverine Actor Liam McIntyre Isn't Fazed by Players' Brutal Comments About the Game</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/08/wolverinethumb-1788880705929.png</image:loc><image:title>Marvel's Wolverine Actor Liam McIntyre Isn't Fazed by Players' Brutal Comments About the Game</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/comic-book-resources-anime-transformers-gives-megatron-s-g1-movie-design-a-40th-anniversary-upgrade</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T00:20:11.000Z</news:publication_date>
+      <news:title>Transformers Gives Megatron's G1 Movie Design a 40th Anniversary Upgrade</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.cbrimages.com/wordpress/wp-content/uploads/2026/08/1980s-megatron-from-transformers-pointing-a-finger.jpg</image:loc><image:title>Transformers Gives Megatron's G1 Movie Design a 40th Anniversary Upgrade</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-8-new-things-we-just-learned-about-world-of-warcraft-forever-from-its-lead-designers</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T00:18:54.000Z</news:publication_date>
+      <news:title>8 New Things We Just Learned About World Of Warcraft: Forever From Its Lead Designers</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/wow-forever-5-1-1280x720.jpg</image:loc><image:title>8 New Things We Just Learned About World Of Warcraft: Forever From Its Lead Designers</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-8-new-things-we-just-learned-about-world-of-warcraft-forever-from-its-lead-designers</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T00:18:54.000Z</news:publication_date>
+      <news:title>8 New Things We Just Learned About World Of Warcraft: Forever From Its Lead Designers</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/wow-forever-5-1-1280x720.jpg</image:loc><image:title>8 New Things We Just Learned About World Of Warcraft: Forever From Its Lead Designers</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/comic-book-resources-anime-10-best-mecha-anime-like-gundam</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T00:15:11.000Z</news:publication_date>
+      <news:title>10 Best Mecha Anime Like Gundam</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.cbrimages.com/wordpress/wp-content/uploads/2026/08/gundam-wing-cast-1.jpg</image:loc><image:title>10 Best Mecha Anime Like Gundam</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-silent-hill-f-game-gets-manga-based-on-fox-mask-character</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-15T00:00:00.000Z</news:publication_date>
+      <news:title>Silent Hill f Game Gets Manga Based on Fox Mask Character</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gH3/cms/news.9/241785/hrw1gq3buaa976m.jpg</image:loc><image:title>Silent Hill f Game Gets Manga Based on Fox Mask Character</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/comic-book-resources-anime-30-most-disturbing-psychological-horror-anime-of-all-time</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T23:30:12.000Z</news:publication_date>
+      <news:title>30 Most Disturbing Psychological Horror Anime Of All Time</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.cbrimages.com/wordpress/wp-content/uploads/2026/09/ergo-proxy-paranoia-agent-monster-collage-pyschological-horror-anime.jpg</image:loc><image:title>30 Most Disturbing Psychological Horror Anime Of All Time</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-2026-emmy-award-winners-the-full-list</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T23:30:00.000Z</news:publication_date>
+      <news:title>2026 Emmy Award Winners: The Full List</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/15/emmys-2026-kate-1789441490768.png</image:loc><image:title>2026 Emmy Award Winners: The Full List</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-save-10-off-the-lego-nintendo-game-boy-building-set-with-walmart-s-hidden-coupon-code</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T23:30:00.000Z</news:publication_date>
+      <news:title>Save $10 Off the LEGO Nintendo Game Boy Building Set With Walmart's Hidden Coupon Code</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/14/legogameboy-1789422938579.jpg</image:loc><image:title>Save $10 Off the LEGO Nintendo Game Boy Building Set With Walmart's Hidden Coupon Code</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-arata-aki-launches-new-enma-note-demon-idol-manga</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T23:00:00.000Z</news:publication_date>
+      <news:title>Arata Aki Launches New Enma Note Demon Idol Manga</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gGI/cms/news.9/241782/hsklqfmbgaayhlc.jpg</image:loc><image:title>Arata Aki Launches New Enma Note Demon Idol Manga</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-2027-doraemon-film-s-teaser-unveils-march-5-opening-in-japan</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T22:51:01.000Z</news:publication_date>
+      <news:title>2027 Doraemon Film's Teaser Unveils March 5 Opening in Japan</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gIL/youtube/JqI7Eh5Wj18.jpg</image:loc><image:title>2027 Doraemon Film's Teaser Unveils March 5 Opening in Japan</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/comic-book-resources-anime-naruto-shippuden-brings-the-first-hokage-back-from-the-dead</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T22:35:11.000Z</news:publication_date>
+      <news:title>Naruto Shippuden Brings the First Hokage Back From the Dead</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.cbrimages.com/wordpress/wp-content/uploads/2020/12/hashirama-senju.jpg</image:loc><image:title>Naruto Shippuden Brings the First Hokage Back From the Dead</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-wardogs-players-are-avoiding-one-of-the-game-s-factions-because-it-has-a-stigma-of-attract</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T22:21:21.000Z</news:publication_date>
+      <news:title>Wardogs Players Are Avoiding One of the Game's Factions Because It Has a Stigma of Attracting the Stupidest Players</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/10/wardogsthumb-1789046591629.png</image:loc><image:title>Wardogs Players Are Avoiding One of the Game's Factions Because It Has a Stigma of Attracting the Stupidest Players</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/comic-book-resources-anime-8-greatest-anime-side-characters-who-radiate-main-character-energy</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T22:15:11.000Z</news:publication_date>
+      <news:title>8 Greatest Anime Side Characters Who Radiate Main Character Energy</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.cbrimages.com/wordpress/wp-content/uploads/2026/04/satoru-gojo-red-reversal-in-jujutsu-kaisen-1.jpg</image:loc><image:title>8 Greatest Anime Side Characters Who Radiate Main Character Energy</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-eu-kids-act-could-require-gamers-to-prove-their-age-before-playing-certain-games</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T22:05:56.000Z</news:publication_date>
+      <news:title>EU Kids Act Could Require Gamers to Prove Their Age Before Playing Certain Games</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/05/19/xboxwirelesscontroller-1779214687847.jpg</image:loc><image:title>EU Kids Act Could Require Gamers to Prove Their Age Before Playing Certain Games</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/comic-book-resources-anime-5-anime-villains-stronger-than-muzan-kibutsuji</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T22:00:11.000Z</news:publication_date>
+      <news:title>5 Anime Villains Stronger Than Muzan Kibutsuji</news:title>
+    </news:news>
+    <image:image><image:loc>https://static0.cbrimages.com/wordpress/wp-content/uploads/2026/09/1368082.png</image:loc><image:title>5 Anime Villains Stronger Than Muzan Kibutsuji</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-atsushi-kaneko-launches-new-mish-mash-manga</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T22:00:00.000Z</news:publication_date>
+      <news:title>Atsushi Kaneko Launches New MISH/MASH Manga</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gV3/cms/news.9/241781/mishmash.png.jpg</image:loc><image:title>Atsushi Kaneko Launches New MISH/MASH Manga</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-i-need-this-fire-emblem-fortune-s-weave-character-to-be-romanceable-for-reasons</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T21:42:44.000Z</news:publication_date>
+      <news:title>I Need This Fire Emblem: Fortune’s Weave Character To Be Romanceable, For Reasons</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/fire-emblem-jester-1-1280x720.jpg</image:loc><image:title>I Need This Fire Emblem: Fortune’s Weave Character To Be Romanceable, For Reasons</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-i-need-this-fire-emblem-fortune-s-weave-character-to-be-romanceable-for-reasons</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T21:42:44.000Z</news:publication_date>
+      <news:title>I Need This Fire Emblem: Fortune’s Weave Character To Be Romanceable, For Reasons</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/fire-emblem-jester-1-1280x720.jpg</image:loc><image:title>I Need This Fire Emblem: Fortune’s Weave Character To Be Romanceable, For Reasons</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-mushoku-tensei-jobless-reincarnation-iii-episode-12</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T21:30:00.000Z</news:publication_date>
+      <news:title>Mushoku Tensei: Jobless Reincarnation III ‒ Episode 12</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gF5/cms/episode-review.5/241743/mushoku-tensei-3-12.jpg</image:loc><image:title>Mushoku Tensei: Jobless Reincarnation III ‒ Episode 12</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-the-popular-budget-friendly-flashforge-adventurer-5m-3d-printer-drops-to-just-135-shipped</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T21:30:00.000Z</news:publication_date>
+      <news:title>The Popular Budget-Friendly Flashforge Adventurer 5M 3D Printer Drops to Just $135 Shipped</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/14/flashforge5m2-1789417422213.jpg</image:loc><image:title>The Popular Budget-Friendly Flashforge Adventurer 5M 3D Printer Drops to Just $135 Shipped</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-this-fantasy-party-game-combines-drinking-rules-with-d-d-themed-gameplay</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T21:30:00.000Z</news:publication_date>
+      <news:title>This Fantasy Party Game Combines Drinking Rules With D&amp;D-Themed Gameplay</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/14/wizards-tavern-1789419093065.png</image:loc><image:title>This Fantasy Party Game Combines Drinking Rules With D&amp;D-Themed Gameplay</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-xbox-ceo-asha-sharma-may-have-personally-responded-to-your-customer-support-ticket</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T21:20:07.000Z</news:publication_date>
+      <news:title>Xbox CEO Asha Sharma May Have Personally Responded to Your Customer Support Ticket</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/14/asha-sharma-matt-booty-1771937485512-1789419856720.jpg</image:loc><image:title>Xbox CEO Asha Sharma May Have Personally Responded to Your Customer Support Ticket</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-valve-says-mystery-plans-for-steam-deck-2-remain-unchanged-despite-ram-crisis</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T21:00:02.000Z</news:publication_date>
+      <news:title>Valve Says Mystery Plans For Steam Deck 2 Remain Unchanged Despite RAM Crisis</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2025/07/1d132da9afc727578392df1cfe47e9e7-1280x720.jpg</image:loc><image:title>Valve Says Mystery Plans For Steam Deck 2 Remain Unchanged Despite RAM Crisis</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-valve-says-mystery-plans-for-steam-deck-2-remain-unchanged-despite-ram-crisis</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T21:00:02.000Z</news:publication_date>
+      <news:title>Valve Says Mystery Plans For Steam Deck 2 Remain Unchanged Despite RAM Crisis</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2025/07/1d132da9afc727578392df1cfe47e9e7-1280x720.jpg</image:loc><image:title>Valve Says Mystery Plans For Steam Deck 2 Remain Unchanged Despite RAM Crisis</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-suikoden-star-leap-manga-ends</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T21:00:00.000Z</news:publication_date>
+      <news:title>Suikoden Star Leap Manga Ends</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gTC/cms/news.8/225500/suikoden-star-leap.jpg</image:loc><image:title>Suikoden Star Leap Manga Ends</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/gamespot-wow-forever-more-gameplay-details-and-lore-blizzcon-2026-interview</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T21:00:00.000Z</news:publication_date>
+      <news:title>WoW Forever – More Gameplay Details and Lore | Blizzcon 2026 Interview</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.gamespot.com/wp-content/uploads/2026/09/blizzcon_interview_wow_forever_site.jpg?w=300</image:loc><image:title>WoW Forever – More Gameplay Details and Lore | Blizzcon 2026 Interview</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-the-steelseries-arctis-nova-pro-wireless-gaming-headset-with-infinite-battery-life-drops-t</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T20:35:00.000Z</news:publication_date>
+      <news:title>The SteelSeries Arctis Nova Pro Wireless Gaming Headset With Infinite Battery Life Drops to $250</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/11/steelseriesarctisnovapro-1789085830354.jpg</image:loc><image:title>The SteelSeries Arctis Nova Pro Wireless Gaming Headset With Infinite Battery Life Drops to $250</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-you-and-i-are-polar-opposites-season-2-episode-11</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T20:30:00.000Z</news:publication_date>
+      <news:title>You and I Are Polar Opposites Season 2 ‒ Episode 11</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gGD/cms/episode-review.5/241741/polar.png.jpg</image:loc><image:title>You and I Are Polar Opposites Season 2 ‒ Episode 11</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-fr-le-boycott-playstation-blackout-n-a-entraine-aucun-changement-significatif-en-termes-de-no</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T20:25:45.000Z</news:publication_date>
+      <news:title>Le boycott « PlayStation Blackout » n’a entraîné « aucun changement significatif » en termes de nombre de joueurs ou d’engagement selon un analyste</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/news/p/playstatio/playstation-blackout-boycott-had-no-significant-change-on-pl_7kta.640.jpg</image:loc><image:title>Le boycott « PlayStation Blackout » n’a entraîné « aucun changement significatif » en termes de nombre de joueurs ou d’engagement selon un analyste</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-sources-brutal-ign-layoffs-hit-multiple-departments-and-long-time-hosts-update</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T20:21:16.000Z</news:publication_date>
+      <news:title>Sources: Brutal IGN Layoffs Hit Multiple Departments And Long-Time Hosts [Update]</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/sdcc.jpg</image:loc><image:title>Sources: Brutal IGN Layoffs Hit Multiple Departments And Long-Time Hosts [Update]</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-sources-brutal-ign-layoffs-hit-multiple-departments-and-long-time-hosts-update</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T20:21:16.000Z</news:publication_date>
+      <news:title>Sources: Brutal IGN Layoffs Hit Multiple Departments And Long-Time Hosts [Update]</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/sdcc.jpg</image:loc><image:title>Sources: Brutal IGN Layoffs Hit Multiple Departments And Long-Time Hosts [Update]</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-dog-breeders-are-offering-puppies-in-exchange-for-pokemon-cards</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T20:16:13.000Z</news:publication_date>
+      <news:title>Dog Breeders Are Offering Puppies in Exchange for Pokemon Cards</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/14/dog-breeders-are-trading-puppies-for-pokemon-cards-1789416324935.jpg</image:loc><image:title>Dog Breeders Are Offering Puppies in Exchange for Pokemon Cards</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-save-950-off-the-2-6-pound-lenovo-yoga-7x-ultra-slim-laptop-with-the-new-snapdragon-x2-eli</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T20:15:00.000Z</news:publication_date>
+      <news:title>Save $950 Off the 2.6-Pound Lenovo Yoga 7X Ultra-Slim Laptop With the New Snapdragon X2 Elite Processor</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/12/lenovoyogaslim7x-1789173870556.jpg</image:loc><image:title>Save $950 Off the 2.6-Pound Lenovo Yoga 7X Ultra-Slim Laptop With the New Snapdragon X2 Elite Processor</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-playstation-blackout-boycott-had-no-significant-change-on-player-counts-or-engagement-says</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T20:09:32.000Z</news:publication_date>
+      <news:title>PlayStation Blackout Boycott Had 'No Significant Change' on Player Counts or Engagement, Says Analyst</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2021/05/26/playstation-logo-1622026665954.jpg</image:loc><image:title>PlayStation Blackout Boycott Had 'No Significant Change' on Player Counts or Engagement, Says Analyst</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-veteran-thief-designer-isn-t-convinced-games-need-to-chase-after-aaa-visuals-why-do-we-nee</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T20:00:04.000Z</news:publication_date>
+      <news:title>Veteran Thief Designer Isn’t Convinced Games Need To Chase After AAA Visuals: ‘Why Do We Need More Graphics?’</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2025/06/923e579b9f9552b548f29bcee1eb89e1.jpg</image:loc><image:title>Veteran Thief Designer Isn’t Convinced Games Need To Chase After AAA Visuals: ‘Why Do We Need More Graphics?’</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-veteran-thief-designer-isn-t-convinced-games-need-to-chase-after-aaa-visuals-why-do-we-nee</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T20:00:04.000Z</news:publication_date>
+      <news:title>Veteran Thief Designer Isn’t Convinced Games Need To Chase After AAA Visuals: ‘Why Do We Need More Graphics?’</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2025/06/923e579b9f9552b548f29bcee1eb89e1.jpg</image:loc><image:title>Veteran Thief Designer Isn’t Convinced Games Need To Chase After AAA Visuals: ‘Why Do We Need More Graphics?’</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-lycoris-recoil-manga-ends-in-2-chapters</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T20:00:00.000Z</news:publication_date>
+      <news:title>Lycoris Recoil Manga Ends in 2 Chapters</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gI3/cms/news.7/210259/lycoris-recoil.jpg</image:loc><image:title>Lycoris Recoil Manga Ends in 2 Chapters</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-crooked-tvs-shelves-and-picture-frames-begone-with-this-20-fanttik-d2-pocket-green-laser-l</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T19:50:00.000Z</news:publication_date>
+      <news:title>Crooked TVs, Shelves, and Picture Frames Begone With This $20 Fanttik D2 Pocket Green Laser Level</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/14/fanttiklaserlevel-1789413858927.jpg</image:loc><image:title>Crooked TVs, Shelves, and Picture Frames Begone With This $20 Fanttik D2 Pocket Green Laser Level</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-sydney-sweeney-criticized-by-female-athletes-as-nude-sports-trading-app-ad-sparks-backlash</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T19:40:24.000Z</news:publication_date>
+      <news:title>Sydney Sweeney Criticized by Female Athletes as Nude Sports Trading App Ad Sparks Backlash</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/14/sweeney-1789414400105.jpg</image:loc><image:title>Sydney Sweeney Criticized by Female Athletes as Nude Sports Trading App Ad Sparks Backlash</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-sora-in-fortnite-wants-to-know-if-you-ve-got-games-on-your-phone</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T19:30:16.000Z</news:publication_date>
+      <news:title>Sora In Fortnite Wants To Know If You’ve Got Games On Your Phone</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/sora.jpeg</image:loc><image:title>Sora In Fortnite Wants To Know If You’ve Got Games On Your Phone</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-sora-in-fortnite-wants-to-know-if-you-ve-got-games-on-your-phone</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T19:30:16.000Z</news:publication_date>
+      <news:title>Sora In Fortnite Wants To Know If You’ve Got Games On Your Phone</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/sora.jpeg</image:loc><image:title>Sora In Fortnite Wants To Know If You’ve Got Games On Your Phone</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-draw-this-then-die-episode-10</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T19:30:00.000Z</news:publication_date>
+      <news:title>Draw This, Then Die! ‒ Episode 10</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gF1/cms/episode-review.5/241740/vlcsnap-2026-09-13-21h42m02s097.png.jpg</image:loc><image:title>Draw This, Then Die! ‒ Episode 10</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-wardogs-is-a-hit-on-steam-and-it-s-already-on-sale-for-33</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T19:06:10.000Z</news:publication_date>
+      <news:title>Wardogs Is a Hit on Steam, and It’s Already on Sale for $33</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/14/3-1789411326850.jpg</image:loc><image:title>Wardogs Is a Hit on Steam, and It’s Already on Sale for $33</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-gta-6-s-first-confirmed-actor-is-king-of-the-hill-s-stephen-root-it-s-an-amazing-thing-to-</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T19:04:43.000Z</news:publication_date>
+      <news:title>GTA 6's first confirmed actor is King of the Hill's Stephen Root: &quot;It's an amazing thing to look at&quot;</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/GTA-6-Brian-Heder.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>GTA 6's first confirmed actor is King of the Hill's Stephen Root: &quot;It's an amazing thing to look at&quot;</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-fire-emblem-fortune-s-weave-game-s-overview-trailer-previews-story-gameplay</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T19:00:00.000Z</news:publication_date>
+      <news:title>Fire Emblem: Fortune's Weave Game's Overview Trailer Previews Story, Gameplay</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gG7/youtube/Cf-M7QlVolk.jpg</image:loc><image:title>Fire Emblem: Fortune's Weave Game's Overview Trailer Previews Story, Gameplay</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-one-of-my-favorite-commander-decks-of-the-year-just-hit-a-new-lowest-price</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T19:00:00.000Z</news:publication_date>
+      <news:title>One of My Favorite Commander Decks of the Year Just Hit a New Lowest Price</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/07/blight-curse-header-1788812729829.jpg</image:loc><image:title>One of My Favorite Commander Decks of the Year Just Hit a New Lowest Price</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-a-pokemon-fan-may-have-found-a-solution-to-the-end-of-pokemon-bank</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T18:35:17.000Z</news:publication_date>
+      <news:title>A Pokémon Fan May Have Found A Solution To The End Of Pokémon Bank</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/IMG_4675-1-1280x720.jpg</image:loc><image:title>A Pokémon Fan May Have Found A Solution To The End Of Pokémon Bank</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-a-pokemon-fan-may-have-found-a-solution-to-the-end-of-pokemon-bank</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T18:35:17.000Z</news:publication_date>
+      <news:title>A Pokémon Fan May Have Found A Solution To The End Of Pokémon Bank</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/IMG_4675-1-1280x720.jpg</image:loc><image:title>A Pokémon Fan May Have Found A Solution To The End Of Pokémon Bank</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-the-100-girlfriends-who-really-really-really-really-really-love-you-season-3-episode-35</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T18:30:00.000Z</news:publication_date>
+      <news:title>The 100 Girlfriends Who Really, Really, Really, Really, Really Love You Season 3 ‒ Episode 35</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gF0/cms/episode-review.5/241737/100gf3500.jpg</image:loc><image:title>The 100 Girlfriends Who Really, Really, Really, Really, Really Love You Season 3 ‒ Episode 35</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-the-og-nintendo-switch-pro-controller-drops-to-56-during-nintendo-s-customer-appreciation-</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T18:30:00.000Z</news:publication_date>
+      <news:title>The OG Nintendo Switch Pro Controller Drops to $56 During Nintendo's Customer Appreciation Sale</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/14/nintendoswitchprocontroller-1789408411406.jpg</image:loc><image:title>The OG Nintendo Switch Pro Controller Drops to $56 During Nintendo's Customer Appreciation Sale</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/gamespot-blizzard-says-diablo-5-was-too-big-to-be-a-diablo-4-expansion</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T18:03:36.000Z</news:publication_date>
+      <news:title>Blizzard Says Diablo 5 Was Too Big To Be A Diablo 4 Expansion</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.gamespot.com/wp-content/uploads/2026/09/Diablo-demon-hunter.jpg?w=300</image:loc><image:title>Blizzard Says Diablo 5 Was Too Big To Be A Diablo 4 Expansion</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-sekiro-no-defeat-s-2-hour-movie-version-is-a-disjointed-disappointment</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T18:00:18.000Z</news:publication_date>
+      <news:title>Sekiro: No Defeat’s 2-Hour Movie Version Is A Disjointed Disappointment</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/Sekiro-No-Defeat-Cover-1280x729.jpg</image:loc><image:title>Sekiro: No Defeat’s 2-Hour Movie Version Is A Disjointed Disappointment</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-sekiro-no-defeat-s-2-hour-movie-version-is-a-disjointed-disappointment</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T18:00:18.000Z</news:publication_date>
+      <news:title>Sekiro: No Defeat’s 2-Hour Movie Version Is A Disjointed Disappointment</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/Sekiro-No-Defeat-Cover-1280x729.jpg</image:loc><image:title>Sekiro: No Defeat’s 2-Hour Movie Version Is A Disjointed Disappointment</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-live-action-look-back-film-wins-student-jury-s-unimed-award-at-venice-int-l-film-fest</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T18:00:00.000Z</news:publication_date>
+      <news:title>Live-Action Look Back Film Wins Student Jury's UNIMED Award at Venice Int'l Film Fest</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gFC/encyc/A38104-2296435887.1780964848.jpg</image:loc><image:title>Live-Action Look Back Film Wins Student Jury's UNIMED Award at Venice Int'l Film Fest</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-walmart-has-a-512gb-nintendo-switch-2-memory-card-for-75-with-hidden-ymmv-coupon-256gb-for</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T18:00:00.000Z</news:publication_date>
+      <news:title>Walmart Has a 512GB Nintendo Switch 2 Memory Card for $75 With Hidden YMMV Coupon, 256GB for $37</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/11/onnmemorycardzelda-1789151306754.jpg</image:loc><image:title>Walmart Has a 512GB Nintendo Switch 2 Memory Card for $75 With Hidden YMMV Coupon, 256GB for $37</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-corner-naruto-non-verbal-live-show-reveals-team-7-key-visual-and-character-visuals-starring-narut</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:56:49.000Z</news:publication_date>
+      <news:title>Naruto Non-Verbal Live Show Reveals Team 7 Key Visual and Character Visuals Starring Naruto, Sasuke, Sakura and Kakashi</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789408495-5006010521c0cf44bf4e7806a8852808-1024x576.png</image:loc><image:title>Naruto Non-Verbal Live Show Reveals Team 7 Key Visual and Character Visuals Starring Naruto, Sasuke, Sakura and Kakashi</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/gamespot-wardogs-devs-are-watching-economy-cheaters-like-hawks</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:56:38.000Z</news:publication_date>
+      <news:title>Wardogs Devs Are Watching Economy Cheaters Like Hawks</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.gamespot.com/wp-content/uploads/2026/09/wardogs-image-2.jpg?w=300</image:loc><image:title>Wardogs Devs Are Watching Economy Cheaters Like Hawks</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-marathon-s-permanent-pve-mode-and-next-major-update-delayed-to-december-days-before-launch</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:54:07.000Z</news:publication_date>
+      <news:title>Marathon's permanent PvE mode and next major update delayed to December days before launch, and Bungie's &quot;moving away from a strict season schedule&quot;</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/Marathon_N0UraGO.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>Marathon's permanent PvE mode and next major update delayed to December days before launch, and Bungie's &quot;moving away from a strict season schedule&quot;</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-the-flashforge-ad5x-multi-color-3d-printer-drops-to-just-210-shipped-at-aliexpress</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:50:00.000Z</news:publication_date>
+      <news:title>The FlashForge AD5X Multi-Color 3D Printer Drops to Just $210 Shipped at AliExpress</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/09/14/flashforgead5x-1789406696509.jpg</image:loc><image:title>The FlashForge AD5X Multi-Color 3D Printer Drops to Just $210 Shipped at AliExpress</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-marathon-looks-like-helldivers-in-first-peek-at-the-game-s-pve-future-we-will-be-evolving-</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:48:06.000Z</news:publication_date>
+      <news:title>Marathon Looks Like Helldivers In First Peek At The Game’s PVE Future: ‘We Will Be Evolving Marathon Into A More Alien And Dynamic Survival Experience’</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/marathon-aliens-1280x710.jpg</image:loc><image:title>Marathon Looks Like Helldivers In First Peek At The Game’s PVE Future: ‘We Will Be Evolving Marathon Into A More Alien And Dynamic Survival Experience’</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-marathon-looks-like-helldivers-in-first-peek-at-the-game-s-pve-future-we-will-be-evolving-</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:48:06.000Z</news:publication_date>
+      <news:title>Marathon Looks Like Helldivers In First Peek At The Game’s PVE Future: ‘We Will Be Evolving Marathon Into A More Alien And Dynamic Survival Experience’</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/marathon-aliens-1280x710.jpg</image:loc><image:title>Marathon Looks Like Helldivers In First Peek At The Game’s PVE Future: ‘We Will Be Evolving Marathon Into A More Alien And Dynamic Survival Experience’</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-en-i-play-rocky-review</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:41:46.000Z</news:publication_date>
+      <news:title>I Play Rocky Review</news:title>
+    </news:news>
+    <image:image><image:loc>https://assets-prd.ignimgs.com/2026/07/15/iplayrockythumb-1784122568029.png</image:loc><image:title>I Play Rocky Review</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/sora-news-24-making-the-latest-social-media-snack-sensation-in-japan-dot-butter</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:30:42.000Z</news:publication_date>
+      <news:title>Making the latest social media snack sensation in Japan, Dot Butter</news:title>
+    </news:news>
+    <image:image><image:loc>https://soranews24.com/wp-content/uploads/sites/3/2026/09/IMG_2667.jpg.jpeg</image:loc><image:title>Making the latest social media snack sensation in Japan, Dot Butter</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-the-elusive-samurai-season-2-episode-9</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:30:00.000Z</news:publication_date>
+      <news:title>The Elusive Samurai Season 2 ‒ Episode 9</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gQ6/cms/episode-review.5/241714/elusive-samurai-s2-ep-9-review.png.jpg</image:loc><image:title>The Elusive Samurai Season 2 ‒ Episode 9</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/gamespot-how-wow-forever-handles-its-massive-set-of-new-quests</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:27:07.000Z</news:publication_date>
+      <news:title>How WoW Forever Handles Its Massive Set Of New Quests</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.gamespot.com/wp-content/uploads/2026/09/WoWForever-Large.jpeg?w=300</image:loc><image:title>How WoW Forever Handles Its Massive Set Of New Quests</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/gamespot-crazy-taxi-gets-crazier-with-crazy-ex-girlfriend-writers-for-new-movie</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:26:01.000Z</news:publication_date>
+      <news:title>Crazy Taxi Gets Crazier With Crazy Ex-Girlfriend Writers For New Movie</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.gamespot.com/wp-content/uploads/2026/07/Crazy-Taxi-World-Tour-Network-Test-Announced.jpg?w=300</image:loc><image:title>Crazy Taxi Gets Crazier With Crazy Ex-Girlfriend Writers For New Movie</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/gamespot-diablo-5-isn-t-reinventing-the-combat-wheel-it-s-making-it-spin-even-faster</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:20:45.000Z</news:publication_date>
+      <news:title>Diablo 5 Isn’t Reinventing The Combat Wheel, It’s Making It Spin Even Faster</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.gamespot.com/wp-content/uploads/2026/09/Diablo-5-plague-Knight.jpg?w=300</image:loc><image:title>Diablo 5 Isn’t Reinventing The Combat Wheel, It’s Making It Spin Even Faster</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/gamespot-overwatch-s-tracer-once-shot-lasers-from-her-eyes-and-it-could-happen-again</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:14:33.000Z</news:publication_date>
+      <news:title>Overwatch’s Tracer Once Shot Lasers From Her Eyes, And It Could Happen Again</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.gamespot.com/wp-content/uploads/original/1456/14564277/3524612-gameplay_overwatchuprising_tracer_site.jpg?w=300</image:loc><image:title>Overwatch’s Tracer Once Shot Lasers From Her Eyes, And It Could Happen Again</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-marathon-delays-new-content-and-ditches-seasons-as-bungie-s-extraction-shooter-fights-for-</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:12:16.000Z</news:publication_date>
+      <news:title>Marathon Delays New Content And Ditches Seasons As Bungie’s Extraction Shooter Fights For Its Life</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/06/marathon-vandal-2-1280x720.jpg</image:loc><image:title>Marathon Delays New Content And Ditches Seasons As Bungie’s Extraction Shooter Fights For Its Life</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-marathon-delays-new-content-and-ditches-seasons-as-bungie-s-extraction-shooter-fights-for-</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:12:16.000Z</news:publication_date>
+      <news:title>Marathon Delays New Content And Ditches Seasons As Bungie’s Extraction Shooter Fights For Its Life</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/06/marathon-vandal-2-1280x720.jpg</image:loc><image:title>Marathon Delays New Content And Ditches Seasons As Bungie’s Extraction Shooter Fights For Its Life</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-i-tested-valve-s-new-1-000-vr-headset-and-i-have-no-idea-who-it-s-for-in-2026</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:00:30.000Z</news:publication_date>
+      <news:title>I Tested Valve’s New $1,000+ VR Headset And I Have No Idea Who It’s For In 2026</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/Steam-VR-1280x720.jpg</image:loc><image:title>I Tested Valve’s New $1,000+ VR Headset And I Have No Idea Who It’s For In 2026</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-i-tested-valve-s-new-1-000-vr-headset-and-i-have-no-idea-who-it-s-for-in-2026</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:00:30.000Z</news:publication_date>
+      <news:title>I Tested Valve’s New $1,000+ VR Headset And I Have No Idea Who It’s For In 2026</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/Steam-VR-1280x720.jpg</image:loc><image:title>I Tested Valve’s New $1,000+ VR Headset And I Have No Idea Who It’s For In 2026</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-it-s-absolutely-our-goal-to-expand-the-market-valve-s-new-steam-frame-vr-headset-has-a-nif</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:00:00.000Z</news:publication_date>
+      <news:title>&quot;It's absolutely our goal to expand the market&quot; - Valve's new Steam Frame VR headset has a nifty idea for broader appeal</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/steam-frame-games.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>&quot;It's absolutely our goal to expand the market&quot; - Valve's new Steam Frame VR headset has a nifty idea for broader appeal</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-valve-s-long-awaited-standalone-vr-headset-steam-frame-starts-at-889-and-sign-ups-open-tod</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:00:00.000Z</news:publication_date>
+      <news:title>Valve's long-awaited standalone VR headset Steam Frame starts at £889 and sign-ups open today - but you'll need to be quick</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/Steam_Machine_4.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>Valve's long-awaited standalone VR headset Steam Frame starts at £889 and sign-ups open today - but you'll need to be quick</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-steam-frame-review</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T17:00:00.000Z</news:publication_date>
+      <news:title>Steam Frame review</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/steam-frame-oops.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>Steam Frame review</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-sega-and-netflix-partner-for-a-cute-yet-cool-sonic-tv-show-a-crazy-taxi-film-and-a-badass-</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:58:59.000Z</news:publication_date>
+      <news:title>Sega and Netflix partner for a &quot;cute yet cool&quot; Sonic TV Show, a Crazy Taxi film, and a &quot;badass action&quot; Stranger Than Heaven adaptation</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/Sonic-the-Hedgehog-3-_-Official-Trailer-2-(2024-Movie)-Ben-Schwartz%2C-Jim-Carrey%2C-Keanu-Reeves-0-17-screenshot-(1).png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>Sega and Netflix partner for a &quot;cute yet cool&quot; Sonic TV Show, a Crazy Taxi film, and a &quot;badass action&quot; Stranger Than Heaven adaptation</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-netflix-sega-to-produce-live-action-films-for-crazy-taxi-stranger-than-heaven-games-new-an</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:53:00.000Z</news:publication_date>
+      <news:title>Netflix, Sega to Produce Live-Action Films for Crazy Taxi, Stranger Than Heaven Games; New Animated Children's Series for Sonic the Hedgehog</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gLG/cms/news.9/241778/crazy-taxi-world-tour.jpeg</image:loc><image:title>Netflix, Sega to Produce Live-Action Films for Crazy Taxi, Stranger Than Heaven Games; New Animated Children's Series for Sonic the Hedgehog</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/adala-news-l-anime-the-fable-saison-2-en-teaser-video-date-de-sortie</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:52:22.000Z</news:publication_date>
+      <news:title>L’anime The Fable Saison 2, en Teaser Vidéo &amp; Date de sortie</news:title>
+    </news:news>
+    <image:image><image:loc>https://adala-news.fr/wp-content/uploads/2026/09/vlcsnap-2026-09-14-18h44m10s432-1.png</image:loc><image:title>L’anime The Fable Saison 2, en Teaser Vidéo &amp; Date de sortie</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-fr-rayman-legends-retold-officiellement-reporte-par-ubisoft</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:51:44.000Z</news:publication_date>
+      <news:title>Rayman Legends Retold officiellement reporté par Ubisoft</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/cover/r/rayman-leg/rayman-legends-retold_3zkc.640.jpg</image:loc><image:title>Rayman Legends Retold officiellement reporté par Ubisoft</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-corner-the-fragrant-flower-blooms-with-dignity-manga-announces-5th-anniversary-exhibition-in-toky</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:50:41.000Z</news:publication_date>
+      <news:title>The Fragrant Flower Blooms with Dignity Manga Announces 5th Anniversary Exhibition in Tokyo, Osaka and Fukuoka</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789404343-389427bcd24db01f208dc132559530b9-1024x576.png</image:loc><image:title>The Fragrant Flower Blooms with Dignity Manga Announces 5th Anniversary Exhibition in Tokyo, Osaka and Fukuoka</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-fr-un-film-crazy-taxi-en-prises-de-vues-reelles-une-nouvelle-serie-animee-sonic-et-une-adapta</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:34:28.000Z</news:publication_date>
+      <news:title>Un film Crazy Taxi en prises de vues réelles, une nouvelle série animée Sonic et une adaptation de Stranger Than Heaven arrivent sur Netflix</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/news/l/live-actio/live-action-crazy-taxi-movie-new-sonic-animated-series-and-s_z86t.640.jpg</image:loc><image:title>Un film Crazy Taxi en prises de vues réelles, une nouvelle série animée Sonic et une adaptation de Stranger Than Heaven arrivent sur Netflix</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-one-of-ubisoft-s-only-new-games-releasing-this-fall-just-got-a-two-month-delay</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:33:15.000Z</news:publication_date>
+      <news:title>One Of Ubisoft’s Only New Games Releasing This Fall Just Got A Two-Month Delay</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/rayman-legends-1280x720.jpg</image:loc><image:title>One Of Ubisoft’s Only New Games Releasing This Fall Just Got A Two-Month Delay</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-one-of-ubisoft-s-only-new-games-releasing-this-fall-just-got-a-two-month-delay</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:33:15.000Z</news:publication_date>
+      <news:title>One Of Ubisoft’s Only New Games Releasing This Fall Just Got A Two-Month Delay</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/rayman-legends-1280x720.jpg</image:loc><image:title>One Of Ubisoft’s Only New Games Releasing This Fall Just Got A Two-Month Delay</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/gamespot-fire-emblem-fortune-s-weave-official-game-overview-trailer</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:31:45.000Z</news:publication_date>
+      <news:title>Fire Emblem: Fortune’s Weave – Official Game Overview Trailer</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.gamespot.com/wp-content/uploads/2026/09/11_05f6b7.jpg?w=300</image:loc><image:title>Fire Emblem: Fortune’s Weave – Official Game Overview Trailer</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-hear-me-out-what-if-liam-mcintyre-was-wolverine-in-the-mcu</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:30:37.000Z</news:publication_date>
+      <news:title>Hear Me Out: What If Liam McIntyre Was Wolverine In The MCU?</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/Marvels-Wolverine_20260825212951-2-1280x720.jpg</image:loc><image:title>Hear Me Out: What If Liam McIntyre Was Wolverine In The MCU?</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-hear-me-out-what-if-liam-mcintyre-was-wolverine-in-the-mcu</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:30:37.000Z</news:publication_date>
+      <news:title>Hear Me Out: What If Liam McIntyre Was Wolverine In The MCU?</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/Marvels-Wolverine_20260825212951-2-1280x720.jpg</image:loc><image:title>Hear Me Out: What If Liam McIntyre Was Wolverine In The MCU?</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/gamespot-wardogs-players-really-want-you-to-close-the-doors-or-else</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:30:34.000Z</news:publication_date>
+      <news:title>Wardogs Players Really Want You To Close The Doors … Or Else</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.gamespot.com/wp-content/uploads/2026/09/wardogs-image.jpg?w=300</image:loc><image:title>Wardogs Players Really Want You To Close The Doors … Or Else</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-ascendance-of-a-bookworm-part-3-adopted-daughter-of-an-archduke-episode-21</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:30:00.000Z</news:publication_date>
+      <news:title>Ascendance of a Bookworm Part 3: Adopted Daughter of an Archduke ‒ Episode 21</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gB6/cms/episode-review.5/241717/aobw4211.jpg</image:loc><image:title>Ascendance of a Bookworm Part 3: Adopted Daughter of an Archduke ‒ Episode 21</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/gamespot-ace-combat-8-wings-of-theve-official-story-overview-trailer</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:19:08.000Z</news:publication_date>
+      <news:title>Ace Combat 8: Wings Of Theve – Official Story Overview Trailer</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.gamespot.com/wp-content/uploads/2026/09/11_da9045.jpg?w=300</image:loc><image:title>Ace Combat 8: Wings Of Theve – Official Story Overview Trailer</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/gamespot-kingmakers-12-minute-gameplay-overview-deep-dive</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:17:46.000Z</news:publication_date>
+      <news:title>Kingmakers – 12 Minute Gameplay Overview Deep Dive</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.gamespot.com/wp-content/uploads/2026/09/22.jpg?w=300</image:loc><image:title>Kingmakers – 12 Minute Gameplay Overview Deep Dive</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-fr-lies-of-p-le-titre-de-la-suite-possiblement-revele-grace-a-un-depot-de-marque</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:17:27.000Z</news:publication_date>
+      <news:title>Lies of P : le titre de la suite possiblement révélé grâce à un dépôt de marque</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/news/l/lies-of-p-/lies-of-p-trademark-appears-to-spell-out-sequels-name_d1ny.640.jpg</image:loc><image:title>Lies of P : le titre de la suite possiblement révélé grâce à un dépôt de marque</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/gamespot-all-marvel-s-wolverine-whiskey-bottle-locations</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:14:32.000Z</news:publication_date>
+      <news:title>All Marvel’s Wolverine Whiskey Bottle Locations</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.gamespot.com/wp-content/uploads/2026/09/wolverine-whiskey.jpg?w=300</image:loc><image:title>All Marvel’s Wolverine Whiskey Bottle Locations</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-fr-graveyard-keeper-ii-les-images-du-test</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:02:07.000Z</news:publication_date>
+      <news:title>Graveyard Keeper II - Les images du test</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/screenshot/default/20260819212352-1_1yfr.640.jpg</image:loc><image:title>Graveyard Keeper II - Les images du test</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-fr-le-test-de-graveyard-keeper-2-n-est-pas-encore-disponible-a-cause-de-tous-les-bugs-malgre-</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:02:07.000Z</news:publication_date>
+      <news:title>Le test de Graveyard Keeper 2 n'est pas encore disponible à cause de tous les bugs, malgré mes 121h sur le jeu, je recommandes la prudence</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/photo/default/graveyard-keeper-2-header-image-1775754797140_vten.640.jpg</image:loc><image:title>Le test de Graveyard Keeper 2 n'est pas encore disponible à cause de tous les bugs, malgré mes 121h sur le jeu, je recommandes la prudence</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-world-of-warcraft-pizza-is-a-perfect-reminder-of-what-makes-blizzcon-special</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:00:35.000Z</news:publication_date>
+      <news:title>World Of Warcraft Pizza Is A Perfect Reminder Of What Makes BlizzCon Special</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/night-elf-pizza-1280x720.jpg</image:loc><image:title>World Of Warcraft Pizza Is A Perfect Reminder Of What Makes BlizzCon Special</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-world-of-warcraft-pizza-is-a-perfect-reminder-of-what-makes-blizzcon-special</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:00:35.000Z</news:publication_date>
+      <news:title>World Of Warcraft Pizza Is A Perfect Reminder Of What Makes BlizzCon Special</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/night-elf-pizza-1280x720.jpg</image:loc><image:title>World Of Warcraft Pizza Is A Perfect Reminder Of What Makes BlizzCon Special</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-news-network-fr-the-world-s-strongest-witch-volumes-1-2-light-novel-review</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:00:00.000Z</news:publication_date>
+      <news:title>The World's Strongest Witch Volumes 1-2 Light Novel Review</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.animenewsnetwork.com/thumbnails/crop600x315gB7/cms/review.2/241385/81td4ixhd8l.sl1500.jpg</image:loc><image:title>The World's Strongest Witch Volumes 1-2 Light Novel Review</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/gamespot-the-triple-i-initiative-showcase-is-getting-a-second-event-in-2026</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T16:00:00.000Z</news:publication_date>
+      <news:title>The Triple-I Initiative Showcase Is Getting A Second Event In 2026</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.gamespot.com/wp-content/uploads/2026/09/Triple-III.jpg?w=300</image:loc><image:title>The Triple-I Initiative Showcase Is Getting A Second Event In 2026</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/gamespot-the-last-of-us-2-multiplayer-mod-canceled-on-behalf-of-sony-dev-says</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T15:42:19.000Z</news:publication_date>
+      <news:title>The Last Of Us 2 Multiplayer Mod Canceled “On Behalf Of Sony,” Dev Says</news:title>
+    </news:news>
+    <image:image><image:loc>https://www.gamespot.com/wp-content/uploads/2026/09/tlou-Large.jpeg?w=300</image:loc><image:title>The Last Of Us 2 Multiplayer Mod Canceled “On Behalf Of Sony,” Dev Says</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-tom-holland-is-now-the-highest-grossing-actor-of-all-time-as-spider-man-brand-new-day-cros</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T15:30:45.000Z</news:publication_date>
+      <news:title>Tom Holland Is Now The Highest-Grossing Actor Of All Time As Spider-Man: Brand New Day Crosses $2.4 Billion Mark</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/07/tom-holland-1280x720.jpg</image:loc><image:title>Tom Holland Is Now The Highest-Grossing Actor Of All Time As Spider-Man: Brand New Day Crosses $2.4 Billion Mark</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-tom-holland-is-now-the-highest-grossing-actor-of-all-time-as-spider-man-brand-new-day-cros</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T15:30:45.000Z</news:publication_date>
+      <news:title>Tom Holland Is Now The Highest-Grossing Actor Of All Time As Spider-Man: Brand New Day Crosses $2.4 Billion Mark</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/07/tom-holland-1280x720.jpg</image:loc><image:title>Tom Holland Is Now The Highest-Grossing Actor Of All Time As Spider-Man: Brand New Day Crosses $2.4 Billion Mark</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-corner-interview-yusuke-kobayashi-voice-of-subaru-natsuki-and-konomi-suzuki-op-artist-on-re-zero-</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T15:03:50.000Z</news:publication_date>
+      <news:title>Interview: Yusuke Kobayashi (Voice of Subaru Natsuki) and Konomi Suzuki (OP Artist) on Re:ZERO -Starting Life in Another World-</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789397860-3a4f7f8bc892fa07843d939390f6253d.jpg</image:loc><image:title>Interview: Yusuke Kobayashi (Voice of Subaru Natsuki) and Konomi Suzuki (OP Artist) on Re:ZERO -Starting Life in Another World-</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/sora-news-24-7-eleven-japan-releases-a-kebab-sandwich-but-does-it-really-taste-like-a-street-stall-keba</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T15:00:19.000Z</news:publication_date>
+      <news:title>7-Eleven Japan releases a Kebab Sandwich… but does it really taste like a street-stall kebab?</news:title>
+    </news:news>
+    <image:image><image:loc>https://soranews24.com/wp-content/uploads/sites/3/2026/09/7-Eleven-Japan-Kebab-sandwich-chicken-sando-convenience-store-food-must-try-social-media-Instagram-viral-street-finds-shop-news-4.jpg</image:loc><image:title>7-Eleven Japan releases a Kebab Sandwich… but does it really taste like a street-stall kebab?</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-ikumi-nakamura-breaks-fans-hearts-by-asking-elon-musk-to-play-her-demon-hunting-action-gam</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T15:00:05.000Z</news:publication_date>
+      <news:title>Ikumi Nakamura Breaks Fans’ Hearts By Asking Elon Musk To Play Her Demon-Hunting Action Game</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2023/05/5b1fcfd3f936e5f75ca9f09920fc9962-1280x721.jpg</image:loc><image:title>Ikumi Nakamura Breaks Fans’ Hearts By Asking Elon Musk To Play Her Demon-Hunting Action Game</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-ikumi-nakamura-breaks-fans-hearts-by-asking-elon-musk-to-play-her-demon-hunting-action-gam</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T15:00:05.000Z</news:publication_date>
+      <news:title>Ikumi Nakamura Breaks Fans’ Hearts By Asking Elon Musk To Play Her Demon-Hunting Action Game</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2023/05/5b1fcfd3f936e5f75ca9f09920fc9962-1280x721.jpg</image:loc><image:title>Ikumi Nakamura Breaks Fans’ Hearts By Asking Elon Musk To Play Her Demon-Hunting Action Game</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-corner-hello-i-am-a-witch-and-my-crush-wants-me-to-make-a-love-potion-reveals-main-trailer-visual</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T14:57:39.000Z</news:publication_date>
+      <news:title>Hello, I Am a Witch and My Crush Wants Me to Make a Love Potion! Reveals Main Trailer, Visual, Theme Songs and New Cast</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789397306-5e92d1b77b2b0b38eb89c3815e134e8f.png</image:loc><image:title>Hello, I Am a Witch and My Crush Wants Me to Make a Love Potion! Reveals Main Trailer, Visual, Theme Songs and New Cast</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-fr-kingdom-hearts-et-sora-debarquent-dans-fortnite-cette-semaine</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T14:57:26.000Z</news:publication_date>
+      <news:title>Kingdom Hearts et Sora débarquent dans Fortnite cette semaine</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/news/f/fortnite-k/fortnite-kingdom-hearts-collaboration-including-sora-skin-la_s332.640.jpg</image:loc><image:title>Kingdom Hearts et Sora débarquent dans Fortnite cette semaine</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-fr-lexar-presente-muse-le-ssd-portable-le-plus-fin-jamais-concu</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T14:56:33.000Z</news:publication_date>
+      <news:title>Lexar présente Muse, le SSD portable le plus fin jamais conçu</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/screenshot/default/lexar-muse-ultra-slim-ssd_9e4m.640.jpg</image:loc><image:title>Lexar présente Muse, le SSD portable le plus fin jamais conçu</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-fr-les-salaries-de-blizzard-signent-un-accord-historique-pour-encadrer-l-usage-de-l-ia-et-les</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T14:37:05.000Z</news:publication_date>
+      <news:title>Les salariés de Blizzard signent un accord historique pour encadrer l'usage de l'IA et les protéger contre les licenciements</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/screenshot/default/blizzard_hk63.640.jpg</image:loc><image:title>Les salariés de Blizzard signent un accord historique pour encadrer l'usage de l'IA et les protéger contre les licenciements</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-what-comes-after-lies-of-p-it-looks-like-it-might-be-wonders-of-o-according-to-a-new-trade</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T14:35:36.000Z</news:publication_date>
+      <news:title>What comes after Lies of P? It looks like it might be Wonders of O, according to a new trademark</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/Lies-of-P_-Overture---Story-Trailer-1-29-screenshot.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>What comes after Lies of P? It looks like it might be Wonders of O, according to a new trademark</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-game-freak-s-next-non-pokemon-game-combines-magical-girls-and-real-world-weather-mechanics</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T14:30:18.000Z</news:publication_date>
+      <news:title>Game Freak’s Next Non-Pokémon Game Combines Magical Girls And Real-World Weather Mechanics</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/Screen-Shot-2026-09-14-at-9.38.02-AM-1280x720.jpg</image:loc><image:title>Game Freak’s Next Non-Pokémon Game Combines Magical Girls And Real-World Weather Mechanics</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-game-freak-s-next-non-pokemon-game-combines-magical-girls-and-real-world-weather-mechanics</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T14:30:18.000Z</news:publication_date>
+      <news:title>Game Freak’s Next Non-Pokémon Game Combines Magical Girls And Real-World Weather Mechanics</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/Screen-Shot-2026-09-14-at-9.38.02-AM-1280x720.jpg</image:loc><image:title>Game Freak’s Next Non-Pokémon Game Combines Magical Girls And Real-World Weather Mechanics</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-all-signs-point-to-injustice-3-as-mystery-playtest-for-unreleased-aaa-2d-fighting-game-ann</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T14:00:25.000Z</news:publication_date>
+      <news:title>All Signs Point To Injustice 3 As Mystery Playtest For ‘Unreleased AAA 2D Fighting Game’ Announced</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/Injustice-2-official-artwork-WB-games-1280x721.jpg</image:loc><image:title>All Signs Point To Injustice 3 As Mystery Playtest For ‘Unreleased AAA 2D Fighting Game’ Announced</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-all-signs-point-to-injustice-3-as-mystery-playtest-for-unreleased-aaa-2d-fighting-game-ann</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T14:00:25.000Z</news:publication_date>
+      <news:title>All Signs Point To Injustice 3 As Mystery Playtest For ‘Unreleased AAA 2D Fighting Game’ Announced</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/Injustice-2-official-artwork-WB-games-1280x721.jpg</image:loc><image:title>All Signs Point To Injustice 3 As Mystery Playtest For ‘Unreleased AAA 2D Fighting Game’ Announced</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-fr-adapter-en-legende-entretien-avec-naoko-yamada-abel-gongora-corealisateurs-de-jaadugar</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T13:44:52.000Z</news:publication_date>
+      <news:title>Adapter en légende : entretien avec Naoko Yamada &amp; Abel Góngora, coréalisateurs de Jaadugar</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/screenshot/default/blob_ahf4.640.jpg</image:loc><image:title>Adapter en légende : entretien avec Naoko Yamada &amp; Abel Góngora, coréalisateurs de Jaadugar</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-fr-blizzard-assure-qu-il-existe-plein-de-raisons-de-continuer-a-jouer-a-diablo-4</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T13:43:47.000Z</news:publication_date>
+      <news:title>Blizzard assure qu'il existe « plein de raisons de continuer à jouer » à Diablo 4</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/news/b/blizzard-i/blizzard-insists-there-are-many-reasons-to-keep-playing-diab_4ryx.640.jpg</image:loc><image:title>Blizzard assure qu'il existe « plein de raisons de continuer à jouer » à Diablo 4</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-the-witcher-3-s-geralt-skin-for-diablo-4-has-a-really-annoying-requirement</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T13:30:47.000Z</news:publication_date>
+      <news:title>The Witcher 3′s Geralt Skin For Diablo 4 Has A Really Annoying Requirement</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/geralt-diablo-4-1280x709.jpg</image:loc><image:title>The Witcher 3′s Geralt Skin For Diablo 4 Has A Really Annoying Requirement</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/kotaku-anime-the-witcher-3-s-geralt-skin-for-diablo-4-has-a-really-annoying-requirement</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T13:30:47.000Z</news:publication_date>
+      <news:title>The Witcher 3′s Geralt Skin For Diablo 4 Has A Really Annoying Requirement</news:title>
+    </news:news>
+    <image:image><image:loc>https://kotaku.com/app/uploads/2026/09/geralt-diablo-4-1280x709.jpg</image:loc><image:title>The Witcher 3′s Geralt Skin For Diablo 4 Has A Really Annoying Requirement</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/adala-news-toutes-les-infos-sur-l-anime-ranma-1-2-saison-3</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T13:23:20.000Z</news:publication_date>
+      <news:title>Toutes les infos sur l’anime Ranma 1/2 Saison 3</news:title>
+    </news:news>
+    <image:image><image:loc>https://adala-news.fr/wp-content/uploads/2026/09/Ranma-Saison-3-2.jpg</image:loc><image:title>Toutes les infos sur l’anime Ranma 1/2 Saison 3</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/adala-news-l-anime-the-ramparts-of-ice-saison-2-en-trailer-2</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T13:11:48.000Z</news:publication_date>
+      <news:title>L’anime The Ramparts of Ice Saison 2, en Trailer 2</news:title>
+    </news:news>
+    <image:image><image:loc>https://adala-news.fr/wp-content/uploads/2026/09/The-Ramparts-of-Ice-Saison-2-image-5.jpg</image:loc><image:title>L’anime The Ramparts of Ice Saison 2, en Trailer 2</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/sora-news-24-the-confusing-enjoyment-of-our-day-trip-bus-tour-from-downtown-tokyo-to-yamanashi-photos</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T13:00:49.000Z</news:publication_date>
+      <news:title>The confusing enjoyment of our day-trip bus tour from downtown Tokyo to Yamanashi [Photos]</news:title>
+    </news:news>
+    <image:image><image:loc>https://soranews24.com/wp-content/uploads/sites/3/2026/09/0_c0d84a.jpg</image:loc><image:title>The confusing enjoyment of our day-trip bus tour from downtown Tokyo to Yamanashi [Photos]</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/adala-news-hello-i-am-a-witch-and-my-crush-wants-me-to-make-a-love-potion-trailer-et-infos</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T12:53:21.000Z</news:publication_date>
+      <news:title>Hello I am a Witch and my Crush Wants me to Make a Love Potion : Trailer et infos</news:title>
+    </news:news>
+    <image:image><image:loc>https://adala-news.fr/wp-content/uploads/2026/09/Doumo-Sukina-Hito-ni-Horegusuri-wo-Irai-Sareta-Majo-Desu-2-1152x580.webp</image:loc><image:title>Hello I am a Witch and my Crush Wants me to Make a Love Potion : Trailer et infos</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-corner-new-gundam-tv-anime-mobile-suit-gundam-rg-xarx-zero-scheduled-for-april-2027</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T12:46:14.000Z</news:publication_date>
+      <news:title>New Gundam TV Anime Mobile Suit Gundam RG XARX-ZERO Scheduled for April 2027</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789389936-78487160bcf4f3f0d74d2cf33375876f.png</image:loc><image:title>New Gundam TV Anime Mobile Suit Gundam RG XARX-ZERO Scheduled for April 2027</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-in-a-big-change-for-blizzard-it-sounds-like-the-new-starcraft-shooter-won-t-be-a-live-serv</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T12:45:03.000Z</news:publication_date>
+      <news:title>In a big change for Blizzard, it sounds like the new StarCraft shooter won't be a live-service game</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/starcraft-2030-blizzard-dan-hay.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>In a big change for Blizzard, it sounds like the new StarCraft shooter won't be a live-service game</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/adala-news-le-manga-funsou-deshitara-hatta-made-adapte-en-anime</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T12:41:38.000Z</news:publication_date>
+      <news:title>Le manga Funsou Deshitara Hatta Made adapté en anime</news:title>
+    </news:news>
+    <image:image><image:loc>https://adala-news.fr/wp-content/uploads/2026/09/Funsou-deshitara-Hatta-made-manga.jpg</image:loc><image:title>Le manga Funsou Deshitara Hatta Made adapté en anime</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-corner-interview-vk-blanka-on-black-clover-and-fruits-basket-theme-songs</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T12:33:14.000Z</news:publication_date>
+      <news:title>Interview: VK Blanka on Black Clover and Fruits Basket Theme Songs</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789297406-7c8f87412e8b1ea82f30a9342af315ba.jpg</image:loc><image:title>Interview: VK Blanka on Black Clover and Fruits Basket Theme Songs</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/otakugame-comparatif-complet-de-marvel-s-wolverine-modes-et-gameplay-devoiles</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T12:00:35.000Z</news:publication_date>
+      <news:title>Comparatif Complet de Marvel’s Wolverine : Modes et Gameplay Dévoilés</news:title>
+    </news:news>
+    <image:image><image:loc>https://i0.wp.com/otakugame.fr/wp-content/uploads/2026/09/1789433506_maxresdefault.jpg?fit=400%2C225&amp;ssl=1</image:loc><image:title>Comparatif Complet de Marvel’s Wolverine : Modes et Gameplay Dévoilés</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-corner-katekyo-hitman-reborn-anime-reveals-eight-ending-featuring-cycle-by-cherryblossom</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T11:10:33.000Z</news:publication_date>
+      <news:title>Katekyo Hitman Reborn! Anime Reveals Eight Ending Featuring &quot;CYCLE&quot; by CHERRYBLOSSOM</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789384184-0f4f9712ddd529683799b47213b37f5e.png</image:loc><image:title>Katekyo Hitman Reborn! Anime Reveals Eight Ending Featuring &quot;CYCLE&quot; by CHERRYBLOSSOM</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-fr-dice-n-go-trailer-d-annonce-officiel</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T10:54:16.000Z</news:publication_date>
+      <news:title>Dice’n’Go - Trailer d'annonce officiel</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/video/d/dicengo-of/dicengo-official-announcement-trailer_uzqh.640.jpg</image:loc><image:title>Dice’n’Go - Trailer d'annonce officiel</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/adala-news-l-anime-keroro-gunsou-en-trailer</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T10:47:55.000Z</news:publication_date>
+      <news:title>L’anime Keroro Gunsou ☆, en Trailer</news:title>
+    </news:news>
+    <image:image><image:loc>https://adala-news.fr/wp-content/uploads/2026/09/Keroro-Gunsou-2026.webp</image:loc><image:title>L’anime Keroro Gunsou ☆, en Trailer</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-fr-un-premier-acteur-majeur-confirme-sa-presence-dans-gta-6-vraisemblablement-au-nez-et-a-la-</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T10:47:29.000Z</news:publication_date>
+      <news:title>Un premier acteur majeur confirme sa présence dans GTA 6, vraisemblablement au nez et à la barbe de Rockstar</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/news/f/first-majo/first-major-cast-member-confirms-appearance-in-gta-6-seeming_x55y.640.jpg</image:loc><image:title>Un premier acteur majeur confirme sa présence dans GTA 6, vraisemblablement au nez et à la barbe de Rockstar</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/adala-news-isekai-pourquoi-le-genre-le-plus-populaire-du-japon-est-il-devenu-la-poubelle-de-l-animati</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T10:24:26.000Z</news:publication_date>
+      <news:title>Isekai : Pourquoi le genre le plus populaire du Japon est-il devenu « la poubelle de l’animation » ?</news:title>
+    </news:news>
+    <image:image><image:loc>https://adala-news.fr/wp-content/uploads/2026/09/isekai-image-3-1152x580.jpg</image:loc><image:title>Isekai : Pourquoi le genre le plus populaire du Japon est-il devenu « la poubelle de l’animation » ?</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-diablo-4-was-basically-an-mmo-will-diablo-5-follow-suit-blizzard-is-being-coy-for-now</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T10:19:13.000Z</news:publication_date>
+      <news:title>Diablo 4 was basically an MMO, will Diablo 5 follow suit? Blizzard is being coy for now</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/Screenshot-2026-09-13-at-11.57.18.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>Diablo 4 was basically an MMO, will Diablo 5 follow suit? Blizzard is being coy for now</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-corner-yu-gi-oh-special-new-animation-by-konami-released-for-kazuki-takahashi-art-exhibition</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T09:58:49.000Z</news:publication_date>
+      <news:title>Yu-Gi-Oh! Special New Animation by KONAMI Released for Kazuki Takahashi Art Exhibition</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789379287-a0abaa4aaf3e1c8adf003cf378032caf.png</image:loc><image:title>Yu-Gi-Oh! Special New Animation by KONAMI Released for Kazuki Takahashi Art Exhibition</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/ign-fr-honor-magic-9-series-les-revelations-majeures-sur-le-prochain-fleuron-de-la-marque</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T09:36:01.000Z</news:publication_date>
+      <news:title>Honor Magic 9 Series : les révélations majeures sur le prochain fleuron de la marque</news:title>
+    </news:news>
+    <image:image><image:loc>https://sm.ign.com/t/ign_fr/screenshot/default/honor-magic-9-pro-max_nkb5.640.jpg</image:loc><image:title>Honor Magic 9 Series : les révélations majeures sur le prochain fleuron de la marque</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-blizzard-explains-why-it-s-revealing-starcraft-and-diablo-5-release-dates-so-far-away-we-w</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T09:33:49.000Z</news:publication_date>
+      <news:title>Blizzard explains why it's revealing StarCraft and Diablo 5 release dates so far away: &quot;We want to convey confidence in some of our biggest bets&quot;</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/starcraft-shooter-blizzcon-2026.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>Blizzard explains why it's revealing StarCraft and Diablo 5 release dates so far away: &quot;We want to convey confidence in some of our biggest bets&quot;</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-corner-the-ramparts-of-ice-season-2-new-trailer-previews-opening-theme-by-the-beat-garden</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T09:28:21.000Z</news:publication_date>
+      <news:title>The Ramparts of Ice Season 2 New Trailer Previews Opening Theme by THE BEAT GARDEN</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789377669-4af90e00fe2d5834bc9cc6826ac85cb5.png</image:loc><image:title>The Ramparts of Ice Season 2 New Trailer Previews Opening Theme by THE BEAT GARDEN</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-corner-ave-mujica-prima-aurora-movie-releases-official-trailer</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T09:17:03.000Z</news:publication_date>
+      <news:title>Ave Mujica prima aurora Movie Releases Official Trailer</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789377352-3b45f856f8358f8d2ef8aabf17ad6841.png</image:loc><image:title>Ave Mujica prima aurora Movie Releases Official Trailer</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-corner-ranma-1-2-season-3-reveals-third-trailer-opening-and-ending-theme-songs</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T09:09:29.000Z</news:publication_date>
+      <news:title>Ranma 1/2 Season 3 Reveals Third Trailer, Opening and Ending Theme Songs</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789376924-9cb111669d49982c66f3d4e14c5f1569.png</image:loc><image:title>Ranma 1/2 Season 3 Reveals Third Trailer, Opening and Ending Theme Songs</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-uk-news-the-credits-roll-into-the-sea-volume-1-review</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T09:00:01.000Z</news:publication_date>
+      <news:title>The Credits Roll Into the Sea Volume 1 Review</news:title>
+    </news:news>
+    <image:image><image:loc>https://animeuknews.net/app/uploads/2026/09/the-credits-roll-vol-1-cvr.jpg</image:loc><image:title>The Credits Roll Into the Sea Volume 1 Review</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-a-multiplayer-mod-for-the-last-of-us-2-was-reportedly-cancelled-at-sony-s-request</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T08:29:01.000Z</news:publication_date>
+      <news:title>A multiplayer mod for The Last of Us 2 was reportedly cancelled &quot;at Sony's request&quot;</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/Ellie-aims-a-gun-in-The-Last-of-Us-Part-2-Remastered.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>A multiplayer mod for The Last of Us 2 was reportedly cancelled &quot;at Sony's request&quot;</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-blizzard-confirms-no-more-diablo-4-expansions-from-now-until-diablo-5-s-release</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T08:19:11.000Z</news:publication_date>
+      <news:title>Blizzard confirms no more Diablo 4 expansions from now until Diablo 5's release</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/diablo-4-the-amazon-concept-art-1.jpeg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>Blizzard confirms no more Diablo 4 expansions from now until Diablo 5's release</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/adala-news-l-anime-gundam-rg-xarx-zero-sera-diffuse-en-avril-2027</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T07:28:26.000Z</news:publication_date>
+      <news:title>L’anime Gundam RG XARX-ZERO sera diffusé en Avril 2027</news:title>
+    </news:news>
+    <image:image><image:loc>https://adala-news.fr/wp-content/uploads/2026/09/Gundam-RG-XARX-ZERO-images-2.jpg</image:loc><image:title>L’anime Gundam RG XARX-ZERO sera diffusé en Avril 2027</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/sora-news-24-hot-pot-in-cans-coming-to-japanese-vending-machines-this-fall</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T05:00:46.000Z</news:publication_date>
+      <news:title>Hot pot in cans coming to Japanese vending machines this fall</news:title>
+    </news:news>
+    <image:image><image:loc>https://soranews24.com/wp-content/uploads/sites/3/2026/09/0_a29f90.jpg</image:loc><image:title>Hot pot in cans coming to Japanese vending machines this fall</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/sora-news-24-does-washing-rice-in-this-japanese-pouch-really-make-it-more-delicious</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T03:00:11.000Z</news:publication_date>
+      <news:title>Does washing rice in this Japanese pouch really make it more delicious?</news:title>
+    </news:news>
+    <image:image><image:loc>https://soranews24.com/wp-content/uploads/sites/3/2026/09/How-to-wash-rice-Japan-style-okome-pouch-good-taste-better-made-food-home-cooking-gadget-soak-products-kitchen-shop-water-kneading-news.jpg</image:loc><image:title>Does washing rice in this Japanese pouch really make it more delicious?</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/sora-news-24-can-hanging-a-handy-fan-on-your-crotch-keep-you-cool-in-the-tokyo-summer-sn24-investigates</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-14T01:00:29.000Z</news:publication_date>
+      <news:title>Can hanging a handy fan on your crotch keep you cool in the Tokyo summer? SN24 investigates</news:title>
+    </news:news>
+    <image:image><image:loc>https://soranews24.com/wp-content/uploads/sites/3/2026/08/1_538629.jpg</image:loc><image:title>Can hanging a handy fan on your crotch keep you cool in the Tokyo summer? SN24 investigates</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/otakugame-comparatif-epique-legend-of-zelda-ocarina-of-time-original-vs-remake-analyse-complete-des-</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-13T17:59:28.000Z</news:publication_date>
+      <news:title>Comparatif Épique : Legend of Zelda Ocarina of Time – Original vs Remake | Analyse Complète des 22 Lieux et Graphismes</news:title>
+    </news:news>
+    <image:image><image:loc>https://i0.wp.com/otakugame.fr/wp-content/uploads/2026/09/1789347046_maxresdefault.jpg?fit=400%2C225&amp;ssl=1</image:loc><image:title>Comparatif Épique : Legend of Zelda Ocarina of Time – Original vs Remake | Analyse Complète des 22 Lieux et Graphismes</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/sora-news-24-7-eleven-japan-s-ramen-machine-is-a-viral-hit-but-there-s-one-glaring-problem</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-13T17:30:10.000Z</news:publication_date>
+      <news:title>7-Eleven Japan’s Ramen Machine is a viral hit, but there’s one glaring problem</news:title>
+    </news:news>
+    <image:image><image:loc>https://soranews24.com/wp-content/uploads/sites/3/2026/09/7-Eleven-Japan-ramen-machine-viral-convenience-store-food-how-to-use-instant-noodles-must-buy-social-media-Instagram-news-1.jpg</image:loc><image:title>7-Eleven Japan’s Ramen Machine is a viral hit, but there’s one glaring problem</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-corner-mushoku-tensei-jobless-reincarnation-season-3-blu-ray-volume-2-reveals-shirotaka-jacket-ar</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-13T15:59:36.000Z</news:publication_date>
+      <news:title>Mushoku Tensei: Jobless Reincarnation Season 3 Blu-ray Volume 2 Reveals Shirotaka Jacket Artwork Featuring Current and Future Rudeus</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789314753-752e7293b3861ca885a96d858ec69aca-1024x576.png</image:loc><image:title>Mushoku Tensei: Jobless Reincarnation Season 3 Blu-ray Volume 2 Reveals Shirotaka Jacket Artwork Featuring Current and Future Rudeus</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-professor-layton-studio-level-5-s-ceo-admits-using-ai-to-make-its-digital-showcase-more-sp</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-13T15:32:39.000Z</news:publication_date>
+      <news:title>Professor Layton studio Level-5's CEO admits using AI to make its digital showcase &quot;more spectacular&quot;</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/HSAF3N1bIAAQilG.jpeg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>Professor Layton studio Level-5's CEO admits using AI to make its digital showcase &quot;more spectacular&quot;</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/sora-news-24-burger-king-goes-viral-in-japan-for-opening-new-store-in-a-japanese-style-building</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-13T15:00:07.000Z</news:publication_date>
+      <news:title>Burger King goes viral in Japan for opening new store in a Japanese-style building</news:title>
+    </news:news>
+    <image:image><image:loc>https://soranews24.com/wp-content/uploads/sites/3/2026/09/Burger-King-Japan-traditional-building-architecture-design-Noda-City-Chiba-Prefecture-fast-food-Whopper-exclusive-limited-edition-menu-news-4.jpg</image:loc><image:title>Burger King goes viral in Japan for opening new store in a Japanese-style building</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-diablo-4-s-new-season-brings-back-deckard-cain-and-all-three-prime-evils-as-the-game-arriv</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-13T13:45:19.000Z</news:publication_date>
+      <news:title>Diablo 4's new season brings back Deckard Cain and all three Prime Evils as the game arrives on Switch 2</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/diablo-4-switch-2_IpuO7Y4.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>Diablo 4's new season brings back Deckard Cain and all three Prime Evils as the game arrives on Switch 2</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-the-world-of-warcraft-classic-rumours-were-true-and-it-s-called-world-of-warcraft-forever</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-13T13:12:09.000Z</news:publication_date>
+      <news:title>The World of Warcraft &quot;Classic+&quot; rumours were true and it's called World of Warcraft: Forever</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/Screenshot-2026-09-13-at-13.59.19.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>The World of Warcraft &quot;Classic+&quot; rumours were true and it's called World of Warcraft: Forever</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/sora-news-24-japanese-pudding-gets-a-massive-big-eats-upgrade-at-this-tokyo-cafe</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-13T13:00:06.000Z</news:publication_date>
+      <news:title>Japanese pudding gets a massive big-eats upgrade at this Tokyo cafe</news:title>
+    </news:news>
+    <image:image><image:loc>https://soranews24.com/wp-content/uploads/sites/3/2026/09/Big-eats-Japan-purin-pudding-Sweet-Check-massive-huge-Omotesando-Tokyo-cafe-restaurant-four-kilo-Instagram-viral-social-media-news-5.jpg</image:loc><image:title>Japanese pudding gets a massive big-eats upgrade at this Tokyo cafe</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/adala-news-l-anime-i-m-looking-for-zombie-en-trailer-et-infos</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-13T12:48:23.000Z</news:publication_date>
+      <news:title>L’anime #I’m Looking For Zombie, en Trailer et infos</news:title>
+    </news:news>
+    <image:image><image:loc>https://adala-news.fr/wp-content/uploads/2026/09/Im-Looking-For-Zombie-image-2-1152x580.jpg</image:loc><image:title>L’anime #I’m Looking For Zombie, en Trailer et infos</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-corner-bang-dream-our-notes-announces-september-24-release-date-new-trailer-revealed</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-13T12:17:11.000Z</news:publication_date>
+      <news:title>BanG Dream! Our Notes Announces September 24 Release Date, New Trailer Revealed</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789301781-25c844376a35357f07083907c6896d15-1024x576.png</image:loc><image:title>BanG Dream! Our Notes Announces September 24 Release Date, New Trailer Revealed</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-starcraft-is-back-but-it-s-not-the-rts-you-remember-it-s-an-open-world-shooter-coming-spri</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-13T11:57:23.000Z</news:publication_date>
+      <news:title>StarCraft is back, but it's not the RTS you remember - it's an open-world shooter coming spring 2030</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/Screenshot-2026-09-13-at-12.38.52.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>StarCraft is back, but it's not the RTS you remember - it's an open-world shooter coming spring 2030</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-corner-katekyo-hitman-reborn-anime-reveals-seventh-ending-featuring-ameato-by-w-inds</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-13T11:30:42.000Z</news:publication_date>
+      <news:title>Katekyo Hitman Reborn! Anime Reveals Seventh Ending Featuring &quot;Ameato&quot; by W-inds</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789299012-eb668f4e975ab84f98308949f69e8b8f.png</image:loc><image:title>Katekyo Hitman Reborn! Anime Reveals Seventh Ending Featuring &quot;Ameato&quot; by W-inds</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-diablo-5-is-coming-spring-2029-and-a-netflix-show-is-in-development</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-13T11:06:40.000Z</news:publication_date>
+      <news:title>Diablo 5 is coming spring 2029, and a Netflix show is in development</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/Screenshot-2026-09-13-at-11.57.18.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>Diablo 5 is coming spring 2029, and a Netflix show is in development</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/anime-corner-overgeared-anime-reveals-third-trailer-and-key-visual-adds-yuki-murata-and-yurika-hirayama</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-13T09:04:32.000Z</news:publication_date>
+      <news:title>Overgeared Anime Reveals Third Trailer and Key Visual, Adds Yuki Murata and Yurika Hirayama to Cast</news:title>
+    </news:news>
+    <image:image><image:loc>https://static.animecorner.me/2026/09/1789290253-5fea3c9314c792ac67f1dd92b3152068.png</image:loc><image:title>Overgeared Anime Reveals Third Trailer and Key Visual, Adds Yuki Murata and Yurika Hirayama to Cast</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/sora-news-24-visiting-fukui-can-teach-travelers-how-to-make-and-smash-japanese-kawara-tiles-photos</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-13T09:00:43.000Z</news:publication_date>
+      <news:title>Visiting Fukui can teach travelers how to make, and smash, Japanese kawara tiles [Photos]</news:title>
+    </news:news>
+    <image:image><image:loc>https://soranews24.com/wp-content/uploads/sites/3/2026/09/x-gif-3-810024490-17.jpg</image:loc><image:title>Visiting Fukui can teach travelers how to make, and smash, Japanese kawara tiles [Photos]</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ree3franc.com/actualites/eurogamer-the-weird-wonderful-world-of-miles-buckle-instagram-s-parallel-universe-of-video-games</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-09-13T09:00:00.000Z</news:publication_date>
+      <news:title>The weird, wonderful world of Miles Buckle, Instagram's parallel universe of video games</news:title>
+    </news:news>
+    <image:image><image:loc>https://assetsio.gnwcdn.com/miles-buckle-2.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp</image:loc><image:title>The weird, wonderful world of Miles Buckle, Instagram's parallel universe of video games</image:title></image:image>
   </url>
 </urlset>

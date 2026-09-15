@@ -1,0 +1,177 @@
+#!/usr/bin/env node
+/**
+ * Génère les flux de contenu pour les moteurs de recherche :
+ *  - public/news-sitemap.xml        (Google News / Bing News / Yandex News)
+ *  - public/rss.xml + public/atom.xml (agrégateurs, Firefox/Pocket, lecteurs RSS)
+ *  - public/sitemap-images.xml      (Google Images, Bing Images, Yandex Images)
+ * Les articles proviennent du cache d'actualités (Lovable Cloud).
+ * Ne fait jamais échouer le build : en cas d'erreur, les fichiers existants sont conservés.
+ */
+import { writeFileSync, readdirSync, existsSync } from "node:fs";
+import { resolve } from "node:path";
+
+const SITE = "https://ree3franc.com";
+const PUBLIC_DIR = resolve(process.cwd(), "public");
+const SUPABASE_URL = process.env.VITE_SUPABASE_URL;
+const SUPABASE_KEY = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+
+const esc = (s = "") =>
+  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+async function fetchArticles() {
+  if (!SUPABASE_URL || !SUPABASE_KEY) return [];
+  try {
+    const r = await fetch(
+      `${SUPABASE_URL}/rest/v1/news_cache?key=eq.all&select=payload,updated_at`,
+      { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } },
+    );
+    if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
+    const rows = await r.json();
+    const items = rows?.[0]?.payload?.items ?? [];
+    return items
+      .filter((i) => i?.slug && i?.title)
+      .slice(0, 300)
+      .map((i) => ({
+        slug: i.slug,
+        title: i.title,
+        summary: i.excerpt || i.content || i.title,
+        image: i.image || null,
+        date: new Date(i.publishedAt || i.published_at || i.date || Date.now()).toISOString(),
+      }));
+  } catch (e) {
+    console.warn("[feeds] articles indisponibles:", e.message);
+    return [];
+  }
+}
+
+function writeNewsSitemap(articles) {
+  const now = Date.now();
+  // Google News n'accepte que les 2 derniers jours ; on garde une fenêtre de 48 h.
+  const recent = articles.filter((a) => now - Date.parse(a.date) < 48 * 3600 * 1000).slice(0, 1000);
+  const body = (recent.length ? recent : articles.slice(0, 50))
+    .map(
+      (a) => `  <url>
+    <loc>${SITE}/actualites/${esc(a.slug)}</loc>
+    <news:news>
+      <news:publication>
+        <news:name>ree3franc</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>${a.date}</news:publication_date>
+      <news:title>${esc(a.title)}</news:title>
+    </news:news>${a.image ? `\n    <image:image><image:loc>${esc(a.image)}</image:loc><image:title>${esc(a.title)}</image:title></image:image>` : ""}
+  </url>`,
+    )
+    .join("\n");
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${body}
+</urlset>
+`;
+  writeFileSync(resolve(PUBLIC_DIR, "news-sitemap.xml"), xml);
+  writeFileSync(resolve(PUBLIC_DIR, "google-news-sitemap.xml"), xml);
+}
+
+function writeRssAtom(articles) {
+  const items = articles.slice(0, 100);
+  const build = new Date().toUTCString();
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>ree3franc — Actus anime, manga, cinéma et gaming</title>
+    <link>${SITE}/actualites</link>
+    <description>Toute la culture anime et manga sur ree3franc : cinéma, prochaines sorties, sélections et gaming.</description>
+    <language>fr</language>
+    <lastBuildDate>${build}</lastBuildDate>
+    <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
+${items
+  .map(
+    (a) => `    <item>
+      <title>${esc(a.title)}</title>
+      <link>${SITE}/actualites/${esc(a.slug)}</link>
+      <guid isPermaLink="true">${SITE}/actualites/${esc(a.slug)}</guid>
+      <description>${esc(a.summary).slice(0, 500)}</description>
+      <pubDate>${new Date(a.date).toUTCString()}</pubDate>${a.image ? `\n      <enclosure url="${esc(a.image)}" type="image/jpeg" />\n      <media:content url="${esc(a.image)}" medium="image" />` : ""}
+    </item>`,
+  )
+  .join("\n")}
+  </channel>
+</rss>
+`;
+  const atom = `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>ree3franc — Actus anime, manga, cinéma et gaming</title>
+  <id>${SITE}/actualites</id>
+  <updated>${new Date().toISOString()}</updated>
+  <link href="${SITE}/atom.xml" rel="self" />
+  <link href="${SITE}/actualites" />
+${items
+  .map(
+    (a) => `  <entry>
+    <title>${esc(a.title)}</title>
+    <id>${SITE}/actualites/${esc(a.slug)}</id>
+    <updated>${a.date}</updated>
+    <published>${a.date}</published>
+    <link href="${SITE}/actualites/${esc(a.slug)}" />
+    <summary>${esc(a.summary).slice(0, 500)}</summary>
+  </entry>`,
+  )
+  .join("\n")}
+</feed>
+`;
+  writeFileSync(resolve(PUBLIC_DIR, "rss.xml"), rss);
+  writeFileSync(resolve(PUBLIC_DIR, "atom.xml"), atom);
+}
+
+const PAGE_IMAGES = [
+  { page: "/", files: ["/favicon.png", "/icons/favicon-512.png"], caption: "ree3franc — anime, manga, cinéma et gaming" },
+  { page: "/ai-hub", files: ["/images/aihub-player-bg.jpg", "/images/aihub-player-bottom.png"], caption: "Studio IA et Game Station ree3franc" },
+];
+
+function writeImageSitemap(articles) {
+  const localImages = [];
+  for (const dir of ["images", "icons"]) {
+    const abs = resolve(PUBLIC_DIR, dir);
+    if (!existsSync(abs)) continue;
+    for (const f of readdirSync(abs)) {
+      if (/\.(png|jpe?g|webp|gif|svg)$/i.test(f)) localImages.push(`/${dir}/${f}`);
+    }
+  }
+  const entries = [];
+  entries.push({
+    loc: `${SITE}/`,
+    images: [...new Set([...PAGE_IMAGES[0].files, ...localImages])].map((f) => ({
+      loc: `${SITE}${f}`,
+      title: "ree3franc — anime, manga, cinéma et gaming",
+    })),
+  });
+  for (const a of articles.filter((a) => a.image).slice(0, 500)) {
+    entries.push({
+      loc: `${SITE}/actualites/${a.slug}`,
+      images: [{ loc: a.image, title: a.title }],
+    });
+  }
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${entries
+  .map(
+    (e) => `  <url>
+    <loc>${esc(e.loc)}</loc>
+${e.images
+  .map((i) => `    <image:image><image:loc>${esc(i.loc)}</image:loc><image:title>${esc(i.title)}</image:title></image:image>`)
+  .join("\n")}
+  </url>`,
+  )
+  .join("\n")}
+</urlset>
+`;
+  writeFileSync(resolve(PUBLIC_DIR, "sitemap-images.xml"), xml);
+}
+
+const articles = await fetchArticles();
+if (articles.length) {
+  writeNewsSitemap(articles);
+  writeRssAtom(articles);
+}
+writeImageSitemap(articles);
+console.log(`[feeds] ${articles.length} articles — news/rss/atom/images générés`);
