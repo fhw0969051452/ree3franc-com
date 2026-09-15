@@ -4,7 +4,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 const LOVABLE_AI_KEY = Deno.env.get('LOVABLE_API_KEY') ?? '';
 const LOVABLE_AI_URL = 'https://ai.gateway.lovable.dev/v1/chat/completions';
 const VISION_MODEL = 'google/gemini-3-flash-preview';
-const MAX_VISION_PER_RUN = 40; // cap thumbnail OCR to control cost
+const MAX_VISION_PER_RUN = 0; // thumbnail AI analysis disabled (zero credit usage)
 
 // Parses ISO-8601 duration (PT#H#M#S) to seconds.
 function isoToSeconds(iso: string): number {

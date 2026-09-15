@@ -243,7 +243,8 @@ async function handleTranslate(req: Request) {
         }
       }),
     );
-    if (pending.length) {
+    // Paid AI translation fallback disabled: no background credit usage.
+    if (false && pending.length) {
       for (let attempt = 0; attempt < 3; attempt += 1) {
         try {
           const aiOut = await aiTranslateBatch(pending, target);
