@@ -867,18 +867,18 @@ query ($page: Int, $sort: [MediaSort]) {
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function anilistPage(page: number, attempt = 0): Promise<any[]> {
+async function anilistPage(page: number, sort: string[] = ["POPULARITY_DESC"], attempt = 0): Promise<any[]> {
   try {
     const res = await fetch("https://graphql.anilist.co", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ query: ANILIST_QUERY, variables: { page } }),
+      body: JSON.stringify({ query: ANILIST_QUERY, variables: { page, sort } }),
     });
     if (res.status === 429 || res.status >= 500) {
       if (attempt >= 4) return [];
       const retryAfter = Number(res.headers.get("retry-after") || 0);
       await sleep(retryAfter > 0 ? retryAfter * 1000 : 1500 * (attempt + 1));
-      return await anilistPage(page, attempt + 1);
+      return await anilistPage(page, sort, attempt + 1);
     }
     if (!res.ok) return [];
     const data = await res.json();
@@ -886,7 +886,7 @@ async function anilistPage(page: number, attempt = 0): Promise<any[]> {
   } catch {
     if (attempt >= 3) return [];
     await sleep(1000 * (attempt + 1));
-    return await anilistPage(page, attempt + 1);
+    return await anilistPage(page, sort, attempt + 1);
   }
 }
 
