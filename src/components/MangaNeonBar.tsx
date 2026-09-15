@@ -87,7 +87,10 @@ type MangaNeonBarProps = {
   intervalMs?: number;
 };
 
-export const MangaNeonBar = ({
+/** Barre néon RGB désactivée sur tout le site (demande utilisateur). */
+export const MangaNeonBar = (_props: MangaNeonBarProps) => null;
+
+const LegacyMangaNeonBar = ({
   height = 26,
   className = "",
   intervalMs = 6000,
@@ -333,5 +336,6 @@ export const MangaNeonBar = ({
     </div>
   );
 };
+void LegacyMangaNeonBar;
 
 export default MangaNeonBar;

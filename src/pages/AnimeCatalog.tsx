@@ -209,6 +209,7 @@ export default function AnimeCatalog() {
   const [activeTrailerLang, setActiveTrailerLang] = useState<string>("vostfr");
   const [catalogCandidateIndex, setCatalogCandidateIndex] = useState(0);
   const [playerMode, setPlayerMode] = useState<PlayerMode>("video");
+  const [floatingPlayer, setFloatingPlayer] = useState<{ x: number; y: number; w: number } | null>(null);
     const { favorites: favoriteIds, toggleFavorite: authToggleFavorite, ratings, rateAnime } = useAuth();
   const toggleFavorite = (media: Media) => { authToggleFavorite(media.id); };
   const [isMuted, setIsMuted] = useState(true);
@@ -879,6 +880,47 @@ export default function AnimeCatalog() {
     }
   };
 
+  /** Clic sur une carte du carrousel : charge le bon trailer et ouvre le lecteur flottant au-dessus de la carte. */
+  const openFloatingFromCard = (media: Media) => {
+    setPlayerMode("video");
+    setIsPlaying(true);
+    void activatePlayer(media, { unlockSound: true });
+    const w = Math.min(560, window.innerWidth - 24);
+    const h = w * 0.68;
+    let x = Math.max(12, (window.innerWidth - w) / 2);
+    let y = Math.max(12, (window.innerHeight - h) / 2);
+    const card = document.querySelector(`[data-testid="coverflow-card-${media.id}"]`) as HTMLElement | null;
+    if (card) {
+      const r = card.getBoundingClientRect();
+      x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
+      y = Math.min(Math.max(12, r.top - h - 16), window.innerHeight - h - 12);
+    }
+    setFloatingPlayer({ x, y, w });
+  };
+
+  const startFloatingDrag = (event: React.PointerEvent) => {
+    if (!floatingPlayer) return;
+    event.preventDefault();
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const origin = floatingPlayer;
+    const move = (ev: PointerEvent) => {
+      setFloatingPlayer({
+        ...origin,
+        x: Math.min(Math.max(0, origin.x + ev.clientX - startX), Math.max(0, window.innerWidth - origin.w)),
+        y: Math.max(0, origin.y + ev.clientY - startY),
+      });
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  };
+
+
+
   // toggleFavorite is now defined at line 137 using authToggleFavorite from useAuth context
   // Removed duplicate declaration to fix compilation error
 
@@ -1172,7 +1214,28 @@ export default function AnimeCatalog() {
       <PageShell className="page-nav-glass catalogue-monochrome actualites-monochrome min-h-screen overflow-hidden text-foreground">
         <section className="px-4 pb-5 pt-4 md:px-8 xl:px-10" data-testid="catalog-premium-player-section">
           <div className="mx-auto max-w-[1120px] space-y-6">
-            <div id="catalog-reader" className="relative overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] bg-black/90 p-4 sm:p-5 lg:p-6 scroll-mt-24 glass3d-panel glass3d-surface" data-testid="catalog-giant-player-shell">
+            <div
+              id="catalog-reader"
+              className={`relative overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] bg-black/90 p-4 sm:p-5 lg:p-6 scroll-mt-24 glass3d-panel glass3d-surface ${floatingPlayer ? "shadow-[0_30px_80px_rgba(0,0,0,0.65)]" : ""}`}
+              style={floatingPlayer ? { position: "fixed", left: floatingPlayer.x, top: floatingPlayer.y, width: floatingPlayer.w, zIndex: 80 } : undefined}
+              data-testid="catalog-giant-player-shell"
+            >
+              {floatingPlayer && (
+                <div className="mb-3 flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onPointerDown={startFloatingDrag}
+                    className="flex-1 cursor-grab rounded-full border border-white/15 bg-white/5 px-3 py-1 text-left text-[11px] uppercase tracking-widest text-white/70 active:cursor-grabbing"
+                    data-testid="catalog-floating-player-drag"
+                  >
+                    Déplacer le lecteur
+                  </button>
+                  <Button type="button" size="icon" variant="glass" className="h-8 w-8 rounded-full text-white" onClick={() => setFloatingPlayer(null)} data-testid="catalog-floating-player-close">
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              )}
+
 
               {loading && !items.length ? (
                 <div className="relative space-y-5" data-testid="catalog-player-loading-state">
@@ -1467,7 +1530,7 @@ export default function AnimeCatalog() {
               <PosterCoverflow
                 items={filteredSorted}
                 activeId={activePlayerId}
-                onSelect={(media: any) => { setActivePlayerId(media.id); setDetailMedia(media); }}
+                onSelect={(media: any) => openFloatingFromCard(media)}
                 
               />
             )}
@@ -1734,7 +1797,7 @@ export default function AnimeCatalog() {
                 <PosterCoverflow
                   items={filteredSorted}
                   activeId={activePlayerId}
-                  onSelect={(media: any) => { setActivePlayerId(media.id); setDetailMedia(media); }}
+                  onSelect={(media: any) => openFloatingFromCard(media)}
                 />
               </div>
             ) : (

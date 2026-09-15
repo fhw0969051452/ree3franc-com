@@ -12,7 +12,10 @@ type NeonFooterBarProps = {
   className?: string;
 };
 
-export const NeonFooterBar = ({ inline = false, height = 28, className = "" }: NeonFooterBarProps) => {
+/** Barre néon désactivée sur l'ensemble du site (demande utilisateur). */
+export const NeonFooterBar = (_props: NeonFooterBarProps) => null;
+
+const LegacyNeonFooterBar = ({ inline = false, height = 28, className = "" }: NeonFooterBarProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -88,5 +91,6 @@ export const NeonFooterBar = ({ inline = false, height = 28, className = "" }: N
     </div>
   );
 };
+void LegacyNeonFooterBar;
 
 export default NeonFooterBar;

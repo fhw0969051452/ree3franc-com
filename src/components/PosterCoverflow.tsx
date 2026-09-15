@@ -79,15 +79,22 @@ export default function PosterCoverflow({
     };
   }, [setOffsetClamped]);
 
+  const pendingIndex = useRef<number | null>(null);
+  const pointerStartX = useRef(0);
+  const movedDistance = useRef(0);
+
   const onPointerDown = (e: React.PointerEvent) => {
     dragging.current = true;
     engaged.current = true;
     velocity.current = 0;
+    pointerStartX.current = e.clientX;
+    movedDistance.current = 0;
     last.current = { x: e.clientX, t: performance.now() };
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
   };
   const onPointerMove = (e: React.PointerEvent) => {
     if (!dragging.current) return;
+    movedDistance.current = Math.abs(e.clientX - pointerStartX.current);
     const dx = e.clientX - last.current.x;
     if (!dx) return;
     const step = dx / 150;
@@ -101,6 +108,14 @@ export default function PosterCoverflow({
       (e.currentTarget as HTMLElement).releasePointerCapture?.(e.pointerId);
     } catch {
       /* ignore */
+    }
+    // Tap sur une carte : la centrer et ouvrir son trailer.
+    const idx = pendingIndex.current;
+    pendingIndex.current = null;
+    if (idx != null && movedDistance.current < 8 && items[idx]) {
+      velocity.current = 0;
+      setOffsetClamped(idx);
+      onSelect?.(items[idx]);
     }
   };
 
@@ -154,7 +169,7 @@ export default function PosterCoverflow({
       <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-black/80 to-transparent z-20" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-black/80 to-transparent z-20" />
 
-      <div className="absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
+      <div className="pointer-events-none absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
         {visible.map(({ item, index }) => {
           const p = index - offset;
           const abs = Math.abs(p);
@@ -178,11 +193,8 @@ export default function PosterCoverflow({
               onMouseLeave={() => {
                 holding.current = false;
               }}
-              onClick={() => {
-                if (!centered) setOffsetClamped(index);
-                else onSelect?.(item);
-              }}
-              className="absolute left-1/2 top-1/2 overflow-hidden rounded-2xl border bg-[#0b1020] text-left shadow-2xl"
+              onPointerDown={() => { pendingIndex.current = index; }}
+              className="pointer-events-auto absolute left-1/2 top-1/2 overflow-hidden rounded-2xl border bg-[#0b1020] text-left shadow-2xl"
               style={{
                 width: 220,
                 height: 330,
