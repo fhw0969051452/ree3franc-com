@@ -668,7 +668,29 @@ const PrimeVideo = () => {
             </div>
           </div>
 
-          <div ref={playerContainerRef} className={cn("mx-auto w-full max-w-[1600px] rounded-[2rem] overflow-hidden bg-black border border-sky-500/30 shadow-[0_40px_120px_-40px_hsl(211_100%_50%/0.5)] relative transition-all duration-300", orientation === "cinema" ? "aspect-video" : "aspect-[9/16] max-w-md")}>
+          {floatingPlayer && (
+            <div
+              className="fixed z-[81] flex items-center gap-2"
+              style={{ left: floatingPlayer.x, top: Math.max(0, floatingPlayer.y - 40), width: floatingPlayer.w }}
+            >
+              <button
+                type="button"
+                onPointerDown={startFloatingDrag}
+                className="flex-1 cursor-grab rounded-full border border-white/15 bg-black/70 px-3 py-1 text-left text-[11px] uppercase tracking-widest text-white/70 backdrop-blur-md active:cursor-grabbing"
+                data-testid="prime-floating-player-drag"
+              >
+                Déplacer le lecteur
+              </button>
+              <Button type="button" size="icon" variant="glass" className="h-8 w-8 rounded-full text-white" onClick={() => setFloatingPlayer(null)} data-testid="prime-floating-player-close">
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+          )}
+          <div
+            ref={playerContainerRef}
+            className={cn("mx-auto w-full max-w-[1600px] rounded-[2rem] overflow-hidden bg-black border border-sky-500/30 shadow-[0_40px_120px_-40px_hsl(211_100%_50%/0.5)] relative transition-all duration-300", orientation === "cinema" ? "aspect-video" : "aspect-[9/16] max-w-md")}
+            style={floatingPlayer ? { position: "fixed", left: floatingPlayer.x, top: floatingPlayer.y, width: floatingPlayer.w, maxWidth: floatingPlayer.w, zIndex: 80 } : undefined}
+          >
             <div className="relative h-full w-full bg-black flex items-center justify-center group">
               {(!mainVideoUnavailable && activeTrailerId) ? (
                 <>
