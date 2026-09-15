@@ -104,7 +104,6 @@ export const PremiumBorders = () => {
         data-bg-video
         aria-hidden="true"
         onEnded={() => setBackgroundVideoIndex((index) => (index + 1) % BACKGROUND_VIDEO_PLAYLIST.length)}
-        onError={() => setBackgroundVideoIndex((index) => (index + 1) % BACKGROUND_VIDEO_PLAYLIST.length)}
       />
       {/* All animated décors hidden when toggle is active or when custom decors are used elsewhere */}
       {!hidden && !customDecors && (<div className="absolute inset-0 z-10" data-3d-decor data-animated-bg>
