@@ -1,6 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import firstBackgroundVideo from '@/assets/background-video-premier.mp4.asset.json';
+
+const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
 
 const Leaf = ({ delay, x, duration }) => (
   <motion.div
@@ -52,7 +54,26 @@ export const PremiumBorders = () => {
     }
   });
 
-  // React to toggle changes via body attribute mutations
+  const backgroundVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  // Wait 20 seconds after the video ends before looping it again
+  useEffect(() => {
+    const video = backgroundVideoRef.current;
+    if (!video) return;
+    let delayTimer: number | null = null;
+    const handleEnded = () => {
+      delayTimer = window.setTimeout(() => {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }, BACKGROUND_VIDEO_LOOP_DELAY_MS);
+    };
+    video.addEventListener('ended', handleEnded);
+    return () => {
+      video.removeEventListener('ended', handleEnded);
+      if (delayTimer !== null) window.clearTimeout(delayTimer);
+    };
+  }, []);
+
   useEffect(() => {
     const obs = new MutationObserver(() => {
       setHidden(document.body.hasAttribute("data-hide-decors"));
@@ -81,11 +102,11 @@ export const PremiumBorders = () => {
   return (
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background">
       <video
+        ref={backgroundVideoRef}
         src={firstBackgroundVideo.url}
         className="absolute inset-0 h-full w-full object-cover opacity-45"
         autoPlay
         muted
-        loop
         playsInline
         preload="auto"
         data-bg-video
