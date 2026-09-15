@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Compass, Film, Newspaper, Play, Pause, ShoppingBag, Star, Volume2, VolumeX, X, Loader2 } from "lucide-react";
+import { Compass, Film, Newspaper, Play, ShoppingBag, Star, AudioLines, VolumeX, Languages, CirclePlay, CirclePause, X, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
@@ -401,7 +401,7 @@ export default function HomeTrailerShowcase() {
                     className="glass3d-btn inline-flex h-11 w-11 items-center justify-center rounded-full text-white/95 transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white/30"
                     data-testid="home-platforms-sound-toggle"
                   >
-                    {previewSoundEnabled ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
+                    {previewSoundEnabled ? <AudioLines className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
                   </button>
                 </div>
               </div>
@@ -451,27 +451,27 @@ export default function HomeTrailerShowcase() {
                                 </div>
                               </Link>
 
-                              <div className="pointer-events-none absolute inset-x-0 top-2 z-50 flex items-center justify-center gap-6">
+                              <div className="mt-2 flex items-center justify-center gap-3" data-testid={`home-platforms-card-controls-${item.id}`}>
                               <button
                                 type="button"
-                                onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); }}
+                                onPointerDown={(e) => { e.stopPropagation(); }}
                                 onClick={(event) => openVersionPanel(event, item, `${item.id}-${rowIndex}-${index}`)}
-                                className="glass3d-btn pointer-events-auto inline-flex h-9 w-9 items-center justify-center rounded-full text-white/90 transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white/30"
+                                className="glass3d-btn inline-flex h-9 w-9 items-center justify-center rounded-full text-white/90 transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white/30"
                                 aria-label={`Choisir la version du trailer pour ${item.title}`}
                                 data-testid={`home-platforms-version-button-${item.id}`}
                               >
-                                <Film className="relative h-4 w-4 text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.55)]" />
+                                <Languages className="relative h-4 w-4 text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.55)]" />
                               </button>
 
                               <button
                                 type="button"
-                                onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); }}
+                                onPointerDown={(e) => { e.stopPropagation(); }}
                                 onClick={(e) => { e.preventDefault(); e.stopPropagation(); togglePausePreview(`${item.id}-${rowIndex}-${index}`); }}
-                                className="glass3d-btn pointer-events-auto inline-flex h-9 w-9 items-center justify-center rounded-full text-white/90 transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white/30"
+                                className="glass3d-btn inline-flex h-9 w-9 items-center justify-center rounded-full text-white/90 transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white/30"
                                 aria-label={`Mettre en pause/lecture l'aperçu pour ${item.title}`}
                                 data-testid={`home-platforms-pause-button-${item.id}`}
                               >
-                                {pausedPreviewMap[`${item.id}-${rowIndex}-${index}`] ? <Play className="relative h-4 w-4 text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.55)]"/> : <Pause className="relative h-4 w-4 text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.55)]" />}
+                                {pausedPreviewMap[`${item.id}-${rowIndex}-${index}`] ? <CirclePlay className="relative h-4 w-4 text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.55)]"/> : <CirclePause className="relative h-4 w-4 text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.55)]" />}
                               </button>
                               </div>
                             </div>
