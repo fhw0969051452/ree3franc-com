@@ -1526,6 +1526,9 @@ export default function AnimeCatalog() {
                 </div>
               )}
             </div>
+              );
+              return floatingPlayer ? createPortal(playerShell, document.body) : playerShell;
+            })()}
 
             {!!filteredSorted.length && (
               <PosterCoverflow
