@@ -55,8 +55,7 @@ const Discover = () => {
     to: string; label: string; tagline: string; desc: string; icon: any;
     grad: string; accent: string; emoji: string;
   }> = [
-    { to: "/chaine-youtube", label: "AnimemomentsAnimeofficiel", tagline: "YouTube officiel", desc: "Edits, trailers & épisodes en HD", icon: Youtube, grad: "from-red-500/40 via-rose-500/20 to-transparent", accent: "#ef4444", emoji: "▶️" },
-    { to: "/tiktok", label: "Anime.Moments.officiel", tagline: "TikTok · shorts viraux", desc: "Shorts verticaux, edits & moments cultes", icon: Music2, grad: "from-fuchsia-500/40 via-cyan-400/20 to-transparent", accent: "#e879f9", emoji: "🎵" },
+    { to: "/actualites", label: "Actus", tagline: "Anime, manga & gaming", desc: "Les dernières news de la culture japonaise", icon: Sparkles, grad: "from-fuchsia-500/40 via-cyan-400/20 to-transparent", accent: "#e879f9", emoji: "📰" },
     { to: "/prime-video", label: "Cinéma", tagline: "Séances premium", desc: "Lecture cinéma en pleine page", icon: Play, grad: "from-sky-500/40 via-blue-500/20 to-transparent", accent: "#38bdf8", emoji: "🎬" },
     { to: "/anime-countdown", label: "Prochainement", tagline: "Countdown live", desc: "Prochaines sorties anime en direct", icon: Calendar, grad: "from-amber-500/40 via-orange-500/20 to-transparent", accent: "#fbbf24", emoji: "⏳" },
     { to: "/anime-catalog", label: "Sélection", tagline: "1500+ animés", desc: "Fiches, trailers, synopsis complets", icon: Sparkles, grad: "from-violet-500/40 via-indigo-500/20 to-transparent", accent: "#a78bfa", emoji: "📚" },
@@ -67,7 +66,7 @@ const Discover = () => {
   const itemListLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Sélection AnimemomentsAnimeofficiel",
+    name: "Sélection ree3franc",
     itemListElement: SHOP_PRODUCTS.slice(0, 76).map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
