@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Languages, Loader2 } from "lucide-react";
-import { API_BASE as API } from "@/lib/apiBase";
+import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
 
 export const NEWS_LANGUAGES = [
   { code: "fr", label: "Français" },
@@ -64,7 +64,7 @@ export function NewsTranslationProvider({ children }: { children: React.ReactNod
     try {
       const res = await fetch(`${API}/translate`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...API_HEADERS },
         body: JSON.stringify({ texts, target_lang: lang }),
       });
       if (!res.ok) throw new Error(`translate-${res.status}`);
