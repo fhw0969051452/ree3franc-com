@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Compass, Film, Newspaper, ShoppingBag, Star, AudioLines, VolumeX, Languages, CirclePlay, CirclePause, X, Loader2 } from "lucide-react";
+import { Compass, Film, Newspaper, Play, ShoppingBag, Star, AudioLines, VolumeX, Languages, CirclePlay, CirclePause, X, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
