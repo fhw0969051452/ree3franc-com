@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { PageShell } from "@/components/PageShell";
-import { CalendarRange, Clapperboard, ExternalLink, Heart, Play, PlayCircle, Search, Info, SkipForward, Sparkles, Volume2, VolumeX, Maximize, PictureInPicture2, Pause, Star, Globe, Loader2, Captions } from "lucide-react";
+import { AudioLines, CalendarRange, Clapperboard, ExternalLink, Heart, Play, PlayCircle, Search, Info, SkipForward, Sparkles, Volume2, VolumeX, Maximize, PictureInPicture2, Pause, Star, Globe, Loader2, Captions, Move } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { HoverPreview } from "@/components/HoverPreview";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
@@ -142,6 +142,21 @@ const PrimeVideo = () => {
     const x = Math.max(12, (window.innerWidth - w) / 2);
     const y = Math.max(12, (window.innerHeight - h) / 2);
     setFloatingPlayer({ x, y, w });
+  };
+
+  const toggleFloatingPlayer = () => {
+    if (floatingPlayer) {
+      setFloatingPlayer(null);
+      return;
+    }
+    const w = Math.min(720, window.innerWidth - 24);
+    const h = w * (9 / 16);
+    setOrientation("cinema");
+    setFloatingPlayer({
+      x: Math.max(12, (window.innerWidth - w) / 2),
+      y: Math.max(64, (window.innerHeight - h) / 2),
+      w,
+    });
   };
 
   const startFloatingDrag = (event: React.PointerEvent) => {
@@ -613,12 +628,18 @@ const PrimeVideo = () => {
 
       {selectedPrime && (
         <section className="w-full pb-8 pt-4" data-testid="prime-main-player-section">
-          <div className="container mx-auto px-4 lg:px-8 flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div className="flex items-center gap-3">
-              <div className="px-3 py-1.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 text-white text-xs font-bold flex items-center gap-1.5">◆ prime</div>
-            </div>
-
-            <div className="flex items-center gap-2 flex-wrap justify-end">
+          <div className="container mx-auto mb-4 flex flex-wrap items-center gap-2 px-4 lg:px-8" data-testid="prime-external-player-controls">
+              <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={togglePlay} aria-label={isPlaying ? "Mettre en pause" : "Lire"} title={isPlaying ? "Mettre en pause" : "Lire"} data-testid="prime-external-play-button">
+                {isPlaying ? <Pause className="h-5 w-5" /> : <PlayCircle className="h-5 w-5" />}
+              </Button>
+              <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={() => {
+                if (muted) playerRef.current?.unMute?.();
+                else playerRef.current?.mute?.();
+                setMuted((value) => !value);
+              }} aria-label={muted ? "Activer le son" : "Couper le son"} title={muted ? "Activer le son" : "Couper le son"} data-testid="prime-mute-toggle-button">
+                {muted ? <VolumeX className="h-5 w-5" /> : <AudioLines className="h-5 w-5" />}
+              </Button>
+              <p className="min-w-0 flex-1 truncate px-2 font-display text-sm font-bold text-foreground sm:text-base" data-testid="prime-external-player-title">{mapGlobalText(selectedPrime.title)}</p>
               {globalLang ? (
                 <Button type="button" variant="glass" className="rounded-full text-[11px] font-semibold uppercase tracking-wider border-fuchsia-300/60 bg-fuchsia-500/25 text-fuchsia-100 h-8 px-3" onClick={() => setGlobalLang(null)}>
                   <Globe className="w-3.5 h-3.5 mr-1.5" /> Rétablir l'original
@@ -656,9 +677,14 @@ const PrimeVideo = () => {
                 <Captions className="w-3.5 h-3.5 mr-1" /> ST FR
               </Button>
               
-              <Button type="button" variant="glass" className="rounded-full text-xs h-8 px-3" onClick={() => setMuted((value) => !value)} data-testid="prime-mute-toggle-button">
-                {muted ? <VolumeX className="w-3.5 h-3.5 mr-1.5" /> : <Volume2 className="w-3.5 h-3.5 mr-1.5" />}
-                {muted ? "Activer son" : "Muet"}
+              <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={openPiP} aria-label="Ouvrir l’image dans l’image" title="Image dans l’image">
+                <PictureInPicture2 className="h-5 w-5" />
+              </Button>
+              <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={toggleFullscreen} aria-label="Plein écran" title="Plein écran">
+                <Maximize className="h-5 w-5" />
+              </Button>
+              <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={toggleFloatingPlayer} aria-label={floatingPlayer ? "Replacer le lecteur" : "Détacher et déplacer le lecteur"} title={floatingPlayer ? "Replacer le lecteur" : "Détacher et déplacer le lecteur"} data-testid="prime-floating-toggle-button">
+                <Move className="h-5 w-5" />
               </Button>
               <div className="inline-flex p-1 rounded-full bg-secondary border border-border">
                 <button onClick={() => setOrientation("cinema")} className={cn("px-3 py-1 text-[11px] rounded-full font-semibold", orientation === "cinema" ? "bg-background shadow-sm" : "text-muted-foreground")} data-testid="prime-orientation-cinema-button">
@@ -668,7 +694,6 @@ const PrimeVideo = () => {
                   ▯ Vertical
                 </button>
               </div>
-            </div>
           </div>
 
           {(() => {
@@ -682,16 +707,19 @@ const PrimeVideo = () => {
               <button
                 type="button"
                 onPointerDown={startFloatingDrag}
-                className="flex-1 cursor-grab touch-none select-none rounded-full border border-white/15 bg-black/70 px-3 py-2 text-left text-[11px] uppercase tracking-widest text-white/70 backdrop-blur-md active:cursor-grabbing"
+                className="rgb-color-exclusion flex min-w-0 flex-1 cursor-grab touch-none select-none items-center gap-2 rounded-full border border-cyan-300/60 bg-cyan-500/20 px-3 py-2 text-left font-display text-[11px] text-cyan-100 backdrop-blur-md active:cursor-grabbing"
                 data-testid="prime-floating-player-drag"
               >
-                Déplacer le lecteur
+                <Move className="h-4 w-4 shrink-0" /> <span className="truncate">{mapGlobalText(selectedPrime.title)}</span>
               </button>
+              <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-8 w-8 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={togglePlay} aria-label={isPlaying ? "Mettre en pause" : "Lire"}>
+                {isPlaying ? <Pause className="h-4 w-4" /> : <PlayCircle className="h-4 w-4" />}
+              </Button>
               <Button
                 type="button"
                 size="icon"
                 variant="glass"
-                className="h-8 w-8 rounded-full"
+                className="rgb-color-exclusion h-8 w-8 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100"
                 onClick={() => {
                   if (muted) playerRef.current?.unMute?.();
                   else playerRef.current?.mute?.();
@@ -701,7 +729,7 @@ const PrimeVideo = () => {
                 title={muted ? "Activer le son" : "Couper le son"}
                 data-testid="prime-floating-mute-button"
               >
-                {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                {muted ? <VolumeX className="h-4 w-4" /> : <AudioLines className="h-4 w-4" />}
               </Button>
               <Button type="button" size="icon" variant="glass" className="h-8 w-8 rounded-full text-white" onClick={() => setFloatingPlayer(null)} data-testid="prime-floating-player-close">
                 <X className="h-4 w-4" />
@@ -746,51 +774,6 @@ const PrimeVideo = () => {
                     </div>
                   )}
 
-                  <div className={cn("absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6", floatingPlayer && "hidden")}>
-                    <div className="flex items-center gap-6 text-white max-w-7xl mx-auto w-full">
-                      <button onClick={togglePlay} className="hover:text-sky-400 transition transform hover:scale-110">
-                        {isPlaying ? <Pause className="w-10 h-10 fill-current" /> : <Play className="w-10 h-10 fill-current" />}
-                      </button>
-                      <button onClick={() => {
-                        if (muted) { playerRef.current?.unMute?.(); setMuted(false); }
-                        else { playerRef.current?.mute?.(); setMuted(true); }
-                      }} className="hover:text-sky-400 transition">
-                        {muted ? <VolumeX className="w-7 h-7" /> : <Volume2 className="w-7 h-7" />}
-                      </button>
-                      
-                      <div className="flex-1 font-display font-bold text-xl drop-shadow-md truncate px-4">
-                        {mapGlobalText(selectedPrime.title)}
-                        {availableTrailerLangs.length > 1 && (
-                          <div className="inline-flex ml-4" data-testid="prime-language-selector-container">
-                            <select 
-                              value={trailerLang} 
-                              onChange={(e) => {
-                                setTrailerLang(e.target.value);
-                                setMainVideoUnavailable(false);
-                                setIsPlaying(true);
-                              }}
-                              onClick={(e) => e.stopPropagation()}
-                              className="text-xs font-bold uppercase tracking-wider bg-black/60 border border-white/20 text-white rounded-full px-3 py-1 cursor-pointer hover:bg-white/10 outline-none"
-                              data-testid="prime-language-selector"
-                            >
-                              {availableTrailerLangs.map(lang => (
-                                <option key={lang} value={lang} data-testid={`prime-language-option-${lang}`}>
-                                  {TRAILER_VERSION_LABEL[lang] || lang.toUpperCase()}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
-                        )}
-                      </div>
-
-                      <button onClick={openPiP} className="hover:text-sky-400 transition bg-white/10 hover:bg-white/20 p-2 rounded-full" title="Picture in Picture">
-                        <PictureInPicture2 className="w-6 h-6" />
-                      </button>
-                      <button onClick={toggleFullscreen} className="hover:text-sky-400 transition bg-white/10 hover:bg-white/20 p-2 rounded-full" title="Plein écran">
-                        <Maximize className="w-6 h-6" />
-                      </button>
-                    </div>
-                  </div>
                 </>
               ) : (
                 <div className="relative flex h-full w-full items-end overflow-hidden bg-black" data-testid="prime-main-player-fallback">
@@ -819,7 +802,7 @@ const PrimeVideo = () => {
               <Play className="w-4 h-4 fill-current" /> Lecture auto {autoplayNext ? "ON" : "OFF"}
             </Button>
             <div className="text-xs text-muted-foreground flex-1 text-center px-4 line-clamp-1">{mapGlobalText(selectedPrime.title)}</div>
-            <Button type="button" className="rounded-full text-white shadow-lg shadow-sky-500/20" onClick={goNextRandom} data-testid="prime-next-button">
+            <Button type="button" className="rgb-color-exclusion rounded-full border-cyan-300/60 bg-cyan-500/25 text-cyan-100 shadow-lg shadow-cyan-500/20" onClick={goNextRandom} data-testid="prime-next-button">
               Suivant Aléatoire <SkipForward className="w-4 h-4" />
             </Button>
           </div>
