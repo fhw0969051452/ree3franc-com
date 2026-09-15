@@ -522,14 +522,6 @@ function NewsCard({ item, priority = false, testId }: { item: NewsItem; priority
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[rgba(5,10,24,0.96)] via-[rgba(5,10,24,0.28)] to-transparent" />
-          <div className="absolute left-4 top-4 right-4 flex items-start justify-between gap-3 z-10 pointer-events-none">
-            <ArticleBadge item={item} />
-            {item.is_breaking && (
-              <span className="inline-flex min-h-[36px] items-center rounded-full border border-white/20 bg-[rgba(8,10,18,0.44)] px-3 text-xs font-semibold text-white/90 backdrop-blur-xl" data-testid={`news-breaking-badge-${item.slug}`}>
-                <Flame className="mr-1.5 h-3.5 w-3.5 text-amber-300" /> Pulse
-              </span>
-            )}
-          </div>
           {item.embed_video && (
             <button
               onClick={(e) => {
