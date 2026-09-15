@@ -180,7 +180,7 @@ export default function PosterCoverflow({
               }}
               onClick={() => {
                 if (!centered) setOffsetClamped(index);
-                else onSelect?.(item);
+                onSelect?.(item);
               }}
               className="absolute left-1/2 top-1/2 overflow-hidden rounded-2xl border bg-[#0b1020] text-left shadow-2xl"
               style={{
