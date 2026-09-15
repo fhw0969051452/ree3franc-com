@@ -1214,7 +1214,28 @@ export default function AnimeCatalog() {
       <PageShell className="page-nav-glass catalogue-monochrome actualites-monochrome min-h-screen overflow-hidden text-foreground">
         <section className="px-4 pb-5 pt-4 md:px-8 xl:px-10" data-testid="catalog-premium-player-section">
           <div className="mx-auto max-w-[1120px] space-y-6">
-            <div id="catalog-reader" className="relative overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] bg-black/90 p-4 sm:p-5 lg:p-6 scroll-mt-24 glass3d-panel glass3d-surface" data-testid="catalog-giant-player-shell">
+            <div
+              id="catalog-reader"
+              className={`relative overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] bg-black/90 p-4 sm:p-5 lg:p-6 scroll-mt-24 glass3d-panel glass3d-surface ${floatingPlayer ? "shadow-[0_30px_80px_rgba(0,0,0,0.65)]" : ""}`}
+              style={floatingPlayer ? { position: "fixed", left: floatingPlayer.x, top: floatingPlayer.y, width: floatingPlayer.w, zIndex: 80 } : undefined}
+              data-testid="catalog-giant-player-shell"
+            >
+              {floatingPlayer && (
+                <div className="mb-3 flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onPointerDown={startFloatingDrag}
+                    className="flex-1 cursor-grab rounded-full border border-white/15 bg-white/5 px-3 py-1 text-left text-[11px] uppercase tracking-widest text-white/70 active:cursor-grabbing"
+                    data-testid="catalog-floating-player-drag"
+                  >
+                    Déplacer le lecteur
+                  </button>
+                  <Button type="button" size="icon" variant="glass" className="h-8 w-8 rounded-full text-white" onClick={() => setFloatingPlayer(null)} data-testid="catalog-floating-player-close">
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              )}
+
 
               {loading && !items.length ? (
                 <div className="relative space-y-5" data-testid="catalog-player-loading-state">
