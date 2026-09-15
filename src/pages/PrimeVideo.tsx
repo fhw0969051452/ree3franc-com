@@ -694,6 +694,7 @@ const PrimeVideo = () => {
           )}
           <div
             ref={playerContainerRef}
+            data-testid="prime-main-player"
             className={cn("mx-auto w-full max-w-[1600px] rounded-[2rem] overflow-hidden bg-black border border-sky-500/30 shadow-[0_40px_120px_-40px_hsl(211_100%_50%/0.5)] relative transition-all duration-300", floatingPlayer || orientation === "cinema" ? "aspect-video" : "aspect-[9/16] max-w-md")}
             style={floatingPlayer ? { position: "fixed", left: floatingPlayer.x, top: floatingPlayer.y, width: floatingPlayer.w, maxWidth: floatingPlayer.w, zIndex: 80 } : undefined}
           >
