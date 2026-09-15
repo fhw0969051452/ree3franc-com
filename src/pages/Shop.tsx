@@ -191,7 +191,7 @@ const Shop = () => {
       "@graph": [
         {
           "@type": "CollectionPage",
-          name: "Magasin AnimemomentsAnimeofficiel",
+          name: "Magasin ree3franc",
           url: `${origin}/shop`,
           image: shopImage,
           description: "Magasin ree3franc avec produits anime, manga et culture pop japonaise.",
@@ -202,14 +202,14 @@ const Shop = () => {
         {
           "@type": "ItemList",
           "@id": `${origin}/shop#item-list`,
-          name: "Magasin AnimemomentsAnimeofficiel",
+          name: "Magasin ree3franc",
           numberOfItems: uniqueProducts.length,
           itemListElement: uniqueProducts.slice(0, 200).map((p, i) => {
             const ratingValue = Number((p.rating ?? 4.7).toFixed(1));
             const reviewCount = p.reviews ?? Math.max(12, Math.round((p.sold ?? 100) / 4));
             const productImage = p.id.startsWith("am-") ? `${origin}/products/${p.id}.svg` : fallbackImage;
             const productUrl = `${origin}/shop#${p.id}`;
-            const brandName = p.brand ?? "AnimemomentsAnimeofficiel";
+            const brandName = p.brand ?? "ree3franc";
             const mpn = `${p.id.toUpperCase()}-${String(p.category).toUpperCase()}`;
             const stockCount = p.stock ?? 25;
             const availability = stockCount > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock";
@@ -308,7 +308,7 @@ const Shop = () => {
   return (
     <PageShell>
       <Helmet>
-        <title>Magasin — ree3franc · Anime.Moments.officiel & AnimemomentsAnimeofficiel</title>
+        <title>Magasin anime et manga | ree3franc</title>
         <script type="application/ld+json">{JSON.stringify(shopStructuredData)}</script>
       </Helmet>
       <section className="container mx-auto px-3 sm:px-4 lg:px-8 pt-6 sm:pt-8 pb-5" data-testid="shop-train-station-hub-section">
