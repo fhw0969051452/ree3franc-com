@@ -1535,30 +1535,7 @@ export default function AnimeCatalog() {
                     </div>
                   </div>
                 </div>
-              ) : (
-                <div className="relative flex min-h-[420px] flex-col items-center justify-center gap-5 rounded-[1.75rem] border border-dashed border-white/12 bg-[rgba(5,10,24,0.42)] px-6 py-12 text-center" data-testid="catalog-player-empty-state">
-                  <div className="absolute inset-0 rounded-[1.75rem] bg-[radial-gradient(circle_at_top,rgba(56,189,248,0.12),transparent_24%),radial-gradient(circle_at_bottom,rgba(244,114,182,0.1),transparent_26%)]" />
-                  <div className="relative z-10 mx-auto max-w-2xl space-y-4">
-                    <Badge className="mx-auto inline-flex rounded-full border border-white/12 bg-white/[0.06] px-3 py-1 text-[11px] uppercase tracking-[0.24em] text-white/78">
-                      Aucun favori actif
-                    </Badge>
-                    <h2 className="font-display text-3xl font-black text-white sm:text-4xl" data-testid="catalog-empty-title">
-                      Sélectionnez une carte pour l’envoyer immédiatement sur le grand écran.
-                    </h2>
-                    <p className="mx-auto max-w-xl text-sm leading-7 text-white/70 sm:text-base" data-testid="catalog-empty-description">
-                      Les bulles flottantes des cartes ajoutent vos titres en favoris et les préparent pour la lecture automatique dans ce lecteur géant lumineux.
-                    </p>
-                    <div className="flex flex-wrap items-center justify-center gap-3">
-                      <Button className="btn-neon-rainbow rounded-full text-white" onClick={() => videoSuggestionItems[0] && activatePlayer(videoSuggestionItems[0], { forceFavorite: true, unlockSound: true })} data-testid="catalog-empty-launch-button">
-                        <Sparkles className="h-4 w-4" /> Lancer la première sélection
-                      </Button>
-                      <Button variant="glass" className="rounded-full text-white" onClick={() => setSearch("")} data-testid="catalog-empty-reset-search-button">
-                        Réinitialiser la recherche
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              )}
+              ) : null}
             </div>
               );
               return floatingPlayer ? createPortal(playerShell, document.body) : playerShell;
