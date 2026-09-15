@@ -170,7 +170,7 @@ export default function PosterCoverflow({
       <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-black/80 to-transparent z-20" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-black/80 to-transparent z-20" />
 
-      <div className="absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
+      <div className="pointer-events-none absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
         {visible.map(({ item, index }) => {
           const p = index - offset;
           const abs = Math.abs(p);
@@ -195,7 +195,7 @@ export default function PosterCoverflow({
                 holding.current = false;
               }}
               onPointerDown={() => { pendingIndex.current = index; }}
-              className="absolute left-1/2 top-1/2 overflow-hidden rounded-2xl border bg-[#0b1020] text-left shadow-2xl"
+              className="pointer-events-auto absolute left-1/2 top-1/2 overflow-hidden rounded-2xl border bg-[#0b1020] text-left shadow-2xl"
               style={{
                 width: 220,
                 height: 330,
