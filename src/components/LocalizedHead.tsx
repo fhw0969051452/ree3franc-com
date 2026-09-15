@@ -13,7 +13,8 @@ import { getSiteOrigin } from "@/lib/siteOrigin";
 
 const PRIMARY_SITE = getSiteOrigin();
 const ALTERNATE_SITES: string[] = [];
-const OG_IMAGE = `${PRIMARY_SITE}/favicon.png`;
+const HOME_SOCIAL_IMAGE = `${PRIMARY_SITE}/ree3franc-social-home.jpg`;
+const DEFAULT_SOCIAL_IMAGE = `${PRIMARY_SITE}/favicon.png`;
 const LOGO = `${PRIMARY_SITE}/favicon.png`;
 const GOOGLE_SITE_VERIFICATION = (import.meta.env.VITE_GOOGLE_SITE_VERIFICATION ?? "");
 const BING_SITE_VERIFICATION = (import.meta.env.VITE_BING_SITE_VERIFICATION ?? "");
@@ -90,21 +91,19 @@ export function LocalizedHead() {
   const deepSeoKey = isShopPage ? "product" : isCatalogPage ? "anime" : null;
   const deepSeoQuery = deepSeoParam && deepSeoKey ? `?${deepSeoKey}=${encodeURIComponent(deepSeoParam)}` : "";
   const { title, description } = metaFor(locale, route);
+  const socialImage = route === "/" ? HOME_SOCIAL_IMAGE : DEFAULT_SOCIAL_IMAGE;
   const canonicalPath = localizedPath(route, locale);
   const canonical = `${PRIMARY_SITE}${canonicalPath}${deepSeoQuery}`;
   const alternateCanonicals = ALTERNATE_SITES.map((site) => `${site}${canonicalPath}${deepSeoQuery}`);
   const serviceLinks = [
-    { name: "Accueil", url: `${PRIMARY_SITE}/` },
-    { name: "Moments Anime", url: `${PRIMARY_SITE}/moments` },
-    { name: "Magasin", url: `${PRIMARY_SITE}/magasin` },
-    { name: "Sélection Anime", url: `${PRIMARY_SITE}/selection` },
-    { name: "Cinéma", url: `${PRIMARY_SITE}/cinema` },
-    { name: "Actus", url: `${PRIMARY_SITE}/actus` },
-    { name: "Studio IA", url: `${PRIMARY_SITE}/studio-ia` },
-    { name: "Podium", url: `${PRIMARY_SITE}/podium` },
-    { name: "Espace client", url: `${PRIMARY_SITE}/profil` },
-    { name: "Connexion", url: `${PRIMARY_SITE}/login` },
-    { name: "Nous écrire", url: `${PRIMARY_SITE}/nous-ecrire` },
+    { name: "Accueil ree3franc", description: "Accueil ree3franc.", url: `${PRIMARY_SITE}/` },
+    { name: "Monde ree3franc", description: "Monde ree3franc.", url: `${PRIMARY_SITE}/monde` },
+    { name: "Magasin ree3franc", description: "Magasin ree3franc.", url: `${PRIMARY_SITE}/magasin` },
+    { name: "Cinéma ree3franc", description: "ree3franc : films, séries et animés.", url: `${PRIMARY_SITE}/cinema` },
+    { name: "Actus nouveautés", description: "Toute l'actualité et les nouveautés ree3franc.", url: `${PRIMARY_SITE}/actus` },
+    { name: "Podium ree3franc", description: "Podium ree3franc.", url: `${PRIMARY_SITE}/podium` },
+    { name: "Support client ree3franc", description: "Support client et assistance technique pour la communauté ree3franc.", url: `${PRIMARY_SITE}/nous-ecrire` },
+    { name: "Informations légales ree3franc", description: "Informations légales et politique de confidentialité dédiées à ree3franc.", url: `${PRIMARY_SITE}/legals` },
   ];
 
   const graph = {
@@ -116,7 +115,7 @@ export function LocalizedHead() {
         name: "ree3franc",
         url: PRIMARY_SITE,
         logo: LOGO,
-        image: OG_IMAGE,
+        image: socialImage,
         sameAs: ALTERNATE_SITES,
         contactPoint: [
           {
@@ -178,12 +177,14 @@ export function LocalizedHead() {
           "@type": "ListItem",
           position: idx + 1,
           name: item.name,
+          description: item.description,
           url: item.url,
         })),
       },
       ...serviceLinks.map((item) => ({
         "@type": "SiteNavigationElement",
         name: item.name,
+        description: item.description,
         url: item.url,
       })),
       {
@@ -193,10 +194,10 @@ export function LocalizedHead() {
         headline: title,
         description,
         url: canonical,
-        image: OG_IMAGE,
+        image: socialImage,
         inLanguage: HREFLANG_MAP[locale],
         isPartOf: { "@id": `${PRIMARY_SITE}/#website` },
-        primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE },
+        primaryImageOfPage: { "@type": "ImageObject", url: socialImage },
       },
       breadcrumbFor(route, canonical),
     ],
@@ -233,9 +234,9 @@ export function LocalizedHead() {
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
-      <meta property="og:image" content={OG_IMAGE} />
-      <meta property="og:image:secure_url" content={OG_IMAGE} />
-      <meta property="og:image:type" content="image/png" />
+      <meta property="og:image" content={socialImage} />
+      <meta property="og:image:secure_url" content={socialImage} />
+      <meta property="og:image:type" content={route === "/" ? "image/jpeg" : "image/png"} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:locale" content={
@@ -263,7 +264,7 @@ export function LocalizedHead() {
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={OG_IMAGE} />
+      <meta name="twitter:image" content={socialImage} />
       {SUPPORTED_LOCALES.map((l) => (
         <link key={`hreflang-${l}`} rel="alternate" hrefLang={HREFLANG_MAP[l]} href={`${PRIMARY_SITE}${localizedPath(route, l)}`} />
       ))}
