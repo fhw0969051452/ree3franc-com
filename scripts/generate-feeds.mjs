@@ -7,7 +7,7 @@
  * Les articles proviennent du cache d'actualités (Lovable Cloud).
  * Ne fait jamais échouer le build : en cas d'erreur, les fichiers existants sont conservés.
  */
-import { writeFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 
 const SITE = "https://ree3franc.com";
@@ -145,6 +145,10 @@ function writeImageSitemap(articles) {
       title: "ree3franc — anime, manga, cinéma et gaming",
     })),
   });
+  rubricImages(entries, RUBRIC_DATA.catalog, "/anime-catalog", 300);
+  rubricImages(entries, RUBRIC_DATA.prime, "/prime-video", 300);
+  rubricImages(entries, RUBRIC_DATA.catalog.slice(0, 120), "/anime-moments", 120);
+  rubricImages(entries, RUBRIC_DATA.prime.slice(0, 120), "/anime-countdown", 120);
   for (const a of articles.filter((a) => a.image).slice(0, 500)) {
     entries.push({
       loc: `${SITE}/actualites/${a.slug}`,
@@ -168,10 +172,95 @@ ${e.images
   writeFileSync(resolve(PUBLIC_DIR, "sitemap-images.xml"), xml);
 }
 
+async function fetchPrime() {
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/news_cache?key=eq.prime_catalog&select=payload`, {
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+    });
+    const j = await r.json();
+    const v = j?.[0]?.payload?.value ?? j?.[0]?.payload ?? [];
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+}
+
+function readCatalog() {
+  try {
+    return JSON.parse(readFileSync(resolve(PUBLIC_DIR, "catalog-seo.json"), "utf8"));
+  } catch {
+    return [];
+  }
+}
+
+function rubricRss(file, title, path, items) {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>${esc(title)}</title>
+    <link>${SITE}${path}</link>
+    <description>${esc(title)} — ree3franc</description>
+    <language>fr</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${items
+  .map(
+    (i) => `    <item>
+      <title>${esc(i.title)}</title>
+      <link>${esc(i.link)}</link>
+      <guid isPermaLink="false">${esc(String(i.id))}</guid>
+      <description>${esc(i.summary || i.title)}</description>
+${i.image ? `      <media:content url="${esc(i.image)}" medium="image" />\n` : ""}    </item>`,
+  )
+  .join("\n")}
+  </channel>
+</rss>
+`;
+  writeFileSync(resolve(PUBLIC_DIR, file), xml);
+}
+
+function rubricImages(entries, list, path, limit) {
+  const images = list
+    .filter((x) => x.cover || x.banner)
+    .slice(0, limit)
+    .map((x) => ({ loc: x.banner || x.cover, title: x.title }));
+  if (images.length) entries.push({ loc: `${SITE}${path}`, images });
+}
+
 const articles = await fetchArticles();
 if (articles.length) {
   writeNewsSitemap(articles);
   writeRssAtom(articles);
 }
+const RUBRIC_DATA = { catalog: readCatalog(), prime: await fetchPrime() };
+
+const catItems = RUBRIC_DATA.catalog.slice(0, 200).map((c) => ({
+  id: `cat-${c.id}`,
+  title: c.title,
+  summary: (c.summary || "").slice(0, 400),
+  link: `${SITE}/anime-catalog?id=${c.id}`,
+  image: c.cover || c.banner,
+}));
+const primeItems = RUBRIC_DATA.prime.slice(0, 200).map((c) => ({
+  id: `prime-${c.id}`,
+  title: c.title,
+  summary: (c.summary || `${c.title} — ${c.year ?? ""}`).toString().slice(0, 400),
+  link: `${SITE}/prime-video?id=${c.id}`,
+  image: c.banner || c.cover,
+}));
+const soonItems = RUBRIC_DATA.prime
+  .filter((c) => (c.year ?? 0) >= new Date().getFullYear())
+  .slice(0, 100)
+  .map((c) => ({
+    id: `soon-${c.id}`,
+    title: c.title,
+    summary: `Sortie ${c.year ?? ""} — ${c.title}`,
+    link: `${SITE}/anime-countdown?id=${c.id}`,
+    image: c.cover || c.banner,
+  }));
+
+rubricRss("rss-selection.xml", "Sélection anime ree3franc", "/anime-catalog", catItems);
+rubricRss("rss-cinema.xml", "Cinéma anime ree3franc", "/prime-video", primeItems);
+rubricRss("rss-prochainement.xml", "Prochaines sorties anime ree3franc", "/anime-countdown", soonItems);
+
 writeImageSitemap(articles);
 console.log(`[feeds] ${articles.length} articles — news/rss/atom/images générés`);

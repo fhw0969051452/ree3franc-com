@@ -13,6 +13,8 @@ const SITEMAPS = [
   `${SITE}/sitemap-i18n.xml`,
   `${SITE}/sitemap-images.xml`,
   `${SITE}/news-sitemap.xml`,
+  `${SITE}/sitemap-shop.xml`,
+  `${SITE}/sitemap-actualites.xml`,
 ];
 const KEY_PATHS = [
   "/",
