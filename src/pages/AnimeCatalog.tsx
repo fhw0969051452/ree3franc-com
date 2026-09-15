@@ -1530,7 +1530,7 @@ export default function AnimeCatalog() {
               <PosterCoverflow
                 items={filteredSorted}
                 activeId={activePlayerId}
-                onSelect={(media: any) => { setActivePlayerId(media.id); setDetailMedia(media); }}
+                onSelect={(media: any) => openFloatingFromCard(media)}
                 
               />
             )}
@@ -1797,7 +1797,7 @@ export default function AnimeCatalog() {
                 <PosterCoverflow
                   items={filteredSorted}
                   activeId={activePlayerId}
-                  onSelect={(media: any) => { setActivePlayerId(media.id); setDetailMedia(media); }}
+                  onSelect={(media: any) => openFloatingFromCard(media)}
                 />
               </div>
             ) : (
