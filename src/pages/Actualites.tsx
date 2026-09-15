@@ -1138,7 +1138,7 @@ function Actualites() {
           </div>
         </section>
 
-        <section className="grid gap-6 xl:grid-cols-[1fr_.4fr]" id="actualites-trending">
+        <section className={`grid gap-6 ${INTERNAL_WIDGETS ? "xl:grid-cols-[1fr_.4fr]" : "grid-cols-1"}`} id="actualites-trending">
           <div className="space-y-6">
             <Card className="theme-panel-surface rounded-[1.8rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="actualites-filter-panel">
               <CardContent className="grid gap-4 p-4 sm:p-5 md:grid-cols-[1.2fr_.7fr_.7fr_.7fr_auto] md:items-center">
