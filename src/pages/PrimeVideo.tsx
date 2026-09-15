@@ -18,6 +18,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useCardTranslator } from "@/hooks/useCardTranslator";
 import { useAuth } from "@/contexts/AuthContext";
 import { API_HEADERS } from "@/lib/apiBase";
+import { mergeCatalogStore, readCatalogStore } from "@/lib/catalogStore";
 
 
 type PrimeSource = {
