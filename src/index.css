@@ -5752,3 +5752,14 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   border-color: hsl(var(--foreground) / 0.68);
   transform: translateY(-50%) scale(1.08);
 }
+
+/* Exclusion bleu (Nous écrire) : priorité maximale pour le placeholder */
+.theme-main-content form.contact-form-exclude input::placeholder,
+.theme-main-content form.contact-form-exclude textarea::placeholder {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.theme-main-content form.contact-form-exclude input,
+.theme-main-content form.contact-form-exclude textarea {
+  color: rgba(255, 255, 255, 0.96) !important;
+}
