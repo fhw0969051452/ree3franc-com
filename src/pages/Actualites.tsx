@@ -930,7 +930,7 @@ function Actualites() {
                           ? "border-sky-400 bg-sky-400/20 text-sky-200"
                           : "border-white/15 bg-white/5 text-white/70 hover:border-white/30 hover:bg-white/10"
                       } disabled:opacity-50 disabled:cursor-not-allowed`}
-                      aria-pressed={translationLang === lang.code}
+                      aria-pressed={detailTranslationLang === lang.code}
                     >
                       {lang.label}
                     </button>
