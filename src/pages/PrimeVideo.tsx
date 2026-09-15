@@ -7,7 +7,8 @@ import { HoverPreview } from "@/components/HoverPreview";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { TranslateCardButton } from "@/components/TranslateCardButton";
 import { AudioLanguageSwitcher } from "@/components/AudioLanguageSwitcher";
-import { Carousel3DSection } from "@/components/Carousel3DSection";
+import PosterCoverflow from "@/components/PosterCoverflow";
+import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -124,6 +125,47 @@ const PrimeVideo = () => {
   const playerContainerRef = useRef<HTMLDivElement>(null);
   const pipWindowRef = useRef<Window | null>(null);
   const [primeFormat, setPrimeFormat] = useState<string>("all");
+  const [floatingPlayer, setFloatingPlayer] = useState<{ x: number; y: number; w: number } | null>(null);
+
+  /** Ouvre le lecteur en mode flottant au-dessus de la carte cliquée. */
+  const openFloatingFromCard = (anime: any) => {
+    setSelectedPrimeId(anime.id);
+    setMainVideoUnavailable(false);
+    setCandidateIndex(0);
+    setIsPlaying(true);
+    const w = Math.min(560, window.innerWidth - 24);
+    const h = w * 0.68;
+    let x = Math.max(12, (window.innerWidth - w) / 2);
+    let y = Math.max(12, (window.innerHeight - h) / 2);
+    const card = document.querySelector(`[data-testid="coverflow-card-${anime.id}"]`) as HTMLElement | null;
+    if (card) {
+      const r = card.getBoundingClientRect();
+      x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
+      y = Math.min(Math.max(12, r.top - h - 16), window.innerHeight - h - 12);
+    }
+    setFloatingPlayer({ x, y, w });
+  };
+
+  const startFloatingDrag = (event: React.PointerEvent) => {
+    if (!floatingPlayer) return;
+    event.preventDefault();
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const origin = floatingPlayer;
+    const move = (ev: PointerEvent) => {
+      setFloatingPlayer({
+        ...origin,
+        x: Math.min(Math.max(0, origin.x + ev.clientX - startX), Math.max(0, window.innerWidth - origin.w)),
+        y: Math.max(0, origin.y + ev.clientY - startY),
+      });
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  };
 
   
   const [multiTrailers, setMultiTrailers] = useState<Record<string, any[]>>({});
@@ -626,7 +668,29 @@ const PrimeVideo = () => {
             </div>
           </div>
 
-          <div ref={playerContainerRef} className={cn("mx-auto w-full max-w-[1600px] rounded-[2rem] overflow-hidden bg-black border border-sky-500/30 shadow-[0_40px_120px_-40px_hsl(211_100%_50%/0.5)] relative transition-all duration-300", orientation === "cinema" ? "aspect-video" : "aspect-[9/16] max-w-md")}>
+          {floatingPlayer && (
+            <div
+              className="fixed z-[81] flex items-center gap-2"
+              style={{ left: floatingPlayer.x, top: Math.max(0, floatingPlayer.y - 40), width: floatingPlayer.w }}
+            >
+              <button
+                type="button"
+                onPointerDown={startFloatingDrag}
+                className="flex-1 cursor-grab rounded-full border border-white/15 bg-black/70 px-3 py-1 text-left text-[11px] uppercase tracking-widest text-white/70 backdrop-blur-md active:cursor-grabbing"
+                data-testid="prime-floating-player-drag"
+              >
+                Déplacer le lecteur
+              </button>
+              <Button type="button" size="icon" variant="glass" className="h-8 w-8 rounded-full text-white" onClick={() => setFloatingPlayer(null)} data-testid="prime-floating-player-close">
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+          )}
+          <div
+            ref={playerContainerRef}
+            className={cn("mx-auto w-full max-w-[1600px] rounded-[2rem] overflow-hidden bg-black border border-sky-500/30 shadow-[0_40px_120px_-40px_hsl(211_100%_50%/0.5)] relative transition-all duration-300", orientation === "cinema" ? "aspect-video" : "aspect-[9/16] max-w-md")}
+            style={floatingPlayer ? { position: "fixed", left: floatingPlayer.x, top: floatingPlayer.y, width: floatingPlayer.w, maxWidth: floatingPlayer.w, zIndex: 80 } : undefined}
+          >
             <div className="relative h-full w-full bg-black flex items-center justify-center group">
               {(!mainVideoUnavailable && activeTrailerId) ? (
                 <>
@@ -1030,13 +1094,10 @@ const PrimeVideo = () => {
 
         {filteredPrime.length > 0 && (
           <div className="mb-12" data-testid="prime-carousel-3d">
-            <Carousel3DSection
-              items={filteredPrime.slice(0, 20)}
+            <PosterCoverflow
+              items={filteredPrime}
               activeId={selectedPrimeId}
-              onSelect={(anime) => {
-                setSelectedPrimeId(anime.id);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
+              onSelect={(anime: any) => openFloatingFromCard(anime)}
             />
           </div>
         )}
