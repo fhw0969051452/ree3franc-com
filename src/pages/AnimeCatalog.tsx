@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { PageShell } from "@/components/PageShell";
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -1212,10 +1213,12 @@ export default function AnimeCatalog() {
       <PageShell className="page-nav-glass catalogue-monochrome actualites-monochrome min-h-screen overflow-hidden text-foreground">
         <section className="px-4 pb-5 pt-4 md:px-8 xl:px-10" data-testid="catalog-premium-player-section">
           <div className="mx-auto max-w-[1120px] space-y-6">
+            {(() => {
+              const playerShell = (
             <div
               id="catalog-reader"
               className={`relative overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] bg-black/90 p-4 sm:p-5 lg:p-6 scroll-mt-24 glass3d-panel glass3d-surface ${floatingPlayer ? "shadow-[0_30px_80px_rgba(0,0,0,0.65)]" : ""}`}
-              style={floatingPlayer ? { position: "fixed", left: floatingPlayer.x, top: floatingPlayer.y, width: floatingPlayer.w, zIndex: 80 } : undefined}
+              style={floatingPlayer ? { position: "fixed", left: floatingPlayer.x, top: floatingPlayer.y, width: floatingPlayer.w, maxHeight: "calc(100vh - 24px)", overflowY: "auto", zIndex: 80 } : undefined}
               data-testid="catalog-giant-player-shell"
             >
               {floatingPlayer && (
