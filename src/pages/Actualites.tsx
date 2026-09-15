@@ -1310,7 +1310,7 @@ function Actualites() {
                 </div>
               </div>
               <div className={`columns-1 md:columns-2 gap-5 md:gap-6 space-y-5 md:space-y-6 ${INTERNAL_WIDGETS ? "2xl:columns-3" : "xl:columns-3 2xl:columns-4"}`}>
-                {listing.items.map((item) => (
+                {gridItems.map((item) => (
                   <NewsCard key={item.slug} item={item} testId={`actualites-grid-card-${item.slug}`} />
                 ))}
               </div>
