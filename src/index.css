@@ -5427,6 +5427,183 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   .nav-theme-chip::after { animation: none !important; }
 }
 
+/* ================================================================
+   Contrôles publics : même signature Orbitron + RGB que le menu
+   `.rgb-color-exclusion` conserve une couleur fonctionnelle (danger,
+   alerte, paiement ou identité d'une marque) quand cela est nécessaire.
+   ================================================================ */
+.site-rgb-controls :where(
+  .site-rgb-control,
+  button[class*="bg-primary"],
+  button[class*="bg-secondary"],
+  button[class*="bg-accent"],
+  button[class*="bg-sky"],
+  button[class*="bg-blue"],
+  button[class*="bg-cyan"],
+  button[class*="bg-amber"],
+  button[class*="bg-purple"],
+  button[class*="bg-fuchsia"],
+  button[class*="bg-pink"],
+  button[class*="bg-emerald"],
+  button[class*="bg-green"],
+  [role="button"][class*="bg-primary"],
+  [role="button"][class*="bg-secondary"],
+  [role="button"][class*="bg-accent"],
+  [role="button"][class*="bg-sky"],
+  [role="button"][class*="bg-blue"],
+  [role="button"][class*="bg-cyan"],
+  a[class*="rounded-full"][class*="bg-primary"],
+  a[class*="rounded-full"][class*="bg-secondary"],
+  a[class*="rounded-full"][class*="bg-accent"],
+  a[class*="rounded-full"][class*="bg-sky"],
+  a[class*="rounded-full"][class*="bg-blue"],
+  a[class*="rounded-full"][class*="bg-cyan"],
+  span[class*="rounded-full"][class*="bg-primary"],
+  span[class*="rounded-full"][class*="bg-secondary"],
+  span[class*="rounded-full"][class*="bg-accent"],
+  span[class*="rounded-full"][class*="bg-sky"],
+  span[class*="rounded-full"][class*="bg-blue"],
+  span[class*="rounded-full"][class*="bg-cyan"],
+  span[class*="rounded-full"][class*="bg-amber"],
+  span[class*="rounded-full"][class*="bg-purple"],
+  span[class*="rounded-full"][class*="bg-fuchsia"],
+  span[class*="rounded-full"][class*="bg-pink"],
+  span[class*="rounded-full"][class*="bg-emerald"],
+  span[class*="rounded-full"][class*="bg-green"]
+):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) {
+  position: relative;
+  border-color: color-mix(in srgb, var(--nav-theme-accent) 42%, transparent) !important;
+  background-color: color-mix(in srgb, var(--theme-card) 78%, transparent) !important;
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.035)) !important;
+  color: transparent !important;
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  -webkit-background-clip: padding-box !important;
+  background-clip: padding-box !important;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.16),
+    0 0 0 1px color-mix(in srgb, var(--nav-theme-accent) 18%, transparent),
+    0 8px 22px rgba(0,0,0,0.22) !important;
+  backdrop-filter: blur(18px) saturate(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+}
+
+.site-rgb-controls :where(
+  .site-rgb-control,
+  button[class*="bg-"],
+  [role="button"][class*="bg-"],
+  a[class*="rounded-full"][class*="bg-"],
+  span[class*="rounded-full"][class*="bg-"]
+):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) :where(span, strong, em),
+.site-rgb-controls :where(
+  .site-rgb-control,
+  button[class*="bg-primary"],
+  button[class*="bg-secondary"],
+  button[class*="bg-accent"],
+  button[class*="bg-sky"],
+  button[class*="bg-blue"],
+  button[class*="bg-cyan"],
+  button[class*="bg-amber"],
+  button[class*="bg-purple"],
+  button[class*="bg-fuchsia"],
+  button[class*="bg-pink"],
+  button[class*="bg-emerald"],
+  button[class*="bg-green"]
+):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) {
+  background-size: auto, 300% 300% !important;
+}
+
+.site-rgb-controls :where(
+  .site-rgb-control,
+  button[class*="bg-"],
+  [role="button"][class*="bg-"],
+  a[class*="rounded-full"][class*="bg-"],
+  span[class*="rounded-full"][class*="bg-"]
+):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) :where(span, strong, em),
+.site-rgb-controls .site-rgb-control:not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) {
+  background-image: linear-gradient(110deg, #00f0ff 0%, #7dff9a 22%, #ffe94a 44%, #ff7ac6 66%, #a06bff 88%, #00f0ff 100%);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+  animation: neon-rainbow-shift 12s ease-in-out infinite;
+}
+
+.site-rgb-controls :where(
+  .site-rgb-control,
+  button[class*="bg-"],
+  [role="button"][class*="bg-"],
+  a[class*="rounded-full"][class*="bg-"]
+):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) svg {
+  color: var(--nav-theme-accent-2) !important;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--nav-theme-accent-2) 68%, transparent));
+  -webkit-text-fill-color: initial;
+}
+
+/* Les boutons dont le libellé est un nœud texte (langues, compteurs, petits
+   filtres) gardent leur fond verre et utilisent le cycle lumineux RGB. */
+.site-rgb-controls :where(
+  .site-rgb-control,
+  button[class*="bg-primary"],
+  button[class*="bg-secondary"],
+  button[class*="bg-accent"],
+  button[class*="bg-sky"],
+  button[class*="bg-blue"],
+  button[class*="bg-cyan"],
+  button[class*="bg-amber"],
+  button[class*="bg-purple"],
+  button[class*="bg-fuchsia"],
+  button[class*="bg-pink"],
+  button[class*="bg-emerald"],
+  button[class*="bg-green"],
+  [role="button"][class*="bg-"],
+  a[class*="rounded-full"][class*="bg-"],
+  span[class*="rounded-full"][class*="bg-"]
+):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) {
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.035)) !important;
+  background-size: auto !important;
+  background-clip: padding-box !important;
+  -webkit-background-clip: padding-box !important;
+  -webkit-text-fill-color: rgba(255,255,255,0.96) !important;
+  color: rgba(255,255,255,0.96) !important;
+  animation: neon-rgb-cycle 6s ease-in-out infinite;
+}
+
+.site-rgb-controls :where(
+  .site-rgb-control,
+  button[class*="bg-"],
+  [role="button"][class*="bg-"],
+  a[class*="rounded-full"][class*="bg-"],
+  span[class*="rounded-full"][class*="bg-"]
+):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) :where(span, strong, em) {
+  font-family: var(--font-display) !important;
+}
+
+.site-rgb-controls :where(
+  .site-rgb-control,
+  button[class*="bg-"],
+  [role="button"][class*="bg-"],
+  a[class*="rounded-full"][class*="bg-"]
+):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]):is(:hover, :focus-visible, [aria-pressed="true"], [aria-current="page"]) {
+  border-color: color-mix(in srgb, var(--nav-theme-accent-2) 65%, white 12%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.2),
+    0 0 16px color-mix(in srgb, var(--nav-theme-accent) 30%, transparent),
+    0 0 28px color-mix(in srgb, var(--nav-theme-accent-2) 18%, transparent) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-rgb-controls :where(.site-rgb-control, button[class*="bg-"], [role="button"][class*="bg-"], a[class*="rounded-full"][class*="bg-"], span[class*="rounded-full"][class*="bg-"]):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]),
+  .site-rgb-controls :where(.site-rgb-control, button[class*="bg-"], [role="button"][class*="bg-"], a[class*="rounded-full"][class*="bg-"], span[class*="rounded-full"][class*="bg-"]):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) :where(span, strong, em) {
+    animation: none !important;
+    background-position: 35% 50%;
+  }
+}
+
 /* ===== Portail : effets panorama / flexion 3D aleatoires du bloc video ===== */
 .portal-hero-fx {
   perspective: 1400px;

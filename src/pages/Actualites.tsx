@@ -407,7 +407,7 @@ function AutoArticleViewer({ items }: { items: NewsItem[] }) {
                   />
                 ))}
               </div>
-              <div className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.28em] text-white/75">
+              <div className="site-rgb-control rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.28em] text-white/75">
                 {countdown}s
               </div>
             </div>
@@ -417,11 +417,12 @@ function AutoArticleViewer({ items }: { items: NewsItem[] }) {
                   key={lang.code}
                   onClick={() => handleTranslate(lang.code)}
                   disabled={isTranslating}
-                  className={`text-[11px] px-2 py-1 rounded-full transition-all border ${
+                  className={`site-rgb-control text-[11px] px-2 py-1 rounded-full transition-all border ${
                     translationLang === lang.code
                       ? "border-sky-400 bg-sky-400/20 text-sky-200"
                       : "border-white/15 bg-white/5 text-white/70 hover:border-white/30 hover:bg-white/10"
                   } disabled:opacity-50 disabled:cursor-not-allowed`}
+                  aria-pressed={translationLang === lang.code}
                 >
                   {lang.label}
                 </button>
@@ -924,11 +925,12 @@ function Actualites() {
                       key={lang.code}
                       onClick={() => handleDetailTranslate(lang.code)}
                       disabled={isDetailTranslating}
-                      className={`text-[11px] px-2 py-1 rounded-full transition-all border ${
+                      className={`site-rgb-control text-[11px] px-2 py-1 rounded-full transition-all border ${
                         detailTranslationLang === lang.code
                           ? "border-sky-400 bg-sky-400/20 text-sky-200"
                           : "border-white/15 bg-white/5 text-white/70 hover:border-white/30 hover:bg-white/10"
                       } disabled:opacity-50 disabled:cursor-not-allowed`}
+                      aria-pressed={detailTranslationLang === lang.code}
                     >
                       {lang.label}
                     </button>
