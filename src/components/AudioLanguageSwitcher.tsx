@@ -7,6 +7,7 @@ interface AudioLanguageSwitcherProps {
   onLanguageChange: (lang: string) => void;
   languages?: string[];
   sources?: Record<string, string>;
+  className?: string;
 }
 
 const LANG_NAMES: Record<string, string> = {
@@ -36,6 +37,7 @@ export function AudioLanguageSwitcher({
   onLanguageChange,
   languages = ["vostfr", "vf", "vo"],
   sources = {},
+  className = "",
 }: AudioLanguageSwitcherProps) {
   return (
     <DropdownMenu>
@@ -43,7 +45,7 @@ export function AudioLanguageSwitcher({
         <Button
           type="button"
           variant="glass"
-          className="rounded-full text-xs font-semibold px-3 h-8 border-indigo-400/50 bg-indigo-500/20 text-indigo-100 hover:bg-indigo-500/40"
+          className={`rounded-full text-xs font-semibold px-3 h-8 border-indigo-400/50 bg-indigo-500/20 text-indigo-100 hover:bg-indigo-500/40 ${className}`}
           data-testid="audio-language-switcher-trigger"
         >
           <Languages className="w-3.5 h-3.5 mr-1.5" />
