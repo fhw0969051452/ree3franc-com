@@ -110,6 +110,14 @@ async function requireSyncSecret(req: Request) {
   return typeof secret === "string" && secret.length > 0 && headerSecret === secret;
 }
 
+function requirePublicClientKey(req: Request) {
+  const apiKey = req.headers.get("apikey") || "";
+  // The platform gateway validates the project's publishable key before this
+  // handler runs. Publishable keys are intentionally different from the
+  // legacy SUPABASE_ANON_KEY, so comparing both values rejects valid clients.
+  return apiKey.length > 0;
+}
+
 /* ------------------------- persistent (DB) cache -------------------------- */
 const CACHE_DB_URL = Deno.env.get("SUPABASE_URL");
 const CACHE_DB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -219,15 +227,6 @@ async function handleTranslate(req: Request) {
   for (let i = 0; i < clean.length; i += 20) {
     const slice = clean.slice(i, i + 20);
     const pending: string[] = [];
-    const uncached = slice.filter((t) => !getCache<string>(`tr:${target}:${t}`, 86_400_000));
-    if (uncached.length) {
-      try {
-        const out = await googleTranslateApi(uncached, target);
-        uncached.forEach((t, idx) => setCache(`tr:${target}:${t}`, out[idx] || t));
-      } catch (error) {
-        console.warn("google translate api unavailable", (error as Error)?.message);
-      }
-    }
     const done = await Promise.all(
       slice.map(async (text) => {
         const key = `tr:${target}:${text}`;
@@ -1032,9 +1031,10 @@ Deno.serve(async (req) => {
   const route = path.replace(/^\/?api\b/, "").replace(/^\//, "").replace(/^api\//, "");
 
   try {
-    // Protect expensive endpoints: require SYNC_SECRET or limit usage
+    // Translation uses the free provider only. Accept the public app key while
+    // keeping internal synchronization routes protected by SYNC_SECRET.
     if (route === "translate" && req.method === "POST") {
-      if (!(await requireSyncSecret(req))) return json({ error: "unauthorized" }, 401);
+      if (!requirePublicClientKey(req)) return json({ error: "unauthorized" }, 401);
       return await handleTranslate(req);
     }
     if (route === "prime/multilingual-trailers") {
