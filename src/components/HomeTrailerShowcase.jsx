@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Compass, Film, Newspaper, Play, Pause, ShoppingBag, Star, Volume2, VolumeX, X, Loader2 } from "lucide-react";
+import { Compass, Film, Newspaper, ShoppingBag, Star, AudioLines, VolumeX, Languages, CirclePlay, CirclePause, X, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
@@ -401,7 +401,7 @@ export default function HomeTrailerShowcase() {
                     className="glass3d-btn inline-flex h-11 w-11 items-center justify-center rounded-full text-white/95 transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white/30"
                     data-testid="home-platforms-sound-toggle"
                   >
-                    {previewSoundEnabled ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
+                    {previewSoundEnabled ? <AudioLines className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
                   </button>
                 </div>
               </div>
