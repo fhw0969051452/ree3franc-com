@@ -42,9 +42,8 @@ const PRIMARY_SITE = getSiteOrigin();
 function ActusVideoBanner({ src, testId }: { src: string; testId: string }) {
   return (
     <div
-      className="relative flex items-center justify-center overflow-hidden rounded-[2rem] border border-white/10 bg-black/20 shadow-[0_15px_80px_rgba(0,0,0,0.15)] backdrop-blur-xl"
+      className="relative aspect-video w-full overflow-hidden rounded-[2rem] border border-white/10 bg-black/20 shadow-[0_15px_80px_rgba(0,0,0,0.15)] backdrop-blur-xl"
       data-testid={testId}
-      style={{ height: "clamp(200px, 28vw, 300px)" }}
     >
       <video
         src={src}
@@ -53,7 +52,7 @@ function ActusVideoBanner({ src, testId }: { src: string; testId: string }) {
         loop
         playsInline
         data-bg-video
-        className="absolute inset-0 h-full w-full object-cover object-center"
+        className="absolute inset-0 h-full w-full"
       />
       <div className="relative" />
     </div>
