@@ -336,5 +336,6 @@ const LegacyMangaNeonBar = ({
     </div>
   );
 };
+void LegacyMangaNeonBar;
 
 export default MangaNeonBar;
