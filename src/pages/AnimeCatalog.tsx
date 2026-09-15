@@ -427,7 +427,60 @@ export default function AnimeCatalog() {
         console.error("Kitsu enrichment error", e);
       }
 
-      idbSet("catalog.grid", Array.from(dedup.values()));
+      // Nouveautés et titres à venir (Jikan saisons) — souvent absents des tris
+      // par popularité, ils complètent le catalogue des sorties récentes.
+      try {
+        for (const path of ["seasons/now", "seasons/upcoming"]) {
+          for (let p = 1; p <= 6; p++) {
+            const r = await fetch(`https://api.jikan.moe/v4/${path}?page=${p}`).catch(() => null);
+            if (!r || !r.ok) break;
+            const j = await r.json().catch(() => null);
+            const data = j?.data ?? [];
+            if (!data.length) break;
+            for (const a of data) {
+              tryInsert({
+                id: 1_000_000_000 + (a.mal_id ?? 0),
+                title: {
+                  romaji: a.title,
+                  english: a.title_english ?? undefined,
+                  native: a.title_japanese ?? undefined,
+                },
+                coverImage: {
+                  extraLarge: a.images?.jpg?.large_image_url,
+                  large: a.images?.jpg?.large_image_url,
+                  color: undefined,
+                },
+                averageScore: a.score ? Math.round(a.score * 10) : undefined,
+                episodes: a.episodes ?? undefined,
+                genres: (a.genres ?? []).map((g: any) => g.name),
+                format: a.type,
+                seasonYear: a.aired?.prop?.from?.year ?? a.year ?? undefined,
+                description: a.synopsis ?? undefined,
+                status: normalizeStatus(a.status),
+                trailer: a.trailer?.youtube_id ? { id: a.trailer.youtube_id, site: "youtube" } : null,
+              } as Media);
+            }
+            flush();
+            await new Promise((resolve) => setTimeout(resolve, 400));
+          }
+        }
+      } catch (e) {
+        console.error("Jikan seasons error", e);
+      }
+
+      // Fusion dans le magasin local : les anciens imports sont conservés et
+      // les nouveaux titres remontent en tête pour la page Sélection.
+      try {
+        const { all, fresh } = await mergeCatalogStore<Media>(
+          "catalog.master",
+          Array.from(dedup.values()),
+          (m) => m.title?.english || m.title?.romaji || m.title?.native,
+        );
+        setGridItems(all as Media[]);
+        if (fresh.length) console.info(`Sélection : ${fresh.length} nouveaux titres importés`);
+      } catch {
+        idbSet("catalog.grid", Array.from(dedup.values()));
+      }
     } catch (e) {
       console.error("AniList grid fetch error", e);
     } finally {
