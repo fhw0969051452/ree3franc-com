@@ -83,11 +83,11 @@ export const PremiumBorders = () => {
   return (
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background">
       <video
+        ref={backgroundVideoRef}
         src={firstBackgroundVideo.url}
         className="absolute inset-0 h-full w-full object-cover opacity-45"
         autoPlay
         muted
-        loop
         playsInline
         preload="auto"
         data-bg-video
