@@ -55,11 +55,11 @@ const Contact = () => {
             >
               <div className="relative space-y-2">
                 <Input id="email" type="email" required placeholder="Ton adresse email..." className="bg-white/[0.05] border-white/15 backdrop-blur-md pl-10" data-testid="contact-email-input" />
-                <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/70" aria-hidden="true" data-testid="contact-email-icon" />
+                <Mail className="field-icon pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4" aria-hidden="true" data-testid="contact-email-icon" />
               </div>
               <div className="space-y-2 relative">
                 <Textarea id="message" required rows={9} placeholder="Ton message, ta question ou ta demande..." className="min-h-[220px] bg-white/[0.05] border-white/15 backdrop-blur-md" data-testid="contact-message-input" />
-                <MessageSquare className="pointer-events-none absolute right-3 bottom-7 h-4 w-4 text-white/70" aria-hidden="true" data-testid="contact-message-icon" />
+                <MessageSquare className="field-icon pointer-events-none absolute right-3 bottom-7 h-4 w-4" aria-hidden="true" data-testid="contact-message-icon" />
               </div>
               <div className="pt-1">
                 <Button type="submit" size="icon" aria-label="Envoyer" className="inline-flex items-center justify-center h-9 w-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white [&_svg]:m-0" data-testid="contact-submit-button">
