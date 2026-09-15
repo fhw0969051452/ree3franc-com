@@ -8,3 +8,12 @@ export const API_BASE = legacyBase
   : supabaseUrl
     ? `${supabaseUrl}/functions/v1/api`
     : "/api";
+
+const publishableKey = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ??
+  (globalThis as any).LOVABLE_SUPABASE_PUBLISHABLE_KEY ??
+  "") as string;
+
+// Edge functions require an API key; without it the gateway answers 401.
+export const API_HEADERS: Record<string, string> = publishableKey
+  ? { apikey: publishableKey, Authorization: `Bearer ${publishableKey}` }
+  : {};

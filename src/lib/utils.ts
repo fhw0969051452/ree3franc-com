@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { API_BASE } from "@/lib/apiBase";
+import { API_BASE, API_HEADERS } from "@/lib/apiBase";
 
 const TRANSLATION_CACHE_STORAGE_KEY = "lovanet.translation.cache.v1";
 
@@ -86,7 +86,7 @@ export async function translateTexts(texts: Array<string | null | undefined>, ta
   try {
     const response = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...API_HEADERS },
       body: JSON.stringify({ texts: missing, target_lang: targetLang, source_lang: "auto" }),
     });
 

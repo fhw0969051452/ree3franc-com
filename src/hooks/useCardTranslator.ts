@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 
-import { API_BASE as API } from "@/lib/apiBase";
+import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
 
 const memoryCache: Record<string, Record<string, string>> = {};
 
@@ -69,7 +69,7 @@ export function useCardTranslator(defaultLang: string = "fr") {
         try {
           const res = await fetch(`${API}/translate`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", ...API_HEADERS },
             body: JSON.stringify({ texts: missing, target_lang: target }),
           });
           const json = await res.json();
