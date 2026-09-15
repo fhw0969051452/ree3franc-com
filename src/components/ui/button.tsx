@@ -42,9 +42,10 @@ export interface ButtonProps
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
+    const usesColoredBackground = variant === undefined || variant === "default" || variant === "secondary" || variant === "neon";
     return (
       <Comp
-        className={cn(variant !== "destructive" && "site-rgb-control", buttonVariants({ variant, size, className }))}
+        className={cn(usesColoredBackground && "site-rgb-control", buttonVariants({ variant, size, className }))}
         ref={ref}
         {...props}
       />

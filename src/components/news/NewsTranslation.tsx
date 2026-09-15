@@ -126,11 +126,12 @@ export function NewsLanguageBar({ className = "" }: { className?: string }) {
             key={option.code}
             type="button"
             onClick={() => setLang(option.code)}
-            className={`rounded-full border px-3 py-1 text-[11px] transition-all ${
+            className={`site-rgb-control rounded-full border px-3 py-1 text-[11px] transition-all ${
               lang === option.code
                 ? "border-sky-400 bg-sky-400/20 text-sky-200"
                 : "border-white/15 bg-white/5 text-white/70 hover:border-white/30 hover:bg-white/10"
             }`}
+            aria-pressed={lang === option.code}
             data-testid={`news-language-${option.code}`}
           >
             {option.label}
