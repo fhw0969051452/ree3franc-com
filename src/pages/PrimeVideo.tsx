@@ -627,7 +627,7 @@ const PrimeVideo = () => {
     <PageShell className="page-nav-glass">
 
       {selectedPrime && (
-        <section className="w-full pb-8 pt-4" data-testid="prime-main-player-section">
+        <section className="w-full pb-8 pt-24 sm:pt-28" data-testid="prime-main-player-section">
           <div className="container mx-auto mb-4 flex flex-wrap items-center gap-2 px-4 lg:px-8" data-testid="prime-external-player-controls">
               <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={togglePlay} aria-label={isPlaying ? "Mettre en pause" : "Lire"} title={isPlaying ? "Mettre en pause" : "Lire"} data-testid="prime-external-play-button">
                 {isPlaying ? <Pause className="h-5 w-5" /> : <PlayCircle className="h-5 w-5" />}

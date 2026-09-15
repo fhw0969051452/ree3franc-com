@@ -1262,7 +1262,7 @@ export default function AnimeCatalog() {
       </Helmet>
 
       <PageShell className="page-nav-glass catalogue-monochrome actualites-monochrome min-h-screen overflow-hidden text-foreground">
-        <section className="px-4 pb-5 pt-4 md:px-8 xl:px-10" data-testid="catalog-premium-player-section">
+        <section className="px-4 pb-5 pt-24 sm:pt-28 md:px-8 xl:px-10" data-testid="catalog-premium-player-section">
           <div className="mx-auto max-w-[1120px] space-y-6">
             {activePlayer && (
               <div className="flex flex-wrap items-center gap-2" data-testid="catalog-external-language-controls">
