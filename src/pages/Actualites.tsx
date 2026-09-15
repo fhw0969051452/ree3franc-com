@@ -37,8 +37,6 @@ import { useIsAdmin } from "@/hooks/use-is-admin";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 
 import { API_BASE as API } from "@/lib/apiBase";
-import bannerVideo1 from "@/assets/actus-banner-1.mp4.asset.json";
-import bannerVideo2 from "@/assets/actus-banner-2.mp4.asset.json";
 const PRIMARY_SITE = getSiteOrigin();
 
 function ActusVideoBanner({ src, testId }: { src: string; testId: string }) {
@@ -1104,7 +1102,7 @@ function Actualites() {
           </div>
         </header>
 
-        <ActusVideoBanner src={bannerVideo1.url} testId="actualites-video-banner-top" />
+        <ActusVideoBanner src="/actus-banner-1.mp4" testId="actualites-video-banner-top" />
 
         {autoReaderItems.length > 0 && <AutoArticleViewer items={autoReaderItems} />}
 
@@ -1349,7 +1347,7 @@ function Actualites() {
           </Card>
         </section>
 
-        <ActusVideoBanner src={bannerVideo2.url} testId="actualites-video-banner-bottom" />
+        <ActusVideoBanner src="/actus-banner-2.mp4" testId="actualites-video-banner-bottom" />
       </section>
     </PageShell>
   );
