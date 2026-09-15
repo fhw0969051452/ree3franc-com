@@ -5,7 +5,7 @@ type Cover = { id: number; img: string; color?: string; title?: string };
 
 /**
  * Small 3D rotating circular carousel that mirrors the catalogue cards.
- * Reads cached AniList data from localStorage (populated by /anime-catalog).
+ * Reads cached AniList data from localStorage (populated by /selection).
  * Falls back to a quick fetch if no cache.
  */
 const QUERY = `query{Page(page:1,perPage:40){media(type:ANIME,sort:TRENDING_DESC,isAdult:false){id title{romaji english} coverImage{large color}}}}`;
@@ -151,7 +151,7 @@ export default function MiniCatalogOrb({
 
   return (
     <Link
-      to="/anime-catalog"
+      to="/selection"
       aria-label="Explorer la Sélection animé"
       className="relative block select-none group"
       style={{ width: size, height: size, perspective: 900 }}

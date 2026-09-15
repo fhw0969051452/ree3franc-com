@@ -46,18 +46,18 @@ function localizedPath(route: string, locale: string) {
 function breadcrumbFor(route: string, canonical: string) {
   const labels: Record<string, string> = {
     "/": "Accueil ree3franc",
-    "/anime-moments": "Moments Anime",
-    "/univers": "Monde ree3franc",
-    "/shop": "Magasin",
-    "/anime-catalog": "Sélection Anime",
-    "/anime-countdown": "Anime prochainement",
-    "/prime-video": "Cinéma",
-    "/actualites": "Actus",
-    "/ai-hub": "Studio IA",
-    "/leaderboard": "Podium",
-    "/profile": "Espace client",
+    "/moments": "Moments Anime",
+    "/monde": "Monde ree3franc",
+    "/magasin": "Magasin",
+    "/selection": "Sélection Anime",
+    "/prochainement": "Anime prochainement",
+    "/cinema": "Cinéma",
+    "/actus": "Actus",
+    "/studio-ia": "Studio IA",
+    "/podium": "Podium",
+    "/profil": "Espace client",
     "/login": "Connexion",
-    "/contact": "Nous écrire",
+    "/nous-ecrire": "Nous écrire",
     "/legals": "Mentions légales",
   };
   return {
@@ -79,9 +79,9 @@ export function LocalizedHead() {
   const locale = pathLocale ?? detectLocale(location.search, undefined);
   const route = normalizeRoute(location.pathname);
   const seoParams = new URLSearchParams(location.search);
-  const isShopPage = location.pathname.includes("/shop");
-  const isCatalogPage = location.pathname.includes("/anime-catalog");
-  const isActualitesPage = location.pathname.includes("/actualites");
+  const isShopPage = location.pathname.includes("/magasin");
+  const isCatalogPage = location.pathname.includes("/selection");
+  const isActualitesPage = location.pathname.includes("/actus");
   const deepSeoParam = isShopPage
     ? seoParams.get("product")
     : isCatalogPage
@@ -95,16 +95,16 @@ export function LocalizedHead() {
   const alternateCanonicals = ALTERNATE_SITES.map((site) => `${site}${canonicalPath}${deepSeoQuery}`);
   const serviceLinks = [
     { name: "Accueil", url: `${PRIMARY_SITE}/` },
-    { name: "Moments Anime", url: `${PRIMARY_SITE}/anime-moments` },
-    { name: "Magasin", url: `${PRIMARY_SITE}/shop` },
-    { name: "Sélection Anime", url: `${PRIMARY_SITE}/anime-catalog` },
-    { name: "Cinéma", url: `${PRIMARY_SITE}/prime-video` },
-    { name: "Actus", url: `${PRIMARY_SITE}/actualites` },
-    { name: "Studio IA", url: `${PRIMARY_SITE}/ai-hub` },
-    { name: "Podium", url: `${PRIMARY_SITE}/leaderboard` },
-    { name: "Espace client", url: `${PRIMARY_SITE}/profile` },
+    { name: "Moments Anime", url: `${PRIMARY_SITE}/moments` },
+    { name: "Magasin", url: `${PRIMARY_SITE}/magasin` },
+    { name: "Sélection Anime", url: `${PRIMARY_SITE}/selection` },
+    { name: "Cinéma", url: `${PRIMARY_SITE}/cinema` },
+    { name: "Actus", url: `${PRIMARY_SITE}/actus` },
+    { name: "Studio IA", url: `${PRIMARY_SITE}/studio-ia` },
+    { name: "Podium", url: `${PRIMARY_SITE}/podium` },
+    { name: "Espace client", url: `${PRIMARY_SITE}/profil` },
     { name: "Connexion", url: `${PRIMARY_SITE}/login` },
-    { name: "Nous écrire", url: `${PRIMARY_SITE}/contact` },
+    { name: "Nous écrire", url: `${PRIMARY_SITE}/nous-ecrire` },
   ];
 
   const graph = {
@@ -122,7 +122,7 @@ export function LocalizedHead() {
           {
             "@type": "ContactPoint",
             contactType: "customer support",
-            url: `${PRIMARY_SITE}/contact`,
+            url: `${PRIMARY_SITE}/nous-ecrire`,
             availableLanguage: ["fr", "en"],
             areaServed: ["FR", "EU"],
             serviceType: "Support plateforme et compte client",
@@ -130,7 +130,7 @@ export function LocalizedHead() {
           {
             "@type": "ContactPoint",
             contactType: "sales",
-            url: `${PRIMARY_SITE}/shop`,
+            url: `${PRIMARY_SITE}/magasin`,
             availableLanguage: ["fr", "en"],
             areaServed: ["FR", "EU"],
             serviceType: "Magasin manga et produits collectors",
@@ -148,9 +148,9 @@ export function LocalizedHead() {
           "@type": "OfferCatalog",
           name: "Catalogue des services ree3franc",
           itemListElement: [
-            { "@type": "Offer", name: "Magasin anime manga", url: `${PRIMARY_SITE}/shop` },
-            { "@type": "Offer", name: "Sélection anime", url: `${PRIMARY_SITE}/anime-catalog` },
-            { "@type": "Offer", name: "Espace client", url: `${PRIMARY_SITE}/profile` },
+            { "@type": "Offer", name: "Magasin anime manga", url: `${PRIMARY_SITE}/magasin` },
+            { "@type": "Offer", name: "Sélection anime", url: `${PRIMARY_SITE}/selection` },
+            { "@type": "Offer", name: "Espace client", url: `${PRIMARY_SITE}/profil` },
           ],
         },
       },
@@ -164,7 +164,7 @@ export function LocalizedHead() {
         publisher: { "@id": `${PRIMARY_SITE}/#organization` },
         potentialAction: {
           "@type": "SearchAction",
-          target: `${PRIMARY_SITE}/anime-catalog?q={search_term_string}`,
+          target: `${PRIMARY_SITE}/selection?q={search_term_string}`,
           "query-input": "required name=search_term_string",
         },
       },
@@ -202,7 +202,7 @@ export function LocalizedHead() {
     ],
   };
 
-  const pageOwnsCoreSeo = isActualitesPage || route === "/actualites" || (isCatalogPage && !!deepSeoParam);
+  const pageOwnsCoreSeo = isActualitesPage || route === "/actus" || (isCatalogPage && !!deepSeoParam);
 
   return (
     <Helmet>
@@ -229,7 +229,7 @@ export function LocalizedHead() {
       <link rel="alternate" type="application/atom+xml" title="ree3franc Actus Atom" href={`${PRIMARY_SITE}/atom.xml`} />
       <link rel="sitemap" type="application/xml" href={`${PRIMARY_SITE}/sitemap.xml`} />
       <meta property="og:site_name" content="ree3franc" />
-      <meta property="og:type" content={route === "/actualites" ? "article" : "website"} />
+      <meta property="og:type" content={route === "/actus" ? "article" : "website"} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />

@@ -9,16 +9,16 @@ const FOOTER_MENU_VIDEO = footerMenuVideo.url;
 // Unique destinations — no duplicates between nav and content
 const allDestinations = [
   { to: "/", label: "Accueil", icon: Home },
-  { to: "/anime-moments", label: "Moments Anime", icon: Film },
-  { to: "/prime-video", label: "Cinéma", icon: Play },
-  { to: "/anime-countdown", label: "Prochainement", icon: Play },
-  { to: "/anime-catalog", label: "Sélection", icon: Film },
-  { to: "/ai-hub", label: "Studio IA", icon: Bot },
-  { to: "/univers", label: "Monde", icon: Compass },
-  { to: "/actualites", label: "Actus", icon: Newspaper },
-  { to: "/shop", label: "Magasin", icon: ShoppingBag },
-  { to: "/contact", label: "Nous écrire", icon: Mail },
-  { to: "/leaderboard", label: "Podium", icon: Trophy },
+  { to: "/moments", label: "Moments Anime", icon: Film },
+  { to: "/cinema", label: "Cinéma", icon: Play },
+  { to: "/prochainement", label: "Prochainement", icon: Play },
+  { to: "/selection", label: "Sélection", icon: Film },
+  { to: "/studio-ia", label: "Studio IA", icon: Bot },
+  { to: "/monde", label: "Monde", icon: Compass },
+  { to: "/actus", label: "Actus", icon: Newspaper },
+  { to: "/magasin", label: "Magasin", icon: ShoppingBag },
+  { to: "/nous-ecrire", label: "Nous écrire", icon: Mail },
+  { to: "/podium", label: "Podium", icon: Trophy },
 ];
 
 const footerPanel =

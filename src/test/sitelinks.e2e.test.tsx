@@ -8,16 +8,16 @@ import { Footer } from "@/components/Footer";
 
 const InternalSitelinks: Array<[RegExp, string]> = [
   [/^Accueil$/i, "/"],
-  [/^Moments Anime$/i, "/anime-moments"],
-  [/^Monde$/i, "/univers"],
-  [/^Cinéma$/i, "/prime-video"],
-  [/^Prochainement$/i, "/anime-countdown"],
-  [/^Sélection$/i, "/anime-catalog"],
-  [/^Studio IA$/i, "/ai-hub"],
-  [/^Actus$/i, "/actualites"],
-  [/^Magasin$/i, "/shop"],
-  [/^Nous écrire$/i, "/contact"],
-  [/^Podium$/i, "/leaderboard"],
+  [/^Moments Anime$/i, "/moments"],
+  [/^Monde$/i, "/monde"],
+  [/^Cinéma$/i, "/cinema"],
+  [/^Prochainement$/i, "/prochainement"],
+  [/^Sélection$/i, "/selection"],
+  [/^Studio IA$/i, "/studio-ia"],
+  [/^Actus$/i, "/actus"],
+  [/^Magasin$/i, "/magasin"],
+  [/^Nous écrire$/i, "/nous-ecrire"],
+  [/^Podium$/i, "/podium"],
 ];
 
 function AppUnderTest({ path }: { path: string }) {
@@ -25,16 +25,16 @@ function AppUnderTest({ path }: { path: string }) {
     <MemoryRouter initialEntries={[path]}>
       <Routes>
         <Route path="/" element={<div><h1>route:/</h1><Footer /></div>} />
-        <Route path="/univers" element={<div><h1>route:/univers</h1><Footer /></div>} />
-        <Route path="/shop" element={<div><h1>route:/shop</h1><Footer /></div>} />
-        <Route path="/anime-countdown" element={<div><h1>route:/anime-countdown</h1><Footer /></div>} />
-        <Route path="/anime-moments" element={<div><h1>route:/anime-moments</h1><Footer /></div>} />
-        <Route path="/prime-video" element={<div><h1>route:/prime-video</h1><Footer /></div>} />
-        <Route path="/actualites" element={<div><h1>route:/actualites</h1><Footer /></div>} />
-        <Route path="/anime-catalog" element={<div><h1>route:/anime-catalog</h1><Footer /></div>} />
-        <Route path="/ai-hub" element={<div><h1>route:/ai-hub</h1><Footer /></div>} />
-        <Route path="/contact" element={<div><h1>route:/contact</h1><Footer /></div>} />
-        <Route path="/leaderboard" element={<div><h1>route:/leaderboard</h1><Footer /></div>} />
+        <Route path="/monde" element={<div><h1>route:/monde</h1><Footer /></div>} />
+        <Route path="/magasin" element={<div><h1>route:/magasin</h1><Footer /></div>} />
+        <Route path="/prochainement" element={<div><h1>route:/prochainement</h1><Footer /></div>} />
+        <Route path="/moments" element={<div><h1>route:/moments</h1><Footer /></div>} />
+        <Route path="/cinema" element={<div><h1>route:/cinema</h1><Footer /></div>} />
+        <Route path="/actus" element={<div><h1>route:/actus</h1><Footer /></div>} />
+        <Route path="/selection" element={<div><h1>route:/selection</h1><Footer /></div>} />
+        <Route path="/studio-ia" element={<div><h1>route:/studio-ia</h1><Footer /></div>} />
+        <Route path="/nous-ecrire" element={<div><h1>route:/nous-ecrire</h1><Footer /></div>} />
+        <Route path="/podium" element={<div><h1>route:/podium</h1><Footer /></div>} />
       </Routes>
     </MemoryRouter>
   );

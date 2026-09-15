@@ -96,20 +96,20 @@ function generate(products: Product[], videos: Video[]) {
   // 2. Sitemap with image extension for products + videos
   const staticRoutes = [
     { loc: "/",                  prio: "1.0", freq: "weekly" },
-    { loc: "/shop",              prio: "0.9", freq: "weekly" },
+    { loc: "/magasin",              prio: "0.9", freq: "weekly" },
     { loc: "/decouvrir",         prio: "0.9", freq: "weekly" },
     { loc: "/lecteurs-video",    prio: "0.8", freq: "weekly" },
     { loc: "/chaine-youtube",    prio: "0.7", freq: "weekly" },
-    { loc: "/prime-video",       prio: "0.7", freq: "weekly" },
+    { loc: "/cinema",       prio: "0.7", freq: "weekly" },
     { loc: "/tiktok",            prio: "0.7", freq: "weekly" },
-    { loc: "/anime-countdown",   prio: "0.6", freq: "daily"  },
-    { loc: "/anime-catalog",     prio: "0.6", freq: "weekly" },
-    { loc: "/anime-moments",     prio: "0.7", freq: "weekly" },
+    { loc: "/prochainement",   prio: "0.6", freq: "daily"  },
+    { loc: "/selection",     prio: "0.6", freq: "weekly" },
+    { loc: "/moments",     prio: "0.7", freq: "weekly" },
     { loc: "/chaine-youtube/manga", prio: "0.6", freq: "weekly" },
-    { loc: "/actualites",        prio: "0.7", freq: "daily"  },
-    { loc: "/leaderboard",       prio: "0.5", freq: "weekly" },
-    { loc: "/ai-hub",            prio: "0.6", freq: "weekly" },
-    { loc: "/contact",           prio: "0.5", freq: "monthly" },
+    { loc: "/actus",        prio: "0.7", freq: "daily"  },
+    { loc: "/podium",       prio: "0.5", freq: "weekly" },
+    { loc: "/studio-ia",            prio: "0.6", freq: "weekly" },
+    { loc: "/nous-ecrire",           prio: "0.5", freq: "monthly" },
     { loc: "/legals",            prio: "0.2", freq: "yearly" },
   ];
 
@@ -135,8 +135,8 @@ function generate(products: Product[], videos: Video[]) {
 
   const urls = staticRoutes.map((r) => {
     let extras = "";
-    if (r.loc === "/shop") extras = "\n" + shopImages;
-    if (r.loc === "/chaine-youtube" || r.loc === "/prime-video" || r.loc === "/lecteurs-video")
+    if (r.loc === "/magasin") extras = "\n" + shopImages;
+    if (r.loc === "/chaine-youtube" || r.loc === "/cinema" || r.loc === "/lecteurs-video")
       extras = "\n" + videoImages;
     return `  <url>
     <loc>${BASE_URL}${r.loc}</loc>

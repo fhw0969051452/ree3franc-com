@@ -28,16 +28,16 @@ RFC_NOW = NOW.strftime('%a, %d %b %Y %H:%M:%S +0000')
 PAGES = [
     {'path': '/', 'title': 'Anime.Moments.officiel : Lovanet Plateforme officielle', 'description': 'Plateforme officielle anime, AnimeMoments, Animer officiel : vidéos YouTube, TikTok, Cinéma, catalogue et boutique manga.', 'priority': '1.0', 'changefreq': 'daily'},
     {'path': '/decouvrir', 'title': 'Monde Lovanet', 'description': 'Découvrir l’univers Lovanet, les vidéos, produits, catalogues anime et liens officiels.', 'priority': '0.8', 'changefreq': 'weekly'},
-    {'path': '/shop', 'title': 'Boutique Lovanet anime manga', 'description': 'Posters, collectors, vêtements, sneakers, musique, manga et objets anime Anime.Moments.officiel.', 'priority': '0.95', 'changefreq': 'daily'},
-    {'path': '/anime-catalog', 'title': 'Sélection Anime 1500+ animés', 'description': 'Sélection anime/manga avec miniatures, bandes-annonces, genres, cartes et carrousel circulaire.', 'priority': '0.95', 'changefreq': 'daily'},
-    {'path': '/actualites', 'title': 'Actualités anime Lovanet', 'description': 'Actualités Anime.Moments.officiel, nouvelles vidéos, sorties manga, produits et catalogue anime.', 'priority': '0.9', 'changefreq': 'hourly'},
-    {'path': '/anime-countdown', 'title': 'Anime à venir', 'description': 'Countdown live des sorties, épisodes, vidéos et événements anime à venir.', 'priority': '0.85', 'changefreq': 'daily'},
+    {'path': '/magasin', 'title': 'Boutique Lovanet anime manga', 'description': 'Posters, collectors, vêtements, sneakers, musique, manga et objets anime Anime.Moments.officiel.', 'priority': '0.95', 'changefreq': 'daily'},
+    {'path': '/selection', 'title': 'Sélection Anime 1500+ animés', 'description': 'Sélection anime/manga avec miniatures, bandes-annonces, genres, cartes et carrousel circulaire.', 'priority': '0.95', 'changefreq': 'daily'},
+    {'path': '/actus', 'title': 'Actualités anime Lovanet', 'description': 'Actualités Anime.Moments.officiel, nouvelles vidéos, sorties manga, produits et catalogue anime.', 'priority': '0.9', 'changefreq': 'hourly'},
+    {'path': '/prochainement', 'title': 'Anime à venir', 'description': 'Countdown live des sorties, épisodes, vidéos et événements anime à venir.', 'priority': '0.85', 'changefreq': 'daily'},
     {'path': '/chaine-youtube', 'title': 'YouTube AnimeMoments officiel', 'description': 'Chaîne YouTube officielle Anime.Moments.officiel avec vidéos, shorts et trailers anime.', 'priority': '0.9', 'changefreq': 'hourly'},
     {'path': '/chaine-youtube/manga', 'title': 'YouTube Manga AnimeMoments', 'description': 'Vidéos manga, anime shorts et contenus synchronisés depuis la chaîne officielle.', 'priority': '0.85', 'changefreq': 'hourly'},
     {'path': '/lecteurs-video', 'title': 'Lecteurs vidéo anime', 'description': 'Lecteurs immersifs Lovanet pour vidéos anime, bandes-annonces et moments officiels.', 'priority': '0.85', 'changefreq': 'daily'},
-    {'path': '/prime-video', 'title': 'Cinéma anime manga', 'description': 'Section Cinéma Anime.Moments.officiel et sélection manga/anime best-effort.', 'priority': '0.8', 'changefreq': 'daily'},
+    {'path': '/cinema', 'title': 'Cinéma anime manga', 'description': 'Section Cinéma Anime.Moments.officiel et sélection manga/anime best-effort.', 'priority': '0.8', 'changefreq': 'daily'},
     {'path': '/tiktok', 'title': 'TikTok Anime.Moments.officiel', 'description': 'Shorts anime TikTok, réactions et miniatures synchronisées best-effort.', 'priority': '0.8', 'changefreq': 'hourly'},
-    {'path': '/contact', 'title': 'Contact Lovanet', 'description': 'Contacter l’équipe Lovanet Anime.Moments.officiel.', 'priority': '0.6', 'changefreq': 'monthly'},
+    {'path': '/nous-ecrire', 'title': 'Contact Lovanet', 'description': 'Contacter l’équipe Lovanet Anime.Moments.officiel.', 'priority': '0.6', 'changefreq': 'monthly'},
     {'path': '/legals', 'title': 'Mentions légales Lovanet', 'description': 'Mentions légales, conditions, confidentialité et informations Lovanet.', 'priority': '0.4', 'changefreq': 'monthly'},
 ]
 
@@ -85,7 +85,7 @@ def parse_products_from_sitemap() -> list[dict]:
             image = (loc.group(1).replace(PRIMARY, '') if loc else f'/products/{pid}.svg')
             products.append({
                 'id': pid,
-                'url': f'{PRIMARY}/shop?product={pid}',
+                'url': f'{PRIMARY}/magasin?product={pid}',
                 'name': html.unescape(title.group(1) if title else f'Produit Lovanet {pid}'),
                 'description': html.unescape(caption.group(1) if caption else 'Produit officiel anime manga Lovanet.'),
                 'image': image,
@@ -100,7 +100,7 @@ def parse_products_from_sitemap() -> list[dict]:
         pid = svg.stem
         products.append({
             'id': pid,
-            'url': f'{PRIMARY}/shop?product={pid}',
+            'url': f'{PRIMARY}/magasin?product={pid}',
             'name': f'Produit anime manga Lovanet {pid.upper()}',
             'description': 'Produit officiel Anime.Moments.officiel disponible dans la boutique Lovanet.',
             'image': f'/products/{svg.name}',
@@ -139,16 +139,16 @@ def build_news(products: list[dict], videos: list[dict], catalog: list[dict]) ->
     for video in videos[:12]:
         sources.append(('video', video['title'], video['description'], video['thumbnail'], '/chaine-youtube', ['video anime', 'YouTube', 'AnimeMoments']))
     for product in products[:8]:
-        sources.append(('product', product['name'], product['description'], product['image'], '/shop', ['produit anime', 'boutique manga', product.get('category', 'manga')]))
+        sources.append(('product', product['name'], product['description'], product['image'], '/magasin', ['produit anime', 'boutique manga', product.get('category', 'manga')]))
     for anime in catalog[:10]:
-        sources.append(('catalog', anime.get('title'), anime.get('summary', ''), anime.get('banner') or anime.get('cover'), '/anime-catalog', ['catalogue anime', 'manga', 'trailer']))
+        sources.append(('catalog', anime.get('title'), anime.get('summary', ''), anime.get('banner') or anime.get('cover'), '/selection', ['catalogue anime', 'manga', 'trailer']))
     for idx, (kind, title, desc, image, base_path, tags) in enumerate(sources[:30]):
         date = NOW - timedelta(hours=idx * 3)
         slug = slugify(f'{kind}-{title}-{idx + 1}')
         news.append({
             'id': slug,
             'slug': slug,
-            'url': f'{PRIMARY}/actualites/{slug}',
+            'url': f'{PRIMARY}/actus/{slug}',
             'title': str(title or 'Actualité anime Lovanet')[:110],
             'description': str(desc or 'Actualité Anime.Moments.officiel publiée sur Lovanet.')[:240],
             'image': image or '/lovanet-og.svg',
@@ -238,7 +238,7 @@ def build_catalog_routes(catalog: list[dict], domain: str, today: str) -> list[d
         title = anime.get('title') or f'Anime {anime_id}'
         summary = str(anime.get('summary') or 'Fiche anime manga Lovanet.').replace('\n', ' ').strip()
         routes.append({
-            'url': f'{domain}/anime-catalog?anime={anime_id}',
+            'url': f'{domain}/selection?anime={anime_id}',
             'title': title,
             'description': summary[:240],
             'image': anime.get('cover') or anime.get('banner') or f'{domain}/lovanet-og.svg',
@@ -288,7 +288,7 @@ def write_sitemaps(products: list[dict], videos: list[dict], catalog: list[dict]
             image = anime.get('cover') or anime.get('banner')
             if not anime_id or not image:
                 continue
-            u = add_url(images, f"{domain}/anime-catalog?anime={anime_id}", today)
+            u = add_url(images, f"{domain}/selection?anime={anime_id}", today)
             im = ET.SubElement(u, 'image:image')
             ET.SubElement(im, 'image:loc').text = image
             ET.SubElement(im, 'image:title').text = str(anime.get('title') or f'Anime {anime_id}')[:120]
@@ -374,7 +374,7 @@ def write_feeds(news: list[dict]) -> None:
     rss = ET.Element('rss', {'version': '2.0', 'xmlns:media': 'http://search.yahoo.com/mrss/'})
     channel = ET.SubElement(rss, 'channel')
     ET.SubElement(channel, 'title').text = 'Lovanet Actualités Anime.Moments.officiel'
-    ET.SubElement(channel, 'link').text = f'{PRIMARY}/actualites'
+    ET.SubElement(channel, 'link').text = f'{PRIMARY}/actus'
     ET.SubElement(channel, 'description').text = 'Actualités anime, vidéos, produits, manga et catalogue Lovanet.'
     ET.SubElement(channel, 'language').text = 'fr-fr'
     ET.SubElement(channel, 'lastBuildDate').text = RFC_NOW
@@ -390,10 +390,10 @@ def write_feeds(news: list[dict]) -> None:
 
     feed = ET.Element('feed', {'xmlns': 'http://www.w3.org/2005/Atom'})
     ET.SubElement(feed, 'title').text = 'Lovanet Actualités Anime.Moments.officiel'
-    ET.SubElement(feed, 'id').text = f'{PRIMARY}/actualites'
+    ET.SubElement(feed, 'id').text = f'{PRIMARY}/actus'
     ET.SubElement(feed, 'updated').text = ISO_NOW
     ET.SubElement(feed, 'link', {'href': f'{PRIMARY}/atom.xml', 'rel': 'self'})
-    ET.SubElement(feed, 'link', {'href': f'{PRIMARY}/actualites'})
+    ET.SubElement(feed, 'link', {'href': f'{PRIMARY}/actus'})
     for item in news[:30]:
         e = ET.SubElement(feed, 'entry')
         ET.SubElement(e, 'title').text = item['title']
@@ -482,7 +482,7 @@ def write_jsonld_static(products: list[dict], videos: list[dict], news: list[dic
                 'aggregateRating': {'@type': 'AggregateRating', 'ratingValue': '4.8', 'reviewCount': '1284'},
                 'review': {'@type': 'Review', 'name': 'Avis éditorial Lovanet', 'reviewBody': 'Plateforme anime complète réunissant vidéos, catalogue, boutique manga et actualités Anime.Moments.officiel.', 'reviewRating': {'@type': 'Rating', 'ratingValue': '5', 'bestRating': '5'}, 'author': {'@type': 'Organization', 'name': 'Lovanet'}},
             },
-            {'@type': 'WebSite', '@id': f'{PRIMARY}/#website', 'url': PRIMARY, 'name': 'Lovanet', 'potentialAction': {'@type': 'SearchAction', 'target': f'{PRIMARY}/anime-catalog?q={{search_term_string}}', 'query-input': 'required name=search_term_string'}},
+            {'@type': 'WebSite', '@id': f'{PRIMARY}/#website', 'url': PRIMARY, 'name': 'Lovanet', 'potentialAction': {'@type': 'SearchAction', 'target': f'{PRIMARY}/selection?q={{search_term_string}}', 'query-input': 'required name=search_term_string'}},
         ],
     }
     (PUBLIC / 'structured-data.json').write_text(json.dumps(org, ensure_ascii=False, indent=2), encoding='utf-8')

@@ -60,38 +60,38 @@ const LOCALE_PREFIXES = SUPPORTED_LOCALES.filter((l) => l !== DEFAULT_LOCALE);
 
 const APP_ROUTES: Array<{ path: string; element: JSX.Element }> = [
   { path: "/", element: <RootLandingPage /> },
-  { path: "/anime-moments", element: <Index /> },
-  { path: "/prime-video", element: <PrimeVideo /> },
-  { path: "/shop", element: <Shop /> },
-  { path: "/contact", element: <Contact /> },
-  { path: "/profile", element: <Profile /> },
+  { path: "/moments", element: <Index /> },
+  { path: "/cinema", element: <PrimeVideo /> },
+  { path: "/magasin", element: <Shop /> },
+  { path: "/nous-ecrire", element: <Contact /> },
+  { path: "/profil", element: <Profile /> },
   { path: "/legals", element: <Legals /> },
-  { path: "/leaderboard", element: <Podium /> },
-  { path: "/anime-countdown", element: <AnimeCountdown /> },
-  { path: "/anime-catalog", element: <AnimeCatalog /> },
-  { path: "/actualites", element: <Actualites /> },
-  { path: "/actualites/:slug", element: <Actualites /> },
-  { path: "/ai-hub", element: <AiHub /> },
-  { path: "/univers", element: <Discover /> },
+  { path: "/podium", element: <Podium /> },
+  { path: "/prochainement", element: <AnimeCountdown /> },
+  { path: "/selection", element: <AnimeCatalog /> },
+  { path: "/actus", element: <Actualites /> },
+  { path: "/actus/:slug", element: <Actualites /> },
+  { path: "/studio-ia", element: <AiHub /> },
+  { path: "/monde", element: <Discover /> },
   { path: "/hub/train-station", element: <HubTrainStationStandalone /> },
   { path: "/hub/ferry", element: <HubFerryStandalone /> },
   { path: "/login", element: <Login /> },
 ];
 
 const REDIRECTS: Array<{ from: string; to: string }> = [
-  { from: "/home", to: "/anime-moments" },
-  { from: "/accueil", to: "/anime-moments" },
-  { from: "/decouvrir", to: "/univers" },
-  { from: "/discover", to: "/univers" },
-  { from: "/prime", to: "/prime-video" },
-  { from: "/amazon-prime", to: "/prime-video" },
+  { from: "/home", to: "/moments" },
+  { from: "/accueil", to: "/moments" },
+  { from: "/decouvrir", to: "/monde" },
+  { from: "/discover", to: "/monde" },
+  { from: "/prime", to: "/cinema" },
+  { from: "/amazon-prime", to: "/cinema" },
 
-  { from: "/podium", to: "/leaderboard" },
-  { from: "/boutique", to: "/shop" },
-  { from: "/catalogue", to: "/anime-catalog" },
-  { from: "/anime", to: "/anime-catalog" },
-  { from: "/a-venir", to: "/anime-countdown" },
-  { from: "/countdown", to: "/anime-countdown" },
+  { from: "/podium", to: "/podium" },
+  { from: "/boutique", to: "/magasin" },
+  { from: "/catalogue", to: "/selection" },
+  { from: "/anime", to: "/selection" },
+  { from: "/a-venir", to: "/prochainement" },
+  { from: "/countdown", to: "/prochainement" },
   { from: "/admin", to: "/admin/sync" },
 ];
 
@@ -144,7 +144,7 @@ const AppShell = () => {
   const isHubPreviewRoute = pathname.startsWith("/hub/") || LOCALE_PREFIXES.some((lang) => pathname.startsWith(`/${lang}/hub/`));
   const rootPaths = new Set(["/", ...LOCALE_PREFIXES.map((lang) => `/${lang}`)]);
   const isRootLandingRoute = rootPaths.has(pathname);
-  const isCatalogLikeRoute = pathname.startsWith("/anime-catalog") || pathname.startsWith("/anime-countdown") || LOCALE_PREFIXES.some((lang) => pathname.startsWith(`/${lang}/anime-catalog`) || pathname.startsWith(`/${lang}/anime-countdown`));
+  const isCatalogLikeRoute = pathname.startsWith("/selection") || pathname.startsWith("/prochainement") || LOCALE_PREFIXES.some((lang) => pathname.startsWith(`/${lang}/selection`) || pathname.startsWith(`/${lang}/prochainement`));
 
   return (
     <PiPProvider>

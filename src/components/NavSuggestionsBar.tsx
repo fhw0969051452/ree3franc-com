@@ -13,33 +13,33 @@ interface TrendingTopic {
 }
 
 const trendingTopics: TrendingTopic[] = [
-  { id: "seasonal", label: "Saison 2025", emoji: "🌸", to: "/anime-catalog?season=2025", trend: "hot" },
-  { id: "upcoming", label: "Prochainement", emoji: "⏰", to: "/anime-countdown", trend: "featured" },
-  { id: "trending", label: "Tendances", emoji: "🔥", to: "/leaderboard", trend: "hot" },
-  { id: "exclusive", label: "Exclu Premium", emoji: "👑", to: "/prime-video", trend: "new" },
-  { id: "manga", label: "Nouvelles Séries", emoji: "📖", to: "/univers", trend: "new" },
+  { id: "seasonal", label: "Saison 2025", emoji: "🌸", to: "/selection?season=2025", trend: "hot" },
+  { id: "upcoming", label: "Prochainement", emoji: "⏰", to: "/prochainement", trend: "featured" },
+  { id: "trending", label: "Tendances", emoji: "🔥", to: "/podium", trend: "hot" },
+  { id: "exclusive", label: "Exclu Premium", emoji: "👑", to: "/cinema", trend: "new" },
+  { id: "manga", label: "Nouvelles Séries", emoji: "📖", to: "/monde", trend: "new" },
 ];
 
 const contextualChips: Record<string, TrendingTopic[]> = {
   default: [
-    { id: "catalog", label: "Sélection", emoji: "📺", to: "/anime-catalog", color: "from-purple-500/20 to-pink-600/20" },
-    { id: "trending", label: "Top 10", emoji: "🏆", to: "/leaderboard", color: "from-amber-500/20 to-orange-600/20" },
-    { id: "breaking", label: "Actus", emoji: "📰", to: "/actualites", color: "from-blue-500/20 to-cyan-600/20" },
+    { id: "catalog", label: "Sélection", emoji: "📺", to: "/selection", color: "from-purple-500/20 to-pink-600/20" },
+    { id: "trending", label: "Top 10", emoji: "🏆", to: "/podium", color: "from-amber-500/20 to-orange-600/20" },
+    { id: "breaking", label: "Actus", emoji: "📰", to: "/actus", color: "from-blue-500/20 to-cyan-600/20" },
   ],
-  "/anime-moments": [
-    { id: "related", label: "Sélection", emoji: "📺", to: "/anime-catalog" },
-    { id: "upcoming", label: "Prochainement", emoji: "⏰", to: "/anime-countdown" },
-    { id: "trending", label: "Tendances", emoji: "🔥", to: "/leaderboard" },
+  "/moments": [
+    { id: "related", label: "Sélection", emoji: "📺", to: "/selection" },
+    { id: "upcoming", label: "Prochainement", emoji: "⏰", to: "/prochainement" },
+    { id: "trending", label: "Tendances", emoji: "🔥", to: "/podium" },
   ],
-  "/anime-catalog": [
-    { id: "watch", label: "Regarder", emoji: "🎬", to: "/prime-video" },
-    { id: "news", label: "Actus", emoji: "📰", to: "/actualites" },
-    { id: "shop", label: "Shop", emoji: "🛍️", to: "/shop" },
+  "/selection": [
+    { id: "watch", label: "Regarder", emoji: "🎬", to: "/cinema" },
+    { id: "news", label: "Actus", emoji: "📰", to: "/actus" },
+    { id: "shop", label: "Shop", emoji: "🛍️", to: "/magasin" },
   ],
-  "/shop": [
-    { id: "inspire", label: "Inspiration", emoji: "🎨", to: "/anime-catalog" },
-    { id: "new", label: "Nouveautés", emoji: "🆕", to: "/actualites" },
-    { id: "trending", label: "Populaire", emoji: "📊", to: "/leaderboard" },
+  "/magasin": [
+    { id: "inspire", label: "Inspiration", emoji: "🎨", to: "/selection" },
+    { id: "new", label: "Nouveautés", emoji: "🆕", to: "/actus" },
+    { id: "trending", label: "Populaire", emoji: "📊", to: "/podium" },
   ],
 };
 

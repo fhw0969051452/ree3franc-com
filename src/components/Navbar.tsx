@@ -42,24 +42,24 @@ import DragScroller from "@/components/DragScroller";
 import MobileMenuMiniWindow from "@/components/MobileMenuMiniWindow";
 const navTestIds: Record<string, string> = {
   "/": "navbar-home-link",
-  "/anime-moments": "navbar-anime-moments-link",
-  "/univers": "navbar-discover-link",
-  "/shop": "navbar-shop-link",
-  "/actualites": "navbar-news-link",
+  "/moments": "navbar-anime-moments-link",
+  "/monde": "navbar-discover-link",
+  "/magasin": "navbar-shop-link",
+  "/actus": "navbar-news-link",
 };
 
 const rotatingDestinations = [
   { to: "/", label: "Accueil", icon: Home },
-  { to: "/anime-moments", label: "Moments Anime", icon: Film },
-  { to: "/prime-video", label: "Cinéma", icon: Play },
-  { to: "/anime-countdown", label: "Prochainement", icon: Play },
-  { to: "/anime-catalog", label: "Sélection", icon: Film },
-  { to: "/ai-hub", label: "Studio IA", icon: Bot },
-  { to: "/univers", label: "Monde", icon: Compass },
-  { to: "/actualites", label: "Actus", icon: Sparkles },
-  { to: "/shop", label: "Magasin", icon: ShoppingBag },
-  { to: "/contact", label: "Nous écrire", icon: Mail },
-  { to: "/leaderboard", label: "Podium", icon: Trophy },
+  { to: "/moments", label: "Moments Anime", icon: Film },
+  { to: "/cinema", label: "Cinéma", icon: Play },
+  { to: "/prochainement", label: "Prochainement", icon: Play },
+  { to: "/selection", label: "Sélection", icon: Film },
+  { to: "/studio-ia", label: "Studio IA", icon: Bot },
+  { to: "/monde", label: "Monde", icon: Compass },
+  { to: "/actus", label: "Actus", icon: Sparkles },
+  { to: "/magasin", label: "Magasin", icon: ShoppingBag },
+  { to: "/nous-ecrire", label: "Nous écrire", icon: Mail },
+  { to: "/podium", label: "Podium", icon: Trophy },
 ];
 
 const desktopSlotCount = 10;
@@ -72,18 +72,18 @@ type MegaItem = { to: string; label: string; icon: typeof Home; iconOnly?: boole
 
 const megaSections: MegaItem[] = [
   { to: "/", label: "Accueil", icon: Home },
-  { to: "/anime-moments", label: "Moments Anime", icon: Film },
-  { to: "/prime-video", label: "Cinéma", icon: Play },
-  { to: "/anime-countdown", label: "Animés prochainement", icon: Play },
-  { to: "/anime-catalog", label: "Sélection Anime", icon: Film },
-  { to: "/ai-hub", label: "AI", icon: Bot },
-  { to: "/shop", label: "Magasin", icon: ShoppingBag },
-  { to: "/univers", label: "Monde ree3franc", icon: Compass },
-  { to: "/actualites", label: "Actus", icon: Sparkles },
-  { to: "/profile", label: "Profil", icon: User },
-  { to: "/contact", label: "Nous écrire", icon: Mail },
+  { to: "/moments", label: "Moments Anime", icon: Film },
+  { to: "/cinema", label: "Cinéma", icon: Play },
+  { to: "/prochainement", label: "Animés prochainement", icon: Play },
+  { to: "/selection", label: "Sélection Anime", icon: Film },
+  { to: "/studio-ia", label: "AI", icon: Bot },
+  { to: "/magasin", label: "Magasin", icon: ShoppingBag },
+  { to: "/monde", label: "Monde ree3franc", icon: Compass },
+  { to: "/actus", label: "Actus", icon: Sparkles },
+  { to: "/profil", label: "Profil", icon: User },
+  { to: "/nous-ecrire", label: "Nous écrire", icon: Mail },
   { to: "/legals", label: "Mentions légales", icon: ScrollText },
-  { to: "/leaderboard", label: "Podium", icon: Trophy, iconOnly: true },
+  { to: "/podium", label: "Podium", icon: Trophy, iconOnly: true },
 
 ];
 
@@ -91,7 +91,7 @@ const mobileGroups = [
   {
     id: "priority",
     label: "Accès Rapide",
-    items: megaSections.filter((item) => ["/prime-video", "/anime-catalog", "/anime-countdown", "/shop", "/ai-hub"].includes(item.to)),
+    items: megaSections.filter((item) => ["/cinema", "/selection", "/prochainement", "/magasin", "/studio-ia"].includes(item.to)),
     color: "text-amber-400",
     gradient: "from-amber-500/20 to-orange-600/20",
     border: "border-amber-500/50",
@@ -99,7 +99,7 @@ const mobileGroups = [
   {
     id: "watch",
     label: "Vidéos & Plateformes",
-    items: megaSections.filter((item) => ["/prime-video", "/anime-moments"].includes(item.to)),
+    items: megaSections.filter((item) => ["/cinema", "/moments"].includes(item.to)),
     color: "text-purple-400",
     gradient: "from-purple-500/20 to-pink-600/20",
     border: "border-purple-500/30",
@@ -107,7 +107,7 @@ const mobileGroups = [
   {
     id: "explore",
     label: "Explorer & Plus",
-    items: megaSections.filter((item) => ["/", "/univers", "/actualites", "/leaderboard", "/profile", "/contact", "/legals"].includes(item.to)),
+    items: megaSections.filter((item) => ["/", "/monde", "/actus", "/podium", "/profil", "/nous-ecrire", "/legals"].includes(item.to)),
     color: "text-sky-400",
     gradient: "from-sky-500/20 to-blue-600/20",
     border: "border-sky-500/30",
@@ -119,18 +119,18 @@ const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 /** Miniature de contenu associée à chaque page (affichée à côté du bouton). */
 const ROUTE_THUMBS: Record<string, string> = {
   "/": ytThumb("bGFUthZjGd4"),
-  "/anime-moments": ytThumb("5Fr9M1GBDBo"),
-  "/prime-video": ytThumb("S0BmS2xG8tg"),
-  "/anime-countdown": ytThumb("i0Pz8tmOy8o"),
-  "/anime-catalog": ytThumb("E6X7VsKuMsM"),
-  "/ai-hub": ytThumb("5Fr9M1GBDBo"),
-  "/shop": "/products/am-004.svg",
-  "/univers": ytThumb("DtEDLCrliHs"),
-  "/actualites": ytThumb("S0BmS2xG8tg"),
-  "/profile": "/products/am-012.svg",
-  "/contact": "/products/am-020.svg",
+  "/moments": ytThumb("5Fr9M1GBDBo"),
+  "/cinema": ytThumb("S0BmS2xG8tg"),
+  "/prochainement": ytThumb("i0Pz8tmOy8o"),
+  "/selection": ytThumb("E6X7VsKuMsM"),
+  "/studio-ia": ytThumb("5Fr9M1GBDBo"),
+  "/magasin": "/products/am-004.svg",
+  "/monde": ytThumb("DtEDLCrliHs"),
+  "/actus": ytThumb("S0BmS2xG8tg"),
+  "/profil": "/products/am-012.svg",
+  "/nous-ecrire": "/products/am-020.svg",
   "/legals": "/products/am-030.svg",
-  "/leaderboard": "/products/am-008.svg",
+  "/podium": "/products/am-008.svg",
 };
 
 export const Navbar = () => {

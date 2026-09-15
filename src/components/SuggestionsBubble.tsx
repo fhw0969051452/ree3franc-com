@@ -9,14 +9,14 @@ type Suggestion = { to: string; label: string; emoji: string };
 
 const BASE: Suggestion[] = [
   { to: "/", label: "Accueil", emoji: "🏠" },
-  { to: "/anime-catalog", label: "Sélection", emoji: "📺" },
-  { to: "/prime-video", label: "Cinéma", emoji: "🎬" },
-  { to: "/anime-moments", label: "Moments Anime", emoji: "✨" },
-  { to: "/anime-countdown", label: "Prochainement", emoji: "⏰" },
-  { to: "/actualites", label: "Actus", emoji: "📰" },
-  { to: "/univers", label: "Monde", emoji: "🌍" },
-  { to: "/shop", label: "Magasin", emoji: "🛍️" },
-  { to: "/leaderboard", label: "Podium", emoji: "🏆" },
+  { to: "/selection", label: "Sélection", emoji: "📺" },
+  { to: "/cinema", label: "Cinéma", emoji: "🎬" },
+  { to: "/moments", label: "Moments Anime", emoji: "✨" },
+  { to: "/prochainement", label: "Prochainement", emoji: "⏰" },
+  { to: "/actus", label: "Actus", emoji: "📰" },
+  { to: "/monde", label: "Monde", emoji: "🌍" },
+  { to: "/magasin", label: "Magasin", emoji: "🛍️" },
+  { to: "/podium", label: "Podium", emoji: "🏆" },
 ];
 
 export function SuggestionsBubble() {

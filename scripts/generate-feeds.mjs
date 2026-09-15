@@ -51,7 +51,7 @@ function writeNewsSitemap(articles) {
   const body = (recent.length ? recent : articles.slice(0, 50))
     .map(
       (a) => `  <url>
-    <loc>${SITE}/actualites/${esc(a.slug)}</loc>
+    <loc>${SITE}/actus/${esc(a.slug)}</loc>
     <news:news>
       <news:publication>
         <news:name>ree3franc</news:name>
@@ -79,7 +79,7 @@ function writeRssAtom(articles) {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>ree3franc — Actus anime, manga, cinéma et gaming</title>
-    <link>${SITE}/actualites</link>
+    <link>${SITE}/actus</link>
     <description>Toute la culture anime et manga sur ree3franc : cinéma, prochaines sorties, sélections et gaming.</description>
     <language>fr</language>
     <lastBuildDate>${build}</lastBuildDate>
@@ -88,8 +88,8 @@ ${items
   .map(
     (a) => `    <item>
       <title>${esc(a.title)}</title>
-      <link>${SITE}/actualites/${esc(a.slug)}</link>
-      <guid isPermaLink="true">${SITE}/actualites/${esc(a.slug)}</guid>
+      <link>${SITE}/actus/${esc(a.slug)}</link>
+      <guid isPermaLink="true">${SITE}/actus/${esc(a.slug)}</guid>
       <description>${esc(a.summary).slice(0, 500)}</description>
       <pubDate>${new Date(a.date).toUTCString()}</pubDate>${a.image ? `\n      <enclosure url="${esc(a.image)}" type="image/jpeg" />\n      <media:content url="${esc(a.image)}" medium="image" />` : ""}
     </item>`,
@@ -101,18 +101,18 @@ ${items
   const atom = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>ree3franc — Actus anime, manga, cinéma et gaming</title>
-  <id>${SITE}/actualites</id>
+  <id>${SITE}/actus</id>
   <updated>${new Date().toISOString()}</updated>
   <link href="${SITE}/atom.xml" rel="self" />
-  <link href="${SITE}/actualites" />
+  <link href="${SITE}/actus" />
 ${items
   .map(
     (a) => `  <entry>
     <title>${esc(a.title)}</title>
-    <id>${SITE}/actualites/${esc(a.slug)}</id>
+    <id>${SITE}/actus/${esc(a.slug)}</id>
     <updated>${a.date}</updated>
     <published>${a.date}</published>
-    <link href="${SITE}/actualites/${esc(a.slug)}" />
+    <link href="${SITE}/actus/${esc(a.slug)}" />
     <summary>${esc(a.summary).slice(0, 500)}</summary>
   </entry>`,
   )
@@ -125,7 +125,7 @@ ${items
 
 const PAGE_IMAGES = [
   { page: "/", files: ["/favicon.png", "/icons/favicon-512.png"], caption: "ree3franc — anime, manga, cinéma et gaming" },
-  { page: "/ai-hub", files: ["/images/aihub-player-bg.jpg", "/images/aihub-player-bottom.png"], caption: "Studio IA et Game Station ree3franc" },
+  { page: "/studio-ia", files: ["/images/aihub-player-bg.jpg", "/images/aihub-player-bottom.png"], caption: "Studio IA et Game Station ree3franc" },
 ];
 
 function writeImageSitemap(articles) {
@@ -145,13 +145,13 @@ function writeImageSitemap(articles) {
       title: "ree3franc — anime, manga, cinéma et gaming",
     })),
   });
-  rubricImages(entries, RUBRIC_DATA.catalog, "/anime-catalog", 300);
-  rubricImages(entries, RUBRIC_DATA.prime, "/prime-video", 300);
-  rubricImages(entries, RUBRIC_DATA.catalog.slice(0, 120), "/anime-moments", 120);
-  rubricImages(entries, RUBRIC_DATA.prime.slice(0, 120), "/anime-countdown", 120);
+  rubricImages(entries, RUBRIC_DATA.catalog, "/selection", 300);
+  rubricImages(entries, RUBRIC_DATA.prime, "/cinema", 300);
+  rubricImages(entries, RUBRIC_DATA.catalog.slice(0, 120), "/moments", 120);
+  rubricImages(entries, RUBRIC_DATA.prime.slice(0, 120), "/prochainement", 120);
   for (const a of articles.filter((a) => a.image).slice(0, 500)) {
     entries.push({
-      loc: `${SITE}/actualites/${a.slug}`,
+      loc: `${SITE}/actus/${a.slug}`,
       images: [{ loc: a.image, title: a.title }],
     });
   }
@@ -237,14 +237,14 @@ const catItems = RUBRIC_DATA.catalog.slice(0, 200).map((c) => ({
   id: `cat-${c.id}`,
   title: c.title,
   summary: (c.summary || "").slice(0, 400),
-  link: `${SITE}/anime-catalog?id=${c.id}`,
+  link: `${SITE}/selection?id=${c.id}`,
   image: c.cover || c.banner,
 }));
 const primeItems = RUBRIC_DATA.prime.slice(0, 200).map((c) => ({
   id: `prime-${c.id}`,
   title: c.title,
   summary: (c.summary || `${c.title} — ${c.year ?? ""}`).toString().slice(0, 400),
-  link: `${SITE}/prime-video?id=${c.id}`,
+  link: `${SITE}/cinema?id=${c.id}`,
   image: c.banner || c.cover,
 }));
 const soonItems = RUBRIC_DATA.prime
@@ -254,13 +254,13 @@ const soonItems = RUBRIC_DATA.prime
     id: `soon-${c.id}`,
     title: c.title,
     summary: `Sortie ${c.year ?? ""} — ${c.title}`,
-    link: `${SITE}/anime-countdown?id=${c.id}`,
+    link: `${SITE}/prochainement?id=${c.id}`,
     image: c.cover || c.banner,
   }));
 
-rubricRss("rss-selection.xml", "Sélection anime ree3franc", "/anime-catalog", catItems);
-rubricRss("rss-cinema.xml", "Cinéma anime ree3franc", "/prime-video", primeItems);
-rubricRss("rss-prochainement.xml", "Prochaines sorties anime ree3franc", "/anime-countdown", soonItems);
+rubricRss("rss-selection.xml", "Sélection anime ree3franc", "/selection", catItems);
+rubricRss("rss-cinema.xml", "Cinéma anime ree3franc", "/cinema", primeItems);
+rubricRss("rss-prochainement.xml", "Prochaines sorties anime ree3franc", "/prochainement", soonItems);
 
 writeImageSitemap(articles);
 console.log(`[feeds] ${articles.length} articles — news/rss/atom/images générés`);

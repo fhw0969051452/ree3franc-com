@@ -7,9 +7,9 @@ Disallow: /*?category=
 
 # Block non-content pages from index
 Disallow: /login
-Disallow: /profile
+Disallow: /profil
 Disallow: /*/login
-Disallow: /*/profile
+Disallow: /*/profil
 
 User-agent: Googlebot
 Allow: /

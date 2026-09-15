@@ -18,16 +18,16 @@ const SITEMAPS = [
 ];
 const KEY_PATHS = [
   "/",
-  "/anime-moments",
-  "/prime-video",
-  "/anime-countdown",
-  "/anime-catalog",
-  "/ai-hub",
-  "/univers",
-  "/actualites",
-  "/shop",
-  "/contact",
-  "/leaderboard",
+  "/moments",
+  "/cinema",
+  "/prochainement",
+  "/selection",
+  "/studio-ia",
+  "/monde",
+  "/actus",
+  "/magasin",
+  "/nous-ecrire",
+  "/podium",
 ];
 
 async function indexNow() {

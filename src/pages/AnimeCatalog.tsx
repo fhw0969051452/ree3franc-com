@@ -1046,7 +1046,7 @@ export default function AnimeCatalog() {
     }
   }, [activePlayerId, allMedia, favoriteIds, selectedSeoMedia]);
 
-  // Deep link from the portal trailer strip: /anime-catalog?anime=..&trailer=..&autoplay=1
+  // Deep link from the portal trailer strip: /selection?anime=..&trailer=..&autoplay=1
   useEffect(() => {
     if (!wantsAutoplay) return;
     setSoundUnlocked(true);
@@ -1132,7 +1132,7 @@ export default function AnimeCatalog() {
   const seoDescription = selectedSeoMedia
     ? mediaDescription(selectedSeoMedia)
     : "Parcourez la Sélection ree3franc : fiches, bandes-annonces et recherche de séries et films anime à découvrir.";
-  const seoCanonical = selectedSeoMedia ? `${PRIMARY_SITE}/anime-catalog?anime=${selectedSeoMedia.id}` : `${PRIMARY_SITE}/anime-catalog`;
+  const seoCanonical = selectedSeoMedia ? `${PRIMARY_SITE}/selection?anime=${selectedSeoMedia.id}` : `${PRIMARY_SITE}/selection`;
 
   return (
     <>
