@@ -254,9 +254,7 @@ async function translateText(text: string, targetLanguage: string): Promise<stri
 }
 
 function formatArticleReadStatus(item?: NewsItem) {
-  const sourceLabel = item?.source_group || item?.source_name || "Source premium";
-  const published = formatDate(item?.published_at);
-  return `${sourceLabel} · ${published}`;
+  return formatDate(item?.published_at);
 }
 
 function AutoArticleViewer({ items }: { items: NewsItem[] }) {
