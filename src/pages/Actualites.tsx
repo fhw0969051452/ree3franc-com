@@ -1296,6 +1296,9 @@ function Actualites() {
                     <SelectItem value="recent">Plus récent</SelectItem>
                   </SelectContent>
                 </Select>
+                <Button asChild variant="outline" className="theme-action-button h-12 rounded-2xl text-white" data-testid="actualites-archives-link">
+                  <Link to="/actus/archives"><Archive className="h-4 w-4" /> Archives</Link>
+                </Button>
                 <Button type="button" variant="outline" className="theme-action-button h-12 rounded-2xl text-white" onClick={() => { setSearch(""); setCategory("all"); setSource("all"); setSort("trending"); }} data-testid="actualites-reset-filters-button">
                   <TimerReset className="h-4 w-4" /> Reset
                 </Button>
