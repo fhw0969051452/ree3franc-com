@@ -851,6 +851,19 @@ function Actualites() {
     return out;
   }, [listing?.items]);
   const bentoItems = useMemo(() => uniqueListingItems.slice(0, 4), [uniqueListingItems]);
+  // Archives locales : tout article affiché est conservé sur l'appareil.
+  useEffect(() => {
+    const items: ArchivedNews[] = [
+      ...(home?.hero || []),
+      ...(home?.featured || []),
+      ...(home?.latest || []),
+      ...uniqueListingItems,
+    ];
+    if (items.length) void archiveNewsItems(items);
+  }, [home, uniqueListingItems]);
+  useEffect(() => {
+    if (detail?.item) void archiveNewsItems([detail.item as ArchivedNews]);
+  }, [detail?.item]);
   const gridItems = useMemo(() => uniqueListingItems.slice(4), [uniqueListingItems]);
   const totalPages = listing ? Math.max(1, Math.ceil((listing.total || 0) / PAGE_SIZE)) : 1;
   const sourceOptions = useMemo(
