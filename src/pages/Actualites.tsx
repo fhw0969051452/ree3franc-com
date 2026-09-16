@@ -36,6 +36,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/sonner";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { getSiteOrigin } from "@/lib/siteOrigin";
+import { archiveNewsItems, clearNewsArchive, readNewsArchive, type ArchivedNews } from "@/lib/newsArchive";
 
 import { API_BASE as API } from "@/lib/apiBase";
 const PRIMARY_SITE = getSiteOrigin();
