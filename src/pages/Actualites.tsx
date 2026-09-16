@@ -663,8 +663,15 @@ function Actualites() {
   }, [category, source, sort]);
 
   useEffect(() => {
+    // Sous-page archives : lecture 100% locale, aucun appel réseau.
+    if (slug === "archives") {
+      setLoading(false);
+      setDetail(null);
+      return;
+    }
     const controller = new AbortController();
     let timeoutId: number | undefined;
+
 
     const run = async () => {
       setLoading(true);
