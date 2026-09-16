@@ -6,6 +6,7 @@ import { useGamification } from "@/contexts/GamificationContext";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { usePiP } from "@/contexts/PiPContext";
 import {
+  Archive,
   ArrowRight,
   BadgeCheck,
   CalendarDays,
