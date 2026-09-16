@@ -1,7 +1,7 @@
 // Archives locales des articles Actus (IndexedDB).
 // Chaque article affiché est conservé sur l'appareil — texte ET images —
 // pour pouvoir être reconsulté hors ligne depuis /actus/archives.
-import { idbGet, idbSet } from "./animeCache";
+import { idbDeleteByPrefix, idbGet, idbSet } from "./animeCache";
 
 const KEY = "news.archive";
 const IMG_PREFIX = "news.img:";
@@ -127,6 +127,7 @@ export async function archiveNewsItems(items: ArchivedNews[]): Promise<ArchivedN
 
 export async function clearNewsArchive(): Promise<void> {
   await idbSet(KEY, []);
+  await idbDeleteByPrefix(IMG_PREFIX);
   objectUrlCache.forEach((url) => URL.revokeObjectURL(url));
   objectUrlCache.clear();
 }
