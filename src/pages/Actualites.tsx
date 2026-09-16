@@ -880,6 +880,10 @@ function Actualites() {
     ? collectionJsonLd([...(home?.featured || []), ...(listing?.items || [])])
     : null;
 
+  if (slug === "archives") {
+    return <NewsArchiveSubPage />;
+  }
+
   if (loading) {
     return (
       <PageShell className="actualites-monochrome">
