@@ -115,10 +115,10 @@ export async function archiveNewsItems(items: ArchivedNews[]): Promise<ArchivedN
 
   // Copie des images en tâche de fond, séquentiellement pour ménager le réseau.
   void (async () => {
-    for (const item of incoming) {
-      for (const url of imageUrlsOf(item)) {
-        await cacheImage(url);
-      }
+    const urls = Array.from(new Set(incoming.flatMap(imageUrlsOf)));
+    const CONCURRENCY = 6;
+    for (let i = 0; i < urls.length; i += CONCURRENCY) {
+      await Promise.all(urls.slice(i, i + CONCURRENCY).map((url) => cacheImage(url)));
     }
   })();
 
