@@ -46,6 +46,28 @@ export async function idbSet<T>(key: string, value: T): Promise<void> {
   }
 }
 
+/** Supprime toutes les entrées dont la clé commence par le préfixe donné. */
+export async function idbDeleteByPrefix(prefix: string): Promise<void> {
+  if (typeof indexedDB === "undefined") return;
+  try {
+    const db = await openDb();
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      const store = tx.objectStore(STORE);
+      const req = store.getAllKeys();
+      req.onsuccess = () => {
+        (req.result as IDBValidKey[])
+          .filter((key) => typeof key === "string" && key.startsWith(prefix))
+          .forEach((key) => store.delete(key));
+      };
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch {
+    /* ignore */
+  }
+}
+
 /**
  * Normalize a title for cross-source deduplication:
  * lowercase, strip punctuation/whitespace, remove common season suffixes.
