@@ -6,6 +6,7 @@ import { useGamification } from "@/contexts/GamificationContext";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { usePiP } from "@/contexts/PiPContext";
 import {
+  Archive,
   ArrowRight,
   BadgeCheck,
   CalendarDays,
@@ -35,6 +36,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/sonner";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { getSiteOrigin } from "@/lib/siteOrigin";
+import { archiveNewsItems, clearNewsArchive, readNewsArchive, type ArchivedNews } from "@/lib/newsArchive";
 
 import { API_BASE as API } from "@/lib/apiBase";
 const PRIMARY_SITE = getSiteOrigin();
@@ -613,6 +615,95 @@ function LoadingSkeleton() {
   );
 }
 
+/** Sous-page défilante des archives locales d'articles. */
+function NewsArchiveSubPage() {
+  const [items, setItems] = useState<ArchivedNews[] | null>(null);
+  const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    void readNewsArchive().then(setItems);
+  }, []);
+
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    const list = items || [];
+    if (!needle) return list;
+    return list.filter((item) =>
+      `${item.title || ""} ${item.description || item.excerpt || ""} ${item.source_name || ""}`
+        .toLowerCase()
+        .includes(needle),
+    );
+  }, [items, query]);
+
+  const handleClear = async () => {
+    await clearNewsArchive();
+    setItems([]);
+    toast.success("Archives locales vidées");
+  };
+
+  return (
+    <PageShell className="actualites-monochrome">
+      <Helmet>
+        <title>Archives des actus | ree3franc</title>
+        <meta name="description" content="Retrouvez et relisez manuellement les articles déjà consultés, conservés sur votre appareil." />
+        <meta name="robots" content="noindex,follow" />
+      </Helmet>
+
+      <section className="container mx-auto w-full max-w-none space-y-6 px-4 py-10 lg:px-8" data-testid="actualites-archives-page">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Button asChild variant="glass" className="rounded-full text-white" data-testid="actualites-archives-back">
+            <Link to="/actus">Retour aux actus</Link>
+          </Button>
+          <Button type="button" variant="outline" className="rounded-full text-white" onClick={handleClear} data-testid="actualites-archives-clear">
+            <TimerReset className="h-4 w-4" /> Vider les archives
+          </Button>
+        </div>
+
+        <Card className="theme-panel-surface rounded-[1.9rem] border border-[var(--theme-border-soft)] bg-transparent text-white">
+          <CardContent className="space-y-5 p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h1 className="font-display text-3xl font-black">Archives des articles</h1>
+              <Badge variant="outline" className="rounded-full border-[var(--theme-border-soft)] bg-[rgba(255,255,255,0.04)] px-4 py-2 text-white/72">
+                {(items || []).length} articles conservés
+              </Badge>
+            </div>
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/44" />
+              <Input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Rechercher dans les archives..."
+                className="theme-search-input h-12 rounded-2xl pl-10 text-white placeholder:text-white/40"
+                data-testid="actualites-archives-search"
+              />
+            </div>
+
+            {items === null ? (
+              <p className="py-10 text-center text-white/60">Chargement des archives...</p>
+            ) : filtered.length === 0 ? (
+              <p className="py-10 text-center text-white/60" data-testid="actualites-archives-empty">
+                Aucun article archivé pour le moment. Parcourez les actus, ils seront conservés ici automatiquement.
+              </p>
+            ) : (
+              <ScrollArea className="h-[70vh] pr-3" data-testid="actualites-archives-scroll">
+                <div className="columns-1 gap-5 space-y-5 md:columns-2 md:gap-6 md:space-y-6 xl:columns-3">
+                  {filtered.map((item, index) => (
+                    <NewsCard
+                      key={`${item.slug || item.title}-${index}`}
+                      item={item as NewsItem}
+                      testId={`actualites-archive-card-${item.slug || index}`}
+                    />
+                  ))}
+                </div>
+              </ScrollArea>
+            )}
+          </CardContent>
+        </Card>
+      </section>
+    </PageShell>
+  );
+}
+
 export default function ActualitesPage() {
   return (
     <NewsTranslationProvider>
@@ -661,8 +752,15 @@ function Actualites() {
   }, [category, source, sort]);
 
   useEffect(() => {
+    // Sous-page archives : lecture 100% locale, aucun appel réseau.
+    if (slug === "archives") {
+      setLoading(false);
+      setDetail(null);
+      return;
+    }
     const controller = new AbortController();
     let timeoutId: number | undefined;
+
 
     const run = async () => {
       setLoading(true);
@@ -842,6 +940,19 @@ function Actualites() {
     return out;
   }, [listing?.items]);
   const bentoItems = useMemo(() => uniqueListingItems.slice(0, 4), [uniqueListingItems]);
+  // Archives locales : tout article affiché est conservé sur l'appareil.
+  useEffect(() => {
+    const items: ArchivedNews[] = [
+      ...(home?.hero || []),
+      ...(home?.featured || []),
+      ...(home?.latest || []),
+      ...uniqueListingItems,
+    ];
+    if (items.length) void archiveNewsItems(items);
+  }, [home, uniqueListingItems]);
+  useEffect(() => {
+    if (detail?.item) void archiveNewsItems([detail.item as ArchivedNews]);
+  }, [detail?.item]);
   const gridItems = useMemo(() => uniqueListingItems.slice(4), [uniqueListingItems]);
   const totalPages = listing ? Math.max(1, Math.ceil((listing.total || 0) / PAGE_SIZE)) : 1;
   const sourceOptions = useMemo(
@@ -857,6 +968,10 @@ function Actualites() {
   const collectionLd = !detail?.item && (home?.featured?.length || listing?.items?.length)
     ? collectionJsonLd([...(home?.featured || []), ...(listing?.items || [])])
     : null;
+
+  if (slug === "archives") {
+    return <NewsArchiveSubPage />;
+  }
 
   if (loading) {
     return (
@@ -1181,6 +1296,9 @@ function Actualites() {
                     <SelectItem value="recent">Plus récent</SelectItem>
                   </SelectContent>
                 </Select>
+                <Button asChild variant="outline" className="theme-action-button h-12 rounded-2xl text-white" data-testid="actualites-archives-link">
+                  <Link to="/actus/archives"><Archive className="h-4 w-4" /> Archives</Link>
+                </Button>
                 <Button type="button" variant="outline" className="theme-action-button h-12 rounded-2xl text-white" onClick={() => { setSearch(""); setCategory("all"); setSource("all"); setSort("trending"); }} data-testid="actualites-reset-filters-button">
                   <TimerReset className="h-4 w-4" /> Reset
                 </Button>
