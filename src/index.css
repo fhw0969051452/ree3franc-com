@@ -291,13 +291,26 @@ body[data-hide-decors] [data-animated-bg] {
 
 .shop-rgb-text,
 .shop-rgb-button {
-  background-image: linear-gradient(110deg, var(--nav-theme-accent), var(--nav-theme-accent-2), var(--nav-theme-accent-3), var(--nav-theme-accent));
+  background-image: linear-gradient(
+    110deg,
+    #00f0ff 0%,
+    #7dff9a 22%,
+    #ffe94a 44%,
+    #ff7ac6 66%,
+    #a06bff 88%,
+    #00f0ff 100%
+  );
   background-size: 300% 300%;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  text-shadow:
+    0 1px 0 hsl(0 0% 100% / 0.06),
+    0 2px 0 hsl(0 0% 0% / 0.4),
+    0 4px 12px hsl(180 100% 60% / 0.35);
   animation: neon-rainbow-shift 12s ease-in-out infinite;
+  will-change: background-position;
 }
 
 .shop-rgb-button,
