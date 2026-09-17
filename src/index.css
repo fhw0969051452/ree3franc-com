@@ -280,6 +280,62 @@ body[data-hide-decors] [data-animated-bg] {
   .audio-play { transition: none; }
 }
 
+/* Magasin : commandes transparentes avec la signature RGB du menu. */
+.shop-rgb-text,
+.shop-rgb-button {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+.shop-rgb-text,
+.shop-rgb-button {
+  background-image: linear-gradient(110deg, var(--nav-theme-accent), var(--nav-theme-accent-2), var(--nav-theme-accent-3), var(--nav-theme-accent));
+  background-size: 300% 300%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: neon-rainbow-shift 12s ease-in-out infinite;
+}
+
+.shop-rgb-button,
+.shop-rgb-search {
+  border-color: color-mix(in srgb, var(--nav-theme-accent) 58%, transparent) !important;
+  background-color: transparent !important;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--nav-theme-accent-2) 22%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.shop-rgb-button:is(:hover, :focus-visible, .is-active),
+.shop-rgb-search:focus-visible {
+  border-color: color-mix(in srgb, var(--nav-theme-accent-2) 78%, transparent) !important;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--nav-theme-accent) 36%, transparent);
+}
+
+.shop-rgb-button svg,
+.shop-rgb-zone svg {
+  color: var(--nav-theme-accent-2);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--nav-theme-accent-2) 70%, transparent));
+}
+
+.shop-rgb-search {
+  color: var(--nav-theme-accent-2) !important;
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+.shop-rgb-search::placeholder {
+  color: color-mix(in srgb, var(--nav-theme-accent-2) 72%, transparent);
+  opacity: 1;
+}
+
+.shop-rgb-button option {
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  -webkit-text-fill-color: currentColor;
+}
+
 @layer utilities {
   /* Unified RGB neon signature used as the source of truth for menu-themed
      text, icons, borders and buttons. Transparent / glass backgrounds stay light. */
