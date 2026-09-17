@@ -18,6 +18,7 @@ import {
   PanelTop,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
 import { motion } from "framer-motion";
@@ -122,10 +123,83 @@ export const Navbar = () => {
     }
   }, [scheduleNavCollapse]);
 
-  const cycleNavPosition = useCallback(() => {
-    setNavPosition((position) => getNextNavPosition(position));
-    revealNav();
-  }, [revealNav]);
+  const [positionMenuOpen, setPositionMenuOpen] = useState(false);
+  const positionToggleRef = useRef<HTMLButtonElement | null>(null);
+  const positionMenuRef = useRef<HTMLDivElement | null>(null);
+  const [positionMenuStyle, setPositionMenuStyle] = useState<{ top: number; left: number } | null>(null);
+
+  const navShellRef = useRef<HTMLDivElement | null>(null);
+
+  const selectNavPosition = useCallback(
+    (position: NavPosition) => {
+      setNavPosition(position);
+      setPositionMenuOpen(false);
+      revealNav();
+    },
+    [revealNav],
+  );
+
+  // Le conteneur garde un défilement horizontal hérité du mode haut :
+  // en rail gauche/droite on le force à zéro et on l'annule en continu.
+  useEffect(() => {
+    const el = navShellRef.current;
+    if (!el) return;
+    if (navPosition !== "top") {
+      el.scrollLeft = 0;
+      el.scrollTop = 0;
+      const onScroll = () => {
+        if (el.scrollLeft !== 0) el.scrollLeft = 0;
+      };
+      el.addEventListener("scroll", onScroll, { passive: true });
+      return () => el.removeEventListener("scroll", onScroll);
+    }
+  }, [navPosition]);
+
+  const updatePositionMenuStyle = useCallback(() => {
+    const rect = positionToggleRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const menuWidth = 190;
+    const menuHeight = 176;
+    if (navPosition === "top") {
+      setPositionMenuStyle({
+        top: Math.min(rect.bottom + 8, window.innerHeight - menuHeight - 8),
+        left: Math.max(8, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - 8)),
+      });
+    } else if (navPosition === "right") {
+      setPositionMenuStyle({
+        top: Math.max(8, Math.min(rect.top, window.innerHeight - menuHeight - 8)),
+        left: Math.max(8, rect.left - menuWidth - 8),
+      });
+    } else {
+      setPositionMenuStyle({
+        top: Math.max(8, Math.min(rect.top, window.innerHeight - menuHeight - 8)),
+        left: Math.min(rect.right + 8, window.innerWidth - menuWidth - 8),
+      });
+    }
+  }, [navPosition]);
+
+  useEffect(() => {
+    if (!positionMenuOpen) return;
+    updatePositionMenuStyle();
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (positionToggleRef.current?.contains(target)) return;
+      if (positionMenuRef.current?.contains(target)) return;
+      setPositionMenuOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPositionMenuOpen(false);
+    };
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", updatePositionMenuStyle);
+    return () => {
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", updatePositionMenuStyle);
+    };
+  }, [positionMenuOpen, updatePositionMenuStyle]);
 
   useEffect(() => {
     const onToggle = () => setFloatingMenuOpen((v) => !v);
@@ -233,7 +307,7 @@ export const Navbar = () => {
       >
         <div className="mx-auto w-full max-w-[95vw] sm:max-w-[98vw] lg:max-w-[1600px] xl:max-w-[1800px] 2xl:max-w-[1920px]">
           <div className="relative">
-            <div className="nav-theme-shell nav-bar-shell flex min-h-[56px] items-center gap-2 rounded-[1.35rem] px-3 py-2 sm:min-h-[64px] sm:px-4 lg:px-5 xl:px-6">
+            <div ref={navShellRef} className="nav-theme-shell nav-bar-shell flex min-h-[56px] items-center gap-2 rounded-[1.35rem] px-3 py-2 sm:min-h-[64px] sm:px-4 lg:px-5 xl:px-6">
 
               <span className="nav-cloud nav-cloud-1" aria-hidden="true" />
               <span className="nav-cloud nav-cloud-2" aria-hidden="true" />
@@ -302,13 +376,20 @@ export const Navbar = () => {
               </div>
               <button
                 type="button"
-                onClick={cycleNavPosition}
-                className="nav-theme-chip nav-position-toggle inline-flex h-11 w-11 items-center justify-center rounded-full"
+                ref={positionToggleRef}
+                onClick={() => {
+                  setPositionMenuOpen((open) => !open);
+                  revealNav();
+                }}
+                className="nav-theme-chip nav-position-toggle inline-flex h-11 items-center justify-center gap-1 rounded-full px-2"
                 aria-label={nextNavPositionLabel}
+                aria-haspopup="menu"
+                aria-expanded={positionMenuOpen}
                 title={nextNavPositionLabel}
                 data-testid="nav-position-toggle"
               >
                 <PositionIcon className="h-4 w-4" />
+                <ChevronDown className={cn("h-3 w-3 transition-transform duration-200", positionMenuOpen && "rotate-180")} />
               </button>
               <button
                 type="button"
@@ -333,6 +414,43 @@ export const Navbar = () => {
 
       {/* Floating menu suggestions overlay */}
       <MobileNavFloater isOpen={floatingMenuOpen} onToggle={() => setFloatingMenuOpen(!floatingMenuOpen)} />
+
+      {/* Menu de placement de la barre : haut / gauche / droite */}
+      {positionMenuOpen &&
+        positionMenuStyle &&
+        createPortal(
+          <div
+            ref={positionMenuRef}
+            className="nav-position-menu"
+            role="menu"
+            aria-label="Position du menu"
+            style={{ top: positionMenuStyle.top, left: positionMenuStyle.left }}
+            data-testid="nav-position-menu"
+          >
+            {(["top", "left", "right"] as NavPosition[]).map((position) => {
+              const Icon = position === "top" ? PanelTop : position === "left" ? PanelLeft : PanelRight;
+              const label =
+                position === "top" ? "Menu en haut" : position === "left" ? "Menu à gauche" : "Menu à droite";
+              const active = position === navPosition;
+              return (
+                <button
+                  key={position}
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={active}
+                  onClick={() => selectNavPosition(position)}
+                  className={cn("nav-position-menu-item", active && "nav-position-menu-item-active")}
+                  data-testid={`nav-position-option-${position}`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span>{label}</span>
+                  {active && <span className="nav-position-menu-dot" aria-hidden="true" />}
+                </button>
+              );
+            })}
+          </div>,
+          document.body,
+        )}
     </>
   );
 };

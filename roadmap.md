@@ -14,4 +14,6 @@
 - [x] Optimiser le rendu mobile sans débordement.
 - [x] Vérifier que chaque rubrique du menu ouvre sa bonne page.
 - [x] Ajouter un relais pour sauvegarder les images d’articles manquantes dans les archives.
+- [x] Remplacer le bouton de position du menu par une icône à chevron ouvrant un choix haut / gauche / droite.
+- [x] Corriger le rail gauche vide (défilement horizontal hérité) et vérifier les trois positions.
 - [x] Vérifier que les archives ne dépendent plus des images externes quand elles sont téléchargeables.
