@@ -11,18 +11,16 @@ import { Product360Viewer } from "@/components/Product360Viewer";
 import { ProductArtwork } from "@/components/ProductArtwork";
 import { SHOP_CATEGORIES, type ShopProduct, type ShopCategory, categoryLabel } from "@/data/shopProducts";
 import { ALL_PRODUCTS, loadManualProducts, loadHiddenIds, saveHiddenIds } from "@/data/generatedProducts";
-import { DropshipAdminPanel } from "@/components/DropshipAdminPanel";
 import { ShopHeroBanner } from "@/components/ShopHeroBanner";
 import { useCart } from "@/context/CartContext";
 import { useIsAdmin } from "@/hooks/use-is-admin";
-import { Search, Star, Flame, ShoppingCart, ChevronLeft, ChevronRight, Sparkles, Zap, EyeOff, ExternalLink, Play, Heart, LayoutGrid, Package, Gamepad2 } from "lucide-react";
+import { Search, Star, ShoppingCart, Sparkles, EyeOff, ExternalLink, Heart, Package, Gamepad2 } from "lucide-react";
 import { videos as VIDEO_LIST } from "@/data/videos";
 import { wishlistApi, recentApi } from "@/components/shop/WidgetDock";
 
 import { useGamification } from "@/contexts/GamificationContext";
 import { CyberRadarTracker } from "@/components/shop/CyberRadarTracker";
 import { getSiteOrigin } from "@/lib/siteOrigin";
-const PAGE_SIZE = 40;
 const DEFAULT_SHOP_ORIGIN = getSiteOrigin();
 const HIDDEN_SHOP_CATEGORIES = new Set<ShopCategory>(["poster", "apparel", "lovacoins"]);
 const SOURCE_LABEL: Record<ShopProduct["source"], string> = {
@@ -31,81 +29,15 @@ const SOURCE_LABEL: Record<ShopProduct["source"], string> = {
   both: "YouTube + TikTok",
 };
 
-const MarqueeRail = ({
-  title,
-  icon,
-  items,
-  onOpen,
-  duration = 60,
-}: {
-  title: string;
-  icon: React.ReactNode;
-  items: ShopProduct[];
-  onOpen: (p: ShopProduct) => void;
-  duration?: number;
-}) => {
-  const loop = [...items, ...items];
-  return (
-    <section className="container mx-auto px-3 sm:px-4 lg:px-8 py-3 sm:py-4">
-      <header className="flex items-center gap-2 mb-2 sm:mb-3">
-        {icon}
-        <h2 className="font-display font-bold text-base sm:text-xl">{title}</h2>
-        <span className="ml-auto text-[10px] sm:text-xs text-muted-foreground hidden xs:inline">Défile auto →</span>
-      </header>
-      <div className="marquee-viewport overflow-hidden [perspective:1200px]">
-        <div className="marquee-track gap-2 sm:gap-3" style={{ ["--marquee-duration" as string]: `${duration}s` }}>
-          {loop.map((p, i) => (
-            <button
-              key={`${p.id}-${i}`}
-              onClick={() => onOpen(p)}
-              className="shrink-0 w-36 sm:w-44 lg:w-48 rounded-2xl border border-border/60 bg-card overflow-hidden text-left hover:border-primary/60 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_hsl(var(--neon-magenta)/0.7)] hover:[transform:translateY(-4px)_rotateX(4deg)_rotateY(-4deg)] transition-all duration-300"
-            >
-              <div className="relative aspect-square">
-                <ProductArtwork seed={p.id} category={p.category} label={p.name} />
-                {p.compareAt && p.compareAt > p.price && (
-                  <span className="absolute top-2 right-2 text-[10px] px-2 py-0.5 rounded-full bg-primary text-primary-foreground font-bold">
-                    -{Math.round((1 - p.price / p.compareAt) * 100)}%
-                  </span>
-                )}
-                {p.video && (
-                  <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-background/80 backdrop-blur">
-                    <Play className="w-3 h-3" /> Vidéo
-                  </span>
-                )}
-              </div>
-              <div className="p-2 sm:p-2.5">
-                <p className="text-[10px] sm:text-[11px] font-medium line-clamp-2 min-h-[2rem] sm:min-h-[2.2rem]">{p.name}</p>
-                <div className="mt-1 flex items-baseline gap-2">
-                  <p className="font-display font-bold text-primary text-sm">{p.price} {p.currency === 'LC' ? 'LC' : '€'}</p>
-                  {p.compareAt && p.compareAt > p.price && (
-                    <span className="text-[10px] text-muted-foreground line-through">{p.compareAt} {p.currency === 'LC' ? 'LC' : '€'}</span>
-                  )}
-                </div>
-                {p.rating != null && (
-                  <div className="flex items-center gap-1 mt-0.5 text-[10px] text-muted-foreground">
-                    <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                    <span>{p.rating} · {(p.sold ?? 0).toLocaleString()} vendus</span>
-                  </div>
-                )}
-              </div>
-            </button>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
 const Shop = () => {
   const { incrementEpic } = useGamification();
   const isAdmin = useIsAdmin();
   const { add, setOpen: openCart, count } = useCart();
-  const [manual, setManual] = useState<ShopProduct[]>(() => loadManualProducts());
+  const [manual] = useState<ShopProduct[]>(() => loadManualProducts());
   const [hidden, setHidden] = useState<string[]>(() => loadHiddenIds());
   const [filter, setFilter] = useState<ShopCategory | "all">("all");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<"pop" | "asc" | "desc" | "rating">("pop");
-  const [page, setPage] = useState(1);
   const [active, setActive] = useState<ShopProduct | null>(null);
   const [wl, setWl] = useState<string[]>(() => wishlistApi.get());
   useEffect(() => {
@@ -144,21 +76,8 @@ const Shop = () => {
     return list;
   }, [uniqueProducts, filter, query, sort]);
 
-  const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-  useEffect(() => { setPage(1); }, [filter, query, sort]);
-
-  const flashDeals = useMemo(
-    () => uniqueProducts.filter((p) => p.compareAt && p.compareAt > p.price).slice(0, 16),
-    [uniqueProducts]
-  );
   const bestSellers = useMemo(
     () => [...uniqueProducts].sort((a, b) => (b.sold ?? 0) - (a.sold ?? 0)).slice(0, 16),
-    [uniqueProducts]
-  );
-  const newArrivals = useMemo(() => uniqueProducts.slice(-16).reverse(), [uniqueProducts]);
-  const digitalPicks = useMemo(
-    () => uniqueProducts.filter((p) => p.type === "digital" || p.category === "music").slice(0, 16),
     [uniqueProducts]
   );
   const heroProducts = useMemo(() => bestSellers.slice(0, 5), [bestSellers]);
@@ -333,38 +252,38 @@ const Shop = () => {
       />
 
       {/* SUB-NAV — site dans le site */}
-      <nav className="sticky top-12 z-30 border-y border-white/20 bg-white/5 backdrop-blur-xl">
+      <nav className="shop-rgb-zone sticky top-12 z-30 border-y border-border bg-transparent backdrop-blur-xl">
         <div className="container mx-auto px-3 sm:px-4 lg:px-8 flex items-center gap-1 overflow-x-auto no-scrollbar py-2 text-xs">
           {[
             { href: "#rails",     label: "Sélections",       icon: <Sparkles className="w-3.5 h-3.5" /> },
             { href: "#catalog",   label: "Sélection",        icon: <Package className="w-3.5 h-3.5" /> },
             { href: "#games",     label: "Jouer & gagner",   icon: <Gamepad2 className="w-3.5 h-3.5" /> },
           ].map((l) => (
-            <a key={l.href} href={l.href} className="glass3d-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/30 bg-white/10 text-white font-semibold transition">
+            <a key={l.href} href={l.href} className="shop-rgb-button shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-semibold transition">
               {l.icon}{l.label}
             </a>
           ))}
           <div className="ml-auto flex items-center gap-2 shrink-0">
-            <span className="hidden sm:inline text-white/90 font-semibold">{filtered.length.toLocaleString()} produits</span>
-            <span className="hidden md:inline text-white/60">·</span>
-            <span className="inline-flex items-center gap-1 text-white font-semibold"><Heart className="w-3.5 h-3.5" /> {wl.length}</span>
+            <span className="shop-rgb-text hidden sm:inline font-semibold">{filtered.length.toLocaleString()} produits</span>
+            <span className="shop-rgb-text hidden md:inline">·</span>
+            <span className="shop-rgb-text inline-flex items-center gap-1 font-semibold"><Heart className="w-3.5 h-3.5" /> {wl.length}</span>
           </div>
         </div>
       </nav>
 
       {/* TRACKER */}
-      <div id="dashboard" className="flex items-center gap-4 px-4 py-2">
+      <div id="dashboard" className="shop-rgb-zone flex items-center gap-4 px-4 py-2">
         <CyberRadarTracker orderId="LVN-A984" />
       </div>
 
       {/* SEARCH BAR */}
-      <section className="container mx-auto px-3 sm:px-4 lg:px-8 pt-4 sm:pt-6">
+      <section className="shop-rgb-zone container mx-auto px-3 sm:px-4 lg:px-8 pt-4 sm:pt-6">
         <div className="flex flex-wrap gap-2 sm:gap-3 items-center">
           <div className="relative flex-1 min-w-[180px] sm:min-w-[220px] max-w-lg">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-            <Input className="pl-9 h-10 sm:h-11 text-sm" placeholder="Rechercher un produit, un tag…" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <Input className="shop-rgb-search pl-9 h-10 sm:h-11 text-sm" placeholder="Rechercher un produit, un tag…" value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
-          <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="rounded-md border border-border bg-background px-2 sm:px-3 h-10 sm:h-11 text-xs sm:text-sm">
+          <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="shop-rgb-button rounded-md border px-2 sm:px-3 h-10 sm:h-11 text-xs sm:text-sm">
             <option value="pop">Populaires</option>
             <option value="rating">Mieux notés</option>
             <option value="asc">Prix ↑</option>
@@ -374,108 +293,19 @@ const Shop = () => {
       </section>
 
       {/* CATEGORY CHIPS */}
-      <section className="container mx-auto px-3 sm:px-4 lg:px-8 pb-2">
+      <section className="shop-rgb-zone container mx-auto px-3 sm:px-4 lg:px-8 pb-2">
         <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-2 no-scrollbar pt-3 sm:pt-4">
           {[{ id: "all" as const, label: "Tous" }, ...SHOP_CATEGORIES.filter((c) => !HIDDEN_SHOP_CATEGORIES.has(c.id))].map((c) => {
             const isActive = filter === c.id;
             return (
               <button key={c.id} onClick={() => setFilter(c.id as ShopCategory | "all")}
-                className={`shrink-0 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-xs uppercase tracking-wider transition-all border ${isActive ? "bg-primary text-primary-foreground border-primary shadow-[0_0_18px_hsl(var(--neon-magenta)/0.55)]" : "bg-card border-border text-muted-foreground hover:text-primary hover:border-primary/50"}`}>
+                className={`shop-rgb-button shrink-0 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-xs uppercase transition-all border ${isActive ? "is-active" : ""}`}>
                 {c.label}
               </button>
             );
           })}
         </div>
       </section>
-
-      <div id="rails">
-        <MarqueeRail title="Flash Deals" icon={<Flame className="w-5 h-5 text-primary" />} items={flashDeals} onOpen={openProduct} duration={55} />
-        <MarqueeRail title="Meilleures ventes" icon={<Star className="w-5 h-5 text-primary" />} items={bestSellers} onOpen={openProduct} duration={70} />
-        <MarqueeRail title="Nouveautés" icon={<Sparkles className="w-5 h-5 text-primary" />} items={newArrivals} onOpen={openProduct} duration={60} />
-        <MarqueeRail title="Produits numériques" icon={<Zap className="w-5 h-5 text-primary" />} items={digitalPicks} onOpen={openProduct} duration={65} />
-      </div>
-
-      {/* GRID */}
-      <section id="catalog" className="container mx-auto px-3 sm:px-4 lg:px-8 pb-8">
-        <div className="flex items-center justify-between mb-3">
-          <p className="text-[10px] sm:text-xs text-muted-foreground">
-            {filtered.length.toLocaleString()} produits · page {page}/{pages}
-          </p>
-          <div className="flex items-center gap-1">
-            <Button size="icon" variant="outline" disabled={page <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))} aria-label="Précédent"><ChevronLeft className="w-4 h-4" /></Button>
-            <Button size="icon" variant="outline" disabled={page >= pages} onClick={() => setPage((p) => Math.min(pages, p + 1))} aria-label="Suivant"><ChevronRight className="w-4 h-4" /></Button>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-4">
-          {pageItems.map((p) => (
-            <article key={p.id} id={p.id}
-              className="rgb-card group overflow-hidden bg-card rounded-2xl">
-              <button onClick={() => openProduct(p)} className="block w-full text-left">
-                <figure className="rgb-frame relative aspect-square overflow-hidden m-0">
-                  <div className="rgb-art absolute inset-0 group-hover:scale-110 transition-transform duration-500">
-                    <ProductArtwork seed={p.id} category={p.category} label={p.name} />
-                  </div>
-                  {p.compareAt && p.compareAt > p.price && (
-                    <span className="absolute top-2 left-2 z-10 text-[10px] px-2 py-0.5 rounded-full bg-primary text-primary-foreground font-bold">
-                      -{Math.round((1 - p.price / p.compareAt) * 100)}%
-                    </span>
-                  )}
-                  {p.video && (
-                    <span className="absolute bottom-2 left-2 z-10 inline-flex items-center gap-1 text-[9px] px-2 py-0.5 rounded-full bg-background/80 backdrop-blur">
-                      <Play className="w-3 h-3" /> Vidéo
-                    </span>
-                  )}
-                  <span className="absolute top-2 right-2 z-10 text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-background/70 backdrop-blur">{categoryLabel(p.category)}</span>
-                </figure>
-                <div className="p-3">
-                  <p className="text-[11px] uppercase tracking-wider text-primary">{p.tag}</p>
-                  <h3 className="font-display font-bold text-sm leading-snug line-clamp-2 min-h-[2.6rem]">{p.name}</h3>
-                  <div className="flex items-center gap-1 mt-1 text-[10px] text-muted-foreground">
-                    <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                    <span>{p.rating ?? 4.7} · {(p.sold ?? 100).toLocaleString()} vendus</span>
-                  </div>
-                  <div className="mt-2 flex items-baseline gap-2">
-                    <p className="font-display font-extrabold gradient-text text-lg">
-                        {p.price} {p.currency === 'LC' ? 'LC' : '€'}
-                    </p>
-                    {p.compareAt && p.compareAt > p.price && (
-                      <span className="text-xs text-muted-foreground line-through">{p.compareAt} {p.currency === 'LC' ? 'LC' : '€'}</span>
-                    )}
-                  </div>
-                </div>
-              </button>
-              <div className="px-3 pb-3 flex gap-2">
-                <Button size="sm" className="w-full rounded-full" onClick={() => addToCart(p)}>
-                  <ShoppingCart className="w-3.5 h-3.5 mr-1" /> Ajouter
-                </Button>
-                <Button size="icon" variant="outline"
-                  className={`rounded-full h-8 w-8 shrink-0 ${wl.includes(p.id) ? "text-primary border-primary/60" : ""}`}
-                  onClick={() => {
-                    wishlistApi.toggle(p.id);
-                    incrementEpic("shop_wishlist", 1);
-                  }}
-                  aria-label={wl.includes(p.id) ? "Retirer de la wishlist" : "Ajouter à la wishlist"}>
-                  <Heart className={`w-3.5 h-3.5 ${wl.includes(p.id) ? "fill-current" : ""}`} />
-                </Button>
-                {isAdmin && (
-                  <Button size="icon" variant="outline" className="rounded-full h-8 w-8 shrink-0" onClick={() => hide(p.id)} aria-label="Masquer">
-                    <EyeOff className="w-3.5 h-3.5" />
-                  </Button>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="flex items-center justify-center gap-2 mt-6">
-          <Button variant="outline" disabled={page <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))}><ChevronLeft className="w-4 h-4 mr-1" />Précédent</Button>
-          <span className="text-sm text-muted-foreground px-3">Page {page} / {pages}</span>
-          <Button variant="outline" disabled={page >= pages} onClick={() => setPage((p) => Math.min(pages, p + 1))}>Suivant<ChevronRight className="w-4 h-4 ml-1" /></Button>
-        </div>
-      </section>
-
-      {isAdmin && <DropshipAdminPanel onProductsChange={setManual} />}
 
       {/* DETAIL */}
       <Dialog open={!!active} onOpenChange={(o) => !o && setActive(null)}>
