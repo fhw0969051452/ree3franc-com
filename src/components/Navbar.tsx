@@ -165,7 +165,9 @@ export const Navbar = () => {
     updatePositionMenuStyle();
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node | null;
-      if (target && positionToggleRef.current?.contains(target)) return;
+      if (!target) return;
+      if (positionToggleRef.current?.contains(target)) return;
+      if (positionMenuRef.current?.contains(target)) return;
       setPositionMenuOpen(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
