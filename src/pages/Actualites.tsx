@@ -893,6 +893,13 @@ function Actualites() {
     }
   }, [slug, detail?.item]);
 
+  // Auto-apply the visitor language to the article detail page.
+  useEffect(() => {
+    if (!detail?.item || newsLang === "fr" || detailTranslationLang === newsLang || isDetailTranslating) return;
+    void handleDetailTranslate(newsLang);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [detail?.item, newsLang]);
+
   const pageTitle = detail?.item
     ? `${detail.item.title} | Actus ree3franc`
     : "Actus nouveautés | ree3franc";
