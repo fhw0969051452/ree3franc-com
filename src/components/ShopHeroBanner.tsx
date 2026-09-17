@@ -70,11 +70,11 @@ export const ShopHeroBanner = ({
       onMouseLeave={() => { paused.current = false; }}
     >
       {/* Premium heading */}
-      <header className="mb-4 sm:mb-6 text-center sm:text-left">
-        <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.35em] text-primary">
+      <header className="shop-rgb-zone mb-4 sm:mb-6 text-center sm:text-left">
+        <span className="shop-rgb-text inline-flex items-center gap-2 text-[10px] uppercase">
           <Sparkles className="w-3 h-3" /> Magasin officielle ree3franc
         </span>
-        <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold mt-2 gradient-text leading-[1.05]">
+        <h1 className="shop-rgb-text font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold mt-2 leading-[1.05]">
           Magasin
         </h1>
       </header>
