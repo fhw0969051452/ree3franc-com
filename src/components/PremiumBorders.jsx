@@ -1,6 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import firstBackgroundVideo from '@/assets/background-video-premier.mp4.asset.json';
+import {
+  BACKGROUND_VIDEO_EVENT,
+  getBackgroundVideoById,
+  getStoredBackgroundVideoId,
+} from '@/lib/backgroundVideos';
 
 const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
 
