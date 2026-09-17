@@ -1,5 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
+  ChevronDown,
+  ChevronLeft,
   ChevronRight,
   Compass,
   Film,
