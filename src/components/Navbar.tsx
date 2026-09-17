@@ -156,7 +156,8 @@ export const Navbar = () => {
   const navigate = useNavigate();
   const isActivePath = (to: string) => (to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`));
   const PositionIcon = navPosition === "top" ? PanelRight : navPosition === "right" ? PanelLeft : PanelTop;
-  const RevealIcon = navPosition === "top" ? PanelTop : navPosition === "right" ? PanelRight : PanelLeft;
+  // Chevron pointant vers le contenu : le repli s'ouvre vers la barre.
+  const RevealIcon = navPosition === "top" ? ChevronDown : navPosition === "right" ? ChevronLeft : ChevronRight;
   const nextNavPositionLabel = navPosition === "top" ? "Mettre le menu à droite" : navPosition === "right" ? "Mettre le menu à gauche" : "Remettre le menu en haut";
 
   const rotatingNavItems = Array.from({ length: desktopSlotCount }, (_, index) => getRotatingDestination(index, menuRotationIndex));
