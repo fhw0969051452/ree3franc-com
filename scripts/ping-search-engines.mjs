@@ -111,7 +111,7 @@ async function gscSubmit() {
     }
   }
 
-  for (const path of KEY_PATHS) {
+  for (const path of BASE_PATHS) {
     try {
       const r = await fetch(`${base}/v1/urlInspection/index:inspect`, {
         method: "POST",
