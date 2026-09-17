@@ -58,17 +58,12 @@ function dataUrlToBlob(dataUrl: string): Blob | undefined {
   if (!match) return undefined;
   try {
     const binary = atob(match[2]);
-    const chunks: Uint8Array[] = [];
-    const chunkSize = 8192;
-    for (let index = 0; index < binary.length; index += chunkSize) {
-      const slice = binary.slice(index, index + chunkSize);
-      const bytes = new Uint8Array(slice.length);
-      for (let byteIndex = 0; byteIndex < slice.length; byteIndex += 1) {
-        bytes[byteIndex] = slice.charCodeAt(byteIndex);
-      }
-      chunks.push(bytes);
+    const buffer = new ArrayBuffer(binary.length);
+    const bytes = new Uint8Array(buffer);
+    for (let index = 0; index < binary.length; index += 1) {
+      bytes[index] = binary.charCodeAt(index);
     }
-    return new Blob(chunks, { type: match[1] });
+    return new Blob([buffer], { type: match[1] });
   } catch {
     return undefined;
   }
