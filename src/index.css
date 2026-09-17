@@ -4485,6 +4485,192 @@ body[data-panel-tint="on"] .glass3d-surface a:not(.glass3d-plain):not([style*="b
   .nav-bar-shell .nav-cloud { animation: none; opacity: 0.35; }
 }
 
+/* ===== Navigation auto-masquée + positions haut / gauche / droite ===== */
+.site-navbar {
+  transition: transform 320ms ease, opacity 260ms ease, filter 260ms ease;
+  will-change: transform, opacity;
+}
+.site-navbar[data-nav-position="top"] {
+  inset-inline: 0;
+  top: 0;
+}
+.site-navbar[data-nav-position="left"],
+.site-navbar[data-nav-position="right"] {
+  top: max(0.75rem, env(safe-area-inset-top, 0px));
+  bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  width: min(6.2rem, calc(100vw - 1rem));
+  padding: 0;
+}
+.site-navbar[data-nav-position="left"] { left: max(0.5rem, env(safe-area-inset-left, 0px)); }
+.site-navbar[data-nav-position="right"] { right: max(0.5rem, env(safe-area-inset-right, 0px)); }
+.site-navbar[data-nav-position="left"] > div,
+.site-navbar[data-nav-position="right"] > div,
+.site-navbar[data-nav-position="left"] > div > div,
+.site-navbar[data-nav-position="right"] > div > div {
+  height: 100%;
+  max-width: none;
+}
+.site-navbar[data-nav-position="left"] .nav-bar-shell,
+.site-navbar[data-nav-position="right"] .nav-bar-shell {
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.55rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 1.35rem;
+  padding: 0.7rem 0.48rem;
+  scrollbar-width: none;
+}
+.site-navbar[data-nav-position="left"] .nav-bar-shell::-webkit-scrollbar,
+.site-navbar[data-nav-position="right"] .nav-bar-shell::-webkit-scrollbar {
+  display: none;
+}
+.site-navbar[data-nav-position="left"] .nav-suggestions-zone,
+.site-navbar[data-nav-position="right"] .nav-suggestions-zone,
+.site-navbar[data-nav-position="left"] .nav-desktop-tools,
+.site-navbar[data-nav-position="right"] .nav-desktop-tools,
+.site-navbar[data-nav-position="left"] [data-testid="desktop-rotating-cta-button"],
+.site-navbar[data-nav-position="right"] [data-testid="desktop-rotating-cta-button"] {
+  display: none !important;
+}
+.site-navbar[data-nav-position="left"] .nav-primary-links,
+.site-navbar[data-nav-position="right"] .nav-primary-links {
+  display: flex !important;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+  width: 100%;
+}
+.site-navbar[data-nav-position="left"] .nav-theme-chip,
+.site-navbar[data-nav-position="right"] .nav-theme-chip {
+  width: 100%;
+  min-height: 3rem;
+  min-width: 3rem;
+  justify-content: center;
+  padding: 0.7rem 0.45rem !important;
+}
+.site-navbar[data-nav-position="left"] .nav-primary-links .nav-theme-chip span,
+.site-navbar[data-nav-position="right"] .nav-primary-links .nav-theme-chip span {
+  max-width: 4.9rem;
+  white-space: normal;
+  text-align: center;
+  font-size: 0.53rem;
+  line-height: 1.05;
+}
+.site-navbar[data-nav-position="left"] .nav-primary-links .nav-theme-chip svg,
+.site-navbar[data-nav-position="right"] .nav-primary-links .nav-theme-chip svg {
+  width: 1rem;
+  height: 1rem;
+}
+.site-navbar[data-nav-position="left"].site-navbar--idle-hidden {
+  transform: translateX(calc(-100% - 1.2rem));
+  opacity: 0;
+  pointer-events: none;
+}
+.site-navbar[data-nav-position="right"].site-navbar--idle-hidden {
+  transform: translateX(calc(100% + 1.2rem));
+  opacity: 0;
+  pointer-events: none;
+}
+.site-navbar[data-nav-position="top"].site-navbar--idle-hidden {
+  transform: translateY(calc(-100% - 1rem));
+  opacity: 0;
+  pointer-events: none;
+}
+.nav-position-toggle {
+  color: var(--theme-fg-on-card);
+}
+.nav-auto-reveal-trigger {
+  position: fixed;
+  z-index: 49;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.05rem;
+  height: 3.05rem;
+  border: 1px solid color-mix(in srgb, var(--nav-theme-accent, #00ff9d) 52%, rgba(255,255,255,0.26));
+  color: var(--theme-fg-on-card);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--theme-card) 78%, transparent), color-mix(in srgb, var(--theme-card-2) 82%, transparent));
+  box-shadow: var(--theme-glow-2), inset 0 1px 0 rgba(255,255,255,0.18);
+  backdrop-filter: blur(18px) saturate(1.16);
+  -webkit-backdrop-filter: blur(18px) saturate(1.16);
+  opacity: 1;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+.nav-auto-reveal-trigger--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.nav-auto-reveal-trigger[data-nav-position="top"] {
+  top: max(0.55rem, env(safe-area-inset-top, 0px));
+  left: 50%;
+  border-radius: 999px;
+  transform: translateX(-50%);
+}
+.nav-auto-reveal-trigger[data-nav-position="left"] {
+  left: max(0.2rem, env(safe-area-inset-left, 0px));
+  top: 50%;
+  border-radius: 0 1rem 1rem 0;
+  transform: translateY(-50%);
+}
+.nav-auto-reveal-trigger[data-nav-position="right"] {
+  right: max(0.2rem, env(safe-area-inset-right, 0px));
+  top: 50%;
+  border-radius: 1rem 0 0 1rem;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 767px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .site-navbar[data-nav-position="top"] {
+    padding-left: max(0.45rem, env(safe-area-inset-left, 0px));
+    padding-right: max(0.45rem, env(safe-area-inset-right, 0px));
+  }
+  .site-navbar[data-nav-position="top"] .nav-bar-shell {
+    min-height: 3.75rem;
+    gap: 0.35rem;
+    border-radius: 1.05rem;
+    padding: 0.45rem 0.55rem;
+  }
+  .site-navbar[data-nav-position="top"] .nav-suggestions-zone {
+    min-width: 0;
+  }
+  .site-navbar[data-nav-position="left"],
+  .site-navbar[data-nav-position="right"] {
+    width: min(5.55rem, calc(100vw - 0.75rem));
+  }
+  .site-navbar[data-nav-position="left"] .nav-bar-shell,
+  .site-navbar[data-nav-position="right"] .nav-bar-shell {
+    padding: 0.55rem 0.38rem;
+  }
+  .site-navbar[data-nav-position="left"] .nav-logo-pin,
+  .site-navbar[data-nav-position="right"] .nav-logo-pin {
+    width: 2.7rem;
+    height: 2.7rem;
+  }
+  .site-navbar[data-nav-position="left"] .nav-primary-links .nav-theme-chip span,
+  .site-navbar[data-nav-position="right"] .nav-primary-links .nav-theme-chip span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-navbar,
+  .nav-auto-reveal-trigger {
+    transition: none;
+  }
+}
+
 /* ===== Logo : badge pins bombé, verre épais et clair (effet loupe) ===== */
 .nav-logo-pin {
   isolation: isolate;
