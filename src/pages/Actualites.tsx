@@ -721,6 +721,7 @@ function Actualites() {
   const [detailTranslationLang, setDetailTranslationLang] = useState<string | null>(null);
   const [detailTranslatedContent, setDetailTranslatedContent] = useState<{ title: string; description: string; paragraphs: string[] } | null>(null);
   const [isDetailTranslating, setIsDetailTranslating] = useState(false);
+  const { lang: newsLang } = useNewsTranslation();
   const { incrementQuest, unlockAchievement } = useGamification();
   
   // Also hook into detail rendering for reading quests
