@@ -63,9 +63,25 @@ const LuxuryStationColumn = ({ side, color }: { side: "left" | "right"; color: s
 
 export default function HubTrainStationStandalone() {
   const roseGold = "#e8c4a2";
+  const [mode, setMode] = useState<HubMode>("free");
+
+  if (mode === "ferry") {
+    return (
+      <main
+        className="min-h-screen relative overflow-hidden"
+        style={{ background: "linear-gradient(180deg, #87CEEB 0%, #4a7aae 100%)" }}
+        data-testid="hub-train-station-standalone-page"
+        data-hub-mode="ferry"
+      >
+        <HubModeSwitch mode={mode} onChange={setMode} />
+        <FerryBackground />
+      </main>
+    );
+  }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-transparent" data-testid="hub-train-station-standalone-page">
+    <main className="min-h-screen overflow-hidden bg-transparent" data-testid="hub-train-station-standalone-page" data-hub-mode="free">
+      <HubModeSwitch mode={mode} onChange={setMode} />
       <div className="w-full relative px-2 sm:px-4 py-8 sm:py-12">
         <div className="relative max-w-5xl mx-auto">
           <div className="relative flex flex-col items-center">
