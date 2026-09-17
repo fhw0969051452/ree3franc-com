@@ -1,5 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
+  ChevronDown,
+  ChevronLeft,
   ChevronRight,
   Compass,
   Film,
@@ -51,6 +53,10 @@ const rotatingDestinations = [
 const desktopSlotCount = 10;
 const menuRotationIntervalMs = 10000;
 const NAV_IDLE_MS = 60000;
+const NAV_HOVER_COLLAPSE_MS = 2500;
+const HOVER_MEDIA_QUERY = "(hover: hover) and (pointer: fine)";
+const prefersHover = () =>
+  typeof window !== "undefined" && window.matchMedia?.(HOVER_MEDIA_QUERY)?.matches === true;
 const NAV_POSITION_KEY = "lovanet.nav.position";
 
 type NavPosition = "top" | "left" | "right";
@@ -76,15 +82,45 @@ export const Navbar = () => {
   const [floatingMenuOpen, setFloatingMenuOpen] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
   const [navPosition, setNavPosition] = useState<NavPosition>(getStoredNavPosition);
-  const navIdleTimerRef = useRef<number | null>(null);
+  const navHoverRef = useRef(false);
+  const navCollapseTimerRef = useRef<number | null>(null);
+
+  const clearNavCollapseTimer = useCallback(() => {
+    if (navCollapseTimerRef.current !== null) {
+      window.clearTimeout(navCollapseTimerRef.current);
+      navCollapseTimerRef.current = null;
+    }
+  }, []);
+
+  const scheduleNavCollapse = useCallback(
+    (delay: number) => {
+      clearNavCollapseTimer();
+      navCollapseTimerRef.current = window.setTimeout(() => setNavVisible(false), delay);
+    },
+    [clearNavCollapseTimer],
+  );
 
   const revealNav = useCallback(() => {
     setNavVisible(true);
-    if (navIdleTimerRef.current !== null) {
-      window.clearTimeout(navIdleTimerRef.current);
+    // Sur souris : repli rapide en chevron dès que la barre n'est plus survolée.
+    // Sinon (tactile / clavier) : repli après le délai d'inactivité long.
+    scheduleNavCollapse(navHoverRef.current || !prefersHover() ? NAV_IDLE_MS : NAV_HOVER_COLLAPSE_MS);
+  }, [scheduleNavCollapse]);
+
+  const onNavPointerEnter = useCallback(() => {
+    navHoverRef.current = true;
+    if (prefersHover()) {
+      clearNavCollapseTimer();
+      setNavVisible(true);
     }
-    navIdleTimerRef.current = window.setTimeout(() => setNavVisible(false), NAV_IDLE_MS);
-  }, []);
+  }, [clearNavCollapseTimer]);
+
+  const onNavPointerLeave = useCallback(() => {
+    navHoverRef.current = false;
+    if (prefersHover()) {
+      scheduleNavCollapse(NAV_HOVER_COLLAPSE_MS);
+    }
+  }, [scheduleNavCollapse]);
 
   const cycleNavPosition = useCallback(() => {
     setNavPosition((position) => getNextNavPosition(position));
@@ -106,23 +142,24 @@ export const Navbar = () => {
   }, [navPosition]);
 
   useEffect(() => {
-    const activityEvents: Array<keyof WindowEventMap> = ["pointerdown", "pointermove", "keydown", "scroll", "touchstart"];
+    // pointermove exclu : la barre ne doit pas clignoter à chaque déplacement
+    // de souris hors de la barre ; le survol du chevron ou de la barre l'ouvre.
+    const activityEvents: Array<keyof WindowEventMap> = ["pointerdown", "keydown", "scroll", "touchstart", "wheel"];
     activityEvents.forEach((eventName) => window.addEventListener(eventName, revealNav, { passive: true }));
     revealNav();
     return () => {
       activityEvents.forEach((eventName) => window.removeEventListener(eventName, revealNav));
-      if (navIdleTimerRef.current !== null) {
-        window.clearTimeout(navIdleTimerRef.current);
-      }
+      clearNavCollapseTimer();
     };
-  }, [revealNav]);
+  }, [revealNav, clearNavCollapseTimer]);
 
   const { count, setOpen: setCartOpen } = useCart();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const isActivePath = (to: string) => (to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`));
   const PositionIcon = navPosition === "top" ? PanelRight : navPosition === "right" ? PanelLeft : PanelTop;
-  const RevealIcon = navPosition === "top" ? PanelTop : navPosition === "right" ? PanelRight : PanelLeft;
+  // Chevron pointant vers le contenu : le repli s'ouvre vers la barre.
+  const RevealIcon = navPosition === "top" ? ChevronDown : navPosition === "right" ? ChevronLeft : ChevronRight;
   const nextNavPositionLabel = navPosition === "top" ? "Mettre le menu à droite" : navPosition === "right" ? "Mettre le menu à gauche" : "Remettre le menu en haut";
 
   const rotatingNavItems = Array.from({ length: desktopSlotCount }, (_, index) => getRotatingDestination(index, menuRotationIndex));
@@ -163,6 +200,14 @@ export const Navbar = () => {
       <button
         type="button"
         onClick={revealNav}
+        onPointerEnter={() => {
+          navHoverRef.current = true;
+          onNavPointerEnter();
+        }}
+        onPointerLeave={() => {
+          navHoverRef.current = false;
+          onNavPointerLeave();
+        }}
         className={cn("nav-auto-reveal-trigger", navVisible && "nav-auto-reveal-trigger--hidden")}
         data-nav-position={navPosition}
         aria-label="Afficher la navigation"
@@ -177,6 +222,14 @@ export const Navbar = () => {
         data-nav-position={navPosition}
         data-nav-visible={navVisible ? "true" : "false"}
         data-testid="site-navbar"
+        onPointerEnter={onNavPointerEnter}
+        onPointerLeave={onNavPointerLeave}
+        onFocusCapture={clearNavCollapseTimer}
+        onBlurCapture={() => {
+          if (prefersHover() && !navHoverRef.current) {
+            scheduleNavCollapse(NAV_HOVER_COLLAPSE_MS);
+          }
+        }}
       >
         <div className="mx-auto w-full max-w-[95vw] sm:max-w-[98vw] lg:max-w-[1600px] xl:max-w-[1800px] 2xl:max-w-[1920px]">
           <div className="relative">
