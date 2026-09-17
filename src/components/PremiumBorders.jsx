@@ -59,6 +59,14 @@ export const PremiumBorders = () => {
   });
 
   const backgroundVideoRef = useRef(null);
+  const [backgroundVideoId, setBackgroundVideoIdState] = useState(() => getStoredBackgroundVideoId());
+  const backgroundVideoUrl = getBackgroundVideoById(backgroundVideoId).url;
+
+  useEffect(() => {
+    const sync = () => setBackgroundVideoIdState(getStoredBackgroundVideoId());
+    window.addEventListener(BACKGROUND_VIDEO_EVENT, sync);
+    return () => window.removeEventListener(BACKGROUND_VIDEO_EVENT, sync);
+  }, []);
 
   // Wait 20 seconds after the video ends before looping it again
   useEffect(() => {
