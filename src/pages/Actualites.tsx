@@ -649,9 +649,6 @@ function NewsArchiveSubPage() {
           <Button asChild variant="glass" className="rounded-full text-white" data-testid="actualites-archives-back">
             <Link to="/actus">Retour aux actus</Link>
           </Button>
-          <Button type="button" variant="outline" className="rounded-full text-white" onClick={handleClear} data-testid="actualites-archives-clear">
-            <TimerReset className="h-4 w-4" /> Vider les archives
-          </Button>
         </div>
 
         <Card className="theme-panel-surface rounded-[1.9rem] border border-[var(--theme-border-soft)] bg-transparent text-white">
