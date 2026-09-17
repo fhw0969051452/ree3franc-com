@@ -36,7 +36,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/sonner";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { getSiteOrigin } from "@/lib/siteOrigin";
-import { archiveNewsItems, clearNewsArchive, readNewsArchive, type ArchivedNews } from "@/lib/newsArchive";
+import { archiveNewsItems, readNewsArchive, type ArchivedNews } from "@/lib/newsArchive";
 
 import { API_BASE as API } from "@/lib/apiBase";
 const PRIMARY_SITE = getSiteOrigin();
@@ -635,11 +635,6 @@ function NewsArchiveSubPage() {
     );
   }, [items, query]);
 
-  const handleClear = async () => {
-    await clearNewsArchive();
-    setItems([]);
-    toast.success("Archives locales vidées");
-  };
 
   return (
     <PageShell className="actualites-monochrome">
@@ -653,9 +648,6 @@ function NewsArchiveSubPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Button asChild variant="glass" className="rounded-full text-white" data-testid="actualites-archives-back">
             <Link to="/actus">Retour aux actus</Link>
-          </Button>
-          <Button type="button" variant="outline" className="rounded-full text-white" onClick={handleClear} data-testid="actualites-archives-clear">
-            <TimerReset className="h-4 w-4" /> Vider les archives
           </Button>
         </div>
 
