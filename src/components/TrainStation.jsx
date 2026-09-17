@@ -2075,7 +2075,9 @@ function BridgeSimpleRamps({ isNight }) {
       ))}
       {/* ═══ ENTRÉES ESCALATOR — NORD (z=-7) et SUD (z=20.5) ═══ */}
       {[
-        <group key={`esc-entry-${ei}`} position={[0, 0, entry.z]}>
+        { z: -7, faceZ: 1 },
+        { z: 20.5, faceZ: -1 },
+      ].map((entry, ei) => (
           {/* Plateforme d'entrée — GRIS ACIER brillant entre les poteaux et la rampe */}
           <mesh position={[0, 0.12, 0]}>
             <boxGeometry args={[6.2, 0.24, 3.2]} />
