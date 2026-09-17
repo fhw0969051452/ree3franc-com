@@ -67,9 +67,9 @@ type NavPosition = "top" | "left" | "right";
 const navPositions: NavPosition[] = ["top", "right", "left"];
 
 const getStoredNavPosition = (): NavPosition => {
-  if (typeof window === "undefined") return "top";
+  if (typeof window === "undefined") return "right";
   const stored = localStorage.getItem(NAV_POSITION_KEY);
-  return stored === "left" || stored === "right" || stored === "top" ? stored : "top";
+  return stored === "left" || stored === "right" || stored === "top" ? stored : "right";
 };
 
 const getNextNavPosition = (position: NavPosition) => {
