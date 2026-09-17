@@ -25,6 +25,7 @@ import { motion } from "framer-motion";
 
 import GoogleTranslate from "@/components/GoogleTranslate";
 import BackgroundVideoPicker from "@/components/BackgroundVideoPicker";
+import HelpBubble from "@/components/HelpBubble";
 import { UserProfileWidget } from "@/components/UserProfileWidget";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { MobileNavFloater } from "@/components/MobileNavFloater";
@@ -394,42 +395,63 @@ export const Navbar = () => {
               </div>
 
               <div className="nav-desktop-tools hidden md:flex gap-2 items-center">
-                <UserProfileWidget />
-                <ThemeSwitcher />
-                <GoogleTranslate />
+                <HelpBubble label="Ton profil" hint="Connexion, favoris et infos de compte.">
+                  <UserProfileWidget />
+                </HelpBubble>
+                <HelpBubble label="Ambiance du site" hint="Change les couleurs et le thème néon.">
+                  <ThemeSwitcher />
+                </HelpBubble>
+                <HelpBubble label="Langue" hint="Traduit le site dans ta langue.">
+                  <GoogleTranslate />
+                </HelpBubble>
               </div>
-              <BackgroundVideoPicker />
-              <button
-                type="button"
-                ref={positionToggleRef}
-                onClick={() => {
-                  setPositionMenuOpen((open) => !open);
-                  revealNav();
-                }}
-                className="nav-theme-chip nav-position-toggle inline-flex h-11 items-center justify-center gap-1 rounded-full px-2"
-                aria-label={nextNavPositionLabel}
-                aria-haspopup="menu"
-                aria-expanded={positionMenuOpen}
-                title={nextNavPositionLabel}
-                data-testid="nav-position-toggle"
+              <HelpBubble
+                label="Vidéo de fond"
+                hint="Choisis la vidéo qui s'affiche derrière le site."
+                autoShowKey="background-video"
+                autoShowDelayMs={4200}
               >
-                <PositionIcon className="h-4 w-4" />
-                <ChevronDown className={cn("h-3 w-3 transition-transform duration-200", positionMenuOpen && "rotate-180")} />
-              </button>
-              <button
-                type="button"
-                onClick={() => setCartOpen(true)}
-                className="nav-theme-chip relative hidden h-11 w-11 items-center justify-center rounded-full lg:inline-flex"
-                aria-label={`Ouvrir le panier (${count} article${count > 1 ? "s" : ""})`}
-                data-testid="navbar-cart-button"
+                <BackgroundVideoPicker />
+              </HelpBubble>
+              <HelpBubble
+                label="Disposition du menu"
+                hint="Place la barre en haut, à gauche ou à droite."
+                autoShowKey="nav-position"
+                autoShowDelayMs={1800}
               >
-                <ShoppingCart className="h-4 w-4" />
-                {count > 0 && (
-                  <span className="nav-theme-active-dot absolute -right-1 -top-1 grid h-[20px] min-w-[20px] place-items-center rounded-full px-1 text-[10px] font-bold text-white">
-                    {count > 99 ? "99+" : count}
-                  </span>
-                )}
-              </button>
+                <button
+                  type="button"
+                  ref={positionToggleRef}
+                  onClick={() => {
+                    setPositionMenuOpen((open) => !open);
+                    revealNav();
+                  }}
+                  className="nav-theme-chip nav-position-toggle inline-flex h-11 items-center justify-center gap-1 rounded-full px-2"
+                  aria-label={nextNavPositionLabel}
+                  aria-haspopup="menu"
+                  aria-expanded={positionMenuOpen}
+                  data-testid="nav-position-toggle"
+                >
+                  <PositionIcon className="h-4 w-4" />
+                  <ChevronDown className={cn("h-3 w-3 transition-transform duration-200", positionMenuOpen && "rotate-180")} />
+                </button>
+              </HelpBubble>
+              <HelpBubble label="Panier" hint="Retrouve les articles ajoutés depuis le Magasin.">
+                <button
+                  type="button"
+                  onClick={() => setCartOpen(true)}
+                  className="nav-theme-chip relative hidden h-11 w-11 items-center justify-center rounded-full lg:inline-flex"
+                  aria-label={`Ouvrir le panier (${count} article${count > 1 ? "s" : ""})`}
+                  data-testid="navbar-cart-button"
+                >
+                  <ShoppingCart className="h-4 w-4" />
+                  {count > 0 && (
+                    <span className="nav-theme-active-dot absolute -right-1 -top-1 grid h-[20px] min-w-[20px] place-items-center rounded-full px-1 text-[10px] font-bold text-white">
+                      {count > 99 ? "99+" : count}
+                    </span>
+                  )}
+                </button>
+              </HelpBubble>
 
             </div>
 
