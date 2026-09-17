@@ -128,6 +128,8 @@ export const Navbar = () => {
   const positionMenuRef = useRef<HTMLDivElement | null>(null);
   const [positionMenuStyle, setPositionMenuStyle] = useState<{ top: number; left: number } | null>(null);
 
+  const navShellRef = useRef<HTMLDivElement | null>(null);
+
   const selectNavPosition = useCallback(
     (position: NavPosition) => {
       setNavPosition(position);
@@ -136,6 +138,22 @@ export const Navbar = () => {
     },
     [revealNav],
   );
+
+  // Le conteneur garde un défilement horizontal hérité du mode haut :
+  // en rail gauche/droite on le force à zéro et on l'annule en continu.
+  useEffect(() => {
+    const el = navShellRef.current;
+    if (!el) return;
+    if (navPosition !== "top") {
+      el.scrollLeft = 0;
+      el.scrollTop = 0;
+      const onScroll = () => {
+        if (el.scrollLeft !== 0) el.scrollLeft = 0;
+      };
+      el.addEventListener("scroll", onScroll, { passive: true });
+      return () => el.removeEventListener("scroll", onScroll);
+    }
+  }, [navPosition]);
 
   const updatePositionMenuStyle = useCallback(() => {
     const rect = positionToggleRef.current?.getBoundingClientRect();
