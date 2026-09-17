@@ -393,6 +393,42 @@ export const Navbar = () => {
 
       {/* Floating menu suggestions overlay */}
       <MobileNavFloater isOpen={floatingMenuOpen} onToggle={() => setFloatingMenuOpen(!floatingMenuOpen)} />
+
+      {/* Menu de placement de la barre : haut / gauche / droite */}
+      {positionMenuOpen &&
+        positionMenuStyle &&
+        createPortal(
+          <div
+            className="nav-position-menu"
+            role="menu"
+            aria-label="Position du menu"
+            style={{ top: positionMenuStyle.top, left: positionMenuStyle.left }}
+            data-testid="nav-position-menu"
+          >
+            {(["top", "left", "right"] as NavPosition[]).map((position) => {
+              const Icon = position === "top" ? PanelTop : position === "left" ? PanelLeft : PanelRight;
+              const label =
+                position === "top" ? "Menu en haut" : position === "left" ? "Menu à gauche" : "Menu à droite";
+              const active = position === navPosition;
+              return (
+                <button
+                  key={position}
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={active}
+                  onClick={() => selectNavPosition(position)}
+                  className={cn("nav-position-menu-item", active && "nav-position-menu-item-active")}
+                  data-testid={`nav-position-option-${position}`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span>{label}</span>
+                  {active && <span className="nav-position-menu-dot" aria-hidden="true" />}
+                </button>
+              );
+            })}
+          </div>,
+          document.body,
+        )}
     </>
   );
 };
