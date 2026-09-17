@@ -278,8 +278,12 @@ async function handleTranslate(req: Request) {
   const body = await req.json().catch(() => ({}));
   const texts: string[] = Array.isArray(body?.texts) ? body.texts : body?.text ? [body.text] : [];
   const target = String(body?.target_lang || body?.target || "fr").toLowerCase();
+  const source = String(body?.source_lang || body?.source || "fr").toLowerCase();
   const clean = Array.from(new Set(texts.map((t) => String(t || "").trim()).filter(Boolean))).slice(0, 60);
   if (!clean.length) return json({ translations: [] });
+  if (target === source) {
+    return json({ translations: clean.map((text) => ({ original_text: text, translated_text: text })), target_lang: target });
+  }
 
   const translations: Array<{ original_text: string; translated_text: string }> = [];
   for (let i = 0; i < clean.length; i += 20) {
@@ -291,7 +295,7 @@ async function handleTranslate(req: Request) {
         const cached = getCache<string>(key, 86_400_000);
         if (cached) return { original_text: text, translated_text: cached };
         try {
-          const translated = await translateOne(text, target);
+          const translated = await translateOne(text, target, source);
           setCache(key, translated);
           return { original_text: text, translated_text: translated };
         } catch {
