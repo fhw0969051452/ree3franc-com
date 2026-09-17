@@ -402,6 +402,7 @@ export const Navbar = () => {
         positionMenuStyle &&
         createPortal(
           <div
+            ref={positionMenuRef}
             className="nav-position-menu"
             role="menu"
             aria-label="Position du menu"
