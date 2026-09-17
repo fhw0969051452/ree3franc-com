@@ -5834,7 +5834,7 @@ function CargoPorts({ tod }) {
           <mesh key={`pa-cont-${ci}`} position={[cx, 1.4 + cy, 2]}><boxGeometry args={[2.4, 0.65, 1.2]} /><meshStandardMaterial color={['#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6'][ci]} roughness={0.5} metalness={0.3} /></mesh>
         ))}
         {/* Enseigne */}
-        <Text position={[0, 3, 4.1]} fontSize={0.6} color={night ? '#00FFFF' : '#1a5fa8'} anchorX="center" fontWeight="bold">PORT AZURE</Text>
+        <Text position={[0, 3, 4.1]} fontSize={0.6} color={night ? '#00FFFF' : '#1a5fa8'} anchorX="center" fontWeight="bold">BAIE AZURE</Text>
       </group>
 
       {/* ═══ PORT B — Côté Est du continent ═══ */}
@@ -5855,7 +5855,7 @@ function CargoPorts({ tod }) {
         {[[-2, -2], [-2, 1], [-2, 4], [-2, 7]].map(([cx, cz], ci) => (
           <mesh key={`pb-cont-${ci}`} position={[cx, 1.4, cz]}><boxGeometry args={[1.2, 0.65, 2.4]} /><meshStandardMaterial color={['#e67e22', '#1abc9c', '#e74c3c', '#3498db'][ci]} roughness={0.5} metalness={0.3} /></mesh>
         ))}
-        <Text position={[4.1, 3, 0]} rotation={[0, Math.PI / 2, 0]} fontSize={0.5} color={night ? '#00FFFF' : '#1a5fa8'} anchorX="center" fontWeight="bold">PORT EST</Text>
+        <Text position={[4.1, 3, 0]} rotation={[0, Math.PI / 2, 0]} fontSize={0.5} color={night ? '#00FFFF' : '#1a5fa8'} anchorX="center" fontWeight="bold">QUAI EST</Text>
       </group>
     </group>
   );
@@ -7078,7 +7078,7 @@ function FerryGameplayHUD() {
     >
       <div className="rounded-2xl border border-cyan-300/30 bg-slate-950/72 px-3 py-3 shadow-[0_20px_50px_-30px_rgba(34,211,238,0.8)] backdrop-blur-md" style={{ pointerEvents: 'auto' }}>
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200">Caméras du Port</span>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200">Caméras de la Baie</span>
           <button
             type="button"
             onClick={() => setCollapsed((v) => !v)}
@@ -7117,8 +7117,8 @@ function FerryGameplayHUD() {
             </div>
 
             <div className="flex flex-wrap gap-1.5">
-              <span className="rounded-full border border-emerald-300/30 bg-emerald-400/15 px-2 py-1 text-[10px] font-semibold text-emerald-100">Suivi live: Porte-avions</span>
-              <span className="rounded-full border border-sky-300/30 bg-sky-400/15 px-2 py-1 text-[10px] font-semibold text-sky-100">Suivi live: Ferry</span>
+              <span className="rounded-full border border-emerald-300/30 bg-emerald-400/15 px-2 py-1 text-[10px] font-semibold text-emerald-100">Suivi live: Navire amiral</span>
+              <span className="rounded-full border border-sky-300/30 bg-sky-400/15 px-2 py-1 text-[10px] font-semibold text-sky-100">Suivi live: Paquebot</span>
               <span className="rounded-full border border-fuchsia-300/30 bg-fuchsia-400/15 px-2 py-1 text-[10px] font-semibold text-fuchsia-100">Lieux: Ville & Gare</span>
             </div>
           </>
