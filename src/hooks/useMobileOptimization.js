@@ -27,8 +27,10 @@ export function useMobileOptimization() {
       const isTabletUA = /ipad|android(?!.*mobile)|tablet/.test(ua);
       const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
       
-      setIsMobile(width < 480 || isMobileUA);
-      setIsTablet((width >= 768 && width < 1024) || isTabletUA);
+      // Mode mobile retiré : rendu toujours en version ordinateur.
+      void isMobileUA; void isTabletUA;
+      setIsMobile(false);
+      setIsTablet(false);
       setIsTouchDevice(hasTouch);
       setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); // Cap agressif pour fluidité
       setScreenSize({ width, height });
