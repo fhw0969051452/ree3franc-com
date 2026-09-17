@@ -288,6 +288,30 @@ const Shop = () => {
         </div>
       </section>
 
+      {/* VIDÉOS LATÉRALES — petits écrans aux bords gauche et droit sous la recherche */}
+      <section className="shop-rgb-zone container mx-auto px-3 sm:px-4 lg:px-8 pt-3 sm:pt-4">
+        <div className="flex items-start justify-between gap-2">
+          <video
+            src={magasinBordGauche.url}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-28 sm:w-36 md:w-44 rounded-xl border border-border/60 shadow-lg shadow-black/20 bg-transparent aspect-square object-cover"
+            aria-label="Vidéo de la sélection du bord gauche"
+          />
+          <video
+            src={magasinBordDroit.url}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-28 sm:w-36 md:w-44 rounded-xl border border-border/60 shadow-lg shadow-black/20 bg-transparent aspect-[4/5] object-cover"
+            aria-label="Vidéo de la sélection du bord droit"
+          />
+        </div>
+      </section>
+
       {/* CATEGORY CHIPS */}
       <section className="shop-rgb-zone container mx-auto px-3 sm:px-4 lg:px-8 pb-2">
         <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-2 no-scrollbar pt-3 sm:pt-4">
