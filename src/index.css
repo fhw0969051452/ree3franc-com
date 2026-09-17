@@ -2358,7 +2358,7 @@ body[data-hide-decors] [data-animated-bg] {
     box-shadow: var(--theme-glow-2);
   }
 
-  .theme-main-content [class*="bg-white/"]:not(.trailer-no-theme):not(.trailer-no-theme *) {
+  .theme-main-content [class*="bg-white/"]:not(button):not([role="button"]):not(.site-rgb-control):not(.trailer-no-theme):not(.trailer-no-theme *) {
     background-color: color-mix(in srgb, var(--theme-card) 76%, transparent) !important;
   }
 
@@ -5900,7 +5900,8 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   a[class*="rounded-full"][class*="bg-"],
   span[class*="rounded-full"][class*="bg-"]
 ):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) {
-  background-image: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.035)) !important;
+  background-image: none !important;
+  background-color: transparent !important;
   background-size: auto !important;
   background-clip: padding-box !important;
   -webkit-background-clip: padding-box !important;
