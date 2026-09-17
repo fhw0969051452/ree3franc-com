@@ -18,6 +18,7 @@ import {
   PanelTop,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
 import { motion } from "framer-motion";
