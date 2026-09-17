@@ -355,13 +355,20 @@ export const Navbar = () => {
               </div>
               <button
                 type="button"
-                onClick={cycleNavPosition}
-                className="nav-theme-chip nav-position-toggle inline-flex h-11 w-11 items-center justify-center rounded-full"
+                ref={positionToggleRef}
+                onClick={() => {
+                  setPositionMenuOpen((open) => !open);
+                  revealNav();
+                }}
+                className="nav-theme-chip nav-position-toggle inline-flex h-11 items-center justify-center gap-1 rounded-full px-2"
                 aria-label={nextNavPositionLabel}
+                aria-haspopup="menu"
+                aria-expanded={positionMenuOpen}
                 title={nextNavPositionLabel}
                 data-testid="nav-position-toggle"
               >
                 <PositionIcon className="h-4 w-4" />
+                <ChevronDown className={cn("h-3 w-3 transition-transform duration-200", positionMenuOpen && "rotate-180")} />
               </button>
               <button
                 type="button"
