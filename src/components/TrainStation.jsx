@@ -2147,17 +2147,6 @@ function BridgeSimpleRamps({ isNight }) {
               emissiveIntensity={isNight ? 3.0 : 0.8}
             />
           </mesh>
-          {/* Panneau de signalétique sur l'arche */}
-          <Text
-            position={[0, 3.55, entry.faceZ * -1.3]}
-            fontSize={0.22}
-            color={isNight ? '#ffffff' : '#1a2030'}
-            anchorX="center"
-            fontWeight="bold"
-          >
-            {entry.sign}
-          </Text>
-
           {/* Bande LED au sol — bien visible */}
           <mesh position={[0, 0.26, entry.faceZ * -1.0]}>
             <boxGeometry args={[5.4, 0.03, 0.14]} />
