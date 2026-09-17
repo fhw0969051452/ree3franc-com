@@ -20,8 +20,11 @@ import {
   Bot,
   Rows3,
   GalleryHorizontal,
+  PanelLeft,
+  PanelRight,
+  PanelTop,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -64,6 +67,23 @@ const rotatingDestinations = [
 
 const desktopSlotCount = 10;
 const menuRotationIntervalMs = 10000;
+const NAV_IDLE_MS = 60000;
+const NAV_POSITION_KEY = "lovanet.nav.position";
+
+type NavPosition = "top" | "left" | "right";
+
+const navPositions: NavPosition[] = ["top", "right", "left"];
+
+const getStoredNavPosition = (): NavPosition => {
+  if (typeof window === "undefined") return "top";
+  const stored = localStorage.getItem(NAV_POSITION_KEY);
+  return stored === "left" || stored === "right" || stored === "top" ? stored : "top";
+};
+
+const getNextNavPosition = (position: NavPosition) => {
+  const index = navPositions.indexOf(position);
+  return navPositions[(index + 1) % navPositions.length];
+};
 
 const getRotatingDestination = (slotIndex: number, rotationIndex: number) =>
   rotatingDestinations[(slotIndex + rotationIndex) % rotatingDestinations.length];
@@ -145,6 +165,22 @@ export const Navbar = () => {
   });
   const [menuRotationIndex, setMenuRotationIndex] = useState(0);
   const [floatingMenuOpen, setFloatingMenuOpen] = useState(false);
+  const [navVisible, setNavVisible] = useState(true);
+  const [navPosition, setNavPosition] = useState<NavPosition>(getStoredNavPosition);
+  const navIdleTimerRef = useRef<number | null>(null);
+
+  const revealNav = useCallback(() => {
+    setNavVisible(true);
+    if (navIdleTimerRef.current !== null) {
+      window.clearTimeout(navIdleTimerRef.current);
+    }
+    navIdleTimerRef.current = window.setTimeout(() => setNavVisible(false), NAV_IDLE_MS);
+  }, []);
+
+  const cycleNavPosition = useCallback(() => {
+    setNavPosition((position) => getNextNavPosition(position));
+    revealNav();
+  }, [revealNav]);
 
   useEffect(() => {
     const onToggle = () => setFloatingMenuOpen((v) => !v);
@@ -168,6 +204,21 @@ export const Navbar = () => {
   useEffect(() => {
     localStorage.setItem("lovanet.mnav.layout", mobileLayout);
   }, [mobileLayout]);
+  useEffect(() => {
+    localStorage.setItem(NAV_POSITION_KEY, navPosition);
+  }, [navPosition]);
+
+  useEffect(() => {
+    const activityEvents: Array<keyof WindowEventMap> = ["pointerdown", "pointermove", "keydown", "scroll", "touchstart"];
+    activityEvents.forEach((eventName) => window.addEventListener(eventName, revealNav, { passive: true }));
+    revealNav();
+    return () => {
+      activityEvents.forEach((eventName) => window.removeEventListener(eventName, revealNav));
+      if (navIdleTimerRef.current !== null) {
+        window.clearTimeout(navIdleTimerRef.current);
+      }
+    };
+  }, [revealNav]);
 
   const mobileMinimize = () => { setOpen(false); setMinimized(true); };
   const mobileExpand = () => { setMinimized(false); setOpen(true); };
@@ -175,6 +226,8 @@ export const Navbar = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const isActivePath = (to: string) => (to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`));
+  const PositionIcon = navPosition === "top" ? PanelRight : navPosition === "right" ? PanelLeft : PanelTop;
+  const nextNavPositionLabel = navPosition === "top" ? "Mettre le menu à droite" : navPosition === "right" ? "Mettre le menu à gauche" : "Remettre le menu en haut";
 
   const rotatingNavItems = Array.from({ length: desktopSlotCount }, (_, index) => getRotatingDestination(index, menuRotationIndex));
   const rotatingCta = getRotatingDestination(desktopSlotCount, menuRotationIndex);
@@ -206,6 +259,10 @@ export const Navbar = () => {
     return () => window.clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    revealNav();
+  }, [pathname, revealNav]);
+
   const renderLogo = () => (
     <Link
       to="/"
@@ -229,7 +286,24 @@ export const Navbar = () => {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-3 lg:px-4" data-testid="site-navbar">
+      <button
+        type="button"
+        onClick={revealNav}
+        className={cn("nav-auto-reveal-trigger", navVisible && "nav-auto-reveal-trigger--hidden")}
+        data-nav-position={navPosition}
+        aria-label="Afficher la navigation"
+        aria-hidden={navVisible}
+        data-testid="nav-auto-reveal-trigger"
+      >
+        <Menu className="h-5 w-5" />
+      </button>
+
+      <header
+        className={cn("site-navbar fixed z-50 px-2 pt-2 sm:px-3 lg:px-4", !navVisible && "site-navbar--idle-hidden")}
+        data-nav-position={navPosition}
+        data-nav-visible={navVisible ? "true" : "false"}
+        data-testid="site-navbar"
+      >
         <div className="mx-auto w-full max-w-[95vw] sm:max-w-[98vw] lg:max-w-[1600px] xl:max-w-[1800px] 2xl:max-w-[1920px]">
           <div className="relative">
             <div className="nav-theme-shell nav-bar-shell flex min-h-[56px] items-center gap-2 rounded-[1.35rem] px-3 py-2 sm:min-h-[64px] sm:px-4 lg:px-5 xl:px-6">
@@ -241,13 +315,14 @@ export const Navbar = () => {
                 {renderLogo()}
               </div>
 
-              {/* Dynamic suggestions bar — fills the empty space between logo and cart on mobile */}
-              <NavSuggestionsBar />
-              <QuickNavCarousel />
+              <div className="nav-top-only nav-suggestions-zone flex min-w-0 flex-1 items-center gap-2">
+                <NavSuggestionsBar />
+                <QuickNavCarousel />
+              </div>
 
 
 
-              <nav className="mx-auto hidden flex-1 items-center justify-center gap-1 overflow-visible md:flex">
+              <nav className="nav-primary-links mx-auto hidden flex-1 items-center justify-center gap-1 overflow-visible md:flex">
                 {rotatingNavItems.map((item, index) => {
                   const active = isActivePath(item.to);
                   const Icon = item.icon;
@@ -293,11 +368,21 @@ export const Navbar = () => {
                 </button>
               </div>
 
-              <div className="hidden md:flex gap-2 items-center">
+              <div className="nav-desktop-tools hidden md:flex gap-2 items-center">
                 <UserProfileWidget />
                 <ThemeSwitcher />
                 <GoogleTranslate />
               </div>
+              <button
+                type="button"
+                onClick={cycleNavPosition}
+                className="nav-theme-chip nav-position-toggle inline-flex h-11 w-11 items-center justify-center rounded-full"
+                aria-label={nextNavPositionLabel}
+                title={nextNavPositionLabel}
+                data-testid="nav-position-toggle"
+              >
+                <PositionIcon className="h-4 w-4" />
+              </button>
               <button
                 type="button"
                 onClick={() => setCartOpen(true)}
