@@ -7085,7 +7085,7 @@ function FerryGameplayHUD() {
             style={{ pointerEvents: 'auto', cursor: 'pointer' }}
             className="rounded-full border border-white/20 px-2 py-1 text-[10px] font-semibold text-white/90 hover:bg-white/10"
           >
-            {collapsed ? 'Ouvrir' : 'Réduire'}
+            {collapsed ? 'Ouvrir' : '⌄'}
           </button>
         </div>
 
@@ -7117,8 +7117,8 @@ function FerryGameplayHUD() {
             </div>
 
             <div className="flex flex-wrap gap-1.5">
-              <span className="rounded-full border border-emerald-300/30 bg-emerald-400/15 px-2 py-1 text-[10px] font-semibold text-emerald-100">Suivi live: Navire amiral</span>
-              <span className="rounded-full border border-sky-300/30 bg-sky-400/15 px-2 py-1 text-[10px] font-semibold text-sky-100">Suivi live: Paquebot</span>
+              <span className="rounded-full border border-emerald-300/30 bg-emerald-400/15 px-2 py-1 text-[10px] font-semibold text-emerald-100">Navire amiral</span>
+              <span className="rounded-full border border-sky-300/30 bg-sky-400/15 px-2 py-1 text-[10px] font-semibold text-sky-100">Paquebot</span>
               <span className="rounded-full border border-fuchsia-300/30 bg-fuchsia-400/15 px-2 py-1 text-[10px] font-semibold text-fuchsia-100">Lieux: Ville & Gare</span>
             </div>
           </>
