@@ -4494,6 +4494,37 @@ body[data-panel-tint="on"] .glass3d-surface a:not(.glass3d-plain):not([style*="b
   inset-inline: 0;
   top: 0;
 }
+/* Mode haut : les rubriques défilent (molette / glisser) et les commandes restent visibles */
+.site-navbar[data-nav-position="top"] .nav-bar-shell {
+  flex-wrap: nowrap;
+  overflow-x: hidden;
+}
+.site-navbar[data-nav-position="top"] .nav-primary-links {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  padding-bottom: 2px;
+}
+.site-navbar[data-nav-position="top"] .nav-primary-links::-webkit-scrollbar {
+  display: none;
+}
+.site-navbar[data-nav-position="top"] .nav-desktop-tools,
+.site-navbar[data-nav-position="top"] .nav-position-toggle,
+.site-navbar[data-nav-position="top"] [data-testid="background-video-toggle"],
+.site-navbar[data-nav-position="top"] [data-testid="navbar-cart-button"],
+.site-navbar[data-nav-position="top"] [data-testid="desktop-rotating-cta-button"] {
+  flex: 0 0 auto;
+}
+.site-navbar[data-nav-position="top"] .nav-suggestions-zone {
+  flex: 0 1 auto;
+  overflow: hidden;
+}
 .site-navbar[data-nav-position="left"],
 .site-navbar[data-nav-position="right"] {
   top: max(0.75rem, env(safe-area-inset-top, 0px));
