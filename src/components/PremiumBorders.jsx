@@ -84,7 +84,7 @@ export const PremiumBorders = () => {
       video.removeEventListener('ended', handleEnded);
       if (delayTimer !== null) window.clearTimeout(delayTimer);
     };
-  }, []);
+  }, [backgroundVideoUrl]);
 
   useEffect(() => {
     const obs = new MutationObserver(() => {
