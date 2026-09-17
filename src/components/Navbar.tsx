@@ -140,6 +140,28 @@ export const Navbar = () => {
     [revealNav],
   );
 
+  // Molette de souris : fait défiler les rubriques du menu (horizontal en haut, vertical en rail).
+  useEffect(() => {
+    const links = navLinksRef.current;
+    const shell = navShellRef.current;
+    if (!links || !shell) return;
+    const onWheel = (event: WheelEvent) => {
+      const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+      if (!delta) return;
+      if (navPosition === "top") {
+        if (links.scrollWidth <= links.clientWidth + 1) return;
+        links.scrollLeft += delta;
+      } else {
+        if (shell.scrollHeight <= shell.clientHeight + 1) return;
+        shell.scrollTop += delta;
+      }
+      event.preventDefault();
+    };
+    const target = navPosition === "top" ? links : shell;
+    target.addEventListener("wheel", onWheel, { passive: false });
+    return () => target.removeEventListener("wheel", onWheel);
+  }, [navPosition]);
+
   // Le conteneur garde un défilement horizontal hérité du mode haut :
   // en rail gauche/droite on le force à zéro et on l'annule en continu.
   useEffect(() => {
