@@ -200,7 +200,9 @@ async function googleTranslateApi(texts: string[], target: string): Promise<stri
   return rows.map((r: any, i: number) => String(r?.translatedText || texts[i]));
 }
 
-async function translateOne(text: string, target: string): Promise<string> {
+// Free translation providers, tried in order. Google's public gtx endpoint often
+// answers 429 from datacenter IPs, so we keep community mirrors as fallbacks.
+async function gtxTranslate(text: string, target: string): Promise<string> {
   const url =
     `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(target)}&dt=t&q=` +
     encodeURIComponent(text.slice(0, 4500));
@@ -214,6 +216,62 @@ async function translateOne(text: string, target: string): Promise<string> {
   // Same text is a legitimate result when the source language already matches the target.
   if (out.trim() === text.trim() && detected && !detected.startsWith(target)) throw new Error("gtx-noop");
   return out;
+}
+
+async function myMemoryTranslate(text: string, target: string, source: string): Promise<string> {
+  const url =
+    `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 480))}` +
+    `&langpair=${encodeURIComponent(source)}|${encodeURIComponent(target)}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`mm-${res.status}`);
+  const data = await res.json();
+  const out = String(data?.responseData?.translatedText || "");
+  if (!out || /MYMEMORY WARNING|INVALID/i.test(out)) throw new Error("mm-empty");
+  return out;
+}
+
+const LIBRE_ENDPOINTS = [
+  "https://translate.disroot.org/translate",
+  "https://libretranslate.de/translate",
+];
+
+async function libreTranslate(text: string, target: string, source: string): Promise<string> {
+  let lastError: unknown = null;
+  for (const endpoint of LIBRE_ENDPOINTS) {
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ q: text.slice(0, 4500), source, target, format: "text" }),
+      });
+      if (!res.ok) throw new Error(`libre-${res.status}`);
+      const data = await res.json();
+      const out = String(data?.translatedText || "");
+      if (!out) throw new Error("libre-empty");
+      return out;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error("libre-failed");
+}
+
+async function translateOne(text: string, target: string, source = "fr"): Promise<string> {
+  const providers = [
+    () => gtxTranslate(text, target),
+    () => myMemoryTranslate(text, target, source),
+    () => libreTranslate(text, target, source),
+  ];
+  let lastError: unknown = null;
+  for (const run of providers) {
+    try {
+      const out = await run();
+      if (out && out.trim()) return out;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error("translate-failed");
 }
 
 async function handleTranslate(req: Request) {
