@@ -198,6 +198,14 @@ export const Navbar = () => {
       <button
         type="button"
         onClick={revealNav}
+        onPointerEnter={() => {
+          navHoverRef.current = true;
+          onNavPointerEnter();
+        }}
+        onPointerLeave={() => {
+          navHoverRef.current = false;
+          onNavPointerLeave();
+        }}
         className={cn("nav-auto-reveal-trigger", navVisible && "nav-auto-reveal-trigger--hidden")}
         data-nav-position={navPosition}
         aria-label="Afficher la navigation"
@@ -212,6 +220,14 @@ export const Navbar = () => {
         data-nav-position={navPosition}
         data-nav-visible={navVisible ? "true" : "false"}
         data-testid="site-navbar"
+        onPointerEnter={onNavPointerEnter}
+        onPointerLeave={onNavPointerLeave}
+        onFocusCapture={clearNavCollapseTimer}
+        onBlurCapture={() => {
+          if (prefersHover() && !navHoverRef.current) {
+            scheduleNavCollapse(NAV_HOVER_COLLAPSE_MS);
+          }
+        }}
       >
         <div className="mx-auto w-full max-w-[95vw] sm:max-w-[98vw] lg:max-w-[1600px] xl:max-w-[1800px] 2xl:max-w-[1920px]">
           <div className="relative">
