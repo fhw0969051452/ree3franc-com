@@ -121,7 +121,7 @@ export async function archiveNewsItems(items: ArchivedNews[]): Promise<ArchivedN
   for (const item of incoming) merge(item, now);
 
   order.sort((a, b) => (b.__archivedAt ?? 0) - (a.__archivedAt ?? 0));
-  const trimmed = order.slice(0, MAX_ITEMS);
+  const trimmed = order; // conservation sans limite de durée ni de nombre
   await idbSet(KEY, trimmed);
 
   // Copie des images en tâche de fond, séquentiellement pour ménager le réseau.
