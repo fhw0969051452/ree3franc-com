@@ -9,6 +9,6 @@
 - [x] Vérifier l’affichage, les interactions et publier.
 - [x] Remplacer l’ancienne cartographie SEO par les huit rubriques ree3franc fournies.
 - [x] Préparer l’image de partage social de la page d’accueil.
-- [ ] Faire apparaître la navigation pendant l’activité puis la masquer après 1 minute.
-- [ ] Ajouter le choix haut / gauche / droite pour la barre de navigation.
-- [ ] Optimiser le rendu mobile sans débordement.
+- [x] Faire apparaître la navigation pendant l’activité puis la masquer après 1 minute.
+- [x] Ajouter le choix haut / gauche / droite pour la barre de navigation.
+- [x] Optimiser le rendu mobile sans débordement.
