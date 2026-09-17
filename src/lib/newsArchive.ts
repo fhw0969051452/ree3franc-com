@@ -40,20 +40,30 @@ export function imageUrlsOf(item: ArchivedNews): string[] {
 
 const objectUrlCache = new Map<string, string>();
 
+async function fetchBlob(target: string): Promise<Blob | undefined> {
+  try {
+    const res = await fetch(target, { mode: "cors" });
+    if (!res.ok) return undefined;
+    const blob = await res.blob();
+    if (!blob.size || blob.size > MAX_IMAGE_BYTES) return undefined;
+    if (!/^image\//i.test(blob.type) && blob.type) return undefined;
+    return blob;
+  } catch {
+    return undefined;
+  }
+}
+
 async function cacheImage(url: string): Promise<boolean> {
   const key = `${IMG_PREFIX}${url}`;
   const existing = await idbGet<Blob>(key);
   if (existing) return true;
-  try {
-    const res = await fetch(url, { mode: "cors" });
-    if (!res.ok) return false;
-    const blob = await res.blob();
-    if (!blob.size || blob.size > MAX_IMAGE_BYTES) return false;
-    await idbSet(key, blob);
-    return true;
-  } catch {
-    return false;
-  }
+  // Source directe, puis relais serveur pour les hôtes qui bloquent le CORS.
+  const blob =
+    (await fetchBlob(url)) ??
+    (await fetchBlob(`${API_BASE}/news/image-proxy?url=${encodeURIComponent(url)}`));
+  if (!blob) return false;
+  await idbSet(key, blob);
+  return true;
 }
 
 /** Récupère l'image archivée (URL locale) ou undefined. */
