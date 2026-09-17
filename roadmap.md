@@ -12,3 +12,6 @@
 - [x] Faire apparaître la navigation pendant l’activité puis la masquer après 1 minute.
 - [x] Ajouter le choix haut / gauche / droite pour la barre de navigation.
 - [x] Optimiser le rendu mobile sans débordement.
+- [x] Vérifier que chaque rubrique du menu ouvre sa bonne page.
+- [x] Ajouter un relais pour sauvegarder les images d’articles manquantes dans les archives.
+- [x] Vérifier que les archives ne dépendent plus des images externes quand elles sont téléchargeables.
