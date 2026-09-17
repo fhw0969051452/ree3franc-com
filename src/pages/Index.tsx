@@ -23,7 +23,8 @@ const Index = () => {
         <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-2xl">
           <video
             src={momentsTopVideo.url}
-            className="aspect-video w-full object-cover"
+            className="block w-full object-contain"
+            style={{ aspectRatio: "1616 / 1280" }}
             autoPlay
             loop
             muted

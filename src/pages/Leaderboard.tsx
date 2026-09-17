@@ -47,7 +47,8 @@ export default function Podium() {
           <video
             ref={videoRef}
             src={podiumVideo.url}
-            className="aspect-video w-full object-cover"
+            className="block w-full object-contain"
+            style={{ aspectRatio: "1014 / 908" }}
             autoPlay
             loop
             playsInline
