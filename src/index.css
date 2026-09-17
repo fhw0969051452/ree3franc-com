@@ -2115,7 +2115,7 @@ body[data-hide-decors] [data-animated-bg] {
 
   .theme-action-button {
     border-color: var(--theme-border-soft) !important;
-    background: color-mix(in srgb, var(--theme-card) 70%, transparent) !important;
+    background: transparent !important;
     color: var(--theme-fg-on-card) !important;
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -2124,7 +2124,7 @@ body[data-hide-decors] [data-animated-bg] {
   .theme-action-button:hover,
   .theme-action-button:focus-visible {
     border-color: var(--theme-border-strong) !important;
-    background: color-mix(in srgb, var(--theme-card-2) 80%, transparent) !important;
+    background: transparent !important;
     box-shadow: var(--theme-glow-2);
   }
 
