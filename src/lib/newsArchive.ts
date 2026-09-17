@@ -2,11 +2,12 @@
 // Chaque article affiché est conservé sur l'appareil — texte ET images —
 // pour pouvoir être reconsulté hors ligne depuis /actus/archives.
 import { idbDeleteByPrefix, idbGet, idbSet } from "./animeCache";
+import { API_BASE } from "./apiBase";
 
 const KEY = "news.archive";
 const IMG_PREFIX = "news.img:";
-const MAX_ITEMS = 3000;
-const MAX_IMAGE_BYTES = 1_500_000;
+// Conservation illimitée : aucune purge automatique des archives locales.
+const MAX_IMAGE_BYTES = 8_000_000;
 
 export type ArchivedNews = Record<string, any> & {
   slug?: string;
