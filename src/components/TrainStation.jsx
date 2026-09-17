@@ -7631,9 +7631,10 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
   const controlsRef = useRef();
   const cameraRef = useRef();
   const [firstPersonActive, setFirstPersonActive] = useState(false);
+  // Axe de caméra placé devant le parc, en position basse
   const defaultCamera = useMemo(() => ({
-    position: isMobile ? [0, 10.4, 30.4] : [0, 14.1, 35.6],
-    target: [0, 3.2, 20.2],
+    position: isMobile ? [0, 2.8, 38] : [0, 3.2, 40],
+    target: [0, 1.8, 20],
   }), [isMobile]);
   const streetCamera = useMemo(() => ({
     position: isMobile ? [0, 3.5, 28] : [0, 3.8, 30],
