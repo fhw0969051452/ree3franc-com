@@ -739,8 +739,8 @@ body[data-hide-decors] [data-animated-bg] {
   }
 
   html {
-    /* Neutral dark base so the background video shows without theme tinting */
-    background: #06090e;
+    /* Fond clair uni : seule la vidéo de fond s'affiche par-dessus */
+    background: #ffffff;
   }
 
   body {
@@ -752,28 +752,13 @@ body[data-hide-decors] [data-animated-bg] {
   }
 
   body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -2;
-    /* No theme tint behind the video — theming applies to UI elements via CSS vars */
-    background: transparent;
+    content: none;
   }
 
   body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    opacity: var(--theme-noise-opacity);
-    background-image:
-      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.16) 0, transparent 28%),
-      radial-gradient(circle at 80% 0%, rgba(255,255,255,0.08) 0, transparent 26%),
-      radial-gradient(circle at 50% 80%, rgba(255,255,255,0.1) 0, transparent 24%);
-    mix-blend-mode: soft-light;
+    content: none;
   }
+
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
@@ -1939,17 +1924,9 @@ body[data-hide-decors] [data-animated-bg] {
   }
 
   .theme-shell::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    background:
-      radial-gradient(circle at 16% 14%, color-mix(in srgb, var(--theme-neon-b) 18%, transparent) 0%, transparent 24%),
-      radial-gradient(circle at 84% 18%, color-mix(in srgb, var(--theme-neon-a) 18%, transparent) 0%, transparent 24%),
-      radial-gradient(circle at 50% 110%, color-mix(in srgb, var(--theme-neon-c) 16%, transparent) 0%, transparent 28%);
-    opacity: 0.92;
+    content: none;
   }
+
 
   .theme-main-content {
     position: relative;
