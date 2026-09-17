@@ -1,5 +1,39 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import TrainStation from "@/components/TrainStation";
+import FerryBackground from "@/components/FerryBackground";
+
+type HubMode = "free" | "ferry";
+
+const HubModeSwitch = ({ mode, onChange }: { mode: HubMode; onChange: (m: HubMode) => void }) => (
+  <div
+    className="fixed top-3 left-1/2 -translate-x-1/2 z-[60] flex gap-2 px-2 py-2 rounded-full"
+    style={{ background: "rgba(10,16,24,0.55)", border: "1px solid rgba(232,196,162,0.3)", backdropFilter: "blur(10px)" }}
+    data-testid="hub-mode-switch"
+  >
+    {([
+      { id: "free" as HubMode, label: "Navigation libre" },
+      { id: "ferry" as HubMode, label: "Hub Ferry" },
+    ]).map((option) => (
+      <button
+        key={option.id}
+        type="button"
+        onClick={() => onChange(option.id)}
+        data-testid={`hub-mode-${option.id}`}
+        aria-pressed={mode === option.id}
+        className="neon-rgb-text-mini px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.18em] transition-all"
+        style={{
+          fontFamily: "Orbitron, sans-serif",
+          border: `1px solid ${mode === option.id ? "var(--nav-theme-accent, #00ff9d)" : "rgba(232,196,162,0.25)"}`,
+          background: "transparent",
+          opacity: mode === option.id ? 1 : 0.7,
+        }}
+      >
+        {option.label}
+      </button>
+    ))}
+  </div>
+);
 
 const LuxuryStationColumn = ({ side, color }: { side: "left" | "right"; color: string }) => {
   return (
