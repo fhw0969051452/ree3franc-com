@@ -30,7 +30,7 @@ import { UserProfileWidget } from "@/components/UserProfileWidget";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { MobileNavFloater } from "@/components/MobileNavFloater";
 import { NavSuggestionsBar } from "@/components/NavSuggestionsBar";
-import QuickNavCarousel from "@/components/QuickNavCarousel";
+
 const navTestIds: Record<string, string> = {
   "/": "navbar-home-link",
   "/moments": "navbar-anime-moments-link",
@@ -343,7 +343,6 @@ export const Navbar = () => {
 
               <div className="nav-top-only nav-suggestions-zone flex min-w-0 flex-1 items-center gap-2">
                 <NavSuggestionsBar />
-                <QuickNavCarousel />
               </div>
 
 
