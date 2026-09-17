@@ -6236,3 +6236,62 @@ html[data-nav-carousel] .quicknav-floating a:hover {
 .theme-main-content form.contact-form-exclude textarea {
   color: rgba(255, 255, 255, 0.96) !important;
 }
+
+/* ===== Bulles d'aide (navigation & options) ===== */
+.help-bubble-anchor {
+  display: inline-flex;
+  align-items: center;
+}
+
+.help-bubble {
+  position: fixed;
+  z-index: 10000;
+  max-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.85rem;
+  pointer-events: none;
+  font-family: "Orbitron", system-ui, sans-serif;
+  background: color-mix(in srgb, hsl(var(--background)) 82%, transparent);
+  backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, var(--nav-theme-accent, hsl(var(--primary))) 55%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--nav-theme-accent, hsl(var(--primary))) 35%, transparent);
+  animation: help-bubble-in 180ms ease-out;
+}
+
+.help-bubble[data-placement="bottom"] {
+  transform: translate(-50%, 0);
+}
+.help-bubble[data-placement="top"] {
+  transform: translate(-50%, -100%);
+}
+.help-bubble[data-placement="left"] {
+  transform: translate(-100%, -50%);
+}
+.help-bubble[data-placement="right"] {
+  transform: translate(0, -50%);
+}
+
+.help-bubble-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: hsl(var(--foreground));
+}
+
+.help-bubble-hint {
+  font-size: 0.66rem;
+  line-height: 1.25;
+  color: color-mix(in srgb, hsl(var(--foreground)) 72%, transparent);
+}
+
+@keyframes help-bubble-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
