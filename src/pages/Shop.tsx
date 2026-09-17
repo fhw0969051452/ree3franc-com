@@ -312,21 +312,6 @@ const Shop = () => {
         </div>
       </section>
 
-      {/* CATEGORY CHIPS */}
-      <section className="shop-rgb-zone container mx-auto px-3 sm:px-4 lg:px-8 pb-2">
-        <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-2 no-scrollbar pt-3 sm:pt-4">
-          {[{ id: "all" as const, label: "Tous" }, ...SHOP_CATEGORIES.filter((c) => !HIDDEN_SHOP_CATEGORIES.has(c.id))].map((c) => {
-            const isActive = filter === c.id;
-            return (
-              <button key={c.id} onClick={() => setFilter(c.id as ShopCategory | "all")}
-                className={`shop-rgb-button shrink-0 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-xs uppercase transition-all border ${isActive ? "is-active" : ""}`}>
-                {c.label}
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
       {/* DETAIL */}
       <Dialog open={!!active} onOpenChange={(o) => !o && setActive(null)}>
         <DialogContent className="max-w-4xl">
