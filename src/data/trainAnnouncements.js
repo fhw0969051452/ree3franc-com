@@ -37,7 +37,7 @@ export const trainAnnouncements = [
   {
     id: 'info-bienvenue-nlln',
     type: 'info',
-    text: 'Bienvenue à bord du réseau ÑLLÑ. Nous vous souhaitons un agréable voyage.',
+    text: 'Bienvenue à bord du réseau ree3franc. Nous vous souhaitons un agréable voyage.',
     audioSrc: '/audio/train-announcements/info-bienvenue-nlln.mp3',
     displayMs: 8000,
   },

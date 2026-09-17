@@ -144,7 +144,7 @@ function StationBuilding() {
           anchorX="center"
           anchorY="middle"
         >
-          ⚡ STATION ÑLLÑ ⚡
+          ⚡ STATION ree3franc ⚡
         </Text>
       </Float>
       
