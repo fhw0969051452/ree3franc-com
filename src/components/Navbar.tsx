@@ -146,11 +146,9 @@ export const Navbar = () => {
     revealNav();
     return () => {
       activityEvents.forEach((eventName) => window.removeEventListener(eventName, revealNav));
-      if (navIdleTimerRef.current !== null) {
-        window.clearTimeout(navIdleTimerRef.current);
-      }
+      clearNavCollapseTimer();
     };
-  }, [revealNav]);
+  }, [revealNav, clearNavCollapseTimer]);
 
   const { count, setOpen: setCartOpen } = useCart();
   const { pathname } = useLocation();
