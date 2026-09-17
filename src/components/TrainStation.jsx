@@ -2075,9 +2075,6 @@ function BridgeSimpleRamps({ isNight }) {
       ))}
       {/* ═══ ENTRÉES ESCALATOR — NORD (z=-7) et SUD (z=20.5) ═══ */}
       {[
-        { z: -7, sign: 'ACCÈS PASSERELLE', faceZ: 1 },
-        { z: 20.5, sign: 'ACCÈS PASSERELLE', faceZ: -1 },
-      ].map((entry, ei) => (
         <group key={`esc-entry-${ei}`} position={[0, 0, entry.z]}>
           {/* Plateforme d'entrée — GRIS ACIER brillant entre les poteaux et la rampe */}
           <mesh position={[0, 0.12, 0]}>
@@ -7631,9 +7628,9 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
   const controlsRef = useRef();
   const cameraRef = useRef();
   const [firstPersonActive, setFirstPersonActive] = useState(false);
-  // Axe de caméra placé devant le parc, en position basse
+  // Axe de caméra placé devant le parc, en position basse — décalée pour dégager l'arbre du parvis
   const defaultCamera = useMemo(() => ({
-    position: isMobile ? [0, 2.8, 38] : [0, 3.2, 40],
+    position: isMobile ? [-5, 2.8, 38] : [-5.5, 3.2, 40],
     target: [0, 1.8, 20],
   }), [isMobile]);
   const streetCamera = useMemo(() => ({
