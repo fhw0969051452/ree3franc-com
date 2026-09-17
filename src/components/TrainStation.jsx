@@ -6478,7 +6478,7 @@ function UrbanRealism({ isNight }) {
             <mesh position={[0, 1.42, 0]}><sphereGeometry args={[0.13, 8, 8]} /><meshStandardMaterial color={i === 0 ? '#c58f68' : '#8a5b40'} roughness={0.9} /></mesh>
           </group>
         ))}
-        <Text position={[0, 1.35, 0.95]} fontSize={0.18} color="#ffe08a" anchorX="center">VIP DROP</Text>
+        <Text position={[0, 1.35, 0.95]} fontSize={0.18} color="#ffe08a" anchorX="center">ACCÈS PRIVÉ</Text>
       </group>
       <group position={[-22, 0, 46]}>
         {[[-0.8, -0.6], [0, -0.6], [0.8, -0.6]].map(([x, z], i) => (
@@ -7620,10 +7620,10 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
   const controlsRef = useRef();
   const cameraRef = useRef();
   const [firstPersonActive, setFirstPersonActive] = useState(false);
-  // Axe de caméra placé devant le parc, en position basse — décalée pour dégager l'arbre du parvis
+  // Vue piétonne placée devant l'entrée privée, face à son enseigne
   const defaultCamera = useMemo(() => ({
-    position: isMobile ? [-5, 2.8, 38] : [-5.5, 3.2, 40],
-    target: [0, 1.8, 20],
+    position: isMobile ? [22, 1.75, 39.5] : [22, 1.75, 40.5],
+    target: [22, 1.35, 34],
   }), [isMobile]);
   const streetCamera = useMemo(() => ({
     position: isMobile ? [0, 3.5, 28] : [0, 3.8, 30],
