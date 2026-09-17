@@ -22,10 +22,10 @@ export function PerformanceProvider({ children }: { children: React.ReactNode })
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    // Mode mobile retiré : on considère toujours un affichage ordinateur.
     const checkMobile = () => {
-      const mobile = window.innerWidth < 1280;
-      setIsMobile(mobile);
-      return mobile;
+      setIsMobile(false);
+      return false;
     };
     
     const isMobileDevice = checkMobile();
