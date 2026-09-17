@@ -5,24 +5,20 @@ import {
   Film,
   Home,
   Mail,
-  Menu,
   Play,
-  ScrollText,
   ShoppingBag,
   ShoppingCart,
   Sparkles,
-  X,
   Trophy,
   Bot,
   PanelLeft,
   PanelRight,
   PanelTop,
-  User,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
 import GoogleTranslate from "@/components/GoogleTranslate";
 import { UserProfileWidget } from "@/components/UserProfileWidget";
@@ -75,25 +71,6 @@ const getNextNavPosition = (position: NavPosition) => {
 const getRotatingDestination = (slotIndex: number, rotationIndex: number) =>
   rotatingDestinations[(slotIndex + rotationIndex) % rotatingDestinations.length];
 
-type MegaItem = { to: string; label: string; icon: typeof Home; iconOnly?: boolean };
-
-const megaSections: MegaItem[] = [
-  { to: "/", label: "Accueil", icon: Home },
-  { to: "/moments", label: "Moments Anime", icon: Film },
-  { to: "/cinema", label: "Cinéma", icon: Play },
-  { to: "/prochainement", label: "Animés prochainement", icon: Play },
-  { to: "/selection", label: "Sélection Anime", icon: Film },
-  { to: "/studio-ia", label: "AI", icon: Bot },
-  { to: "/magasin", label: "Magasin", icon: ShoppingBag },
-  { to: "/monde", label: "Monde ree3franc", icon: Compass },
-  { to: "/actus", label: "Actus", icon: Sparkles },
-  { to: "/profil", label: "Profil", icon: User },
-  { to: "/nous-ecrire", label: "Nous écrire", icon: Mail },
-  { to: "/legals", label: "Mentions légales", icon: ScrollText },
-  { to: "/podium", label: "Podium", icon: Trophy, iconOnly: true },
-
-];
-
 export const Navbar = () => {
   const [menuRotationIndex, setMenuRotationIndex] = useState(0);
   const [floatingMenuOpen, setFloatingMenuOpen] = useState(false);
@@ -145,6 +122,7 @@ export const Navbar = () => {
   const navigate = useNavigate();
   const isActivePath = (to: string) => (to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`));
   const PositionIcon = navPosition === "top" ? PanelRight : navPosition === "right" ? PanelLeft : PanelTop;
+  const RevealIcon = navPosition === "top" ? PanelTop : navPosition === "right" ? PanelRight : PanelLeft;
   const nextNavPositionLabel = navPosition === "top" ? "Mettre le menu à droite" : navPosition === "right" ? "Mettre le menu à gauche" : "Remettre le menu en haut";
 
   const rotatingNavItems = Array.from({ length: desktopSlotCount }, (_, index) => getRotatingDestination(index, menuRotationIndex));
@@ -191,7 +169,7 @@ export const Navbar = () => {
         aria-hidden={navVisible}
         data-testid="nav-auto-reveal-trigger"
       >
-        <Menu className="h-5 w-5" />
+        <RevealIcon className="h-5 w-5" />
       </button>
 
       <header
