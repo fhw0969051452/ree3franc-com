@@ -2412,7 +2412,7 @@ function PremiumTransitAmenities({ isNight }) {
   const kiosks = useMemo(() => ([
     { position: [0, 0.4, 28], width: 1.25, depth: 0.58, height: 0.58, label: 'KIOSQUE', accent: '#74f8ff' },
     { position: [-12, 0.4, 35.1], width: 4.1, depth: 2.1, height: 2.7, label: 'BILLETS', accent: '#67f8ff', frontText: 'Retrait • Infos' },
-    { position: [-2.6, 0.4, 35.1], width: 3.7, depth: 2.1, height: 2.7, label: 'BANQUE', accent: '#8cd1ff', frontText: 'ATM • Change' },
+    { position: [-2.6, 0.4, 35.1], width: 3.7, depth: 2.1, height: 2.7, label: 'BANQUE', accent: '#8cd1ff', frontText: 'Change' },
     { position: [7, 0.4, 35.1], width: 4.1, depth: 2.1, height: 2.7, label: 'SHOP', accent: '#ff88d8', frontText: 'Presse • Cadeaux' },
     { position: [17, 0.4, 35.1], width: 4.5, depth: 2.1, height: 2.7, label: 'LOUNGE', accent: '#8dff98', frontText: 'Café • Snacks' },
   ]), []);
