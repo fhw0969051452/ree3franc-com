@@ -52,6 +52,7 @@ const rotatingDestinations = [
 
 const desktopSlotCount = 10;
 const menuRotationIntervalMs = 10000;
+const NAV_IDLE_MS = 60000;
 const NAV_HOVER_COLLAPSE_MS = 2500;
 const HOVER_MEDIA_QUERY = "(hover: hover) and (pointer: fine)";
 const prefersHover = () =>
