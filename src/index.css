@@ -5809,8 +5809,8 @@ html[data-nav-carousel] .quicknav-floating a:hover {
 ):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) {
   position: relative;
   border-color: color-mix(in srgb, var(--nav-theme-accent) 42%, transparent) !important;
-  background-color: color-mix(in srgb, var(--theme-card) 78%, transparent) !important;
-  background-image: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.035)) !important;
+  background-color: transparent !important;
+  background-image: none !important;
   color: transparent !important;
   font-family: var(--font-display) !important;
   font-weight: 600 !important;
