@@ -266,6 +266,7 @@ function AutoArticleViewer({ items }: { items: NewsItem[] }) {
   const [translationLang, setTranslationLang] = useState<string | null>(null);
   const [translatedContent, setTranslatedContent] = useState<{ title: string; description: string; paragraphs: string[] } | null>(null);
   const [isTranslating, setIsTranslating] = useState(false);
+  const { lang: siteLang } = useNewsTranslation();
   const item = items[readerIndex] || items[0];
   const paragraphs = useMemo(() => articleParagraphs(item), [item]);
   const containerRef = useRef<HTMLDivElement | null>(null);
