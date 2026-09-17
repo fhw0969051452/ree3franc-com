@@ -794,13 +794,7 @@ async function fetchRemoteImage(parsed: URL): Promise<{ body: ArrayBuffer; conte
   const body = await res.arrayBuffer();
   if (body.byteLength > MAX_IMAGE_BYTES) return json({ error: "image-too-large" }, 413);
 
-  return new Response(body, {
-    headers: {
-      ...corsHeaders,
-      "Content-Type": contentType,
-      "Cache-Control": "public, max-age=86400",
-    },
-  });
+  return { body, contentType };
 }
 
 async function handleImageProxy(url: URL) {
