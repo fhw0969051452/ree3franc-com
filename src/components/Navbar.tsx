@@ -374,6 +374,7 @@ export const Navbar = () => {
                 <ThemeSwitcher />
                 <GoogleTranslate />
               </div>
+              <BackgroundVideoPicker />
               <button
                 type="button"
                 ref={positionToggleRef}
