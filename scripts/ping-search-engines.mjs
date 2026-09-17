@@ -118,7 +118,7 @@ async function gscSubmit() {
         headers: { ...headers, "Content-Type": "application/json" },
         body: JSON.stringify({
           inspectionUrl: `${SITE}${path}`,
-          siteUrl: siteUrl.startsWith("sc-domain:") ? `${SITE}/` : siteUrl,
+          siteUrl,
         }),
       });
       const body = await r.text();
