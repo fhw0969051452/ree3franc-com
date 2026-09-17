@@ -125,6 +125,7 @@ export const Navbar = () => {
 
   const [positionMenuOpen, setPositionMenuOpen] = useState(false);
   const positionToggleRef = useRef<HTMLButtonElement | null>(null);
+  const positionMenuRef = useRef<HTMLDivElement | null>(null);
   const [positionMenuStyle, setPositionMenuStyle] = useState<{ top: number; left: number } | null>(null);
 
   const selectNavPosition = useCallback(
