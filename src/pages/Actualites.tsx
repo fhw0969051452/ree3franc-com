@@ -635,11 +635,6 @@ function NewsArchiveSubPage() {
     );
   }, [items, query]);
 
-  const handleClear = async () => {
-    await clearNewsArchive();
-    setItems([]);
-    toast.success("Archives locales vidées");
-  };
 
   return (
     <PageShell className="actualites-monochrome">
