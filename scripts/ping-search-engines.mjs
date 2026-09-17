@@ -16,7 +16,7 @@ const SITEMAPS = [
   `${SITE}/sitemap-shop.xml`,
   `${SITE}/sitemap-actualites.xml`,
 ];
-const KEY_PATHS = [
+const BASE_PATHS = [
   "/",
   "/moments",
   "/cinema",
@@ -29,28 +29,45 @@ const KEY_PATHS = [
   "/nous-ecrire",
   "/podium",
 ];
+// Locales publiées (le français est servi à la racine).
+const LOCALES = ["en", "es", "de", "it", "pt", "ja", "zh"];
+const KEY_PATHS = [
+  ...BASE_PATHS,
+  ...LOCALES.flatMap((l) => BASE_PATHS.map((p) => (p === "/" ? `/${l}` : `/${l}${p}`))),
+];
+
+function chunk(arr, size) {
+  const out = [];
+  for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+  return out;
+}
 
 async function indexNow() {
-  const urlList = KEY_PATHS.map((p) => `${SITE}${p}`);
-  // Un seul POST IndexNow suffit : Bing, Yandex, Seznam, Naver et Yep partagent l'index.
-  for (const endpoint of ["https://api.indexnow.org/indexnow", "https://yandex.com/indexnow"]) {
-    try {
-      const r = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json; charset=utf-8" },
-        body: JSON.stringify({ host: HOST, key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList }),
-      });
-      console.log(`[indexnow] ${endpoint} → ${r.status}`);
-    } catch (e) {
-      console.warn(`[indexnow] ${endpoint} échec:`, e.message);
-    }
-  }
-  for (const sm of SITEMAPS) {
-    try {
-      const r = await fetch(`https://www.bing.com/ping?sitemap=${encodeURIComponent(sm)}`);
-      console.log(`[bing] ${sm} → ${r.status}`);
-    } catch (e) {
-      console.warn("[bing] échec:", e.message);
+  // IndexNow couvre Bing/Microsoft, Yandex, Seznam, Naver et Yep (index partagé).
+  const urlList = [...KEY_PATHS.map((p) => `${SITE}${p}`), ...SITEMAPS];
+  const endpoints = [
+    "https://api.indexnow.org/indexnow",
+    "https://www.bing.com/indexnow",
+    "https://yandex.com/indexnow",
+    "https://search.seznam.cz/indexnow",
+  ];
+  for (const endpoint of endpoints) {
+    for (const batch of chunk(urlList, 100)) {
+      try {
+        const r = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+          body: JSON.stringify({
+            host: HOST,
+            key: INDEXNOW_KEY,
+            keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`,
+            urlList: batch,
+          }),
+        });
+        console.log(`[indexnow] ${endpoint} (${batch.length} urls) → ${r.status}`);
+      } catch (e) {
+        console.warn(`[indexnow] ${endpoint} échec:`, e.message);
+      }
     }
   }
 }
@@ -94,14 +111,14 @@ async function gscSubmit() {
     }
   }
 
-  for (const path of KEY_PATHS) {
+  for (const path of BASE_PATHS) {
     try {
       const r = await fetch(`${base}/v1/urlInspection/index:inspect`, {
         method: "POST",
         headers: { ...headers, "Content-Type": "application/json" },
         body: JSON.stringify({
           inspectionUrl: `${SITE}${path}`,
-          siteUrl: siteUrl.startsWith("sc-domain:") ? `${SITE}/` : siteUrl,
+          siteUrl,
         }),
       });
       const body = await r.text();

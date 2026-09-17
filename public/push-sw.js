@@ -8,8 +8,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(title, {
       body: payload.body || 'Nouveau contenu disponible sur ree3franc.',
-      icon: payload.icon || '/lovanet-icon-192.png?v=20',
-      badge: payload.badge || '/lovanet-icon-192.png?v=20',
+      icon: payload.icon || '/ree3franc-icon-192.png?v=22',
+      badge: payload.badge || '/ree3franc-icon-192.png?v=22',
       data: { url: payload.url || '/' },
       tag: payload.tag || 'lovanet-push',
       renotify: true,
