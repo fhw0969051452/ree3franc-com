@@ -43,7 +43,7 @@ export default function Podium() {
       </Helmet>
 
       <section className="container mx-auto px-4 lg:px-8 py-8 md:py-12 max-w-6xl">
-        <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-2xl">
+        <div className="mx-auto w-full overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-2xl sm:max-w-3xl">
           <video
             ref={videoRef}
             src={podiumVideo.url}
