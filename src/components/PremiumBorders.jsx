@@ -1,6 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import firstBackgroundVideo from '@/assets/background-video-premier.mp4.asset.json';
+import {
+  BACKGROUND_VIDEO_EVENT,
+  getBackgroundVideoById,
+  getStoredBackgroundVideoId,
+} from '@/lib/backgroundVideos';
 
 const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
 
@@ -55,6 +59,14 @@ export const PremiumBorders = () => {
   });
 
   const backgroundVideoRef = useRef(null);
+  const [backgroundVideoId, setBackgroundVideoIdState] = useState(() => getStoredBackgroundVideoId());
+  const backgroundVideoUrl = getBackgroundVideoById(backgroundVideoId).url;
+
+  useEffect(() => {
+    const sync = () => setBackgroundVideoIdState(getStoredBackgroundVideoId());
+    window.addEventListener(BACKGROUND_VIDEO_EVENT, sync);
+    return () => window.removeEventListener(BACKGROUND_VIDEO_EVENT, sync);
+  }, []);
 
   // Wait 20 seconds after the video ends before looping it again
   useEffect(() => {
@@ -72,7 +84,7 @@ export const PremiumBorders = () => {
       video.removeEventListener('ended', handleEnded);
       if (delayTimer !== null) window.clearTimeout(delayTimer);
     };
-  }, []);
+  }, [backgroundVideoUrl]);
 
   useEffect(() => {
     const obs = new MutationObserver(() => {
@@ -103,7 +115,8 @@ export const PremiumBorders = () => {
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background">
       <video
         ref={backgroundVideoRef}
-        src={firstBackgroundVideo.url}
+        key={backgroundVideoUrl}
+        src={backgroundVideoUrl}
         className="absolute inset-0 h-full w-full object-cover opacity-45"
         autoPlay
         muted

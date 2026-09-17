@@ -24,6 +24,7 @@ import { useCart } from "@/context/CartContext";
 import { motion } from "framer-motion";
 
 import GoogleTranslate from "@/components/GoogleTranslate";
+import BackgroundVideoPicker from "@/components/BackgroundVideoPicker";
 import { UserProfileWidget } from "@/components/UserProfileWidget";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { MobileNavFloater } from "@/components/MobileNavFloater";
@@ -374,6 +375,7 @@ export const Navbar = () => {
                 <ThemeSwitcher />
                 <GoogleTranslate />
               </div>
+              <BackgroundVideoPicker />
               <button
                 type="button"
                 ref={positionToggleRef}
