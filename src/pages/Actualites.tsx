@@ -306,6 +306,13 @@ function AutoArticleViewer({ items }: { items: NewsItem[] }) {
     }
   };
 
+  // Auto-apply the visitor language (detected on first visit) to the open article.
+  useEffect(() => {
+    if (!item || siteLang === "fr" || translationLang === siteLang || isTranslating) return;
+    void handleTranslate(siteLang);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [item, siteLang]);
+
   useEffect(() => {
     if (!items.length || isPaused) return undefined;
     setCountdown(19);
