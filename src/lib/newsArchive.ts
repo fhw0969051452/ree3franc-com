@@ -2,7 +2,7 @@
 // Chaque article affiché est conservé sur l'appareil — texte ET images —
 // pour pouvoir être reconsulté hors ligne depuis /actus/archives.
 import { idbDeleteByPrefix, idbGet, idbSet } from "./animeCache";
-import { API_BASE } from "./apiBase";
+import { API_BASE, API_HEADERS } from "./apiBase";
 
 const KEY = "news.archive";
 const IMG_PREFIX = "news.img:";
@@ -51,6 +51,55 @@ async function fetchBlob(target: string): Promise<Blob | undefined> {
   } catch {
     return undefined;
   }
+}
+
+function dataUrlToBlob(dataUrl: string): Blob | undefined {
+  const match = /^data:([^;,]+);base64,(.+)$/i.exec(dataUrl);
+  if (!match) return undefined;
+  try {
+    const binary = atob(match[2]);
+    const chunks: Uint8Array[] = [];
+    const chunkSize = 8192;
+    for (let index = 0; index < binary.length; index += chunkSize) {
+      const slice = binary.slice(index, index + chunkSize);
+      const bytes = new Uint8Array(slice.length);
+      for (let byteIndex = 0; byteIndex < slice.length; byteIndex += 1) {
+        bytes[byteIndex] = slice.charCodeAt(byteIndex);
+      }
+      chunks.push(bytes);
+    }
+    return new Blob(chunks, { type: match[1] });
+  } catch {
+    return undefined;
+  }
+}
+
+async function cacheImagesThroughArchiveRelay(urls: string[]): Promise<Set<string>> {
+  const saved = new Set<string>();
+  if (!urls.length) return saved;
+
+  try {
+    const res = await fetch(`${API_BASE}/news/archive-images`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...API_HEADERS },
+      body: JSON.stringify({ urls }),
+    });
+    if (!res.ok) return saved;
+
+    const payload = await res.json();
+    const images = Array.isArray(payload?.images) ? payload.images : [];
+    for (const image of images) {
+      if (typeof image?.url !== "string" || typeof image?.dataUrl !== "string") continue;
+      const blob = dataUrlToBlob(image.dataUrl);
+      if (!blob || !blob.size || blob.size > MAX_IMAGE_BYTES) continue;
+      await idbSet(`${IMG_PREFIX}${image.url}`, blob);
+      saved.add(image.url);
+    }
+  } catch {
+    // Les sources restantes restent visibles via leur URL distante si elles refusent aussi le relais.
+  }
+
+  return saved;
 }
 
 async function cacheImage(url: string): Promise<boolean> {
@@ -124,12 +173,22 @@ export async function archiveNewsItems(items: ArchivedNews[]): Promise<ArchivedN
   const trimmed = order; // conservation sans limite de durée ni de nombre
   await idbSet(KEY, trimmed);
 
-  // Copie des images en tâche de fond, séquentiellement pour ménager le réseau.
+  // Copie des images en tâche de fond, avec relais pour les sources qui bloquent le navigateur.
   void (async () => {
     const urls = Array.from(new Set(incoming.flatMap(imageUrlsOf)));
     const CONCURRENCY = 6;
+    const failed: string[] = [];
     for (let i = 0; i < urls.length; i += CONCURRENCY) {
-      await Promise.all(urls.slice(i, i + CONCURRENCY).map((url) => cacheImage(url)));
+      const chunk = urls.slice(i, i + CONCURRENCY);
+      const results = await Promise.all(chunk.map((url) => cacheImage(url)));
+      results.forEach((ok, index) => {
+        if (!ok) failed.push(chunk[index]);
+      });
+    }
+
+    const RELAY_BATCH_SIZE = 10;
+    for (let i = 0; i < failed.length; i += RELAY_BATCH_SIZE) {
+      await cacheImagesThroughArchiveRelay(failed.slice(i, i + RELAY_BATCH_SIZE));
     }
   })();
 
