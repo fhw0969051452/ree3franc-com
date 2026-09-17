@@ -144,7 +144,7 @@ function StationBuilding() {
           anchorX="center"
           anchorY="middle"
         >
-          ⚡ STATION ree3franc ⚡
+          ⚡ ree3franc ⚡
         </Text>
       </Float>
       
@@ -2078,6 +2078,7 @@ function BridgeSimpleRamps({ isNight }) {
         { z: -7, faceZ: 1 },
         { z: 20.5, faceZ: -1 },
       ].map((entry, ei) => (
+          <group key={`entry-${ei}`} position={[0, 0, entry.z]}>
           {/* Plateforme d'entrée — GRIS ACIER brillant entre les poteaux et la rampe */}
           <mesh position={[0, 0.12, 0]}>
             <boxGeometry args={[6.2, 0.24, 3.2]} />
