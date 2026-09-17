@@ -47,7 +47,7 @@ export default function Podium() {
           <video
             ref={videoRef}
             src={podiumVideo.url}
-            className="aspect-video w-full object-cover"
+            className="block w-full h-auto object-contain"
             autoPlay
             loop
             playsInline
