@@ -1,5 +1,6 @@
 import { PageShell } from "@/components/PageShell";
 import HomeTrailerShowcase from "@/components/HomeTrailerShowcase";
+import momentsTopVideo from "@/assets/moments-top.mp4.asset.json";
 
 const Index = () => {
   return (
@@ -16,6 +17,19 @@ const Index = () => {
             WebkitBackdropFilter: "blur(20px) saturate(1.1)",
           }}
         />
+      </section>
+
+      <section className="container mx-auto px-4 lg:px-8 pt-8 md:pt-12 max-w-6xl">
+        <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-2xl">
+          <video
+            src={momentsTopVideo.url}
+            className="aspect-video w-full object-cover"
+            autoPlay
+            loop
+            muted
+            playsInline
+          />
+        </div>
       </section>
 
       <HomeTrailerShowcase />
