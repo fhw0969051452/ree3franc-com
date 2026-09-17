@@ -7071,13 +7071,18 @@ function FerryGameplayHUD() {
   };
 
   return (
-    <div className="fixed left-4 top-20 z-[130] pointer-events-auto" data-testid="ferry-gameplay-hud">
-      <div className="rounded-2xl border border-cyan-300/30 bg-slate-950/72 px-3 py-3 shadow-[0_20px_50px_-30px_rgba(34,211,238,0.8)] backdrop-blur-md">
+    <div
+      className="fixed bottom-4 left-1/2 z-[400] -translate-x-1/2"
+      style={{ pointerEvents: 'auto' }}
+      data-testid="ferry-gameplay-hud"
+    >
+      <div className="rounded-2xl border border-cyan-300/30 bg-slate-950/72 px-3 py-3 shadow-[0_20px_50px_-30px_rgba(34,211,238,0.8)] backdrop-blur-md" style={{ pointerEvents: 'auto' }}>
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200">Hub Ferry Gameplay</span>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200">Caméras du Port</span>
           <button
             type="button"
             onClick={() => setCollapsed((v) => !v)}
+            style={{ pointerEvents: 'auto', cursor: 'pointer' }}
             className="rounded-full border border-white/20 px-2 py-1 text-[10px] font-semibold text-white/90 hover:bg-white/10"
           >
             {collapsed ? 'Ouvrir' : 'Réduire'}
@@ -7099,7 +7104,8 @@ function FerryGameplayHUD() {
                   key={action}
                   type="button"
                   onClick={() => runCameraAction(action)}
-                  className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-white/20"
+                  style={{ pointerEvents: 'auto', cursor: 'pointer' }}
+                  className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-white/20 active:bg-white/30"
                 >
                   {label}
                 </button>
@@ -7136,8 +7142,8 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const introProgressRef = useRef(0);
   const introPhaseStartRef = useRef(null);
 
-  const initialView = useMemo(() => ({ position: [isMobile ? 7.5 : 7.5, isMobile ? 14.5 : 16.5, isMobile ? 44 : 52], target: [7.5, 2.2, -1.5], fov: isMobile ? 78 : 74 }), [isMobile]);
-  const defaultView = useMemo(() => ({ position: [isMobile ? 20 : 19, isMobile ? 9.2 : 7.6, isMobile ? 20 : 18], target: [7.5, 1.5, -1.5], fov: isMobile ? 74 : 68 }), [isMobile]);
+  const initialView = useMemo(() => ({ position: [isMobile ? 16 : 16, isMobile ? 5.4 : 5.2, isMobile ? 22 : 21], target: [7.5, 0.9, -14], fov: isMobile ? 76 : 70 }), [isMobile]);
+  const defaultView = useMemo(() => ({ position: [isMobile ? 16 : 16, isMobile ? 5.4 : 5.2, isMobile ? 22 : 21], target: [7.5, 0.9, -14], fov: isMobile ? 76 : 70 }), [isMobile]);
   const seaView = useMemo(() => ({ position: [isMobile ? -0.5 : -1.8, isMobile ? 8.7 : 7.2, isMobile ? 28 : 26], target: [-16, 1.8, 6], fov: isMobile ? 82 : 76 }), [isMobile]);
   const birdView = useMemo(() => ({ position: [isMobile ? 78 : 76, isMobile ? 13.2 : 11.2, isMobile ? 57 : 52], target: [52, 2.2, 31], fov: isMobile ? 94 : 86 }), [isMobile]);
   const trainCityView = useMemo(() => ({ position: [isMobile ? -112 : -124, isMobile ? 31 : 38, isMobile ? -28 : -16], target: [isMobile ? -18 : -18, isMobile ? 7.6 : 8.8, isMobile ? -168 : -170], fov: isMobile ? 80 : 74 }), [isMobile]);
