@@ -718,6 +718,7 @@ async function handleNewsDetail(slug: string) {
 
 const MAX_IMAGE_BYTES = Number(Deno.env.get("MAX_IMAGE_BYTES") || 5 * 1024 * 1024);
 const IMAGE_FETCH_TIMEOUT_MS = 8000;
+const ARCHIVE_IMAGE_BATCH_LIMIT = 10;
 
 async function validateProxyTarget(candidate: URL): Promise<string | null> {
   if (candidate.username || candidate.password) return "bad-url";
@@ -726,17 +727,7 @@ async function validateProxyTarget(candidate: URL): Promise<string | null> {
   return null;
 }
 
-async function handleImageProxy(url: URL) {
-  const target = url.searchParams.get("url");
-  if (!target) return json({ error: "missing-url" }, 400);
-
-  let parsed: URL;
-  try {
-    parsed = new URL(target);
-  } catch {
-    return json({ error: "bad-url" }, 400);
-  }
-
+async function fetchRemoteImage(parsed: URL): Promise<{ body: ArrayBuffer; contentType: string } | Response> {
   const initialError = await validateProxyTarget(parsed);
   if (initialError) return json({ error: initialError }, initialError === "blocked-host" ? 403 : 400);
 
@@ -810,6 +801,87 @@ async function handleImageProxy(url: URL) {
       "Cache-Control": "public, max-age=86400",
     },
   });
+}
+
+async function handleImageProxy(url: URL) {
+  const target = url.searchParams.get("url");
+  if (!target) return json({ error: "missing-url" }, 400);
+
+  let parsed: URL;
+  try {
+    parsed = new URL(target);
+  } catch {
+    return json({ error: "bad-url" }, 400);
+  }
+
+  const result = await fetchRemoteImage(parsed);
+  if (result instanceof Response) return result;
+
+  return new Response(result.body, {
+    headers: {
+      ...corsHeaders,
+      "Content-Type": result.contentType,
+      "Cache-Control": "public, max-age=86400",
+    },
+  });
+}
+
+function arrayBufferToBase64(buffer: ArrayBuffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  const chunkSize = 0x8000;
+  for (let index = 0; index < bytes.length; index += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(index, index + chunkSize));
+  }
+  return btoa(binary);
+}
+
+async function handleArchiveImages(req: Request) {
+  if (!requirePublicClientKey(req) && !(await requireSyncSecret(req))) return json({ error: "unauthorized" }, 401);
+
+  const body = await req.json().catch(() => null);
+  const urls = Array.isArray(body?.urls)
+    ? body.urls.filter((value: unknown): value is string => typeof value === "string" && value.length <= 2048)
+    : [];
+
+  if (!urls.length) return json({ images: [], failed: [] });
+  if (urls.length > ARCHIVE_IMAGE_BATCH_LIMIT) return json({ error: "too-many-urls", limit: ARCHIVE_IMAGE_BATCH_LIMIT }, 400);
+
+  const uniqueUrls = Array.from(new Set(urls));
+  const images: Array<{ url: string; dataUrl: string; contentType: string; bytes: number }> = [];
+  const failed: Array<{ url: string; error: string }> = [];
+
+  for (const target of uniqueUrls) {
+    let parsed: URL;
+    try {
+      parsed = new URL(target);
+    } catch {
+      failed.push({ url: target, error: "bad-url" });
+      continue;
+    }
+
+    const result = await fetchRemoteImage(parsed);
+    if (result instanceof Response) {
+      let error = "fetch-failed";
+      try {
+        const payload = await result.clone().json();
+        if (typeof payload?.error === "string") error = payload.error;
+      } catch {
+        // keep generic error
+      }
+      failed.push({ url: target, error });
+      continue;
+    }
+
+    images.push({
+      url: target,
+      dataUrl: `data:${result.contentType};base64,${arrayBufferToBase64(result.body)}`,
+      contentType: result.contentType,
+      bytes: result.body.byteLength,
+    });
+  }
+
+  return json({ images, failed });
 }
 
 /* ---------------------------------- router -------------------------------- */
@@ -1059,6 +1131,7 @@ Deno.serve(async (req) => {
     }
     if (route === "prime/catalog") return await handlePrimeCatalog(url);
     if (route === "news/home") return await handleNewsHome();
+    if (route === "news/archive-images" && req.method === "POST") return await handleArchiveImages(req);
     if (route === "news/image-proxy") return await handleImageProxy(url);
     if (route === "image-proxy") return await handleImageProxy(url);
     if (route === "sync/news" && req.method === "POST") {
