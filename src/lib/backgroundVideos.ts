@@ -22,9 +22,42 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
 
 export const DEFAULT_BACKGROUND_VIDEO_ID = BACKGROUND_VIDEOS[0].id;
 export const BACKGROUND_VIDEO_STORAGE_KEY = "ree3franc:background-video";
+export const BACKGROUND_VIDEO_PAGES_KEY = "ree3franc:background-video-pages";
+export const BACKGROUND_VIDEO_PLAYBACK_KEY = "ree3franc:background-video-playback";
 export const BACKGROUND_VIDEO_EVENT = "ree3franc:background-video-change";
 
-export const getStoredBackgroundVideoId = (): string => {
+/** Clé de page normalisée à partir du chemin courant. */
+export const getPageKey = (pathname?: string): string => {
+  const path = pathname ?? (typeof window !== "undefined" ? window.location.pathname : "/");
+  const clean = path.replace(/\/+$/, "");
+  return clean === "" ? "/" : clean;
+};
+
+const readMap = (key: string): Record<string, string> => {
+  try {
+    const raw = localStorage.getItem(key);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (parsed && typeof parsed === "object") return parsed as Record<string, string>;
+  } catch {
+    /* ignore */
+  }
+  return {};
+};
+
+const writeMap = (key: string, value: Record<string, string>) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* ignore */
+  }
+};
+
+const emit = () => {
+  window.dispatchEvent(new CustomEvent(BACKGROUND_VIDEO_EVENT));
+};
+
+/** Vidéo globale (repli lorsqu'aucun choix n'existe pour la page). */
+export const getGlobalBackgroundVideoId = (): string => {
   try {
     const stored = localStorage.getItem(BACKGROUND_VIDEO_STORAGE_KEY);
     if (stored && BACKGROUND_VIDEOS.some((video) => video.id === stored)) return stored;
@@ -34,14 +67,54 @@ export const getStoredBackgroundVideoId = (): string => {
   return DEFAULT_BACKGROUND_VIDEO_ID;
 };
 
+/** Vidéo retenue pour la page demandée. */
+export const getStoredBackgroundVideoId = (pathname?: string): string => {
+  const perPage = readMap(BACKGROUND_VIDEO_PAGES_KEY)[getPageKey(pathname)];
+  if (perPage && BACKGROUND_VIDEOS.some((video) => video.id === perPage)) return perPage;
+  return getGlobalBackgroundVideoId();
+};
+
 export const getBackgroundVideoById = (id: string): BackgroundVideoOption =>
   BACKGROUND_VIDEOS.find((video) => video.id === id) ?? BACKGROUND_VIDEOS[0];
 
-export const setBackgroundVideoId = (id: string) => {
-  try {
-    localStorage.setItem(BACKGROUND_VIDEO_STORAGE_KEY, id);
-  } catch {
-    /* ignore */
+/** scope "page" = uniquement la page courante, "site" = tout le site. */
+export const setBackgroundVideoId = (id: string, scope: "page" | "site" = "site", pathname?: string) => {
+  if (scope === "page") {
+    const map = readMap(BACKGROUND_VIDEO_PAGES_KEY);
+    map[getPageKey(pathname)] = id;
+    writeMap(BACKGROUND_VIDEO_PAGES_KEY, map);
+  } else {
+    try {
+      localStorage.setItem(BACKGROUND_VIDEO_STORAGE_KEY, id);
+    } catch {
+      /* ignore */
+    }
+    const map = readMap(BACKGROUND_VIDEO_PAGES_KEY);
+    delete map[getPageKey(pathname)];
+    writeMap(BACKGROUND_VIDEO_PAGES_KEY, map);
   }
-  window.dispatchEvent(new CustomEvent(BACKGROUND_VIDEO_EVENT, { detail: id }));
+  emit();
+};
+
+export const clearPageBackgroundVideo = (pathname?: string) => {
+  const map = readMap(BACKGROUND_VIDEO_PAGES_KEY);
+  delete map[getPageKey(pathname)];
+  writeMap(BACKGROUND_VIDEO_PAGES_KEY, map);
+  emit();
+};
+
+export const hasPageBackgroundVideo = (pathname?: string): boolean =>
+  Boolean(readMap(BACKGROUND_VIDEO_PAGES_KEY)[getPageKey(pathname)]);
+
+/** Lecture / pause, mémorisée par page. */
+export const isBackgroundVideoPlaying = (pathname?: string): boolean => {
+  const value = readMap(BACKGROUND_VIDEO_PLAYBACK_KEY)[getPageKey(pathname)];
+  return value !== "paused";
+};
+
+export const setBackgroundVideoPlaying = (playing: boolean, pathname?: string) => {
+  const map = readMap(BACKGROUND_VIDEO_PLAYBACK_KEY);
+  map[getPageKey(pathname)] = playing ? "playing" : "paused";
+  writeMap(BACKGROUND_VIDEO_PLAYBACK_KEY, map);
+  emit();
 };

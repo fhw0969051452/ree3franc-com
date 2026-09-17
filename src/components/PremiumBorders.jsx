@@ -1,24 +1,40 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   BACKGROUND_VIDEO_EVENT,
   getBackgroundVideoById,
   getStoredBackgroundVideoId,
+  isBackgroundVideoPlaying,
 } from '@/lib/backgroundVideos';
 
 const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
 
-// Arrière-plan : uniquement la vidéo de fond. Les anciens décors animés 3D
-// (bandes et blocs fluo) ont été retirés du site.
+// Arrière-plan : uniquement la vidéo de fond, choisie (et mise en pause) par page.
 export const PremiumBorders = () => {
   const backgroundVideoRef = useRef(null);
-  const [backgroundVideoId, setBackgroundVideoIdState] = useState(() => getStoredBackgroundVideoId());
+  const location = useLocation();
+  const pathname = location?.pathname;
+  const [backgroundVideoId, setBackgroundVideoIdState] = useState(() => getStoredBackgroundVideoId(pathname));
+  const [playing, setPlaying] = useState(() => isBackgroundVideoPlaying(pathname));
   const backgroundVideoUrl = getBackgroundVideoById(backgroundVideoId).url;
 
   useEffect(() => {
-    const sync = () => setBackgroundVideoIdState(getStoredBackgroundVideoId());
+    const sync = () => {
+      setBackgroundVideoIdState(getStoredBackgroundVideoId(pathname));
+      setPlaying(isBackgroundVideoPlaying(pathname));
+    };
+    sync();
     window.addEventListener(BACKGROUND_VIDEO_EVENT, sync);
     return () => window.removeEventListener(BACKGROUND_VIDEO_EVENT, sync);
-  }, []);
+  }, [pathname]);
+
+  // Appliquer lecture / pause
+  useEffect(() => {
+    const video = backgroundVideoRef.current;
+    if (!video) return;
+    if (playing) video.play().catch(() => {});
+    else video.pause();
+  }, [playing, backgroundVideoUrl]);
 
   // Attendre 20 secondes après la fin de la vidéo avant de la relancer
   useEffect(() => {
@@ -27,6 +43,7 @@ export const PremiumBorders = () => {
     let delayTimer = null;
     const handleEnded = () => {
       delayTimer = window.setTimeout(() => {
+        if (!isBackgroundVideoPlaying(pathname)) return;
         video.currentTime = 0;
         video.play().catch(() => {});
       }, BACKGROUND_VIDEO_LOOP_DELAY_MS);
@@ -36,7 +53,7 @@ export const PremiumBorders = () => {
       video.removeEventListener('ended', handleEnded);
       if (delayTimer !== null) window.clearTimeout(delayTimer);
     };
-  }, [backgroundVideoUrl]);
+  }, [backgroundVideoUrl, pathname]);
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background">
@@ -45,7 +62,7 @@ export const PremiumBorders = () => {
         key={backgroundVideoUrl}
         src={backgroundVideoUrl}
         className="absolute inset-0 h-full w-full object-cover"
-        autoPlay
+        autoPlay={playing}
         muted
         playsInline
         preload="auto"
