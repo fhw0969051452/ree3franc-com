@@ -7078,7 +7078,7 @@ function FerryGameplayHUD() {
     >
       <div className="rounded-2xl border border-cyan-300/30 bg-slate-950/72 px-3 py-3 shadow-[0_20px_50px_-30px_rgba(34,211,238,0.8)] backdrop-blur-md" style={{ pointerEvents: 'auto' }}>
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200">Caméras de la Baie</span>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200">Vues de la Baie</span>
           <button
             type="button"
             onClick={() => setCollapsed((v) => !v)}
