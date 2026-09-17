@@ -13,7 +13,7 @@ const HubModeSwitch = ({ mode, onChange }: { mode: HubMode; onChange: (m: HubMod
   >
     {([
       { id: "free" as HubMode, label: "Navigation libre" },
-      { id: "ferry" as HubMode, label: "Port Ferry" },
+      { id: "ferry" as HubMode, label: "Quai Littoral" },
     ]).map((option) => (
       <button
         key={option.id}

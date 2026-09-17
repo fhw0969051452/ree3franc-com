@@ -1030,7 +1030,7 @@ function CityCircuitRailway({ night, centerZ }) {
         <mesh position={[0, 0.12, 0]}><boxGeometry args={[2.2, 0.08, 1.2]} /><meshStandardMaterial color="#1a1f26" roughness={0.82} /></mesh>
         <mesh position={[-0.3, 0.46, 0.15]}><boxGeometry args={[0.3, 0.46, 0.22]} /><meshStandardMaterial color="#0f1216" roughness={0.42} /></mesh>
         <mesh position={[0.25, 0.56, 0.18]}><boxGeometry args={[0.24, 0.6, 0.18]} /><meshStandardMaterial color="#7a1426" roughness={0.42} /></mesh>
-        <Text position={[0, 1.22, 0.92]} fontSize={0.18} color="#ffe08a" anchorX="center">VIP PICKUP</Text>
+        <Text position={[0, 1.22, 0.92]} fontSize={0.18} color="#ffe08a" anchorX="center">SERVICE PRIVÉ</Text>
       </group>
       <group position={[98, 0, centerZ + 24]}>
         {[[-0.8, -0.55], [0, -0.55], [0.8, -0.55]].map(([x, z], i) => (
@@ -2787,7 +2787,7 @@ function MegaCityExpansion({ night, centerZ }) {
         <group position={[-18, 0, 18.5]}>
           <mesh position={[0, 3.2, 0]}><boxGeometry args={[10, 0.28, 6]} /><meshStandardMaterial color="#e9eef5" metalness={0.18} roughness={0.18} /></mesh>
           <mesh position={[0, 5.1, 2.95]}><boxGeometry args={[8.4, 1.1, 0.12]} /><meshStandardMaterial color="#13243a" emissive="#1a8aff" emissiveIntensity={night ? 2.1 : 0.16} /></mesh>
-          <Text position={[0, 5.12, 3.08]} fontSize={0.62} color="#ffffff" anchorX="center" fontWeight="bold">VIP ENTRY</Text>
+          <Text position={[0, 5.12, 3.08]} fontSize={0.62} color="#ffffff" anchorX="center" fontWeight="bold">ENTRÉE PRIVÉE</Text>
           {[-4.2, 4.2].map((x, i) => (
             <mesh key={`vip-post-${i}`} position={[x, 1.6, 0]}><boxGeometry args={[0.28, 3.2, 0.28]} /><meshStandardMaterial color="#d4dce4" metalness={0.92} roughness={0.08} /></mesh>
           ))}
