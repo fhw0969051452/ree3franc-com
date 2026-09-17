@@ -38,7 +38,7 @@ import { useIsAdmin } from "@/hooks/use-is-admin";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import { archiveNewsItems, readNewsArchive, type ArchivedNews } from "@/lib/newsArchive";
 
-import { API_BASE as API } from "@/lib/apiBase";
+import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
 const PRIMARY_SITE = getSiteOrigin();
 
 // Panneaux internes (Etat des flux, Radar AniList, Top momentum, Sources) :
