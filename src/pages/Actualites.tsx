@@ -38,7 +38,7 @@ import { useIsAdmin } from "@/hooks/use-is-admin";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import { archiveNewsItems, readNewsArchive, type ArchivedNews } from "@/lib/newsArchive";
 
-import { API_BASE as API } from "@/lib/apiBase";
+import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
 const PRIMARY_SITE = getSiteOrigin();
 
 // Panneaux internes (Etat des flux, Radar AniList, Top momentum, Sources) :
@@ -242,8 +242,8 @@ async function translateText(text: string, targetLanguage: string): Promise<stri
   try {
     const response = await fetch(`${API}/translate`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ texts: [text], target_lang: targetLanguage }),
+      headers: { "Content-Type": "application/json", ...API_HEADERS },
+      body: JSON.stringify({ texts: [text], target_lang: targetLanguage, source_lang: "fr" }),
     });
     if (!response.ok) throw new Error(`Translate error: ${response.status}`);
     const data = await response.json();
@@ -266,6 +266,7 @@ function AutoArticleViewer({ items }: { items: NewsItem[] }) {
   const [translationLang, setTranslationLang] = useState<string | null>(null);
   const [translatedContent, setTranslatedContent] = useState<{ title: string; description: string; paragraphs: string[] } | null>(null);
   const [isTranslating, setIsTranslating] = useState(false);
+  const { lang: siteLang } = useNewsTranslation();
   const item = items[readerIndex] || items[0];
   const paragraphs = useMemo(() => articleParagraphs(item), [item]);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -304,6 +305,13 @@ function AutoArticleViewer({ items }: { items: NewsItem[] }) {
       setIsTranslating(false);
     }
   };
+
+  // Auto-apply the visitor language (detected on first visit) to the open article.
+  useEffect(() => {
+    if (!item || siteLang === "fr" || translationLang === siteLang || isTranslating) return;
+    void handleTranslate(siteLang);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [item, siteLang]);
 
   useEffect(() => {
     if (!items.length || isPaused) return undefined;
@@ -713,6 +721,7 @@ function Actualites() {
   const [detailTranslationLang, setDetailTranslationLang] = useState<string | null>(null);
   const [detailTranslatedContent, setDetailTranslatedContent] = useState<{ title: string; description: string; paragraphs: string[] } | null>(null);
   const [isDetailTranslating, setIsDetailTranslating] = useState(false);
+  const { lang: newsLang } = useNewsTranslation();
   const { incrementQuest, unlockAchievement } = useGamification();
   
   // Also hook into detail rendering for reading quests
@@ -884,6 +893,13 @@ function Actualites() {
       setDetailTranslatedContent(null);
     }
   }, [slug, detail?.item]);
+
+  // Auto-apply the visitor language to the article detail page.
+  useEffect(() => {
+    if (!detail?.item || newsLang === "fr" || detailTranslationLang === newsLang || isDetailTranslating) return;
+    void handleDetailTranslate(newsLang);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [detail?.item, newsLang]);
 
   const pageTitle = detail?.item
     ? `${detail.item.title} | Actus ree3franc`

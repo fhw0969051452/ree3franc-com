@@ -200,7 +200,9 @@ async function googleTranslateApi(texts: string[], target: string): Promise<stri
   return rows.map((r: any, i: number) => String(r?.translatedText || texts[i]));
 }
 
-async function translateOne(text: string, target: string): Promise<string> {
+// Free translation providers, tried in order. Google's public gtx endpoint often
+// answers 429 from datacenter IPs, so we keep community mirrors as fallbacks.
+async function gtxTranslate(text: string, target: string): Promise<string> {
   const url =
     `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(target)}&dt=t&q=` +
     encodeURIComponent(text.slice(0, 4500));
@@ -216,12 +218,72 @@ async function translateOne(text: string, target: string): Promise<string> {
   return out;
 }
 
+async function myMemoryTranslate(text: string, target: string, source: string): Promise<string> {
+  const url =
+    `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 480))}` +
+    `&langpair=${encodeURIComponent(source)}|${encodeURIComponent(target)}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`mm-${res.status}`);
+  const data = await res.json();
+  const out = String(data?.responseData?.translatedText || "");
+  if (!out || /MYMEMORY WARNING|INVALID/i.test(out)) throw new Error("mm-empty");
+  return out;
+}
+
+const LIBRE_ENDPOINTS = [
+  "https://translate.disroot.org/translate",
+  "https://libretranslate.de/translate",
+];
+
+async function libreTranslate(text: string, target: string, source: string): Promise<string> {
+  let lastError: unknown = null;
+  for (const endpoint of LIBRE_ENDPOINTS) {
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ q: text.slice(0, 4500), source, target, format: "text" }),
+      });
+      if (!res.ok) throw new Error(`libre-${res.status}`);
+      const data = await res.json();
+      const out = String(data?.translatedText || "");
+      if (!out) throw new Error("libre-empty");
+      return out;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error("libre-failed");
+}
+
+async function translateOne(text: string, target: string, source = "fr"): Promise<string> {
+  const providers = [
+    () => gtxTranslate(text, target),
+    () => myMemoryTranslate(text, target, source),
+    () => libreTranslate(text, target, source),
+  ];
+  let lastError: unknown = null;
+  for (const run of providers) {
+    try {
+      const out = await run();
+      if (out && out.trim()) return out;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error("translate-failed");
+}
+
 async function handleTranslate(req: Request) {
   const body = await req.json().catch(() => ({}));
   const texts: string[] = Array.isArray(body?.texts) ? body.texts : body?.text ? [body.text] : [];
   const target = String(body?.target_lang || body?.target || "fr").toLowerCase();
+  const source = String(body?.source_lang || body?.source || "fr").toLowerCase();
   const clean = Array.from(new Set(texts.map((t) => String(t || "").trim()).filter(Boolean))).slice(0, 60);
   if (!clean.length) return json({ translations: [] });
+  if (target === source) {
+    return json({ translations: clean.map((text) => ({ original_text: text, translated_text: text })), target_lang: target });
+  }
 
   const translations: Array<{ original_text: string; translated_text: string }> = [];
   for (let i = 0; i < clean.length; i += 20) {
@@ -233,7 +295,7 @@ async function handleTranslate(req: Request) {
         const cached = getCache<string>(key, 86_400_000);
         if (cached) return { original_text: text, translated_text: cached };
         try {
-          const translated = await translateOne(text, target);
+          const translated = await translateOne(text, target, source);
           setCache(key, translated);
           return { original_text: text, translated_text: translated };
         } catch {
