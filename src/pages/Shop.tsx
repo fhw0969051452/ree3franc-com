@@ -24,6 +24,7 @@ import { CyberRadarTracker } from "@/components/shop/CyberRadarTracker";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 const PAGE_SIZE = 40;
 const DEFAULT_SHOP_ORIGIN = getSiteOrigin();
+const HIDDEN_SHOP_CATEGORIES = new Set<ShopCategory>(["poster", "apparel", "lovacoins"]);
 const SOURCE_LABEL: Record<ShopProduct["source"], string> = {
   youtube: "YouTube drop",
   tiktok: "TikTok drop",
@@ -121,7 +122,9 @@ const Shop = () => {
 
   const products = useMemo(() => {
     const hset = new Set(hidden);
-    return [...manual, ...ALL_PRODUCTS].filter((p) => !hset.has(p.id));
+    return [...manual, ...ALL_PRODUCTS].filter(
+      (p) => !hset.has(p.id) && !HIDDEN_SHOP_CATEGORIES.has(p.category),
+    );
   }, [manual, hidden]);
 
   // ensure uniqueness by id (safety)
@@ -373,7 +376,7 @@ const Shop = () => {
       {/* CATEGORY CHIPS */}
       <section className="container mx-auto px-3 sm:px-4 lg:px-8 pb-2">
         <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-2 no-scrollbar pt-3 sm:pt-4">
-          {[{ id: "all" as const, label: "Tous" }, ...SHOP_CATEGORIES].map((c) => {
+          {[{ id: "all" as const, label: "Tous" }, ...SHOP_CATEGORIES.filter((c) => !HIDDEN_SHOP_CATEGORIES.has(c.id))].map((c) => {
             const isActive = filter === c.id;
             return (
               <button key={c.id} onClick={() => setFilter(c.id as ShopCategory | "all")}
