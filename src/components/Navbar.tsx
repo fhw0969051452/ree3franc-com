@@ -142,7 +142,9 @@ export const Navbar = () => {
   }, [navPosition]);
 
   useEffect(() => {
-    const activityEvents: Array<keyof WindowEventMap> = ["pointerdown", "pointermove", "keydown", "scroll", "touchstart"];
+    // pointermove exclu : la barre ne doit pas clignoter à chaque déplacement
+    // de souris hors de la barre ; le survol du chevron ou de la barre l'ouvre.
+    const activityEvents: Array<keyof WindowEventMap> = ["pointerdown", "keydown", "scroll", "touchstart", "wheel"];
     activityEvents.forEach((eventName) => window.addEventListener(eventName, revealNav, { passive: true }));
     revealNav();
     return () => {
