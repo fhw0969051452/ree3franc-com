@@ -1939,17 +1939,9 @@ body[data-hide-decors] [data-animated-bg] {
   }
 
   .theme-shell::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    background:
-      radial-gradient(circle at 16% 14%, color-mix(in srgb, var(--theme-neon-b) 18%, transparent) 0%, transparent 24%),
-      radial-gradient(circle at 84% 18%, color-mix(in srgb, var(--theme-neon-a) 18%, transparent) 0%, transparent 24%),
-      radial-gradient(circle at 50% 110%, color-mix(in srgb, var(--theme-neon-c) 16%, transparent) 0%, transparent 28%);
-    opacity: 0.92;
+    content: none;
   }
+
 
   .theme-main-content {
     position: relative;
