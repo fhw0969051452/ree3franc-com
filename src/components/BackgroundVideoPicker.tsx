@@ -1,23 +1,39 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Clapperboard, X, Check } from "lucide-react";
+import { useLocation } from "react-router-dom";
+import { Clapperboard, X, Check, Play, Pause, Globe2, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   BACKGROUND_VIDEOS,
   BACKGROUND_VIDEO_EVENT,
   getStoredBackgroundVideoId,
   setBackgroundVideoId,
+  isBackgroundVideoPlaying,
+  setBackgroundVideoPlaying,
+  hasPageBackgroundVideo,
+  clearPageBackgroundVideo,
 } from "@/lib/backgroundVideos";
 
 export const BackgroundVideoPicker = () => {
   const [open, setOpen] = useState(false);
-  const [current, setCurrent] = useState(() => getStoredBackgroundVideoId());
+  const location = useLocation();
+  const pathname = location?.pathname;
+  const [scope, setScope] = useState<"page" | "site">(() =>
+    hasPageBackgroundVideo(pathname) ? "page" : "site",
+  );
+  const [current, setCurrent] = useState(() => getStoredBackgroundVideoId(pathname));
+  const [playing, setPlaying] = useState(() => isBackgroundVideoPlaying(pathname));
 
   useEffect(() => {
-    const sync = () => setCurrent(getStoredBackgroundVideoId());
+    const sync = () => {
+      setCurrent(getStoredBackgroundVideoId(pathname));
+      setPlaying(isBackgroundVideoPlaying(pathname));
+    };
+    sync();
+    setScope(hasPageBackgroundVideo(pathname) ? "page" : "site");
     window.addEventListener(BACKGROUND_VIDEO_EVENT, sync as EventListener);
     return () => window.removeEventListener(BACKGROUND_VIDEO_EVENT, sync as EventListener);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -29,8 +45,20 @@ export const BackgroundVideoPicker = () => {
   }, [open]);
 
   const choose = (id: string) => {
-    setBackgroundVideoId(id);
+    setBackgroundVideoId(id, scope, pathname);
     setCurrent(id);
+  };
+
+  const togglePlayback = () => {
+    const next = !playing;
+    setBackgroundVideoPlaying(next, pathname);
+    setPlaying(next);
+  };
+
+  const applyScope = (next: "page" | "site") => {
+    setScope(next);
+    if (next === "site") clearPageBackgroundVideo(pathname);
+    else setBackgroundVideoId(current, "page", pathname);
   };
 
   return (
@@ -68,6 +96,47 @@ export const BackgroundVideoPicker = () => {
                   aria-label="Fermer"
                 >
                   <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="mb-4 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={togglePlayback}
+                  className="nav-theme-chip inline-flex items-center gap-2 rounded-full px-4 py-2 font-orbitron text-[0.65rem] uppercase tracking-[0.14em]"
+                  data-testid="background-video-playback"
+                  aria-pressed={!playing}
+                >
+                  {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                  {playing ? "Pause" : "Lecture"}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => applyScope("page")}
+                  className={cn(
+                    "nav-theme-chip inline-flex items-center gap-2 rounded-full px-4 py-2 font-orbitron text-[0.65rem] uppercase tracking-[0.14em]",
+                    scope === "page" && "ring-1 ring-emerald-400",
+                  )}
+                  data-testid="background-video-scope-page"
+                  aria-pressed={scope === "page"}
+                >
+                  <FileText className="h-3.5 w-3.5" />
+                  Cette page
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => applyScope("site")}
+                  className={cn(
+                    "nav-theme-chip inline-flex items-center gap-2 rounded-full px-4 py-2 font-orbitron text-[0.65rem] uppercase tracking-[0.14em]",
+                    scope === "site" && "ring-1 ring-emerald-400",
+                  )}
+                  data-testid="background-video-scope-site"
+                  aria-pressed={scope === "site"}
+                >
+                  <Globe2 className="h-3.5 w-3.5" />
+                  Tout le site
                 </button>
               </div>
 
