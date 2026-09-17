@@ -130,6 +130,7 @@ export const Navbar = () => {
   const [positionMenuStyle, setPositionMenuStyle] = useState<{ top: number; left: number } | null>(null);
 
   const navShellRef = useRef<HTMLDivElement | null>(null);
+  const navLinksRef = useRef<HTMLElement | null>(null);
 
   const selectNavPosition = useCallback(
     (position: NavPosition) => {
