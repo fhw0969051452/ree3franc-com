@@ -497,9 +497,9 @@ function NewsCard({ item, priority = false, testId }: { item: NewsItem; priority
   const cardDescription = t(stripHtml(item.description || item.excerpt || item.content).slice(0, 220));
 
   return (
-    <Link to={`/actus/${item.slug}`} data-testid={testId} className="group block h-full break-inside-avoid">
+    <Link to={`/actus/${item.slug}`} data-testid={testId} className="group block break-inside-avoid">
       <Card
-        className="theme-panel-surface hover-lift h-full overflow-hidden rounded-[1.7rem] border border-[var(--theme-border-soft)] bg-transparent text-left transition-[transform,border-color,box-shadow] duration-300"
+        className="theme-panel-surface hover-lift overflow-hidden rounded-[1.7rem] border border-[var(--theme-border-soft)] bg-transparent text-left transition-[transform,border-color,box-shadow] duration-300"
         style={{ boxShadow: `0 18px 54px -34px ${theme.glow}, var(--theme-glow-2)` }}
       >
         <div className="relative aspect-[16/10] overflow-hidden">
@@ -543,7 +543,7 @@ function NewsCard({ item, priority = false, testId }: { item: NewsItem; priority
             </div>
           </div>
         </div>
-        <CardContent className="space-y-3 p-5 md:p-6 lg:p-7">
+        <CardContent className="space-y-2.5 p-5 pb-4 md:p-6 md:pb-5 lg:p-7 lg:pb-6">
           <h3 className="font-display text-xl font-black leading-tight text-white transition-colors group-hover:text-[var(--theme-link-hover)] md:text-2xl lg:text-[1.7rem]">
             {cardTitle}
           </h3>
@@ -1193,7 +1193,7 @@ function Actualites() {
               Actus anime, manga
             </h1>
 
-            <div className="grid gap-4 xl:grid-rows-[1fr_1fr]">
+              <div className="grid gap-4 items-start">
               <NewsCard item={rotatingHero || topHero} priority testId={`actualites-hero-card-${(rotatingHero || topHero).slug}`} />
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-2">
                 {(rotatingSideHero.length ? rotatingSideHero : sideHero).map((item) => (
