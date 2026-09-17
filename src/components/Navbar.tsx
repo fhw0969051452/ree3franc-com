@@ -123,10 +123,62 @@ export const Navbar = () => {
     }
   }, [scheduleNavCollapse]);
 
-  const cycleNavPosition = useCallback(() => {
-    setNavPosition((position) => getNextNavPosition(position));
-    revealNav();
-  }, [revealNav]);
+  const [positionMenuOpen, setPositionMenuOpen] = useState(false);
+  const positionToggleRef = useRef<HTMLButtonElement | null>(null);
+  const [positionMenuStyle, setPositionMenuStyle] = useState<{ top: number; left: number } | null>(null);
+
+  const selectNavPosition = useCallback(
+    (position: NavPosition) => {
+      setNavPosition(position);
+      setPositionMenuOpen(false);
+      revealNav();
+    },
+    [revealNav],
+  );
+
+  const updatePositionMenuStyle = useCallback(() => {
+    const rect = positionToggleRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const menuWidth = 190;
+    const menuHeight = 176;
+    if (navPosition === "top") {
+      setPositionMenuStyle({
+        top: Math.min(rect.bottom + 8, window.innerHeight - menuHeight - 8),
+        left: Math.max(8, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - 8)),
+      });
+    } else if (navPosition === "right") {
+      setPositionMenuStyle({
+        top: Math.max(8, Math.min(rect.top, window.innerHeight - menuHeight - 8)),
+        left: Math.max(8, rect.left - menuWidth - 8),
+      });
+    } else {
+      setPositionMenuStyle({
+        top: Math.max(8, Math.min(rect.top, window.innerHeight - menuHeight - 8)),
+        left: Math.min(rect.right + 8, window.innerWidth - menuWidth - 8),
+      });
+    }
+  }, [navPosition]);
+
+  useEffect(() => {
+    if (!positionMenuOpen) return;
+    updatePositionMenuStyle();
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (target && positionToggleRef.current?.contains(target)) return;
+      setPositionMenuOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPositionMenuOpen(false);
+    };
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", updatePositionMenuStyle);
+    return () => {
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", updatePositionMenuStyle);
+    };
+  }, [positionMenuOpen, updatePositionMenuStyle]);
 
   useEffect(() => {
     const onToggle = () => setFloatingMenuOpen((v) => !v);
