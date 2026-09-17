@@ -347,7 +347,7 @@ export const Navbar = () => {
 
 
 
-              <nav className="nav-primary-links mx-auto hidden flex-1 items-center justify-center gap-1 overflow-visible md:flex">
+              <nav ref={navLinksRef} className="nav-primary-links mx-auto hidden flex-1 items-center justify-center gap-1 md:flex">
                 {rotatingNavItems.map((item, index) => {
                   const active = isActivePath(item.to);
                   const Icon = item.icon;
