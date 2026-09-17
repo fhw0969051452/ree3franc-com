@@ -44,7 +44,7 @@ export const PremiumBorders = () => {
         ref={backgroundVideoRef}
         key={backgroundVideoUrl}
         src={backgroundVideoUrl}
-        className="absolute inset-0 h-full w-full object-cover opacity-45"
+        className="absolute inset-0 h-full w-full object-cover"
         autoPlay
         muted
         playsInline
