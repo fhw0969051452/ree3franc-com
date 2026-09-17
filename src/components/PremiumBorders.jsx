@@ -115,7 +115,8 @@ export const PremiumBorders = () => {
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background">
       <video
         ref={backgroundVideoRef}
-        src={firstBackgroundVideo.url}
+        key={backgroundVideoUrl}
+        src={backgroundVideoUrl}
         className="absolute inset-0 h-full w-full object-cover opacity-45"
         autoPlay
         muted
