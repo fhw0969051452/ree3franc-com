@@ -81,15 +81,45 @@ export const Navbar = () => {
   const [floatingMenuOpen, setFloatingMenuOpen] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
   const [navPosition, setNavPosition] = useState<NavPosition>(getStoredNavPosition);
-  const navIdleTimerRef = useRef<number | null>(null);
+  const navHoverRef = useRef(false);
+  const navCollapseTimerRef = useRef<number | null>(null);
+
+  const clearNavCollapseTimer = useCallback(() => {
+    if (navCollapseTimerRef.current !== null) {
+      window.clearTimeout(navCollapseTimerRef.current);
+      navCollapseTimerRef.current = null;
+    }
+  }, []);
+
+  const scheduleNavCollapse = useCallback(
+    (delay: number) => {
+      clearNavCollapseTimer();
+      navCollapseTimerRef.current = window.setTimeout(() => setNavVisible(false), delay);
+    },
+    [clearNavCollapseTimer],
+  );
 
   const revealNav = useCallback(() => {
     setNavVisible(true);
-    if (navIdleTimerRef.current !== null) {
-      window.clearTimeout(navIdleTimerRef.current);
+    // Sur souris : repli rapide en chevron dès que la barre n'est plus survolée.
+    // Sinon (tactile / clavier) : repli après le délai d'inactivité long.
+    scheduleNavCollapse(navHoverRef.current || !prefersHover() ? NAV_IDLE_MS : NAV_HOVER_COLLAPSE_MS);
+  }, [scheduleNavCollapse]);
+
+  const onNavPointerEnter = useCallback(() => {
+    navHoverRef.current = true;
+    if (prefersHover()) {
+      clearNavCollapseTimer();
+      setNavVisible(true);
     }
-    navIdleTimerRef.current = window.setTimeout(() => setNavVisible(false), NAV_IDLE_MS);
-  }, []);
+  }, [clearNavCollapseTimer]);
+
+  const onNavPointerLeave = useCallback(() => {
+    navHoverRef.current = false;
+    if (prefersHover()) {
+      scheduleNavCollapse(NAV_HOVER_COLLAPSE_MS);
+    }
+  }, [scheduleNavCollapse]);
 
   const cycleNavPosition = useCallback(() => {
     setNavPosition((position) => getNextNavPosition(position));
