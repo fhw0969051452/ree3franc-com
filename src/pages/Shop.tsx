@@ -19,7 +19,6 @@ import { videos as VIDEO_LIST } from "@/data/videos";
 import { wishlistApi, recentApi } from "@/components/shop/WidgetDock";
 
 import { useGamification } from "@/contexts/GamificationContext";
-import { CyberRadarTracker } from "@/components/shop/CyberRadarTracker";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 const DEFAULT_SHOP_ORIGIN = getSiteOrigin();
 const HIDDEN_SHOP_CATEGORIES = new Set<ShopCategory>(["poster", "apparel", "lovacoins"]);
@@ -270,11 +269,6 @@ const Shop = () => {
           </div>
         </div>
       </nav>
-
-      {/* TRACKER */}
-      <div id="dashboard" className="shop-rgb-zone flex items-center gap-4 px-4 py-2">
-        <CyberRadarTracker orderId="LVN-A984" />
-      </div>
 
       {/* SEARCH BAR */}
       <section className="shop-rgb-zone container mx-auto px-3 sm:px-4 lg:px-8 pt-4 sm:pt-6">
