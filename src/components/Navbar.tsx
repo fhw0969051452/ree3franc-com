@@ -25,6 +25,7 @@ import { motion } from "framer-motion";
 
 import GoogleTranslate from "@/components/GoogleTranslate";
 import BackgroundVideoPicker from "@/components/BackgroundVideoPicker";
+import HelpBubble from "@/components/HelpBubble";
 import { UserProfileWidget } from "@/components/UserProfileWidget";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { MobileNavFloater } from "@/components/MobileNavFloater";
