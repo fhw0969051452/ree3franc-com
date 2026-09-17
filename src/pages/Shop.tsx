@@ -16,6 +16,8 @@ import { useCart } from "@/context/CartContext";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { Search, Star, ShoppingCart, Sparkles, EyeOff, ExternalLink, Heart, Package, Gamepad2 } from "lucide-react";
 import { videos as VIDEO_LIST } from "@/data/videos";
+import magasinBordGauche from "@/assets/magasin-bord-gauche.mp4.asset.json";
+import magasinBordDroit from "@/assets/magasin-bord-droit.mp4.asset.json";
 import { wishlistApi, recentApi } from "@/components/shop/WidgetDock";
 
 import { useGamification } from "@/contexts/GamificationContext";
@@ -283,6 +285,30 @@ const Shop = () => {
             <option value="asc">Prix ↑</option>
             <option value="desc">Prix ↓</option>
           </select>
+        </div>
+      </section>
+
+      {/* VIDÉOS LATÉRALES — petits écrans aux bords gauche et droit sous la recherche */}
+      <section className="shop-rgb-zone container mx-auto px-3 sm:px-4 lg:px-8 pt-3 sm:pt-4">
+        <div className="flex items-start justify-between gap-2">
+          <video
+            src={magasinBordGauche.url}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-28 sm:w-36 md:w-44 rounded-xl border border-border/60 shadow-lg shadow-black/20 bg-transparent aspect-square object-cover"
+            aria-label="Vidéo de la sélection du bord gauche"
+          />
+          <video
+            src={magasinBordDroit.url}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-28 sm:w-36 md:w-44 rounded-xl border border-border/60 shadow-lg shadow-black/20 bg-transparent aspect-[4/5] object-cover"
+            aria-label="Vidéo de la sélection du bord droit"
+          />
         </div>
       </section>
 
