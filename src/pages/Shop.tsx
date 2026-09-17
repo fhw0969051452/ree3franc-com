@@ -255,15 +255,6 @@ const Shop = () => {
       {/* SUB-NAV — site dans le site */}
       <nav className="shop-rgb-zone sticky top-12 z-30 border-y border-border bg-transparent backdrop-blur-xl">
         <div className="container mx-auto px-3 sm:px-4 lg:px-8 flex items-center gap-1 overflow-x-auto no-scrollbar py-2 text-xs">
-          {[
-            { href: "#rails",     label: "Sélections",       icon: <Sparkles className="w-3.5 h-3.5" /> },
-            { href: "#catalog",   label: "Sélection",        icon: <Package className="w-3.5 h-3.5" /> },
-            { href: "#games",     label: "Jouer & gagner",   icon: <Gamepad2 className="w-3.5 h-3.5" /> },
-          ].map((l) => (
-            <a key={l.href} href={l.href} className="shop-rgb-button shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-semibold transition">
-              {l.icon}{l.label}
-            </a>
-          ))}
           <div className="ml-auto flex items-center gap-2 shrink-0">
             <span className="shop-rgb-text hidden sm:inline font-semibold">{filtered.length.toLocaleString()} produits</span>
             <span className="shop-rgb-text hidden md:inline">·</span>
