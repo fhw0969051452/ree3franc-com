@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Play, Pause, SkipBack, SkipForward, Shuffle, Repeat, VolumeX, AudioLines,
-  Loader2, ListMusic, Disc3, ListPlus, Search, Upload,
+  Loader2, ListMusic, Disc3, ListPlus, Search, Upload, Move,
 } from "lucide-react";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useToast } from "@/hooks/use-toast";
