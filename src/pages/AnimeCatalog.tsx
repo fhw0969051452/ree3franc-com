@@ -47,6 +47,7 @@ import { warmVideoAvailability, getVideoStatusSync, setVideoStatus } from "@/lib
 import { useFrenchTranslation } from "@/hooks/useFrenchTranslation";
 import { useAuth } from "@/contexts/AuthContext";
 import { getSiteOrigin } from "@/lib/siteOrigin";
+import { startFloatingVideoResize } from "@/lib/floatingVideoFrame";
 
 
 type Media = {
@@ -987,6 +988,10 @@ export default function AnimeCatalog() {
     window.addEventListener("pointercancel", up);
   };
 
+  const startFloatingResize = (event: React.PointerEvent) => {
+    startFloatingVideoResize(event, floatingPlayer, setFloatingPlayer);
+  };
+
   const toggleFloatingPlayer = () => {
     if (floatingPlayer) {
       setFloatingPlayer(null);
@@ -1478,15 +1483,6 @@ export default function AnimeCatalog() {
                               data-testid="catalog-player-activate-sound-overlay"
                             />
                           )}
-                          {floatingPlayer && (
-                            <div className="pointer-events-none absolute inset-0 z-[2]" aria-hidden="true" data-testid="catalog-youtube-branding-masks">
-                              <span className="video-provider-ui-mask absolute right-0 top-0 h-14 w-24 rounded-bl-2xl" />
-                              <span className="video-provider-ui-mask absolute bottom-0 left-1/2 h-10 w-40 -translate-x-1/2 rounded-t-2xl" />
-                              <span className="video-provider-ui-mask absolute bottom-0 right-0 h-10 w-28 rounded-tl-2xl" />
-                              {!isPlaying && <span className="video-provider-ui-mask absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full" />}
-                            </div>
-                          )}
-
                         </div>
                       ) : (
                         <div className="relative flex h-full w-full items-end overflow-hidden">
@@ -1527,6 +1523,20 @@ export default function AnimeCatalog() {
                         </div>
                       )}
                       <div className="pointer-events-none absolute inset-0 rounded-[1.75rem] ring-1 ring-white/10" />
+                      {floatingPlayer && (
+                        <Button
+                          type="button"
+                          size="icon"
+                          variant="glass"
+                          className="chrome-rgb-pill absolute bottom-2 right-2 z-30 h-10 w-10 touch-none cursor-nwse-resize rounded-full"
+                          onPointerDown={startFloatingResize}
+                          aria-label="Redimensionner le lecteur"
+                          title="Glisser pour redimensionner"
+                          data-testid="catalog-floating-player-resize"
+                        >
+                          <Maximize className="h-4 w-4" />
+                        </Button>
+                      )}
                     </div>
                   </div>
 
