@@ -2,7 +2,7 @@ import { useEffect, useState, useMemo, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
-import { Palette, ChevronDown, Sparkles, Award, Zap, Heart, Play, Loader2, X, Languages, Move, VolumeX, AudioLines } from "lucide-react";
+import { ChevronDown, Zap, Heart, Play, Loader2, X, Languages, Move, VolumeX, AudioLines } from "lucide-react";
 import { motion } from "framer-motion";
 import NeonFooterBar from "@/components/NeonFooterBar";
 import YoutubeBrandCover from "@/components/YoutubeBrandCover";
@@ -79,20 +79,7 @@ export default function AnimeCountdown() {
   const [loading, setLoading] = useState(true);
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   
-  const themes = [
-    { key: "light", label: "Clair", bg: "#f5f3ee", surface: "rgba(0,0,0,0.04)", text: "#1a1a1a", muted: "rgba(0,0,0,0.55)", border: "rgba(0,0,0,0.08)", titleColor: "#7c3aed", accentColor: "#06b6d4" },
-    { key: "cream", label: "Crème", bg: "#faf6ef", surface: "rgba(0,0,0,0.03)", text: "#2d2416", muted: "rgba(45,36,22,0.6)", border: "rgba(45,36,22,0.1)", titleColor: "#8b5cf6", accentColor: "#f59e0b" },
-    { key: "sky", label: "Ciel", bg: "#eaf4fb", surface: "rgba(0,0,0,0.03)", text: "#0c2340", muted: "rgba(12,35,64,0.6)", border: "rgba(12,35,64,0.1)", titleColor: "#06b6d4", accentColor: "#2563eb" },
-    { key: "sakura", label: "Sakura", bg: "#fdeef2", surface: "rgba(0,0,0,0.03)", text: "#4a1d2b", muted: "rgba(74,29,43,0.6)", border: "rgba(74,29,43,0.1)", titleColor: "#db2777", accentColor: "#f97316" },
-    { key: "dark", label: "Nuit", bg: "#05040b", surface: "rgba(255,255,255,0.04)", text: "#ffffff", muted: "rgba(255,255,255,0.6)", border: "rgba(255,255,255,0.1)", titleColor: "#a78bfa", accentColor: "#22d3ee" },
-  ] as const;
-  
-  const [themeIdx, setThemeIdx] = useState(0);
-  const theme = themes[themeIdx];
   const [expanded, setExpanded] = useState<Record<number, boolean>>({});
-  const [rewards, setRewards] = useState(0);
-  const [aiPresenterShown, setAiPresenterShown] = useState(false);
-  const [interactedItems, setInteractedItems] = useState<Set<number>>(new Set());
   const [selectedAnime, setSelectedAnime] = useState<Media | null>(null);
   const [expandedPlayback, setExpandedPlayback] = useState<Record<number, boolean>>({});
   const [translationLang, setTranslationLang] = useState<string>("fr");
@@ -109,24 +96,9 @@ export default function AnimeCountdown() {
     (s || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "").trim();
 
   // AI Presenter messages
-  const aiMessages = [
-    "✨ Découvre les animés de la semaine !",
-    "🚀 Les meilleures premières en avant-première",
-    "💫 Gagne des récompenses en explorant !",
-    "🎬 Prêt pour une nouvelle aventure ?",
-    "⭐ Top animés à ne pas manquer",
-  ];
-
   // Plus aucune pastille (Tendance, Top-rated, etc.) sur les cartes.
   const smartBadges = (_m: Media): string[] => [];
 
-  const handleInteraction = (mediaId: number) => {
-    if (!interactedItems.has(mediaId)) {
-      setInteractedItems(new Set([...interactedItems, mediaId]));
-      setRewards(rewards + 10);
-      setAiPresenterShown(true);
-    }
-  };
 
   const translateText = useCallback(async (text: string, targetLanguage: string) => {
     if (targetLanguage === "fr" || !text) return text;
@@ -262,10 +234,6 @@ export default function AnimeCountdown() {
     try {
       const e = localStorage.getItem("lovanet.cache.countdown.expanded");
       if (e) setExpanded(JSON.parse(e));
-      const t = localStorage.getItem("lovanet.cache.countdown.theme");
-      if (t) setThemeIdx(Number(t) || 0);
-      const r = localStorage.getItem("lovanet.cache.countdown.rewards");
-      if (r) setRewards(Number(r) || 0);
     } catch {
       // ignore cache read failure
     }
@@ -290,17 +258,6 @@ export default function AnimeCountdown() {
     } catch {}
   }, [expanded]);
   
-  useEffect(() => {
-    try {
-      localStorage.setItem("lovanet.cache.countdown.theme", String(themeIdx));
-    } catch {}
-  }, [themeIdx]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem("lovanet.cache.countdown.rewards", String(rewards));
-    } catch {}
-  }, [rewards]);
 
   return (
     <PageShell className="min-h-screen pb-20 relative overflow-hidden transition-colors nav-theme-shell">
@@ -309,21 +266,7 @@ export default function AnimeCountdown() {
       <span className="nav-cloud nav-cloud-3" aria-hidden="true" />
 
       {/* Premium Animated Banner with Videos & Decorations */}
-      <div 
-        className="relative overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_0_60px_rgba(0,0,0,0.35)] nav-bar-shell glass3d-panel"
-        style={{
-          background: `linear-gradient(135deg, ${theme.accentColor}15 0%, ${theme.titleColor}15 100%)`,
-          borderBottom: `2px solid ${theme.accentColor}40`,
-        }}
-      >
-        <motion.div 
-          className="absolute inset-0 opacity-30"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          style={{
-            background: `radial-gradient(circle, ${theme.titleColor}40 0%, transparent 70%)`
-          }}
-        />
+      <div className="relative overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_0_60px_rgba(0,0,0,0.35)] nav-bar-shell glass3d-panel">
         <div className="relative px-4 md:px-10 py-8">
           <TopVideoBanner
             videos={items
@@ -332,29 +275,6 @@ export default function AnimeCountdown() {
               .map((m) => ({ id: m.trailer!.id!, title: m.title.english || m.title.romaji }))
             }
           />
-          
-          {/* AI Presenter Card */}
-          <motion.div 
-            className="mt-6 rounded-2xl p-5 flex items-center gap-4"
-            style={{ 
-              backgroundColor: theme.surface,
-              border: `1.5px solid ${theme.accentColor}60`,
-              boxShadow: `0 8px 32px ${theme.titleColor}20`
-            }}
-            animate={{ y: [0, -2, 0] }}
-            transition={{ duration: 3, repeat: Infinity }}
-          >
-            <Sparkles className="w-8 h-8 flex-shrink-0" style={{ color: theme.accentColor }} />
-            <div className="flex-1">
-              <p className="text-sm font-bold" style={{ color: theme.titleColor }}>
-                {aiMessages[Math.floor(Math.random() * aiMessages.length)]}
-              </p>
-              <p className="text-xs mt-1" style={{ color: theme.muted }}>
-                Récompenses gagnées: <span style={{ color: theme.accentColor, fontWeight: "bold" }}>{rewards} pts</span>
-              </p>
-            </div>
-            <Award className="w-6 h-6" style={{ color: theme.accentColor }} />
-          </motion.div>
         </div>
       </div>
 
@@ -386,28 +306,6 @@ export default function AnimeCountdown() {
           </motion.h1>
         </div>
 
-        {/* Theme picker */}
-        <div className="mt-6 inline-flex items-center gap-2 rounded-full p-1.5 ml-4"
-          style={{ backgroundColor: theme.surface, border: `1px solid ${theme.border}` }}>
-          <Palette className="w-4 h-4 mx-2" style={{ color: theme.muted }} />
-          {themes.map((t, i) => (
-            <button
-              key={t.key}
-              onClick={() => setThemeIdx(i)}
-              aria-label={`Thème ${t.label}`}
-              className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
-                i === themeIdx ? "scale-105" : "opacity-70 hover:opacity-100"
-              }`}
-              style={{
-                backgroundColor: i === themeIdx ? t.titleColor : "transparent",
-                color: i === themeIdx ? (t.key === "dark" ? "#000" : "#fff") : theme.text,
-                border: `1px solid ${i === themeIdx ? t.titleColor : theme.border}`,
-              }}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
       </header>
 
       <section className="relative px-4 md:px-10 nav-bar-shell nav-theme-shell glass3d-panel p-6">
