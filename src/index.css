@@ -212,18 +212,44 @@ body[data-hide-decors] [data-animated-bg] {
 }
 
 .audio-range {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
   accent-color: var(--nav-theme-accent-2);
+  background: transparent;
 }
 
 .audio-range::-webkit-slider-runnable-track {
   height: 0.3rem;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--nav-theme-accent), var(--nav-theme-accent-2));
+  background: linear-gradient(90deg, var(--nav-theme-accent), var(--nav-theme-accent-2), var(--nav-theme-accent));
+  box-shadow: 0 0 10px hsl(var(--nav-theme-accent) / 0.35);
 }
 
 .audio-range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1rem;
+  height: 1rem;
   margin-top: -0.35rem;
+  border-radius: 999px;
   border: 1px solid hsl(var(--foreground) / 0.7);
+  background: hsl(var(--nav-theme-accent));
+  box-shadow: 0 0 12px hsl(var(--nav-theme-accent) / 0.55);
+}
+
+.audio-range::-moz-range-track {
+  height: 0.3rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--nav-theme-accent), var(--nav-theme-accent-2), var(--nav-theme-accent));
+}
+
+.audio-range::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--foreground) / 0.7);
+  background: hsl(var(--nav-theme-accent));
   box-shadow: 0 0 12px hsl(var(--nav-theme-accent) / 0.55);
 }
 
