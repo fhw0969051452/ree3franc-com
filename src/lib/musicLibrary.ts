@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { idbGet, idbSet } from "./animeCache";
 
 export type MusicTrack = {
   id: string;
@@ -71,8 +72,24 @@ async function expandItem(doc: ArchiveDoc, genre: string): Promise<MusicTrack[]>
   }
 }
 
-/** Charge une page de titres libres de droits pour un genre (catalogue de plusieurs milliers de morceaux). */
-export async function fetchGenreTracks(genreId: string, page = 1, search = ""): Promise<MusicTrack[]> {
+const TRACKS_PREFIX = "music:tracks:v1:";
+const memoryCache = new Map<string, MusicTrack[]>();
+
+function cacheKey(genreId: string, page: number, search: string) {
+  return `${TRACKS_PREFIX}${genreId}|${page}|${search.trim().toLowerCase()}`;
+}
+
+/** Playlist déjà enregistrée sur l'appareil : affichage immédiat, sans attendre la source. */
+export async function getStoredGenreTracks(genreId: string, page = 1, search = ""): Promise<MusicTrack[]> {
+  const key = cacheKey(genreId, page, search);
+  const hit = memoryCache.get(key);
+  if (hit) return hit;
+  const stored = (await idbGet<MusicTrack[]>(key)) ?? [];
+  if (stored.length) memoryCache.set(key, stored);
+  return stored;
+}
+
+async function requestGenreTracks(genreId: string, page: number, search: string): Promise<MusicTrack[]> {
   const genre = MUSIC_GENRES.find((g) => g.id === genreId) || MUSIC_GENRES[0];
   const terms = search.trim()
     ? `mediatype:(audio) AND collection:(netlabels) AND (${search.trim().replace(/[():]/g, " ")})`
@@ -98,6 +115,54 @@ export async function fetchGenreTracks(genreId: string, page = 1, search = ""): 
   });
 }
 
+/**
+ * Charge une page de titres. La copie locale est renvoyée immédiatement quand
+ * elle existe, et la source est interrogée en arrière-plan (onRefresh) pour
+ * compléter la liste sans faire attendre l'écran.
+ */
+export async function fetchGenreTracks(
+  genreId: string,
+  page = 1,
+  search = "",
+  onRefresh?: (tracks: MusicTrack[]) => void,
+): Promise<MusicTrack[]> {
+  const key = cacheKey(genreId, page, search);
+  const stored = await getStoredGenreTracks(genreId, page, search);
+
+  const refresh = requestGenreTracks(genreId, page, search)
+    .then((fresh) => {
+      if (fresh.length) {
+        memoryCache.set(key, fresh);
+        void idbSet(key, fresh);
+      }
+      return fresh.length ? fresh : stored;
+    })
+    .catch(() => stored);
+
+  if (stored.length) {
+    if (onRefresh) void refresh.then((list) => { if (list !== stored) onRefresh(list); });
+    return stored;
+  }
+  return refresh;
+}
+
+/** Précharge en fond la première page de chaque ambiance : changement de filtre instantané. */
+export async function prefetchAllGenres(): Promise<void> {
+  for (const genre of MUSIC_GENRES) {
+    const existing = await getStoredGenreTracks(genre.id, 1, "");
+    if (existing.length) continue;
+    try {
+      const fresh = await requestGenreTracks(genre.id, 1, "");
+      if (fresh.length) {
+        memoryCache.set(cacheKey(genre.id, 1, ""), fresh);
+        await idbSet(cacheKey(genre.id, 1, ""), fresh);
+      }
+    } catch {
+      /* source indisponible : on garde ce qui existe */
+    }
+  }
+}
+
 /** Titres publiés dans la bibliothèque du site (envoyés par l'équipe). */
 export async function fetchCloudTracks(): Promise<MusicTrack[]> {
   const { data, error } = await supabase
@@ -106,7 +171,7 @@ export async function fetchCloudTracks(): Promise<MusicTrack[]> {
     .eq("is_published", true)
     .order("created_at", { ascending: false })
     .limit(300);
-  if (error || !data) return [];
+  if (error || !data) return (await idbGet<MusicTrack[]>("music:cloud:v1")) ?? [];
   const tracks = await Promise.all(
     data.map(async (row) => {
       let url = row.url;
@@ -124,7 +189,14 @@ export async function fetchCloudTracks(): Promise<MusicTrack[]> {
       };
     }),
   );
-  return tracks.filter((t) => t.url);
+  const list = tracks.filter((t) => t.url);
+  if (list.length) void idbSet("music:cloud:v1", list);
+  return list;
+}
+
+/** Copie locale de la bibliothèque du site, disponible sans réseau. */
+export async function getStoredCloudTracks(): Promise<MusicTrack[]> {
+  return (await idbGet<MusicTrack[]>("music:cloud:v1")) ?? [];
 }
 
 /** Envoi admin : le fichier rejoint la bibliothèque partagée du site. */
