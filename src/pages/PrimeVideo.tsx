@@ -839,13 +839,13 @@ const PrimeVideo = () => {
               <div className="flex flex-wrap gap-2" data-testid="prime-hero-badges-row">
                 <Badge className="cinema-chrome-pill">Prime sélection</Badge>
                 <Badge variant="outline" className="cinema-chrome-pill">{selectedPrime.format || "Anime"}</Badge>
-                {selectedPrime.year && <Badge variant="outline" className="cinema-chrome-pill"><CalendarRange className="mr-1 h-3.5 w-3.5" />{selectedPrime.year}</Badge>}
+                {selectedPrime.year && <Badge variant="outline" className="cinema-chrome-pill">{selectedPrime.year}</Badge>}
                 {typeof selectedPrime.score === "number" && <Badge variant="outline" className="cinema-chrome-pill">{selectedPrime.score}/100</Badge>}
               </div>
 
               <div>
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-display text-3xl sm:text-4xl font-black flex-1" data-testid="prime-hero-anime-title">{displayCardTitle(selectedPrime)}</h3>
+                  <h3 className="chrome-rgb-text font-display text-3xl sm:text-4xl font-black flex-1" data-testid="prime-hero-anime-title">{displayCardTitle(selectedPrime)}</h3>
                   <TranslateCardButton
                     size="sm"
                     align="end"
@@ -874,7 +874,7 @@ const PrimeVideo = () => {
 
               {selectedPrime.sources && selectedPrime.sources.length > 0 && (
                 <div className="flex flex-wrap gap-2 pt-2" data-testid="prime-hero-sources-row">
-                  <span className="text-[10px] uppercase tracking-[0.22em] text-white/48 self-center mr-1">Disponible sur ·</span>
+                  <span className="chrome-rgb-text text-[10px] uppercase tracking-[0.22em] self-center mr-1">Disponible sur ·</span>
                   {selectedPrime.sources.map((src) => (
                     <a
                       key={`hero-src-${src.provider}`}
@@ -888,7 +888,6 @@ const PrimeVideo = () => {
                       data-testid={`prime-hero-source-${src.provider.replace(/\s+/g, "-").toLowerCase()}`}
                     >
                       {src.provider}
-                      <ExternalLink className="h-3 w-3" />
                     </a>
                   ))}
                 </div>
@@ -896,13 +895,12 @@ const PrimeVideo = () => {
 
               <div className="flex flex-wrap gap-3 pt-2">
                 <Button type="button" variant="glass" className="cinema-chrome-pill" onClick={() => toggleWatchTonight(selectedPrime.id)} data-testid="prime-watch-tonight-toggle-button">
-                  <Heart className={`h-4 w-4 ${watchTonightIds.includes(selectedPrime.id) ? "fill-current text-rose-400" : ""}`} />
                   {watchTonightIds.includes(selectedPrime.id) ? "Retirer de ce soir" : "À regarder ce soir"}
                 </Button>
                 {selectedPrime.primeUrl && (
                   <Button asChild variant="glass" className="cinema-chrome-pill" data-testid="prime-hero-open-external-button">
                     <a href={selectedPrime.primeUrl} target="_blank" rel="noopener noreferrer">
-                      Ouvrir Prime <ExternalLink className="h-4 w-4" />
+                      Ouvrir Prime
                     </a>
                   </Button>
                 )}
