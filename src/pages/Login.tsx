@@ -118,14 +118,6 @@ export default function Login() {
                 <div className="text-sm font-semibold shop-rgb-text truncate">{compact ? 'ree3franc' : (isRegister ? "Créer un compte" : "Se connecter")}</div>
                 {!compact && <div className="text-xs shop-rgb-text opacity-80">Accède à ton compte sans quitter la page</div>}
               </div>
-              <video
-                className="h-9 w-14 rounded-lg object-cover shrink-0"
-                autoPlay
-                loop
-                muted
-                playsInline
-                src={loginSideVideo2.url}
-              />
             </div>
             <div className="flex items-center gap-2">
               <button title="Aide" onClick={() => alert('Besoin d\'aide pour vous connecter ? Contactez support@ree3franc.com')} className="inline-flex items-center justify-center h-8 w-8 rounded-md bg-black/10 hover:bg-black/20 text-white/90" aria-label="Aide connexion">
