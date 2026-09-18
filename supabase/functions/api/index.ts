@@ -1209,6 +1209,7 @@ function mapItunesItem(raw: any, kind: "movie" | "tv") {
     episodes: raw?.trackCount ?? null,
     genres: genre ? [genre] : [],
     studio: artist || "",
+    platform: "",
     description: String(raw?.longDescription || raw?.shortDescription || raw?.description || "").trim(),
     externalUrl: raw?.trackViewUrl || raw?.collectionViewUrl || null,
     trailerId: null,
@@ -1232,44 +1233,142 @@ async function itunesSearch(term: string, kind: "movie" | "tv", country: string)
   }
 }
 
-async function buildMoviesCatalog() {
+const TVMAZE_ID_OFFSET = 900_000_000;
+
+function mapTvmazeShow(raw: any) {
+  const title = String(raw?.name || "").trim();
+  const id = Number(raw?.id || 0);
+  if (!title || !id) return null;
+  const genres: string[] = Array.isArray(raw?.genres) ? raw.genres.filter(Boolean) : [];
+  const platform = String(raw?.webChannel?.name || raw?.network?.name || "").trim();
+  if (isAnimeLike(genres.join(" "), title, platform)) return null;
+  const year = raw?.premiered ? Number(String(raw.premiered).slice(0, 4)) : null;
+  const cover = String(raw?.image?.original || raw?.image?.medium || "");
+  return {
+    id: TVMAZE_ID_OFFSET + id,
+    title,
+    cover,
+    banner: "",
+    color: "#1f6feb",
+    score: raw?.rating?.average ?? null,
+    year: Number.isFinite(year) ? year : null,
+    format: "Série",
+    kind: "tv" as const,
+    episodes: null,
+    genres,
+    studio: platform,
+    platform,
+    description: String(raw?.summary || "").replace(/<[^>]+>/g, "").trim(),
+    externalUrl: raw?.officialSite || raw?.url || null,
+    trailerId: null,
+  };
+}
+
+async function tvmazePage(page: number) {
+  try {
+    const res = await fetch(`https://api.tvmaze.com/shows?page=${page}`);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+type MoviePlan =
+  | ["itunes", string, "movie" | "tv", string]
+  | ["tvmaze", string, "tv", string];
+
+function buildMoviePlans(): MoviePlan[] {
+  const plans: MoviePlan[] = [];
+  for (const term of MOVIE_TERMS) {
+    for (const country of MOVIE_COUNTRIES_FR) {
+      plans.push(["itunes", term, "movie", country], ["itunes", term, "tv", country]);
+    }
+  }
+  for (const term of MOVIE_TERMS_EN) {
+    for (const country of MOVIE_COUNTRIES_EN) {
+      plans.push(["itunes", term, "movie", country], ["itunes", term, "tv", country]);
+    }
+  }
+  for (const term of MOVIE_TERMS_PLATFORM) {
+    plans.push(
+      ["itunes", term, "movie", "fr"], ["itunes", term, "tv", "fr"],
+      ["itunes", term, "movie", "us"], ["itunes", term, "tv", "us"],
+    );
+  }
+  for (let page = 0; page < TVMAZE_PAGES; page += 1) {
+    plans.push(["tvmaze", String(page), "tv", ""]);
+  }
+  return plans;
+}
+
+const titleKeyOf = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+/**
+ * Exploration progressive : chaque passage reprend là où le précédent s'est
+ * arrêté (curseur en base) et fusionne ses résultats avec le catalogue déjà
+ * constitué. Aucun appel IA, uniquement des sources publiques gratuites.
+ */
+async function buildMoviesCatalog(previous: any[] = []) {
   const byId = new Map<number, any>();
   const byTitle = new Set<string>();
+  for (const item of previous) {
+    const id = Number(item?.id || 0);
+    if (!id) continue;
+    byId.set(id, item);
+    const key = titleKeyOf(String(item?.title || ""));
+    if (key) byTitle.add(key);
+  }
+
   // Titres déjà présents dans la section anime : on ne les reprend pas.
   try {
     const anime = getCache<any[]>(PRIME_CACHE_KEY, Number.MAX_SAFE_INTEGER) || (await readDbCache<any[]>(PRIME_CACHE_KEY))?.value || [];
     for (const item of anime) {
-      const key = String(item?.title || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+      const key = titleKeyOf(String(item?.title || ""));
       if (key) byTitle.add(key);
     }
   } catch { /* le dédoublonnage reste optionnel */ }
 
-  const plans: Array<[string, "movie" | "tv", string]> = [];
-  for (const term of MOVIE_TERMS) {
-    plans.push([term, "movie", "fr"], [term, "tv", "fr"]);
-  }
-  for (const term of MOVIE_TERMS_EN) {
-    plans.push([term, "movie", "us"], [term, "tv", "us"]);
-  }
+  const plans = buildMoviePlans();
+  const cursorRow = await readDbCache<{ index: number }>(MOVIE_CURSOR_KEY).catch(() => null);
+  let cursor = Number(cursorRow?.value?.index || 0);
+  if (!Number.isFinite(cursor) || cursor < 0 || cursor >= plans.length) cursor = 0;
 
+  const startedAt = Date.now();
   const chunk = 4;
-  for (let index = 0; index < plans.length; index += chunk) {
+  let index = cursor;
+  let processed = 0;
+
+  while (processed < plans.length && Date.now() - startedAt < MOVIE_BUILD_BUDGET_MS) {
+    const slice: MoviePlan[] = [];
+    for (let step = 0; step < chunk; step += 1) {
+      slice.push(plans[(index + step) % plans.length]);
+    }
     const batch = await Promise.all(
-      plans.slice(index, index + chunk).map(([term, kind, country]) => itunesSearch(term, kind, country)),
+      slice.map((plan) =>
+        plan[0] === "tvmaze"
+          ? tvmazePage(Number(plan[1]))
+          : itunesSearch(plan[1], plan[2], plan[3]),
+      ),
     );
     for (let slot = 0; slot < batch.length; slot += 1) {
-      const kind = plans[index + slot][1];
+      const plan = slice[slot];
       for (const raw of batch[slot]) {
-        const mapped = mapItunesItem(raw, kind);
+        const mapped = plan[0] === "tvmaze" ? mapTvmazeShow(raw) : mapItunesItem(raw, plan[2]);
         if (!mapped) continue;
-        const titleKey = mapped.title.toLowerCase().replace(/[^a-z0-9]+/g, "");
-        if (byTitle.has(titleKey)) continue;
-        byTitle.add(titleKey);
+        const key = titleKeyOf(mapped.title);
+        if (!key || byTitle.has(key)) continue;
+        byTitle.add(key);
         byId.set(mapped.id, mapped);
       }
     }
-    await sleep(350);
+    index = (index + chunk) % plans.length;
+    processed += chunk;
+    await sleep(200);
   }
+
+  await writeDbCache(MOVIE_CURSOR_KEY, { index }).catch(() => {});
   return Array.from(byId.values());
 }
 
