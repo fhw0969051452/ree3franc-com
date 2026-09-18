@@ -1,297 +1,253 @@
-import React, { useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useMemo, useRef, type RefObject } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
+import { RoundedBox } from "@react-three/drei";
+import * as THREE from "three";
 
-// ---------------------------------------------------------
-// 1. LOVA-BOT (Friendly, Nature/Plaza)
-// ---------------------------------------------------------
-export const LovaBotEnv = () => {
-  return (
-    <group position={[0, -2, 0]}>
-      {/* Floor */}
-      <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[20, 20]} />
-        <meshStandardMaterial color="#a7f3d0" roughness={1} />
-      </mesh>
-      
-      {/* Fountain Base */}
-      <mesh receiveShadow castShadow position={[0, 0.2, 0]}>
-        <cylinderGeometry args={[2, 2.2, 0.4, 32]} />
-        <meshStandardMaterial color="#e2e8f0" />
-      </mesh>
-      {/* Water */}
-      <mesh position={[0, 0.4, 0]}>
-        <cylinderGeometry args={[1.9, 1.9, 0.1, 32]} />
-        <meshPhysicalMaterial color="#38bdf8" transmission={0.9} opacity={1} transparent roughness={0.1} />
-      </mesh>
+export type StudioPersona = "scout" | "architect" | "sentinel";
 
-      {/* Trees */}
-      {[-3, 3].map((x, i) => (
-        <group key={i} position={[x, 0, -3]}>
-          <mesh position={[0, 1, 0]} castShadow>
-            <cylinderGeometry args={[0.2, 0.2, 2]} />
-            <meshStandardMaterial color="#78350f" />
-          </mesh>
-          <mesh position={[0, 2.5, 0]} castShadow>
-            <coneGeometry args={[1.5, 3, 16]} />
-            <meshStandardMaterial color="#22c55e" />
-          </mesh>
-        </group>
-      ))}
-    </group>
-  );
+type PersonaProps = {
+  active?: boolean;
 };
 
-export const LovaBot = ({ isSpeaking }) => {
-  const headRef = useRef(null);
-  const leftArmRef = useRef(null);
-  const rightArmRef = useRef(null);
-  const bodyRef = useRef(null);
+const MINT = "#00ff9d";
+const CYAN = "#22d3ee";
+const ICE = "#e8fff6";
+const DEEP = "#05110d";
+const STEEL = "#263d3a";
 
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime();
-    if (headRef.current) {
-      headRef.current.rotation.y = Math.sin(t * 2) * 0.2;
-      headRef.current.position.y = 1.2 + (isSpeaking ? Math.abs(Math.sin(t * 10)) * 0.05 : 0);
-    }
-    // Arm swinging (walking motion)
-    if (leftArmRef.current) leftArmRef.current.rotation.x = Math.sin(t * 4) * 0.5;
-    if (rightArmRef.current) rightArmRef.current.rotation.x = -Math.sin(t * 4) * 0.5;
-    // Body bouncing
-    if (bodyRef.current) bodyRef.current.position.y = Math.abs(Math.sin(t * 4)) * 0.1;
+function usePointerLook(root: RefObject<THREE.Group>, intensity = 0.16) {
+  const { pointer } = useThree();
+  useFrame((_, rawDelta) => {
+    const node = root.current;
+    if (!node) return;
+    const dt = Math.min(rawDelta, 0.05);
+    node.rotation.y = THREE.MathUtils.damp(node.rotation.y, pointer.x * intensity, 5, dt);
+    node.rotation.x = THREE.MathUtils.damp(node.rotation.x, -pointer.y * intensity * 0.35, 5, dt);
   });
+}
 
+function Limb({ side, accent, gesture = "idle" }: { side: -1 | 1; accent: string; gesture?: "idle" | "scan" | "guard" }) {
+  const ref = useRef<THREE.Group>(null);
+  useFrame(({ clock }, rawDelta) => {
+    const node = ref.current;
+    if (!node) return;
+    const dt = Math.min(rawDelta, 0.05);
+    const t = clock.elapsedTime;
+    const target = gesture === "scan" && side === 1 ? -1.05 : gesture === "guard" ? -0.3 : Math.sin(t * 1.2 + side) * 0.08;
+    node.rotation.x = THREE.MathUtils.damp(node.rotation.x, target, 5, dt);
+    node.rotation.z = side * (gesture === "guard" ? -0.42 : 0.14);
+  });
   return (
-    <group ref={bodyRef} position={[0, 0, 0]}>
-      {/* Body */}
-      <mesh position={[0, 0.5, 0]} castShadow>
-        <boxGeometry args={[1, 1.2, 0.8]} />
-        <meshStandardMaterial color="#ffffff" roughness={0.3} metalness={0.2} />
+    <group ref={ref} position={[side * 0.78, 1.55, 0]}>
+      <mesh position={[0, -0.38, 0]} castShadow>
+        <capsuleGeometry args={[0.13, 0.52, 6, 12]} />
+        <meshStandardMaterial color={STEEL} metalness={0.72} roughness={0.23} />
       </mesh>
-      {/* Screen */}
-      <mesh position={[0, 0.5, 0.41]}>
-        <planeGeometry args={[0.6, 0.6]} />
-        <meshBasicMaterial color="#38bdf8" />
+      <mesh position={[0, -0.78, 0.02]} castShadow>
+        <sphereGeometry args={[0.17, 16, 12]} />
+        <meshStandardMaterial color={ICE} metalness={0.45} roughness={0.18} />
       </mesh>
-      
-      {/* Arms */}
-      <group ref={leftArmRef} position={[-0.6, 0.8, 0]}>
-        <mesh position={[0, -0.4, 0]} castShadow>
-          <cylinderGeometry args={[0.12, 0.1, 0.8]} />
-          <meshStandardMaterial color="#cbd5e1" />
-        </mesh>
-      </group>
-      <group ref={rightArmRef} position={[0.6, 0.8, 0]}>
-        <mesh position={[0, -0.4, 0]} castShadow>
-          <cylinderGeometry args={[0.12, 0.1, 0.8]} />
-          <meshStandardMaterial color="#cbd5e1" />
-        </mesh>
-      </group>
-
-      {/* Head */}
-      <group ref={headRef} position={[0, 1.2, 0]}>
-        <mesh castShadow>
-          <sphereGeometry args={[0.6, 32, 32]} />
-          <meshStandardMaterial color="#ffffff" />
-        </mesh>
-        <mesh position={[-0.2, 0.1, 0.55]}>
-          <circleGeometry args={[0.1]} />
-          <meshBasicMaterial color={isSpeaking ? "#fbbf24" : "#10b981"} />
-        </mesh>
-        <mesh position={[0.2, 0.1, 0.55]}>
-          <circleGeometry args={[0.1]} />
-          <meshBasicMaterial color={isSpeaking ? "#fbbf24" : "#10b981"} />
-        </mesh>
-      </group>
+      <mesh position={[0, -0.35, 0.135]}>
+        <boxGeometry args={[0.08, 0.42, 0.035]} />
+        <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={1.4} />
+      </mesh>
     </group>
   );
-};
+}
 
-// ---------------------------------------------------------
-// 2. LOVA-AI (Advanced, Sleek, Glowing Nature)
-// ---------------------------------------------------------
-export const LovaAIEnv = () => {
+function Leg({ side, accent }: { side: -1 | 1; accent: string }) {
+  const ref = useRef<THREE.Group>(null);
+  useFrame(({ clock }) => {
+    if (!ref.current) return;
+    ref.current.position.y = Math.sin(clock.elapsedTime * 1.4 + side) * 0.012;
+  });
   return (
-    <group position={[0, -2, 0]}>
-      <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[20, 20]} />
-        <meshStandardMaterial color="#0f172a" roughness={0.8} />
+    <group ref={ref} position={[side * 0.34, 0.52, 0]}>
+      <mesh castShadow>
+        <capsuleGeometry args={[0.19, 0.72, 8, 14]} />
+        <meshStandardMaterial color={DEEP} metalness={0.75} roughness={0.25} />
       </mesh>
-      
-      {/* Glowing Fountain */}
-      <mesh receiveShadow position={[0, 0.2, 0]}>
-        <cylinderGeometry args={[2.5, 3, 0.4, 6]} />
-        <meshStandardMaterial color="#1e293b" metalness={0.8} roughness={0.2} />
+      <RoundedBox args={[0.42, 0.18, 0.68]} radius={0.08} smoothness={3} position={[0, -0.53, 0.12]} castShadow>
+        <meshStandardMaterial color={STEEL} metalness={0.65} roughness={0.25} />
+      </RoundedBox>
+      <mesh position={[0, -0.52, 0.47]}>
+        <boxGeometry args={[0.28, 0.05, 0.06]} />
+        <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={1.8} />
       </mesh>
-      <mesh position={[0, 0.4, 0]}>
-        <cylinderGeometry args={[2.4, 2.4, 0.1, 6]} />
-        <meshBasicMaterial color="#06b6d4" />
-      </mesh>
-
-      {/* Crystal Trees */}
-      {[-4, 4].map((x, i) => (
-        <group key={i} position={[x, 1.5, -4]}>
-          <mesh castShadow>
-            <octahedronGeometry args={[1, 0]} />
-            <meshPhysicalMaterial color="#38bdf8" transmission={1} opacity={0.8} transparent metalness={0.5} roughness={0.1} />
-          </mesh>
-        </group>
-      ))}
     </group>
   );
-};
+}
 
-export const LovaAI = ({ isSpeaking }) => {
-  const ringRef = useRef(null);
-  const coreRef = useRef(null);
-  const bodyRef = useRef(null);
+function HumanoidCore({ persona, active = true }: { persona: StudioPersona; active?: boolean }) {
+  const root = useRef<THREE.Group>(null);
+  const head = useRef<THREE.Group>(null);
+  const chest = useRef<THREE.Mesh>(null);
+  const accessory = useRef<THREE.Group>(null);
+  usePointerLook(root);
 
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime();
-    if (ringRef.current) {
-      ringRef.current.rotation.x = t * 1.5;
-      ringRef.current.rotation.y = t * 0.8;
-      ringRef.current.rotation.z = t * 0.5;
+  const config = {
+    scout: { accent: MINT, secondary: CYAN, gesture: "scan" as const },
+    architect: { accent: CYAN, secondary: MINT, gesture: "scan" as const },
+    sentinel: { accent: ICE, secondary: MINT, gesture: "guard" as const },
+  }[persona];
+
+  useFrame(({ clock }, rawDelta) => {
+    const dt = Math.min(rawDelta, 0.05);
+    const t = clock.elapsedTime;
+    if (root.current) root.current.position.y = Math.sin(t * 1.2) * 0.035;
+    if (head.current) {
+      head.current.rotation.y = THREE.MathUtils.damp(head.current.rotation.y, Math.sin(t * 0.45) * 0.16, 4, dt);
+      head.current.position.y = 2.55 + Math.sin(t * 1.25) * 0.025;
     }
-    // Hovering up and down smoothly
-    if (bodyRef.current) {
-      bodyRef.current.position.y = 0.5 + Math.sin(t * 1.5) * 0.3;
+    if (chest.current) {
+      const pulse = active ? 1 + Math.sin(t * 2.4) * 0.025 : 1;
+      chest.current.scale.setScalar(pulse);
     }
-    // Pulsing core effect when speaking
-    if (coreRef.current && isSpeaking) {
-      coreRef.current.scale.setScalar(1 + Math.sin(t * 15) * 0.1);
+    if (accessory.current) {
+      accessory.current.rotation.y += dt * (persona === "architect" ? 0.9 : 0.45);
+      accessory.current.position.y = 1.8 + Math.sin(t * 1.7) * 0.12;
     }
   });
 
   return (
-    <group ref={bodyRef} position={[0, 0.5, 0]}>
-      {/* Sleek Body */}
-      <mesh ref={coreRef} position={[0, 0, 0]} castShadow>
-        <capsuleGeometry args={[0.5, 1, 4, 16]} />
-        <meshStandardMaterial color="#1e293b" metalness={0.9} roughness={0.1} />
-      </mesh>
-      {/* Glowing Visor */}
-      <mesh position={[0, 0.6, 0.45]} rotation={[0, 0, Math.PI / 2]}>
-        <capsuleGeometry args={[0.1, 0.4, 4, 16]} />
-        <meshBasicMaterial color={isSpeaking ? "#22d3ee" : "#3b82f6"} />
-      </mesh>
-      {/* Floating Rings */}
-      <group ref={ringRef}>
-        <mesh>
-          <torusGeometry args={[1.2, 0.02, 16, 100]} />
-          <meshBasicMaterial color="#0ea5e9" />
+    <group ref={root} position={[0, -1.35, 0]}>
+      <Leg side={-1} accent={config.accent} />
+      <Leg side={1} accent={config.accent} />
+
+      <group position={[0, 1.52, 0]}>
+        <RoundedBox args={[1.18, 1.36, 0.72]} radius={0.22} smoothness={4} castShadow>
+          <meshStandardMaterial color={DEEP} metalness={0.78} roughness={0.2} />
+        </RoundedBox>
+        <mesh ref={chest} position={[0, 0.08, 0.39]}>
+          <circleGeometry args={[0.29, 32]} />
+          <meshPhysicalMaterial color={config.accent} emissive={config.accent} emissiveIntensity={2.2} transmission={0.35} roughness={0.08} />
         </mesh>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[1.5, 0.02, 16, 100]} />
-          <meshBasicMaterial color="#8b5cf6" />
+        <mesh position={[0, -0.4, 0.38]}>
+          <boxGeometry args={[0.72, 0.08, 0.04]} />
+          <meshStandardMaterial color={config.secondary} emissive={config.secondary} emissiveIntensity={1.3} />
         </mesh>
+        {[-1, 1].map((side) => (
+          <RoundedBox key={side} args={[0.44, 0.28, 0.84]} radius={0.1} smoothness={3} position={[side * 0.66, 0.46, 0]} castShadow>
+            <meshStandardMaterial color={STEEL} metalness={0.82} roughness={0.17} />
+          </RoundedBox>
+        ))}
+      </group>
+
+      <Limb side={-1} accent={config.accent} gesture={config.gesture} />
+      <Limb side={1} accent={config.secondary} gesture={config.gesture} />
+
+      <group ref={head} position={[0, 2.55, 0]}>
+        <RoundedBox args={[0.92, 0.72, 0.72]} radius={0.24} smoothness={5} castShadow>
+          <meshStandardMaterial color={ICE} metalness={0.55} roughness={0.15} />
+        </RoundedBox>
+        <RoundedBox args={[0.68, 0.3, 0.06]} radius={0.1} smoothness={4} position={[0, 0.02, 0.38]}>
+          <meshStandardMaterial color={DEEP} metalness={0.9} roughness={0.08} />
+        </RoundedBox>
+        {[-1, 1].map((side) => (
+          <mesh key={side} position={[side * 0.2, 0.03, 0.42]}>
+            <sphereGeometry args={[0.055, 14, 10]} />
+            <meshStandardMaterial color={config.accent} emissive={config.accent} emissiveIntensity={3.4} />
+          </mesh>
+        ))}
+        {persona === "scout" && (
+          <group position={[0.45, 0.36, 0]} rotation={[0, 0, -0.35]}>
+            <mesh><cylinderGeometry args={[0.025, 0.025, 0.52, 10]} /><meshStandardMaterial color={STEEL} /></mesh>
+            <mesh position={[0, 0.3, 0]}><sphereGeometry args={[0.08, 14, 10]} /><meshStandardMaterial color={MINT} emissive={MINT} emissiveIntensity={2.5} /></mesh>
+          </group>
+        )}
+        {persona === "sentinel" && (
+          <group position={[0, 0.52, 0]}>
+            {[-1, 0, 1].map((side) => <mesh key={side} position={[side * 0.22, Math.abs(side) * -0.05, 0]} rotation={[0, 0, side * -0.18]}><coneGeometry args={[0.12, 0.42, 6]} /><meshStandardMaterial color={ICE} metalness={0.8} roughness={0.15} /></mesh>)}
+          </group>
+        )}
+      </group>
+
+      <group ref={accessory} position={[persona === "sentinel" ? 1.45 : -1.45, 1.8, 0.3]}>
+        <mesh><icosahedronGeometry args={[0.22, 1]} /><meshPhysicalMaterial color={config.accent} emissive={config.accent} emissiveIntensity={2.4} transmission={0.45} roughness={0.08} /></mesh>
+        <mesh rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.38, 0.018, 10, 36]} /><meshStandardMaterial color={config.secondary} emissive={config.secondary} emissiveIntensity={1.8} /></mesh>
       </group>
     </group>
   );
-};
+}
 
-// ---------------------------------------------------------
-// 3. LOVA KING AI (Majestic, Fortress, Powerful)
-// ---------------------------------------------------------
-export const LovaKingEnv = () => {
+function WaterDeck() {
+  const water = useRef<THREE.Mesh>(null);
+  useFrame(({ clock }) => {
+    const mat = water.current?.material;
+    if (mat && "emissiveIntensity" in mat) mat.emissiveIntensity = 0.2 + Math.sin(clock.elapsedTime * 1.2) * 0.08;
+  });
   return (
-    <group position={[0, -2, 0]}>
-      <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[30, 30]} />
-        <meshStandardMaterial color="#000000" metalness={0.8} roughness={0.2} />
-      </mesh>
-      
-      {/* Fortress Pedestal */}
-      <mesh receiveShadow castShadow position={[0, 0.5, 0]}>
-        <boxGeometry args={[4, 1, 4]} />
-        <meshStandardMaterial color="#111111" metalness={0.9} roughness={0.1} />
-      </mesh>
-      {/* Neon border */}
-      <mesh position={[0, 1.01, 0]}>
-        <boxGeometry args={[3.8, 0.05, 3.8]} />
-        <meshBasicMaterial color="#fbbf24" />
-      </mesh>
+    <group position={[0, -2.05, 0]}>
+      <mesh receiveShadow><cylinderGeometry args={[3.7, 4.2, 0.42, 48]} /><meshStandardMaterial color={DEEP} metalness={0.8} roughness={0.22} /></mesh>
+      <mesh ref={water} position={[0, 0.23, 0]}><cylinderGeometry args={[3.45, 3.45, 0.05, 48]} /><meshStandardMaterial color={CYAN} emissive={CYAN} emissiveIntensity={0.22} metalness={0.7} roughness={0.08} /></mesh>
+      {[0, 1, 2].map((ring) => <mesh key={ring} position={[0, 0.29 + ring * 0.018, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[2.1 + ring * 0.55, 0.018, 8, 64]} /><meshStandardMaterial color={ring % 2 ? CYAN : MINT} emissive={ring % 2 ? CYAN : MINT} emissiveIntensity={1.5} /></mesh>)}
+    </group>
+  );
+}
 
-      {/* Monolithic Pillars */}
-      {[-4, 4].map((x, i) => (
-        <group key={i} position={[x, 4, -4]}>
-          <mesh castShadow>
-            <boxGeometry args={[1, 8, 1]} />
-            <meshStandardMaterial color="#171717" metalness={1} roughness={0.1} />
+function PortArchitecture({ persona }: { persona: StudioPersona }) {
+  const traffic = useRef<THREE.Group>(null);
+  useFrame((_, rawDelta) => {
+    if (!traffic.current) return;
+    const dt = Math.min(rawDelta, 0.05);
+    traffic.current.rotation.y += dt * 0.12;
+  });
+  const pillars = useMemo(() => [-4.4, -2.8, 2.8, 4.4], []);
+  return (
+    <group>
+      <WaterDeck />
+      <group ref={traffic} position={[0, -0.65, -3.5]}>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <mesh key={i} position={[Math.cos((i / 6) * Math.PI * 2) * 4.7, Math.sin(i) * 0.16, Math.sin((i / 6) * Math.PI * 2) * 1.6]}>
+            <boxGeometry args={[0.7, 0.045, 0.1]} />
+            <meshStandardMaterial color={i % 2 ? CYAN : MINT} emissive={i % 2 ? CYAN : MINT} emissiveIntensity={1.8} />
           </mesh>
-          <mesh position={[0, 0, 0.51]}>
-            <planeGeometry args={[0.2, 6]} />
-            <meshBasicMaterial color="#ef4444" />
-          </mesh>
+        ))}
+      </group>
+      {pillars.map((x, index) => (
+        <group key={x} position={[x, 0, -4.8 + (index % 2) * 0.7]}>
+          <RoundedBox args={[0.48, 6.5, 0.65]} radius={0.1} smoothness={3} castShadow>
+            <meshStandardMaterial color={STEEL} metalness={0.72} roughness={0.2} />
+          </RoundedBox>
+          <mesh position={[0, 0, 0.34]}><boxGeometry args={[0.08, 5.5, 0.025]} /><meshStandardMaterial color={persona === "sentinel" ? ICE : index % 2 ? CYAN : MINT} emissive={persona === "sentinel" ? ICE : index % 2 ? CYAN : MINT} emissiveIntensity={1.5} /></mesh>
         </group>
       ))}
+      <RoundedBox args={[8.8, 0.35, 1]} radius={0.12} smoothness={3} position={[0, 2.85, -4.7]} castShadow>
+        <meshPhysicalMaterial color={ICE} transmission={0.35} transparent opacity={0.72} metalness={0.45} roughness={0.12} />
+      </RoundedBox>
+      {persona === "architect" && [-1.8, 0, 1.8].map((x, i) => (
+        <group key={x} position={[x, 0.6 + i * 0.28, -2.7]} rotation={[0, i * 0.14 - 0.14, 0]}>
+          <RoundedBox args={[1.35, 0.82, 0.06]} radius={0.08} smoothness={3}>
+            <meshPhysicalMaterial color={i % 2 ? MINT : CYAN} emissive={i % 2 ? MINT : CYAN} emissiveIntensity={0.42} transmission={0.55} transparent opacity={0.42} />
+          </RoundedBox>
+        </group>
+      ))}
+      {persona === "sentinel" && (
+        <group position={[0, 0.75, -3.8]}>
+          <mesh><torusGeometry args={[2.15, 0.16, 12, 72, Math.PI]} /><meshStandardMaterial color={ICE} emissive={MINT} emissiveIntensity={0.65} metalness={0.76} /></mesh>
+        </group>
+      )}
     </group>
   );
-};
+}
 
-export const LovaKingAI = ({ isSpeaking }) => {
-  const headRef = useRef(null);
-  const shouldersRef = useRef(null);
-  const staffRef = useRef(null);
-
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime();
-    if (headRef.current) {
-      // Majestic slow nod and breathing
-      headRef.current.position.y = 2.5 + Math.sin(t * 1.5) * 0.05;
-      headRef.current.rotation.y = Math.sin(t * 0.5) * 0.3; // Look around
-      if (isSpeaking) headRef.current.rotation.x = Math.sin(t * 8) * 0.05;
-    }
-    // Powerful chest breathing
-    if (shouldersRef.current) {
-      const breath = 1 + Math.sin(t * 1.5) * 0.03;
-      shouldersRef.current.scale.set(breath, 1, breath);
-    }
-    // Hovering mystical orb/staff
-    if (staffRef.current) {
-      staffRef.current.position.y = 1 + Math.sin(t * 2) * 0.3;
-      staffRef.current.rotation.y += 0.02;
-      staffRef.current.rotation.x = Math.sin(t) * 0.2;
-    }
-  });
-
+export function StudioPersonaScene({ persona, active = true }: PersonaProps & { persona: StudioPersona }) {
   return (
-    <group position={[0, 1, 0]}>
-      {/* Massive Body */}
-      <group ref={shouldersRef}>
-        <mesh position={[0, 0.5, 0]} castShadow>
-          <cylinderGeometry args={[0.8, 1.2, 2, 8]} />
-          <meshStandardMaterial color="#09090b" metalness={1} roughness={0.2} />
-        </mesh>
-        {/* Armor Plates */}
-        <mesh position={[0, 0.5, 0]} castShadow>
-          <cylinderGeometry args={[0.9, 1.3, 1.8, 4]} />
-          <meshStandardMaterial color="#fbbf24" metalness={1} roughness={0.3} wireframe />
-        </mesh>
-      </group>
-
-      {/* Floating Power Orb */}
-      <mesh ref={staffRef} position={[1.5, 1, 0.5]} castShadow>
-        <octahedronGeometry args={[0.3, 0]} />
-        <meshPhysicalMaterial color="#ef4444" emissive="#ef4444" emissiveIntensity={2} transmission={0.9} roughness={0.1} />
-      </mesh>
-      
-      {/* Majestic Head */}
-      <group ref={headRef} position={[0, 2.5, 0]}>
-        <mesh castShadow>
-          <octahedronGeometry args={[0.6, 1]} />
-          <meshStandardMaterial color="#262626" metalness={0.8} />
-        </mesh>
-        {/* Crown */}
-        <mesh position={[0, 0.6, 0]}>
-          <coneGeometry args={[0.8, 0.5, 4]} />
-          <meshBasicMaterial color="#fbbf24" />
-        </mesh>
-        {/* Piercing Eye */}
-        <mesh position={[0, 0, 0.55]}>
-          <planeGeometry args={[0.4, 0.1]} />
-          <meshBasicMaterial color={isSpeaking ? "#ef4444" : "#b91c1c"} />
-        </mesh>
-      </group>
+    <group>
+      <PortArchitecture persona={persona} />
+      <HumanoidCore persona={persona} active={active} />
     </group>
   );
-};
+}
+
+export const ScoutGuide = (props: PersonaProps) => <StudioPersonaScene persona="scout" {...props} />;
+export const FlowArchitect = (props: PersonaProps) => <StudioPersonaScene persona="architect" {...props} />;
+export const GateSentinel = (props: PersonaProps) => <StudioPersonaScene persona="sentinel" {...props} />;
+
+// Aliases conservés pour les rares imports internes existants.
+export const LovaBot = ScoutGuide;
+export const LovaAI = FlowArchitect;
+export const LovaKingAI = GateSentinel;
+export const LovaBotEnv = () => null;
+export const LovaAIEnv = () => null;
+export const LovaKingEnv = () => null;
