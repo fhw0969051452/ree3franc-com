@@ -230,8 +230,13 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
     ensureGraph();
     if (ctxRef.current?.state === "suspended") { try { await ctxRef.current.resume(); } catch { /* ignore */ } }
     setIndex(i);
-    el.src = next.url;
+    el.src = await resolveMediaUrl(next.url);
     try { await el.play(); setPlaying(true); } catch { setPlaying(false); }
+    // Prépare les titres suivants pour l'écoute sans connexion.
+    void prefetchMedia(
+      tracks.slice(i, i + 6).map((t) => t.url),
+      6,
+    );
   }, [ensureGraph, tracks]);
 
   const toggle = useCallback(async () => {
