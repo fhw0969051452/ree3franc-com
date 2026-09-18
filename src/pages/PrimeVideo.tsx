@@ -655,23 +655,23 @@ const PrimeVideo = () => {
       {selectedPrime && (
         <section className="w-full pb-8 pt-24 sm:pt-28" data-testid="prime-main-player-section">
           <div className="container mx-auto mb-4 flex flex-wrap items-center gap-2 px-4 lg:px-8" data-testid="prime-external-player-controls">
-              <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={togglePlay} aria-label={isPlaying ? "Mettre en pause" : "Lire"} title={isPlaying ? "Mettre en pause" : "Lire"} data-testid="prime-external-play-button">
+              <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-10 w-10 rounded-full" onClick={togglePlay} aria-label={isPlaying ? "Mettre en pause" : "Lire"} title={isPlaying ? "Mettre en pause" : "Lire"} data-testid="prime-external-play-button">
                 {isPlaying ? <Pause className="h-5 w-5" /> : <PlayCircle className="h-5 w-5" />}
               </Button>
-              <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={() => {
+              <Button type="button" size="icon" variant="glass" className="sound-orb-btn rgb-color-exclusion h-10 w-10 rounded-full" onClick={() => {
                 if (muted) playerRef.current?.unMute?.();
                 else playerRef.current?.mute?.();
                 setMuted((value) => !value);
               }} aria-label={muted ? "Activer le son" : "Couper le son"} title={muted ? "Activer le son" : "Couper le son"} data-testid="prime-mute-toggle-button">
                 {muted ? <VolumeX className="h-5 w-5" /> : <AudioLines className="h-5 w-5" />}
               </Button>
-              <p className="min-w-0 flex-1 truncate px-2 font-display text-sm font-bold text-foreground sm:text-base" data-testid="prime-external-player-title">{mapGlobalText(selectedPrime.title)}</p>
+              <p className="chrome-rgb-text min-w-0 flex-1 truncate px-2 font-display text-sm font-bold sm:text-base" data-testid="prime-external-player-title">{mapGlobalText(selectedPrime.title)}</p>
               {globalLang ? (
-                <Button type="button" variant="glass" className="rounded-full text-[11px] font-semibold uppercase tracking-wider border-fuchsia-300/60 bg-fuchsia-500/25 text-fuchsia-100 h-8 px-3" onClick={() => setGlobalLang(null)}>
+                <Button type="button" variant="glass" className="chrome-rgb-pill rounded-full text-[11px] font-semibold uppercase tracking-wider h-8 px-3" onClick={() => setGlobalLang(null)}>
                   <Globe className="w-3.5 h-3.5 mr-1.5" /> Rétablir l'original
                 </Button>
               ) : (
-                <Button type="button" variant="glass" className="rounded-full text-[11px] font-semibold uppercase tracking-wider border-white/20 bg-black/40 text-white/85 hover:border-white/50 h-8 px-3" onClick={() => setGlobalLang("fr")} disabled={globalTranslator.loading}>
+                <Button type="button" variant="glass" className="chrome-rgb-pill rounded-full text-[11px] font-semibold uppercase tracking-wider h-8 px-3" onClick={() => setGlobalLang("fr")} disabled={globalTranslator.loading}>
                   {globalTranslator.loading ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <Globe className="w-3.5 h-3.5 mr-1.5" />}
                   Traduire le catalogue
                 </Button>
@@ -682,7 +682,7 @@ const PrimeVideo = () => {
                   activeLang={trailerLang}
                   languages={availableTrailerLangs}
                   sources={trailerSources}
-                  className="rgb-color-exclusion h-10 border-cyan-300/60 bg-cyan-500/25 text-cyan-100 hover:bg-cyan-500/35"
+                  className="chrome-rgb-pill h-10"
                   onLanguageChange={(lang) => {
                     setActiveLang(lang);
                     // Switch language -> reload the embed with that version's trailer.
@@ -695,7 +695,7 @@ const PrimeVideo = () => {
               <Button
                 type="button"
                 variant="glass"
-                className={cn("rounded-full text-xs h-8 px-3", forceFrSubs && "border-primary text-primary")}
+                className={cn("chrome-rgb-pill rounded-full text-xs h-8 px-3", forceFrSubs && "is-active")}
                 onClick={() => setForceFrSubs((value) => !value)}
                 title="Forcer les sous-titres français si disponibles"
                 aria-pressed={forceFrSubs}
