@@ -1,8 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Play, Pause, SkipBack, SkipForward, Shuffle, Repeat, VolumeX, AudioLines,
-  Loader2, ListMusic, Disc3, ListPlus, Upload, Move,
+  Loader2, ListMusic, Disc3, ListPlus, Upload, Move, Waves, Zap,
 } from "lucide-react";
+
+/** Tons d'ambiance : doux (calme) ou fort (énergique), appliqués aux genres du catalogue. */
+type MusicTone = "doux" | "fort";
+const TONE_GENRES: Record<MusicTone, string[]> = {
+  doux: ["ambiance", "lofi", "jazz", "classique", "cinema", "celtique"],
+  fort: ["dubstep", "electro", "rock", "pop"],
+};
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useToast } from "@/hooks/use-toast";
 import {
@@ -38,6 +45,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
   const [volume, setVolume] = useState(0.85);
   const [muted, setMuted] = useState(false);
   const [visualizerPaused, setVisualizerPaused] = useState(false);
+  const [tone, setTone] = useState<MusicTone | null>(null);
   const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
