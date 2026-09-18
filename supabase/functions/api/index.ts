@@ -232,7 +232,8 @@ async function myMemoryTranslate(text: string, target: string, source: string): 
 
 const LIBRE_ENDPOINTS = [
   "https://translate.disroot.org/translate",
-  "https://libretranslate.de/translate",
+  "https://translate.terraprint.co/translate",
+  "https://libretranslate.com/translate",
 ];
 
 async function libreTranslate(text: string, target: string, source: string): Promise<string> {
@@ -242,12 +243,15 @@ async function libreTranslate(text: string, target: string, source: string): Pro
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ q: text.slice(0, 4500), source, target, format: "text" }),
+        body: JSON.stringify({ q: text.slice(0, 4500), source: source || "auto", target, format: "text" }),
       });
       if (!res.ok) throw new Error(`libre-${res.status}`);
       const data = await res.json();
       const out = String(data?.translatedText || "");
       if (!out) throw new Error("libre-empty");
+      const detected = String(data?.detectedLanguage?.language || "").toLowerCase();
+      // Identical output is only valid when the text was already in the target language.
+      if (out.trim() === text.trim() && detected && detected !== target) throw new Error("libre-noop");
       return out;
     } catch (error) {
       lastError = error;
@@ -256,11 +260,35 @@ async function libreTranslate(text: string, target: string, source: string): Pro
   throw lastError instanceof Error ? lastError : new Error("libre-failed");
 }
 
-async function translateOne(text: string, target: string, source = "fr"): Promise<string> {
+const LINGVA_ENDPOINTS = ["https://lingva.ml/api/v1", "https://lingva.garudalinux.org/api/v1"];
+
+async function lingvaTranslate(text: string, target: string, source: string): Promise<string> {
+  const from = source && source !== "auto" ? source : "auto";
+  let lastError: unknown = null;
+  for (const base of LINGVA_ENDPOINTS) {
+    try {
+      const res = await fetch(`${base}/${from}/${target}/${encodeURIComponent(text.slice(0, 2000))}`);
+      if (!res.ok) throw new Error(`lingva-${res.status}`);
+      const data = await res.json();
+      const out = String(data?.translation || "");
+      if (!out) throw new Error("lingva-empty");
+      const detected = String(data?.info?.detectedSource || "").toLowerCase();
+      if (out.trim() === text.trim() && detected && detected !== target) throw new Error("lingva-noop");
+      return out;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error("lingva-failed");
+}
+
+async function translateOne(text: string, target: string, source = "auto"): Promise<string> {
+  const mmSource = source && source !== "auto" ? source : /[à-ÿ]|(^|\s)(le|la|les|des|une|est|dans|pour)(\s|$)/i.test(text) ? "fr" : "en";
   const providers = [
+    () => libreTranslate(text, target, source || "auto"),
     () => gtxTranslate(text, target),
-    () => myMemoryTranslate(text, target, source),
-    () => libreTranslate(text, target, source),
+    () => lingvaTranslate(text, target, source || "auto"),
+    () => myMemoryTranslate(text, target, mmSource),
   ];
   let lastError: unknown = null;
   for (const run of providers) {
@@ -278,12 +306,13 @@ async function handleTranslate(req: Request) {
   const body = await req.json().catch(() => ({}));
   const texts: string[] = Array.isArray(body?.texts) ? body.texts : body?.text ? [body.text] : [];
   const target = String(body?.target_lang || body?.target || "fr").toLowerCase();
-  const source = String(body?.source_lang || body?.source || "fr").toLowerCase();
+  const rawSource = String(body?.source_lang || body?.source || "auto").toLowerCase();
+  // Never trust a declared source: content mixes FR/EN/JA. Auto-detection happens per provider.
+  const source = "auto";
   const clean = Array.from(new Set(texts.map((t) => String(t || "").trim()).filter(Boolean))).slice(0, 60);
   if (!clean.length) return json({ translations: [] });
-  if (target === source) {
-    return json({ translations: clean.map((text) => ({ original_text: text, translated_text: text })), target_lang: target });
-  }
+  void rawSource;
+
 
   const translations: Array<{ original_text: string; translated_text: string }> = [];
   for (let i = 0; i < clean.length; i += 20) {
