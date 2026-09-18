@@ -228,6 +228,48 @@ export default function AnimeCountdown() {
 
   const isFavorite = useCallback((id: number) => favoriteIds.includes(id), [favoriteIds]);
 
+  const [floatingPlayer, setFloatingPlayer] = useState<{ x: number; y: number; w: number } | null>(null);
+  const [floatingMedia, setFloatingMedia] = useState<Media | null>(null);
+  const [floatingMuted, setFloatingMuted] = useState(true);
+
+  const openFloatingFromCard = useCallback((media: Media) => {
+    setFloatingMedia(media);
+    const w = Math.min(640, window.innerWidth - 24);
+    const h = w * (9 / 16);
+    setFloatingPlayer({
+      x: Math.max(12, (window.innerWidth - w) / 2),
+      y: Math.max(64, (window.innerHeight - h) / 2),
+      w,
+    });
+  }, []);
+
+  const startFloatingDrag = useCallback((event: React.PointerEvent) => {
+    event.preventDefault();
+    setFloatingPlayer((current) => {
+      if (!current) return current;
+      const startX = event.clientX;
+      const startY = event.clientY;
+      const origin = current;
+      const h = origin.w * (9 / 16);
+      const move = (ev: PointerEvent) => {
+        setFloatingPlayer({
+          ...origin,
+          x: Math.min(Math.max(0, origin.x + ev.clientX - startX), Math.max(0, window.innerWidth - origin.w)),
+          y: Math.min(Math.max(0, origin.y + ev.clientY - startY), Math.max(0, window.innerHeight - h)),
+        });
+      };
+      const up = () => {
+        window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", up);
+        window.removeEventListener("pointercancel", up);
+      };
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", up);
+      window.addEventListener("pointercancel", up);
+      return current;
+    });
+  }, []);
+
   const fetchData = async () => {
     try {
       const pageNums = Array.from({ length: 20 }, (_, i) => i + 1);
