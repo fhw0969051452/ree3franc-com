@@ -671,7 +671,7 @@ function NewsArchiveSubPage() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Trouver les archives..."
-                className="theme-search-input h-12 rounded-2xl pl-10 text-white placeholder:text-white/40"
+                className="theme-search-input h-12 rounded-2xl pl-4 text-white placeholder:text-white/40"
                 data-testid="actualites-archives-search"
               />
             </div>
@@ -1266,7 +1266,7 @@ function Actualites() {
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
                     placeholder="Chercher un sujet, une licence, un studio, une sortie..."
-                    className="theme-search-input h-12 rounded-2xl pl-10 text-white placeholder:text-white/40"
+                    className="theme-search-input h-12 rounded-2xl pl-4 text-white placeholder:text-white/40"
                     data-testid="actualites-search-input"
                   />
                 </div>
