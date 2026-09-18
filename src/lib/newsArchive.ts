@@ -180,7 +180,14 @@ async function archiveNewsItemsInner(items: ArchivedNews[]): Promise<ArchivedNew
 
   order.sort((a, b) => (b.__archivedAt ?? 0) - (a.__archivedAt ?? 0));
   const trimmed = order; // conservation sans limite de durée ni de nombre
-  await idbSet(KEY, trimmed);
+  try {
+    await idbSetStrict(KEY, trimmed);
+  } catch {
+    // Espace saturé : on libère les copies d'images (rechargeables) plutôt que
+    // de perdre des articles, puis on réessaie une fois.
+    await idbDeleteByPrefix(IMG_PREFIX);
+    await idbSetStrict(KEY, trimmed);
+  }
 
   // Copie des images en tâche de fond, avec relais pour les sources qui bloquent le navigateur.
   void (async () => {
