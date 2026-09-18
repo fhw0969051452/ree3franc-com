@@ -78,7 +78,7 @@ export default function Profile() {
 
   return (
     <PageShell className="min-h-screen text-foreground overflow-x-hidden font-sans">
-      <LocalizedHead titleKey="profile" />
+      <LocalizedHead />
       <div className="mx-auto w-full max-w-3xl px-4 py-28 space-y-8">
         <div className="flex items-center gap-5">
           <div className="relative h-20 w-20 overflow-hidden rounded-full border border-white/20 bg-white/5">
