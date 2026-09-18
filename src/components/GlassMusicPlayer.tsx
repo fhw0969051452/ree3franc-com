@@ -1,8 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Play, Pause, SkipBack, SkipForward, Shuffle, Repeat, VolumeX, AudioLines,
-  Loader2, ListMusic, Disc3, ListPlus, Upload, Move,
+  Loader2, ListMusic, Disc3, ListPlus, Upload, Move, Waves, Zap,
 } from "lucide-react";
+
+/** Tons d'ambiance : doux (calme) ou fort (énergique), appliqués aux genres du catalogue. */
+type MusicTone = "doux" | "fort";
+const TONE_GENRES: Record<MusicTone, string[]> = {
+  doux: ["ambiance", "lofi", "jazz", "classique", "cinema", "celtique"],
+  fort: ["dubstep", "electro", "rock", "pop"],
+};
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useToast } from "@/hooks/use-toast";
 import {
@@ -38,6 +45,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
   const [volume, setVolume] = useState(0.85);
   const [muted, setMuted] = useState(false);
   const [visualizerPaused, setVisualizerPaused] = useState(false);
+  const [tone, setTone] = useState<MusicTone | null>(null);
   const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -48,6 +56,10 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
   const rafRef = useRef<number | null>(null);
 
   const tracks = useMemo(() => [...local, ...cloud, ...remote], [local, cloud, remote]);
+  const visibleTracks = useMemo(
+    () => (tone ? tracks.filter((t) => TONE_GENRES[tone].includes(t.genre)) : tracks),
+    [tracks, tone],
+  );
   const track = tracks[index];
 
   useEffect(() => {
@@ -417,7 +429,32 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
           <ListMusic className="h-4 w-4" /> Playlist ambiance
         </div>
 
-        {tracks.map((t, i) => (
+        <div className="mb-3 flex items-center justify-center gap-2" role="group" aria-label="Filtrer par ton">
+          <button
+            type="button"
+            onClick={() => setTone((t) => (t === "doux" ? null : "doux"))}
+            aria-pressed={tone === "doux"}
+            aria-label="Ton doux"
+            title="Ton doux"
+            className={`chrome-rgb-pill flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold ${tone === "doux" ? "is-active" : ""}`}
+          >
+            <Waves className="h-4 w-4" /><span className="chrome-rgb-text">Ton doux</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTone((t) => (t === "fort" ? null : "fort"))}
+            aria-pressed={tone === "fort"}
+            aria-label="Ton fort"
+            title="Ton fort"
+            className={`chrome-rgb-pill flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold ${tone === "fort" ? "is-active" : ""}`}
+          >
+            <Zap className="h-4 w-4" /><span className="chrome-rgb-text">Ton fort</span>
+          </button>
+        </div>
+
+        {visibleTracks.map((t) => {
+          const i = tracks.findIndex((p) => p.id === t.id);
+          return (
           <button
             key={t.id}
             type="button"
@@ -430,8 +467,9 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
             </span>
             {i === index && playing && <span className="audio-eq" aria-hidden><i /><i /><i /></span>}
           </button>
-        ))}
-        {!tracks.length && !loading && <p className="p-4 text-sm font-semibold text-white/70">Aucun titre pour cette exploration.</p>}
+          );
+        })}
+        {!visibleTracks.length && !loading && <p className="p-4 text-sm font-semibold text-white/70">Aucun titre pour cette exploration.</p>}
         <div className="mt-2 flex justify-center">
           <button
             type="button"
