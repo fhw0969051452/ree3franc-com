@@ -585,346 +585,74 @@ export default function AnimeCountdown() {
 
       <section className="relative px-4 md:px-10 nav-bar-shell nav-theme-shell glass3d-panel p-6">
         {loading && <p className="text-center" style={{ color: "rgba(255,255,255,0.85)" }}>Chargement…</p>}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {items.map((m) => {
-            const airingAt = m.nextAiringEpisode!.airingAt;
-            const remaining = airingAt - now;
-            const color = m.coverImage.color || "#a855f7";
-            const badges = smartBadges(m);
-            const isInteracted = interactedItems.has(m.id);
-            
-            return (
-              <motion.article
-                key={m.id}
-                className="relative rounded-[1.75rem] overflow-hidden transition-all cursor-pointer group nav-theme-shell"
-                style={{
-                  backgroundColor: theme.surface,
-                  border: `1.5px solid ${theme.border}`,
-                  boxShadow: `0 10px 40px ${color}33`,
-                }}
-                whileHover={{ y: -8, boxShadow: `0 20px 60px ${color}55` }}
-                onClick={() => {
-                  setSelectedAnime(m);
-                  handleInteraction(m.id);
-                }}
-              >
-                {/* Gradient overlay indicator */}
-                {isInteracted && (
-                  <motion.div 
-                    className="absolute inset-0 pointer-events-none"
-                    style={{
-                      background: `linear-gradient(135deg, ${theme.accentColor}20 0%, transparent 100%)`
-                    }}
-                    animate={{ opacity: [0.3, 0.1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  />
-                )}
-
-                {/* Premium poster section */}
-                <div
-                  className="relative flex items-center justify-center p-3 overflow-hidden"
-                  style={{ backgroundColor: `${color}22` }}
-                >
-                  <motion.img
-                    src={m.coverImage.extraLarge}
-                    alt={m.title.romaji || ""}
-                    loading="lazy"
-                    className="w-full h-auto max-h-[360px] object-contain rounded-xl group-hover:scale-105 transition-transform"
-                  />
-                  
-                  {/* Smart badges overlay */}
-                  <div className="absolute top-3 left-3 right-3 flex flex-wrap gap-1.5">
-                    {badges.map((badge, idx) => (
-                      <motion.span
-                        key={idx}
-                        className="text-xs px-2 py-1 rounded-full font-bold"
-                        style={{
-                          backgroundColor: `${theme.accentColor}80`,
-                          color: "#fff",
-                          backdropFilter: "blur(10px)"
-                        }}
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: idx * 0.1 }}
-                      >
-                        {badge}
-                      </motion.span>
-                    ))}
-                  </div>
-
-                  {/* Play indicator on hover */}
-                  <motion.div 
-                    className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                    style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-                  >
-                    <Play className="w-12 h-12" style={{ color: theme.accentColor }} />
-                  </motion.div>
-                </div>
-
-                {/* Premium content section */}
-                <div className="p-4">
-                  <div className="flex items-start justify-between mb-2">
-                    <div className="text-xs" style={{ color: "rgba(255,255,255,0.75)" }}>
-                      Épisode {m.nextAiringEpisode!.episode}
-                      {m.episodes ? ` / ${m.episodes}` : ""}
-                    </div>
-                    {isInteracted && <Sparkles className="w-4 h-4" style={{ color: theme.accentColor }} />}
-                  </div>
-                  
-                  <h2 className="text-base font-bold line-clamp-2 mb-3" style={{ color: "#ffffff" }}>
-                    {m.title.english || m.title.romaji}
-                  </h2>
-                  
-                  {/* Countdown timer with animation */}
-                  <motion.div
-                    className="text-center font-mono text-lg tracking-wider font-bold p-2 rounded-lg mb-2"
-                    style={{ 
-                      color: theme.accentColor,
-                      backgroundColor: `${theme.accentColor}15`,
-                      border: `1px solid ${theme.accentColor}40`
-                    }}
-                    animate={{ scale: [1, 1.02, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  >
-                    {formatCountdown(remaining)}
-                  </motion.div>
-                  
-                  <div className="text-center text-[11px] mb-3" style={{ color: "rgba(255,255,255,0.72)" }}>
-                    {new Date(airingAt * 1000).toLocaleString("fr-FR")}
-                  </div>
-                  
-                  <div className="flex flex-wrap gap-1.5 justify-center mb-3">
-                    {m.genres?.slice(0, 3).map((g) => (
-                      <motion.span
-                        key={g}
-                        className="text-[10px] px-2 py-0.5 rounded-full"
-                        style={{ 
-                          backgroundColor: theme.surface, 
-                          color: theme.titleColor, 
-                          border: `1px solid ${theme.border}`,
-                          fontWeight: "600"
-                        }}
-                        whileHover={{ scale: 1.1 }}
-                      >
-                        {g}
-                      </motion.span>
-                    ))}
-                  </div>
-
-                  {/* Metadata grid */}
-                  {m.averageScore && (
-                    <div className="grid grid-cols-2 gap-2 mb-3 text-[11px]">
-                      <div 
-                        style={{ 
-                          backgroundColor: theme.surface,
-                          border: `1px solid ${theme.border}`,
-                          padding: "8px",
-                          borderRadius: "6px"
-                        }}
-                      >
-                        <div style={{ color: theme.muted }}>Score</div>
-                        <div className="font-bold" style={{ color: theme.accentColor }}>{m.averageScore}/100</div>
-                      </div>
-                      <div 
-                        style={{ 
-                          backgroundColor: theme.surface,
-                          border: `1px solid ${theme.border}`,
-                          padding: "8px",
-                          borderRadius: "6px"
-                        }}
-                      >
-                        <div style={{ color: theme.muted }}>Studio</div>
-                        <div className="font-bold truncate" style={{ color: theme.text }}>
-                          {m.studios?.nodes?.[0]?.name || "N/A"}
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Interaction buttons */}
-                  <div className="flex gap-2 mb-3">
-                    <motion.button
-                      className="flex-1 py-2 px-3 rounded-lg font-bold text-xs flex items-center justify-center gap-1 nav-theme-chip"
-                      style={{
-                        backgroundColor: isInteracted ? theme.accentColor : `${theme.accentColor}40`,
-                        color: isInteracted ? "#fff" : theme.accentColor,
-                        border: `1px solid ${theme.accentColor}60`
-                      }}
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      {isInteracted ? "👍 Exploré" : "Découvrir"} <Zap className="w-3 h-3" />
-                    </motion.button>
-                    <motion.button
-                      className="py-2 px-3 rounded-lg font-bold text-xs"
-                      style={{
-                        backgroundColor: theme.surface,
-                        border: `1.5px solid ${theme.titleColor}60`
-                      }}
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <Heart className="w-4 h-4" style={{ color: theme.titleColor }} />
-                    </motion.button>
-                  </div>
-
-                  {/* Hidden description / full sheet — expandable */}
-                  <div>
-                    <motion.button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setExpanded((s) => ({ ...s, [m.id]: !s[m.id] }));
-                      }}
-                      className="w-full inline-flex items-center justify-center gap-1 text-[11px] font-bold uppercase tracking-widest py-1.5 rounded-lg transition-colors"
-                      style={{
-                        backgroundColor: theme.surface,
-                        color: "#ffffff",
-                        border: `1px solid ${theme.border}`,
-                      }}
-                      aria-expanded={!!expanded[m.id]}
-                      whileHover={{ scale: 1.05 }}
-                    >
-                      {expanded[m.id] ? "Masquer" : "Fiche complète"}
-                      <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform ${expanded[m.id] ? "rotate-180" : ""}`}
-                      />
-                    </motion.button>
-
-                    {expanded[m.id] && (
-                      <motion.div
-                      className="mt-3 space-y-3 text-[12px] leading-relaxed rounded-lg p-3 text-white"
-                      style={{
-                        backgroundColor: theme.surface,
-                        border: `1px solid ${theme.border}`,
-                      }}
-                      initial={{ opacity: 0, y: -10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                    >
-                      {m.trailer?.id && m.trailer?.site === "youtube" ? (
-                        <div
-                        className="relative w-full aspect-video rounded-lg overflow-hidden bg-black"
-                        onMouseEnter={() => setExpandedPlayback((prev) => ({ ...prev, [m.id]: true }))}
-                        onTouchStart={() => setExpandedPlayback((prev) => ({ ...prev, [m.id]: true }))}
-                      >
-                          <img
-                            src={`https://i.ytimg.com/vi/${m.trailer.id}/hqdefault.jpg`}
-                            alt={`Miniature trailer ${m.title.english || m.title.romaji || ""}`}
-                            className="absolute inset-0 w-full h-full object-cover"
-                            loading="lazy"
-                          />
-                          <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-                            <button
-                              type="button"
-                              className="inline-flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-3 text-sm font-semibold text-white ring-1 ring-white/20 backdrop-blur"
-                              onClick={() => setExpandedPlayback((prev) => ({ ...prev, [m.id]: !prev[m.id] }))}
-                            >
-                              <Play className="w-4 h-4" />
-                              {expandedPlayback[m.id] ? "Arrêter" : "Lire le trailer"}
-                            </button>
-                          </div>
-                          {expandedPlayback[m.id] && (
-                            <iframe
-                              src={buildYouTubeEmbedUrl(m.trailer.id, { autoplay: true, muted: true, controls: true, playsInline: true })}
-                              title={`Trailer ${m.title.english || m.title.romaji || ""}`}
-                              className="absolute inset-0 w-full h-full"
-                              loading="lazy"
-                              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                              allowFullScreen
-                            />
-                          )}
-                          <YoutubeBrandCover />
-                        </div>
-                      ) : null}
-                      
-                      <div className="space-y-3">
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                          <div className="text-xs uppercase tracking-[0.32em] text-white/60">Description</div>
-                          <div className="flex flex-wrap items-center gap-2">
-                            <Languages className="w-4 h-4 text-white/80" />
-                            {TRANSLATION_OPTIONS.map((lang) => (
-                              <button
-                                key={lang.code}
-                                type="button"
-                                onClick={() => handleTranslateDescription(m, lang.code)}
-                                className={`rounded-full px-3 py-1 text-xs font-semibold transition ${translationLang === lang.code ? "bg-white text-black" : "bg-white/10 text-white/80 hover:bg-white/20"}`}
-                              >
-                                {lang.label}
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                        {m.description && (
-                          <p className="whitespace-pre-line text-white">
-                            {translationLang !== "fr" ? translatedDescriptions[m.id] || stripHtml(m.description) : stripHtml(m.description)}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2 text-[10px]">
-                        {m.format && (
-                          <div
-                            style={{
-                              backgroundColor: `${theme.accentColor}20`,
-                              border: `1px solid ${theme.accentColor}40`,
-                              padding: "8px",
-                              borderRadius: "6px"
-                            }}
-                          >
-                            <div style={{ color: theme.muted }}>Format</div>
-                            <div className="font-bold" style={{ color: theme.titleColor }}>{m.format}</div>
-                          </div>
-                          )}
-                          {m.episodes && (
-                            <div
-                              style={{
-                                backgroundColor: `${theme.titleColor}20`,
-                                border: `1px solid ${theme.titleColor}40`,
-                                padding: "8px",
-                                borderRadius: "6px"
-                              }}
-                            >
-                              <div style={{ color: theme.muted }}>Épisodes</div>
-                              <div className="font-bold" style={{ color: theme.titleColor }}>{m.episodes}</div>
-                            </div>
-                          )}
-                          {m.duration && (
-                            <div
-                              style={{
-                                backgroundColor: `${theme.accentColor}20`,
-                                border: `1px solid ${theme.accentColor}40`,
-                                padding: "8px",
-                                borderRadius: "6px"
-                              }}
-                            >
-                              <div style={{ color: theme.muted }}>Durée</div>
-                              <div className="font-bold" style={{ color: theme.accentColor }}>{m.duration} min</div>
-                            </div>
-                          )}
-                          {(m.season || m.seasonYear) && (
-                            <div
-                              style={{
-                                backgroundColor: `${theme.titleColor}20`,
-                                border: `1px solid ${theme.titleColor}40`,
-                                padding: "8px",
-                                borderRadius: "6px"
-                              }}
-                            >
-                              <div style={{ color: theme.muted }}>Saison</div>
-                              <div className="font-bold" style={{ color: theme.titleColor }}>
-                                {[m.season, m.seasonYear].filter(Boolean).join(" ")}
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      </motion.div>
-                    )}
-                  </div>
-                </div>
-              </motion.article>
-            );
-          })}
-        </div>
+        {items.length > 0 && (
+          <div className="mb-6" data-testid="countdown-carousel-3d">
+            <PosterCoverflow
+              items={items}
+              activeId={floatingMedia?.id}
+              onSelect={(media: any) => openFloatingFromCard(media)}
+            />
+          </div>
+        )}
       </section>
+
+      {floatingPlayer && floatingMedia && createPortal(
+        <>
+          <div
+            className="fixed z-[81] flex items-center gap-2"
+            style={{ left: floatingPlayer.x, top: Math.max(0, floatingPlayer.y - 40), width: floatingPlayer.w }}
+          >
+            <button
+              type="button"
+              onPointerDown={startFloatingDrag}
+              className="rgb-color-exclusion flex min-w-0 flex-1 cursor-grab touch-none select-none items-center gap-2 rounded-full border border-cyan-300/60 bg-cyan-500/20 px-3 py-2 text-left font-display text-[11px] text-cyan-100 backdrop-blur-md active:cursor-grabbing"
+              data-testid="countdown-floating-player-drag"
+            >
+              <Move className="h-4 w-4 shrink-0" />
+              <span className="truncate">{floatingMedia.title.english || floatingMedia.title.romaji}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setFloatingMuted((value) => !value)}
+              className="rgb-color-exclusion inline-flex h-8 w-8 items-center justify-center rounded-full border border-cyan-300/60 bg-cyan-500/20 text-cyan-100"
+              aria-label={floatingMuted ? "Activer le son" : "Couper le son"}
+              data-testid="countdown-floating-mute-button"
+            >
+              {floatingMuted ? <VolumeX className="h-4 w-4" /> : <AudioLines className="h-4 w-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setFloatingPlayer(null)}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white"
+              aria-label="Fermer le lecteur"
+              data-testid="countdown-floating-player-close"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+          <div
+            className="fixed overflow-hidden rounded-[1.5rem] border border-cyan-400/30 bg-black shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]"
+            style={{ left: floatingPlayer.x, top: floatingPlayer.y, width: floatingPlayer.w, height: floatingPlayer.w * (9 / 16), zIndex: 80 }}
+            data-testid="countdown-floating-player"
+          >
+            {floatingMedia.trailer?.id ? (
+              <iframe
+                key={`${floatingMedia.id}-${floatingMuted ? "m" : "s"}`}
+                src={buildYouTubeEmbedUrl(floatingMedia.trailer.id, { autoplay: true, muted: floatingMuted, controls: false, playsInline: true })}
+                title={floatingMedia.title.english || floatingMedia.title.romaji}
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowFullScreen
+                className="h-full w-full border-0"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-black text-sm text-white/70">
+                Trailer indisponible pour ce titre.
+              </div>
+            )}
+          </div>
+        </>,
+        document.body,
+      )}
 
       <section className="relative px-4 pb-6">
         <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-white/10 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.6)] aspect-video">
