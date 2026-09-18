@@ -68,8 +68,22 @@ function keyFor(url: string, method: string, body?: string): string {
   return `${PREFIX}${method.toUpperCase()} ${url}${suffix}`;
 }
 
+function dataUrlToBytes(dataUrl: string): Uint8Array | null {
+  try {
+    const base64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  } catch {
+    return null;
+  }
+}
+
 function replay(entry: MirrorEntry): Response {
-  return new Response(entry.body, {
+  const isImage = entry.contentType.startsWith("image/") && entry.body.startsWith("data:");
+  const payload = isImage ? (dataUrlToBytes(entry.body) ?? entry.body) : entry.body;
+  return new Response(payload, {
     status: 200,
     statusText: "OK (sauvegarde locale)",
     headers: {
