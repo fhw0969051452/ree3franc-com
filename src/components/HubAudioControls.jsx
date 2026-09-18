@@ -56,6 +56,7 @@ const HubAudioControls = ({
       { name: 'Arrivée', icon: '🚄', action: () => handleAnnouncement('arrival'), isAnnouncement: true },
       { name: 'Départ', icon: '🚅', action: () => handleAnnouncement('departure'), isAnnouncement: true },
       { name: 'Info', icon: '📢', action: () => handleAnnouncement('info'), isAnnouncement: true },
+      { name: 'Rigolo', icon: '😄', action: () => handleAnnouncement('fun'), isAnnouncement: true },
       { name: 'Cloche', icon: '🔔', action: playStationBell },
       { name: 'Jingle', icon: '🎵', action: playAnnouncementJingle },
       { name: 'Quai', icon: '🔊', action: playPlatformChime }

@@ -8064,7 +8064,7 @@ const TrainStation = memo(() => {
     }, 3000);
     
     const announcementInterval = setInterval(() => {
-      const announcementTypes = ['arrival', 'departure', 'info'];
+      const announcementTypes = ['arrival', 'departure', 'info', 'fun', 'fun'];
       const randomType = announcementTypes[Math.floor(Math.random() * announcementTypes.length)];
       const displayMs = triggerAnnouncement(randomType);
       setTimeout(() => setShowAnnouncement(false), displayMs);
