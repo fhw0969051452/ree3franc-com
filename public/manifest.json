@@ -3,7 +3,7 @@
   "short_name": "ree3franc",
   "description": "ree3franc, accueil anime, manga, gaming et pop culture japonaise",
   "id": "/",
-  "start_url": "/?pwa=22",
+  "start_url": "/?pwa=23",
   "scope": "/",
   "display": "standalone",
   "display_override": [
@@ -17,25 +17,25 @@
   "background_color": "#061410",
   "icons": [
     {
-      "src": "/ree3franc-icon-192.png?v=22",
+      "src": "/ree3franc-icon-192.png?v=23",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "any"
     },
     {
-      "src": "/ree3franc-icon-192.png?v=22",
+      "src": "/ree3franc-icon-192.png?v=23",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "maskable"
     },
     {
-      "src": "/ree3franc-icon-512.png?v=22",
+      "src": "/ree3franc-icon-512.png?v=23",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any"
     },
     {
-      "src": "/ree3franc-icon-maskable-512.png?v=22",
+      "src": "/ree3franc-icon-maskable-512.png?v=23",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "maskable"
@@ -43,14 +43,14 @@
   ],
   "screenshots": [
     {
-      "src": "/ree3franc-icon-512.png?v=22",
+      "src": "/ree3franc-icon-512.png?v=23",
       "sizes": "512x512",
       "type": "image/png",
       "form_factor": "wide",
       "purpose": "any"
     },
     {
-      "src": "/ree3franc-icon-512.png?v=22",
+      "src": "/ree3franc-icon-512.png?v=23",
       "sizes": "512x512",
       "type": "image/png",
       "form_factor": "narrow",
