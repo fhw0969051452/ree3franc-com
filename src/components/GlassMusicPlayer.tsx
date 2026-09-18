@@ -469,7 +469,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
           </button>
           );
         })}
-        {!tracks.length && !loading && <p className="p-4 text-sm font-semibold text-white/70">Aucun titre pour cette exploration.</p>}
+        {!visibleTracks.length && !loading && <p className="p-4 text-sm font-semibold text-white/70">Aucun titre pour cette exploration.</p>}
         <div className="mt-2 flex justify-center">
           <button
             type="button"
