@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Play, Pause, SkipBack, SkipForward, Shuffle, Repeat, VolumeX, AudioLines,
-  Loader2, ListMusic, Disc3, ListPlus, Upload, Move, Waves, Zap,
+  Loader2, ListMusic, Disc3, ListPlus, Upload, Move, Waves, Zap, Trash2,
 } from "lucide-react";
 
 /** Tons d'ambiance : doux (calme) ou fort (énergique), appliqués aux genres du catalogue. */
@@ -33,6 +33,15 @@ function formatTime(sec: number) {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
+function shuffledIds(ids: string[]) {
+  const result = [...ids];
+  for (let i = result.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
 export default function GlassMusicPlayer({ className = "" }: { className?: string }) {
   const isAdmin = useIsAdmin();
   const { toast } = useToast();
@@ -54,6 +63,10 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
   const [muted, setMuted] = useState(false);
   const [visualizerPaused, setVisualizerPaused] = useState(false);
   const [tone, setTone] = useState<MusicTone | null>(null);
+  const [preloadedIds, setPreloadedIds] = useState<string[]>([]);
+  const [preloadedRemoved, setPreloadedRemoved] = useState(true);
+  const [mixedPlaylist, setMixedPlaylist] = useState(false);
+  const [playlistOrder, setPlaylistOrder] = useState<string[]>([]);
   const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -64,11 +77,30 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
   const rafRef = useRef<number | null>(null);
 
   const tracks = useMemo(() => [...local, ...cloud, ...remote], [local, cloud, remote]);
+  useEffect(() => {
+    if (!remote.length) return;
+    const nextIds = remote.slice(0, 50).map((item) => item.id);
+    setPreloadedIds((previous) => previous.length >= nextIds.length ? previous : nextIds);
+  }, [remote]);
+
+  const playlistTracks = useMemo(() => {
+    const hidden = preloadedRemoved ? new Set(preloadedIds) : null;
+    const available = hidden ? tracks.filter((item) => !hidden.has(item.id)) : tracks;
+    if (!mixedPlaylist) return available;
+    const byId = new Map(available.map((item) => [item.id, item]));
+    const ordered = playlistOrder.map((id) => byId.get(id)).filter((item): item is MusicTrack => Boolean(item));
+    const orderedIds = new Set(ordered.map((item) => item.id));
+    return [...ordered, ...available.filter((item) => !orderedIds.has(item.id))];
+  }, [mixedPlaylist, playlistOrder, preloadedIds, preloadedRemoved, tracks]);
   const visibleTracks = useMemo(
-    () => (tone ? tracks.filter((t) => TONE_GENRES[tone].includes(t.genre)) : tracks),
-    [tracks, tone],
+    () => (tone ? playlistTracks.filter((t) => TONE_GENRES[tone].includes(t.genre)) : playlistTracks),
+    [playlistTracks, tone],
   );
-  const track = tracks[index];
+  const track = playlistTracks[index];
+
+  useEffect(() => {
+    setIndex((value) => Math.min(value, Math.max(0, playlistTracks.length - 1)));
+  }, [playlistTracks.length]);
 
   // Conserve les premiers titres de la playlist affichée pour l'écoute hors ligne.
   useEffect(() => {
@@ -103,7 +135,8 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
   const ensureGraph = useCallback(() => {
     const el = audioRef.current;
     if (!el || analyserRef.current) return;
-    const AC = (window as any).AudioContext || (window as any).webkitAudioContext;
+    const browserWindow = window as Window & { webkitAudioContext?: typeof AudioContext };
+    const AC = browserWindow.AudioContext || browserWindow.webkitAudioContext;
     if (!AC) return;
     try {
       const ctx: AudioContext = new AC();
@@ -235,7 +268,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
 
   const playTrack = useCallback(async (i: number) => {
     const el = audioRef.current;
-    const next = tracks[i];
+    const next = playlistTracks[i];
     if (!el || !next) return;
     ensureGraph();
     if (ctxRef.current?.state === "suspended") { try { await ctxRef.current.resume(); } catch { /* ignore */ } }
@@ -244,31 +277,37 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
     try { await el.play(); setPlaying(true); } catch { setPlaying(false); }
     // Prépare les titres suivants pour l'écoute sans connexion.
     void prefetchMedia(
-      tracks.slice(i, i + 6).map((t) => t.url),
+      playlistTracks.slice(i, i + 6).map((t) => t.url),
       6,
     );
-  }, [ensureGraph, tracks]);
+  }, [ensureGraph, playlistTracks]);
 
   const toggle = useCallback(async () => {
     const el = audioRef.current;
     if (!el) return;
-    if (!el.src && tracks.length) { await playTrack(index); return; }
+    if (!el.src && playlistTracks.length) { await playTrack(index); return; }
     ensureGraph();
     if (ctxRef.current?.state === "suspended") { try { await ctxRef.current.resume(); } catch { /* ignore */ } }
     if (el.paused) { try { await el.play(); setPlaying(true); } catch { /* ignore */ } }
     else { el.pause(); setPlaying(false); }
-  }, [ensureGraph, index, playTrack, tracks.length]);
+  }, [ensureGraph, index, playTrack, playlistTracks.length]);
 
   const goNext = useCallback(() => {
-    if (!tracks.length) return;
-    const i = shuffle ? Math.floor(Math.random() * tracks.length) : (index + 1) % tracks.length;
+    if (!playlistTracks.length) return;
+    const i = shuffle ? Math.floor(Math.random() * playlistTracks.length) : (index + 1) % playlistTracks.length;
     playTrack(i);
-  }, [index, playTrack, shuffle, tracks.length]);
+  }, [index, playTrack, playlistTracks.length, shuffle]);
 
   const goPrev = useCallback(() => {
-    if (!tracks.length) return;
-    playTrack((index - 1 + tracks.length) % tracks.length);
-  }, [index, playTrack, tracks.length]);
+    if (!playlistTracks.length) return;
+    playTrack((index - 1 + playlistTracks.length) % playlistTracks.length);
+  }, [index, playTrack, playlistTracks.length]);
+
+  const mixCurrentPlaylist = useCallback(() => {
+    setPlaylistOrder(shuffledIds(playlistTracks.map((item) => item.id)));
+    setMixedPlaylist(true);
+    setIndex(0);
+  }, [playlistTracks]);
 
   /** Choisit un ton : recharge le catalogue sur les genres du ton (sources libres de droits). */
   const selectTone = useCallback((next: MusicTone) => {
@@ -316,8 +355,8 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
       }
       setCloud(await fetchCloudTracks());
       toast({ title: "Musiques publiées", description: "Les titres sont disponibles pour tous les visiteurs." });
-    } catch (e: any) {
-      toast({ title: "Envoi impossible", description: e?.message || "Réessayez.", variant: "destructive" });
+    } catch (e: unknown) {
+      toast({ title: "Envoi impossible", description: e instanceof Error ? e.message : "Réessayez.", variant: "destructive" });
     } finally {
       setUploading(false);
     }
@@ -509,8 +548,32 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
           </button>
         </div>
 
+        <div className="mb-3 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Options de playlist">
+          <button
+            type="button"
+            onClick={mixCurrentPlaylist}
+            aria-pressed={mixedPlaylist}
+            aria-label="Mélanger la playlist"
+            title="Mélanger la playlist"
+            className={`chrome-rgb-pill flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold ${mixedPlaylist ? "is-active" : ""}`}
+          >
+            <Shuffle className="h-4 w-4" /><span className="chrome-rgb-text">Mélanger</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setPreloadedRemoved((value) => !value)}
+            disabled={!preloadedIds.length}
+            aria-pressed={preloadedRemoved}
+            aria-label={preloadedRemoved ? "Rétablir les musiques préchargées" : "Retirer les musiques préchargées"}
+            title={preloadedRemoved ? "Rétablir les musiques préchargées" : "Retirer les musiques préchargées"}
+            className={`chrome-rgb-pill flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold disabled:cursor-not-allowed disabled:opacity-40 ${preloadedRemoved ? "is-active" : ""}`}
+          >
+            <Trash2 className="h-4 w-4" /><span className="chrome-rgb-text">{preloadedRemoved ? "Préchargées retirées" : "Retirer préchargées"}</span>
+          </button>
+        </div>
+
         {visibleTracks.map((t) => {
-          const i = tracks.findIndex((p) => p.id === t.id);
+          const i = playlistTracks.findIndex((p) => p.id === t.id);
           return (
           <button
             key={t.id}
