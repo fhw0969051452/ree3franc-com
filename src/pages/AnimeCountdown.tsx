@@ -1,11 +1,13 @@
 import { useEffect, useState, useMemo, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
-import { Palette, ChevronDown, Sparkles, Award, Zap, Heart, Play, Loader2, X, Languages } from "lucide-react";
+import { Palette, ChevronDown, Sparkles, Award, Zap, Heart, Play, Loader2, X, Languages, Move, VolumeX, AudioLines } from "lucide-react";
 import { motion } from "framer-motion";
 import NeonFooterBar from "@/components/NeonFooterBar";
 import YoutubeBrandCover from "@/components/YoutubeBrandCover";
 import TopVideoBanner from "@/components/TopVideoBanner";
+import PosterCoverflow from "@/components/PosterCoverflow";
 import { PageShell } from "@/components/PageShell";
 import countdownVideo from "@/assets/9cb5026160_1.mp4.asset.json";
 import bottomVideo from "@/assets/prochainement-bottom.mp4.asset.json";
