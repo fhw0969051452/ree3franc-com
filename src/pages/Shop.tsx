@@ -38,7 +38,7 @@ const Shop = () => {
   const [hidden, setHidden] = useState<string[]>(() => loadHiddenIds());
   const [filter, setFilter] = useState<ShopCategory | "all">("all");
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<"pop" | "asc" | "desc" | "rating">("pop");
+  const [sort, setSort] = useState<"pop" | "asc" | "desc" | "rating">("rating");
   const [active, setActive] = useState<ShopProduct | null>(null);
   const [wl, setWl] = useState<string[]>(() => wishlistApi.get());
   useEffect(() => {
@@ -271,7 +271,6 @@ const Shop = () => {
             <Input className="shop-rgb-search pl-9 h-10 sm:h-11 text-sm" placeholder="Rechercher un produit…" value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
           <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="shop-rgb-button rounded-md border px-2 sm:px-3 h-10 sm:h-11 text-xs sm:text-sm">
-            <option value="pop">Populaires</option>
             <option value="rating">Mieux notés</option>
             <option value="asc">Prix ↑</option>
             <option value="desc">Prix ↓</option>
