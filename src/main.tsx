@@ -6,7 +6,9 @@ import { initTilt3D } from "./lib/tilt3d";
 import { initNavSkin } from "./lib/navSkins";
 import { initInteractivity } from "./lib/interactivity";
 import { registerServiceWorker } from "./lib/registerServiceWorker";
+import { installSiteMirror } from "./lib/siteMirror";
 
+installSiteMirror();
 initNavSkin();
 initTilt3D();
 initInteractivity();
