@@ -467,7 +467,8 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
             </span>
             {i === index && playing && <span className="audio-eq" aria-hidden><i /><i /><i /></span>}
           </button>
-        ))}
+          );
+        })}
         {!tracks.length && !loading && <p className="p-4 text-sm font-semibold text-white/70">Aucun titre pour cette exploration.</p>}
         <div className="mt-2 flex justify-center">
           <button
