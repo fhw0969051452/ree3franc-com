@@ -205,6 +205,11 @@ export function useSoundEffects() {
     playAnnouncementJingle();
 
     announcementTimeoutRef.current = setTimeout(() => {
+      if (!announcement.audioSrc) {
+        playSpeechFallback(announcement);
+        return;
+      }
+
       try {
         const audio = new Audio(announcement.audioSrc);
         audio.volume = masterVolume;
