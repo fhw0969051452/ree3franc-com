@@ -19,7 +19,8 @@ const TONE_FETCH: Record<MusicTone, string[]> = {
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useToast } from "@/hooks/use-toast";
 import {
-  MUSIC_GENRES, MusicTrack, fetchGenreTracks, fetchCloudTracks, makeLocalTrack, uploadCloudTrack,
+  MUSIC_GENRES, MusicTrack, fetchGenreTracks, fetchCloudTracks, getStoredCloudTracks, prefetchAllGenres,
+  makeLocalTrack, uploadCloudTrack,
 } from "@/lib/musicLibrary";
 
 
