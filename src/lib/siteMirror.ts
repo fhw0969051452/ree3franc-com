@@ -49,7 +49,18 @@ function shouldMirror(url: string, method: string): boolean {
   if (method.toUpperCase() !== "GET" && method.toUpperCase() !== "POST") return false;
   const lower = url.toLowerCase();
   if (EXCLUDED_HINTS.some((hint) => lower.includes(hint))) return false;
-  return MIRRORED_HINTS.some((hint) => lower.includes(hint));
+  // Tout le reste est sauvegardé : données, images, métadonnées, quel que soit l'hôte.
+  return true;
+}
+
+/** Convertit un blob image en data URL pour la copie locale. */
+function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
 }
 
 function keyFor(url: string, method: string, body?: string): string {
