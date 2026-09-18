@@ -1423,12 +1423,15 @@ body[data-hide-decors] [data-animated-bg] {
    Rainbow neon · 3D relief · progressive color shift
    ============================================================ */
 @layer utilities {
+  /* Seule la position du dégradé est animée : animer le filtre forçait le
+     navigateur à repeindre chaque élément à chaque image, d'où flashs blancs
+     et tremblements. Le halo est fixe, porté par la classe. */
   @keyframes neon-rainbow-shift {
-    0%   { background-position:   0% 50%; filter: drop-shadow(0 0 12px hsl(328 86% 60% / 0.55)) drop-shadow(0 0 28px hsl(280 100% 65% / 0.35)); }
-    25%  { background-position:  50% 50%; filter: drop-shadow(0 0 12px hsl(280 100% 65% / 0.55)) drop-shadow(0 0 28px hsl(211 100% 60% / 0.35)); }
-    50%  { background-position: 100% 50%; filter: drop-shadow(0 0 12px hsl(211 100% 60% / 0.55)) drop-shadow(0 0 28px hsl(160 90% 55% / 0.35)); }
-    75%  { background-position:  50% 50%; filter: drop-shadow(0 0 12px hsl(50 100% 60% / 0.55))  drop-shadow(0 0 28px hsl(328 86% 60% / 0.35)); }
-    100% { background-position:   0% 50%; filter: drop-shadow(0 0 12px hsl(328 86% 60% / 0.55)) drop-shadow(0 0 28px hsl(280 100% 65% / 0.35)); }
+    0%   { background-position:   0% 50%; }
+    25%  { background-position:  50% 50%; }
+    50%  { background-position: 100% 50%; }
+    75%  { background-position:  50% 50%; }
+    100% { background-position:   0% 50%; }
   }
 
   /* Neon rainbow text with engraved 3D relief */
@@ -4470,12 +4473,9 @@ body[data-panel-tint="on"] .glass3d-surface a:not(.glass3d-plain):not([style*="b
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(38px 16px at 0% 34%, color-mix(in srgb, var(--nav-theme-accent, #00ff9d) 78%, white 12%), transparent 70%),
-    radial-gradient(26px 12px at 0% 66%, color-mix(in srgb, var(--nav-theme-accent-2, #22d3ee) 70%, white 10%), transparent 72%),
-    radial-gradient(90px 3px at 0% 50%, rgba(255,255,255,0.5), transparent 76%);
-  filter: blur(1px);
-  opacity: 0.75;
-  mix-blend-mode: screen;
+    radial-gradient(38px 16px at 0% 34%, color-mix(in srgb, var(--nav-theme-accent, #00ff9d) 55%, transparent), transparent 70%),
+    radial-gradient(26px 12px at 0% 66%, color-mix(in srgb, var(--nav-theme-accent-2, #22d3ee) 50%, transparent), transparent 72%);
+  opacity: 0.45;
   animation: nav-sparkle-wave 6.5s linear infinite;
 }
 @keyframes nav-sparkle-wave {
