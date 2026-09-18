@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { idbGet, idbSet } from "./animeCache";
 
 export type MusicTrack = {
   id: string;
