@@ -8,6 +8,7 @@ import YoutubeBrandCover from "@/components/YoutubeBrandCover";
 import TopVideoBanner from "@/components/TopVideoBanner";
 import { PageShell } from "@/components/PageShell";
 import countdownVideo from "@/assets/9cb5026160_1.mp4.asset.json";
+import bottomVideo from "@/assets/prochainement-bottom.mp4.asset.json";
 
 type Media = {
   id: number;
@@ -922,6 +923,21 @@ export default function AnimeCountdown() {
               </motion.article>
             );
           })}
+        </div>
+      </section>
+
+      <section className="relative px-4 pb-6">
+        <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-white/10 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.6)] aspect-video">
+          <video
+            src={bottomVideo.url}
+            className="h-full w-full object-cover"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            aria-label="Vidéo Animés prochainement"
+          />
         </div>
       </section>
 
