@@ -699,7 +699,7 @@ export default function AnimeCountdown() {
       )}
 
       <section className="relative px-4 pb-6 pt-10">
-        <div className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.6)] aspect-video">
+        <div className="relative mx-auto w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.6)] aspect-video">
           <video
             src={bottomVideo.url}
             className="h-full w-full object-cover"
@@ -710,6 +710,7 @@ export default function AnimeCountdown() {
             preload="metadata"
             aria-label="Vidéo Animés prochainement"
           />
+          <div className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_0_10px_rgba(255,255,255,0.14),inset_0_0_26px_rgba(34,211,238,0.22)]" />
         </div>
       </section>
 
