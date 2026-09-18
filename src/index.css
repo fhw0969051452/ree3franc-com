@@ -6079,6 +6079,10 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   backdrop-filter: blur(12px) saturate(0.35);
   -webkit-backdrop-filter: blur(12px) saturate(0.35);
 }
+.chrome-rgb-pill.is-panel {
+  border-radius: 1.4rem !important;
+  animation: none;
+}
 .chrome-rgb-pill:is(:hover, :focus-visible, .is-active) {
   border-color: hsl(0 0% 100% / 0.84) !important;
   background: linear-gradient(180deg, hsl(0 0% 100% / 0.78), hsl(0 0% 100% / 0.24) 45%, hsl(0 0% 4% / 0.34)) !important;
