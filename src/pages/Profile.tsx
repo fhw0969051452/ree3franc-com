@@ -29,7 +29,7 @@ export default function Profile() {
 
   useEffect(() => {
     if (!loading && !user) {
-      navigate("/connexion");
+      navigate("/login");
     }
   }, [user, loading, navigate]);
 
