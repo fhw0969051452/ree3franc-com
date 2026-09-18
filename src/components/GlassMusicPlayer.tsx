@@ -8,7 +8,13 @@ import {
 type MusicTone = "doux" | "fort";
 const TONE_GENRES: Record<MusicTone, string[]> = {
   doux: ["ambiance", "lofi", "jazz", "classique", "cinema", "celtique"],
-  fort: ["dubstep", "electro", "rock", "pop"],
+  fort: ["dubstep", "electro", "rock", "pop", "rock-orchestre", "opera-rock", "metal-orchestre", "voix-feminine", "voix-masculine"],
+};
+
+/** Genres chargés lorsqu'un ton est choisi : on puise dans tout le ton, pas dans un seul genre. */
+const TONE_FETCH: Record<MusicTone, string[]> = {
+  doux: ["ambiance", "lofi", "classique"],
+  fort: ["rock-orchestre", "opera-rock", "metal-orchestre", "voix-feminine", "voix-masculine", "rock"],
 };
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useToast } from "@/hooks/use-toast";
@@ -241,6 +247,34 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
     playTrack((index - 1 + tracks.length) % tracks.length);
   }, [index, playTrack, tracks.length]);
 
+  /** Choisit un ton : recharge le catalogue sur les genres du ton (sources libres de droits). */
+  const selectTone = useCallback((next: MusicTone) => {
+    setTone((prev) => {
+      const active = prev === next ? null : next;
+      if (active) {
+        setQuery("");
+        setSearch("");
+        setPage(1);
+        setGenre(TONE_FETCH[active][0]);
+      }
+      return active;
+    });
+  }, []);
+
+  /** « Charger plus » : en mode ton, on avance dans les genres du ton puis on pagine. */
+  const loadMore = useCallback(() => {
+    if (tone) {
+      const list = TONE_FETCH[tone];
+      const idx = list.indexOf(genre);
+      if (idx >= 0 && idx < list.length - 1) {
+        setPage(1);
+        setGenre(list[idx + 1]);
+        return;
+      }
+    }
+    setPage((p) => p + 1);
+  }, [tone, genre]);
+
   const onVisitorFiles = (files: FileList | null) => {
     if (!files?.length) return;
     const added = Array.from(files).filter((f) => f.type.startsWith("audio/")).map(makeLocalTrack);
@@ -432,7 +466,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
         <div className="mb-3 flex items-center justify-center gap-2" role="group" aria-label="Filtrer par ton">
           <button
             type="button"
-            onClick={() => setTone((t) => (t === "doux" ? null : "doux"))}
+            onClick={() => selectTone("doux")}
             aria-pressed={tone === "doux"}
             aria-label="Ton doux"
             title="Ton doux"
@@ -442,7 +476,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
           </button>
           <button
             type="button"
-            onClick={() => setTone((t) => (t === "fort" ? null : "fort"))}
+            onClick={() => selectTone("fort")}
             aria-pressed={tone === "fort"}
             aria-label="Ton fort"
             title="Ton fort"
@@ -473,7 +507,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
         <div className="mt-2 flex justify-center">
           <button
             type="button"
-            onClick={() => setPage((p) => p + 1)}
+            onClick={loadMore}
             disabled={loading}
             aria-label="Charger plus de titres"
             title="Charger plus de titres"

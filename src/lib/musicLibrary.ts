@@ -27,6 +27,11 @@ export const MUSIC_GENRES: MusicGenre[] = [
   { id: "rock", label: "Rock", query: "rock OR metal OR punk" },
   { id: "classique", label: "Classique", query: "classical OR piano OR orchestral" },
   { id: "cinema", label: "Cinéma", query: "soundtrack OR cinematic OR epic" },
+  { id: "rock-orchestre", label: "Rock Orchestre", query: "symphonic rock OR orchestral rock OR progressive rock OR epic rock" },
+  { id: "opera-rock", label: "Opéra Rock", query: "rock opera OR operatic OR theatrical OR classical crossover" },
+  { id: "metal-orchestre", label: "Métal Orchestre", query: "symphonic metal OR orchestral metal OR epic metal OR power metal" },
+  { id: "voix-feminine", label: "Rock Voix Féminine", query: "female fronted OR female vocals OR soprano OR female rock" },
+  { id: "voix-masculine", label: "Rock Voix Masculine", query: "male vocals OR baritone OR tenor OR male rock" },
 ];
 
 const SEARCH_ENDPOINT = "https://archive.org/advancedsearch.php";
