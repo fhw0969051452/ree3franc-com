@@ -109,12 +109,46 @@ async function browserTranslate(text: string, target: string): Promise<string> {
     ]) {
       try {
         const value = await run();
-        if (value && value.trim()) {
+        if (value && value.trim() && value.trim() !== chunk.trim()) {
           done = value;
           break;
         }
       } catch {
         /* next provider */
+      }
+    }
+    // Pivot through English when the direct pair fails (e.g. fr -> ja).
+    if (!done && target !== "en" && source !== "en") {
+      let pivot = "";
+      for (const run of [
+        () => myMemoryBrowser(chunk, "en", source),
+        () => lingvaBrowser(chunk, "en", source),
+      ]) {
+        try {
+          const value = await run();
+          if (value && value.trim() && value.trim() !== chunk.trim()) {
+            pivot = value;
+            break;
+          }
+        } catch {
+          /* next provider */
+        }
+      }
+      if (pivot) {
+        for (const run of [
+          () => myMemoryBrowser(pivot, target, "en"),
+          () => lingvaBrowser(pivot, target, "en"),
+        ]) {
+          try {
+            const value = await run();
+            if (value && value.trim() && value.trim() !== pivot.trim()) {
+              done = value;
+              break;
+            }
+          } catch {
+            /* next provider */
+          }
+        }
       }
     }
     if (!done) throw new Error("browser-translate-failed");
