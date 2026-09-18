@@ -28,13 +28,33 @@ export const PremiumBorders = () => {
     return () => window.removeEventListener(BACKGROUND_VIDEO_EVENT, sync);
   }, [pathname]);
 
-  // Appliquer lecture / pause
+  // Appliquer lecture / pause + anti-freeze : si la vidéo s'arrête sur une image
+  // avant sa vraie fin (micro-coupure réseau, pause navigateur), on la relance.
   useEffect(() => {
     const video = backgroundVideoRef.current;
     if (!video) return;
     if (playing) video.play().catch(() => {});
     else video.pause();
-  }, [playing, backgroundVideoUrl]);
+
+    const resumeIfStuck = () => {
+      if (!isBackgroundVideoPlaying(pathname)) return;
+      if (video.ended) return; // la vraie fin est gérée par le délai de boucle
+      video.play().catch(() => {});
+    };
+    video.addEventListener('pause', resumeIfStuck);
+    video.addEventListener('stalled', resumeIfStuck);
+    video.addEventListener('suspend', resumeIfStuck);
+    const watchdog = window.setInterval(() => {
+      if (!isBackgroundVideoPlaying(pathname)) return;
+      if (video.paused && !video.ended) video.play().catch(() => {});
+    }, 3000);
+    return () => {
+      video.removeEventListener('pause', resumeIfStuck);
+      video.removeEventListener('stalled', resumeIfStuck);
+      video.removeEventListener('suspend', resumeIfStuck);
+      window.clearInterval(watchdog);
+    };
+  }, [playing, backgroundVideoUrl, pathname]);
 
   // Attendre 20 secondes après la fin de la vidéo avant de la relancer
   useEffect(() => {
