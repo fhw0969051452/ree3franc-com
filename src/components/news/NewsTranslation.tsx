@@ -65,7 +65,7 @@ export function NewsTranslationProvider({ children }: { children: React.ReactNod
       const res = await fetch(`${API}/translate`, {
         method: "POST",
         headers: { "Content-Type": "application/json", ...API_HEADERS },
-        body: JSON.stringify({ texts, target_lang: lang, source_lang: "fr" }),
+        body: JSON.stringify({ texts, target_lang: lang, source_lang: "auto" }),
       });
       if (!res.ok) throw new Error(`translate-${res.status}`);
       const data = await res.json();

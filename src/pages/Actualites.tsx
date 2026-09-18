@@ -242,7 +242,7 @@ async function translateText(text: string, targetLanguage: string): Promise<stri
     const response = await fetch(`${API}/translate`, {
       method: "POST",
       headers: { "Content-Type": "application/json", ...API_HEADERS },
-      body: JSON.stringify({ texts: [text], target_lang: targetLanguage, source_lang: "fr" }),
+      body: JSON.stringify({ texts: [text], target_lang: targetLanguage, source_lang: "auto" }),
     });
     if (!response.ok) throw new Error(`Translate error: ${response.status}`);
     const data = await response.json();
