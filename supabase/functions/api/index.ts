@@ -1135,18 +1135,50 @@ async function handlePrimeCatalog(url: URL) {
 const MOVIE_CACHE_KEY = "movies_catalog";
 const MOVIE_TTL_MS = 24 * 60 * 60_000;
 
+const MOVIE_CURSOR_KEY = "movies_catalog_cursor";
+const MOVIE_BUILD_BUDGET_MS = 45_000;
+
 const MOVIE_TERMS = [
   "action", "aventure", "comédie", "drame", "thriller", "science fiction", "fantastique",
   "horreur", "policier", "guerre", "western", "romance", "famille", "animation",
   "documentaire", "biopic", "super héros", "espionnage", "braquage", "survie",
   "post apocalyptique", "comédie romantique", "mystère", "sport", "musical",
   "catastrophe", "arts martiaux", "gangster", "adolescent", "noël",
+  "enquête", "prison", "vengeance", "road movie", "huis clos", "fantôme", "sorcière",
+  "pirates", "dinosaures", "robot", "intelligence artificielle", "extraterrestre",
+  "voyage dans le temps", "dystopie", "médiéval", "samouraï", "far west", "mafia",
+  "série française", "série britannique", "série coréenne", "série espagnole",
+  "téléfilm", "mini série", "saison 1", "thriller psychologique", "comédie française",
+  "film culte", "classique", "nouveauté", "cinéma", "aventure familiale",
 ];
 
 const MOVIE_TERMS_EN = [
   "blockbuster", "crime", "spy", "heist", "space", "zombie", "detective", "legal drama",
   "medical drama", "historical", "adventure", "supernatural", "teen", "comedy series",
+  "sci fi series", "fantasy series", "true crime", "reality", "sitcom", "mockumentary",
+  "superhero", "apocalypse", "survival", "spy thriller", "police procedural", "courtroom",
+  "coming of age", "romantic drama", "dark comedy", "monster", "vampire", "werewolf",
+  "kaiju", "martial arts", "war drama", "political drama", "spy comedy", "musical",
+  "documentary series", "nature documentary", "biography", "sports drama", "heist series",
 ];
+
+// Termes orientés distributeurs / plateformes : ils font remonter les titres
+// originaux des grandes plateformes (Netflix, Prime Video, HBO, Disney+, etc.).
+const MOVIE_TERMS_PLATFORM = [
+  "netflix", "amazon original", "prime video", "hbo", "max original", "disney",
+  "apple tv", "paramount", "peacock", "hulu", "canal", "arte", "bbc", "itv",
+  "showtime", "starz", "amc", "fx", "nbc", "cbs", "abc", "sky", "crunchyroll",
+  "warner", "universal", "sony pictures", "lionsgate", "a24", "marvel", "dc",
+  "pixar", "dreamworks", "studiocanal", "gaumont", "pathé", "netflix série",
+];
+
+const MOVIE_COUNTRIES_FR = ["fr", "ca", "be", "ch"];
+const MOVIE_COUNTRIES_EN = ["us", "gb", "au"];
+
+// TVMaze : base libre et sans clé, riche en séries de toutes les plateformes
+// (network + webChannel = Netflix, HBO, Prime Video, Disney+, Crunchyroll...).
+const TVMAZE_PAGES = 30;
+
 
 function isAnimeLike(genre: string, title: string, artist: string) {
   const blob = `${genre} ${title} ${artist}`.toLowerCase();
