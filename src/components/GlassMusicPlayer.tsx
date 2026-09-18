@@ -302,14 +302,14 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
       </div>
 
       <div className="relative mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-        <button type="button" onClick={() => setShuffle((v) => !v)} aria-label="Lecture aléatoire" className={`glass3d-btn h-11 w-11 rounded-full text-white ${shuffle ? "is-active" : ""}`}><Shuffle className="mx-auto h-4 w-4" /></button>
-        <button type="button" onClick={goPrev} aria-label="Précédent" className="glass3d-btn h-12 w-12 rounded-full text-white"><SkipBack className="mx-auto h-5 w-5" /></button>
-        <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Lecture"} className="glass3d-btn audio-play h-16 w-16 rounded-full text-white">
+        <button type="button" onClick={() => setShuffle((v) => !v)} aria-label="Lecture aléatoire" className={`chrome-rgb-pill h-11 w-11 rounded-full ${shuffle ? "is-active" : ""}`}><Shuffle className="mx-auto h-4 w-4" /></button>
+        <button type="button" onClick={goPrev} aria-label="Précédent" className="chrome-rgb-pill h-12 w-12 rounded-full"><SkipBack className="mx-auto h-5 w-5" /></button>
+        <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Lecture"} className="chrome-rgb-pill h-16 w-16 rounded-full">
           {playing ? <Pause className="mx-auto h-7 w-7" /> : <Play className="mx-auto h-7 w-7" />}
         </button>
-        <button type="button" onClick={goNext} aria-label="Suivant" className="glass3d-btn h-12 w-12 rounded-full text-white"><SkipForward className="mx-auto h-5 w-5" /></button>
-        <button type="button" onClick={() => setRepeat((v) => !v)} aria-label="Répéter" className={`glass3d-btn h-11 w-11 rounded-full text-white ${repeat ? "is-active" : ""}`}><Repeat className="mx-auto h-4 w-4" /></button>
-        <div className="glass3d-btn ml-1 flex items-center gap-2 rounded-full px-3 py-2">
+        <button type="button" onClick={goNext} aria-label="Suivant" className="chrome-rgb-pill h-12 w-12 rounded-full"><SkipForward className="mx-auto h-5 w-5" /></button>
+        <button type="button" onClick={() => setRepeat((v) => !v)} aria-label="Répéter" className={`chrome-rgb-pill h-11 w-11 rounded-full ${repeat ? "is-active" : ""}`}><Repeat className="mx-auto h-4 w-4" /></button>
+        <div className="chrome-rgb-pill ml-1 flex items-center gap-2 rounded-full px-3 py-2">
           <button type="button" onClick={() => setMuted((v) => !v)} aria-label="Son" className="sound-orb-btn h-8 w-8 text-white">
             {muted ? <VolumeX className="h-4 w-4" /> : <AudioLines className="h-4 w-4" />}
           </button>
@@ -327,22 +327,23 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
       </div>
 
       <div className="relative mt-5 flex items-center gap-2">
-        <div className="glass3d-btn flex flex-1 items-center gap-2 rounded-full px-4 py-2">
+        <div className="chrome-rgb-pill flex flex-1 items-center gap-2 rounded-full px-4 py-2">
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter") { setPage(1); setQuery(search); } }}
             placeholder="Trouver"
-            className="w-full bg-transparent text-sm font-semibold text-white placeholder:text-white/50 focus:outline-none"
+            className="chrome-rgb-text w-full bg-transparent text-sm font-semibold placeholder:text-white/50 focus:outline-none"
           />
         </div>
-        <button type="button" onClick={() => { setPage(1); setQuery(search); }} className="glass3d-btn rounded-full px-4 py-2 text-xs font-bold text-white">Chercher</button>
+        <button type="button" onClick={() => { setPage(1); setQuery(search); }} className="chrome-rgb-pill rounded-full px-4 py-2 text-xs font-bold">Chercher</button>
       </div>
 
-      <div className="relative mt-4 max-h-80 overflow-y-auto rounded-[1.4rem] border border-white/12 bg-black/25 p-2">
+      <div className="chrome-rgb-pill relative mt-4 max-h-80 overflow-y-auto p-3" style={{ borderRadius: "1.4rem" }}>
         <div className="chrome-rgb-text mb-2 flex items-center gap-2 px-2 text-[11px] font-bold uppercase tracking-wide">
           <ListMusic className="h-4 w-4" /> Playlist ambiance
         </div>
+
         {tracks.map((t, i) => (
           <button
             key={t.id}
