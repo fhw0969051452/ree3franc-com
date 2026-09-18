@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import {
   Play,
   ShoppingBag,
-  Search,
+  Film,
   Bell,
   Share2,
   Flame,
@@ -45,7 +45,7 @@ const reactions = [
 const services = [
   {
     to: "/selection",
-    icon: Search,
+    icon: Film,
     title: "Explorer le catalogue",
     desc: "1500+ animés à découvrir",
     accent: "from-fuchsia-500 to-pink-500",

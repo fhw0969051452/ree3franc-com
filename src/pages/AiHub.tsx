@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Float, Environment, Stars } from '@react-three/drei';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, Cpu, Shield, Search, PlayCircle, Gavel, CheckCircle2, Lock } from 'lucide-react';
+import { Bot, Cpu, Shield, PlayCircle, Gavel, CheckCircle2, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { LovaAI, LovaAIEnv, LovaKingAI, LovaKingEnv } from '@/components/bots/BotModels';
 import { PageShell } from '@/components/PageShell';

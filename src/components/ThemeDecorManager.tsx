@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Check, LayoutGrid, Search, Sparkles } from "lucide-react";
+import { Check, LayoutGrid, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { usePerformance } from "@/contexts/PerformanceContext";
@@ -209,7 +209,6 @@ export function ThemeDecorManager() {
           </div>
 
           <div className="mb-3 flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-3 py-2">
-            <Search size={14} className="text-white/50" />
             <input
               type="search"
               value={search}

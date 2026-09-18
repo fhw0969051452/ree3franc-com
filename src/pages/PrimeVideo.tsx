@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { PageShell } from "@/components/PageShell";
-import { AudioLines, CalendarRange, Clapperboard, ExternalLink, Heart, Play, PlayCircle, Search, Info, SkipForward, Sparkles, Volume2, VolumeX, Maximize, PictureInPicture2, Pause, Star, Globe, Loader2, Captions, Move } from "lucide-react";
+import { AudioLines, CalendarRange, Clapperboard, ExternalLink, Heart, Play, PlayCircle, Info, SkipForward, Sparkles, Volume2, VolumeX, Maximize, PictureInPicture2, Pause, Star, Globe, Loader2, Captions, Move } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { HoverPreview } from "@/components/HoverPreview";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
@@ -1011,8 +1011,7 @@ const PrimeVideo = () => {
           <div className="flex flex-wrap items-center gap-2 text-xs">
             {primeLoading && <span className="text-muted-foreground">Synchronisation…</span>}
             <div className="relative min-w-[190px]">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-              <Input value={primeQuery} onChange={(event) => setPrimeQuery(event.target.value)} placeholder="Trouver…" className="h-10 rounded-full pl-9 text-sm" data-testid="prime-search-input" />
+              <Input value={primeQuery} onChange={(event) => setPrimeQuery(event.target.value)} placeholder="Trouver…" className="h-10 rounded-full pl-4 text-sm" data-testid="prime-search-input" />
             </div>
             
             <select value={primeFormat} onChange={(event) => setPrimeFormat(event.target.value)} className="bg-secondary border border-border rounded-full px-3 py-2" aria-label="Filtrer par format" data-testid="prime-format-select">

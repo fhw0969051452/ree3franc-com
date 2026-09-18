@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Check, RefreshCcw, Search, Shuffle } from "lucide-react";
+import { Check, RefreshCcw, Shuffle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
@@ -194,12 +194,11 @@ export default function NavBarStudio() {
       </div>
 
       <div className="relative mb-2">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />
         <Input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Trouver un style de barre (ex. bleu électrique néon)..."
-          className="h-9 rounded-xl border border-white/10 bg-white/5 pl-9 text-[12px] text-white placeholder:text-white/30"
+          className="h-9 rounded-xl border border-white/10 bg-white/5 pl-4 text-[12px] text-white placeholder:text-white/30"
         />
       </div>
 

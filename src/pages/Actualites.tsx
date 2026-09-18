@@ -18,7 +18,6 @@ import {
   Newspaper,
   Radar,
   RefreshCcw,
-  Search,
   Sparkles,
   TimerReset,
   TrendingUp,
@@ -668,12 +667,11 @@ function NewsArchiveSubPage() {
               </Badge>
             </div>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/44" />
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Trouver les archives..."
-                className="theme-search-input h-12 rounded-2xl pl-10 text-white placeholder:text-white/40"
+                className="theme-search-input h-12 rounded-2xl pl-4 text-white placeholder:text-white/40"
                 data-testid="actualites-archives-search"
               />
             </div>
@@ -1264,12 +1262,11 @@ function Actualites() {
             <Card className="theme-panel-surface rounded-[1.8rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="actualites-filter-panel">
               <CardContent className="grid gap-4 p-4 sm:p-5 md:grid-cols-[1.2fr_.7fr_.7fr_.7fr_auto] md:items-center">
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/44" />
                   <Input
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
                     placeholder="Chercher un sujet, une licence, un studio, une sortie..."
-                    className="theme-search-input h-12 rounded-2xl pl-10 text-white placeholder:text-white/40"
+                    className="theme-search-input h-12 rounded-2xl pl-4 text-white placeholder:text-white/40"
                     data-testid="actualites-search-input"
                   />
                 </div>
