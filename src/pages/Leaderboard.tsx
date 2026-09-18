@@ -1,10 +1,20 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { Volume2, VolumeX } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import podiumVideo from "@/assets/podium-video.mp4.asset.json";
 
 export default function Podium() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(false);
+
+  const toggleSound = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = !el.muted;
+    setMuted(el.muted);
+    if (!el.muted) el.play().catch(() => {});
+  };
 
   // Lecture automatique avec le son. Si le navigateur bloque le son au
   // démarrage (politique autoplay), la vidéo démarre en muet puis le son
@@ -15,12 +25,14 @@ export default function Podium() {
     el.muted = false;
     el.play().catch(() => {
       el.muted = true;
+      setMuted(true);
       el.play().catch(() => {});
     });
 
     const enableSound = () => {
       if (!el.muted) return;
       el.muted = false;
+      setMuted(false);
       el.play().catch(() => {});
     };
     const opts = { passive: true } as AddEventListenerOptions;
@@ -53,6 +65,20 @@ export default function Podium() {
             loop
             playsInline
           />
+        </div>
+
+        {/* Contrôle manuel du son, bien espacé sous la vidéo (les navigateurs
+            bloquent souvent le son automatique : ce bouton force la lecture sonore). */}
+        <div className="mt-24 mb-16 flex justify-center sm:mt-32 sm:mb-24">
+          <button
+            type="button"
+            data-testid="podium-sound-toggle"
+            onClick={toggleSound}
+            aria-label={muted ? "Activer le son" : "Couper le son"}
+            className="shop-rgb-button flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-transparent shadow-lg transition hover:scale-105"
+          >
+            {muted ? <VolumeX className="h-6 w-6" /> : <Volume2 className="h-6 w-6" />}
+          </button>
         </div>
       </section>
     </PageShell>
