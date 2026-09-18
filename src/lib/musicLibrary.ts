@@ -171,7 +171,7 @@ export async function fetchCloudTracks(): Promise<MusicTrack[]> {
     .eq("is_published", true)
     .order("created_at", { ascending: false })
     .limit(300);
-  if (error || !data) return [];
+  if (error || !data) return (await idbGet<MusicTrack[]>("music:cloud:v1")) ?? [];
   const tracks = await Promise.all(
     data.map(async (row) => {
       let url = row.url;
