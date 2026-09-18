@@ -1523,6 +1523,20 @@ export default function AnimeCatalog() {
                         </div>
                       )}
                       <div className="pointer-events-none absolute inset-0 rounded-[1.75rem] ring-1 ring-white/10" />
+                      {floatingPlayer && (
+                        <Button
+                          type="button"
+                          size="icon"
+                          variant="glass"
+                          className="chrome-rgb-pill absolute bottom-2 right-2 z-30 h-10 w-10 touch-none cursor-nwse-resize rounded-full"
+                          onPointerDown={startFloatingResize}
+                          aria-label="Redimensionner le lecteur"
+                          title="Glisser pour redimensionner"
+                          data-testid="catalog-floating-player-resize"
+                        >
+                          <Maximize className="h-4 w-4" />
+                        </Button>
+                      )}
                     </div>
                   </div>
 
@@ -2003,20 +2017,6 @@ export default function AnimeCatalog() {
                             </SelectContent>
                           </Select>
                         </div>
-                      )}
-                      {floatingPlayer && (
-                        <Button
-                          type="button"
-                          size="icon"
-                          variant="glass"
-                          className="chrome-rgb-pill absolute bottom-2 right-2 z-30 h-10 w-10 touch-none cursor-nwse-resize rounded-full"
-                          onPointerDown={startFloatingResize}
-                          aria-label="Redimensionner le lecteur"
-                          title="Glisser pour redimensionner"
-                          data-testid="catalog-floating-player-resize"
-                        >
-                          <Maximize className="h-4 w-4" />
-                        </Button>
                       )}
                     </div>
                     <div className="flex flex-wrap gap-2" data-testid="catalog-detail-genres-row">
