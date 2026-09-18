@@ -34,6 +34,7 @@ type MovieItem = {
   kind?: "movie" | "tv";
   genres?: string[];
   studio?: string;
+  platform?: string;
   description?: string;
   externalUrl?: string | null;
   trailerId?: string | null;
