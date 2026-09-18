@@ -56,6 +56,10 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
   const rafRef = useRef<number | null>(null);
 
   const tracks = useMemo(() => [...local, ...cloud, ...remote], [local, cloud, remote]);
+  const visibleTracks = useMemo(
+    () => (tone ? tracks.filter((t) => TONE_GENRES[tone].includes(t.genre)) : tracks),
+    [tracks, tone],
+  );
   const track = tracks[index];
 
   useEffect(() => {
@@ -425,7 +429,32 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
           <ListMusic className="h-4 w-4" /> Playlist ambiance
         </div>
 
-        {tracks.map((t, i) => (
+        <div className="mb-3 flex items-center justify-center gap-2" role="group" aria-label="Filtrer par ton">
+          <button
+            type="button"
+            onClick={() => setTone((t) => (t === "doux" ? null : "doux"))}
+            aria-pressed={tone === "doux"}
+            aria-label="Ton doux"
+            title="Ton doux"
+            className={`chrome-rgb-pill flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold ${tone === "doux" ? "is-active" : ""}`}
+          >
+            <Waves className="h-4 w-4" /><span className="chrome-rgb-text">Ton doux</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTone((t) => (t === "fort" ? null : "fort"))}
+            aria-pressed={tone === "fort"}
+            aria-label="Ton fort"
+            title="Ton fort"
+            className={`chrome-rgb-pill flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold ${tone === "fort" ? "is-active" : ""}`}
+          >
+            <Zap className="h-4 w-4" /><span className="chrome-rgb-text">Ton fort</span>
+          </button>
+        </div>
+
+        {visibleTracks.map((t) => {
+          const i = tracks.findIndex((p) => p.id === t.id);
+          return (
           <button
             key={t.id}
             type="button"
