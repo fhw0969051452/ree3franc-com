@@ -72,8 +72,7 @@ const Shop = () => {
     if (filter !== "all") list = list.filter((p) => p.category === filter);
     if (q) list = list.filter((p) => p.name.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q));
     if (sort === "asc") list = [...list].sort((a, b) => a.price - b.price);
-    else if (sort === "desc") list = [...list].sort((a, b) => b.price - a.price);
-    else if (sort === "rating") list = [...list].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+    else list = [...list].sort((a, b) => b.price - a.price);
     return list;
   }, [uniqueProducts, filter, query, sort]);
 
