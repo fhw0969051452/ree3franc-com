@@ -301,6 +301,7 @@ async function translateOne(text: string, target: string, source = "auto"): Prom
       if (out && out.trim()) return out;
     } catch (error) {
       lastError = error;
+      console.warn("translate provider failed", target, String((error as Error)?.message || error));
     }
   }
   throw lastError instanceof Error ? lastError : new Error("translate-failed");
