@@ -670,7 +670,7 @@ function NewsArchiveSubPage() {
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Trouver les archives..."
+                placeholder="Trouver"
                 className="theme-search-input h-12 rounded-2xl pl-4 text-white placeholder:text-white/40"
                 data-testid="actualites-archives-search"
               />
@@ -1265,7 +1265,7 @@ function Actualites() {
                   <Input
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
-                    placeholder="Chercher un sujet, une licence, un studio, une sortie..."
+                    placeholder="Trouver"
                     className="theme-search-input h-12 rounded-2xl pl-4 text-white placeholder:text-white/40"
                     data-testid="actualites-search-input"
                   />
@@ -1429,7 +1429,7 @@ function Actualites() {
                 </div>
                 <div className="text-right text-sm text-white/60">
                   <div>{listing.total} résultats</div>
-                  <div>Page {page} / {totalPages}</div>
+                  <div>Page {page}</div>
                 </div>
               </div>
               <div className={`columns-1 md:columns-2 gap-5 md:gap-6 space-y-5 md:space-y-6 ${INTERNAL_WIDGETS ? "2xl:columns-3" : "xl:columns-3 2xl:columns-4"}`}>

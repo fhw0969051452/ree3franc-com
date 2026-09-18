@@ -213,7 +213,7 @@ export function ThemeDecorManager() {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Trouver un décor..."
+              placeholder="Trouver..."
               className="w-full bg-transparent text-sm text-white placeholder:text-white/40 outline-none"
             />
           </div>

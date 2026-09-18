@@ -236,7 +236,7 @@ export default function PosterCoverflow({
       </div>
 
       <div className="pointer-events-none absolute bottom-3 left-1/2 z-30 -translate-x-1/2 rounded-full border border-white/10 bg-black/60 px-3 py-1 text-[11px] text-white/70 backdrop-blur-sm">
-        {centerIndex + 1} / {count} · glissez ou molette pour parcourir
+        Glissez ou molette pour parcourir
       </div>
     </div>
   );

@@ -1921,9 +1921,9 @@ export default function AnimeCatalog() {
 
             <div ref={sentinelRef} className="flex h-16 items-center justify-center text-xs text-white/52" data-testid="catalog-grid-sentinel">
               {renderCount < filteredSorted.length
-                ? `Chargement… (${renderCount} / ${filteredSorted.length})`
+                ? "Chargement…"
                 : filteredSorted.length > 0
-                  ? `Fin du catalogue · ${filteredSorted.length} titres`
+                  ? "Fin du catalogue"
                   : null}
             </div>
           </div>
