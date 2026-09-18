@@ -77,7 +77,7 @@ export default function Podium() {
             aria-label={muted ? "Activer le son" : "Couper le son"}
             className="shop-rgb-button flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-transparent shadow-lg transition hover:scale-105"
           >
-            {muted ? <VolumeX className="h-6 w-6" /> : <Volume2 className="h-6 w-6" />}
+            {muted ? <VolumeX className="h-6 w-6" /> : <AudioLines className="h-6 w-6" />}
           </button>
         </div>
       </section>

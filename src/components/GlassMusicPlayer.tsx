@@ -284,7 +284,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
         <button type="button" onClick={() => setRepeat((v) => !v)} aria-label="Répéter" className={`glass3d-btn h-11 w-11 rounded-full text-white ${repeat ? "is-active" : ""}`}><Repeat className="mx-auto h-4 w-4" /></button>
         <div className="glass3d-btn ml-1 flex items-center gap-2 rounded-full px-3 py-2">
           <button type="button" onClick={() => setMuted((v) => !v)} aria-label="Son" className="text-white">
-            {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            {muted ? <VolumeX className="h-4 w-4" /> : <AudioLines className="h-4 w-4" />}
           </button>
           <input
             type="range"
