@@ -114,11 +114,10 @@ export default function Login() {
             </div>
             <div className="leading-tight min-w-0">
               <div className="text-sm font-semibold shop-rgb-text truncate">{compact ? 'ree3franc' : (isRegister ? "Créer un compte" : "Se connecter")}</div>
-              {!compact && <div className="text-xs shop-rgb-text opacity-80">Accède à ton compte sans quitter la page</div>}
             </div>
             {!compact && (
               <video
-                className="ml-auto h-16 w-32 rounded-xl object-cover pointer-events-none shrink-0"
+                className="ml-auto h-10 w-20 rounded-lg object-cover pointer-events-none shrink-0"
                 autoPlay
                 loop
                 muted
