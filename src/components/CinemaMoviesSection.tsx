@@ -484,6 +484,22 @@ export const CinemaMoviesSection = () => {
             </option>
           ))}
         </select>
+        {platforms.length > 0 && (
+          <select
+            value={platform}
+            onChange={(event) => setPlatform(event.target.value)}
+            className="rounded-full border border-border bg-secondary px-3 py-2"
+            aria-label="Filtrer par plateforme"
+            data-testid="movies-platform-select"
+          >
+            <option value="all">Toutes les plateformes</option>
+            {platforms.map(([value, count]) => (
+              <option key={value} value={value}>
+                {value} ({count})
+              </option>
+            ))}
+          </select>
+        )}
       </div>
 
       {studios.length > 0 && (
