@@ -112,30 +112,66 @@ export function useSoundEffects() {
     }
   }, [getAudioContext, isMuted, masterVolume]);
 
-  const playSpeechFallback = useCallback((text) => {
+  // Sélectionne la voix la plus naturelle disponible pour une langue donnée.
+  const pickBestVoice = useCallback((lang = 'fr-FR') => {
+    const voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return null;
+
+    const base = lang.split('-')[0];
+    const exact = voices.filter((v) => v.lang?.replace('_', '-') === lang);
+    const sameLang = voices.filter((v) => v.lang?.toLowerCase().startsWith(base));
+    const pool = exact.length ? exact : sameLang.length ? sameLang : voices;
+
+    const quality = /natural|neural|premium|enhanced|siri|google|wavenet|studio/i;
+    const best = pool.filter((v) => quality.test(v.name || ''));
+    const list = best.length ? best : pool;
+
+    // Rotation pour varier les timbres d'une annonce à l'autre.
+    return list[Math.floor(Math.random() * list.length)];
+  }, []);
+
+  const playSpeechFallback = useCallback((textOrAnnouncement, options = {}) => {
     try {
+      const announcement = typeof textOrAnnouncement === 'string' ? { text: textOrAnnouncement } : (textOrAnnouncement || {});
+      const text = announcement.text;
       if (!text || !('speechSynthesis' in window)) {
         return;
       }
 
+      const profile = announcement.voiceProfile || {};
+      const lang = options.lang || announcement.lang || profile.lang || 'fr-FR';
+
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'fr-FR';
-      utterance.rate = 0.92;
-      utterance.pitch = 1;
+      utterance.lang = lang;
+      utterance.rate = profile.rate ?? 0.94;
+      utterance.pitch = profile.pitch ?? 1;
       utterance.volume = masterVolume;
 
-      const voices = window.speechSynthesis.getVoices();
-      const frenchVoice = voices.find((voice) => voice.lang?.startsWith('fr')) || voices[0];
-      if (frenchVoice) {
-        utterance.voice = frenchVoice;
+      const speak = () => {
+        const voice = pickBestVoice(lang);
+        if (voice) {
+          utterance.voice = voice;
+          utterance.lang = voice.lang || lang;
+        }
+        window.speechSynthesis.speak(utterance);
+      };
+
+      if (!window.speechSynthesis.getVoices()?.length) {
+        // Les voix arrivent parfois de façon asynchrone au premier appel.
+        window.speechSynthesis.onvoiceschanged = () => {
+          window.speechSynthesis.onvoiceschanged = null;
+          speak();
+        };
+        setTimeout(speak, 300);
+        return;
       }
 
-      window.speechSynthesis.speak(utterance);
+      speak();
     } catch (e) {
       console.log('Speech fallback not available');
     }
-  }, [masterVolume]);
+  }, [masterVolume, pickBestVoice]);
 
   const stopAnnouncementAudio = useCallback(() => {
     if (announcementTimeoutRef.current) {
