@@ -100,7 +100,7 @@ export const CinemaMoviesSection = () => {
       }
 
       try {
-        const res = await fetch(`${API_BASE}/movies/catalog?limit=4000`, { headers: API_HEADERS });
+        const res = await fetch(`${API_BASE}/movies/catalog?limit=20000`, { headers: API_HEADERS });
         const data = await res.json().catch(() => null);
         const fresh: MovieItem[] = Array.isArray(data?.items) ? data.items : [];
         if (!cancelled && fresh.length) {
@@ -111,7 +111,7 @@ export const CinemaMoviesSection = () => {
             setItems(fresh);
           }
           try {
-            localStorage.setItem(CACHE_KEY, JSON.stringify(fresh.slice(0, 1500)));
+            localStorage.setItem(CACHE_KEY, JSON.stringify(fresh.slice(0, 4000)));
           } catch {
             /* ignore */
           }
