@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Lock, User } from "lucide-react";
+import { Mail, Lock, User, LogIn } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
 import { toast } from "sonner";
 import { useGoogleLogin } from "@react-oauth/google";
@@ -113,7 +113,13 @@ export default function Login() {
               </button>
             </div>
             <div className="leading-tight min-w-0">
-              <div className="text-sm font-semibold shop-rgb-text truncate">{compact ? 'ree3franc' : (isRegister ? "Créer un compte" : "Se connecter")}</div>
+              {compact ? (
+                <div className="text-sm font-semibold shop-rgb-text truncate">ree3franc</div>
+              ) : isRegister ? (
+                <div className="text-sm font-semibold shop-rgb-text truncate">Créer un compte</div>
+              ) : (
+                <LogIn className="h-5 w-5 shop-rgb-text" aria-label="Espace membre" />
+              )}
             </div>
             {!compact && (
               <video
@@ -182,7 +188,7 @@ export default function Login() {
                     className="w-full shop-rgb-button shop-rgb-text font-medium py-3 rounded-lg transition-all mt-2 disabled:opacity-50"
                     data-testid="submit-auth-btn"
                   >
-                    {isLoading ? "Patientez..." : isRegister ? "S'inscrire" : "Se connecter"}
+                    {isLoading ? "Patientez..." : isRegister ? "S'inscrire" : <LogIn className="h-5 w-5" aria-label="Entrer" />}
                   </button>
                 </div>
               </form>
@@ -207,7 +213,7 @@ export default function Login() {
                   onClick={() => setIsRegister(!isRegister)}
                   className="ml-2 shop-rgb-text font-medium hover:underline"
                 >
-                  {isRegister ? "Se connecter" : "S'inscrire"}
+                  {isRegister ? <LogIn className="inline h-4 w-4" aria-label="Entrer" /> : "S'inscrire"}
                 </button>
               </p>
             </div>
