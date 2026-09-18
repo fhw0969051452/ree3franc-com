@@ -459,7 +459,7 @@ function collectionJsonLd(items: NewsItem[]) {
       datePublished: item.published_at,
       url: `${PRIMARY_SITE}/actus/${item.slug}`,
       author: { "@type": "Organization", name: item.source_name || item.author || "ree3franc" },
-      publisher: { "@type": "Organization", name: "ree3franc", logo: { "@type": "ImageObject", url: `${PRIMARY_SITE}/lovanet-logo-custom.png` } },
+      publisher: { "@type": "Organization", name: "ree3franc", logo: { "@type": "ImageObject", url: `${PRIMARY_SITE}/favicon.png` } },
     })),
   };
 }
@@ -479,7 +479,7 @@ function articleJsonLd(item: NewsItem) {
     publisher: {
       "@type": "Organization",
       name: "ree3franc",
-      logo: { "@type": "ImageObject", url: `${PRIMARY_SITE}/lovanet-logo-custom.png` },
+      logo: { "@type": "ImageObject", url: `${PRIMARY_SITE}/favicon.png` },
     },
     articleSection: item.categoryLabels?.join(", ") || item.categories?.join(", "),
     keywords: item.tags?.join(", ") || "actus anime, manga, gaming, pop culture japonaise",
