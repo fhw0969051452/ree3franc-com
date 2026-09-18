@@ -105,14 +105,27 @@ export default function Login() {
           style={{ perspective: 1200 }}
         >
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-fuchsia-500 to-cyan-400 flex items-center justify-center shadow-[inset_0_2px_6px_rgba(255,255,255,0.06),0_12px_30px_-6px_rgba(34,211,238,0.12)]">
-                <img src="/ree3franc-icon-32.png?v=22" alt="ree3franc" className="h-6 w-6" />
-              </div>
-              <div className="leading-tight">
-                <div className="text-sm font-semibold shop-rgb-text">{compact ? 'ree3franc' : (isRegister ? "Créer un compte" : "Se connecter")}</div>
+            <div className="flex items-center gap-2 min-w-0">
+              <video
+                className="h-9 w-14 rounded-lg object-cover shrink-0"
+                autoPlay
+                loop
+                muted
+                playsInline
+                src={loginSideVideo1.url}
+              />
+              <div className="leading-tight min-w-0">
+                <div className="text-sm font-semibold shop-rgb-text truncate">{compact ? 'ree3franc' : (isRegister ? "Créer un compte" : "Se connecter")}</div>
                 {!compact && <div className="text-xs shop-rgb-text opacity-80">Accède à ton compte sans quitter la page</div>}
               </div>
+              <video
+                className="h-9 w-14 rounded-lg object-cover shrink-0"
+                autoPlay
+                loop
+                muted
+                playsInline
+                src={loginSideVideo2.url}
+              />
             </div>
             <div className="flex items-center gap-2">
               <button title="Aide" onClick={() => alert('Besoin d\'aide pour vous connecter ? Contactez support@ree3franc.com')} className="inline-flex items-center justify-center h-8 w-8 rounded-md bg-black/10 hover:bg-black/20 text-white/90" aria-label="Aide connexion">
