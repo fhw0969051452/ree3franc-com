@@ -66,6 +66,19 @@ export default defineConfig(({ mode }) => ({
             options: { cacheName: "lovanet-assets" },
           },
           {
+            // Musiques et vidéos : lecture possible sans connexion une fois écoutées.
+            urlPattern: ({ request, url }) =>
+              ["audio", "video"].includes(request.destination) ||
+              /\.(mp3|mp4|webm|ogg|wav|m4a)(\?|$)/i.test(url.pathname),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "ree3franc-media-sw",
+              rangeRequests: true,
+              expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [0, 200, 206] },
+            },
+          },
+          {
             urlPattern: ({ request }) => request.destination === "image",
             handler: "CacheFirst",
             options: {
