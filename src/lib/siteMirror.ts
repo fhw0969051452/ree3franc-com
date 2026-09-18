@@ -108,6 +108,28 @@ export function installSiteMirror(): void {
     /* ignore */
   }
 
+  // Copie aussi les images affichées via <img> (elles ne passent pas par fetch).
+  // Balayage périodique léger : chaque image affichée est copiée une fois.
+  const seenImages = new Set<string>();
+  const harvestImages = () => {
+    try {
+      document.querySelectorAll("img[src]").forEach((img) => {
+        const src = (img as HTMLImageElement).currentSrc || (img as HTMLImageElement).src;
+        if (!src || seenImages.has(src)) return;
+        const lower = src.toLowerCase();
+        if (lower.startsWith("data:") || lower.startsWith("blob:")) return;
+        if (EXCLUDED_HINTS.some((hint) => lower.includes(hint))) return;
+        seenImages.add(src);
+        // Passer par le fetch patché : copie locale automatique.
+        void window.fetch(src, { method: "GET", mode: "cors", credentials: "omit" }).catch(() => undefined);
+      });
+    } catch {
+      /* ignore */
+    }
+  };
+  const harvestTimer = window.setInterval(harvestImages, 8000);
+  window.addEventListener("pagehide", () => window.clearInterval(harvestTimer), { once: true });
+
   const originalFetch = window.fetch.bind(window);
 
   window.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
