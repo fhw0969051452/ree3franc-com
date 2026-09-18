@@ -38,7 +38,7 @@ const Shop = () => {
   const [hidden, setHidden] = useState<string[]>(() => loadHiddenIds());
   const [filter, setFilter] = useState<ShopCategory | "all">("all");
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<"pop" | "asc" | "desc" | "rating">("pop");
+  const [sort, setSort] = useState<"pop" | "asc" | "desc" | "rating">("rating");
   const [active, setActive] = useState<ShopProduct | null>(null);
   const [wl, setWl] = useState<string[]>(() => wishlistApi.get());
   useEffect(() => {
