@@ -38,7 +38,7 @@ const Shop = () => {
   const [hidden, setHidden] = useState<string[]>(() => loadHiddenIds());
   const [filter, setFilter] = useState<ShopCategory | "all">("all");
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<"pop" | "asc" | "desc" | "rating">("rating");
+  const [sort, setSort] = useState<"asc" | "desc">("asc");
   const [active, setActive] = useState<ShopProduct | null>(null);
   const [wl, setWl] = useState<string[]>(() => wishlistApi.get());
   useEffect(() => {
@@ -72,8 +72,7 @@ const Shop = () => {
     if (filter !== "all") list = list.filter((p) => p.category === filter);
     if (q) list = list.filter((p) => p.name.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q));
     if (sort === "asc") list = [...list].sort((a, b) => a.price - b.price);
-    else if (sort === "desc") list = [...list].sort((a, b) => b.price - a.price);
-    else if (sort === "rating") list = [...list].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+    else list = [...list].sort((a, b) => b.price - a.price);
     return list;
   }, [uniqueProducts, filter, query, sort]);
 
@@ -271,7 +270,6 @@ const Shop = () => {
             <Input className="shop-rgb-search pl-9 h-10 sm:h-11 text-sm" placeholder="Rechercher…" value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
           <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="shop-rgb-button rounded-md border px-2 sm:px-3 h-10 sm:h-11 text-xs sm:text-sm">
-            <option value="rating">Mieux notés</option>
             <option value="asc">Prix ↑</option>
             <option value="desc">Prix ↓</option>
           </select>
