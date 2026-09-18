@@ -11,29 +11,32 @@ import { idbGet, idbSet } from "./animeCache";
 
 const PREFIX = "mirror:v1:";
 
-/** Hôtes/segments dont les réponses sont sauvegardées localement. */
-const MIRRORED_HINTS = [
-  "/functions/v1/api",
-  "/api/",
-  "anilist.co",
-  "jikan.moe",
-  "kitsu.io",
-  "tvmaze.com",
-  "strem.io",
-  "itunes.apple.com",
-  "archive.org",
-  "googleapis.com/youtube",
-  "rss",
-  "feed",
-  "news",
-  "catalog",
-  "trailer",
-  "music",
-  "audio",
+/** Jamais sauvegardé : authentification, écritures, télémétrie, flux médias. */
+const EXCLUDED_HINTS = [
+  "/auth/v1",
+  "/storage/v1",
+  "token",
+  "logout",
+  "analytics",
+  "sockjs",
+  "@vite",
+  "hot-update",
+  // Flux médias continus : trop lourds pour une copie locale fiable.
+  ".mp3",
+  ".mp4",
+  ".m3u8",
+  ".webm",
+  ".ogg",
+  ".wav",
+  "/download/",
+  "videoplayback",
+  "fonts.g",
+  "/assets/",
+  "/node_modules/",
 ];
 
-/** Jamais sauvegardé : authentification, écritures, télémétrie. */
-const EXCLUDED_HINTS = ["/auth/v1", "/storage/v1", "token", "logout", "analytics", "sockjs", "@vite", "hot-update"];
+/** Taille max d'une image copiée localement (1,5 Mo). */
+const MAX_IMAGE_BYTES = 1_500_000;
 
 type MirrorEntry = {
   body: string;
@@ -46,7 +49,18 @@ function shouldMirror(url: string, method: string): boolean {
   if (method.toUpperCase() !== "GET" && method.toUpperCase() !== "POST") return false;
   const lower = url.toLowerCase();
   if (EXCLUDED_HINTS.some((hint) => lower.includes(hint))) return false;
-  return MIRRORED_HINTS.some((hint) => lower.includes(hint));
+  // Tout le reste est sauvegardé : données, images, métadonnées, quel que soit l'hôte.
+  return true;
+}
+
+/** Convertit un blob image en data URL pour la copie locale. */
+function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
 }
 
 function keyFor(url: string, method: string, body?: string): string {
@@ -54,8 +68,23 @@ function keyFor(url: string, method: string, body?: string): string {
   return `${PREFIX}${method.toUpperCase()} ${url}${suffix}`;
 }
 
+function dataUrlToBytes(dataUrl: string): Uint8Array | null {
+  try {
+    const base64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  } catch {
+    return null;
+  }
+}
+
 function replay(entry: MirrorEntry): Response {
-  return new Response(entry.body, {
+  const isImage = entry.contentType.startsWith("image/") && entry.body.startsWith("data:");
+  const bytes = isImage ? dataUrlToBytes(entry.body) : null;
+  const payload: BodyInit = bytes ? (bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer) : entry.body;
+  return new Response(payload, {
     status: 200,
     statusText: "OK (sauvegarde locale)",
     headers: {
@@ -78,6 +107,28 @@ export function installSiteMirror(): void {
   } catch {
     /* ignore */
   }
+
+  // Copie aussi les images affichées via <img> (elles ne passent pas par fetch).
+  // Balayage périodique léger : chaque image affichée est copiée une fois.
+  const seenImages = new Set<string>();
+  const harvestImages = () => {
+    try {
+      document.querySelectorAll("img[src]").forEach((img) => {
+        const src = (img as HTMLImageElement).currentSrc || (img as HTMLImageElement).src;
+        if (!src || seenImages.has(src)) return;
+        const lower = src.toLowerCase();
+        if (lower.startsWith("data:") || lower.startsWith("blob:")) return;
+        if (EXCLUDED_HINTS.some((hint) => lower.includes(hint))) return;
+        seenImages.add(src);
+        // Passer par le fetch patché : copie locale automatique.
+        void window.fetch(src, { method: "GET", mode: "cors", credentials: "omit" }).catch(() => undefined);
+      });
+    } catch {
+      /* ignore */
+    }
+  };
+  const harvestTimer = window.setInterval(harvestImages, 8000);
+  window.addEventListener("pagehide", () => window.clearInterval(harvestTimer), { once: true });
 
   const originalFetch = window.fetch.bind(window);
 
@@ -104,17 +155,22 @@ export function installSiteMirror(): void {
       if (response.ok) {
         try {
           const clone = response.clone();
-          const text = await clone.text();
-          if (text && text.length > 2) {
-            void idbSet<MirrorEntry>(key, {
-              body: text,
-              status: response.status,
-              contentType: response.headers.get("content-type") ?? "application/json",
-              savedAt: Date.now(),
-            });
+          const contentType = response.headers.get("content-type") ?? "application/json";
+          if (contentType.startsWith("image/")) {
+            // Images : copie locale (sous 1,5 Mo) pour survivre à la disparition de la source.
+            const blob = await clone.blob();
+            if (blob.size > 0 && blob.size <= MAX_IMAGE_BYTES) {
+              const dataUrl = await blobToDataUrl(blob);
+              void idbSet<MirrorEntry>(key, { body: dataUrl, status: response.status, contentType, savedAt: Date.now() });
+            }
+          } else {
+            const text = await clone.text();
+            if (text && text.length > 2) {
+              void idbSet<MirrorEntry>(key, { body: text, status: response.status, contentType, savedAt: Date.now() });
+            }
           }
         } catch {
-          /* réponse non textuelle : ignorée */
+          /* réponse non copiable : ignorée */
         }
         return response;
       }
