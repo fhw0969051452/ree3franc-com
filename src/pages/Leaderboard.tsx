@@ -66,6 +66,20 @@ export default function Podium() {
             playsInline
           />
         </div>
+
+        {/* Contrôle manuel du son, bien espacé sous la vidéo (les navigateurs
+            bloquent souvent le son automatique : ce bouton force la lecture sonore). */}
+        <div className="mt-24 mb-16 flex justify-center sm:mt-32 sm:mb-24">
+          <button
+            type="button"
+            data-testid="podium-sound-toggle"
+            onClick={toggleSound}
+            aria-label={muted ? "Activer le son" : "Couper le son"}
+            className="shop-rgb-button flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-transparent shadow-lg transition hover:scale-105"
+          >
+            {muted ? <VolumeX className="h-6 w-6" /> : <Volume2 className="h-6 w-6" />}
+          </button>
+        </div>
       </section>
     </PageShell>
   );
