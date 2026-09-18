@@ -94,8 +94,6 @@ export default function AnimeCountdown() {
   const [aiPresenterShown, setAiPresenterShown] = useState(false);
   const [interactedItems, setInteractedItems] = useState<Set<number>>(new Set());
   const [selectedAnime, setSelectedAnime] = useState<Media | null>(null);
-  const [favoriteIds, setFavoriteIds] = useState<number[]>([]);
-  const [selectedFavoriteId, setSelectedFavoriteId] = useState<number | null>(null);
   const [expandedPlayback, setExpandedPlayback] = useState<Record<number, boolean>>({});
   const [translationLang, setTranslationLang] = useState<string>("fr");
   const [translatedDescriptions, setTranslatedDescriptions] = useState<Record<number, string>>({});
@@ -106,12 +104,6 @@ export default function AnimeCountdown() {
     { code: "es", label: "Español" },
     { code: "de", label: "Deutsch" },
   ];
-  const [versionPanelState, setVersionPanelState] = useState({
-    loading: false,
-    availableVersions: {} as Record<string, string[]>,
-    selectedVersion: "vo",
-    error: "",
-  });
 
   const stripHtml = (s?: string) =>
     (s || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "").trim();
