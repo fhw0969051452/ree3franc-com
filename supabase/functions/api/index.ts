@@ -1285,30 +1285,82 @@ async function tvmazePage(page: number) {
   }
 }
 
+const CINEMETA_ID_OFFSET = 100_000_000;
+
+function mapCinemetaItem(raw: any, kind: "movie" | "tv") {
+  const title = String(raw?.name || "").trim();
+  const imdb = String(raw?.imdb_id || raw?.id || "");
+  const numeric = Number(imdb.replace(/\D/g, ""));
+  if (!title || !Number.isFinite(numeric) || !numeric) return null;
+  const genres: string[] = Array.isArray(raw?.genre) ? raw.genre.filter(Boolean) : (Array.isArray(raw?.genres) ? raw.genres.filter(Boolean) : []);
+  if (isAnimeLike(genres.join(" "), title, String(raw?.country || ""))) return null;
+  const year = Number(String(raw?.year || raw?.releaseInfo || "").slice(0, 4));
+  return {
+    id: CINEMETA_ID_OFFSET + numeric,
+    title,
+    cover: String(raw?.poster || ""),
+    banner: String(raw?.background || ""),
+    color: "#1f6feb",
+    score: raw?.imdbRating ? Number(raw.imdbRating) : null,
+    year: Number.isFinite(year) ? year : null,
+    format: kind === "movie" ? "Film" : "Série",
+    kind,
+    episodes: null,
+    genres,
+    studio: Array.isArray(raw?.director) ? String(raw.director[0] || "") : "",
+    platform: "",
+    description: String(raw?.description || "").trim(),
+    externalUrl: imdb.startsWith("tt") ? `https://www.imdb.com/title/${imdb}/` : null,
+    trailerId: null,
+  };
+}
+
+async function cinemetaCatalog(kind: "movie" | "tv", genre: string, skip: number) {
+  const type = kind === "movie" ? "movie" : "series";
+  const suffix = skip > 0 ? `genre=${encodeURIComponent(genre)}&skip=${skip}` : `genre=${encodeURIComponent(genre)}`;
+  try {
+    const res = await fetch(`https://v3-cinemeta.strem.io/catalog/${type}/top/${suffix}.json`, {
+      headers: { accept: "application/json" },
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data?.metas) ? data.metas : [];
+  } catch {
+    return [];
+  }
+}
+
 type MoviePlan =
   | ["itunes", string, "movie" | "tv", string]
-  | ["tvmaze", string, "tv", string];
+  | ["tvmaze", string, "tv", string]
+  | ["cinemeta", string, "movie" | "tv", string];
 
 function buildMoviePlans(): MoviePlan[] {
   const plans: MoviePlan[] = [];
+  // Films & séries IMDb (Cinemeta) : la source principale pour les films.
+  for (const genre of CINEMETA_GENRES) {
+    for (let page = 0; page < CINEMETA_PAGES; page += 1) {
+      plans.push(["cinemeta", genre, "movie", String(page * 50)]);
+      plans.push(["cinemeta", genre, "tv", String(page * 50)]);
+    }
+  }
+  // Séries TVMaze (plateformes de diffusion : Netflix, HBO, Prime Video...).
+  for (let page = 0; page < TVMAZE_PAGES; page += 1) {
+    plans.push(["tvmaze", String(page), "tv", ""]);
+  }
+  // Compléments iTunes (séries et titres localisés en français).
   for (const term of MOVIE_TERMS) {
     for (const country of MOVIE_COUNTRIES_FR) {
-      plans.push(["itunes", term, "movie", country], ["itunes", term, "tv", country]);
+      plans.push(["itunes", term, "tv", country]);
     }
   }
   for (const term of MOVIE_TERMS_EN) {
     for (const country of MOVIE_COUNTRIES_EN) {
-      plans.push(["itunes", term, "movie", country], ["itunes", term, "tv", country]);
+      plans.push(["itunes", term, "tv", country]);
     }
   }
   for (const term of MOVIE_TERMS_PLATFORM) {
-    plans.push(
-      ["itunes", term, "movie", "fr"], ["itunes", term, "tv", "fr"],
-      ["itunes", term, "movie", "us"], ["itunes", term, "tv", "us"],
-    );
-  }
-  for (let page = 0; page < TVMAZE_PAGES; page += 1) {
-    plans.push(["tvmaze", String(page), "tv", ""]);
+    plans.push(["itunes", term, "tv", "fr"], ["itunes", term, "tv", "us"]);
   }
   return plans;
 }
