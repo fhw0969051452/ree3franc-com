@@ -8,7 +8,13 @@ import {
 type MusicTone = "doux" | "fort";
 const TONE_GENRES: Record<MusicTone, string[]> = {
   doux: ["ambiance", "lofi", "jazz", "classique", "cinema", "celtique"],
-  fort: ["dubstep", "electro", "rock", "pop"],
+  fort: ["dubstep", "electro", "rock", "pop", "rock-orchestre", "opera-rock", "metal-orchestre", "voix-feminine", "voix-masculine"],
+};
+
+/** Genres chargés lorsqu'un ton est choisi : on puise dans tout le ton, pas dans un seul genre. */
+const TONE_FETCH: Record<MusicTone, string[]> = {
+  doux: ["ambiance", "lofi", "classique"],
+  fort: ["rock-orchestre", "opera-rock", "metal-orchestre", "voix-feminine", "voix-masculine", "rock"],
 };
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useToast } from "@/hooks/use-toast";
