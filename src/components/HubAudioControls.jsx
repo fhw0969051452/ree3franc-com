@@ -205,11 +205,7 @@ const HubAudioControls = ({
           data-testid={`hub-audio-mute-button-${hubType}`}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          className={`p-3 rounded-full  border transition-all ${
-            isMuted 
-              ? 'bg-red-500/30 border-red-400/50 text-red-300' 
-              : 'bg-black/50 border-white/20 text-white/80 hover:bg-black/92'
-          }`}
+          className="sound-orb-btn p-3 rounded-full"
         >
           {isMuted ? <FiVolumeX size={18} /> : <AudioLines className="h-[18px] w-[18px]" />}
         </motion.button>

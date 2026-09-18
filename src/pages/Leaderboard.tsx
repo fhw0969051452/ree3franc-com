@@ -75,7 +75,7 @@ export default function Podium() {
             data-testid="podium-sound-toggle"
             onClick={toggleSound}
             aria-label={muted ? "Activer le son" : "Couper le son"}
-            className="shop-rgb-button flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-transparent shadow-lg transition hover:scale-105"
+            className="sound-orb-btn flex h-14 w-14 items-center justify-center rounded-full shadow-lg"
           >
             {muted ? <VolumeX className="h-6 w-6" /> : <AudioLines className="h-6 w-6" />}
           </button>
