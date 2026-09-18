@@ -1741,9 +1741,8 @@ export default function AnimeCatalog() {
           <div className="mx-auto max-w-[1120px] space-y-5">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.3em] text-white/50">Bibliothèque indexée</p>
                 <h2 className="mt-2 font-display text-3xl font-black text-white" data-testid="catalog-grid-title">
-                  Tout le catalogue · {filteredSorted.length} / {gridItems.length} titres
+                  Tout le catalogue · {filteredSorted.length} titres
                 </h2>
               </div>
               {gridLoading && <span className="text-xs text-white/52" data-testid="catalog-grid-loading-label">Indexation en cours…</span>}
