@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Play, Pause, SkipBack, SkipForward, Shuffle, Repeat,  VolumeX, AudioLines,
-  Upload, Loader2, ListMusic, Music4,
+  Upload, Loader2, ListMusic, Music4, ListPlus,
 } from "lucide-react";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useToast } from "@/hooks/use-toast";
@@ -332,8 +332,15 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
         ))}
         {!tracks.length && !loading && <p className="p-4 text-sm font-semibold text-white/70">Aucun titre pour cette exploration.</p>}
         <div className="mt-2 flex justify-center">
-          <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="glass3d-btn rounded-full px-5 py-2 text-xs font-bold text-white">
-            {loading ? <span className="inline-flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /> Chargement…</span> : "Charger plus de titres"}
+          <button
+            type="button"
+            onClick={() => setPage((p) => p + 1)}
+            disabled={loading}
+            aria-label="Charger plus de titres"
+            title="Charger plus de titres"
+            className="glass3d-btn rounded-full p-2.5 text-white"
+          >
+            {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ListPlus className="h-4 w-4" />}
           </button>
         </div>
       </div>
