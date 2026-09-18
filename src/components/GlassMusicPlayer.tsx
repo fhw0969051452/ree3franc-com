@@ -106,36 +106,75 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
       else for (let i = 0; i < bins; i++) data[i] = 0;
 
       let sum = 0;
+      let peak = 0;
       const bars = 72;
       const step = Math.max(1, Math.floor(bins / bars));
       const barW = w / bars;
+      // Palette RGB animée, identique au texte du menu.
+      const palette = ["#00f0ff", "#7dff9a", "#ffe94a", "#ff7ac6", "#a06bff"];
+      const hexMix = (a: string, b: string, f: number) => {
+        const pa = [1, 3, 5].map((k) => parseInt(a.slice(k, k + 2), 16));
+        const pb = [1, 3, 5].map((k) => parseInt(b.slice(k, k + 2), 16));
+        const c = pa.map((v, i) => Math.round(v + (pb[i] - v) * f));
+        return `rgb(${c[0]},${c[1]},${c[2]})`;
+      };
+      const rgbAt = (p: number) => {
+        const n = palette.length;
+        const x = (((p % 1) + 1) % 1) * n;
+        const i = Math.floor(x) % n;
+        return hexMix(palette[i], palette[(i + 1) % n], x - Math.floor(x));
+      };
+      const phase = (performance.now() / 1000) * 0.06;
+      const grad = ctx2d.createLinearGradient(0, 0, w, 0);
+      for (let s = 0; s <= 20; s++) grad.addColorStop(s / 20, rgbAt(s / 20 + phase));
+
       for (let i = 0; i < bars; i++) {
         let v = 0;
         for (let k = 0; k < step; k++) v = Math.max(v, data[i * step + k] || 0);
         sum += v;
-        const norm = v / 255;
-        const bh = Math.max(2 * dpr, norm * h * 0.46);
-        const x = i * barW + barW * 0.18;
-        const bw = barW * 0.64;
-        const grad = ctx2d.createLinearGradient(0, h / 2 - bh, 0, h / 2 + bh);
-        grad.addColorStop(0, "rgba(0,255,157,0.95)");
-        grad.addColorStop(0.5, "rgba(34,211,238,0.9)");
-        grad.addColorStop(1, "rgba(16,185,129,0.85)");
-        ctx2d.fillStyle = grad;
+        peak = Math.max(peak, v);
+      }
+
+      if (peak === 0) {
+        // Au repos : vague fluide animée aux couleurs du menu (plus de ligne de points).
+        const t = performance.now() / 1000;
+        ctx2d.strokeStyle = grad;
+        ctx2d.lineCap = "round";
         ctx2d.shadowColor = "rgba(0,255,157,0.55)";
-        ctx2d.shadowBlur = 14 * dpr * (0.3 + norm);
-        const r = Math.min(bw / 2, 4 * dpr);
-        ctx2d.beginPath();
-        ctx2d.roundRect(x, h / 2 - bh, bw, bh * 2, r);
-        ctx2d.fill();
+        ctx2d.shadowBlur = 14 * dpr;
+        for (let pass = 0; pass < 3; pass++) {
+          const amp = h * (0.13 - pass * 0.03);
+          ctx2d.globalAlpha = 0.9 - pass * 0.28;
+          ctx2d.lineWidth = (3.2 - pass * 0.9) * dpr;
+          ctx2d.beginPath();
+          for (let x = 0; x <= w; x += 3 * dpr) {
+            const p = x / w;
+            const y = h / 2
+              + Math.sin(p * Math.PI * (3.5 + pass * 1.5) + t * (1.4 + pass * 0.6)) * amp
+              * (0.65 + 0.35 * Math.sin(t * 0.8 + pass * 1.7));
+            if (x === 0) ctx2d.moveTo(x, y); else ctx2d.lineTo(x, y);
+          }
+          ctx2d.stroke();
+        }
+        ctx2d.globalAlpha = 1;
+      } else {
+        for (let i = 0; i < bars; i++) {
+          let v = 0;
+          for (let k = 0; k < step; k++) v = Math.max(v, data[i * step + k] || 0);
+          const norm = v / 255;
+          const bh = Math.max(2 * dpr, norm * h * 0.46);
+          const x = i * barW + barW * 0.18;
+          const bw = barW * 0.64;
+          ctx2d.fillStyle = grad;
+          ctx2d.shadowColor = "rgba(0,255,157,0.55)";
+          ctx2d.shadowBlur = 14 * dpr * (0.3 + norm);
+          const r = Math.min(bw / 2, 4 * dpr);
+          ctx2d.beginPath();
+          ctx2d.roundRect(x, h / 2 - bh, bw, bh * 2, r);
+          ctx2d.fill();
+        }
       }
       ctx2d.shadowBlur = 0;
-      ctx2d.strokeStyle = "rgba(255,255,255,0.16)";
-      ctx2d.lineWidth = 1 * dpr;
-      ctx2d.beginPath();
-      ctx2d.moveTo(0, h / 2);
-      ctx2d.lineTo(w, h / 2);
-      ctx2d.stroke();
 
       const energy = sum / (bars * 255);
       const shell = shellRef.current;
@@ -256,9 +295,9 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
         <canvas ref={canvasRef} className="block h-32 w-full sm:h-40" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/45 to-transparent" />
         <div className="absolute inset-x-4 bottom-3 flex items-end justify-between text-[11px] font-bold text-white/85">
-          <span>{formatTime(current)}</span>
-          <span className="truncate px-3 text-center text-white">{track?.title || "Aucune piste"}</span>
-          <span>{formatTime(duration)}</span>
+          <span className="chrome-rgb-text">{formatTime(current)}</span>
+          <span className="chrome-rgb-text truncate px-3 text-center text-sm">{track?.title || "Aucune piste"}</span>
+          <span className="chrome-rgb-text">{formatTime(duration)}</span>
         </div>
       </div>
 
@@ -313,7 +352,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
       </div>
 
       <div className="relative mt-4 max-h-80 overflow-y-auto rounded-[1.4rem] border border-white/12 bg-black/25 p-2">
-        <div className="mb-2 flex items-center gap-2 px-2 text-[11px] font-bold uppercase tracking-wide text-white/70">
+        <div className="chrome-rgb-text mb-2 flex items-center gap-2 px-2 text-[11px] font-bold uppercase tracking-wide">
           <ListMusic className="h-4 w-4" /> Playlist ambiance
         </div>
         {tracks.map((t, i) => (
@@ -324,8 +363,8 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
             className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition ${i === index ? "bg-white/15" : "hover:bg-white/8"}`}
           >
             <span className="min-w-0">
-              <span className="block truncate text-sm font-bold text-white">{t.title}</span>
-              <span className="block truncate text-[11px] font-semibold text-white/65">{t.artist} · {t.source === "local" ? "mon fichier" : t.source === "cloud" ? "bibliothèque" : t.genre}</span>
+              <span className={`block truncate text-sm font-bold ${i === index ? "chrome-rgb-text" : "text-white"}`}>{t.title}</span>
+              <span className={`block truncate text-[11px] font-semibold ${i === index ? "chrome-rgb-text" : "text-white/65"}`}>{t.artist} · {t.source === "local" ? "mon fichier" : t.source === "cloud" ? "bibliothèque" : t.genre}</span>
             </span>
             {i === index && playing && <span className="audio-eq" aria-hidden><i /><i /><i /></span>}
           </button>

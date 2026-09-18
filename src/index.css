@@ -101,6 +101,9 @@ body[data-hide-decors] [data-animated-bg] {
 }
 
 .audio-shell {
+  /* Style du texte du menu (Orbitron) appliqué au lecteur. */
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
   --audio-energy: 0.6;
   width: min(100%, 46rem);
   position: relative;
@@ -201,9 +204,13 @@ body[data-hide-decors] [data-animated-bg] {
   inset: 0 auto 0 0;
   width: 0%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #00ff9d, #22d3ee, #10b981);
+  background: linear-gradient(110deg, #00f0ff 0%, #7dff9a 22%, #ffe94a 44%, #ff7ac6 66%, #a06bff 88%, #00f0ff 100%);
+  background-size: 300% 300%;
+  animation: neon-rainbow-shift 12s ease-in-out infinite;
   box-shadow: 0 0 16px rgba(0,255,157,0.55);
+  will-change: background-position;
 }
+
 
 .audio-controls {
   position: relative;
