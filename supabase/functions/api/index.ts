@@ -1335,6 +1335,7 @@ Deno.serve(async (req) => {
       return await handleMultilingualTrailers(url);
     }
     if (route === "prime/catalog") return await handlePrimeCatalog(url);
+    if (route === "movies/catalog") return await handleMoviesCatalog(url);
     if (route === "news/home") return await handleNewsHome();
     if (route === "news/archive-images" && req.method === "POST") return await handleArchiveImages(req);
     if (route === "news/image-proxy") return await handleImageProxy(url);
