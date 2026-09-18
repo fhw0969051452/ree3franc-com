@@ -410,7 +410,6 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
             className="chrome-rgb-text w-full bg-transparent text-sm font-semibold placeholder:text-white/50 focus:outline-none"
           />
         </div>
-        <button type="button" onClick={() => { setPage(1); setQuery(search); }} aria-label="Lancer la recherche" title="Lancer la recherche" className="chrome-rgb-pill flex h-10 w-10 items-center justify-center rounded-full"><Search className="h-4 w-4" /></button>
       </div>
 
       <div className="chrome-rgb-pill is-panel relative mt-4 max-h-80 overflow-y-auto p-3">
