@@ -462,9 +462,6 @@ export default function AnimeCountdown() {
           >
             Animés prochainement
           </motion.h1>
-          <p className="text-sm mt-2" style={{ color: "rgba(255,255,255,0.85)" }}>
-            Explorez les prochains épisodes et gagnez des récompenses 🎁
-          </p>
         </div>
 
         {/* Theme picker */}
