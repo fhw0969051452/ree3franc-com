@@ -71,9 +71,6 @@ export const ShopHeroBanner = ({
     >
       {/* Premium heading */}
       <header className="shop-rgb-zone mb-4 sm:mb-6 text-center sm:text-left">
-        <span className="shop-rgb-text inline-flex items-center gap-2 text-[10px] uppercase">
-          <Sparkles className="w-3 h-3" /> Magasin officielle ree3franc
-        </span>
         <h1 className="shop-rgb-text font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold mt-2 leading-[1.05]">
           Magasin
         </h1>
