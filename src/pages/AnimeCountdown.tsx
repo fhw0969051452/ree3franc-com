@@ -333,7 +333,7 @@ export default function AnimeCountdown() {
             <button
               type="button"
               onClick={() => setFloatingMuted((value) => !value)}
-              className="rgb-color-exclusion inline-flex h-8 w-8 items-center justify-center rounded-full border border-cyan-300/60 bg-cyan-500/20 text-cyan-100"
+              className="sound-orb-btn rgb-color-exclusion inline-flex h-8 w-8 items-center justify-center rounded-full"
               aria-label={floatingMuted ? "Activer le son" : "Couper le son"}
               data-testid="countdown-floating-mute-button"
             >

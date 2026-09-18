@@ -463,7 +463,7 @@ export const AnimeMomentsPresentation = () => {
 
           <button
             onClick={() => setMuted((m) => !m)}
-            className="absolute top-4 right-4 sm:top-6 sm:right-6 z-30 w-10 h-10 rounded-full bg-white/[0.08] hover:bg-white/[0.14] backdrop-blur border border-white/15 flex items-center justify-center text-white transition-colors"
+            className="sound-orb-btn absolute top-4 right-4 sm:top-6 sm:right-6 z-30 w-10 h-10 rounded-full flex items-center justify-center text-white transition-transform"
             aria-label={muted ? "Activer le son" : "Couper le son"}
           >
             {muted ? <VolumeX className="w-4 h-4" /> : <AudioLines className="w-4 h-4" />}

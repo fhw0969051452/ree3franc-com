@@ -1326,19 +1326,19 @@ export default function AnimeCatalog() {
           <div className="mx-auto max-w-[1120px] space-y-6">
             {activePlayer && (
               <div className="flex flex-wrap items-center gap-2" data-testid="catalog-external-language-controls">
-                <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={togglePlayback} aria-label={isPlaying ? "Mettre en pause" : "Lire"} title={isPlaying ? "Mettre en pause" : "Lire"} data-testid="catalog-external-play-button">
+                <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-10 w-10 rounded-full" onClick={togglePlayback} aria-label={isPlaying ? "Mettre en pause" : "Lire"} title={isPlaying ? "Mettre en pause" : "Lire"} data-testid="catalog-external-play-button">
                   {isPlaying ? <Pause className="h-5 w-5" /> : <PlayCircle className="h-5 w-5" />}
                 </Button>
-                <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={toggleMute} aria-label={isMuted ? "Activer le son" : "Couper le son"} title={isMuted ? "Activer le son" : "Couper le son"} data-testid="catalog-external-mute-button">
+                <Button type="button" size="icon" variant="glass" className="sound-orb-btn rgb-color-exclusion h-10 w-10 rounded-full" onClick={toggleMute} aria-label={isMuted ? "Activer le son" : "Couper le son"} title={isMuted ? "Activer le son" : "Couper le son"} data-testid="catalog-external-mute-button">
                   {isMuted ? <VolumeX className="h-5 w-5" /> : <AudioLines className="h-5 w-5" />}
                 </Button>
-                <p className="min-w-0 flex-1 truncate px-2 font-display text-sm font-bold text-foreground sm:text-base" data-testid="catalog-external-player-title">{mediaTitle(activePlayer)}</p>
+                <p className="chrome-rgb-text min-w-0 flex-1 truncate px-2 font-display text-sm font-bold sm:text-base" data-testid="catalog-external-player-title">{mediaTitle(activePlayer)}</p>
                 {availableCatalogLangs.length > 1 && (
                   <AudioLanguageSwitcher
                     activeLang={activeTrailerLang || "vo"}
                     languages={availableCatalogLangs}
                     sources={catalogTrailerSources}
-                    className="rgb-color-exclusion h-10 border-cyan-300/60 bg-cyan-500/25 text-cyan-100 hover:bg-cyan-500/35"
+                    className="chrome-rgb-pill h-10"
                     onLanguageChange={(lang) => {
                       releaseDeepLink();
                       setActiveTrailerLang(lang);
@@ -1349,7 +1349,7 @@ export default function AnimeCatalog() {
                 <Button
                   type="button"
                   variant="glass"
-                  className={`rgb-color-exclusion h-10 rounded-full border-cyan-300/60 bg-cyan-500/25 px-3 text-xs text-cyan-100 ${forceFrSubs ? "ring-2 ring-cyan-300/60" : ""}`}
+                  className={`chrome-rgb-pill h-10 rounded-full px-3 text-xs ${forceFrSubs ? "is-active" : ""}`}
                   onClick={() => setForceFrSubs((value) => !value)}
                   aria-pressed={forceFrSubs}
                   title="Forcer les sous-titres français si disponibles"
@@ -1357,13 +1357,13 @@ export default function AnimeCatalog() {
                 >
                   ST FR
                 </Button>
-                <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={openMiniPlayer} aria-label="Ouvrir l’image dans l’image" title="Image dans l’image">
+                <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-10 w-10 rounded-full" onClick={openMiniPlayer} aria-label="Ouvrir l’image dans l’image" title="Image dans l’image">
                   <PictureInPicture2 className="h-5 w-5" />
                 </Button>
-                <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={toggleCatalogFullscreen} aria-label="Plein écran" title="Plein écran">
+                <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-10 w-10 rounded-full" onClick={toggleCatalogFullscreen} aria-label="Plein écran" title="Plein écran">
                   <Maximize className="h-5 w-5" />
                 </Button>
-                <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={toggleFloatingPlayer} aria-label={floatingPlayer ? "Replacer le lecteur" : "Détacher et déplacer le lecteur"} title={floatingPlayer ? "Replacer le lecteur" : "Détacher et déplacer le lecteur"} data-testid="catalog-floating-toggle-button">
+                <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-10 w-10 rounded-full" onClick={toggleFloatingPlayer} aria-label={floatingPlayer ? "Replacer le lecteur" : "Détacher et déplacer le lecteur"} title={floatingPlayer ? "Replacer le lecteur" : "Détacher et déplacer le lecteur"} data-testid="catalog-floating-toggle-button">
                   <Move className="h-5 w-5" />
                 </Button>
               </div>
@@ -1381,19 +1381,19 @@ export default function AnimeCatalog() {
                   <button
                     type="button"
                     onPointerDown={startFloatingDrag}
-                    className="rgb-color-exclusion flex min-w-0 flex-1 cursor-grab touch-none select-none items-center gap-2 rounded-full border border-cyan-300/60 bg-cyan-500/20 px-3 py-2 text-left font-display text-[11px] text-cyan-100 backdrop-blur-md active:cursor-grabbing"
+                    className="chrome-rgb-pill flex min-w-0 flex-1 cursor-grab touch-none select-none items-center gap-2 rounded-full px-3 py-2 text-left font-display text-[11px] active:cursor-grabbing"
                     data-testid="catalog-floating-player-drag"
                   >
                     <Move className="h-4 w-4 shrink-0" /> <span className="truncate">{mediaTitle(activePlayer)}</span>
                   </button>
-                  <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-8 w-8 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={togglePlayback} aria-label={isPlaying ? "Mettre en pause" : "Lire"}>
+                  <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-8 w-8 rounded-full" onClick={togglePlayback} aria-label={isPlaying ? "Mettre en pause" : "Lire"}>
                     {isPlaying ? <Pause className="h-4 w-4" /> : <PlayCircle className="h-4 w-4" />}
                   </Button>
                   <Button
                     type="button"
                     size="icon"
                     variant="glass"
-                    className="rgb-color-exclusion h-8 w-8 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100"
+                    className="sound-orb-btn rgb-color-exclusion h-8 w-8 rounded-full"
                     onClick={toggleMute}
                     aria-label={isMuted ? "Activer le son" : "Couper le son"}
                     title={isMuted ? "Activer le son" : "Couper le son"}
@@ -1603,7 +1603,7 @@ export default function AnimeCatalog() {
                           <Button type="button" variant="glass" className="min-h-[48px] rounded-2xl text-white" onClick={handleNext} disabled={!playerQueue.length} data-testid="catalog-player-next-button">
                             <SkipForward className="h-4 w-4" /> Suivant
                           </Button>
-                          <Button type="button" variant="glass" className="min-h-[48px] rounded-2xl text-white" onClick={toggleMute} disabled={!activePlayer || !hasTrailer(activePlayer) || playerMode === "hidden"} data-testid="catalog-player-mute-button">
+                          <Button type="button" variant="glass" className="sound-orb-btn min-h-[48px] rounded-2xl text-white" onClick={toggleMute} disabled={!activePlayer || !hasTrailer(activePlayer) || playerMode === "hidden"} data-testid="catalog-player-mute-button">
                             {isMuted ? <VolumeX className="h-4 w-4" /> : <AudioLines className="h-4 w-4" />}
                             {isMuted ? "Activer" : "Couper"}
                           </Button>

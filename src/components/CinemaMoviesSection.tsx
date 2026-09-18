@@ -361,7 +361,7 @@ export const CinemaMoviesSection = () => {
             type="button"
             size="icon"
             variant="glass"
-            className="rgb-color-exclusion h-8 w-8 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100"
+            className="sound-orb-btn rgb-color-exclusion h-8 w-8 rounded-full"
             onClick={() => {
               if (muted) playerRef.current?.unMute?.();
               else playerRef.current?.mute?.();
@@ -541,7 +541,7 @@ export const CinemaMoviesSection = () => {
             type="button"
             size="icon"
             variant="glass"
-            className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100"
+            className="chrome-rgb-pill h-10 w-10 rounded-full"
             onClick={togglePlay}
             aria-label={isPlaying ? "Mettre en pause" : "Lire"}
           >
@@ -551,7 +551,7 @@ export const CinemaMoviesSection = () => {
             type="button"
             size="icon"
             variant="glass"
-            className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100"
+            className="sound-orb-btn rgb-color-exclusion h-10 w-10 rounded-full"
             onClick={() => {
               if (muted) playerRef.current?.unMute?.();
               else playerRef.current?.mute?.();
@@ -562,7 +562,7 @@ export const CinemaMoviesSection = () => {
           >
             {muted ? <VolumeX className="h-5 w-5" /> : <AudioLines className="h-5 w-5" />}
           </Button>
-          <p className="min-w-0 flex-1 truncate px-2 font-display text-sm font-bold text-foreground sm:text-base" data-testid="movies-external-player-title">
+          <p className="chrome-rgb-text min-w-0 flex-1 truncate px-2 font-display text-sm font-bold sm:text-base" data-testid="movies-external-player-title">
             {selected.title}
           </p>
           {availableLangs.length > 1 && (
@@ -570,7 +570,7 @@ export const CinemaMoviesSection = () => {
               activeLang={trailerLang}
               languages={availableLangs}
               sources={trailerSources}
-              className="rgb-color-exclusion h-10 border-cyan-300/60 bg-cyan-500/25 text-cyan-100 hover:bg-cyan-500/35"
+              className="chrome-rgb-pill h-10"
               onLanguageChange={(lang: string) => {
                 setTrailerLang(lang);
                 setUnavailable(false);
@@ -581,7 +581,7 @@ export const CinemaMoviesSection = () => {
           <Button
             type="button"
             variant="glass"
-            className={cn("h-8 rounded-full px-3 text-xs", forceFrSubs && "border-primary text-primary")}
+            className={cn("chrome-rgb-pill h-8 rounded-full px-3 text-xs", forceFrSubs && "is-active")}
             onClick={() => setForceFrSubs((value) => !value)}
             aria-pressed={forceFrSubs}
             data-testid="movies-subtitle-toggle"
@@ -592,7 +592,7 @@ export const CinemaMoviesSection = () => {
             type="button"
             size="icon"
             variant="glass"
-            className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100"
+            className="chrome-rgb-pill h-10 w-10 rounded-full"
             onClick={openPiP}
             aria-label="Image dans l’image"
           >
@@ -602,7 +602,7 @@ export const CinemaMoviesSection = () => {
             type="button"
             size="icon"
             variant="glass"
-            className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100"
+            className="chrome-rgb-pill h-10 w-10 rounded-full"
             onClick={toggleFullscreen}
             aria-label="Plein écran"
           >
@@ -612,7 +612,7 @@ export const CinemaMoviesSection = () => {
             type="button"
             size="icon"
             variant="glass"
-            className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100"
+            className="chrome-rgb-pill h-10 w-10 rounded-full"
             onClick={toggleFloating}
             aria-label={floating ? "Replacer le lecteur" : "Détacher et déplacer le lecteur"}
             data-testid="movies-floating-toggle-button"
@@ -621,7 +621,7 @@ export const CinemaMoviesSection = () => {
           </Button>
           <Button
             type="button"
-            className="rgb-color-exclusion rounded-full border-cyan-300/60 bg-cyan-500/25 text-cyan-100"
+            className="chrome-rgb-pill rounded-full px-4"
             onClick={goNextRandom}
             data-testid="movies-next-button"
           >
