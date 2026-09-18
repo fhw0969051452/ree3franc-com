@@ -1177,7 +1177,17 @@ const MOVIE_COUNTRIES_EN = ["us", "gb", "au"];
 
 // TVMaze : base libre et sans clé, riche en séries de toutes les plateformes
 // (network + webChannel = Netflix, HBO, Prime Video, Disney+, Crunchyroll...).
-const TVMAZE_PAGES = 30;
+const TVMAZE_PAGES = 40;
+
+// Cinemeta (catalogues publics IMDb, sans clé) : films et séries de toutes les
+// plateformes de distribution, par genre et par pages de 50.
+const CINEMETA_GENRES = [
+  "Action", "Adventure", "Comedy", "Drama", "Thriller", "Sci-Fi", "Fantasy",
+  "Horror", "Crime", "Mystery", "Romance", "Family", "Documentary", "Biography",
+  "History", "War", "Western", "Music", "Musical", "Sport",
+];
+const CINEMETA_PAGES = 12; // 12 × 50 = 600 titres par genre et par type
+
 
 
 function isAnimeLike(genre: string, title: string, artist: string) {
