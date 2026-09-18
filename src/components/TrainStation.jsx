@@ -51,6 +51,8 @@ const TRANSIT_SCREEN_FEEDS = [
   },
 ];
 
+const RAIL_TOP_Y = 0.22;
+
 /* ============================================================
    FUTURISTIC HYPERLOOP STATION 3D — Station Ultra Moderne 2050
    ============================================================ */
@@ -1007,7 +1009,7 @@ function AnimatedTGV({ railZ, startX = -25, onHorn }) {
   return (
     <group 
       ref={trainRef} 
-      position={[startX, 0, railZ]}
+      position={[startX, RAIL_TOP_Y + 0.04, railZ]}
       onClick={handleClick}
       onPointerOver={() => setIsHovered(true)}
       onPointerOut={() => setIsHovered(false)}
@@ -2812,7 +2814,7 @@ function MaglevTrain({ railZ, speed = 12, color = "#E8E8E8", startX = -35 }) {
   };
   
   return (
-    <group ref={trainRef} position={[startX, 0.1, railZ]}>
+    <group ref={trainRef} position={[startX, RAIL_TOP_Y + 0.08, railZ]}>
       {/* Front locomotive */}
       <group rotation={[0, direction > 0 ? -Math.PI / 2 : Math.PI / 2, 0]}>
         <MaglevLocomotive />
@@ -2989,7 +2991,7 @@ function ICETrain({ railZ, speed = 8, startX = -30 }) {
   );
   
   return (
-    <group ref={trainRef} position={[startX, 0, railZ]}>
+    <group ref={trainRef} position={[startX, RAIL_TOP_Y + 0.04, railZ]}>
       {/* Stopped indicator */}
       {isStopped && (
         <group position={[0, 2.5, 0]}>
@@ -3105,7 +3107,7 @@ function FreightTrain({ railZ, speed = 4, startX = 20 }) {
   );
   
   return (
-    <group ref={trainRef} position={[startX, 0, railZ]}>
+    <group ref={trainRef} position={[startX, RAIL_TOP_Y + 0.1, railZ]}>
       <group rotation={[0, direction > 0 ? -Math.PI / 2 : Math.PI / 2, 0]}>
         <DieselLoco />
       </group>
@@ -6026,23 +6028,11 @@ function CityVehicles({ isNight }) {
       { axis: 'x', z: 51, dir: -1, range: [-48, 48] },
       { axis: 'x', z: 59, dir: 1, range: [-48, 48] },
       { axis: 'x', z: 61, dir: -1, range: [-48, 48] },
-      // Avenues N-S (axe Z) à x=-25,0,25 — démarrent APRÈS la zone piétonne (z=28+)
-      { axis: 'z', x: -2, dir: 1, range: [29, 62] },
-      { axis: 'z', x: 2, dir: -1, range: [29, 62] },
-      { axis: 'z', x: -26.5, dir: 1, range: [28, 58] },
-      { axis: 'z', x: -23.5, dir: -1, range: [28, 58] },
-      { axis: 'z', x: 23.5, dir: 1, range: [28, 58] },
-      { axis: 'z', x: 26.5, dir: -1, range: [28, 58] },
-      // Périphérique
-      { axis: 'x', z: -34, dir: 1, range: [-48, 48] },
-      { axis: 'x', z: -36, dir: -1, range: [-48, 48] },
-      { axis: 'x', z: 54, dir: 1, range: [-48, 48] },
-      { axis: 'x', z: 56, dir: -1, range: [-48, 48] },
     ];
     const types = ['sedan','sedan','suv','luxury','limo','vipvan','tuning','truck','heavy','service','tow','van','moto','moto','scooter','bike','trottinette','bus'];
     let idx = 0;
     roads.forEach((road, ri) => {
-      const count = road.axis === 'x' ? 2 : 2;
+      const count = 1;
       for (let v = 0; v < count; v++) {
         const type = types[(ri * 3 + v) % types.length];
         const spec = vehicleTypes[type];
@@ -6080,7 +6070,7 @@ function CityVehicles({ isNight }) {
   return (
     <group>
       {vehicles.map((v, i) => (
-        <group key={`veh-${v.id}`} ref={el => { vehicleRefs.current[i] = el; }} position={[0, 0.75, 0]}>
+        <group key={`veh-${v.id}`} ref={el => { vehicleRefs.current[i] = el; }} position={[0, 0.98, 0]}>
           {['moto','scooter','bike','trottinette'].includes(v.type) ? (
             <>
               {[ -v.spec.w * 0.42, v.spec.w * 0.42 ].map((wheelX, wi) => (
@@ -7623,7 +7613,7 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
   const [firstPersonActive, setFirstPersonActive] = useState(false);
   // Vue piétonne placée devant l'entrée privée, face à son enseigne
   const defaultCamera = useMemo(() => ({
-    position: isMobile ? [22, 1.75, 39.5] : [22, 1.75, 40.5],
+    position: isMobile ? [16, 1.8, 39.5] : [16, 1.8, 40.5],
     target: [22, 1.35, 34],
   }), [isMobile]);
   const streetCamera = useMemo(() => ({
