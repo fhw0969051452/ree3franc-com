@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { API_BASE, API_HEADERS } from "@/lib/apiBase";
+import { translateFree } from "@/lib/freeTranslate";
 
 const TRANSLATION_CACHE_STORAGE_KEY = "lovanet.translation.cache.v1";
 
@@ -84,7 +84,7 @@ export async function translateTexts(texts: Array<string | null | undefined>, ta
   try {
     const map = await translateFree(missing, targetLang);
     let cacheChanged = false;
-    for (const [rawOriginal, rawTranslated] of Object.entries(map)) {
+    for (const [rawOriginal, rawTranslated] of Object.entries(map) as Array<[string, string]>) {
       const original = normalizeTranslationText(rawOriginal);
       const translated = normalizeTranslationText(rawTranslated) || original;
       if (!original) continue;
