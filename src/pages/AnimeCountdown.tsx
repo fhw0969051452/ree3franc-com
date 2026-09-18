@@ -80,7 +80,6 @@ export default function AnimeCountdown() {
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   
   const [expanded, setExpanded] = useState<Record<number, boolean>>({});
-  const [interactedItems, setInteractedItems] = useState<Set<number>>(new Set());
   const [selectedAnime, setSelectedAnime] = useState<Media | null>(null);
   const [expandedPlayback, setExpandedPlayback] = useState<Record<number, boolean>>({});
   const [translationLang, setTranslationLang] = useState<string>("fr");
