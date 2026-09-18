@@ -1374,25 +1374,24 @@ async function buildMoviesCatalog(previous: any[] = []) {
 
 async function loadMoviesCatalog(force = false) {
   const memory = getCache<any[]>(MOVIE_CACHE_KEY, force ? 0 : MOVIE_TTL_MS);
-  if (memory) return memory;
-  if (!force) {
-    const db = await readDbCache<any[]>(MOVIE_CACHE_KEY);
-    if (db?.value?.length) {
-      setCache(MOVIE_CACHE_KEY, db.value);
-      if (Date.now() - db.updatedAt >= MOVIE_TTL_MS) {
-        buildMoviesCatalog()
-          .then(async (fresh) => {
-            if (fresh.length) {
-              setCache(MOVIE_CACHE_KEY, fresh);
-              await writeDbCache(MOVIE_CACHE_KEY, fresh);
-            }
-          })
-          .catch((error) => console.error("movies refresh failed", error));
-      }
-      return db.value;
+  if (memory && !force) return memory;
+  const db = await readDbCache<any[]>(MOVIE_CACHE_KEY).catch(() => null);
+  const previous = Array.isArray(db?.value) ? db!.value : (memory ?? []);
+  if (!force && previous.length) {
+    setCache(MOVIE_CACHE_KEY, previous);
+    if (!db || Date.now() - db.updatedAt >= MOVIE_TTL_MS) {
+      buildMoviesCatalog(previous)
+        .then(async (fresh) => {
+          if (fresh.length) {
+            setCache(MOVIE_CACHE_KEY, fresh);
+            await writeDbCache(MOVIE_CACHE_KEY, fresh);
+          }
+        })
+        .catch((error) => console.error("movies refresh failed", error));
     }
+    return previous;
   }
-  const items = await buildMoviesCatalog();
+  const items = await buildMoviesCatalog(previous);
   if (items.length) {
     setCache(MOVIE_CACHE_KEY, items);
     await writeDbCache(MOVIE_CACHE_KEY, items);
