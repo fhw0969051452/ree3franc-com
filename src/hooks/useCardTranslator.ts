@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 
-import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
+import { translateFree } from "@/lib/freeTranslate";
 
 const memoryCache: Record<string, Record<string, string>> = {};
 
