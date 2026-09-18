@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { PageShell } from "@/components/PageShell";
-import { AudioLines, CalendarRange, Clapperboard, ExternalLink, Heart, Play, PlayCircle, Info, SkipForward, Sparkles, Volume2, VolumeX, Maximize, PictureInPicture2, Pause, Star, Globe, Loader2, Captions, Move } from "lucide-react";
+import { AudioLines, Clapperboard, Play, PlayCircle, Info, SkipForward, Sparkles, Volume2, VolumeX, Maximize, PictureInPicture2, Pause, Star, Globe, Loader2, Captions, Move } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { HoverPreview } from "@/components/HoverPreview";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
