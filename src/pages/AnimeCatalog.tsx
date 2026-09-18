@@ -1799,7 +1799,7 @@ export default function AnimeCatalog() {
                       <SelectValue placeholder="Année" />
                     </SelectTrigger>
                     <SelectContent className="theme-panel-surface border-[var(--theme-border-soft)] bg-[rgba(10,14,24,0.95)] text-white">
-                      <SelectItem value="0">Toutes les années</SelectItem>
+                      <SelectItem value="0">Chaque année</SelectItem>
                       <SelectItem value="2026">≥ 2026</SelectItem>
                       <SelectItem value="2025">≥ 2025</SelectItem>
                       <SelectItem value="2024">≥ 2024</SelectItem>

@@ -1027,7 +1027,7 @@ const PrimeVideo = () => {
               ))}
             </select>
             <select value={primeMood} onChange={(event) => setPrimeMood(event.target.value)} className="bg-secondary border border-border rounded-full px-3 py-2" aria-label="Filtrer par ambiance" data-testid="prime-mood-select">
-              <option value="all">Toutes les ambiances</option>
+              <option value="all">Chaque ambiance</option>
               <option value="action">Action</option>
               <option value="feelgood">Feel good</option>
               <option value="dark">Sombre</option>
@@ -1065,7 +1065,7 @@ const PrimeVideo = () => {
               )}
               data-testid="prime-provider-chip-all"
             >
-              Toutes ({primeAnime.length})
+              Total ({primeAnime.length})
             </button>
             {primeProviders.map(({ provider, count }) => (
               <button
