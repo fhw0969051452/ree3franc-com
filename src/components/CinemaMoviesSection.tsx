@@ -34,6 +34,7 @@ type MovieItem = {
   kind?: "movie" | "tv";
   genres?: string[];
   studio?: string;
+  platform?: string;
   description?: string;
   externalUrl?: string | null;
   trailerId?: string | null;
@@ -59,6 +60,7 @@ export const CinemaMoviesSection = () => {
   const [format, setFormat] = useState<"all" | "movie" | "tv">("all");
   const [genre, setGenre] = useState<string>("all");
   const [studio, setStudio] = useState<string>("all");
+  const [platform, setPlatform] = useState<string>("all");
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
   const [multiTrailers, setMultiTrailers] = useState<Record<string, any[]>>({});
@@ -98,7 +100,7 @@ export const CinemaMoviesSection = () => {
       }
 
       try {
-        const res = await fetch(`${API_BASE}/movies/catalog?limit=4000`, { headers: API_HEADERS });
+        const res = await fetch(`${API_BASE}/movies/catalog?limit=20000`, { headers: API_HEADERS });
         const data = await res.json().catch(() => null);
         const fresh: MovieItem[] = Array.isArray(data?.items) ? data.items : [];
         if (!cancelled && fresh.length) {
@@ -109,7 +111,7 @@ export const CinemaMoviesSection = () => {
             setItems(fresh);
           }
           try {
-            localStorage.setItem(CACHE_KEY, JSON.stringify(fresh.slice(0, 1500)));
+            localStorage.setItem(CACHE_KEY, JSON.stringify(fresh.slice(0, 4000)));
           } catch {
             /* ignore */
           }
@@ -148,16 +150,28 @@ export const CinemaMoviesSection = () => {
       .slice(0, 16);
   }, [items]);
 
+  const platforms = useMemo(() => {
+    const counter = new Map<string, number>();
+    for (const item of items) {
+      const value = (item.platform || "").trim();
+      if (value) counter.set(value, (counter.get(value) || 0) + 1);
+    }
+    return Array.from(counter.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 24);
+  }, [items]);
+
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return items.filter((item) => {
       if (format !== "all" && item.kind !== format) return false;
       if (genre !== "all" && !(item.genres || []).includes(genre)) return false;
       if (studio !== "all" && (item.studio || "") !== studio) return false;
-      if (needle && !`${item.title} ${item.studio || ""}`.toLowerCase().includes(needle)) return false;
+      if (platform !== "all" && (item.platform || "") !== platform) return false;
+      if (needle && !`${item.title} ${item.studio || ""} ${item.platform || ""}`.toLowerCase().includes(needle)) return false;
       return true;
     });
-  }, [items, query, format, genre, studio]);
+  }, [items, query, format, genre, studio, platform]);
 
   const selected = useMemo(() => items.find((item) => item.id === selectedId) || null, [items, selectedId]);
 
@@ -470,6 +484,22 @@ export const CinemaMoviesSection = () => {
             </option>
           ))}
         </select>
+        {platforms.length > 0 && (
+          <select
+            value={platform}
+            onChange={(event) => setPlatform(event.target.value)}
+            className="rounded-full border border-border bg-secondary px-3 py-2"
+            aria-label="Filtrer par plateforme"
+            data-testid="movies-platform-select"
+          >
+            <option value="all">Toutes les plateformes</option>
+            {platforms.map(([value, count]) => (
+              <option key={value} value={value}>
+                {value} ({count})
+              </option>
+            ))}
+          </select>
+        )}
       </div>
 
       {studios.length > 0 && (

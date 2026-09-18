@@ -1135,18 +1135,60 @@ async function handlePrimeCatalog(url: URL) {
 const MOVIE_CACHE_KEY = "movies_catalog";
 const MOVIE_TTL_MS = 24 * 60 * 60_000;
 
+const MOVIE_CURSOR_KEY = "movies_catalog_cursor";
+const MOVIE_BUILD_BUDGET_MS = 45_000;
+
 const MOVIE_TERMS = [
   "action", "aventure", "comédie", "drame", "thriller", "science fiction", "fantastique",
   "horreur", "policier", "guerre", "western", "romance", "famille", "animation",
   "documentaire", "biopic", "super héros", "espionnage", "braquage", "survie",
   "post apocalyptique", "comédie romantique", "mystère", "sport", "musical",
   "catastrophe", "arts martiaux", "gangster", "adolescent", "noël",
+  "enquête", "prison", "vengeance", "road movie", "huis clos", "fantôme", "sorcière",
+  "pirates", "dinosaures", "robot", "intelligence artificielle", "extraterrestre",
+  "voyage dans le temps", "dystopie", "médiéval", "samouraï", "far west", "mafia",
+  "série française", "série britannique", "série coréenne", "série espagnole",
+  "téléfilm", "mini série", "saison 1", "thriller psychologique", "comédie française",
+  "film culte", "classique", "nouveauté", "cinéma", "aventure familiale",
 ];
 
 const MOVIE_TERMS_EN = [
   "blockbuster", "crime", "spy", "heist", "space", "zombie", "detective", "legal drama",
   "medical drama", "historical", "adventure", "supernatural", "teen", "comedy series",
+  "sci fi series", "fantasy series", "true crime", "reality", "sitcom", "mockumentary",
+  "superhero", "apocalypse", "survival", "spy thriller", "police procedural", "courtroom",
+  "coming of age", "romantic drama", "dark comedy", "monster", "vampire", "werewolf",
+  "kaiju", "martial arts", "war drama", "political drama", "spy comedy", "musical",
+  "documentary series", "nature documentary", "biography", "sports drama", "heist series",
 ];
+
+// Termes orientés distributeurs / plateformes : ils font remonter les titres
+// originaux des grandes plateformes (Netflix, Prime Video, HBO, Disney+, etc.).
+const MOVIE_TERMS_PLATFORM = [
+  "netflix", "amazon original", "prime video", "hbo", "max original", "disney",
+  "apple tv", "paramount", "peacock", "hulu", "canal", "arte", "bbc", "itv",
+  "showtime", "starz", "amc", "fx", "nbc", "cbs", "abc", "sky", "crunchyroll",
+  "warner", "universal", "sony pictures", "lionsgate", "a24", "marvel", "dc",
+  "pixar", "dreamworks", "studiocanal", "gaumont", "pathé", "netflix série",
+];
+
+const MOVIE_COUNTRIES_FR = ["fr", "ca", "be", "ch"];
+const MOVIE_COUNTRIES_EN = ["us", "gb", "au"];
+
+// TVMaze : base libre et sans clé, riche en séries de toutes les plateformes
+// (network + webChannel = Netflix, HBO, Prime Video, Disney+, Crunchyroll...).
+const TVMAZE_PAGES = 40;
+
+// Cinemeta (catalogues publics IMDb, sans clé) : films et séries de toutes les
+// plateformes de distribution, par genre et par pages de 50.
+const CINEMETA_GENRES = [
+  "Action", "Adventure", "Comedy", "Drama", "Thriller", "Sci-Fi", "Fantasy",
+  "Horror", "Crime", "Mystery", "Romance", "Family", "Documentary", "Biography",
+  "History", "War", "Western", "Music", "Musical", "Sport",
+];
+const CINEMETA_PAGES = 12; // 12 × 50 = 600 titres par genre et par type
+
+
 
 function isAnimeLike(genre: string, title: string, artist: string) {
   const blob = `${genre} ${title} ${artist}`.toLowerCase();
@@ -1177,6 +1219,7 @@ function mapItunesItem(raw: any, kind: "movie" | "tv") {
     episodes: raw?.trackCount ?? null,
     genres: genre ? [genre] : [],
     studio: artist || "",
+    platform: "",
     description: String(raw?.longDescription || raw?.shortDescription || raw?.description || "").trim(),
     externalUrl: raw?.trackViewUrl || raw?.collectionViewUrl || null,
     trailerId: null,
@@ -1200,68 +1243,221 @@ async function itunesSearch(term: string, kind: "movie" | "tv", country: string)
   }
 }
 
-async function buildMoviesCatalog() {
+const TVMAZE_ID_OFFSET = 900_000_000;
+
+function mapTvmazeShow(raw: any) {
+  const title = String(raw?.name || "").trim();
+  const id = Number(raw?.id || 0);
+  if (!title || !id) return null;
+  const genres: string[] = Array.isArray(raw?.genres) ? raw.genres.filter(Boolean) : [];
+  const platform = String(raw?.webChannel?.name || raw?.network?.name || "").trim();
+  if (isAnimeLike(genres.join(" "), title, platform)) return null;
+  const year = raw?.premiered ? Number(String(raw.premiered).slice(0, 4)) : null;
+  const cover = String(raw?.image?.original || raw?.image?.medium || "");
+  return {
+    id: TVMAZE_ID_OFFSET + id,
+    title,
+    cover,
+    banner: "",
+    color: "#1f6feb",
+    score: raw?.rating?.average ?? null,
+    year: Number.isFinite(year) ? year : null,
+    format: "Série",
+    kind: "tv" as const,
+    episodes: null,
+    genres,
+    studio: platform,
+    platform,
+    description: String(raw?.summary || "").replace(/<[^>]+>/g, "").trim(),
+    externalUrl: raw?.officialSite || raw?.url || null,
+    trailerId: null,
+  };
+}
+
+async function tvmazePage(page: number) {
+  try {
+    const res = await fetch(`https://api.tvmaze.com/shows?page=${page}`);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+const CINEMETA_ID_OFFSET = 100_000_000;
+
+function mapCinemetaItem(raw: any, kind: "movie" | "tv") {
+  const title = String(raw?.name || "").trim();
+  const imdb = String(raw?.imdb_id || raw?.id || "");
+  const numeric = Number(imdb.replace(/\D/g, ""));
+  if (!title || !Number.isFinite(numeric) || !numeric) return null;
+  const genres: string[] = Array.isArray(raw?.genre) ? raw.genre.filter(Boolean) : (Array.isArray(raw?.genres) ? raw.genres.filter(Boolean) : []);
+  if (isAnimeLike(genres.join(" "), title, String(raw?.country || ""))) return null;
+  const year = Number(String(raw?.year || raw?.releaseInfo || "").slice(0, 4));
+  return {
+    id: CINEMETA_ID_OFFSET + numeric,
+    title,
+    cover: String(raw?.poster || ""),
+    banner: String(raw?.background || ""),
+    color: "#1f6feb",
+    score: raw?.imdbRating ? Number(raw.imdbRating) : null,
+    year: Number.isFinite(year) ? year : null,
+    format: kind === "movie" ? "Film" : "Série",
+    kind,
+    episodes: null,
+    genres,
+    studio: Array.isArray(raw?.director) ? String(raw.director[0] || "") : "",
+    platform: "",
+    description: String(raw?.description || "").trim(),
+    externalUrl: imdb.startsWith("tt") ? `https://www.imdb.com/title/${imdb}/` : null,
+    trailerId: null,
+  };
+}
+
+async function cinemetaCatalog(kind: "movie" | "tv", genre: string, skip: number) {
+  const type = kind === "movie" ? "movie" : "series";
+  const suffix = skip > 0 ? `genre=${encodeURIComponent(genre)}&skip=${skip}` : `genre=${encodeURIComponent(genre)}`;
+  try {
+    const res = await fetch(`https://v3-cinemeta.strem.io/catalog/${type}/top/${suffix}.json`, {
+      headers: { accept: "application/json" },
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data?.metas) ? data.metas : [];
+  } catch {
+    return [];
+  }
+}
+
+type MoviePlan =
+  | ["itunes", string, "movie" | "tv", string]
+  | ["tvmaze", string, "tv", string]
+  | ["cinemeta", string, "movie" | "tv", string];
+
+function buildMoviePlans(): MoviePlan[] {
+  const plans: MoviePlan[] = [];
+  // Films & séries IMDb (Cinemeta) : la source principale pour les films.
+  for (const genre of CINEMETA_GENRES) {
+    for (let page = 0; page < CINEMETA_PAGES; page += 1) {
+      plans.push(["cinemeta", genre, "movie", String(page * 50)]);
+      plans.push(["cinemeta", genre, "tv", String(page * 50)]);
+    }
+  }
+  // Séries TVMaze (plateformes de diffusion : Netflix, HBO, Prime Video...).
+  for (let page = 0; page < TVMAZE_PAGES; page += 1) {
+    plans.push(["tvmaze", String(page), "tv", ""]);
+  }
+  // Compléments iTunes (séries et titres localisés en français).
+  for (const term of MOVIE_TERMS) {
+    for (const country of MOVIE_COUNTRIES_FR) {
+      plans.push(["itunes", term, "tv", country]);
+    }
+  }
+  for (const term of MOVIE_TERMS_EN) {
+    for (const country of MOVIE_COUNTRIES_EN) {
+      plans.push(["itunes", term, "tv", country]);
+    }
+  }
+  for (const term of MOVIE_TERMS_PLATFORM) {
+    plans.push(["itunes", term, "tv", "fr"], ["itunes", term, "tv", "us"]);
+  }
+  return plans;
+}
+
+const titleKeyOf = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+/**
+ * Exploration progressive : chaque passage reprend là où le précédent s'est
+ * arrêté (curseur en base) et fusionne ses résultats avec le catalogue déjà
+ * constitué. Aucun appel IA, uniquement des sources publiques gratuites.
+ */
+async function buildMoviesCatalog(previous: any[] = []) {
   const byId = new Map<number, any>();
   const byTitle = new Set<string>();
+  for (const item of previous) {
+    const id = Number(item?.id || 0);
+    if (!id) continue;
+    byId.set(id, item);
+    const key = titleKeyOf(String(item?.title || ""));
+    if (key) byTitle.add(key);
+  }
+
   // Titres déjà présents dans la section anime : on ne les reprend pas.
   try {
     const anime = getCache<any[]>(PRIME_CACHE_KEY, Number.MAX_SAFE_INTEGER) || (await readDbCache<any[]>(PRIME_CACHE_KEY))?.value || [];
     for (const item of anime) {
-      const key = String(item?.title || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+      const key = titleKeyOf(String(item?.title || ""));
       if (key) byTitle.add(key);
     }
   } catch { /* le dédoublonnage reste optionnel */ }
 
-  const plans: Array<[string, "movie" | "tv", string]> = [];
-  for (const term of MOVIE_TERMS) {
-    plans.push([term, "movie", "fr"], [term, "tv", "fr"]);
-  }
-  for (const term of MOVIE_TERMS_EN) {
-    plans.push([term, "movie", "us"], [term, "tv", "us"]);
-  }
+  const plans = buildMoviePlans();
+  const cursorRow = await readDbCache<{ index: number }>(MOVIE_CURSOR_KEY).catch(() => null);
+  let cursor = Number(cursorRow?.value?.index || 0);
+  if (!Number.isFinite(cursor) || cursor < 0 || cursor >= plans.length) cursor = 0;
 
+  const startedAt = Date.now();
   const chunk = 4;
-  for (let index = 0; index < plans.length; index += chunk) {
+  let index = cursor;
+  let processed = 0;
+
+  while (processed < plans.length && Date.now() - startedAt < MOVIE_BUILD_BUDGET_MS) {
+    const slice: MoviePlan[] = [];
+    for (let step = 0; step < chunk; step += 1) {
+      slice.push(plans[(index + step) % plans.length]);
+    }
     const batch = await Promise.all(
-      plans.slice(index, index + chunk).map(([term, kind, country]) => itunesSearch(term, kind, country)),
+      slice.map((plan) => {
+        if (plan[0] === "tvmaze") return tvmazePage(Number(plan[1]));
+        if (plan[0] === "cinemeta") return cinemetaCatalog(plan[2], plan[1], Number(plan[3]));
+        return itunesSearch(plan[1], plan[2], plan[3]);
+      }),
     );
     for (let slot = 0; slot < batch.length; slot += 1) {
-      const kind = plans[index + slot][1];
+      const plan = slice[slot];
       for (const raw of batch[slot]) {
-        const mapped = mapItunesItem(raw, kind);
+        const mapped = plan[0] === "tvmaze"
+          ? mapTvmazeShow(raw)
+          : plan[0] === "cinemeta"
+            ? mapCinemetaItem(raw, plan[2])
+            : mapItunesItem(raw, plan[2]);
         if (!mapped) continue;
-        const titleKey = mapped.title.toLowerCase().replace(/[^a-z0-9]+/g, "");
-        if (byTitle.has(titleKey)) continue;
-        byTitle.add(titleKey);
+        const key = titleKeyOf(mapped.title);
+        if (!key || byTitle.has(key)) continue;
+        byTitle.add(key);
         byId.set(mapped.id, mapped);
       }
     }
-    await sleep(350);
+    index = (index + chunk) % plans.length;
+    processed += chunk;
+    await sleep(200);
   }
+
+  await writeDbCache(MOVIE_CURSOR_KEY, { index }).catch(() => {});
   return Array.from(byId.values());
 }
 
 async function loadMoviesCatalog(force = false) {
   const memory = getCache<any[]>(MOVIE_CACHE_KEY, force ? 0 : MOVIE_TTL_MS);
-  if (memory) return memory;
-  if (!force) {
-    const db = await readDbCache<any[]>(MOVIE_CACHE_KEY);
-    if (db?.value?.length) {
-      setCache(MOVIE_CACHE_KEY, db.value);
-      if (Date.now() - db.updatedAt >= MOVIE_TTL_MS) {
-        buildMoviesCatalog()
-          .then(async (fresh) => {
-            if (fresh.length) {
-              setCache(MOVIE_CACHE_KEY, fresh);
-              await writeDbCache(MOVIE_CACHE_KEY, fresh);
-            }
-          })
-          .catch((error) => console.error("movies refresh failed", error));
-      }
-      return db.value;
+  if (memory && !force) return memory;
+  const db = await readDbCache<any[]>(MOVIE_CACHE_KEY).catch(() => null);
+  const previous = Array.isArray(db?.value) ? db!.value : (memory ?? []);
+  if (!force && previous.length) {
+    setCache(MOVIE_CACHE_KEY, previous);
+    if (!db || Date.now() - db.updatedAt >= MOVIE_TTL_MS) {
+      buildMoviesCatalog(previous)
+        .then(async (fresh) => {
+          if (fresh.length) {
+            setCache(MOVIE_CACHE_KEY, fresh);
+            await writeDbCache(MOVIE_CACHE_KEY, fresh);
+          }
+        })
+        .catch((error) => console.error("movies refresh failed", error));
     }
+    return previous;
   }
-  const items = await buildMoviesCatalog();
+  const items = await buildMoviesCatalog(previous);
   if (items.length) {
     setCache(MOVIE_CACHE_KEY, items);
     await writeDbCache(MOVIE_CACHE_KEY, items);
@@ -1271,7 +1467,7 @@ async function loadMoviesCatalog(force = false) {
 
 async function handleMoviesCatalog(url: URL) {
   const force = url.searchParams.get("refresh") === "1";
-  const limit = Math.min(Number(url.searchParams.get("limit") || 4000) || 4000, 6000);
+  const limit = Math.min(Number(url.searchParams.get("limit") || 8000) || 8000, 20000);
   const items = await loadMoviesCatalog(force);
   const sliced = items.slice(0, limit);
   return json({ items: sliced, count: sliced.length });
