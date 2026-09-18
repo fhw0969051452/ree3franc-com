@@ -1458,6 +1458,7 @@ body[data-hide-decors] [data-animated-bg] {
       0 6px 18px hsl(280 100% 65% / 0.35);
     animation: neon-rainbow-shift 14s ease-in-out infinite;
     will-change: background-position;
+    filter: drop-shadow(0 0 12px hsl(280 100% 65% / 0.45));
   }
 
   /* Smaller RGB variant with cool cyan/lime/amber/rose palette */
@@ -1482,6 +1483,7 @@ body[data-hide-decors] [data-animated-bg] {
       0 4px 12px hsl(180 100% 60% / 0.35);
     animation: neon-rainbow-shift 12s ease-in-out infinite;
     will-change: background-position;
+    filter: drop-shadow(0 0 10px hsl(180 100% 60% / 0.4));
   }
 
   /* Real 3D card thickness — back panel and edge highlights */
