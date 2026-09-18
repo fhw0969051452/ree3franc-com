@@ -350,6 +350,26 @@ body[data-hide-decors] [data-animated-bg] {
   -webkit-text-fill-color: currentColor;
 }
 
+/* Connexion : texte simple et séparé pour éviter les doubles glyphes du dégradé animé. */
+.login-auth-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  color: var(--nav-theme-accent-2);
+  -webkit-text-fill-color: currentColor;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--nav-theme-accent-2) 55%, transparent);
+}
+
+.login-auth-switch-action {
+  flex: none;
+  color: var(--nav-theme-accent);
+  background: transparent;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--nav-theme-accent) 55%, transparent);
+}
+
 @layer utilities {
   /* Unified RGB neon signature used as the source of truth for menu-themed
      text, icons, borders and buttons. Transparent / glass backgrounds stay light. */
