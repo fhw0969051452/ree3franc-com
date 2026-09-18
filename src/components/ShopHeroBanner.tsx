@@ -69,10 +69,9 @@ export const ShopHeroBanner = ({
       onMouseEnter={() => { paused.current = true; }}
       onMouseLeave={() => { paused.current = false; }}
     >
-      {/* Premium heading */}
-      <header className="shop-rgb-zone mb-4 sm:mb-6 text-center sm:text-left">
+      <header className="sr-only">
         <h1 className="shop-rgb-text font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold mt-2 leading-[1.05]">
-          Magasin
+          ree3franc
         </h1>
       </header>
     </section>
