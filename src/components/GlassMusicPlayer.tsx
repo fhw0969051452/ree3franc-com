@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  Play, Pause, SkipBack, SkipForward, Shuffle, Repeat,  VolumeX, AudioLines,
-  Upload, Loader2, ListMusic, Music4, ListPlus,
+  Play, Pause, SkipBack, SkipForward, Shuffle, Repeat, VolumeX, AudioLines,
+  Upload, Loader2, ListMusic, Music4, ListPlus, Search,
 } from "lucide-react";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useToast } from "@/hooks/use-toast";
@@ -37,6 +37,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
   const [repeat, setRepeat] = useState(false);
   const [volume, setVolume] = useState(0.85);
   const [muted, setMuted] = useState(false);
+  const [visualizerPaused, setVisualizerPaused] = useState(false);
   const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -99,10 +100,10 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
       const w = canvas.width;
       const h = canvas.height;
       ctx2d.clearRect(0, 0, w, h);
-      const analyser = analyserRef.current;
+       const analyser = analyserRef.current;
       const bins = analyser ? analyser.frequencyBinCount : 128;
       const data = new Uint8Array(bins);
-      if (analyser) analyser.getByteFrequencyData(data);
+       if (analyser && playing && !visualizerPaused) analyser.getByteFrequencyData(data);
       else for (let i = 0; i < bins; i++) data[i] = 0;
 
       let sum = 0;
@@ -124,7 +125,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
         const i = Math.floor(x) % n;
         return hexMix(palette[i], palette[(i + 1) % n], x - Math.floor(x));
       };
-      const phase = (performance.now() / 1000) * 0.06;
+       const phase = playing && !visualizerPaused ? (performance.now() / 1000) * 0.06 : 0;
       const grad = ctx2d.createLinearGradient(0, 0, w, 0);
       for (let s = 0; s <= 20; s++) grad.addColorStop(s / 20, rgbAt(s / 20 + phase));
 
@@ -135,8 +136,8 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
         peak = Math.max(peak, v);
       }
 
-      if (peak === 0) {
-        // Au repos : vague fluide animée aux couleurs du menu (plus de ligne de points).
+      if (peak === 0 && track && playing && !visualizerPaused) {
+        // La vague n'apparaît que pendant une lecture active.
         const t = performance.now() / 1000;
         ctx2d.strokeStyle = grad;
         ctx2d.lineCap = "round";
@@ -184,7 +185,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
     };
     draw();
     return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); };
-  }, []);
+   }, [playing, track, visualizerPaused]);
 
   useEffect(() => {
     const el = audioRef.current;
@@ -255,7 +256,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
     <section
       ref={shellRef}
       data-testid="aihub-glass-music-player"
-      className={`glass3d-panel glass3d-surface audio-shell relative w-full overflow-hidden rounded-[2.2rem] p-5 sm:p-7 ${className}`}
+      className={`glass3d-panel glass3d-surface audio-shell relative w-full overflow-hidden rounded-[2.2rem] p-5 sm:p-7 ${playing && !visualizerPaused ? "is-visualizing" : "is-visualizer-paused"} ${className}`}
     >
 
       <header className="relative flex flex-wrap items-center justify-between gap-3">
@@ -281,6 +282,15 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
 
       <div className="relative mt-5 overflow-hidden rounded-[1.6rem] border border-white/12 bg-black/20 audio-visual">
         <canvas ref={canvasRef} className="block h-32 w-full sm:h-40" />
+        <button
+          type="button"
+          onClick={() => setVisualizerPaused((value) => !value)}
+          aria-label={visualizerPaused ? "Reprendre l’animation" : "Mettre l’animation en pause"}
+          title={visualizerPaused ? "Reprendre l’animation" : "Mettre l’animation en pause"}
+          className="chrome-rgb-pill absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full"
+        >
+          {visualizerPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+        </button>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/45 to-transparent" />
         <div className="absolute inset-x-4 bottom-3 flex items-end justify-between text-[11px] font-bold text-white/85">
           <span className="chrome-rgb-text">{formatTime(current)}</span>
@@ -336,7 +346,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
             className="chrome-rgb-text w-full bg-transparent text-sm font-semibold placeholder:text-white/50 focus:outline-none"
           />
         </div>
-        <button type="button" onClick={() => { setPage(1); setQuery(search); }} className="chrome-rgb-pill rounded-full px-4 py-2 text-xs font-bold">Chercher</button>
+        <button type="button" onClick={() => { setPage(1); setQuery(search); }} aria-label="Lancer la recherche" title="Lancer la recherche" className="chrome-rgb-pill flex h-10 w-10 items-center justify-center rounded-full"><Search className="h-4 w-4" /></button>
       </div>
 
       <div className="chrome-rgb-pill is-panel relative mt-4 max-h-80 overflow-y-auto p-3">
