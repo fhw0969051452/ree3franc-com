@@ -31,7 +31,6 @@ import {
   PictureInPicture2,
   Play,
   PlayCircle,
-  Search,
   SkipBack,
   SkipForward,
   Sparkles,
@@ -1751,8 +1750,7 @@ export default function AnimeCatalog() {
             <Card className="theme-panel-surface overflow-hidden rounded-[1.9rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="catalog-filter-panel">
               <CardContent className="grid gap-4 p-4 sm:p-5 lg:grid-cols-[1.2fr_repeat(4,minmax(0,1fr))] lg:items-center">
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/44" />
-                  <Input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Trouver" className="theme-search-input h-12 rounded-2xl pl-10 text-white placeholder:text-white/40" aria-label="Trouver dans le catalogue" data-testid="catalog-search-input" />
+                  <Input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Trouver" className="theme-search-input h-12 rounded-2xl pl-4 text-white placeholder:text-white/40" aria-label="Trouver dans le catalogue" data-testid="catalog-search-input" />
                 </div>
 
                 <Select value={filterGenre} onValueChange={setFilterGenre}>

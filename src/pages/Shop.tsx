@@ -14,7 +14,7 @@ import { ALL_PRODUCTS, loadManualProducts, loadHiddenIds, saveHiddenIds } from "
 import { ShopHeroBanner } from "@/components/ShopHeroBanner";
 import { useCart } from "@/context/CartContext";
 import { useIsAdmin } from "@/hooks/use-is-admin";
-import { Search, Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
+import { Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
 import { videos as VIDEO_LIST } from "@/data/videos";
 import magasinBordGauche from "@/assets/magasin-bord-gauche.mp4.asset.json";
 import magasinBordDroit from "@/assets/magasin-bord-droit.mp4.asset.json";
@@ -266,8 +266,7 @@ const Shop = () => {
       <section className="shop-rgb-zone container mx-auto px-3 sm:px-4 lg:px-8 pt-4 sm:pt-6">
         <div className="flex flex-wrap gap-2 sm:gap-3 items-center">
           <div className="relative flex-1 min-w-[180px] sm:min-w-[220px] max-w-lg">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-            <Input className="shop-rgb-search pl-9 h-10 sm:h-11 text-sm" placeholder="Trouver…" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <Input className="shop-rgb-search pl-4 h-10 sm:h-11 text-sm" placeholder="Trouver…" value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
           <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="shop-rgb-button rounded-md border px-2 sm:px-3 h-10 sm:h-11 text-xs sm:text-sm">
             <option value="asc">Prix ↑</option>

@@ -7,7 +7,6 @@ import {
   Move,
   Palette,
   RefreshCcw,
-  Search,
   Shuffle,
   Sparkles,
   Star,
@@ -1073,7 +1072,6 @@ export const ThemeBubble = () => {
           </div>
 
           <div className="relative mb-3">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />
             <Input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -1196,7 +1194,6 @@ export const ThemeBubble = () => {
                     </div>
                   ) : (
                     <div className="flex h-40 flex-col items-center justify-center text-center opacity-60">
-                      <Search className="mb-2 h-6 w-6" />
                       <p className="text-sm font-medium">Aucun style trouvé</p>
                     </div>
                   )}

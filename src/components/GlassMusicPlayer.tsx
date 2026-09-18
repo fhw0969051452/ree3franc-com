@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Play, Pause, SkipBack, SkipForward, Shuffle, Repeat, Volume2, VolumeX,
-  Search, Upload, Loader2, ListMusic, Music4,
+  Upload, Loader2, ListMusic, Music4,
 } from "lucide-react";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useToast } from "@/hooks/use-toast";
@@ -301,7 +301,6 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
 
       <div className="relative mt-5 flex items-center gap-2">
         <div className="glass3d-btn flex flex-1 items-center gap-2 rounded-full px-4 py-2">
-          <Search className="h-4 w-4 text-white/80" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
