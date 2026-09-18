@@ -118,17 +118,22 @@ export function installSiteMirror(): void {
       if (response.ok) {
         try {
           const clone = response.clone();
-          const text = await clone.text();
-          if (text && text.length > 2) {
-            void idbSet<MirrorEntry>(key, {
-              body: text,
-              status: response.status,
-              contentType: response.headers.get("content-type") ?? "application/json",
-              savedAt: Date.now(),
-            });
+          const contentType = response.headers.get("content-type") ?? "application/json";
+          if (contentType.startsWith("image/")) {
+            // Images : copie locale (sous 1,5 Mo) pour survivre à la disparition de la source.
+            const blob = await clone.blob();
+            if (blob.size > 0 && blob.size <= MAX_IMAGE_BYTES) {
+              const dataUrl = await blobToDataUrl(blob);
+              void idbSet<MirrorEntry>(key, { body: dataUrl, status: response.status, contentType, savedAt: Date.now() });
+            }
+          } else {
+            const text = await clone.text();
+            if (text && text.length > 2) {
+              void idbSet<MirrorEntry>(key, { body: text, status: response.status, contentType, savedAt: Date.now() });
+            }
           }
         } catch {
-          /* réponse non textuelle : ignorée */
+          /* réponse non copiable : ignorée */
         }
         return response;
       }
