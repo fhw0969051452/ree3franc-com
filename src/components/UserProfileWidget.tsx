@@ -24,7 +24,7 @@ export function UserProfileWidget() {
         style={{ perspective: "600px", transformStyle: "preserve-3d" }}
       >
         <video
-          src={connexionOrbVideo}
+          src={connexionOrbVideo.url}
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           autoPlay
           loop
