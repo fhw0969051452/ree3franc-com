@@ -260,14 +260,6 @@ export default function AnimeCountdown() {
       // ignore cache read failure
     }
     try {
-      const storedFavorites = localStorage.getItem("lovanet.countdown.favorites");
-      if (storedFavorites) {
-        setFavoriteIds(JSON.parse(storedFavorites));
-      }
-    } catch {
-      // ignore
-    }
-    try {
       const e = localStorage.getItem("lovanet.cache.countdown.expanded");
       if (e) setExpanded(JSON.parse(e));
       const t = localStorage.getItem("lovanet.cache.countdown.theme");
