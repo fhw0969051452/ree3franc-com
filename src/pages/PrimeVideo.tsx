@@ -1012,7 +1012,7 @@ const PrimeVideo = () => {
             {primeLoading && <span className="text-muted-foreground">Synchronisation…</span>}
             <div className="relative min-w-[190px]">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-              <Input value={primeQuery} onChange={(event) => setPrimeQuery(event.target.value)} placeholder="Explorer…" className="h-10 rounded-full pl-9 text-sm" data-testid="prime-search-input" />
+              <Input value={primeQuery} onChange={(event) => setPrimeQuery(event.target.value)} placeholder="Trouver…" className="h-10 rounded-full pl-9 text-sm" data-testid="prime-search-input" />
             </div>
             
             <select value={primeFormat} onChange={(event) => setPrimeFormat(event.target.value)} className="bg-secondary border border-border rounded-full px-3 py-2" aria-label="Filtrer par format" data-testid="prime-format-select">

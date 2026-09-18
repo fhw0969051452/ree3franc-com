@@ -1077,7 +1077,7 @@ export const ThemeBubble = () => {
             <Input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Explorer un style..."
+              placeholder="Trouver un style..."
               className="h-10 rounded-xl border border-white/10 bg-white/5 pl-9 pr-4 text-[13px] text-white placeholder:text-white/30 focus-visible:ring-1 focus-visible:ring-white/20"
               data-testid="theme-search-input"
             />

@@ -198,7 +198,7 @@ export default function NavBarStudio() {
         <Input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Explorer un style de barre (ex. bleu électrique néon)..."
+          placeholder="Trouver un style de barre (ex. bleu électrique néon)..."
           className="h-9 rounded-xl border border-white/10 bg-white/5 pl-9 text-[12px] text-white placeholder:text-white/30"
         />
       </div>
