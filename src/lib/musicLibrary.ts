@@ -17,8 +17,13 @@ export type MusicGenre = {
 };
 
 /** Genres d'ambiance libres de droits (netlabels / Creative Commons). */
+/** Ordre d'affichage : imports récents d'abord, Celtique en dernier. */
 export const MUSIC_GENRES: MusicGenre[] = [
-  { id: "celtique", label: "Celtique", query: "celtic OR folk OR irish" },
+  { id: "rock-orchestre", label: "Rock Orchestre", query: "symphonic rock OR orchestral rock OR progressive rock OR epic rock" },
+  { id: "opera-rock", label: "Opéra Rock", query: "rock opera OR operatic OR theatrical OR classical crossover" },
+  { id: "metal-orchestre", label: "Métal Orchestre", query: "symphonic metal OR orchestral metal OR epic metal OR power metal" },
+  { id: "voix-feminine", label: "Rock Voix Féminine", query: "female fronted OR female vocals OR soprano OR female rock" },
+  { id: "voix-masculine", label: "Rock Voix Masculine", query: "male vocals OR baritone OR tenor OR male rock" },
   { id: "dubstep", label: "Dubstep", query: "dubstep OR bass OR drumandbass" },
   { id: "ambiance", label: "Ambiance", query: "ambient OR atmospheric OR drone" },
   { id: "electro", label: "Electro", query: "electronic OR techno OR house" },
@@ -28,11 +33,7 @@ export const MUSIC_GENRES: MusicGenre[] = [
   { id: "rock", label: "Rock", query: "rock OR metal OR punk" },
   { id: "classique", label: "Classique", query: "classical OR piano OR orchestral" },
   { id: "cinema", label: "Cinéma", query: "soundtrack OR cinematic OR epic" },
-  { id: "rock-orchestre", label: "Rock Orchestre", query: "symphonic rock OR orchestral rock OR progressive rock OR epic rock" },
-  { id: "opera-rock", label: "Opéra Rock", query: "rock opera OR operatic OR theatrical OR classical crossover" },
-  { id: "metal-orchestre", label: "Métal Orchestre", query: "symphonic metal OR orchestral metal OR epic metal OR power metal" },
-  { id: "voix-feminine", label: "Rock Voix Féminine", query: "female fronted OR female vocals OR soprano OR female rock" },
-  { id: "voix-masculine", label: "Rock Voix Masculine", query: "male vocals OR baritone OR tenor OR male rock" },
+  { id: "celtique", label: "Celtique", query: "celtic OR folk OR irish" },
 ];
 
 const SEARCH_ENDPOINT = "https://archive.org/advancedsearch.php";
@@ -72,8 +73,32 @@ async function expandItem(doc: ArchiveDoc, genre: string): Promise<MusicTrack[]>
   }
 }
 
-const TRACKS_PREFIX = "music:tracks:v1:";
+const TRACKS_PREFIX = "music:tracks:v2:";
 const memoryCache = new Map<string, MusicTrack[]>();
+
+/** Celtique : on écarte les 200 premières musiques de la source (affichées en dernier). */
+const CELTIQUE_ID = "celtique";
+const CELTIQUE_SKIP_TRACKS = 200;
+const CELTIQUE_SKIP_KEY = "music:celtique:skip:v1";
+type CeltiqueSkip = { page: number; drop: number };
+
+/** Détermine (une fois, en cache local) la page source où commencent les musiques après les 200 premières. */
+async function getCeltiqueSkip(): Promise<CeltiqueSkip> {
+  const cached = await idbGet<CeltiqueSkip>(CELTIQUE_SKIP_KEY);
+  if (cached && cached.page >= 1) return cached;
+  let acc = 0;
+  for (let p = 1; p <= 15; p++) {
+    const batch = await requestGenreTracks(CELTIQUE_ID, p, "");
+    if (!batch.length) break;
+    acc += batch.length;
+    if (acc >= CELTIQUE_SKIP_TRACKS) {
+      const info: CeltiqueSkip = { page: p, drop: CELTIQUE_SKIP_TRACKS - (acc - batch.length) };
+      await idbSet(CELTIQUE_SKIP_KEY, info);
+      return info;
+    }
+  }
+  return { page: 1, drop: 0 };
+}
 
 function cacheKey(genreId: string, page: number, search: string) {
   return `${TRACKS_PREFIX}${genreId}|${page}|${search.trim().toLowerCase()}`;
