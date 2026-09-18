@@ -85,14 +85,6 @@ export default function Login() {
   return (
     <div className="login-theme-exclusion min-h-screen relative bg-transparent isolate flex items-center justify-center">
       <video
-        className="fixed right-0 top-1/2 -translate-y-1/2 z-40 h-14 w-28 rounded-l-xl object-cover pointer-events-none"
-        autoPlay
-        loop
-        muted
-        playsInline
-        src={loginSideVideo2.url}
-      />
-      <video
         className="fixed inset-0 -z-10 h-full w-full object-cover pointer-events-none opacity-100"
         autoPlay
         loop
