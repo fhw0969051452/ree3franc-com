@@ -36,6 +36,21 @@ export default function Login() {
     if (error) toast.error(error.message);
   };
 
+  const handleForgotPassword = async () => {
+    if (!email) {
+      toast.error("Saisis d'abord ton adresse mail, puis reclique ici.");
+      return;
+    }
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success("Un mail vient d'être envoyé pour réinitialiser ton mot de passe.");
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isRegister) {
@@ -195,6 +210,17 @@ export default function Login() {
                   >
                     {isLoading ? "Patientez..." : isRegister ? "S'inscrire" : <LogIn className="h-5 w-5" aria-label="Entrer" />}
                   </button>
+
+                  {!isRegister && (
+                    <button
+                      type="button"
+                      data-testid="forgot-password-btn"
+                      onClick={handleForgotPassword}
+                      className="w-full text-center text-xs shop-rgb-text hover:underline"
+                    >
+                      Mot de passe oublié ?
+                    </button>
+                  )}
                 </div>
               </form>
 

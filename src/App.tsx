@@ -25,6 +25,7 @@ import HubTrainStationStandalone from "./pages/HubTrainStationStandalone";
 import Podium from "./pages/Leaderboard";
 import HubFerryStandalone from "./pages/HubFerryStandalone";
 import Profile from "./pages/Profile";
+import ResetPassword from "./pages/ResetPassword";
 import Login from "./pages/Login";
 import { ThemeBubble } from "./components/ThemeBubble";
 import { CartProvider } from "./context/CartContext";
@@ -76,6 +77,7 @@ const APP_ROUTES: Array<{ path: string; element: JSX.Element }> = [
   { path: "/hub/train-station", element: <HubTrainStationStandalone /> },
   { path: "/hub/ferry", element: <HubFerryStandalone /> },
   { path: "/login", element: <Login /> },
+  { path: "/reset-password", element: <ResetPassword /> },
 ];
 
 const REDIRECTS: Array<{ from: string; to: string }> = [
@@ -185,6 +187,7 @@ const AppShell = () => {
               <Route path="/admin/sync" element={<motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} transition={{ duration: 0.3 }} className="w-full h-full"><SyncDashboard /></motion.div>} />
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
               <Route path="/login" element={<motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} transition={{ duration: 0.3 }} className="w-full h-full"><Login /></motion.div>} />
+              <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </AnimatePresence>
