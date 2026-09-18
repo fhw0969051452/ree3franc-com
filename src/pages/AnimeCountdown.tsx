@@ -79,19 +79,7 @@ export default function AnimeCountdown() {
   const [loading, setLoading] = useState(true);
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   
-  const themes = [
-    { key: "light", label: "Clair", bg: "#f5f3ee", surface: "rgba(0,0,0,0.04)", text: "#1a1a1a", muted: "rgba(0,0,0,0.55)", border: "rgba(0,0,0,0.08)", titleColor: "#7c3aed", accentColor: "#06b6d4" },
-    { key: "cream", label: "Crème", bg: "#faf6ef", surface: "rgba(0,0,0,0.03)", text: "#2d2416", muted: "rgba(45,36,22,0.6)", border: "rgba(45,36,22,0.1)", titleColor: "#8b5cf6", accentColor: "#f59e0b" },
-    { key: "sky", label: "Ciel", bg: "#eaf4fb", surface: "rgba(0,0,0,0.03)", text: "#0c2340", muted: "rgba(12,35,64,0.6)", border: "rgba(12,35,64,0.1)", titleColor: "#06b6d4", accentColor: "#2563eb" },
-    { key: "sakura", label: "Sakura", bg: "#fdeef2", surface: "rgba(0,0,0,0.03)", text: "#4a1d2b", muted: "rgba(74,29,43,0.6)", border: "rgba(74,29,43,0.1)", titleColor: "#db2777", accentColor: "#f97316" },
-    { key: "dark", label: "Nuit", bg: "#05040b", surface: "rgba(255,255,255,0.04)", text: "#ffffff", muted: "rgba(255,255,255,0.6)", border: "rgba(255,255,255,0.1)", titleColor: "#a78bfa", accentColor: "#22d3ee" },
-  ] as const;
-  
-  const [themeIdx, setThemeIdx] = useState(0);
-  const theme = themes[themeIdx];
   const [expanded, setExpanded] = useState<Record<number, boolean>>({});
-  const [rewards, setRewards] = useState(0);
-  const [aiPresenterShown, setAiPresenterShown] = useState(false);
   const [interactedItems, setInteractedItems] = useState<Set<number>>(new Set());
   const [selectedAnime, setSelectedAnime] = useState<Media | null>(null);
   const [expandedPlayback, setExpandedPlayback] = useState<Record<number, boolean>>({});
