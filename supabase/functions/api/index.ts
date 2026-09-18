@@ -1128,6 +1128,155 @@ async function handlePrimeCatalog(url: URL) {
   return json({ items: sliced, count: sliced.length });
 }
 
+/* --------------------------- films & séries (hors anime) ------------------ */
+// Catalogue films / séries construit depuis la recherche publique iTunes
+// (gratuite, sans clé). Les bandes-annonces multilingues sont ensuite
+// résolues via YouTube (route prime/multilingual-trailers).
+const MOVIE_CACHE_KEY = "movies_catalog";
+const MOVIE_TTL_MS = 24 * 60 * 60_000;
+
+const MOVIE_TERMS = [
+  "action", "aventure", "comédie", "drame", "thriller", "science fiction", "fantastique",
+  "horreur", "policier", "guerre", "western", "romance", "famille", "animation",
+  "documentaire", "biopic", "super héros", "espionnage", "braquage", "survie",
+  "post apocalyptique", "comédie romantique", "mystère", "sport", "musical",
+  "catastrophe", "arts martiaux", "gangster", "adolescent", "noël",
+];
+
+const MOVIE_TERMS_EN = [
+  "blockbuster", "crime", "spy", "heist", "space", "zombie", "detective", "legal drama",
+  "medical drama", "historical", "adventure", "supernatural", "teen", "comedy series",
+];
+
+function isAnimeLike(genre: string, title: string, artist: string) {
+  const blob = `${genre} ${title} ${artist}`.toLowerCase();
+  return /anime|manga|japanese animation|animation japonaise|studio ghibli|shonen|toei/.test(blob);
+}
+
+function mapItunesItem(raw: any, kind: "movie" | "tv") {
+  const title = String(raw?.trackName || raw?.collectionName || "").trim();
+  if (!title) return null;
+  const genre = String(raw?.primaryGenreName || "");
+  const artist = String(raw?.artistName || "");
+  if (isAnimeLike(genre, title, artist)) return null;
+  const artwork = String(raw?.artworkUrl100 || raw?.artworkUrl60 || "");
+  const cover = artwork ? artwork.replace(/\/\d+x\d+bb\.jpg$/, "/600x600bb.jpg") : "";
+  const id = Number(raw?.trackId || raw?.collectionId || 0);
+  if (!id) return null;
+  const year = raw?.releaseDate ? Number(String(raw.releaseDate).slice(0, 4)) : null;
+  return {
+    id,
+    title,
+    cover,
+    banner: "",
+    color: "#1f6feb",
+    score: null,
+    year: Number.isFinite(year) ? year : null,
+    format: kind === "movie" ? "Film" : "Série",
+    kind,
+    episodes: raw?.trackCount ?? null,
+    genres: genre ? [genre] : [],
+    studio: artist || "",
+    description: String(raw?.longDescription || raw?.shortDescription || raw?.description || "").trim(),
+    externalUrl: raw?.trackViewUrl || raw?.collectionViewUrl || null,
+    trailerId: null,
+  };
+}
+
+async function itunesSearch(term: string, kind: "movie" | "tv", country: string) {
+  const url = new URL("https://itunes.apple.com/search");
+  url.searchParams.set("term", term);
+  url.searchParams.set("country", country);
+  url.searchParams.set("limit", "200");
+  url.searchParams.set("media", kind === "movie" ? "movie" : "tvShow");
+  url.searchParams.set("entity", kind === "movie" ? "movie" : "tvSeason");
+  try {
+    const res = await fetch(url.toString());
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data?.results) ? data.results : [];
+  } catch {
+    return [];
+  }
+}
+
+async function buildMoviesCatalog() {
+  const byId = new Map<number, any>();
+  const byTitle = new Set<string>();
+  // Titres déjà présents dans la section anime : on ne les reprend pas.
+  try {
+    const anime = getCache<any[]>(PRIME_CACHE_KEY, Number.MAX_SAFE_INTEGER) || (await readDbCache<any[]>(PRIME_CACHE_KEY))?.value || [];
+    for (const item of anime) {
+      const key = String(item?.title || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+      if (key) byTitle.add(key);
+    }
+  } catch { /* le dédoublonnage reste optionnel */ }
+
+  const plans: Array<[string, "movie" | "tv", string]> = [];
+  for (const term of MOVIE_TERMS) {
+    plans.push([term, "movie", "fr"], [term, "tv", "fr"]);
+  }
+  for (const term of MOVIE_TERMS_EN) {
+    plans.push([term, "movie", "us"], [term, "tv", "us"]);
+  }
+
+  const chunk = 4;
+  for (let index = 0; index < plans.length; index += chunk) {
+    const batch = await Promise.all(
+      plans.slice(index, index + chunk).map(([term, kind, country]) => itunesSearch(term, kind, country)),
+    );
+    for (let slot = 0; slot < batch.length; slot += 1) {
+      const kind = plans[index + slot][1];
+      for (const raw of batch[slot]) {
+        const mapped = mapItunesItem(raw, kind);
+        if (!mapped) continue;
+        const titleKey = mapped.title.toLowerCase().replace(/[^a-z0-9]+/g, "");
+        if (byTitle.has(titleKey)) continue;
+        byTitle.add(titleKey);
+        byId.set(mapped.id, mapped);
+      }
+    }
+    await sleep(350);
+  }
+  return Array.from(byId.values());
+}
+
+async function loadMoviesCatalog(force = false) {
+  const memory = getCache<any[]>(MOVIE_CACHE_KEY, force ? 0 : MOVIE_TTL_MS);
+  if (memory) return memory;
+  if (!force) {
+    const db = await readDbCache<any[]>(MOVIE_CACHE_KEY);
+    if (db?.value?.length) {
+      setCache(MOVIE_CACHE_KEY, db.value);
+      if (Date.now() - db.updatedAt >= MOVIE_TTL_MS) {
+        buildMoviesCatalog()
+          .then(async (fresh) => {
+            if (fresh.length) {
+              setCache(MOVIE_CACHE_KEY, fresh);
+              await writeDbCache(MOVIE_CACHE_KEY, fresh);
+            }
+          })
+          .catch((error) => console.error("movies refresh failed", error));
+      }
+      return db.value;
+    }
+  }
+  const items = await buildMoviesCatalog();
+  if (items.length) {
+    setCache(MOVIE_CACHE_KEY, items);
+    await writeDbCache(MOVIE_CACHE_KEY, items);
+  }
+  return items;
+}
+
+async function handleMoviesCatalog(url: URL) {
+  const force = url.searchParams.get("refresh") === "1";
+  const limit = Math.min(Number(url.searchParams.get("limit") || 4000) || 4000, 6000);
+  const items = await loadMoviesCatalog(force);
+  const sliced = items.slice(0, limit);
+  return json({ items: sliced, count: sliced.length });
+}
+
 const PREWARM_TITLES = [
   "One Piece", "Jujutsu Kaisen", "Demon Slayer", "Chainsaw Man",
   "Solo Leveling", "Attack on Titan", "My Hero Academia", "Spy x Family",
@@ -1186,6 +1335,7 @@ Deno.serve(async (req) => {
       return await handleMultilingualTrailers(url);
     }
     if (route === "prime/catalog") return await handlePrimeCatalog(url);
+    if (route === "movies/catalog") return await handleMoviesCatalog(url);
     if (route === "news/home") return await handleNewsHome();
     if (route === "news/archive-images" && req.method === "POST") return await handleArchiveImages(req);
     if (route === "news/image-proxy") return await handleImageProxy(url);
