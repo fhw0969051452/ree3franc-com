@@ -82,7 +82,8 @@ function dataUrlToBytes(dataUrl: string): Uint8Array | null {
 
 function replay(entry: MirrorEntry): Response {
   const isImage = entry.contentType.startsWith("image/") && entry.body.startsWith("data:");
-  const payload = isImage ? (dataUrlToBytes(entry.body) ?? entry.body) : entry.body;
+  const bytes = isImage ? dataUrlToBytes(entry.body) : null;
+  const payload: BodyInit = bytes ? (bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer) : entry.body;
   return new Response(payload, {
     status: 200,
     statusText: "OK (sauvegarde locale)",
