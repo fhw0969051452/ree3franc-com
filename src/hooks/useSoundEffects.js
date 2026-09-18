@@ -222,15 +222,15 @@ export function useSoundEffects() {
         };
         audio.onerror = () => {
           console.log('Train announcement MP3 unavailable');
-          playSpeechFallback(announcement.text);
+          playSpeechFallback(announcement);
         };
         audio.play().catch(() => {
           console.log('Train announcement autoplay blocked until user interaction');
-          playSpeechFallback(announcement.text);
+          playSpeechFallback(announcement);
         });
       } catch (e) {
         console.log('Train announcement audio not available');
-        playSpeechFallback(announcement.text);
+        playSpeechFallback(announcement);
       }
     }, 1200);
 
