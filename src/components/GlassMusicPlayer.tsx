@@ -339,7 +339,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
         <button type="button" onClick={() => { setPage(1); setQuery(search); }} className="chrome-rgb-pill rounded-full px-4 py-2 text-xs font-bold">Chercher</button>
       </div>
 
-      <div className="chrome-rgb-pill relative mt-4 max-h-80 overflow-y-auto p-3" style={{ borderRadius: "1.4rem" }}>
+      <div className="chrome-rgb-pill is-panel relative mt-4 max-h-80 overflow-y-auto p-3">
         <div className="chrome-rgb-text mb-2 flex items-center gap-2 px-2 text-[11px] font-bold uppercase tracking-wide">
           <ListMusic className="h-4 w-4" /> Playlist ambiance
         </div>
@@ -366,7 +366,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
             disabled={loading}
             aria-label="Charger plus de titres"
             title="Charger plus de titres"
-            className="glass3d-btn rounded-full p-2.5 text-white"
+            className="chrome-rgb-pill rounded-full p-2.5"
           >
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ListPlus className="h-4 w-4" />}
           </button>
