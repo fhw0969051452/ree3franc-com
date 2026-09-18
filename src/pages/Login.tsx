@@ -7,6 +7,8 @@ import { useAuth } from "../contexts/AuthContext";
 import { toast } from "sonner";
 import { useGoogleLogin } from "@react-oauth/google";
 import loginBackgroundVideo from "@/assets/connexion-background.mp4.asset.json";
+import loginSideVideo1 from "@/assets/login-side-1.mp4.asset.json";
+import loginSideVideo2 from "@/assets/login-side-2.mp4.asset.json";
 
 const API = (import.meta.env.VITE_BACKEND_URL ?? "") + "/api";
 
