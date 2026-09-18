@@ -60,6 +60,7 @@ export const CinemaMoviesSection = () => {
   const [format, setFormat] = useState<"all" | "movie" | "tv">("all");
   const [genre, setGenre] = useState<string>("all");
   const [studio, setStudio] = useState<string>("all");
+  const [platform, setPlatform] = useState<string>("all");
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
   const [multiTrailers, setMultiTrailers] = useState<Record<string, any[]>>({});
