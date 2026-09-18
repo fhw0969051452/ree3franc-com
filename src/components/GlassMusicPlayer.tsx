@@ -306,7 +306,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter") { setPage(1); setQuery(search); } }}
-            placeholder="Explorer un titre, un artiste, une ambiance…"
+            placeholder="Trouver un titre, un artiste, une ambiance…"
             className="w-full bg-transparent text-sm font-semibold text-white placeholder:text-white/50 focus:outline-none"
           />
         </div>
