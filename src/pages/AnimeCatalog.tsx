@@ -35,7 +35,7 @@ import {
   SkipForward,
   Sparkles,
   Star,
-  Volume2,
+  
   VolumeX,
   Maximize,
   Move,
@@ -1604,7 +1604,7 @@ export default function AnimeCatalog() {
                             <SkipForward className="h-4 w-4" /> Suivant
                           </Button>
                           <Button type="button" variant="glass" className="min-h-[48px] rounded-2xl text-white" onClick={toggleMute} disabled={!activePlayer || !hasTrailer(activePlayer) || playerMode === "hidden"} data-testid="catalog-player-mute-button">
-                            {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                            {isMuted ? <VolumeX className="h-4 w-4" /> : <AudioLines className="h-4 w-4" />}
                             {isMuted ? "Activer" : "Couper"}
                           </Button>
                           

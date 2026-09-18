@@ -4,7 +4,7 @@ import { ProductArtwork } from "@/components/ProductArtwork";
 import type { ShopProduct } from "@/data/shopProducts";
 import { BANNER_VIDEO_SLIDES } from "@/data/shopBanners";
 import { getUploadedBanners } from "@/lib/bannerStore";
-import { ShoppingCart, Play, Volume2, VolumeX } from "lucide-react";
+import { ShoppingCart, Play, AudioLines, VolumeX } from "lucide-react";
 
 type VideoSlideData = { src: string; poster?: string; title: string; subtitle: string; badge?: string };
 

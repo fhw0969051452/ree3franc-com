@@ -1,7 +1,8 @@
 // HubAudioControls - Universal Audio Control Component for all Hubs
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiVolume2, FiVolumeX, FiMusic, FiRadio, FiMic } from 'react-icons/fi';
+import { FiVolumeX, FiMusic, FiRadio, FiMic } from 'react-icons/fi';
+import { AudioLines } from 'lucide-react';
 
 const HubAudioControls = ({ 
   hubType = 'default', // 'train', 'ferry', 'urban', 'cinema'
@@ -210,7 +211,7 @@ const HubAudioControls = ({
               : 'bg-black/50 border-white/20 text-white/80 hover:bg-black/92'
           }`}
         >
-          {isMuted ? <FiVolumeX size={18} /> : <FiVolume2 size={18} />}
+          {isMuted ? <FiVolumeX size={18} /> : <AudioLines className="h-[18px] w-[18px]" />}
         </motion.button>
 
         {/* Expand Button */}

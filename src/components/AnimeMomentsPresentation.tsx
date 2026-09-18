@@ -15,7 +15,7 @@ import {
   Twitter,
   Facebook,
   ArrowRight,
-  Volume2,
+  
   VolumeX,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -465,7 +465,7 @@ export const AnimeMomentsPresentation = () => {
             className="absolute top-4 right-4 sm:top-6 sm:right-6 z-30 w-10 h-10 rounded-full bg-white/[0.08] hover:bg-white/[0.14] backdrop-blur border border-white/15 flex items-center justify-center text-white transition-colors"
             aria-label={muted ? "Activer le son" : "Couper le son"}
           >
-            {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+            {muted ? <VolumeX className="w-4 h-4" /> : <AudioLines className="w-4 h-4" />}
           </button>
 
         </div>
