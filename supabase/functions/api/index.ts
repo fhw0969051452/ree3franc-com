@@ -219,6 +219,7 @@ async function gtxTranslate(text: string, target: string): Promise<string> {
 }
 
 async function myMemoryTranslate(text: string, target: string, source: string): Promise<string> {
+  if (!source || source === "auto" || source === target) throw new Error("mm-source");
   const url =
     `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 480))}` +
     `&langpair=${encodeURIComponent(source)}|${encodeURIComponent(target)}`;
@@ -226,9 +227,12 @@ async function myMemoryTranslate(text: string, target: string, source: string): 
   if (!res.ok) throw new Error(`mm-${res.status}`);
   const data = await res.json();
   const out = String(data?.responseData?.translatedText || "");
-  if (!out || /MYMEMORY WARNING|INVALID/i.test(out)) throw new Error("mm-empty");
+  const match = Number(data?.responseData?.match || 0);
+  if (!out || /MYMEMORY WARNING|INVALID|SELECT TWO DISTINCT|QUERY LENGTH|QUOTA/i.test(out)) throw new Error("mm-empty");
+  if (match && match < 0.5) throw new Error("mm-low-match");
   return out;
 }
+
 
 const LIBRE_ENDPOINTS = [
   "https://translate.disroot.org/translate",
