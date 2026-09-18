@@ -2,7 +2,7 @@ import { useEffect, useState, useMemo, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
-import { Palette, ChevronDown, Sparkles, Award, Zap, Heart, Play, Loader2, X, Languages, Move, VolumeX, AudioLines } from "lucide-react";
+import { ChevronDown, Zap, Heart, Play, Loader2, X, Languages, Move, VolumeX, AudioLines } from "lucide-react";
 import { motion } from "framer-motion";
 import NeonFooterBar from "@/components/NeonFooterBar";
 import YoutubeBrandCover from "@/components/YoutubeBrandCover";
