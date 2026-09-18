@@ -1,10 +1,20 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { Volume2, VolumeX } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import podiumVideo from "@/assets/podium-video.mp4.asset.json";
 
 export default function Podium() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(false);
+
+  const toggleSound = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = !el.muted;
+    setMuted(el.muted);
+    if (!el.muted) el.play().catch(() => {});
+  };
 
   // Lecture automatique avec le son. Si le navigateur bloque le son au
   // démarrage (politique autoplay), la vidéo démarre en muet puis le son
