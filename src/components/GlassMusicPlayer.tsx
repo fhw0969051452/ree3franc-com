@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Play, Pause, SkipBack, SkipForward, Shuffle, Repeat, VolumeX, AudioLines,
-  Upload, Loader2, ListMusic, Music4, ListPlus, Search,
+  Loader2, ListMusic, AudioLines, Disc3, ListPlus, Search,
 } from "lucide-react";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useToast } from "@/hooks/use-toast";
@@ -262,12 +262,16 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
       <header className="relative flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="audio-orb inline-flex h-12 w-12 items-center justify-center rounded-2xl">
-            <Music4 className="h-6 w-6 text-white" />
+            <AudioLines className="h-6 w-6 text-white" />
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <label className="glass3d-btn inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-white">
-            <Upload className="h-4 w-4" /> Ajouter mes musiques
+          <label
+            className="glass3d-btn inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-white"
+            aria-label="Ajouter mes musiques"
+            title="Ajouter mes musiques"
+          >
+            <Disc3 className="h-5 w-5" />
             <input type="file" accept="audio/*" multiple hidden onChange={(e) => onVisitorFiles(e.target.files)} />
           </label>
           {isAdmin && (
