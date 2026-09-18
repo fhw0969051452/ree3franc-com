@@ -5989,6 +5989,59 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   filter: drop-shadow(0 0 5px color-mix(in srgb, var(--nav-theme-accent-2) 65%, transparent));
 }
 
+/* Pastille chromée RGB globale — même rendu que les pastilles plateformes. */
+.chrome-rgb-pill {
+  border: 1px solid var(--cinema-chrome-border) !important;
+  border-radius: 999px !important;
+  background: var(--cinema-chrome) !important;
+  box-shadow: var(--cinema-chrome-shadow) !important;
+  color: hsl(0 0% 100% / 0.96) !important;
+  font-family: var(--font-display) !important;
+  -webkit-text-fill-color: currentColor !important;
+  animation: neon-rgb-cycle 6s ease-in-out infinite;
+  backdrop-filter: blur(12px) saturate(0.35);
+  -webkit-backdrop-filter: blur(12px) saturate(0.35);
+}
+.chrome-rgb-pill:is(:hover, :focus-visible, .is-active) {
+  border-color: hsl(0 0% 100% / 0.84) !important;
+  background: linear-gradient(180deg, hsl(0 0% 100% / 0.78), hsl(0 0% 100% / 0.24) 45%, hsl(0 0% 4% / 0.34)) !important;
+  box-shadow: 0 8px 20px hsl(0 0% 0% / 0.4), inset 0 2px 3px hsl(0 0% 100% / 0.82), 0 0 14px hsl(var(--nav-theme-accent) / 0.2) !important;
+}
+.chrome-rgb-pill svg {
+  color: var(--nav-theme-accent-2) !important;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--nav-theme-accent-2) 65%, transparent));
+}
+.chrome-rgb-text {
+  color: hsl(0 0% 100% / 0.96) !important;
+  font-family: var(--font-display) !important;
+  -webkit-text-fill-color: currentColor !important;
+  animation: neon-rgb-cycle 6s ease-in-out infinite;
+}
+
+/* Bouton son global — même rendu que celui de la page Moments (verre 3D rond). */
+.sound-orb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06) 55%, rgba(0, 0, 0, 0.18)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.35),
+    0 6px 14px -6px rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.sound-orb-btn:hover {
+  transform: translateY(-1px) scale(1.05);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1) 55%, rgba(0, 0, 0, 0.16)) !important;
+}
+.sound-orb-btn:active { transform: translateY(1px) scale(0.98); }
+.sound-orb-btn svg { color: #fff; }
+
 /* ===== Portail : effets panorama / flexion 3D aleatoires du bloc video ===== */
 .portal-hero-fx {
   perspective: 1400px;
