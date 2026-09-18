@@ -529,7 +529,7 @@ export default function AnimeCountdown() {
       </section>
 
       <section className="relative px-4 md:px-10 pt-6">
-        <div className="mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_28px_90px_-42px_rgba(34,211,238,0.5)] aspect-video">
+        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_28px_90px_-42px_rgba(34,211,238,0.5)] aspect-video">
           <video
             src={countdownVideo.url}
             className="absolute inset-0 h-full w-full object-cover"
