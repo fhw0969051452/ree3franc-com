@@ -1401,7 +1401,7 @@ async function loadMoviesCatalog(force = false) {
 
 async function handleMoviesCatalog(url: URL) {
   const force = url.searchParams.get("refresh") === "1";
-  const limit = Math.min(Number(url.searchParams.get("limit") || 4000) || 4000, 6000);
+  const limit = Math.min(Number(url.searchParams.get("limit") || 8000) || 8000, 20000);
   const items = await loadMoviesCatalog(force);
   const sliced = items.slice(0, limit);
   return json({ items: sliced, count: sliced.length });
