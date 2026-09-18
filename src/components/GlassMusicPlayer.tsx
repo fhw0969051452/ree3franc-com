@@ -136,7 +136,11 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
         peak = Math.max(peak, v);
       }
 
-      if (peak === 0 && track && playing && !visualizerPaused) {
+      const idle = peak === 0 && !(playing && !visualizerPaused);
+      if (idle) {
+        // Aucune lecture : canvas vide, pas de pointillés ni d'animation.
+        ctx2d.shadowBlur = 0;
+      } else if (peak === 0 && track && playing && !visualizerPaused) {
         // La vague n'apparaît que pendant une lecture active.
         const t = performance.now() / 1000;
         ctx2d.strokeStyle = grad;
@@ -259,12 +263,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
       className={`glass3d-panel glass3d-surface audio-shell relative w-full overflow-hidden rounded-[2.2rem] p-5 sm:p-7 ${playing && !visualizerPaused ? "is-visualizing" : "is-visualizer-paused"} ${className}`}
     >
 
-      <header className="relative flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="audio-orb inline-flex h-12 w-12 items-center justify-center rounded-2xl">
-            <AudioLines className="h-6 w-6 text-white" />
-          </span>
-        </div>
+      <header className="relative flex items-center justify-end gap-3">
         <div className="flex items-center gap-2">
           <label
             className="glass3d-btn inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-white"
