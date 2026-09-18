@@ -6,7 +6,7 @@ import { Suspense, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Lightformer, Environment, OrbitControls } from "@react-three/drei";
 import { AnimatePresence, motion } from "framer-motion";
-import { Anchor, Boxes, CheckCircle2, Compass, LockKeyhole, PlayCircle, Shield, Waves } from "lucide-react";
+import { Boxes, CheckCircle2, Compass, LockKeyhole, PlayCircle, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StudioPersonaScene, type StudioPersona } from "@/components/bots/BotModels";
 import { PageShell } from "@/components/PageShell";
@@ -33,14 +33,8 @@ export const AiHub = () => {
   return (
     <PageShell className="ai-hub-page page-nav-glass">
       <section className="ai-studio-shell" data-testid="studio-ia-gallery">
-        <div className="ai-studio-intro">
-          <span className="ai-studio-kicker"><Waves className="h-4 w-4" /> TERMINAL MARITIME INTELLIGENT</span>
-          <h1>Studio IA ree3franc</h1>
-          <p>Trois présences interactives pilotent la découverte, la création et les accès du terminal.</p>
-        </div>
-
         <div className="ai-studio-portals" role="tablist" aria-label="Personnages du Studio IA">
-          {PERSONAS.map((persona, index) => {
+          {PERSONAS.map((persona) => {
             const Icon = persona.icon;
             const selected = activeTab === persona.id;
             return (
@@ -53,9 +47,7 @@ export const AiHub = () => {
                 className={`ai-studio-portal ${selected ? "is-active" : ""}`}
                 data-testid={`studio-persona-${persona.id}`}
               >
-                <span className="ai-studio-portal-index">0{index + 1}</span>
                 <span className="ai-studio-portal-icon"><Icon /></span>
-                <span><strong>{persona.name}</strong><small>{persona.role}</small></span>
               </button>
             );
           })}
@@ -88,20 +80,14 @@ export const AiHub = () => {
               </Suspense>
               <OrbitControls enablePan={false} enableZoom minDistance={7.5} maxDistance={11} minPolarAngle={Math.PI / 2.8} maxPolarAngle={Math.PI / 1.75} minAzimuthAngle={-0.62} maxAzimuthAngle={0.62} />
             </Canvas>
-            <div className="ai-studio-live"><span /> SCÈNE INTERACTIVE</div>
-            <div className="ai-studio-hint">Glisse pour observer · molette pour approcher</div>
           </div>
 
-          <AnimatePresence mode="wait">
+          {active.id !== "scout" && <AnimatePresence mode="wait">
             <motion.aside key={active.id} className="ai-studio-console" initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -18 }} transition={{ duration: 0.24 }}>
-              <span className="ai-studio-console-role">{active.role}</span>
-              <h2>{active.name}</h2>
-              <p>{active.summary}</p>
-              {active.id === "scout" && <ScoutPanel />}
               {active.id === "architect" && <PlaylistFeature />}
               {active.id === "sentinel" && <SentinelPanel />}
             </motion.aside>
-          </AnimatePresence>
+          </AnimatePresence>}
         </div>
 
         <div className="ai-studio-audio"><GlassMusicPlayer className="w-full" /></div>
@@ -109,16 +95,6 @@ export const AiHub = () => {
     </PageShell>
   );
 };
-
-function ScoutPanel() {
-  return (
-    <div className="ai-studio-data-grid">
-      <div><Anchor /><span>Quai actif</span><strong>Menthe 03</strong></div>
-      <div><Waves /><span>Flux détectés</span><strong>12 passages</strong></div>
-      <div className="ai-studio-wide"><Compass /><span>Cap recommandé</span><strong>Moments Anime</strong></div>
-    </div>
-  );
-}
 
 function PlaylistFeature() {
   const [playlist, setPlaylist] = useState<string[]>([]);

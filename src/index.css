@@ -211,6 +211,22 @@ body[data-hide-decors] [data-animated-bg] {
   will-change: background-position;
 }
 
+.audio-range {
+  accent-color: var(--nav-theme-accent-2);
+}
+
+.audio-range::-webkit-slider-runnable-track {
+  height: 0.3rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--nav-theme-accent), var(--nav-theme-accent-2));
+}
+
+.audio-range::-webkit-slider-thumb {
+  margin-top: -0.35rem;
+  border: 1px solid hsl(var(--foreground) / 0.7);
+  box-shadow: 0 0 12px hsl(var(--nav-theme-accent) / 0.55);
+}
+
 
 .audio-controls {
   position: relative;
