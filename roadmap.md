@@ -17,3 +17,7 @@
 - [x] Remplacer le bouton de position du menu par une icône à chevron ouvrant un choix haut / gauche / droite.
 - [x] Corriger le rail gauche vide (défilement horizontal hérité) et vérifier les trois positions.
 - [x] Vérifier que les archives ne dépendent plus des images externes quand elles sont téléchargeables.
+- [ ] Ajouter la navigation complète à la page Connexion.
+- [ ] Corriger la boucle des vidéos de fond : écran neutre pendant 20 s, puis reprise depuis le début sans image figée.
+- [ ] Renommer et reconstruire les trois personnages du Studio IA avec des scènes 3D animées et interactives inspirées des hubs.
+- [ ] Vérifier Connexion, la boucle vidéo et le Studio IA dans le navigateur.
