@@ -114,8 +114,21 @@ export async function getStoredGenreTracks(genreId: string, page = 1, search = "
   return stored;
 }
 
-async function requestGenreTracks(genreId: string, page: number, search: string): Promise<MusicTrack[]> {
+async function requestGenreTracks(
+  genreId: string,
+  page: number,
+  search: string,
+  rawCeltique = false,
+): Promise<MusicTrack[]> {
   const genre = MUSIC_GENRES.find((g) => g.id === genreId) || MUSIC_GENRES[0];
+  const shouldSkipCeltique = genreId === CELTIQUE_ID && !search.trim() && !rawCeltique;
+  let sourcePage = page;
+  let drop = 0;
+  if (shouldSkipCeltique) {
+    const skip = await getCeltiqueSkip();
+    sourcePage = skip.page + page - 1;
+    drop = page === 1 ? skip.drop : 0;
+  }
   const terms = search.trim()
     ? `mediatype:(audio) AND collection:(netlabels) AND (${search.trim().replace(/[():]/g, " ")})`
     : `mediatype:(audio) AND collection:(netlabels) AND subject:(${genre.query})`;
@@ -125,7 +138,7 @@ async function requestGenreTracks(genreId: string, page: number, search: string)
   params.append("fl[]", "title");
   params.append("fl[]", "creator");
   params.set("rows", String(ITEMS_PER_PAGE));
-  params.set("page", String(page));
+  params.set("page", String(sourcePage));
   params.set("output", "json");
   const res = await fetch(`${SEARCH_ENDPOINT}?${params.toString()}`);
   if (!res.ok) return [];
@@ -133,11 +146,12 @@ async function requestGenreTracks(genreId: string, page: number, search: string)
   const docs: ArchiveDoc[] = json?.response?.docs || [];
   const groups = await Promise.all(docs.map((d) => expandItem(d, genre.id)));
   const seen = new Set<string>();
-  return groups.flat().filter((t) => {
+  const tracks = groups.flat().filter((t) => {
     if (seen.has(t.id)) return false;
     seen.add(t.id);
     return true;
   });
+  return drop ? tracks.slice(drop) : tracks;
 }
 
 /**
