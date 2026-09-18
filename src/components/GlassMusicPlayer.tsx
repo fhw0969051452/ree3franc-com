@@ -290,10 +290,14 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
     });
   };
 
+  const suppressClickRef = useRef(false);
   const onGrabEnd = () => {
     const d = dragRef.current;
     dragRef.current = null;
-    if (d && !d.moved) setFloating(false); // simple clic : on range le lecteur
+    if (d && !d.moved) {
+      suppressClickRef.current = true; // simple clic : on range le lecteur sans le rattacher
+      setFloating(false);
+    }
   };
 
   return (
@@ -312,7 +316,10 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
             onPointerMove={onGrabMove}
             onPointerUp={onGrabEnd}
             onPointerCancel={onGrabEnd}
-            onClick={() => { if (!floating) detachPlayer(); }}
+            onClick={() => {
+              if (suppressClickRef.current) { suppressClickRef.current = false; return; }
+              if (!floating) detachPlayer();
+            }}
             aria-label={floating ? "Déplacer le lecteur (glisser) — cliquer pour le ranger" : "Détacher et déplacer le lecteur"}
             title={floating ? "Glisser pour déplacer — cliquer pour ranger" : "Déplacer le lecteur"}
             className={`chrome-rgb-pill flex h-10 w-10 cursor-grab touch-none items-center justify-center rounded-full active:cursor-grabbing ${floating ? "is-active" : ""}`}
