@@ -136,9 +136,9 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
         peak = Math.max(peak, v);
       }
 
-       if (peak === 0 && track) {
-         // La vague reste immobile tant qu'aucune musique n'est effectivement en lecture.
-         const t = playing && !visualizerPaused ? performance.now() / 1000 : 0;
+      if (peak === 0 && track && playing && !visualizerPaused) {
+        // La vague n'apparaît que pendant une lecture active.
+        const t = performance.now() / 1000;
         ctx2d.strokeStyle = grad;
         ctx2d.lineCap = "round";
         ctx2d.shadowColor = "rgba(0,255,157,0.55)";
@@ -256,7 +256,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
     <section
       ref={shellRef}
       data-testid="aihub-glass-music-player"
-      className={`glass3d-panel glass3d-surface audio-shell relative w-full overflow-hidden rounded-[2.2rem] p-5 sm:p-7 ${className}`}
+      className={`glass3d-panel glass3d-surface audio-shell relative w-full overflow-hidden rounded-[2.2rem] p-5 sm:p-7 ${playing && !visualizerPaused ? "is-visualizing" : "is-visualizer-paused"} ${className}`}
     >
 
       <header className="relative flex flex-wrap items-center justify-between gap-3">

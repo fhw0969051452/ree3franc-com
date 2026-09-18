@@ -284,7 +284,11 @@ body[data-hide-decors] [data-animated-bg] {
 
 .audio-range {
   width: 100%;
-  accent-color: #00ff9d;
+  accent-color: var(--nav-theme-accent-2);
+}
+
+.audio-shell:not(.is-visualizing) {
+  animation-play-state: paused !important;
 }
 
 @keyframes audio-shell-pulse {
