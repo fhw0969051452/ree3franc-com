@@ -150,16 +150,28 @@ export const CinemaMoviesSection = () => {
       .slice(0, 16);
   }, [items]);
 
+  const platforms = useMemo(() => {
+    const counter = new Map<string, number>();
+    for (const item of items) {
+      const value = (item.platform || "").trim();
+      if (value) counter.set(value, (counter.get(value) || 0) + 1);
+    }
+    return Array.from(counter.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 24);
+  }, [items]);
+
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return items.filter((item) => {
       if (format !== "all" && item.kind !== format) return false;
       if (genre !== "all" && !(item.genres || []).includes(genre)) return false;
       if (studio !== "all" && (item.studio || "") !== studio) return false;
-      if (needle && !`${item.title} ${item.studio || ""}`.toLowerCase().includes(needle)) return false;
+      if (platform !== "all" && (item.platform || "") !== platform) return false;
+      if (needle && !`${item.title} ${item.studio || ""} ${item.platform || ""}`.toLowerCase().includes(needle)) return false;
       return true;
     });
-  }, [items, query, format, genre, studio]);
+  }, [items, query, format, genre, studio, platform]);
 
   const selected = useMemo(() => items.find((item) => item.id === selectedId) || null, [items, selectedId]);
 
