@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Mail, Lock, ShieldCheck, LogIn } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { Navbar } from "@/components/Navbar";
 import loginBackgroundVideo from "@/assets/connexion-background.mp4.asset.json";
 import loginSideVideo1 from "@/assets/login-side-1.mp4.asset.json";
 
@@ -94,7 +95,8 @@ export default function Login() {
   };
 
   return (
-    <div className="login-theme-exclusion min-h-screen relative bg-transparent isolate flex items-center justify-center">
+    <div className="login-theme-exclusion min-h-screen relative bg-transparent flex items-center justify-center">
+      <Navbar />
       <video
         className="fixed inset-0 -z-10 h-full w-full object-cover pointer-events-none opacity-100"
         autoPlay
@@ -108,7 +110,7 @@ export default function Login() {
         initial={{ opacity: 0, y: -8, scale: 0.99 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.36 }}
-        className={`fixed inset-0 z-50 flex items-center justify-center p-4 transform-gpu ${compact ? 'items-start justify-end pt-24 pr-6' : ''}`}
+        className={`fixed inset-0 z-30 flex items-center justify-center p-4 transform-gpu ${compact ? 'items-start justify-end pt-24 pr-6' : ''}`}
       >
         <motion.div
           whileHover={{ translateY: -4 }}
