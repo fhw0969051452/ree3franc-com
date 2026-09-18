@@ -16,7 +16,9 @@ export const PremiumBorders = () => {
   const pathname = location?.pathname;
   const [backgroundVideoId, setBackgroundVideoIdState] = useState(() => getStoredBackgroundVideoId(pathname));
   const [playing, setPlaying] = useState(() => isBackgroundVideoPlaying(pathname));
+  const [resting, setResting] = useState(false);
   const backgroundVideoUrl = getBackgroundVideoById(backgroundVideoId).url;
+
 
   useEffect(() => {
     const sync = () => {
