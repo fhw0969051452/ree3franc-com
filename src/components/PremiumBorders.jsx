@@ -16,7 +16,9 @@ export const PremiumBorders = () => {
   const pathname = location?.pathname;
   const [backgroundVideoId, setBackgroundVideoIdState] = useState(() => getStoredBackgroundVideoId(pathname));
   const [playing, setPlaying] = useState(() => isBackgroundVideoPlaying(pathname));
+  const [resting, setResting] = useState(false);
   const backgroundVideoUrl = getBackgroundVideoById(backgroundVideoId).url;
+
 
   useEffect(() => {
     const sync = () => {
@@ -56,15 +58,18 @@ export const PremiumBorders = () => {
     };
   }, [playing, backgroundVideoUrl, pathname]);
 
-  // Attendre 20 secondes après la fin de la vidéo avant de la relancer
+  // Attendre 20 secondes après la fin de la vidéo avant de la relancer,
+  // sans laisser la dernière image figée à l'écran pendant l'attente.
   useEffect(() => {
     const video = backgroundVideoRef.current;
     if (!video) return;
     let delayTimer = null;
     const handleEnded = () => {
+      setResting(true);
       delayTimer = window.setTimeout(() => {
-        if (!isBackgroundVideoPlaying(pathname)) return;
         video.currentTime = 0;
+        setResting(false);
+        if (!isBackgroundVideoPlaying(pathname)) return;
         video.play().catch(() => {});
       }, BACKGROUND_VIDEO_LOOP_DELAY_MS);
     };
@@ -72,6 +77,7 @@ export const PremiumBorders = () => {
     return () => {
       video.removeEventListener('ended', handleEnded);
       if (delayTimer !== null) window.clearTimeout(delayTimer);
+      setResting(false);
     };
   }, [backgroundVideoUrl, pathname]);
 
@@ -81,14 +87,17 @@ export const PremiumBorders = () => {
         ref={backgroundVideoRef}
         key={backgroundVideoUrl}
         src={backgroundVideoUrl}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+        style={{ opacity: resting ? 0 : 1 }}
         autoPlay={playing}
         muted
         playsInline
         preload="auto"
         data-bg-video
+        data-bg-resting={resting ? 'true' : 'false'}
         aria-hidden="true"
       />
     </div>
   );
 };
+
