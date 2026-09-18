@@ -16,6 +16,7 @@ const TONE_FETCH: Record<MusicTone, string[]> = {
   doux: ["ambiance", "lofi", "classique"],
   fort: ["rock-orchestre", "opera-rock", "metal-orchestre", "voix-feminine", "voix-masculine", "rock"],
 };
+import { prefetchMedia, resolveMediaUrl } from "@/lib/offlineMedia";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useToast } from "@/hooks/use-toast";
 import {
