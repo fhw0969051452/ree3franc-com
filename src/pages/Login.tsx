@@ -103,16 +103,6 @@ export default function Login() {
         className={`w-full max-w-md relative ${compact ? 'w-48 max-w-none' : 'max-w-sm'} glass-panel ${compact ? 'py-2 px-3' : 'px-6 py-10'} rounded-2xl shadow-[0_20px_60px_-30px_rgba(0,0,0,0.6)]`}
           style={{ perspective: 1200 }}
         >
-          {!compact && (
-            <video
-              className="absolute top-1/2 -translate-y-1/2 -left-36 h-16 w-32 rounded-xl object-cover pointer-events-none"
-              autoPlay
-              loop
-              muted
-              playsInline
-              src={loginSideVideo1.url}
-            />
-          )}
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 shrink-0">
               <button title="Aide" onClick={() => alert('Besoin d\'aide pour vous connecter ? Contactez support@ree3franc.com')} className="inline-flex items-center justify-center h-8 w-8 rounded-md bg-black/10 hover:bg-black/20 text-white/90" aria-label="Aide connexion">
@@ -126,6 +116,16 @@ export default function Login() {
               <div className="text-sm font-semibold shop-rgb-text truncate">{compact ? 'ree3franc' : (isRegister ? "Créer un compte" : "Se connecter")}</div>
               {!compact && <div className="text-xs shop-rgb-text opacity-80">Accède à ton compte sans quitter la page</div>}
             </div>
+            {!compact && (
+              <video
+                className="ml-auto h-16 w-32 rounded-xl object-cover pointer-events-none shrink-0"
+                autoPlay
+                loop
+                muted
+                playsInline
+                src={loginSideVideo1.url}
+              />
+            )}
           </div>
 
           {!compact && (
