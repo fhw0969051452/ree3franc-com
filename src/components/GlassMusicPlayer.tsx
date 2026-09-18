@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Play, Pause, SkipBack, SkipForward, Shuffle, Repeat, VolumeX, AudioLines,
-  Loader2, ListMusic, Disc3, ListPlus, Search, Upload,
+  Loader2, ListMusic, Disc3, ListPlus, Search, Upload, Move,
 } from "lucide-react";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useToast } from "@/hooks/use-toast";
@@ -256,15 +256,76 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
 
   const progress = duration ? (current / duration) * 100 : 0;
 
+  // Lecteur détachable : glisser le bouton de préhension pour le déplacer,
+  // clic simple pour le ranger dans la page.
+  const [floating, setFloating] = useState(false);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const dragRef = useRef<{ startX: number; startY: number; origX: number; origY: number; moved: boolean } | null>(null);
+
+  const detachPlayer = useCallback(() => {
+    const width = 400;
+    const x = Math.max(12, Math.min((window.innerWidth - width) / 2, window.innerWidth - width - 12));
+    const y = Math.max(12, window.innerHeight * 0.18);
+    setPos({ x, y });
+    setFloating(true);
+  }, []);
+
+  const onGrabStart = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (!floating) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    dragRef.current = { startX: e.clientX, startY: e.clientY, origX: pos.x, origY: pos.y, moved: false };
+  };
+
+  const onGrabMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const d = dragRef.current;
+    if (!d) return;
+    const dx = e.clientX - d.startX;
+    const dy = e.clientY - d.startY;
+    if (!d.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    d.moved = true;
+    setPos({
+      x: Math.max(-40, Math.min(d.origX + dx, window.innerWidth - 80)),
+      y: Math.max(-10, Math.min(d.origY + dy, window.innerHeight - 60)),
+    });
+  };
+
+  const suppressClickRef = useRef(false);
+  const onGrabEnd = () => {
+    const d = dragRef.current;
+    dragRef.current = null;
+    if (d && !d.moved) {
+      suppressClickRef.current = true; // simple clic : on range le lecteur sans le rattacher
+      setFloating(false);
+    }
+  };
+
   return (
     <section
       ref={shellRef}
       data-testid="aihub-glass-music-player"
-      className={`glass3d-panel glass3d-surface audio-shell relative w-full overflow-hidden rounded-[2.2rem] p-5 sm:p-7 ${playing && !visualizerPaused ? "is-visualizing" : "is-visualizer-paused"} ${className}`}
+      style={floating ? { position: "fixed", left: pos.x, top: pos.y, width: 400, zIndex: 60 } : undefined}
+      className={`glass3d-panel glass3d-surface audio-shell relative w-full rounded-[2.2rem] p-5 sm:p-7 ${playing && !visualizerPaused ? "is-visualizing" : "is-visualizer-paused"} ${className} ${floating ? "max-h-[86vh] overflow-y-auto shadow-2xl" : "overflow-hidden"}`}
     >
 
       <header className="relative flex items-center justify-end gap-3">
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onPointerDown={onGrabStart}
+            onPointerMove={onGrabMove}
+            onPointerUp={onGrabEnd}
+            onPointerCancel={onGrabEnd}
+            onClick={() => {
+              if (suppressClickRef.current) { suppressClickRef.current = false; return; }
+              if (!floating) detachPlayer();
+            }}
+            aria-label={floating ? "Déplacer le lecteur (glisser) — cliquer pour le ranger" : "Détacher et déplacer le lecteur"}
+            title={floating ? "Glisser pour déplacer — cliquer pour ranger" : "Déplacer le lecteur"}
+            className={`chrome-rgb-pill flex h-10 w-10 cursor-grab touch-none items-center justify-center rounded-full active:cursor-grabbing ${floating ? "is-active" : ""}`}
+          >
+            <Move className="h-5 w-5" />
+          </button>
           <label
             className="glass3d-btn inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-white"
             aria-label="Ajouter mes musiques"
