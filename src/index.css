@@ -101,6 +101,9 @@ body[data-hide-decors] [data-animated-bg] {
 }
 
 .audio-shell {
+  /* Style du texte du menu (Orbitron) appliqué au lecteur. */
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
   --audio-energy: 0.6;
   width: min(100%, 46rem);
   position: relative;
@@ -208,11 +211,6 @@ body[data-hide-decors] [data-animated-bg] {
   will-change: background-position;
 }
 
-/* Lecteur audio : style du texte du menu (Orbitron + néon RGB). */
-.audio-shell {
-  font-family: var(--font-display);
-  letter-spacing: 0.02em;
-}
 
 .audio-controls {
   position: relative;
