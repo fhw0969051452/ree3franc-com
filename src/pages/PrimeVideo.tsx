@@ -1100,6 +1100,8 @@ const PrimeVideo = () => {
           <div className="py-8 text-center text-sm text-white/60 mb-12">Aucun titre disponible pour ce filtre.</div>
         )}
       </section>
+
+      <CinemaMoviesSection />
     </PageShell>
   );
 };
