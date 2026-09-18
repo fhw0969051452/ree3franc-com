@@ -285,7 +285,7 @@ export const Navbar = () => {
         className="nav-logo-pin relative inline-flex h-11 w-11 items-center justify-center rounded-full p-[3px] sm:h-12 sm:w-12"
       >
         <img
-          src="/lovanet-logo-round.png?v=21"
+          src="/ree3franc-icon-192.png?v=23"
           alt="ree3franc"
           className="relative z-10 h-full w-full rounded-full object-cover object-center"
         />
