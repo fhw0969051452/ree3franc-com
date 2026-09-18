@@ -85,6 +85,14 @@ export default function Login() {
   return (
     <div className="login-theme-exclusion min-h-screen relative bg-transparent isolate flex items-center justify-center">
       <video
+        className="fixed right-0 top-1/2 -translate-y-1/2 z-40 h-14 w-28 rounded-l-xl object-cover pointer-events-none"
+        autoPlay
+        loop
+        muted
+        playsInline
+        src={loginSideVideo2.url}
+      />
+      <video
         className="fixed inset-0 -z-10 h-full w-full object-cover pointer-events-none opacity-100"
         autoPlay
         loop
@@ -118,14 +126,6 @@ export default function Login() {
                 <div className="text-sm font-semibold shop-rgb-text truncate">{compact ? 'ree3franc' : (isRegister ? "Créer un compte" : "Se connecter")}</div>
                 {!compact && <div className="text-xs shop-rgb-text opacity-80">Accède à ton compte sans quitter la page</div>}
               </div>
-              <video
-                className="h-9 w-14 rounded-lg object-cover shrink-0"
-                autoPlay
-                loop
-                muted
-                playsInline
-                src={loginSideVideo2.url}
-              />
             </div>
             <div className="flex items-center gap-2">
               <button title="Aide" onClick={() => alert('Besoin d\'aide pour vous connecter ? Contactez support@ree3franc.com')} className="inline-flex items-center justify-center h-8 w-8 rounded-md bg-black/10 hover:bg-black/20 text-white/90" aria-label="Aide connexion">
