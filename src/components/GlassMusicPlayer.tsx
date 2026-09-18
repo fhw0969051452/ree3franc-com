@@ -306,6 +306,19 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
 
       <header className="relative flex items-center justify-end gap-3">
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onPointerDown={onGrabStart}
+            onPointerMove={onGrabMove}
+            onPointerUp={onGrabEnd}
+            onPointerCancel={onGrabEnd}
+            onClick={() => { if (!floating) detachPlayer(); }}
+            aria-label={floating ? "Déplacer le lecteur (glisser) — cliquer pour le ranger" : "Détacher et déplacer le lecteur"}
+            title={floating ? "Glisser pour déplacer — cliquer pour ranger" : "Déplacer le lecteur"}
+            className={`chrome-rgb-pill flex h-10 w-10 cursor-grab touch-none items-center justify-center rounded-full active:cursor-grabbing ${floating ? "is-active" : ""}`}
+          >
+            <Move className="h-5 w-5" />
+          </button>
           <label
             className="glass3d-btn inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-white"
             aria-label="Ajouter mes musiques"
