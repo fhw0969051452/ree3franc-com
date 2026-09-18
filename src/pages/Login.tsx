@@ -125,22 +125,6 @@ export default function Login() {
           {!compact && (
             <div className="mt-6">
               <form onSubmit={handleSubmit} className="space-y-6" data-testid="auth-form">
-                {isRegister && (
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium shop-rgb-text">Nom complet</label>
-                    <div className="relative">
-                      <input
-                        type="text"
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        className="w-full bg-input border border-border rounded-lg px-4 py-3 pr-11 text-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all shop-rgb-search"
-                        placeholder=""
-                      />
-                      <User className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 pointer-events-none" aria-hidden="true" />
-                    </div>
-                  </div>
-                )}
                 <div className="space-y-6">
                   <div>
                     <label className="text-sm font-medium shop-rgb-text">Email</label>
