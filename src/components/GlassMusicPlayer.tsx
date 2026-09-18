@@ -70,6 +70,15 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
   );
   const track = tracks[index];
 
+  // Conserve les premiers titres de la playlist affichée pour l'écoute hors ligne.
+  useEffect(() => {
+    if (!visibleTracks.length) return;
+    const timer = window.setTimeout(() => {
+      void prefetchMedia(visibleTracks.slice(0, 10).map((t) => t.url), 10);
+    }, 2500);
+    return () => window.clearTimeout(timer);
+  }, [visibleTracks]);
+
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
