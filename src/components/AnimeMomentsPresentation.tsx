@@ -17,6 +17,7 @@ import {
   ArrowRight,
   
   VolumeX,
+  AudioLines,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import MiniCatalogOrb from "@/components/MiniCatalogOrb";
