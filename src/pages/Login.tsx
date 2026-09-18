@@ -2,14 +2,11 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Lock, User, LogIn } from "lucide-react";
-import { useAuth } from "../contexts/AuthContext";
+import { Mail, Lock, ShieldCheck, LogIn } from "lucide-react";
 import { toast } from "sonner";
-import { useGoogleLogin } from "@react-oauth/google";
+import { supabase } from "@/integrations/supabase/client";
 import loginBackgroundVideo from "@/assets/connexion-background.mp4.asset.json";
 import loginSideVideo1 from "@/assets/login-side-1.mp4.asset.json";
-
-const API = (import.meta.env.VITE_BACKEND_URL ?? "") + "/api";
 
 function GoogleLogo({ className = "h-5 w-5" }: { className?: string }) {
   return (
