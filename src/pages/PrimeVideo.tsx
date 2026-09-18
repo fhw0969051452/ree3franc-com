@@ -704,20 +704,20 @@ const PrimeVideo = () => {
                 <Captions className="w-3.5 h-3.5 mr-1" /> ST FR
               </Button>
               
-              <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={openPiP} aria-label="Ouvrir l’image dans l’image" title="Image dans l’image">
+              <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-10 w-10 rounded-full" onClick={openPiP} aria-label="Ouvrir l’image dans l’image" title="Image dans l’image">
                 <PictureInPicture2 className="h-5 w-5" />
               </Button>
-              <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={toggleFullscreen} aria-label="Plein écran" title="Plein écran">
+              <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-10 w-10 rounded-full" onClick={toggleFullscreen} aria-label="Plein écran" title="Plein écran">
                 <Maximize className="h-5 w-5" />
               </Button>
-              <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-10 w-10 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={toggleFloatingPlayer} aria-label={floatingPlayer ? "Replacer le lecteur" : "Détacher et déplacer le lecteur"} title={floatingPlayer ? "Replacer le lecteur" : "Détacher et déplacer le lecteur"} data-testid="prime-floating-toggle-button">
+              <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-10 w-10 rounded-full" onClick={toggleFloatingPlayer} aria-label={floatingPlayer ? "Replacer le lecteur" : "Détacher et déplacer le lecteur"} title={floatingPlayer ? "Replacer le lecteur" : "Détacher et déplacer le lecteur"} data-testid="prime-floating-toggle-button">
                 <Move className="h-5 w-5" />
               </Button>
-              <div className="inline-flex p-1 rounded-full bg-secondary border border-border">
-                <button onClick={() => setOrientation("cinema")} className={cn("px-3 py-1 text-[11px] rounded-full font-semibold", orientation === "cinema" ? "bg-background shadow-sm" : "text-muted-foreground")} data-testid="prime-orientation-cinema-button">
+              <div className="inline-flex gap-1 p-0 bg-transparent border-0">
+                <button onClick={() => setOrientation("cinema")} className={cn("chrome-rgb-pill px-3 py-1.5 text-[11px] rounded-full font-semibold", orientation === "cinema" && "is-active")} data-testid="prime-orientation-cinema-button">
                   ▭ Cinéma
                 </button>
-                <button onClick={() => setOrientation("vertical")} className={cn("px-3 py-1 text-[11px] rounded-full font-semibold", orientation === "vertical" ? "bg-background shadow-sm" : "text-muted-foreground")} data-testid="prime-orientation-vertical-button">
+                <button onClick={() => setOrientation("vertical")} className={cn("chrome-rgb-pill px-3 py-1.5 text-[11px] rounded-full font-semibold", orientation === "vertical" && "is-active")} data-testid="prime-orientation-vertical-button">
                   ▯ Vertical
                 </button>
               </div>
@@ -734,19 +734,19 @@ const PrimeVideo = () => {
               <button
                 type="button"
                 onPointerDown={startFloatingDrag}
-                className="rgb-color-exclusion flex min-w-0 flex-1 cursor-grab touch-none select-none items-center gap-2 rounded-full border border-cyan-300/60 bg-cyan-500/20 px-3 py-2 text-left font-display text-[11px] text-cyan-100 backdrop-blur-md active:cursor-grabbing"
+                className="chrome-rgb-pill flex min-w-0 flex-1 cursor-grab touch-none select-none items-center gap-2 rounded-full px-3 py-2 text-left font-display text-[11px] active:cursor-grabbing"
                 data-testid="prime-floating-player-drag"
               >
                 <Move className="h-4 w-4 shrink-0" /> <span className="truncate">{mapGlobalText(selectedPrime.title)}</span>
               </button>
-              <Button type="button" size="icon" variant="glass" className="rgb-color-exclusion h-8 w-8 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100" onClick={togglePlay} aria-label={isPlaying ? "Mettre en pause" : "Lire"}>
+              <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-8 w-8 rounded-full" onClick={togglePlay} aria-label={isPlaying ? "Mettre en pause" : "Lire"}>
                 {isPlaying ? <Pause className="h-4 w-4" /> : <PlayCircle className="h-4 w-4" />}
               </Button>
               <Button
                 type="button"
                 size="icon"
                 variant="glass"
-                className="rgb-color-exclusion h-8 w-8 rounded-full border-cyan-300/60 bg-cyan-500/20 text-cyan-100"
+                className="sound-orb-btn rgb-color-exclusion h-8 w-8 rounded-full"
                 onClick={() => {
                   if (muted) playerRef.current?.unMute?.();
                   else playerRef.current?.mute?.();
