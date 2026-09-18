@@ -3920,11 +3920,12 @@ function UrbanCircuitRoads({ isNight }) {
       ref.current.rotation.set(0, pose.rot, 0);
     };
     const tramPerimeter = getLoopPose(0, 1.2).perimeter;
-    const busPerimeter = getLoopPose(0, 0.55).perimeter;
     mv(tramRef1, 6, 0, 1.2);
     mv(tramRef2, 6, tramPerimeter / 2, -1.2);
-    mv(busRef1, 8, busPerimeter / 4, 0.55);
-    mv(busRef2, 8, busPerimeter * 3 / 4, -0.55);
+    // Bus et tramways partagent deux voies séparées et roulent à la même
+    // vitesse, avec un demi-tour d'écart : aucun rattrapage ni croisement.
+    mv(busRef1, 6, tramPerimeter / 2, 1.2);
+    mv(busRef2, 6, 0, -1.2);
   });
 
   const mZ = CENTER_Z, lH = E - W, lV = S - N;
@@ -5290,43 +5291,43 @@ function Ground({ isMobile = false }) {
       </mesh>
       
       {/* Main road running parallel to tracks */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.12, -6]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -6]}>
         <planeGeometry args={[130, 8]} />
         <meshStandardMaterial color="#47484c" roughness={0.9} />
       </mesh>
       
       {/* Road markings - center line */}
       {[...Array(36)].map((_, i) => (
-        <mesh key={`center-${i}`} rotation={[-Math.PI / 2, 0, 0]} position={[-60 + i * 3.5, -0.11, -6]}>
+        <mesh key={`center-${i}`} rotation={[-Math.PI / 2, 0, 0]} position={[-60 + i * 3.5, 0.035, -6]}>
           <planeGeometry args={[2, 0.15]} />
           <meshStandardMaterial color="#FFD700" emissive="#FFD700" emissiveIntensity={0.3} />
         </mesh>
       ))}
       
       {/* Road markings - edge lines */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.11, -2.2]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.035, -2.2]}>
         <planeGeometry args={[130, 0.1]} />
         <meshStandardMaterial color="#FFFFFF" />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.11, -9.8]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.035, -9.8]}>
         <planeGeometry args={[130, 0.1]} />
         <meshStandardMaterial color="#FFFFFF" />
       </mesh>
       
       {/* Crosswalk near station */}
       {[...Array(8)].map((_, i) => (
-        <mesh key={`cross-${i}`} rotation={[-Math.PI / 2, 0, 0]} position={[-8, -0.11, -3 - i * 0.8]}>
+        <mesh key={`cross-${i}`} rotation={[-Math.PI / 2, 0, 0]} position={[-8, 0.04, -3 - i * 0.8]}>
           <planeGeometry args={[3, 0.5]} />
           <meshStandardMaterial color="#FFFFFF" />
         </mesh>
       ))}
       
       {/* Sidewalks */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.08, -0.8]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.09, -0.8]}>
         <planeGeometry args={[130, 1.2]} />
         <meshStandardMaterial color="#e7e3da" roughness={0.22} metalness={0.02} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.08, -11.6]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.09, -11.6]}>
         <planeGeometry args={[130, 1.4]} />
         <meshStandardMaterial color="#e3dfd6" roughness={0.24} metalness={0.02} />
       </mesh>
@@ -5344,21 +5345,21 @@ function Ground({ isMobile = false }) {
       {/* ZONE SUD RETIRÉE - gérée par DowntownDistrict */}
       
       {/* Parking lot area */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[16, -0.13, -17.2]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[16, 0.02, -17.2]}>
         <planeGeometry args={[18, 8]} />
         <meshStandardMaterial color="#ece7db" roughness={0.22} />
       </mesh>
       
       {/* Parking space lines */}
       {[...Array(10)].map((_, i) => (
-        <mesh key={`park-${i}`} rotation={[-Math.PI / 2, 0, 0]} position={[8 + i * 2, -0.12, -15]}>
+        <mesh key={`park-${i}`} rotation={[-Math.PI / 2, 0, 0]} position={[8 + i * 2, 0.035, -15]}>
           <planeGeometry args={[0.1, 5]} />
           <meshStandardMaterial color="#FFFFFF" />
         </mesh>
       ))}
       
       {/* Plaza/square area with pattern */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-17, -0.1, -17.2]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-17, 0.04, -17.2]}>
         <planeGeometry args={[20, 9]} />
         <meshStandardMaterial color="#ebe5d8" roughness={0.22} metalness={0.02} />
       </mesh>
@@ -5366,7 +5367,7 @@ function Ground({ isMobile = false }) {
       {/* Plaza tile pattern */}
       {[...Array(5)].map((_, i) => (
         [...Array(3)].map((_, j) => (
-          <mesh key={`tile-${i}-${j}`} rotation={[-Math.PI / 2, 0, 0]} position={[-21 + i * 2.8, -0.09, -19.8 + j * 2.8]}>
+          <mesh key={`tile-${i}-${j}`} rotation={[-Math.PI / 2, 0, 0]} position={[-21 + i * 2.8, 0.05, -19.8 + j * 2.8]}>
             <planeGeometry args={[2.4, 2.4]} />
             <meshStandardMaterial color={(i + j) % 2 === 0 ? "#efe9dd" : "#dfd8cc"} roughness={0.16} metalness={0.02} />
           </mesh>
@@ -5374,7 +5375,7 @@ function Ground({ isMobile = false }) {
       ))}
 
       {/* Premium forecourt extension */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[10, -0.095, -18]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[10, 0.04, -18]}>
         <planeGeometry args={[26, 8]} />
         <meshStandardMaterial color="#eee7da" roughness={0.2} metalness={0.02} />
       </mesh>
@@ -5476,7 +5477,7 @@ function ParkingCars() {
   return (
     <group>
       {cars.map((car, i) => (
-        <group key={i} position={[car.x, 0, car.z]} rotation={[0, car.rotation, 0]}>
+        <group key={i} position={[car.x, 0.05, car.z]} rotation={[0, car.rotation, 0]}>
           {/* Car body */}
           <mesh position={[0, 0.4, 0]}>
             <boxGeometry args={[1.8, 0.5, 0.9]} />
@@ -5558,13 +5559,13 @@ function MovingCars() {
   
   return (
     <group>
-      <group ref={carRef1} position={[-30, 0, -4.5]}>
+      <group ref={carRef1} position={[-30, 0.08, -4.5]}>
         <CarModel color="#2a3a5a" direction={1} />
       </group>
-      <group ref={carRef2} position={[20, 0, -7.5]}>
+      <group ref={carRef2} position={[20, 0.08, -7.5]}>
         <CarModel color="#8B0000" direction={-1} />
       </group>
-      <group ref={carRef3} position={[-10, 0, -4.5]}>
+      <group ref={carRef3} position={[-10, 0.08, -4.5]}>
         <CarModel color="#FFD700" direction={1} />
       </group>
     </group>
@@ -7860,7 +7861,6 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
       {!isMobile && !compactScene && <CityPedestrians isNight={isNight} />}
       {!isMobile && !compactScene && <EscalatorCrowds isNight={isNight} />}
       {!isMobile && !compactScene && <StreetPedestrians isNight={isNight} />}
-      {!isMobile && <CityVehicles isNight={isNight} />}
       {!isMobile && !compactScene && <UrbanRealism isNight={isNight} />}
       {!isMobile && !compactScene && <NeonSigns isNight={isNight} />}
       <FirstPersonWalkthrough isNight={isNight} active={firstPersonActive} onEnd={() => setFirstPersonActive(false)} />
@@ -7979,7 +7979,6 @@ export function TrainStationReplicaWorld({
       {!isMobile && !compactScene && !replicaLite && <CityPedestrians isNight={isNight} />}
       {!isMobile && !compactScene && !replicaLite && <EscalatorCrowds isNight={isNight} />}
       {!isMobile && !compactScene && !replicaLite && <StreetPedestrians isNight={isNight} />}
-      {!isMobile && !replicaLite && <CityVehicles isNight={isNight} />}
       {!isMobile && !compactScene && !replicaLite && <UrbanRealism isNight={isNight} />}
       {!isMobile && !compactScene && !replicaLite && <NeonSigns isNight={isNight} />}
 
