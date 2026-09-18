@@ -672,7 +672,7 @@ function NewsArchiveSubPage() {
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Rechercher dans les archives..."
+                placeholder="Explorer les archives..."
                 className="theme-search-input h-12 rounded-2xl pl-10 text-white placeholder:text-white/40"
                 data-testid="actualites-archives-search"
               />

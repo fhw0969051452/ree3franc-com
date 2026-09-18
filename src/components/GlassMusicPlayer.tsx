@@ -306,7 +306,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter") { setPage(1); setQuery(search); } }}
-            placeholder="Rechercher un titre, un artiste, une ambiance…"
+            placeholder="Explorer un titre, un artiste, une ambiance…"
             className="w-full bg-transparent text-sm font-semibold text-white placeholder:text-white/50 focus:outline-none"
           />
         </div>
@@ -331,7 +331,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
             {i === index && playing && <span className="audio-eq" aria-hidden><i /><i /><i /></span>}
           </button>
         ))}
-        {!tracks.length && !loading && <p className="p-4 text-sm font-semibold text-white/70">Aucun titre pour cette recherche.</p>}
+        {!tracks.length && !loading && <p className="p-4 text-sm font-semibold text-white/70">Aucun titre pour cette exploration.</p>}
         <div className="mt-2 flex justify-center">
           <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="glass3d-btn rounded-full px-5 py-2 text-xs font-bold text-white">
             {loading ? <span className="inline-flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /> Chargement…</span> : "Charger plus de titres"}
