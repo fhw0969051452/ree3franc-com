@@ -72,8 +72,24 @@ async function expandItem(doc: ArchiveDoc, genre: string): Promise<MusicTrack[]>
   }
 }
 
-/** Charge une page de titres libres de droits pour un genre (catalogue de plusieurs milliers de morceaux). */
-export async function fetchGenreTracks(genreId: string, page = 1, search = ""): Promise<MusicTrack[]> {
+const TRACKS_PREFIX = "music:tracks:v1:";
+const memoryCache = new Map<string, MusicTrack[]>();
+
+function cacheKey(genreId: string, page: number, search: string) {
+  return `${TRACKS_PREFIX}${genreId}|${page}|${search.trim().toLowerCase()}`;
+}
+
+/** Playlist déjà enregistrée sur l'appareil : affichage immédiat, sans attendre la source. */
+export async function getStoredGenreTracks(genreId: string, page = 1, search = ""): Promise<MusicTrack[]> {
+  const key = cacheKey(genreId, page, search);
+  const hit = memoryCache.get(key);
+  if (hit) return hit;
+  const stored = (await idbGet<MusicTrack[]>(key)) ?? [];
+  if (stored.length) memoryCache.set(key, stored);
+  return stored;
+}
+
+async function requestGenreTracks(genreId: string, page: number, search: string): Promise<MusicTrack[]> {
   const genre = MUSIC_GENRES.find((g) => g.id === genreId) || MUSIC_GENRES[0];
   const terms = search.trim()
     ? `mediatype:(audio) AND collection:(netlabels) AND (${search.trim().replace(/[():]/g, " ")})`
@@ -97,6 +113,54 @@ export async function fetchGenreTracks(genreId: string, page = 1, search = ""): 
     seen.add(t.id);
     return true;
   });
+}
+
+/**
+ * Charge une page de titres. La copie locale est renvoyée immédiatement quand
+ * elle existe, et la source est interrogée en arrière-plan (onRefresh) pour
+ * compléter la liste sans faire attendre l'écran.
+ */
+export async function fetchGenreTracks(
+  genreId: string,
+  page = 1,
+  search = "",
+  onRefresh?: (tracks: MusicTrack[]) => void,
+): Promise<MusicTrack[]> {
+  const key = cacheKey(genreId, page, search);
+  const stored = await getStoredGenreTracks(genreId, page, search);
+
+  const refresh = requestGenreTracks(genreId, page, search)
+    .then((fresh) => {
+      if (fresh.length) {
+        memoryCache.set(key, fresh);
+        void idbSet(key, fresh);
+      }
+      return fresh.length ? fresh : stored;
+    })
+    .catch(() => stored);
+
+  if (stored.length) {
+    if (onRefresh) void refresh.then((list) => { if (list !== stored) onRefresh(list); });
+    return stored;
+  }
+  return refresh;
+}
+
+/** Précharge en fond la première page de chaque ambiance : changement de filtre instantané. */
+export async function prefetchAllGenres(): Promise<void> {
+  for (const genre of MUSIC_GENRES) {
+    const existing = await getStoredGenreTracks(genre.id, 1, "");
+    if (existing.length) continue;
+    try {
+      const fresh = await requestGenreTracks(genre.id, 1, "");
+      if (fresh.length) {
+        memoryCache.set(cacheKey(genre.id, 1, ""), fresh);
+        await idbSet(cacheKey(genre.id, 1, ""), fresh);
+      }
+    } catch {
+      /* source indisponible : on garde ce qui existe */
+    }
+  }
 }
 
 /** Titres publiés dans la bibliothèque du site (envoyés par l'équipe). */
