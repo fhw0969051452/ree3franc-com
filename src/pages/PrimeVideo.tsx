@@ -9,6 +9,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { TranslateCardButton } from "@/components/TranslateCardButton";
 import { AudioLanguageSwitcher } from "@/components/AudioLanguageSwitcher";
 import PosterCoverflow from "@/components/PosterCoverflow";
+import { CinemaMoviesSection } from "@/components/CinemaMoviesSection";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
