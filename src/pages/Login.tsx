@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { useAuth } from "../contexts/AuthContext";
 import { toast } from "sonner";
 import { useGoogleLogin } from "@react-oauth/google";
+import loginBackgroundVideo from "@/assets/connexion-background.mp4.asset.json";
 
 const API = (import.meta.env.VITE_BACKEND_URL ?? "") + "/api";
 
@@ -66,20 +67,18 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen relative bg-background">
+    <div className="login-theme-exclusion min-h-screen relative bg-transparent isolate">
       <video
-        className="fixed inset-0 w-full h-full object-cover pointer-events-none opacity-20"
+        className="fixed inset-0 -z-10 h-full w-full object-cover pointer-events-none opacity-100"
         autoPlay
         loop
         muted
         playsInline
-        src="/global-bg-web.mp4"
+        src={loginBackgroundVideo.url}
       />
 
       <motion.div initial={{ opacity: 0, y: -8, scale: 0.99 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.36 }} className={`fixed right-6 top-16 z-50 transform-gpu transition-all duration-500 ${compact ? 'translate-y-0 scale-95' : ''}`}>
         <motion.div whileHover={{ translateY: -4 }} className={`w-full max-w-md ${compact ? 'w-48' : 'w-full max-w-md'} glass-panel p-4 ${compact ? 'py-2 px-3' : 'p-8'} rounded-2xl shadow-[0_20px_60px_-30px_rgba(0,0,0,0.6)]`} style={{ perspective: 1200 }}>
-          <div className="login-deco one animate" />
-          <div className="login-deco two animate" />
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-fuchsia-500 to-cyan-400 flex items-center justify-center shadow-[inset_0_2px_6px_rgba(255,255,255,0.06),0_12px_30px_-6px_rgba(34,211,238,0.12)]">
