@@ -198,12 +198,12 @@ export default function Login() {
                 </button>
               </div>
 
-              <p className="mt-8 text-center text-xs shop-rgb-text whitespace-nowrap">
-                {isRegister ? "Déjà un compte ?" : "Pas encore de compte ?"}
+              <p className="login-auth-switch mt-8 text-center text-xs">
+                <span>{isRegister ? "Déjà un compte ?" : "Pas encore de compte ?"}</span>
                 <button
                   type="button"
                   onClick={() => setIsRegister(!isRegister)}
-                  className="ml-2 shop-rgb-text font-medium hover:underline"
+                  className="login-auth-switch-action font-medium hover:underline"
                 >
                   {isRegister ? <LogIn className="inline h-4 w-4" aria-label="Entrer" /> : "S'inscrire"}
                 </button>
