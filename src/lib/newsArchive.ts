@@ -1,7 +1,7 @@
 // Archives locales des articles Actus (IndexedDB).
 // Chaque article affiché est conservé sur l'appareil — texte ET images —
 // pour pouvoir être reconsulté hors ligne depuis /actus/archives.
-import { idbDeleteByPrefix, idbGet, idbSet } from "./animeCache";
+import { idbDeleteByPrefix, idbGet, idbGetStrict, idbSet, idbSetStrict } from "./animeCache";
 import { API_BASE, API_HEADERS } from "./apiBase";
 
 const KEY = "news.archive";
