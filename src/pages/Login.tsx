@@ -23,56 +23,56 @@ export default function Login() {
   const [isRegister, setIsRegister] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [confirmError, setConfirmError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [compact] = useState(false);
-  const { login } = useAuth();
 
-  const handleGoogleSuccess = async (response: any) => {
-    try {
-      const res = await fetch(`${API}/auth/google`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ credential: response.credential }),
-        credentials: "include"
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || "Google auth failed");
-      login(data);
-      toast.success("Connecté avec succès");
-      window.location.href = "/";
-    } catch (e: any) {
-      toast.error(e.message || "Erreur de connexion Google");
-    }
+  const googleLogin = async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}/` },
+    });
+    if (error) toast.error(error.message);
   };
-
-  const googleLogin = useGoogleLogin({
-    onSuccess: handleGoogleSuccess,
-    onError: () => toast.error("La connexion Google a échoué."),
-    flow: "implicit",
-  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isRegister) {
+      if (password.length < 6) {
+        setConfirmError("Le mot de passe doit contenir au moins 6 caractères.");
+        return;
+      }
+      if (password !== confirmPassword) {
+        setConfirmError("Les deux mots de passe ne sont pas identiques. Saisis le même mot de passe pour continuer.");
+        return;
+      }
+    }
+    setConfirmError(null);
     setIsLoading(true);
     try {
-      const endpoint = isRegister ? "/auth/register" : "/auth/login";
-      const body = isRegister ? { email, password, name } : { email, password };
-      const res = await fetch(`${API}${endpoint}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-        credentials: "include"
-      });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || "Authentification échouée");
-
-      login(data);
-      toast.success(isRegister ? "Inscription réussie !" : "Connexion réussie !");
-      window.location.href = "/";
+      if (isRegister) {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: { emailRedirectTo: `${window.location.origin}/` },
+        });
+        if (error) throw error;
+        if (data.session) {
+          toast.success("Compte créé !");
+          window.location.href = "/profil";
+        } else {
+          toast.success("Compte créé ! Confirme ton adresse mail pour activer l'accès.");
+          setIsRegister(false);
+        }
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        toast.success("Bienvenue !");
+        window.location.href = "/profil";
+      }
     } catch (error: any) {
-      toast.error(error.message || "Une erreur s'est produite");
+      toast.error(error?.message || "Une erreur s'est produite");
     } finally {
       setIsLoading(false);
     }
