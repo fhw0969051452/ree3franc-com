@@ -128,46 +128,6 @@ export default function AnimeCountdown() {
     }
   };
 
-  const favoriteItems = useMemo(() => items.filter((item) => favoriteIds.includes(item.id)), [items, favoriteIds]);
-
-  const saveFavoriteIds = useCallback((updater: (prev: number[]) => number[]) => {
-    setFavoriteIds((prev) => {
-      const next = updater(prev);
-      try {
-        localStorage.setItem("lovanet.countdown.favorites", JSON.stringify(next));
-      } catch {
-        // ignore
-      }
-      return next;
-    });
-  }, []);
-
-  const toggleFavorite = useCallback((id: number) => {
-    saveFavoriteIds((prev) => (prev.includes(id) ? prev.filter((existing) => existing !== id) : [...prev, id]));
-  }, [saveFavoriteIds]);
-
-  const getVersionLabel = useCallback((code: string) => TRAILER_VERSION_LABEL[code] || code.toUpperCase(), []);
-
-  const fetchFavoriteVersions = useCallback(async (item: Media) => {
-    setVersionPanelState({ loading: true, availableVersions: {}, selectedVersion: "vo", error: "" });
-    try {
-      const response = await fetch(`${API}/prime/multilingual-trailers?q=${encodeURIComponent(item.title.english || item.title.romaji || "")}`, {
-        headers: API_HEADERS,
-      });
-      const data = await response.json();
-      const versions = Object.entries(data?.results || {}).reduce((acc, [code, values]) => {
-        if (Array.isArray(values) && values.length > 0) {
-          acc[code] = values.map((value) => (typeof value === "string" ? value : value?.id)).filter(Boolean) as string[];
-        }
-        return acc;
-      }, {} as Record<string, string[]>);
-      const firstAvailable = VERSION_ORDER.find((code) => versions[code]) || Object.keys(versions)[0] || "vo";
-      setVersionPanelState({ loading: false, availableVersions: versions, selectedVersion: firstAvailable, error: Object.keys(versions).length ? "" : "Aucune version disponible." });
-    } catch (error) {
-      setVersionPanelState({ loading: false, availableVersions: {}, selectedVersion: "vo", error: "Impossible de charger les versions." });
-    }
-  }, []);
-
   const translateText = useCallback(async (text: string, targetLanguage: string) => {
     if (targetLanguage === "fr" || !text) return text;
     try {
@@ -197,28 +157,6 @@ export default function AnimeCountdown() {
     const translated = await translateText(original, lang);
     setTranslatedDescriptions((prev) => ({ ...prev, [item.id]: translated }));
   }, [translateText]);
-
-  const selectPanelVersion = useCallback((versionCode: string) => {
-    setVersionPanelState((prev) => ({ ...prev, selectedVersion: versionCode }));
-  }, []);
-
-  const buildTrailerUrl = useCallback((versionCode: string, item: Media) => {
-    const id = versionPanelState.availableVersions[versionCode]?.[0] || item.trailer?.id;
-    return id ? `https://youtu.be/${id}` : "#";
-  }, [versionPanelState.availableVersions]);
-
-  const selectFavorite = useCallback((id: number) => {
-    setSelectedFavoriteId(id);
-    const item = items.find((m) => m.id === id);
-    if (item) fetchFavoriteVersions(item);
-  }, [items, fetchFavoriteVersions]);
-
-  const selectedFavorite = useMemo(
-    () => items.find((item) => item.id === selectedFavoriteId) || (favoriteItems.length ? favoriteItems[0] : null),
-    [items, selectedFavoriteId, favoriteItems],
-  );
-
-  const isFavorite = useCallback((id: number) => favoriteIds.includes(id), [favoriteIds]);
 
   const [floatingPlayer, setFloatingPlayer] = useState<{ x: number; y: number; w: number } | null>(null);
   const [floatingMedia, setFloatingMedia] = useState<Media | null>(null);
