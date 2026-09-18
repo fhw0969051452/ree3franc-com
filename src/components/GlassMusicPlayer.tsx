@@ -71,16 +71,23 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    fetchGenreTracks(genre, page, query)
-      .then((list) => {
-        if (cancelled) return;
-        setRemote((prev) => (page === 1 ? list : [...prev, ...list.filter((t) => !prev.some((p) => p.id === t.id))]));
-      })
+    const apply = (list: MusicTrack[]) => {
+      if (cancelled) return;
+      setRemote((prev) => (page === 1 ? list : [...prev, ...list.filter((t) => !prev.some((p) => p.id === t.id))]));
+    };
+    fetchGenreTracks(genre, page, query, apply)
+      .then(apply)
       .finally(() => !cancelled && setLoading(false));
     return () => { cancelled = true; };
   }, [genre, page, query]);
 
-  useEffect(() => { fetchCloudTracks().then(setCloud).catch(() => {}); }, []);
+  useEffect(() => {
+    let cancelled = false;
+    getStoredCloudTracks().then((list) => { if (!cancelled && list.length) setCloud(list); }).catch(() => {});
+    fetchCloudTracks().then((list) => { if (!cancelled) setCloud(list); }).catch(() => {});
+    const idle = window.setTimeout(() => { void prefetchAllGenres(); }, 2500);
+    return () => { cancelled = true; window.clearTimeout(idle); };
+  }, []);
 
   const ensureGraph = useCallback(() => {
     const el = audioRef.current;
