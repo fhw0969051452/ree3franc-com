@@ -16,6 +16,7 @@ const TONE_FETCH: Record<MusicTone, string[]> = {
   doux: ["ambiance", "lofi", "classique"],
   fort: ["rock-orchestre", "opera-rock", "metal-orchestre", "voix-feminine", "voix-masculine", "rock"],
 };
+import { prefetchMedia, resolveMediaUrl } from "@/lib/offlineMedia";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useToast } from "@/hooks/use-toast";
 import {
@@ -68,6 +69,15 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
     [tracks, tone],
   );
   const track = tracks[index];
+
+  // Conserve les premiers titres de la playlist affichée pour l'écoute hors ligne.
+  useEffect(() => {
+    if (!visibleTracks.length) return;
+    const timer = window.setTimeout(() => {
+      void prefetchMedia(visibleTracks.slice(0, 10).map((t) => t.url), 10);
+    }, 2500);
+    return () => window.clearTimeout(timer);
+  }, [visibleTracks]);
 
   useEffect(() => {
     let cancelled = false;
@@ -230,8 +240,13 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
     ensureGraph();
     if (ctxRef.current?.state === "suspended") { try { await ctxRef.current.resume(); } catch { /* ignore */ } }
     setIndex(i);
-    el.src = next.url;
+    el.src = await resolveMediaUrl(next.url);
     try { await el.play(); setPlaying(true); } catch { setPlaying(false); }
+    // Prépare les titres suivants pour l'écoute sans connexion.
+    void prefetchMedia(
+      tracks.slice(i, i + 6).map((t) => t.url),
+      6,
+    );
   }, [ensureGraph, tracks]);
 
   const toggle = useCallback(async () => {
