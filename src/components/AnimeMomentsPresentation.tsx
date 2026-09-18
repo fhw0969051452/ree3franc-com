@@ -15,7 +15,7 @@ import {
   Twitter,
   Facebook,
   ArrowRight,
-  Volume2,
+  
   VolumeX,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";

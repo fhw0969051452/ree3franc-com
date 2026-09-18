@@ -35,7 +35,7 @@ import {
   SkipForward,
   Sparkles,
   Star,
-  Volume2,
+  
   VolumeX,
   Maximize,
   Move,
