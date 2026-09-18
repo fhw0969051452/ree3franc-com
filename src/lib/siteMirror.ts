@@ -11,29 +11,32 @@ import { idbGet, idbSet } from "./animeCache";
 
 const PREFIX = "mirror:v1:";
 
-/** Hôtes/segments dont les réponses sont sauvegardées localement. */
-const MIRRORED_HINTS = [
-  "/functions/v1/api",
-  "/api/",
-  "anilist.co",
-  "jikan.moe",
-  "kitsu.io",
-  "tvmaze.com",
-  "strem.io",
-  "itunes.apple.com",
-  "archive.org",
-  "googleapis.com/youtube",
-  "rss",
-  "feed",
-  "news",
-  "catalog",
-  "trailer",
-  "music",
-  "audio",
+/** Jamais sauvegardé : authentification, écritures, télémétrie, flux médias. */
+const EXCLUDED_HINTS = [
+  "/auth/v1",
+  "/storage/v1",
+  "token",
+  "logout",
+  "analytics",
+  "sockjs",
+  "@vite",
+  "hot-update",
+  // Flux médias continus : trop lourds pour une copie locale fiable.
+  ".mp3",
+  ".mp4",
+  ".m3u8",
+  ".webm",
+  ".ogg",
+  ".wav",
+  "/download/",
+  "videoplayback",
+  "fonts.g",
+  "/assets/",
+  "/node_modules/",
 ];
 
-/** Jamais sauvegardé : authentification, écritures, télémétrie. */
-const EXCLUDED_HINTS = ["/auth/v1", "/storage/v1", "token", "logout", "analytics", "sockjs", "@vite", "hot-update"];
+/** Taille max d'une image copiée localement (1,5 Mo). */
+const MAX_IMAGE_BYTES = 1_500_000;
 
 type MirrorEntry = {
   body: string;
