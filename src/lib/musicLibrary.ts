@@ -189,7 +189,14 @@ export async function fetchCloudTracks(): Promise<MusicTrack[]> {
       };
     }),
   );
-  return tracks.filter((t) => t.url);
+  const list = tracks.filter((t) => t.url);
+  if (list.length) void idbSet("music:cloud:v1", list);
+  return list;
+}
+
+/** Copie locale de la bibliothèque du site, disponible sans réseau. */
+export async function getStoredCloudTracks(): Promise<MusicTrack[]> {
+  return (await idbGet<MusicTrack[]>("music:cloud:v1")) ?? [];
 }
 
 /** Envoi admin : le fichier rejoint la bibliothèque partagée du site. */
