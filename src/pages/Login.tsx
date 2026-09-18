@@ -195,6 +195,17 @@ export default function Login() {
                   >
                     {isLoading ? "Patientez..." : isRegister ? "S'inscrire" : <LogIn className="h-5 w-5" aria-label="Entrer" />}
                   </button>
+
+                  {!isRegister && (
+                    <button
+                      type="button"
+                      data-testid="forgot-password-btn"
+                      onClick={handleForgotPassword}
+                      className="w-full text-center text-xs shop-rgb-text hover:underline"
+                    >
+                      Mot de passe oublié ?
+                    </button>
+                  )}
                 </div>
               </form>
 
