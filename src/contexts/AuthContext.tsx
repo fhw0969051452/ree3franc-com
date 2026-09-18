@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import type { Session } from "@supabase/supabase-js";
 
 type User = {
   user_id: string;
@@ -10,6 +12,7 @@ type User = {
 
 type AuthContextType = {
   user: User | null;
+  session: Session | null;
   loading: boolean;
   favorites: number[];
   toggleFavorite: (id: number) => Promise<void>;
@@ -18,10 +21,12 @@ type AuthContextType = {
   login: (userData: User) => void;
   logout: () => Promise<void>;
   updateAvatar: (url: string) => Promise<void>;
+  refreshProfile: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
+  session: null,
   loading: true,
   favorites: [],
   toggleFavorite: async () => {},
@@ -30,125 +35,121 @@ const AuthContext = createContext<AuthContextType>({
   login: () => {},
   logout: async () => {},
   updateAvatar: async () => {},
+  refreshProfile: async () => {},
 });
 
-const API = (import.meta.env.VITE_BACKEND_URL ?? "") + "/api";
+const FAV_KEY = "ree3franc.favorites";
+const RAT_KEY = "ree3franc.ratings";
+
+function readLocal<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeLocal(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* ignore */
+  }
+}
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+  const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
-  const [favorites, setFavorites] = useState<number[]>([]);
-  const [ratings, setRatings] = useState<Record<number, number>>({});
-  
-  const checkAuth = useCallback(async () => {
-    try {
-      const res = await fetch(`${API}/auth/me`, { credentials: "include" });
-      if (!res.ok) throw new Error("Not logged in");
-      const data = await res.json();
-      setUser(data);
-      
-      const favRes = await fetch(`${API}/favorites`, { credentials: "include" });
-      if (favRes.ok) {
-        const favData = await favRes.json();
-        setFavorites(favData.favorites || []);
-      }
-      const ratRes = await fetch(`${API}/ratings`, { credentials: "include" });
-      if (ratRes.ok) {
-        const ratData = await ratRes.json();
-        const ratMap: Record<number, number> = {};
-        for (const r of ratData.ratings || []) {
-          ratMap[r.anime_id] = r.rating;
-        }
-        setRatings(ratMap);
-      }
-    } catch {
+  const [favorites, setFavorites] = useState<number[]>(() => readLocal<number[]>(FAV_KEY, []));
+  const [ratings, setRatings] = useState<Record<number, number>>(() => readLocal<Record<number, number>>(RAT_KEY, {}));
+
+  const hydrate = useCallback(async (nextSession: Session | null) => {
+    if (!nextSession?.user) {
       setUser(null);
-      setFavorites([]);
-      setRatings({});
-    } finally {
-      setLoading(false);
+      return;
     }
+    const authUser = nextSession.user;
+    const fallbackName =
+      (authUser.user_metadata?.full_name as string | undefined) ||
+      (authUser.email ? authUser.email.split("@")[0] : "Membre");
+
+    setUser({
+      user_id: authUser.id,
+      email: authUser.email ?? "",
+      name: fallbackName,
+    });
+
+    const [{ data: profile }, { data: roles }] = await Promise.all([
+      supabase.from("profiles").select("display_name, avatar_url, bio").eq("id", authUser.id).maybeSingle(),
+      supabase.from("user_roles").select("role").eq("user_id", authUser.id),
+    ]);
+
+    setUser({
+      user_id: authUser.id,
+      email: authUser.email ?? "",
+      name: profile?.display_name || fallbackName,
+      picture: profile?.avatar_url ?? undefined,
+      role: roles?.some((r) => r.role === "admin") ? "admin" : roles?.[0]?.role ?? "user",
+    });
   }, []);
 
   useEffect(() => {
-    checkAuth();
-  }, [checkAuth]);
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession);
+      setTimeout(() => {
+        void hydrate(nextSession);
+      }, 0);
+    });
 
-  const login = (userData: User) => {
-    setUser(userData);
-  };
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+      void hydrate(data.session).finally(() => setLoading(false));
+    });
+
+    return () => sub.subscription.unsubscribe();
+  }, [hydrate]);
+
+  const refreshProfile = useCallback(async () => {
+    const { data } = await supabase.auth.getSession();
+    await hydrate(data.session);
+  }, [hydrate]);
+
+  const login = (userData: User) => setUser(userData);
 
   const updateAvatar = async (url: string) => {
     if (!user) return;
-    try {
-      const res = await fetch(`${API}/auth/me/avatar`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ picture: url }),
-        credentials: "include"
-      });
-      if (res.ok) {
-        setUser({ ...user, picture: url });
-      }
-    } catch (e) {
-      console.error("Failed to update avatar", e);
-    }
+    await supabase.from("profiles").update({ avatar_url: url }).eq("id", user.user_id);
+    setUser({ ...user, picture: url });
   };
 
   const rateAnime = async (animeId: number, rating: number) => {
-    if (!user) {
-      setRatings(prev => ({ ...prev, [animeId]: rating }));
-      return;
-    }
-    
-    setRatings(prev => ({ ...prev, [animeId]: rating }));
-    try {
-      await fetch(`${API}/ratings`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ anime_id: animeId, rating }),
-        credentials: "include"
-      });
-    } catch (e) {
-      console.error(e);
-    }
+    setRatings((prev) => {
+      const next = { ...prev, [animeId]: rating };
+      writeLocal(RAT_KEY, next);
+      return next;
+    });
   };
 
   const logout = async () => {
-    try {
-      await fetch(`${API}/auth/logout`, { method: "POST", credentials: "include" });
-    } catch {}
+    await supabase.auth.signOut();
     setUser(null);
-    setFavorites([]);
+    setSession(null);
   };
 
   const toggleFavorite = async (animeId: number) => {
-    if (!user) {
-      const prev = [...favorites];
-      const next = prev.includes(animeId) ? prev.filter(id => id !== animeId) : [...prev, animeId];
-      setFavorites(next);
-      return;
-    }
-    
-    const isAdding = !favorites.includes(animeId);
-    setFavorites(prev => isAdding ? [...prev, animeId] : prev.filter(id => id !== animeId));
-    
-    try {
-      const res = await fetch(`${API}/favorites${isAdding ? '' : `/${animeId}`}`, {
-        method: isAdding ? "POST" : "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: isAdding ? JSON.stringify({ anime_id: animeId }) : undefined,
-        credentials: "include"
-      });
-      if (!res.ok) throw new Error("Failed to sync");
-    } catch (e) {
-      console.error(e);
-      setFavorites(prev => !isAdding ? [...prev, animeId] : prev.filter(id => id !== animeId));
-    }
+    setFavorites((prev) => {
+      const next = prev.includes(animeId) ? prev.filter((id) => id !== animeId) : [...prev, animeId];
+      writeLocal(FAV_KEY, next);
+      return next;
+    });
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, favorites, toggleFavorite, ratings, rateAnime, login, logout, updateAvatar }}>
+    <AuthContext.Provider
+      value={{ user, session, loading, favorites, toggleFavorite, ratings, rateAnime, login, logout, updateAvatar, refreshProfile }}
+    >
       {children}
     </AuthContext.Provider>
   );
