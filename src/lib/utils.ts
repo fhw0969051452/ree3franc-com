@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { API_BASE, API_HEADERS } from "@/lib/apiBase";
+import { translateFree } from "@/lib/freeTranslate";
 
 const TRANSLATION_CACHE_STORAGE_KEY = "lovanet.translation.cache.v1";
 
@@ -81,32 +81,20 @@ export async function translateTexts(texts: Array<string | null | undefined>, ta
 
   if (!missing.length) return result;
 
-  const endpoint = `${API_BASE}/translate`;
-
   try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...API_HEADERS },
-      body: JSON.stringify({ texts: missing, target_lang: targetLang, source_lang: "auto" }),
-    });
-
-    if (!response.ok) {
-      throw new Error(`translation-http-${response.status}`);
-    }
-
-    const payload = (await response.json()) as TranslationApiResponse;
-    const translations = Array.isArray(payload.translations) ? payload.translations : [];
-
+    const map = await translateFree(missing, targetLang);
     let cacheChanged = false;
-    for (const item of translations) {
-      const original = normalizeTranslationText(item.original_text);
-      const translated = normalizeTranslationText(item.translated_text) || original;
+    for (const [rawOriginal, rawTranslated] of Object.entries(map) as Array<[string, string]>) {
+      const original = normalizeTranslationText(rawOriginal);
+      const translated = normalizeTranslationText(rawTranslated) || original;
       if (!original) continue;
       result[original] = translated;
       cache[translationCacheKey(original, targetLang)] = translated;
       cacheChanged = true;
     }
-
+    for (const text of missing) {
+      if (!result[text]) result[text] = text;
+    }
     if (cacheChanged) {
       writeTranslationCache(cache);
     }

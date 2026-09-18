@@ -38,6 +38,7 @@ import { getSiteOrigin } from "@/lib/siteOrigin";
 import { archiveNewsItems, readNewsArchive, type ArchivedNews } from "@/lib/newsArchive";
 
 import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
+import { translateFree } from "@/lib/freeTranslate";
 const PRIMARY_SITE = getSiteOrigin();
 
 // Panneaux internes (Etat des flux, Radar AniList, Top momentum, Sources) :
@@ -237,17 +238,10 @@ const LANGUAGE_OPTIONS = [
 ];
 
 async function translateText(text: string, targetLanguage: string): Promise<string> {
-  if (targetLanguage === "fr" || !text) return text;
+  if (!text) return text;
   try {
-    const response = await fetch(`${API}/translate`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...API_HEADERS },
-      body: JSON.stringify({ texts: [text], target_lang: targetLanguage, source_lang: "fr" }),
-    });
-    if (!response.ok) throw new Error(`Translate error: ${response.status}`);
-    const data = await response.json();
-    const translations = data.translations || [];
-    return (translations[0]?.translated_text || text);
+    const map = await translateFree([text], targetLanguage);
+    return map[text.trim()] || text;
   } catch (err) {
     console.error("Translation failed:", err);
     return text;

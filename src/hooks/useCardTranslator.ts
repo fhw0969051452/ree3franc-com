@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 
-import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
+import { translateFree } from "@/lib/freeTranslate";
 
 const memoryCache: Record<string, Record<string, string>> = {};
 
@@ -67,16 +67,9 @@ export function useCardTranslator(defaultLang: string = "fr") {
       if (missing.length) {
         setLoading(true);
         try {
-          const res = await fetch(`${API}/translate`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", ...API_HEADERS },
-            body: JSON.stringify({ texts: missing, target_lang: target }),
-          });
-          const json = await res.json();
-          const rows: Array<{ original_text: string; translated_text: string }> = json?.translations || [];
-          for (const row of rows) {
-            fresh[row.original_text] = row.translated_text;
-            writeSession(target, row.original_text, row.translated_text);
+          fresh = await translateFree(missing, target);
+          for (const [original, translated] of Object.entries(fresh)) {
+            writeSession(target, original, translated);
           }
         } catch (e) {
           console.warn("translate failed", e);

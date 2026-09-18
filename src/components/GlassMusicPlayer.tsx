@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  Play, Pause, SkipBack, SkipForward, Shuffle, Repeat,  VolumeX,
+  Play, Pause, SkipBack, SkipForward, Shuffle, Repeat,  VolumeX, AudioLines,
   Upload, Loader2, ListMusic, Music4,
 } from "lucide-react";
 import { useIsAdmin } from "@/hooks/use-is-admin";

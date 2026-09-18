@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Languages, Loader2 } from "lucide-react";
 import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
+import { translateFree } from "@/lib/freeTranslate";
 
 export const NEWS_LANGUAGES = [
   { code: "fr", label: "Français" },
@@ -62,16 +63,10 @@ export function NewsTranslationProvider({ children }: { children: React.ReactNod
     texts.forEach((text) => queue.current.delete(text));
     setTranslating(true);
     try {
-      const res = await fetch(`${API}/translate`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", ...API_HEADERS },
-        body: JSON.stringify({ texts, target_lang: lang, source_lang: "fr" }),
-      });
-      if (!res.ok) throw new Error(`translate-${res.status}`);
-      const data = await res.json();
+      const map = await translateFree(texts, lang);
       const next: Record<string, string> = {};
-      (data.translations || []).forEach((row: { original_text: string; translated_text: string }) => {
-        next[`${lang}::${row.original_text}`] = row.translated_text;
+      Object.entries(map).forEach(([original, translated]) => {
+        next[`${lang}::${original}`] = translated;
       });
       setDict((prev) => ({ ...prev, ...next }));
     } catch (error) {

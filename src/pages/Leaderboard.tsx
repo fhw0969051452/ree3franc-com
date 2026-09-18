@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import {  VolumeX } from "lucide-react";
+import { VolumeX, AudioLines } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import podiumVideo from "@/assets/podium-video.mp4.asset.json";
 

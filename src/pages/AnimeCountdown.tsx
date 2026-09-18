@@ -8,6 +8,7 @@ import NeonFooterBar from "@/components/NeonFooterBar";
 import YoutubeBrandCover from "@/components/YoutubeBrandCover";
 import TopVideoBanner from "@/components/TopVideoBanner";
 import PosterCoverflow from "@/components/PosterCoverflow";
+import { translateFree } from "@/lib/freeTranslate";
 import { PageShell } from "@/components/PageShell";
 import countdownVideo from "@/assets/9cb5026160_1.mp4.asset.json";
 import bottomVideo from "@/assets/prochainement-bottom.mp4.asset.json";
@@ -101,17 +102,10 @@ export default function AnimeCountdown() {
 
 
   const translateText = useCallback(async (text: string, targetLanguage: string) => {
-    if (targetLanguage === "fr" || !text) return text;
+    if (!text) return text;
     try {
-      const response = await fetch(`${API}/translate`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ texts: [text], target_lang: targetLanguage }),
-      });
-      if (!response.ok) throw new Error(`Translate error: ${response.status}`);
-      const data = await response.json();
-      const translations = data.translations || [];
-      return translations[0]?.translated_text || text;
+      const map = await translateFree([text], targetLanguage);
+      return map[text.trim()] || text;
     } catch (err) {
       console.error("Translation failed:", err);
       return text;
