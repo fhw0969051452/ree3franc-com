@@ -32,6 +32,7 @@ export default function Podium() {
     const enableSound = () => {
       if (!el.muted) return;
       el.muted = false;
+      setMuted(false);
       el.play().catch(() => {});
     };
     const opts = { passive: true } as AddEventListenerOptions;
