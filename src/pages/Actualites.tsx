@@ -1269,7 +1269,7 @@ function Actualites() {
                     <SelectValue placeholder="Catégorie" />
                   </SelectTrigger>
                   <SelectContent className="theme-panel-surface border-[var(--theme-border-soft)] bg-[rgba(10,14,24,0.95)] text-white">
-                    <SelectItem value="all">Toutes les catégories</SelectItem>
+                    <SelectItem value="all">Chaque catégorie</SelectItem>
                     {categoryOptions.map((item) => (
                       <SelectItem key={item.id} value={item.id}>{item.label}</SelectItem>
                     ))}
@@ -1280,7 +1280,7 @@ function Actualites() {
                     <SelectValue placeholder="Source" />
                   </SelectTrigger>
                   <SelectContent className="theme-panel-surface border-[var(--theme-border-soft)] bg-[rgba(10,14,24,0.95)] text-white">
-                    <SelectItem value="all">Toutes les sources</SelectItem>
+                    <SelectItem value="all">Chaque source</SelectItem>
                     {sourceOptions.map((item) => (
                       <SelectItem key={item.id} value={item.id}>{item.name}</SelectItem>
                     ))}

@@ -477,7 +477,7 @@ export const CinemaMoviesSection = () => {
           aria-label="Filtrer par catégorie"
           data-testid="movies-genre-select"
         >
-          <option value="all">Toutes les catégories</option>
+          <option value="all">Chaque catégorie</option>
           {genres.map(([value, count]) => (
             <option key={value} value={value}>
               {value} ({count})
@@ -492,7 +492,7 @@ export const CinemaMoviesSection = () => {
             aria-label="Filtrer par plateforme"
             data-testid="movies-platform-select"
           >
-            <option value="all">Toutes les plateformes</option>
+            <option value="all">Chaque plateforme</option>
             {platforms.map(([value, count]) => (
               <option key={value} value={value}>
                 {value} ({count})
@@ -514,7 +514,7 @@ export const CinemaMoviesSection = () => {
                 : "border-white/12 bg-white/[0.04] text-white/70 hover:text-white",
             )}
           >
-            Toutes ({items.length})
+            Total ({items.length})
           </button>
           {studios.map(([value, count]) => (
             <button
