@@ -25,6 +25,7 @@ export default function Podium() {
     el.muted = false;
     el.play().catch(() => {
       el.muted = true;
+      setMuted(true);
       el.play().catch(() => {});
     });
 
