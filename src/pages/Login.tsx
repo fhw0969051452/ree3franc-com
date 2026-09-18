@@ -155,6 +155,38 @@ export default function Login() {
                     </div>
                   </div>
 
+                  {isRegister && (
+                    <div>
+                      <label className="text-sm font-medium shop-rgb-text">Confirmation du mot de passe</label>
+                      <div className="relative mt-2">
+                        <input
+                          type="password"
+                          required
+                          value={confirmPassword}
+                          onChange={(e) => {
+                            setConfirmPassword(e.target.value);
+                            if (confirmError) setConfirmError(null);
+                          }}
+                          aria-invalid={Boolean(confirmError)}
+                          data-testid="confirm-password-input"
+                          className={`w-full glass-input text-foreground focus:outline-none focus:ring-2 transition-all shop-rgb-search px-4 py-3 pr-11 rounded-lg ${confirmError ? "ring-2 ring-destructive focus:ring-destructive" : "focus:ring-primary"}`}
+                          placeholder=""
+                        />
+                        <ShieldCheck className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 pointer-events-none" aria-hidden="true" />
+                        {confirmError && (
+                          <div
+                            role="alert"
+                            data-testid="confirm-password-error"
+                            className="rgb-color-exclusion absolute left-0 top-full z-20 mt-2 w-full rounded-xl border border-destructive/60 bg-black/80 px-3 py-2 text-xs text-destructive-foreground backdrop-blur-md shadow-lg"
+                          >
+                            <span className="absolute -top-1 left-6 h-2 w-2 rotate-45 border-l border-t border-destructive/60 bg-black/80" />
+                            {confirmError}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
                     disabled={isLoading}
