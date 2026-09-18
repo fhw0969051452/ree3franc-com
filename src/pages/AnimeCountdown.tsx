@@ -7,6 +7,7 @@ import NeonFooterBar from "@/components/NeonFooterBar";
 import YoutubeBrandCover from "@/components/YoutubeBrandCover";
 import TopVideoBanner from "@/components/TopVideoBanner";
 import { PageShell } from "@/components/PageShell";
+import countdownVideo from "@/assets/9cb5026160_1.mp4.asset.json";
 
 type Media = {
   id: number;
@@ -524,6 +525,21 @@ export default function AnimeCountdown() {
               )}
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="relative px-4 md:px-10 pt-6">
+        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_28px_90px_-42px_rgba(34,211,238,0.5)] aspect-video">
+          <video
+            src={countdownVideo.url}
+            className="absolute inset-0 h-full w-full object-cover"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            aria-label="Bannière vidéo Animés prochainement"
+          />
         </div>
       </section>
 
