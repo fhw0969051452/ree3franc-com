@@ -393,10 +393,10 @@ export const Navbar = () => {
                 </button>
               </div>
 
+              <HelpBubble label="Ton profil" hint="Connexion, favoris et infos de compte.">
+                <UserProfileWidget />
+              </HelpBubble>
               <div className="nav-desktop-tools hidden md:flex gap-2 items-center">
-                <HelpBubble label="Ton profil" hint="Connexion, favoris et infos de compte.">
-                  <UserProfileWidget />
-                </HelpBubble>
                 <HelpBubble label="Ambiance du site" hint="Change les couleurs et le thème néon.">
                   <ThemeSwitcher />
                 </HelpBubble>
