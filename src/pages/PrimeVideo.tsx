@@ -649,7 +649,7 @@ const PrimeVideo = () => {
   }
 
   return (
-    <PageShell className="page-nav-glass">
+    <PageShell className="page-nav-glass cinema-neutral-theme">
 
       {selectedPrime && (
         <section className="w-full pb-8 pt-24 sm:pt-28" data-testid="prime-main-player-section">
@@ -833,13 +833,13 @@ const PrimeVideo = () => {
             </Button>
           </div>
 
-          <div className="mt-8 max-w-5xl mx-auto bg-card/40 backdrop-blur-sm border border-white/10 rounded-[2rem] p-6 sm:p-8">
+          <div className="cinema-description-panel mt-8 max-w-5xl mx-auto rounded-[2rem] p-6 sm:p-8">
             <div className="space-y-5">
               <div className="flex flex-wrap gap-2" data-testid="prime-hero-badges-row">
-                <Badge className="rounded-full border border-sky-300/20 bg-sky-400/10 text-sky-200">Prime sélection</Badge>
-                <Badge variant="outline" className="rounded-full border-white/15 bg-white/5 text-white/80">{selectedPrime.format || "Anime"}</Badge>
-                {selectedPrime.year && <Badge variant="outline" className="rounded-full border-white/15 bg-white/5 text-white/80"><CalendarRange className="mr-1 h-3.5 w-3.5" />{selectedPrime.year}</Badge>}
-                {typeof selectedPrime.score === "number" && <Badge variant="outline" className="rounded-full border-white/15 bg-white/5 text-white/80">{selectedPrime.score}/100</Badge>}
+                <Badge className="cinema-chrome-pill">Prime sélection</Badge>
+                <Badge variant="outline" className="cinema-chrome-pill">{selectedPrime.format || "Anime"}</Badge>
+                {selectedPrime.year && <Badge variant="outline" className="cinema-chrome-pill"><CalendarRange className="mr-1 h-3.5 w-3.5" />{selectedPrime.year}</Badge>}
+                {typeof selectedPrime.score === "number" && <Badge variant="outline" className="cinema-chrome-pill">{selectedPrime.score}/100</Badge>}
               </div>
 
               <div>
@@ -848,6 +848,7 @@ const PrimeVideo = () => {
                   <TranslateCardButton
                     size="sm"
                     align="end"
+                    className="cinema-chrome-control"
                     activeLang={cardLangById[selectedPrime.id] || null}
                     loading={cardTranslator.loading}
                     onTranslate={(lang) => translateCard(selectedPrime, lang)}
@@ -859,12 +860,12 @@ const PrimeVideo = () => {
 
               <div className="flex flex-wrap gap-2" data-testid="prime-smart-badges-row">
                 {smartBadges(selectedPrime).map((badge) => (
-                  <span key={`${selectedPrime.id}-${badge}`} className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-[11px] text-white/84">
+                  <span key={`${selectedPrime.id}-${badge}`} className="cinema-chrome-pill px-3 py-1.5 text-[11px]">
                     {badge}
                   </span>
                 ))}
                 {(selectedPrime.genres || []).slice(0, 4).map((genre) => (
-                  <span key={`${selectedPrime.id}-${genre}`} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] text-white/72">
+                  <span key={`${selectedPrime.id}-${genre}`} className="cinema-chrome-pill px-3 py-1.5 text-[11px]">
                     {genre}
                   </span>
                 ))}
@@ -880,10 +881,8 @@ const PrimeVideo = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={cn(
-                        "inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-[11px] font-semibold transition-colors shadow-sm",
-                        src.isNative
-                          ? "border-sky-400/60 bg-sky-500/25 text-sky-100 hover:bg-sky-500/40 shadow-sky-500/10"
-                          : "border-white/15 bg-white/[0.05] text-white/85 hover:border-white/40"
+                        "cinema-chrome-pill inline-flex items-center gap-1.5 px-4 py-2 text-[11px] font-semibold transition-colors",
+                        src.isNative && "is-active"
                       )}
                       data-testid={`prime-hero-source-${src.provider.replace(/\s+/g, "-").toLowerCase()}`}
                     >
@@ -895,12 +894,12 @@ const PrimeVideo = () => {
               )}
 
               <div className="flex flex-wrap gap-3 pt-2">
-                <Button type="button" className="rounded-full text-white shadow-lg" onClick={() => toggleWatchTonight(selectedPrime.id)} data-testid="prime-watch-tonight-toggle-button">
+                <Button type="button" variant="glass" className="cinema-chrome-pill" onClick={() => toggleWatchTonight(selectedPrime.id)} data-testid="prime-watch-tonight-toggle-button">
                   <Heart className={`h-4 w-4 ${watchTonightIds.includes(selectedPrime.id) ? "fill-current text-rose-400" : ""}`} />
                   {watchTonightIds.includes(selectedPrime.id) ? "Retirer de ce soir" : "À regarder ce soir"}
                 </Button>
                 {selectedPrime.primeUrl && (
-                  <Button asChild variant="glass" className="rounded-full text-white" data-testid="prime-hero-open-external-button">
+                  <Button asChild variant="glass" className="cinema-chrome-pill" data-testid="prime-hero-open-external-button">
                     <a href={selectedPrime.primeUrl} target="_blank" rel="noopener noreferrer">
                       Ouvrir Prime <ExternalLink className="h-4 w-4" />
                     </a>
