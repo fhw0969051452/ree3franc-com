@@ -278,18 +278,6 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
         </div>
       </header>
 
-      <div className="relative mt-5 flex flex-wrap gap-2">
-        {MUSIC_GENRES.map((g) => (
-          <button
-            key={g.id}
-            type="button"
-            onClick={() => { setGenre(g.id); setPage(1); setQuery(""); setSearch(""); }}
-            className={`glass3d-btn rounded-full px-4 py-2 text-xs font-bold text-white ${genre === g.id ? "is-active" : ""}`}
-          >
-            {g.label}
-          </button>
-        ))}
-      </div>
 
       <div className="relative mt-5 overflow-hidden rounded-[1.6rem] border border-white/12 bg-black/20 audio-visual">
         <canvas ref={canvasRef} className="block h-32 w-full sm:h-40" />
