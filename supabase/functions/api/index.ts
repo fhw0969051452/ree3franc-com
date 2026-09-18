@@ -266,6 +266,7 @@ async function libreTranslate(text: string, target: string, source: string): Pro
       return out;
     } catch (error) {
       lastError = error;
+      console.warn("libre endpoint failed", endpoint, String((error as Error)?.message || error));
     }
   }
   throw lastError instanceof Error ? lastError : new Error("libre-failed");
