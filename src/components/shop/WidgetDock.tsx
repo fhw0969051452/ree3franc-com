@@ -413,7 +413,7 @@ const QuizWidget = () => {
           </button>
         ))}
       </div>
-      <p className="text-[10px] text-muted-foreground">Score : <b className="text-primary">{score}</b> / {i+1}</p>
+      <p className="text-[10px] text-muted-foreground">Score : <b className="text-primary">{score}</b></p>
     </div>
   );
 };
