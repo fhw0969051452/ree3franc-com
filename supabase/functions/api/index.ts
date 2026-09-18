@@ -246,10 +246,17 @@ async function libreTranslate(text: string, target: string, source: string): Pro
     try {
       const res = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
+        },
         body: JSON.stringify({ q: text.slice(0, 4500), source: source || "auto", target, format: "text" }),
       });
-      if (!res.ok) throw new Error(`libre-${res.status}`);
+      if (!res.ok) {
+        const detail = (await res.text().catch(() => "")).slice(0, 160);
+        throw new Error(`libre-${res.status}:${endpoint}:${detail}`);
+      }
       const data = await res.json();
       const out = String(data?.translatedText || "");
       if (!out) throw new Error("libre-empty");
