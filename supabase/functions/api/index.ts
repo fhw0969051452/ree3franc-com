@@ -1408,16 +1408,20 @@ async function buildMoviesCatalog(previous: any[] = []) {
       slice.push(plans[(index + step) % plans.length]);
     }
     const batch = await Promise.all(
-      slice.map((plan) =>
-        plan[0] === "tvmaze"
-          ? tvmazePage(Number(plan[1]))
-          : itunesSearch(plan[1], plan[2], plan[3]),
-      ),
+      slice.map((plan) => {
+        if (plan[0] === "tvmaze") return tvmazePage(Number(plan[1]));
+        if (plan[0] === "cinemeta") return cinemetaCatalog(plan[2], plan[1], Number(plan[3]));
+        return itunesSearch(plan[1], plan[2], plan[3]);
+      }),
     );
     for (let slot = 0; slot < batch.length; slot += 1) {
       const plan = slice[slot];
       for (const raw of batch[slot]) {
-        const mapped = plan[0] === "tvmaze" ? mapTvmazeShow(raw) : mapItunesItem(raw, plan[2]);
+        const mapped = plan[0] === "tvmaze"
+          ? mapTvmazeShow(raw)
+          : plan[0] === "cinemeta"
+            ? mapCinemetaItem(raw, plan[2])
+            : mapItunesItem(raw, plan[2]);
         if (!mapped) continue;
         const key = titleKeyOf(mapped.title);
         if (!key || byTitle.has(key)) continue;
