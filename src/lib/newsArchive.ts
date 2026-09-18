@@ -1,7 +1,7 @@
 // Archives locales des articles Actus (IndexedDB).
 // Chaque article affiché est conservé sur l'appareil — texte ET images —
 // pour pouvoir être reconsulté hors ligne depuis /actus/archives.
-import { idbDeleteByPrefix, idbGet, idbSet } from "./animeCache";
+import { idbDeleteByPrefix, idbGet, idbGetStrict, idbSet, idbSetStrict } from "./animeCache";
 import { API_BASE, API_HEADERS } from "./apiBase";
 
 const KEY = "news.archive";
@@ -134,10 +134,24 @@ export async function readNewsArchive(): Promise<ArchivedNews[]> {
   );
 }
 
+// Les écritures sont sérialisées : deux archivages simultanés ne peuvent plus
+// s'écraser l'un l'autre (cause des articles des jours précédents disparus).
+let writeChain: Promise<unknown> = Promise.resolve();
+
 /** Fusionne des articles dans l'archive locale, sans doublons, et copie leurs images. */
-export async function archiveNewsItems(items: ArchivedNews[]): Promise<ArchivedNews[]> {
+export function archiveNewsItems(items: ArchivedNews[]): Promise<ArchivedNews[]> {
+  const run = writeChain.then(() => archiveNewsItemsInner(items)).catch(async () => {
+    return (await idbGet<ArchivedNews[]>(KEY)) ?? [];
+  });
+  writeChain = run;
+  return run;
+}
+
+async function archiveNewsItemsInner(items: ArchivedNews[]): Promise<ArchivedNews[]> {
   const incoming = (items || []).filter((item) => item && (item.slug || item.title));
-  const existing = (await idbGet<ArchivedNews[]>(KEY)) ?? [];
+  // Lecture stricte : si la base est illisible, on n'écrit RIEN (sinon l'archive
+  // serait remplacée par les seuls articles du jour).
+  const existing = (await idbGetStrict<ArchivedNews[]>(KEY)) ?? [];
   if (!incoming.length) return existing;
 
   const byKey = new Map<string, ArchivedNews>();
@@ -166,7 +180,14 @@ export async function archiveNewsItems(items: ArchivedNews[]): Promise<ArchivedN
 
   order.sort((a, b) => (b.__archivedAt ?? 0) - (a.__archivedAt ?? 0));
   const trimmed = order; // conservation sans limite de durée ni de nombre
-  await idbSet(KEY, trimmed);
+  try {
+    await idbSetStrict(KEY, trimmed);
+  } catch {
+    // Espace saturé : on libère les copies d'images (rechargeables) plutôt que
+    // de perdre des articles, puis on réessaie une fois.
+    await idbDeleteByPrefix(IMG_PREFIX);
+    await idbSetStrict(KEY, trimmed);
+  }
 
   // Copie des images en tâche de fond, avec relais pour les sources qui bloquent le navigateur.
   void (async () => {
