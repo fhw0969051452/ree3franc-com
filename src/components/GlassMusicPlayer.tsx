@@ -301,7 +301,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
       ref={shellRef}
       data-testid="aihub-glass-music-player"
       style={floating ? { position: "fixed", left: pos.x, top: pos.y, width: 400, zIndex: 60 } : undefined}
-      className={`glass3d-panel glass3d-surface audio-shell relative w-full overflow-hidden rounded-[2.2rem] p-5 sm:p-7 ${playing && !visualizerPaused ? "is-visualizing" : "is-visualizer-paused"} ${className} ${floating ? "max-h-[86vh] overflow-y-auto shadow-2xl" : ""}`}
+      className={`glass3d-panel glass3d-surface audio-shell relative w-full rounded-[2.2rem] p-5 sm:p-7 ${playing && !visualizerPaused ? "is-visualizing" : "is-visualizer-paused"} ${className} ${floating ? "max-h-[86vh] overflow-y-auto shadow-2xl" : "overflow-hidden"}`}
     >
 
       <header className="relative flex items-center justify-end gap-3">
