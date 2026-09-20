@@ -25,6 +25,7 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
 export const DEFAULT_BACKGROUND_VIDEO_ID = BACKGROUND_VIDEOS[0].id;
 export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = ["bg-new-default", "bg-1"];
 export const BACKGROUND_VIDEO_STORAGE_KEY = "ree3franc:background-video";
+const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "ree3franc:background-video-default:v2";
 export const BACKGROUND_VIDEO_PAGES_KEY = "ree3franc:background-video-pages";
 export const BACKGROUND_VIDEO_PLAYBACK_KEY = "ree3franc:background-video-playback";
 export const BACKGROUND_VIDEO_EVENT = "ree3franc:background-video-change";
@@ -63,6 +64,14 @@ const emit = () => {
 export const getGlobalBackgroundVideoId = (): string => {
   try {
     const stored = localStorage.getItem(BACKGROUND_VIDEO_STORAGE_KEY);
+    const migrated = localStorage.getItem(BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY) === "done";
+    if (!migrated) {
+      localStorage.setItem(BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY, "done");
+      if (!stored || stored === "bg-1") {
+        localStorage.setItem(BACKGROUND_VIDEO_STORAGE_KEY, DEFAULT_BACKGROUND_VIDEO_ID);
+        return DEFAULT_BACKGROUND_VIDEO_ID;
+      }
+    }
     if (stored && BACKGROUND_VIDEOS.some((video) => video.id === stored)) return stored;
   } catch {
     /* ignore */
