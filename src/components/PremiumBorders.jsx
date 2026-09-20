@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
   BACKGROUND_VIDEO_EVENT,
-  getBackgroundVideoById,
+  getBackgroundVideoSequence,
   getStoredBackgroundVideoId,
   isBackgroundVideoPlaying,
 } from '@/lib/backgroundVideos';
@@ -15,14 +15,18 @@ export const PremiumBorders = () => {
   const location = useLocation();
   const pathname = location?.pathname;
   const [backgroundVideoId, setBackgroundVideoIdState] = useState(() => getStoredBackgroundVideoId(pathname));
+  const [sequenceIndex, setSequenceIndex] = useState(0);
   const [playing, setPlaying] = useState(() => isBackgroundVideoPlaying(pathname));
   const [resting, setResting] = useState(false);
-  const backgroundVideoUrl = getBackgroundVideoById(backgroundVideoId).url;
+  const backgroundVideoSequence = getBackgroundVideoSequence(backgroundVideoId);
+  const activeBackgroundVideo = backgroundVideoSequence[sequenceIndex] ?? backgroundVideoSequence[0];
+  const backgroundVideoUrl = activeBackgroundVideo.url;
 
 
   useEffect(() => {
     const sync = () => {
       setBackgroundVideoIdState(getStoredBackgroundVideoId(pathname));
+      setSequenceIndex(0);
       setPlaying(isBackgroundVideoPlaying(pathname));
     };
     sync();
@@ -67,10 +71,13 @@ export const PremiumBorders = () => {
     const handleEnded = () => {
       setResting(true);
       delayTimer = window.setTimeout(() => {
+        if (backgroundVideoSequence.length > 1) {
+          setSequenceIndex((current) => (current + 1) % backgroundVideoSequence.length);
+          return;
+        }
         video.currentTime = 0;
         setResting(false);
-        if (!isBackgroundVideoPlaying(pathname)) return;
-        video.play().catch(() => {});
+        if (isBackgroundVideoPlaying(pathname)) video.play().catch(() => {});
       }, BACKGROUND_VIDEO_LOOP_DELAY_MS);
     };
     video.addEventListener('ended', handleEnded);
@@ -79,7 +86,11 @@ export const PremiumBorders = () => {
       if (delayTimer !== null) window.clearTimeout(delayTimer);
       setResting(false);
     };
-  }, [backgroundVideoUrl, pathname]);
+  }, [backgroundVideoUrl, backgroundVideoSequence.length, pathname]);
+
+  useEffect(() => {
+    setResting(false);
+  }, [backgroundVideoUrl]);
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background">

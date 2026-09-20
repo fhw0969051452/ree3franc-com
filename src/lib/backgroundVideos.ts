@@ -23,6 +23,7 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
 ];
 
 export const DEFAULT_BACKGROUND_VIDEO_ID = BACKGROUND_VIDEOS[0].id;
+export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = ["bg-new-default", "bg-1"];
 export const BACKGROUND_VIDEO_STORAGE_KEY = "ree3franc:background-video";
 export const BACKGROUND_VIDEO_PAGES_KEY = "ree3franc:background-video-pages";
 export const BACKGROUND_VIDEO_PLAYBACK_KEY = "ree3franc:background-video-playback";
@@ -78,6 +79,12 @@ export const getStoredBackgroundVideoId = (pathname?: string): string => {
 
 export const getBackgroundVideoById = (id: string): BackgroundVideoOption =>
   BACKGROUND_VIDEOS.find((video) => video.id === id) ?? BACKGROUND_VIDEOS[0];
+
+/** Le nouveau fond ouvre la séquence, puis redonne la main au fond précédent. */
+export const getBackgroundVideoSequence = (id: string): BackgroundVideoOption[] => {
+  if (id !== DEFAULT_BACKGROUND_VIDEO_ID) return [getBackgroundVideoById(id)];
+  return DEFAULT_BACKGROUND_VIDEO_SEQUENCE.map(getBackgroundVideoById);
+};
 
 /** scope "page" = uniquement la page courante, "site" = tout le site. */
 export const setBackgroundVideoId = (id: string, scope: "page" | "site" = "site", pathname?: string) => {
