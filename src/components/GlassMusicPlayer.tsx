@@ -136,7 +136,8 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
     const el = audioRef.current;
     if (!el || analyserRef.current) return;
     const browserWindow = window as Window & { webkitAudioContext?: typeof AudioContext };
-    const AC = browserWindow.AudioContext || browserWindow.webkitAudioContext;
+    const nativeAudioContext = typeof AudioContext === "undefined" ? undefined : AudioContext;
+    const AC = nativeAudioContext || browserWindow.webkitAudioContext;
     if (!AC) return;
     try {
       const ctx: AudioContext = new AC();
