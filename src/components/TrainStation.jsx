@@ -7629,13 +7629,18 @@ function VehicleCameraRig({ modeRef, trainRef, carRef, controlsRef }) {
 
     target.getWorldPosition(worldPosition);
     const isFirstPerson = view === 'first';
-    const forward = vehicle === 'train' ? 1 : 1;
+    const forward = 1;
+    const isCar = vehicle === 'car';
     desiredPosition.set(
-      worldPosition.x + (isFirstPerson ? 1.4 * forward : -7.5 * forward),
-      worldPosition.y + (isFirstPerson ? 1.45 : 4.2),
-      worldPosition.z + (isFirstPerson ? 0 : 4.8),
+      worldPosition.x + (isFirstPerson ? (isCar ? 0.35 : 1.4) * forward : (isCar ? -9.5 : -7.5) * forward),
+      worldPosition.y + (isFirstPerson ? (isCar ? 1.6 : 1.45) : (isCar ? 6.8 : 4.2)),
+      worldPosition.z + (isFirstPerson ? 0 : (isCar ? 8.5 : 4.8)),
     );
-    desiredLookAt.set(worldPosition.x + 9 * forward, worldPosition.y + 1.1, worldPosition.z);
+    desiredLookAt.set(
+      worldPosition.x + (isCar ? 12 : 9) * forward,
+      worldPosition.y + (isCar ? 1.45 : 1.1),
+      worldPosition.z,
+    );
 
     const teleported = previousWorldPosition.distanceToSquared(worldPosition) > 900;
     const blend = teleported ? 1 : 1 - Math.exp(-(isFirstPerson ? 10 : 4.5) * Math.min(delta, 0.05));
