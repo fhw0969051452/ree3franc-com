@@ -7992,6 +7992,8 @@ export function TrainStationReplicaWorld({
   includeLocalLights = true,
   replicaLite = false,
   replicaSouthAvenue = false,
+  trackedTrainRef = null,
+  trackedCarRef = null,
 }) {
   const trainSpeedScale = replicaLite ? 0.45 : 1;
 
@@ -8025,7 +8027,7 @@ export function TrainStationReplicaWorld({
       {!isMobile && <TrackSafetyBarriers isNight={isNight} />}
 
       <MaglevTrain railZ={2} speed={14 * trainSpeedScale} color="#E8E8E8" startX={-78} />
-      <AnimatedTGV railZ={4.5} startX={-72} onHorn={replicaLite ? null : onTrainHorn} />
+      <AnimatedTGV railZ={4.5} startX={-72} onHorn={replicaLite ? null : onTrainHorn} trackingRef={trackedTrainRef} />
       <ICETrain railZ={7} speed={7 * trainSpeedScale} startX={62} />
       <FreightTrain railZ={9.5} speed={-4 * trainSpeedScale} startX={82} />
 
@@ -8036,7 +8038,7 @@ export function TrainStationReplicaWorld({
 
       {!replicaLite && <CityBackground isNight={isNight} />}
       {!isMobile && <ParkingCars />}
-      {!isMobile && !replicaLite && <MovingCars />}
+      {!replicaLite && <MovingCars trackingRef={trackedCarRef} />}
       {!isMobile && <StreetLamps isNight={isNight} />}
       {!isMobile && <UrbanFurniture isNight={isNight} />}
       {!isMobile && <BridgeMovingWalkways isNight={isNight} />}
