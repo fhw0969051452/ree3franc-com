@@ -3604,7 +3604,7 @@ function SmallIsland({ tod }) {
 }
 
 // ─── Fishing Boat — petit bateau de pêche ───────────────────
-function FishingBoat({ tod }) {
+function FishingBoat({ tod, trackingRef }) {
   const ref = useRef();
   const wakeRef = useRef();
   const positionRef = useRef(new THREE.Vector3(30, -2.2, 30));
@@ -3655,7 +3655,10 @@ function FishingBoat({ tod }) {
   });
 
   return (
-    <group ref={ref} position={[-5, -1.5, 30]}>
+    <group ref={(node) => {
+      ref.current = node;
+      if (trackingRef) trackingRef.current = node;
+    }} position={[-5, -1.5, 30]}>
       {/* Hull */}
       <mesh position={[0, 0.15, 0]}>
         <boxGeometry args={[1.4, 0.5, 3.5]} />
@@ -6972,7 +6975,7 @@ function ClickToFly({ controlsRef, cameraRef, autoRotateRef, stopIntroRotation }
   return null;
 }
 
-function FerryCameraController({ controlsRef, cameraRef, autoRotateRef, initialView, defaultView, seaView, birdView, trainCityView, streetView, panoramaView, stopIntroRotation }) {
+function FerryCameraController({ controlsRef, cameraRef, autoRotateRef, initialView, defaultView, seaView, birdView, trainCityView, streetView, panoramaView, stopIntroRotation, onOrbitMode }) {
   const { camera, invalidate } = useThree();
   const ferryAnimRef = useRef(null);
 
@@ -6981,6 +6984,7 @@ function FerryCameraController({ controlsRef, cameraRef, autoRotateRef, initialV
 
     const smoothPreset = (preset, enableAutoRotate = false, cancelIntro = true) => {
       if (!controlsRef.current || !cameraRef.current) return;
+      onOrbitMode?.();
       if (cancelIntro) stopIntroRotation?.();
       if (ferryAnimRef.current) cancelAnimationFrame(ferryAnimRef.current);
       const cam = cameraRef.current;
@@ -7054,7 +7058,37 @@ function FerryCameraController({ controlsRef, cameraRef, autoRotateRef, initialV
       delete window.setFerryPanoramaView;
       delete window.stopFerryAutoCameraSequence;
     };
-  }, [camera, controlsRef, cameraRef, autoRotateRef, initialView, defaultView, seaView, birdView, trainCityView, streetView, panoramaView, stopIntroRotation, invalidate]);
+  }, [camera, controlsRef, cameraRef, autoRotateRef, initialView, defaultView, seaView, birdView, trainCityView, streetView, panoramaView, stopIntroRotation, invalidate, onOrbitMode]);
+  return null;
+}
+
+function FerryVehicleCameraRig({ mode, boatRef, controlsRef }) {
+  const worldPosition = useMemo(() => new THREE.Vector3(), []);
+  const worldQuaternion = useMemo(() => new THREE.Quaternion(), []);
+  const desiredPosition = useMemo(() => new THREE.Vector3(), []);
+  const desiredLookAt = useMemo(() => new THREE.Vector3(), []);
+  const localOffset = useMemo(() => new THREE.Vector3(), []);
+  const forward = useMemo(() => new THREE.Vector3(), []);
+  const previousWorldPosition = useMemo(() => new THREE.Vector3(), []);
+
+  useFrame(({ camera }, delta) => {
+    if (mode === 'orbit' || !boatRef.current) return;
+    boatRef.current.getWorldPosition(worldPosition);
+    boatRef.current.getWorldQuaternion(worldQuaternion);
+    forward.set(0, 0, 1).applyQuaternion(worldQuaternion).normalize();
+    const firstPerson = mode === 'boat-first';
+    localOffset.set(0, firstPerson ? 1.15 : 4.8, firstPerson ? 0.15 : -8).applyQuaternion(worldQuaternion);
+    desiredPosition.copy(worldPosition).add(localOffset);
+    desiredLookAt.copy(worldPosition).addScaledVector(forward, firstPerson ? 13 : 5).add(new THREE.Vector3(0, 0.8, 0));
+    const teleported = previousWorldPosition.distanceToSquared(worldPosition) > 900;
+    const blend = teleported ? 1 : 1 - Math.exp(-(firstPerson ? 9 : 4) * Math.min(delta, 0.05));
+    camera.position.lerp(desiredPosition, blend);
+    camera.up.set(0, 1, 0);
+    camera.lookAt(desiredLookAt);
+    previousWorldPosition.copy(worldPosition);
+    if (controlsRef.current) controlsRef.current.target.copy(desiredLookAt);
+  }, 1);
+
   return null;
 }
 
@@ -7101,6 +7135,8 @@ function FerryGameplayHUD() {
                 ['Vue Ville', 'setFerryTrainCityView'],
                 ['Vue Rue', 'setFerryStreetView'],
                 ['Panorama', 'setFerryPanoramaView'],
+                ['À bord du bateau', 'setBoatOnboardView'],
+                ['Suivre le bateau', 'setBoatFollowView'],
               ].map(([label, action]) => (
                 <button
                   key={action}
@@ -7137,6 +7173,8 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const controlsRef = useRef();
   const cameraRef = useRef();
   const autoRotateRef = useRef(false);
+  const trackedBoatRef = useRef();
+  const [vehicleCameraMode, setVehicleCameraMode] = useState('orbit');
   
   // Séquence caméra automatique au démarrage
   const [introRotationActive, setIntroRotationActive] = useState(false);
@@ -7160,6 +7198,15 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
     introProgressRef.current = 0;
     setIntroRotationActive(false);
   }, []);
+
+  useEffect(() => {
+    window.setBoatOnboardView = () => { stopIntroRotation(); setVehicleCameraMode('boat-first'); };
+    window.setBoatFollowView = () => { stopIntroRotation(); setVehicleCameraMode('boat-follow'); };
+    return () => {
+      delete window.setBoatOnboardView;
+      delete window.setBoatFollowView;
+    };
+  }, [stopIntroRotation]);
 
   // Centres d'orbite pour chaque élément
   const jetSkiAreaCenter = useMemo(() => [-70, 2, -28], []);
@@ -7714,7 +7761,8 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const night = tod < 0.18 || tod > 0.82;
 
   return <>
-    <FerryCameraController controlsRef={controlsRef} cameraRef={cameraRef} autoRotateRef={autoRotateRef} initialView={initialView} defaultView={defaultView} seaView={seaView} birdView={birdView} trainCityView={trainCityView} streetView={streetView} panoramaView={panoramaView} stopIntroRotation={stopIntroRotation} />
+    <FerryCameraController controlsRef={controlsRef} cameraRef={cameraRef} autoRotateRef={autoRotateRef} initialView={initialView} defaultView={defaultView} seaView={seaView} birdView={birdView} trainCityView={trainCityView} streetView={streetView} panoramaView={panoramaView} stopIntroRotation={stopIntroRotation} onOrbitMode={() => setVehicleCameraMode('orbit')} />
+    <FerryVehicleCameraRig mode={vehicleCameraMode} boatRef={trackedBoatRef} controlsRef={controlsRef} />
     <ClickToFly controlsRef={controlsRef} cameraRef={cameraRef} autoRotateRef={autoRotateRef} stopIntroRotation={stopIntroRotation} />
     <Sky tod={tod} />
     <Lighting tod={tod} />
@@ -7735,7 +7783,7 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
     <CargoPorts tod={tod} />
     <CoastalHarborsAndFleet tod={tod} />
     <SmallIsland tod={tod} />
-    <FishingBoat tod={tod} />
+    <FishingBoat tod={tod} trackingRef={trackedBoatRef} />
     <ShoppingMall tod={tod} />
     {!compactScene && <MarinaBuildingSeaLevel tod={tod} />}
     <LuxuryYachts tod={tod} />
@@ -7751,6 +7799,7 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
     
     <OrbitControls
       ref={controlsRef}
+      enabled={vehicleCameraMode === 'orbit'}
       enablePan={true}
       enableZoom={true}
       enableRotate={true}
