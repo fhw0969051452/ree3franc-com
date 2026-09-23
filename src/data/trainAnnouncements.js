@@ -88,6 +88,9 @@ const HUB_PLACES = {
     { name: 'City Lifestyle District', activity: 'découvrir les styles et les rencontres de la ville' },
     { name: 'Passage souterrain', activity: 'rejoindre rapidement les autres quais' },
     { name: 'arrêt City Bus et Tram A', activity: 'continuer la découverte de la ville' },
+    { name: 'Gares Nord, Est, Sud et Ouest', activity: 'explorer les différents quartiers du réseau urbain' },
+    { name: 'Place Cinéma', activity: 'partager une séance et découvrir les films du moment' },
+    { name: 'Pavillon Anime', activity: 'retrouver les prochaines sorties et les passionnés' },
   ],
   ferry: [
     { name: 'Marina', activity: 'admirer les bateaux et commencer une promenade maritime' },
@@ -102,6 +105,9 @@ const HUB_PLACES = {
     { name: 'restaurant flottant', activity: 'ouvrir l’appétit avec une vue panoramique' },
     { name: 'grande scène', activity: 'profiter des concerts et du festival' },
     { name: 'ponton de la Baie', activity: 'rencontrer les voyageurs et partager un sourire' },
+    { name: 'pont piscine et solarium', activity: 'nager, se détendre et profiter du soleil' },
+    { name: 'fête du pont', activity: 'danser, écouter le concert et rencontrer les visiteurs' },
+    { name: 'Quai Littoral', activity: 'découvrir les départs maritimes et la vie du port' },
   ],
 };
 
