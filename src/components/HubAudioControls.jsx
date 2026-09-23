@@ -149,6 +149,16 @@ const HubAudioControls = ({
             exit={{ opacity: 0, scale: 0.8, y: 10 }}
             className={`mb-3 rounded-2xl p-4 border min-w-[180px] ${isTrainHub ? 'bg-slate-950/92 border-cyan-200/20' : 'bg-black/92  border-white/20'}`}
           >
+            {/* Mute */}
+            <button
+              onClick={() => setIsMuted?.(!isMuted)}
+              data-testid={`hub-audio-mute-button-${hubType}`}
+              className="mb-3 w-full py-2 px-3 rounded-xl flex items-center justify-center gap-2 border border-white/20 bg-white/10 text-white/80 hover:bg-white/20 transition-all"
+            >
+              {isMuted ? <FiVolumeX /> : <AudioLines className="h-4 w-4" />}
+              <span className="text-xs font-medium">{isMuted ? 'Son coupé' : 'Son actif'}</span>
+            </button>
+
             {/* Volume Slider */}
             <div className="mb-4">
               <div className="flex items-center justify-between mb-2">
@@ -263,32 +273,17 @@ const HubAudioControls = ({
         )}
       </AnimatePresence>
 
-      {/* Main Control Button */}
-      <div className="flex items-center gap-2">
-        {/* Mute Button */}
-        <motion.button
-          onClick={() => setIsMuted?.(!isMuted)}
-          data-testid={`hub-audio-mute-button-${hubType}`}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          className="sound-orb-btn p-3 rounded-full"
-        >
-          {isMuted ? <FiVolumeX size={18} /> : <AudioLines className="h-[18px] w-[18px]" />}
-        </motion.button>
-
-        {/* Expand Button */}
+      {/* Icône unique sur le bord du hub */}
+      <div className="flex items-center">
         <motion.button
           onClick={() => setIsExpanded(!isExpanded)}
           data-testid={`hub-audio-expand-button-${hubType}`}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          className={`p-3 rounded-full  border transition-all ${
-            isExpanded 
-              ? 'bg-cyan-500/30 border-cyan-400/50 text-cyan-300' 
-              : 'bg-black/50 border-white/20 text-white/80 hover:bg-black/92'
-          }`}
+          title="Options du son"
+          className="sound-orb-btn p-3 rounded-full"
         >
-          <FiMusic size={18} />
+          {isMuted ? <FiVolumeX size={18} /> : <AudioLines className="h-[18px] w-[18px]" />}
         </motion.button>
       </div>
     </div>
