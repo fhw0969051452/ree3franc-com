@@ -1,6 +1,6 @@
 // Sound Effects Hook for Interactive Hubs - PREMIUM AUDIO
 import { useCallback, useRef, useState, useEffect } from 'react';
-import { getRandomTrainAnnouncement } from '../data/trainAnnouncements';
+import { getHubAnnouncementSequence, getRandomHubAnnouncement, getRandomTrainAnnouncement } from '../data/trainAnnouncements';
 
 // Create audio context and oscillator-based sounds
 export function useSoundEffects() {
@@ -8,6 +8,8 @@ export function useSoundEffects() {
   const ambientNodesRef = useRef({});
   const activeAnnouncementAudioRef = useRef(null);
   const announcementTimeoutRef = useRef(null);
+  const speechRunRef = useRef(0);
+  const lastVoiceNameRef = useRef('');
   const [isMuted, setIsMuted] = useState(true);
   const [masterVolume, setMasterVolume] = useState(0.5);
 
@@ -125,35 +127,45 @@ export function useSoundEffects() {
     const quality = /natural|neural|premium|enhanced|siri|google|wavenet|studio/i;
     const best = pool.filter((v) => quality.test(v.name || ''));
     const list = best.length ? best : pool;
+    const rotated = list.filter((voice) => voice.name !== lastVoiceNameRef.current);
+    const available = rotated.length ? rotated : list;
 
     // Rotation pour varier les timbres d'une annonce à l'autre.
-    return list[Math.floor(Math.random() * list.length)];
+    const selected = available[Math.floor(Math.random() * available.length)];
+    lastVoiceNameRef.current = selected?.name || '';
+    return selected;
   }, []);
 
   const playSpeechFallback = useCallback((textOrAnnouncement, options = {}) => {
     try {
       const announcement = typeof textOrAnnouncement === 'string' ? { text: textOrAnnouncement } : (textOrAnnouncement || {});
-      const text = announcement.text;
-      if (!text || !('speechSynthesis' in window)) {
+      const segments = announcement.segments?.length
+        ? announcement.segments
+        : [{ ...(announcement.voiceProfile || {}), text: announcement.text, lang: announcement.lang }];
+      if (!segments[0]?.text || !('speechSynthesis' in window)) {
         return;
       }
 
-      const profile = announcement.voiceProfile || {};
-      const lang = options.lang || announcement.lang || profile.lang || 'fr-FR';
-
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = lang;
-      utterance.rate = profile.rate ?? 0.94;
-      utterance.pitch = profile.pitch ?? 1;
-      utterance.volume = masterVolume;
-
-      const speak = () => {
+      const runId = ++speechRunRef.current;
+      const speakSegment = (index = 0) => {
+        if (speechRunRef.current !== runId || index >= segments.length) return;
+        const segment = segments[index];
+        const lang = options.lang || segment.lang || announcement.lang || 'fr-FR';
+        const utterance = new SpeechSynthesisUtterance(segment.text);
+        utterance.lang = lang;
+        utterance.rate = segment.rate ?? 0.94;
+        utterance.pitch = segment.pitch ?? 1;
+        utterance.volume = masterVolume;
         const voice = pickBestVoice(lang);
         if (voice) {
           utterance.voice = voice;
           utterance.lang = voice.lang || lang;
         }
+        utterance.onend = () => {
+          if (speechRunRef.current !== runId) return;
+          setTimeout(() => speakSegment(index + 1), 420 + Math.floor(Math.random() * 380));
+        };
         window.speechSynthesis.speak(utterance);
       };
 
@@ -161,19 +173,20 @@ export function useSoundEffects() {
         // Les voix arrivent parfois de façon asynchrone au premier appel.
         window.speechSynthesis.onvoiceschanged = () => {
           window.speechSynthesis.onvoiceschanged = null;
-          speak();
+          speakSegment();
         };
-        setTimeout(speak, 300);
+        setTimeout(speakSegment, 300);
         return;
       }
 
-      speak();
+      speakSegment();
     } catch (e) {
       console.log('Speech fallback not available');
     }
   }, [masterVolume, pickBestVoice]);
 
   const stopAnnouncementAudio = useCallback(() => {
+    speechRunRef.current += 1;
     if (announcementTimeoutRef.current) {
       clearTimeout(announcementTimeoutRef.current);
       announcementTimeoutRef.current = null;
@@ -236,6 +249,24 @@ export function useSoundEffects() {
 
     return announcement;
   }, [isMuted, masterVolume, playAnnouncementJingle, playSpeechFallback, stopAnnouncementAudio]);
+
+  const playHubAnnouncementSequence = useCallback((announcementType = 'fun', hubType = 'train') => {
+    const announcements = getHubAnnouncementSequence(announcementType, hubType);
+    const first = announcements[0] || getRandomHubAnnouncement(announcementType, hubType);
+    if (!first) return null;
+
+    const combined = {
+      ...first,
+      text: announcements.map((announcement) => announcement.text).join('  '),
+      segments: announcements.flatMap((announcement) => announcement.segments || [{
+        ...(announcement.voiceProfile || {}),
+        text: announcement.text,
+        lang: announcement.lang,
+      }]),
+      displayMs: announcements.reduce((total, announcement) => total + (announcement.displayMs || 7000), 0),
+    };
+    return playStationAnnouncement(announcementType, combined);
+  }, [playStationAnnouncement]);
 
   // Quick platform announcement chime
   const playPlatformChime = useCallback(() => {
@@ -657,6 +688,7 @@ export function useSoundEffects() {
     playStationBell,
     playAnnouncementJingle,
     playStationAnnouncement,
+    playHubAnnouncementSequence,
     stopAnnouncementAudio,
     playPlatformChime,
     playTrainBrakes,
