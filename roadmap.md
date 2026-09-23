@@ -54,3 +54,5 @@
 - [x] Rendre les choix de langue et de voix lisibles, puis vérifier les boutons et les annonces partout dans le Hub.
 - [x] Ajouter une vue libre ciblée pour la Marina, le Parc, le Pont piscine, les Gares satellites, le Cinéma et le Pavillon Anime.
 - [ ] Confirmer que l'utilisation ordinaire du Hub ne déclenche aucun crédit IA et identifier les tâches externes pouvant encore consommer du calcul.
+- [ ] Fermer le panneau des vues par défaut, retirer son titre et placer son chevron en haut à droite.
+- [ ] Réduire durablement la charge graphique du Hub pour éviter les crashs pendant une navigation prolongée.
