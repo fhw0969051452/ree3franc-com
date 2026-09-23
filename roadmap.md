@@ -35,3 +35,8 @@
 - [x] Varier les annonces avec les ouvertures, festivals et rencontres réellement présents dans le parc.
 - [x] Ajouter la langue et la voix aux contrôles des Hubs, avec rotation automatique persistante.
 - [x] Intégrer les lieux réels des deux Hubs aux annonces sur le sport, l'appétit, la découverte, le style et les rencontres positives.
+
+## Caméras embarquées des Hubs
+- [x] Ajouter les vues première personne et suivi extérieur sur un train et une auto du Hub Train.
+- [x] Ajouter les vues première personne et suivi extérieur sur un bateau en mouvement du Hub Baie.
+- [x] Vérifier les six vues, le retour libre et les cadrages sur ordinateur et mobile.

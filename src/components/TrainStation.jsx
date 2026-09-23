@@ -947,7 +947,7 @@ function TGVWagon({ color = "#1e2d5a", doorsOpen = false }) {
 }
 
 // ─── TGV Animé ─────────────────────────────────────────────
-function AnimatedTGV({ railZ, startX = -25, onHorn }) {
+function AnimatedTGV({ railZ, startX = -25, onHorn, trackingRef }) {
   const trainRef = useRef();
   const stopStateRef = useRef(false);
   const opacityRef = useRef(1);
@@ -1008,7 +1008,10 @@ function AnimatedTGV({ railZ, startX = -25, onHorn }) {
 
   return (
     <group 
-      ref={trainRef} 
+      ref={(node) => {
+        trainRef.current = node;
+        if (trackingRef) trackingRef.current = node;
+      }}
       position={[startX, RAIL_TOP_Y + 0.04, railZ]}
       onClick={handleClick}
       onPointerOver={() => setIsHovered(true)}
@@ -5522,7 +5525,7 @@ function ParkingCars() {
 }
 
 // Moving cars on the road
-function MovingCars() {
+function MovingCars({ trackingRef }) {
   const carRef1 = useRef();
   const carRef2 = useRef();
   const carRef3 = useRef();
@@ -5561,7 +5564,10 @@ function MovingCars() {
   
   return (
     <group>
-      <group ref={carRef1} position={[-30, 0.08, -4.5]}>
+      <group ref={(node) => {
+        carRef1.current = node;
+        if (trackingRef) trackingRef.current = node;
+      }} position={[-30, 0.08, -4.5]}>
         <CarModel color="#2a3a5a" direction={1} />
       </group>
       <group ref={carRef2} position={[20, 0.08, -7.5]}>
@@ -7607,9 +7613,56 @@ function DoubleRightClickZoom({ controlsRef }) {
   return null;
 }
 
+function VehicleCameraRig({ modeRef, trainRef, carRef, controlsRef }) {
+  const desiredPosition = useMemo(() => new THREE.Vector3(), []);
+  const desiredLookAt = useMemo(() => new THREE.Vector3(), []);
+  const worldPosition = useMemo(() => new THREE.Vector3(), []);
+  const previousWorldPosition = useMemo(() => new THREE.Vector3(), []);
+  const previousModeRef = useRef('orbit');
+
+  useFrame(({ camera }, delta) => {
+    const mode = modeRef.current;
+    if (mode === 'orbit') return;
+    const [vehicle, view] = mode.split('-');
+    const targetRef = vehicle === 'train' ? trainRef : carRef;
+    const target = targetRef.current;
+    if (!target) return;
+
+    target.getWorldPosition(worldPosition);
+    const isFirstPerson = view === 'first';
+    const forward = 1;
+    const isCar = vehicle === 'car';
+    desiredPosition.set(
+      worldPosition.x + (isFirstPerson ? (isCar ? 1.5 : 1.4) * forward : (isCar ? -8.5 : -7.5) * forward),
+      worldPosition.y + (isFirstPerson ? (isCar ? 2.2 : 1.45) : (isCar ? 4.8 : 4.2)),
+      worldPosition.z + (isFirstPerson ? 0 : (isCar ? -2.2 : 4.8)),
+    );
+    desiredLookAt.set(
+      worldPosition.x + (isCar ? 12 : 9) * forward,
+      worldPosition.y + (isCar ? 1.45 : 1.1),
+      worldPosition.z,
+    );
+
+    const modeChanged = previousModeRef.current !== mode;
+    const teleported = previousWorldPosition.distanceToSquared(worldPosition) > 900;
+    const blend = modeChanged || teleported ? 1 : 1 - Math.exp(-(isFirstPerson ? 10 : 4.5) * Math.min(delta, 0.05));
+    camera.position.lerp(desiredPosition, blend);
+    camera.up.set(0, 1, 0);
+    camera.lookAt(desiredLookAt);
+    previousWorldPosition.copy(worldPosition);
+    previousModeRef.current = mode;
+    if (controlsRef.current) controlsRef.current.target.copy(desiredLookAt);
+  });
+
+  return null;
+}
+
 function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, shouldDisableHeavyEffects, preferFastDesktop }) {
   const controlsRef = useRef();
   const cameraRef = useRef();
+  const trackedTrainRef = useRef();
+  const trackedCarRef = useRef();
+  const vehicleCameraModeRef = useRef('orbit');
   const [firstPersonActive, setFirstPersonActive] = useState(false);
   // Vue piétonne placée devant l'entrée privée, face à son enseigne
   const defaultCamera = useMemo(() => ({
@@ -7674,10 +7727,18 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
   }, []);
 
   const applyTrainCameraPreset = useCallback((preset) => {
+    vehicleCameraModeRef.current = 'orbit';
+    if (controlsRef.current) controlsRef.current.enabled = true;
+    setFirstPersonActive(false);
+    setIntroRotationActive(false);
     smoothTransition(preset);
   }, [smoothTransition]);
 
   const applyDefaultTrainCamera = useCallback(() => {
+    vehicleCameraModeRef.current = 'orbit';
+    if (controlsRef.current) controlsRef.current.enabled = true;
+    setFirstPersonActive(false);
+    setIntroRotationActive(false);
     if (!controlsRef.current || !cameraRef.current) return;
     const [cx, cy, cz] = defaultCamera.position;
     const [tx, ty, tz] = defaultCamera.target;
@@ -7740,13 +7801,24 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
     window.resetTrainCamera = () => {
       applyDefaultTrainCamera();
     };
-    window.setTrainStreetView = () => smoothTransition(streetCamera);
-    window.setTrainAerialView = () => smoothTransition(aerialCamera);
-    window.setTrainPlatformView = () => smoothTransition(platformCamera);
-    window.setTrainCityView = () => smoothTransition(cityCamera);
-    window.setTrainRearView = () => smoothTransition(rearCamera);
-    window.setTrainSouthCityView = () => smoothTransition(southCityCamera);
-    window.startFirstPersonWalk = () => setFirstPersonActive(true);
+    window.setTrainStreetView = () => applyTrainCameraPreset(streetCamera);
+    window.setTrainAerialView = () => applyTrainCameraPreset(aerialCamera);
+    window.setTrainPlatformView = () => applyTrainCameraPreset(platformCamera);
+    window.setTrainCityView = () => applyTrainCameraPreset(cityCamera);
+    window.setTrainRearView = () => applyTrainCameraPreset(rearCamera);
+    window.setTrainSouthCityView = () => applyTrainCameraPreset(southCityCamera);
+    window.startFirstPersonWalk = () => { vehicleCameraModeRef.current = 'orbit'; if (controlsRef.current) controlsRef.current.enabled = false; setIntroRotationActive(false); setFirstPersonActive(true); };
+    const startVehicleCamera = (mode) => {
+      if (animRef.current) cancelAnimationFrame(animRef.current);
+      vehicleCameraModeRef.current = mode;
+      if (controlsRef.current) controlsRef.current.enabled = false;
+      setIntroRotationActive(false);
+      setFirstPersonActive(false);
+    };
+    window.setTrainOnboardView = () => startVehicleCamera('train-first');
+    window.setTrainFollowView = () => startVehicleCamera('train-follow');
+    window.setCarOnboardView = () => startVehicleCamera('car-first');
+    window.setCarFollowView = () => startVehicleCamera('car-follow');
     return () => {
       delete window.resetTrainCamera;
       delete window.setTrainStreetView;
@@ -7756,8 +7828,12 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
       delete window.setTrainRearView;
       delete window.setTrainSouthCityView;
       delete window.startFirstPersonWalk;
+      delete window.setTrainOnboardView;
+      delete window.setTrainFollowView;
+      delete window.setCarOnboardView;
+      delete window.setCarFollowView;
     };
-  }, [applyDefaultTrainCamera, smoothTransition, streetCamera, aerialCamera, platformCamera, cityCamera, rearCamera, southCityCamera]);
+  }, [applyDefaultTrainCamera, applyTrainCameraPreset, streetCamera, aerialCamera, platformCamera, cityCamera, rearCamera, southCityCamera]);
 
   const compactScene = shouldReduceParticles || shouldDisableHeavyEffects || preferFastDesktop;
 
@@ -7765,6 +7841,7 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
     <>
       <CameraController />
       <IntroRotation />
+      <VehicleCameraRig modeRef={vehicleCameraModeRef} trainRef={trackedTrainRef} carRef={trackedCarRef} controlsRef={controlsRef} />
 
       {/* Enhanced Lighting */}
       <ambientLight intensity={isNight ? 0.2 : 0.6} />
@@ -7819,7 +7896,7 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
       <MaglevTrain railZ={2} speed={14} color="#E8E8E8" startX={-78} />
       
       {/* Voie 2: TGV - Arrêt en gare + couleurs dynamiques */}
-      <AnimatedTGV railZ={4.5} startX={-72} onHorn={onTrainHorn} />
+      <AnimatedTGV railZ={4.5} startX={-72} onHorn={onTrainHorn} trackingRef={trackedTrainRef} />
       
       {/* Voie 3: ICE - Train allemand premium (blanc/rouge) - Arrêt en gare */}
       <ICETrain railZ={7} speed={7} startX={62} />
@@ -7839,7 +7916,7 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
       {/* ═══ PREMIUM 360° CITY ELEMENTS ═══ */}
       <CityBackground isNight={isNight} />
       {!isMobile && <ParkingCars />}
-      {!isMobile && <MovingCars />}
+      <MovingCars trackingRef={trackedCarRef} />
       {!isMobile && <StreetLamps isNight={isNight} />}
       {!isMobile && <UrbanFurniture isNight={isNight} />}
       {!isMobile && <BridgeMovingWalkways isNight={isNight} />}
@@ -7883,6 +7960,7 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
       <DoubleRightClickZoom controlsRef={controlsRef} />
       <OrbitControls
         ref={controlsRef}
+        enabled={true}
         enablePan={true}
         enableZoom={true}
         enableRotate={true}
@@ -8171,7 +8249,7 @@ const TrainStation = memo(() => {
           </motion.button>
 
           {/* Camera Views Panel */}
-          <div className="absolute bottom-2 sm:bottom-4 left-14 sm:left-16 z-50 flex items-center gap-1 sm:gap-1.5" data-testid="train-camera-views">
+          <div className="absolute bottom-2 sm:bottom-4 left-14 sm:left-16 right-2 z-50 flex items-center gap-1 sm:gap-1.5 overflow-x-auto pb-1" data-testid="train-camera-views">
             {[
               { label: 'Aérienne', icon: '🦅', fn: () => window.setTrainAerialView?.(), id: 'aerial' },
               { label: 'Quais', icon: '🚉', fn: () => window.setTrainPlatformView?.(), id: 'platform' },
@@ -8179,6 +8257,10 @@ const TrainStation = memo(() => {
               { label: 'Ville Sud', icon: '🌆', fn: () => window.setTrainSouthCityView?.(), id: 'south-city' },
               { label: 'Arrière', icon: '🔄', fn: () => window.setTrainRearView?.(), id: 'rear' },
               { label: 'Balade', icon: '🚶', fn: () => window.startFirstPersonWalk?.(), id: 'first-person' },
+              { label: 'À bord du train', icon: '🚆', fn: () => window.setTrainOnboardView?.(), id: 'train-onboard' },
+              { label: 'Suivre le train', icon: '🎥', fn: () => window.setTrainFollowView?.(), id: 'train-follow' },
+              { label: 'À bord de l’auto', icon: '🚗', fn: () => window.setCarOnboardView?.(), id: 'car-onboard' },
+              { label: 'Suivre l’auto', icon: '🎬', fn: () => window.setCarFollowView?.(), id: 'car-follow' },
             ].map(v => (
               <motion.button
                 key={v.id}
