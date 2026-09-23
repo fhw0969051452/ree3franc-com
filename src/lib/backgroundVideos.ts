@@ -1,4 +1,5 @@
-import legacyVideo from "@/assets/background-video-premier.mp4.asset.json";
+import latestVideo from "@/assets/9cb502619925524560_1.mp4.asset.json";
+import previousDefaultVideo from "@/assets/9cb5026199254560_1.mp4.asset.json";
 import newDefaultVideo from "@/assets/9cb5026199254560_1.mp4.asset.json";
 import video1 from "@/assets/9cb5026160_1.mp4.asset.json";
 import video2 from "@/assets/9cb5061620_1.mp4.asset.json";
