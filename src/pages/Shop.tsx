@@ -256,7 +256,15 @@ const Shop = () => {
             className="aspect-[9/16] w-full max-w-xs justify-self-center rounded-2xl border border-border bg-transparent object-cover shadow-2xl"
             aria-label="Vidéo Magasin centre"
           />
-          <div className="hidden aspect-[9/16] w-full max-w-xs justify-self-end sm:block" aria-hidden="true" />
+          <video
+            src={magasinBordDroit.url}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="hidden aspect-[9/16] w-full max-w-xs justify-self-end rounded-2xl border border-border bg-transparent object-cover shadow-2xl sm:block"
+            aria-label="Vidéo Magasin droite"
+          />
         </div>
         <img
           src={shopLogo.url}
