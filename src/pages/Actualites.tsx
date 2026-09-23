@@ -36,6 +36,8 @@ import { toast } from "@/components/ui/sonner";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import { archiveNewsItems, readNewsArchive, type ArchivedNews } from "@/lib/newsArchive";
+import actusTopVideo from "@/assets/actus-top-video.mp4.asset.json";
+import actusBottomVideo from "@/assets/actus-bottom-video.mp4.asset.json";
 
 import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
 import { translateFree } from "@/lib/freeTranslate";
@@ -903,9 +905,23 @@ function Actualites() {
 
   const canonical = detail?.item ? `${PRIMARY_SITE}/actus/${detail.item.slug}` : `${PRIMARY_SITE}/actus`;
   const detailParagraphs = useMemo(() => articleParagraphs(detail?.item), [detail]);
-  const topHero = home?.hero?.[0];
-  const sideHero = home?.hero?.slice(1, 3) || [];
-  const heroPool = useMemo(() => (home?.hero || []).slice(0, 6), [home]);
+  const articleKeys = (item: NewsItem) => [
+    item.slug ? `s:${item.slug}` : "",
+    item.title ? `t:${item.title.trim().toLowerCase().replace(/\s+/g, " ")}` : "",
+    (item as any)?.url ? `u:${String((item as any).url).split("?")[0].toLowerCase()}` : "",
+  ].filter(Boolean);
+  const uniqueHeroItems = useMemo(() => {
+    const seen = new Set<string>();
+    return (home?.hero || []).filter((item) => {
+      const keys = articleKeys(item);
+      if (keys.some((key) => seen.has(key))) return false;
+      keys.forEach((key) => seen.add(key));
+      return true;
+    });
+  }, [home?.hero]);
+  const topHero = uniqueHeroItems[0];
+  const sideHero = uniqueHeroItems.slice(1, 3);
+  const heroPool = useMemo(() => uniqueHeroItems.slice(0, 6), [uniqueHeroItems]);
   const [heroIndex, setHeroIndex] = useState(0);
   useEffect(() => {
     if (heroPool.length <= 1) return;
@@ -925,20 +941,15 @@ function Actualites() {
   const uniqueListingItems = useMemo(() => {
     const seen = new Set<string>();
     const out: NewsItem[] = [];
-    const keysOf = (item: NewsItem) =>
-      [
-        item.slug ? `s:${item.slug}` : "",
-        item.title ? `t:${item.title.trim().toLowerCase().replace(/\s+/g, " ")}` : "",
-        (item as any)?.url ? `u:${String((item as any).url).split("?")[0].toLowerCase()}` : "",
-      ].filter(Boolean);
+    const heroKeys = new Set(uniqueHeroItems.flatMap(articleKeys));
     for (const item of listing?.items || []) {
-      const keys = keysOf(item);
-      if (keys.some((key) => seen.has(key))) continue;
+      const keys = articleKeys(item);
+      if (keys.some((key) => seen.has(key) || heroKeys.has(key))) continue;
       keys.forEach((key) => seen.add(key));
       out.push(item);
     }
     return out;
-  }, [listing?.items]);
+  }, [listing?.items, uniqueHeroItems]);
   const bentoItems = useMemo(() => uniqueListingItems.slice(0, 4), [uniqueListingItems]);
   // Archives locales : tout article affiché est conservé sur l'appareil.
   useEffect(() => {
@@ -1225,7 +1236,7 @@ function Actualites() {
           </div>
         </header>
 
-        <ActusVideoBanner src="/actus-banner-1.mp4" testId="actualites-video-banner-top" />
+        <ActusVideoBanner src={actusTopVideo.url} testId="actualites-video-banner-top" />
 
         {autoReaderItems.length > 0 && <AutoArticleViewer items={autoReaderItems} />}
 
@@ -1478,7 +1489,7 @@ function Actualites() {
           )}
         </section>
 
-        <ActusVideoBanner src="/actus-banner-2.mp4" testId="actualites-video-banner-bottom" size="bottom" />
+        <ActusVideoBanner src={actusBottomVideo.url} testId="actualites-video-banner-bottom" size="bottom" />
       </section>
     </PageShell>
   );

@@ -56,3 +56,10 @@
 - [x] Confirmer que l'utilisation ordinaire du Hub ne déclenche aucun crédit IA et identifier les tâches externes pouvant encore consommer du calcul.
 - [x] Fermer le panneau des vues par défaut, retirer son titre et placer son chevron en haut à droite.
 - [x] Réduire durablement la charge graphique du Hub pour éviter les crashs pendant une navigation prolongée.
+## Médias Actus, Podium et Magasin
+- [x] Remplacer les vidéos haute et basse d’Actus et supprimer les doublons visibles.
+- [x] Composer Podium avec le logo transparent et les vidéos 3 et 4.
+- [x] Composer le haut du Magasin avec le logo transparent et les vidéos 5 et 6.
+- [ ] Ajouter la vidéo 7 à droite du Magasin dès sa réception.
+- [x] Vérifier les trois pages sur ordinateur; la vérification mobile finale attend la vidéo 7.
+
