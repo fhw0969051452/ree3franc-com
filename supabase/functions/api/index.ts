@@ -158,32 +158,7 @@ async function writeDbCache(key: string, value: unknown) {
 }
 
 /* -------------------------------- translate ------------------------------- */
-async function aiTranslateBatch(texts: string[], target: string): Promise<string[]> {
-  const key = Deno.env.get("LOVABLE_API_KEY");
-  if (!key) throw new Error("missing-ai-key");
-  const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "google/gemini-3-flash-preview",
-      messages: [
-        {
-          role: "system",
-          content:
-            `Translate each input string into ${target}. Reply ONLY with a JSON array of translated strings, same length and order, no extra text.`,
-        },
-        { role: "user", content: JSON.stringify(texts) },
-      ],
-    }),
-  });
-  if (!res.ok) throw new Error(`ai-${res.status}`);
-  const data = await res.json();
-  const raw = String(data?.choices?.[0]?.message?.content || "");
-  const match = raw.match(/\[[\s\S]*\]/);
-  const parsed = JSON.parse(match ? match[0] : raw);
-  if (!Array.isArray(parsed) || parsed.length !== texts.length) throw new Error("ai-shape");
-  return parsed.map((value: unknown, index: number) => String(value || texts[index]));
-}
+
 
 async function googleTranslateApi(texts: string[], target: string): Promise<string[]> {
   const key = Deno.env.get("GOOGLE_API_KEY");
@@ -346,26 +321,8 @@ async function handleTranslate(req: Request) {
         }
       }),
     );
-    // Paid AI translation fallback disabled: no background credit usage.
-    if (false && pending.length) {
-      for (let attempt = 0; attempt < 3; attempt += 1) {
-        try {
-          const aiOut = await aiTranslateBatch(pending, target);
-          pending.forEach((text, index) => {
-            const translated = aiOut[index] || text;
-            setCache(`tr:${target}:${text}`, translated);
-            const row = done.find((entry) => entry.original_text === text);
-            if (row) row.translated_text = translated;
-          });
-          break;
-        } catch (error) {
-          const retriable = /ai-(429|5\d\d|shape)/.test(String((error as Error)?.message));
-          console.error("ai translate fallback failed", error);
-          if (!retriable || attempt === 2) break;
-          await new Promise((resolve) => setTimeout(resolve, 900 * (attempt + 1)));
-        }
-      }
-    }
+    // Traduction IA payante entièrement supprimée : aucun crédit consommé.
+
     translations.push(...done);
   }
   return json({ translations, target_lang: target });

@@ -1,10 +1,8 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-const LOVABLE_AI_KEY = Deno.env.get('LOVABLE_API_KEY') ?? '';
-const LOVABLE_AI_URL = 'https://ai.gateway.lovable.dev/v1/chat/completions';
-const VISION_MODEL = 'google/gemini-3-flash-preview';
-const MAX_VISION_PER_RUN = 0; // thumbnail AI analysis disabled (zero credit usage)
+// Aucune clé IA utilisée dans cette fonction.
+
 
 // Parses ISO-8601 duration (PT#H#M#S) to seconds.
 function isoToSeconds(iso: string): number {
@@ -87,58 +85,8 @@ function isAnimeVideo(
   return true;
 }
 
-/**
- * Ask a vision LLM whether this YouTube thumbnail shows a real human commentator /
- * streamer / reactor (webcam overlay, face cam, podcast host, etc.) rather than
- * pure animated anime/manga content. Returns { commentator: boolean, reason?: string }.
- */
-async function analyseThumbnail(imageUrl: string): Promise<{ commentator: boolean; reason?: string } | null> {
-  if (!LOVABLE_AI_KEY) return null;
-  try {
-    const res = await fetch(LOVABLE_AI_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Lovable-API-Key': LOVABLE_AI_KEY,
-      },
-      body: JSON.stringify({
-        model: VISION_MODEL,
-        response_format: { type: 'json_object' },
-        messages: [
-          {
-            role: 'system',
-            content:
-              'You classify YouTube thumbnails. Reply strict JSON only: ' +
-              '{"commentator": boolean, "reason": string}. ' +
-              '"commentator" is true when the thumbnail shows a real human face ' +
-              '(webcam overlay, face cam, streamer, reactor, podcast host, ' +
-              'YouTuber pointing/screaming at the camera, tier-list host, ' +
-              'commentary/analysis creator). ' +
-              'Also true if OCR text on the thumbnail contains words like ' +
-              'REACTION, REACT, TIER LIST, TOP 10, PODCAST, EXPLAINED, STREAM, ' +
-              'REACTS TO, RANKING, RANT, TALK. ' +
-              'False when the thumbnail shows only anime/manga artwork, ' +
-              'characters, animated scenes, opening/ending stills.',
-          },
-          {
-            role: 'user',
-            content: [
-              { type: 'text', text: 'Classify this YouTube thumbnail.' },
-              { type: 'image_url', image_url: { url: imageUrl } },
-            ],
-          },
-        ],
-      }),
-    });
-    if (!res.ok) return null;
-    const j = await res.json();
-    const raw = j.choices?.[0]?.message?.content ?? '{}';
-    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
-    return { commentator: !!parsed.commentator, reason: parsed.reason };
-  } catch {
-    return null;
-  }
-}
+// L'analyse IA des miniatures a été entièrement supprimée (aucun crédit consommé).
+
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
@@ -387,27 +335,10 @@ Deno.serve(async (req) => {
           thumbs.maxres?.url || thumbs.standard?.url || thumbs.high?.url || thumbs.medium?.url ||
           thumbs.default?.url || `https://i.ytimg.com/vi/${it.id}/hqdefault.jpg`;
 
-        // Vision OCR / face-detection pass — only for videos not yet checked.
-        let visionVerdict: string | null = null;
-        let visionRan = false;
-        if (visionBudget > 0 && !alreadyVisionChecked.has(it.id)) {
-          visionBudget--;
-          const verdict = await analyseThumbnail(thumbnail);
-          if (verdict) {
-            visionRan = true;
-            visionVerdict = verdict.commentator
-              ? `commentator:${verdict.reason ?? ''}`.slice(0, 200)
-              : `ok:${verdict.reason ?? ''}`.slice(0, 200);
-            if (verdict.commentator) {
-              visionBlacklistAdds.push({
-                kind: 'video_id',
-                value: it.id,
-                reason: `vision:${verdict.reason ?? 'commentator'}`.slice(0, 200),
-              });
-              continue; // do not include this video
-            }
-          }
-        }
+        // Analyse IA des miniatures supprimée — aucun appel payant.
+        const visionVerdict: string | null = null;
+        const visionRan = false;
+
 
         videos.push({
           id: it.id,
