@@ -4,7 +4,9 @@ import { Bot, Compass, Film, Home, Mail, Newspaper, Play, ShoppingBag, Trophy } 
 import footerMenuVideo from "@/assets/footer-menu-video.mp4.asset.json";
 import footerMenuVideo2 from "@/assets/footer-menu-video-2.mp4.asset.json";
 
-const FOOTER_BACKDROP_VIDEO = footerMenuVideo2.url;
+// Bottom banner backdrop: new video first, then the original banner video
+// after — each plays to its true end, then the sequence restarts.
+const FOOTER_BANNER_VIDEOS = [footerMenuVideo2.url, footerMenuVideo.url];
 const FOOTER_MENU_VIDEOS = [footerMenuVideo.url];
 
 // Unique destinations — no duplicates between nav and content
@@ -27,6 +29,7 @@ const footerPanel =
 
 export const Footer = () => {
   const [footerVideoIndex, setFooterVideoIndex] = useState(0);
+  const [bannerVideoIndex, setBannerVideoIndex] = useState(0);
 
   return (
     <footer className="mt-24 px-4 pb-10 sm:px-6 lg:px-8">
@@ -38,12 +41,15 @@ export const Footer = () => {
       <div className={`relative mx-auto w-full max-w-6xl overflow-hidden ${footerPanel}`} data-testid="site-footer-shell">
         <video
           className="pointer-events-none absolute inset-0 z-0 h-full w-full object-contain object-center opacity-100"
-          src={FOOTER_BACKDROP_VIDEO}
+          key={FOOTER_BANNER_VIDEOS[bannerVideoIndex]}
+          src={FOOTER_BANNER_VIDEOS[bannerVideoIndex]}
           autoPlay
           muted
-          loop
           playsInline
           preload="auto"
+          onEnded={() =>
+            setBannerVideoIndex((current) => (current + 1) % FOOTER_BANNER_VIDEOS.length)
+          }
           aria-hidden="true"
           data-testid="footer-backdrop-video"
           data-bg-video
