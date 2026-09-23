@@ -7136,7 +7136,6 @@ function FerryGameplayHUD() {
             <div className="mb-3 grid grid-cols-2 gap-2">
               {[
                 ['Vue Mer', 'setFerrySeaView'],
-                ['Vue Mer', 'setFerrySeaView'],
                 ['Vue Oiseau', 'setFerryBirdView'],
                 ['Vue Ville', 'setFerryTrainCityView'],
                 ['Vue Rue', 'setFerryStreetView'],
