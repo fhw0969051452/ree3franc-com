@@ -41,12 +41,15 @@ export const Footer = () => {
       <div className={`relative mx-auto w-full max-w-6xl overflow-hidden ${footerPanel}`} data-testid="site-footer-shell">
         <video
           className="pointer-events-none absolute inset-0 z-0 h-full w-full object-contain object-center opacity-100"
-          src={FOOTER_BACKDROP_VIDEO}
+          key={FOOTER_BANNER_VIDEOS[bannerVideoIndex]}
+          src={FOOTER_BANNER_VIDEOS[bannerVideoIndex]}
           autoPlay
           muted
-          loop
           playsInline
           preload="auto"
+          onEnded={() =>
+            setBannerVideoIndex((current) => (current + 1) % FOOTER_BANNER_VIDEOS.length)
+          }
           aria-hidden="true"
           data-testid="footer-backdrop-video"
           data-bg-video
