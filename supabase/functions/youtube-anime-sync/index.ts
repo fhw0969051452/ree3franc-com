@@ -311,7 +311,7 @@ Deno.serve(async (req) => {
     const idArr = idArrAll;
     const videos: Video[] = [];
     const visionBlacklistAdds: { kind: string; value: string; reason: string }[] = [];
-    let visionBudget = MAX_VISION_PER_RUN;
+
     for (let i = 0; i < idArr.length; i += 50) {
       const chunk = idArr.slice(i, i + 50);
       const params = new URLSearchParams({
