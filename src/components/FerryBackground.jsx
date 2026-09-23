@@ -301,45 +301,26 @@ function Ocean({ tod, qualityBoost = false }) {
     });
   }, [qualityBoost]);
 
-  useFrame(({ clock, camera }) => {
+  useEffect(() => () => {
+    geo.dispose();
+    foamGeo.dispose();
+    waterMat.dispose();
+  }, [geo, foamGeo, waterMat]);
+
+  useFrame(({ clock }) => {
     if (!ref.current) return;
     const t = clock.getElapsedTime();
-    const p = ref.current.geometry.attributes.position;
 
-    // CPU-side vertex animation (for geometry normals + foam mesh sync)
-    for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i), y = p.getY(i);
-      const dist = Math.sqrt(x * x + y * y);
-      const nearShore = Math.max(0, 1 - dist / 2600);
-      const amp = 1 - nearShore * 0.34;
-      const w1 = Math.sin(x * 0.04 + t * 0.4) * 0.82 * amp;
-      const w2 = Math.sin(y * 0.06 + t * 0.35) * 0.6 * amp;
-      const w3 = Math.sin((x * 0.7 + y * 0.5) * 0.12 + t * 1.8) * 0.16;
-      const w4 = Math.cos(x * 0.025 - t * 0.2) * 1.02 * amp;
-      const w5 = Math.sin(x * 0.35 + y * 0.25 + t * 2.5) * 0.08;
-      const w6 = Math.sin(x * 0.8 - y * 0.6 + t * 3.0) * 0.05;
-      const w7 = Math.cos(x * 1.2 + y * 0.9 + t * 2.2) * 0.035;
-      const w8 = Math.sin(Math.sqrt(x * x + y * y) * 0.18 - t * 1.4) * 0.05;
-      p.setZ(i, w1 + w2 + w3 + w4 + w5 + w6 + w7 + w8);
-    }
-    p.needsUpdate = true;
-
-    // Update shader uniforms
+    // Les vagues sont calculées uniquement par le shader GPU : aucune copie
+    // complète des sommets n'est renvoyée chaque image.
     waterMat.uniforms.uTime.value = t;
     waterMat.uniforms.uTod.value = tod;
     // Sun position based on time of day
     const sunAngle = tod * Math.PI * 2 - Math.PI / 2;
     waterMat.uniforms.uSunPos.value.set(Math.cos(sunAngle) * 25, Math.sin(sunAngle) * 18 + 8, 5);
 
-    // Foam mesh sync
+    // La couche d'écume reste légère et respire sans recalculer ses sommets.
     if (foamRef.current) {
-      const fp = foamRef.current.geometry.attributes.position;
-      for (let i = 0; i < fp.count; i++) {
-        const x = fp.getX(i), y = fp.getY(i);
-        const wave = Math.sin(x * 0.04 + t * 0.4) * 0.82 + Math.cos(x * 0.025 - t * 0.2) * 1.02 + Math.sin(y * 0.06 + t * 0.35) * 0.3;
-        fp.setZ(i, wave + 0.12);
-      }
-      fp.needsUpdate = true;
       foamRef.current.material.opacity = 0.14 + Math.sin(t * 0.3) * 0.04;
     }
   });
