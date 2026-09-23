@@ -7071,6 +7071,7 @@ function FerryVehicleCameraRig({ modeRef, boatRef, controlsRef }) {
   const forward = useMemo(() => new THREE.Vector3(), []);
   const lookLift = useMemo(() => new THREE.Vector3(0, 0.8, 0), []);
   const previousWorldPosition = useMemo(() => new THREE.Vector3(), []);
+  const previousModeRef = useRef('orbit');
 
   useFrame(({ camera }, delta) => {
     const mode = modeRef.current;
@@ -7082,12 +7083,14 @@ function FerryVehicleCameraRig({ modeRef, boatRef, controlsRef }) {
     localOffset.set(0, firstPerson ? 1.15 : 4.8, firstPerson ? 0.15 : -8).applyQuaternion(worldQuaternion);
     desiredPosition.copy(worldPosition).add(localOffset);
     desiredLookAt.copy(worldPosition).addScaledVector(forward, firstPerson ? 13 : 5).add(lookLift);
+    const modeChanged = previousModeRef.current !== mode;
     const teleported = previousWorldPosition.distanceToSquared(worldPosition) > 900;
-    const blend = teleported ? 1 : 1 - Math.exp(-(firstPerson ? 9 : 4) * Math.min(delta, 0.05));
+    const blend = modeChanged || teleported ? 1 : 1 - Math.exp(-(firstPerson ? 9 : 4) * Math.min(delta, 0.05));
     camera.position.lerp(desiredPosition, blend);
     camera.up.set(0, 1, 0);
     camera.lookAt(desiredLookAt);
     previousWorldPosition.copy(worldPosition);
+    previousModeRef.current = mode;
     if (controlsRef.current) controlsRef.current.target.copy(desiredLookAt);
   });
 

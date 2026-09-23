@@ -39,4 +39,4 @@
 ## Caméras embarquées des Hubs
 - [x] Ajouter les vues première personne et suivi extérieur sur un train et une auto du Hub Train.
 - [x] Ajouter les vues première personne et suivi extérieur sur un bateau en mouvement du Hub Baie.
-- [ ] Vérifier les vues bateau, le retour libre et les cadrages mobiles; les quatre vues train/auto sont validées sur ordinateur.
+- [x] Vérifier les six vues, le retour libre et les cadrages sur ordinateur et mobile.

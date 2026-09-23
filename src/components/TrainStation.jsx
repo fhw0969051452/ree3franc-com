@@ -7618,6 +7618,7 @@ function VehicleCameraRig({ modeRef, trainRef, carRef, controlsRef }) {
   const desiredLookAt = useMemo(() => new THREE.Vector3(), []);
   const worldPosition = useMemo(() => new THREE.Vector3(), []);
   const previousWorldPosition = useMemo(() => new THREE.Vector3(), []);
+  const previousModeRef = useRef('orbit');
 
   useFrame(({ camera }, delta) => {
     const mode = modeRef.current;
@@ -7642,12 +7643,14 @@ function VehicleCameraRig({ modeRef, trainRef, carRef, controlsRef }) {
       worldPosition.z,
     );
 
+    const modeChanged = previousModeRef.current !== mode;
     const teleported = previousWorldPosition.distanceToSquared(worldPosition) > 900;
-    const blend = teleported ? 1 : 1 - Math.exp(-(isFirstPerson ? 10 : 4.5) * Math.min(delta, 0.05));
+    const blend = modeChanged || teleported ? 1 : 1 - Math.exp(-(isFirstPerson ? 10 : 4.5) * Math.min(delta, 0.05));
     camera.position.lerp(desiredPosition, blend);
     camera.up.set(0, 1, 0);
     camera.lookAt(desiredLookAt);
     previousWorldPosition.copy(worldPosition);
+    previousModeRef.current = mode;
     if (controlsRef.current) controlsRef.current.target.copy(desiredLookAt);
   });
 
