@@ -15,6 +15,13 @@
       "when": 1790163455142,
       "tag": "0001_drop_unused_public_bucket_read_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790169191233,
+      "tag": "0002_create_manual_hub_announcements",
+      "breakpoints": true
     }
   ]
 }

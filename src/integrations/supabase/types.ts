@@ -116,6 +116,63 @@ export type Database = {
         }
         Relationships: []
       }
+      manual_hub_announcements: {
+        Row: {
+          ambience: string
+          created_at: string
+          created_by: string | null
+          end_time: string | null
+          hub_type: string
+          id: string
+          is_enabled: boolean
+          language: string
+          message: string
+          place: string
+          priority: number
+          scheduled_date: string | null
+          start_time: string | null
+          title: string
+          updated_at: string
+          voice_id: string
+        }
+        Insert: {
+          ambience?: string
+          created_at?: string
+          created_by?: string | null
+          end_time?: string | null
+          hub_type: string
+          id?: string
+          is_enabled?: boolean
+          language?: string
+          message: string
+          place: string
+          priority?: number
+          scheduled_date?: string | null
+          start_time?: string | null
+          title: string
+          updated_at?: string
+          voice_id?: string
+        }
+        Update: {
+          ambience?: string
+          created_at?: string
+          created_by?: string | null
+          end_time?: string | null
+          hub_type?: string
+          id?: string
+          is_enabled?: boolean
+          language?: string
+          message?: string
+          place?: string
+          priority?: number
+          scheduled_date?: string | null
+          start_time?: string | null
+          title?: string
+          updated_at?: string
+          voice_id?: string
+        }
+        Relationships: []
+      }
       media_library: {
         Row: {
           alt_text: string | null
