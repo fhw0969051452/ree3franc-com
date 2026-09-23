@@ -21,3 +21,7 @@
 - [ ] Corriger la boucle des vidéos de fond : écran neutre pendant 20 s, puis reprise depuis le début sans image figée.
 - [ ] Renommer et reconstruire les trois personnages du Studio IA avec des scènes 3D animées et interactives inspirées des hubs.
 - [ ] Vérifier Connexion, la boucle vidéo et le Studio IA dans le navigateur.
+
+## Serveur / crédits
+- [ ] Décider de la taille du serveur (X-Large actuellement, ~20 crédits/mois en continu)
+- [x] Supprimer tout code IA restant (api, youtube-anime-sync)
