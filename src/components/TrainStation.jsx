@@ -7613,13 +7613,14 @@ function DoubleRightClickZoom({ controlsRef }) {
   return null;
 }
 
-function VehicleCameraRig({ mode, trainRef, carRef, controlsRef }) {
+function VehicleCameraRig({ modeRef, trainRef, carRef, controlsRef }) {
   const desiredPosition = useMemo(() => new THREE.Vector3(), []);
   const desiredLookAt = useMemo(() => new THREE.Vector3(), []);
   const worldPosition = useMemo(() => new THREE.Vector3(), []);
   const previousWorldPosition = useMemo(() => new THREE.Vector3(), []);
 
   useFrame(({ camera }, delta) => {
+    const mode = modeRef.current;
     if (mode === 'orbit') return;
     const [vehicle, view] = mode.split('-');
     const targetRef = vehicle === 'train' ? trainRef : carRef;
@@ -7653,7 +7654,7 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
   const cameraRef = useRef();
   const trackedTrainRef = useRef();
   const trackedCarRef = useRef();
-  const [vehicleCameraMode, setVehicleCameraMode] = useState('orbit');
+  const vehicleCameraModeRef = useRef('orbit');
   const [firstPersonActive, setFirstPersonActive] = useState(false);
   // Vue piétonne placée devant l'entrée privée, face à son enseigne
   const defaultCamera = useMemo(() => ({
@@ -7718,14 +7719,16 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
   }, []);
 
   const applyTrainCameraPreset = useCallback((preset) => {
-    setVehicleCameraMode('orbit');
+    vehicleCameraModeRef.current = 'orbit';
+    if (controlsRef.current) controlsRef.current.enabled = true;
     setFirstPersonActive(false);
     setIntroRotationActive(false);
     smoothTransition(preset);
   }, [smoothTransition]);
 
   const applyDefaultTrainCamera = useCallback(() => {
-    setVehicleCameraMode('orbit');
+    vehicleCameraModeRef.current = 'orbit';
+    if (controlsRef.current) controlsRef.current.enabled = true;
     setFirstPersonActive(false);
     setIntroRotationActive(false);
     if (!controlsRef.current || !cameraRef.current) return;
@@ -7796,11 +7799,18 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
     window.setTrainCityView = () => applyTrainCameraPreset(cityCamera);
     window.setTrainRearView = () => applyTrainCameraPreset(rearCamera);
     window.setTrainSouthCityView = () => applyTrainCameraPreset(southCityCamera);
-    window.startFirstPersonWalk = () => { setVehicleCameraMode('orbit'); setIntroRotationActive(false); setFirstPersonActive(true); };
-    window.setTrainOnboardView = () => { setIntroRotationActive(false); setFirstPersonActive(false); setVehicleCameraMode('train-first'); };
-    window.setTrainFollowView = () => { setIntroRotationActive(false); setFirstPersonActive(false); setVehicleCameraMode('train-follow'); };
-    window.setCarOnboardView = () => { setIntroRotationActive(false); setFirstPersonActive(false); setVehicleCameraMode('car-first'); };
-    window.setCarFollowView = () => { setIntroRotationActive(false); setFirstPersonActive(false); setVehicleCameraMode('car-follow'); };
+    window.startFirstPersonWalk = () => { vehicleCameraModeRef.current = 'orbit'; if (controlsRef.current) controlsRef.current.enabled = false; setIntroRotationActive(false); setFirstPersonActive(true); };
+    const startVehicleCamera = (mode) => {
+      if (animRef.current) cancelAnimationFrame(animRef.current);
+      vehicleCameraModeRef.current = mode;
+      if (controlsRef.current) controlsRef.current.enabled = false;
+      setIntroRotationActive(false);
+      setFirstPersonActive(false);
+    };
+    window.setTrainOnboardView = () => startVehicleCamera('train-first');
+    window.setTrainFollowView = () => startVehicleCamera('train-follow');
+    window.setCarOnboardView = () => startVehicleCamera('car-first');
+    window.setCarFollowView = () => startVehicleCamera('car-follow');
     return () => {
       delete window.resetTrainCamera;
       delete window.setTrainStreetView;
@@ -7823,7 +7833,7 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
     <>
       <CameraController />
       <IntroRotation />
-      <VehicleCameraRig mode={vehicleCameraMode} trainRef={trackedTrainRef} carRef={trackedCarRef} controlsRef={controlsRef} />
+      <VehicleCameraRig modeRef={vehicleCameraModeRef} trainRef={trackedTrainRef} carRef={trackedCarRef} controlsRef={controlsRef} />
 
       {/* Enhanced Lighting */}
       <ambientLight intensity={isNight ? 0.2 : 0.6} />
@@ -7942,7 +7952,7 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
       <DoubleRightClickZoom controlsRef={controlsRef} />
       <OrbitControls
         ref={controlsRef}
-        enabled={vehicleCameraMode === 'orbit'}
+        enabled={true}
         enablePan={true}
         enableZoom={true}
         enableRotate={true}

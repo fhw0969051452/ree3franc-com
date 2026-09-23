@@ -7062,7 +7062,7 @@ function FerryCameraController({ controlsRef, cameraRef, autoRotateRef, initialV
   return null;
 }
 
-function FerryVehicleCameraRig({ mode, boatRef, controlsRef }) {
+function FerryVehicleCameraRig({ modeRef, boatRef, controlsRef }) {
   const worldPosition = useMemo(() => new THREE.Vector3(), []);
   const worldQuaternion = useMemo(() => new THREE.Quaternion(), []);
   const desiredPosition = useMemo(() => new THREE.Vector3(), []);
@@ -7073,6 +7073,7 @@ function FerryVehicleCameraRig({ mode, boatRef, controlsRef }) {
   const previousWorldPosition = useMemo(() => new THREE.Vector3(), []);
 
   useFrame(({ camera }, delta) => {
+    const mode = modeRef.current;
     if (mode === 'orbit' || !boatRef.current) return;
     boatRef.current.getWorldPosition(worldPosition);
     boatRef.current.getWorldQuaternion(worldQuaternion);
@@ -7175,7 +7176,7 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const cameraRef = useRef();
   const autoRotateRef = useRef(false);
   const trackedBoatRef = useRef();
-  const [vehicleCameraMode, setVehicleCameraMode] = useState('orbit');
+  const vehicleCameraModeRef = useRef('orbit');
   
   // Séquence caméra automatique au démarrage
   const [introRotationActive, setIntroRotationActive] = useState(false);
@@ -7199,11 +7200,19 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
     introProgressRef.current = 0;
     setIntroRotationActive(false);
   }, []);
-  const enableOrbitMode = React.useCallback(() => setVehicleCameraMode('orbit'), []);
+  const enableOrbitMode = React.useCallback(() => {
+    vehicleCameraModeRef.current = 'orbit';
+    if (controlsRef.current) controlsRef.current.enabled = true;
+  }, []);
 
   useEffect(() => {
-    window.setBoatOnboardView = () => { stopIntroRotation(); setVehicleCameraMode('boat-first'); };
-    window.setBoatFollowView = () => { stopIntroRotation(); setVehicleCameraMode('boat-follow'); };
+    const startBoatCamera = (mode) => {
+      stopIntroRotation();
+      vehicleCameraModeRef.current = mode;
+      if (controlsRef.current) controlsRef.current.enabled = false;
+    };
+    window.setBoatOnboardView = () => startBoatCamera('boat-first');
+    window.setBoatFollowView = () => startBoatCamera('boat-follow');
     return () => {
       delete window.setBoatOnboardView;
       delete window.setBoatFollowView;
@@ -7764,7 +7773,7 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
 
   return <>
     <FerryCameraController controlsRef={controlsRef} cameraRef={cameraRef} autoRotateRef={autoRotateRef} initialView={initialView} defaultView={defaultView} seaView={seaView} birdView={birdView} trainCityView={trainCityView} streetView={streetView} panoramaView={panoramaView} stopIntroRotation={stopIntroRotation} onOrbitMode={enableOrbitMode} />
-    <FerryVehicleCameraRig mode={vehicleCameraMode} boatRef={trackedBoatRef} controlsRef={controlsRef} />
+    <FerryVehicleCameraRig modeRef={vehicleCameraModeRef} boatRef={trackedBoatRef} controlsRef={controlsRef} />
     <ClickToFly controlsRef={controlsRef} cameraRef={cameraRef} autoRotateRef={autoRotateRef} stopIntroRotation={stopIntroRotation} />
     <Sky tod={tod} />
     <Lighting tod={tod} />
@@ -7801,7 +7810,7 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
     
     <OrbitControls
       ref={controlsRef}
-      enabled={vehicleCameraMode === 'orbit'}
+      enabled={true}
       enablePan={true}
       enableZoom={true}
       enableRotate={true}
