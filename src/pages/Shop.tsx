@@ -244,7 +244,7 @@ const Shop = () => {
             muted
             loop
             playsInline
-            className="aspect-[3/5] w-full max-w-xs justify-self-start rounded-2xl border border-border bg-transparent object-cover shadow-2xl"
+            className="h-auto max-h-[70vh] w-full max-w-xs justify-self-start rounded-2xl border border-border bg-transparent object-contain shadow-2xl"
             aria-label="Vidéo Magasin gauche"
           />
           <video
@@ -253,7 +253,7 @@ const Shop = () => {
             muted
             loop
             playsInline
-            className="aspect-[9/16] w-full max-w-xs justify-self-center rounded-2xl border border-border bg-transparent object-cover shadow-2xl"
+            className="h-auto max-h-[70vh] w-full max-w-xs justify-self-center rounded-2xl border border-border bg-transparent object-contain shadow-2xl"
             aria-label="Vidéo Magasin centre"
           />
           <video
@@ -262,7 +262,7 @@ const Shop = () => {
             muted
             loop
             playsInline
-            className="hidden aspect-[9/16] w-full max-w-xs justify-self-end rounded-2xl border border-border bg-transparent object-cover shadow-2xl sm:block"
+            className="hidden h-auto max-h-[70vh] w-full max-w-xs justify-self-end rounded-2xl border border-border bg-transparent object-contain shadow-2xl sm:block"
             aria-label="Vidéo Magasin droite"
           />
         </div>
@@ -323,7 +323,7 @@ const Shop = () => {
             muted
             loop
             playsInline
-            className="w-28 sm:w-36 md:w-44 rounded-xl border border-border/60 shadow-lg shadow-black/20 bg-transparent aspect-square object-cover"
+            className="h-auto max-h-56 w-28 sm:w-36 md:w-44 rounded-xl border border-border/60 shadow-lg shadow-black/20 bg-transparent object-contain"
             aria-label="Vidéo de la sélection du bord gauche"
           />
           <video
@@ -332,7 +332,7 @@ const Shop = () => {
             muted
             loop
             playsInline
-            className="w-28 sm:w-36 md:w-44 rounded-xl border border-border/60 shadow-lg shadow-black/20 bg-transparent aspect-[4/5] object-cover"
+            className="h-auto max-h-56 w-28 sm:w-36 md:w-44 rounded-xl border border-border/60 shadow-lg shadow-black/20 bg-transparent object-contain"
             aria-label="Vidéo de la sélection du bord droit"
           />
         </div>

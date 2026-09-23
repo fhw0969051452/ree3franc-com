@@ -115,7 +115,7 @@ export default function Podium() {
             muted
             loop
             playsInline
-            className="mx-auto aspect-video w-full rounded-2xl border border-border bg-transparent object-cover shadow-2xl"
+            className="mx-auto h-auto max-h-[70vh] w-full rounded-2xl border border-border bg-transparent object-contain shadow-2xl"
             aria-label="Vidéo de fin du Podium"
           />
         </div>
