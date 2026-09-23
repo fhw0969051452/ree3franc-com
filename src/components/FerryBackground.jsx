@@ -7198,6 +7198,7 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
     introProgressRef.current = 0;
     setIntroRotationActive(false);
   }, []);
+  const enableOrbitMode = React.useCallback(() => setVehicleCameraMode('orbit'), []);
 
   useEffect(() => {
     window.setBoatOnboardView = () => { stopIntroRotation(); setVehicleCameraMode('boat-first'); };
@@ -7761,7 +7762,7 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const night = tod < 0.18 || tod > 0.82;
 
   return <>
-    <FerryCameraController controlsRef={controlsRef} cameraRef={cameraRef} autoRotateRef={autoRotateRef} initialView={initialView} defaultView={defaultView} seaView={seaView} birdView={birdView} trainCityView={trainCityView} streetView={streetView} panoramaView={panoramaView} stopIntroRotation={stopIntroRotation} onOrbitMode={() => setVehicleCameraMode('orbit')} />
+    <FerryCameraController controlsRef={controlsRef} cameraRef={cameraRef} autoRotateRef={autoRotateRef} initialView={initialView} defaultView={defaultView} seaView={seaView} birdView={birdView} trainCityView={trainCityView} streetView={streetView} panoramaView={panoramaView} stopIntroRotation={stopIntroRotation} onOrbitMode={enableOrbitMode} />
     <FerryVehicleCameraRig mode={vehicleCameraMode} boatRef={trackedBoatRef} controlsRef={controlsRef} />
     <ClickToFly controlsRef={controlsRef} cameraRef={cameraRef} autoRotateRef={autoRotateRef} stopIntroRotation={stopIntroRotation} />
     <Sky tod={tod} />

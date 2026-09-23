@@ -7719,11 +7719,15 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
 
   const applyTrainCameraPreset = useCallback((preset) => {
     setVehicleCameraMode('orbit');
+    setFirstPersonActive(false);
+    setIntroRotationActive(false);
     smoothTransition(preset);
   }, [smoothTransition]);
 
   const applyDefaultTrainCamera = useCallback(() => {
     setVehicleCameraMode('orbit');
+    setFirstPersonActive(false);
+    setIntroRotationActive(false);
     if (!controlsRef.current || !cameraRef.current) return;
     const [cx, cy, cz] = defaultCamera.position;
     const [tx, ty, tz] = defaultCamera.target;
@@ -7786,13 +7790,13 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
     window.resetTrainCamera = () => {
       applyDefaultTrainCamera();
     };
-    window.setTrainStreetView = () => smoothTransition(streetCamera);
-    window.setTrainAerialView = () => smoothTransition(aerialCamera);
-    window.setTrainPlatformView = () => smoothTransition(platformCamera);
-    window.setTrainCityView = () => smoothTransition(cityCamera);
-    window.setTrainRearView = () => smoothTransition(rearCamera);
-    window.setTrainSouthCityView = () => smoothTransition(southCityCamera);
-    window.startFirstPersonWalk = () => setFirstPersonActive(true);
+    window.setTrainStreetView = () => applyTrainCameraPreset(streetCamera);
+    window.setTrainAerialView = () => applyTrainCameraPreset(aerialCamera);
+    window.setTrainPlatformView = () => applyTrainCameraPreset(platformCamera);
+    window.setTrainCityView = () => applyTrainCameraPreset(cityCamera);
+    window.setTrainRearView = () => applyTrainCameraPreset(rearCamera);
+    window.setTrainSouthCityView = () => applyTrainCameraPreset(southCityCamera);
+    window.startFirstPersonWalk = () => { setVehicleCameraMode('orbit'); setIntroRotationActive(false); setFirstPersonActive(true); };
     window.setTrainOnboardView = () => { setIntroRotationActive(false); setFirstPersonActive(false); setVehicleCameraMode('train-first'); };
     window.setTrainFollowView = () => { setIntroRotationActive(false); setFirstPersonActive(false); setVehicleCameraMode('train-follow'); };
     window.setCarOnboardView = () => { setIntroRotationActive(false); setFirstPersonActive(false); setVehicleCameraMode('car-first'); };
@@ -7811,7 +7815,7 @@ function TrainScene({ isNight, onTrainHorn, isMobile, shouldReduceParticles, sho
       delete window.setCarOnboardView;
       delete window.setCarFollowView;
     };
-  }, [applyDefaultTrainCamera, smoothTransition, streetCamera, aerialCamera, platformCamera, cityCamera, rearCamera, southCityCamera]);
+  }, [applyDefaultTrainCamera, applyTrainCameraPreset, streetCamera, aerialCamera, platformCamera, cityCamera, rearCamera, southCityCamera]);
 
   const compactScene = shouldReduceParticles || shouldDisableHeavyEffects || preferFastDesktop;
 
@@ -8227,7 +8231,7 @@ const TrainStation = memo(() => {
           </motion.button>
 
           {/* Camera Views Panel */}
-          <div className="absolute bottom-2 sm:bottom-4 left-14 sm:left-16 z-50 flex items-center gap-1 sm:gap-1.5" data-testid="train-camera-views">
+          <div className="absolute bottom-2 sm:bottom-4 left-14 sm:left-16 right-2 z-50 flex items-center gap-1 sm:gap-1.5 overflow-x-auto pb-1" data-testid="train-camera-views">
             {[
               { label: 'Aérienne', icon: '🦅', fn: () => window.setTrainAerialView?.(), id: 'aerial' },
               { label: 'Quais', icon: '🚉', fn: () => window.setTrainPlatformView?.(), id: 'platform' },
