@@ -3,17 +3,23 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiVolumeX, FiMusic, FiRadio, FiMic } from 'react-icons/fi';
 import { AudioLines } from 'lucide-react';
+import { ANNOUNCEMENT_LANGUAGES, VOICE_PROFILES, getAnnouncementPreferences, setAnnouncementPreferences } from '../data/trainAnnouncements';
 
 const HubAudioControls = ({ 
   hubType = 'default', // 'train', 'ferry', 'urban', 'cinema'
   soundEffects,
   onAmbientToggle,
+  onAnnouncement,
   showAmbient = true,
   position = 'bottom-left' // 'bottom-left', 'bottom-right', 'top-left', 'top-right'
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [ambientOn, setAmbientOn] = useState(false);
   const [isAnnouncing, setIsAnnouncing] = useState(false);
+  const initialPreferences = getAnnouncementPreferences();
+  const [language, setLanguage] = useState(initialPreferences.language);
+  const [voiceId, setVoiceId] = useState(initialPreferences.voiceId);
+  const [lastAnnouncement, setLastAnnouncement] = useState(null);
   
   const { 
     isMuted, 
@@ -46,14 +52,33 @@ const HubAudioControls = ({
   const handleAnnouncement = (type) => {
     if (isAnnouncing) return;
     setIsAnnouncing(true);
+    const options = { language, voiceId };
+    let announcement;
     if (type === 'fun') {
-      playHubAnnouncementSequence?.(type, hubType);
+      announcement = playHubAnnouncementSequence?.(type, hubType, options);
     } else {
-      playStationAnnouncement?.(type);
+      announcement = playStationAnnouncement?.(type, null, options);
+    }
+    if (announcement) {
+      setLastAnnouncement(announcement);
+      onAnnouncement?.(announcement);
     }
     // Reset after announcement duration
     setTimeout(() => setIsAnnouncing(false), 8000);
   };
+
+  const updateLanguage = (nextLanguage) => {
+    setLanguage(nextLanguage);
+    setVoiceId('auto');
+    setAnnouncementPreferences({ language: nextLanguage, voiceId: 'auto' });
+  };
+
+  const updateVoice = (nextVoiceId) => {
+    setVoiceId(nextVoiceId);
+    setAnnouncementPreferences({ language, voiceId: nextVoiceId });
+  };
+
+  const availableVoices = VOICE_PROFILES.filter((voice) => language === 'auto' || voice.lang === language);
 
   // Hub-specific sounds
   const hubSounds = {
@@ -150,6 +175,34 @@ const HubAudioControls = ({
             </div>
 
             {/* Ambient Toggle */}
+            {(hubType === 'train' || hubType === 'ferry') && (
+              <div className="mb-3 grid gap-2" data-testid={`hub-announcement-language-controls-${hubType}`}>
+                <label className="grid gap-1 text-xs text-white/70">
+                  Langue des annonces
+                  <select
+                    value={language}
+                    onChange={(event) => updateLanguage(event.target.value)}
+                    className="rounded-lg border border-white/20 bg-slate-950/90 px-2 py-2 text-xs text-white"
+                    data-testid={`hub-announcement-language-${hubType}`}
+                  >
+                    {ANNOUNCEMENT_LANGUAGES.map((item) => <option key={item.code} value={item.code}>{item.label}</option>)}
+                  </select>
+                </label>
+                <label className="grid gap-1 text-xs text-white/70">
+                  Voix
+                  <select
+                    value={voiceId}
+                    onChange={(event) => updateVoice(event.target.value)}
+                    className="rounded-lg border border-white/20 bg-slate-950/90 px-2 py-2 text-xs text-white"
+                    data-testid={`hub-announcement-voice-${hubType}`}
+                  >
+                    <option value="auto">Rotation automatique</option>
+                    {availableVoices.map((voice) => <option key={voice.id} value={voice.id}>{voice.label}</option>)}
+                  </select>
+                </label>
+              </div>
+            )}
+
             {showAmbient && (
               <button
                 onClick={toggleAmbient}
@@ -196,6 +249,12 @@ const HubAudioControls = ({
                     <span className="text-emerald-400/60 text-[10px]">
                       {isAnnouncing ? 'Annonce en cours...' : 'Train Hub muet par défaut'}
                     </span>
+                  </div>
+                )}
+                {lastAnnouncement && (
+                  <div className="mt-2 rounded-lg border border-cyan-400/20 bg-slate-950/70 p-2 text-[10px] leading-relaxed text-white/75" data-testid={`hub-last-announcement-${hubType}`}>
+                    <strong className="block text-cyan-300">{lastAnnouncement.train} · {lastAnnouncement.destination}</strong>
+                    Départ estimé dans {lastAnnouncement.estimatedMinutes} min · voie {lastAnnouncement.track}
                   </div>
                 )}
               </div>

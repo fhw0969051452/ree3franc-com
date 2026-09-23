@@ -7780,6 +7780,7 @@ const FerryBackground = memo(() => {
   const { playShipHorn, playSeagull, startOceanAmbient, playStationAnnouncement, stopAnnouncementAudio, isMuted } = soundEffects;
   const [sceneHoldPaused, setSceneHoldPaused] = useState(false);
   const [instantReady, setInstantReady] = useState(false);
+  const [currentAnnouncement, setCurrentAnnouncement] = useState(null);
 
   const canvasShadows = !isMobile && !isLowPower && !shouldDisableHeavyEffects;
   const detectedDpr = threeDSettings?.dpr || 1.35;
@@ -7816,6 +7817,8 @@ const FerryBackground = memo(() => {
           lang: announcement.lang,
         }]),
       });
+      setCurrentAnnouncement(first);
+      window.setTimeout(() => setCurrentAnnouncement(null), first.displayMs || 10000);
     };
     const initialTimer = setTimeout(announce, 5200);
     const interval = setInterval(announce, 42000);
@@ -7880,8 +7883,27 @@ const FerryBackground = memo(() => {
             hubType="ferry" 
             soundEffects={soundEffects}
             position="bottom-right"
+            onAnnouncement={(announcement) => {
+              setCurrentAnnouncement(announcement);
+              window.setTimeout(() => setCurrentAnnouncement(null), announcement.displayMs || 10000);
+            }}
           />
         </div>
+        <AnimatePresence>
+          {currentAnnouncement && (
+            <motion.div
+              initial={{ opacity: 0, y: -18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -18 }}
+              className="pointer-events-none absolute left-1/2 top-16 z-40 w-[82%] max-w-md -translate-x-1/2 rounded-lg border border-cyan-300/30 bg-slate-950/90 px-3 py-2 text-xs text-white/90"
+              data-testid="ferry-announcement-banner"
+            >
+              <strong className="block text-cyan-300">{currentAnnouncement.train} · {currentAnnouncement.destination}</strong>
+              Départ estimé dans {currentAnnouncement.estimatedMinutes} min · voie {currentAnnouncement.track}
+              <span className="mt-1 block text-white/70">{currentAnnouncement.text}</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
       
       {/* Camera buttons are created in pure DOM via FerryCameraButtons */}

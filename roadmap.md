@@ -31,3 +31,6 @@
 - [x] Ajouter des intonations variées, voix locales et dialogues entre plusieurs quais.
 - [x] Faire tourner des séquences multi-annonceurs sans service IA payant.
 - [x] Étendre les annonces locales aux principales langues internationales et conserver les relais dans la même langue.
+- [x] Afficher train, destination, voie et temps estimé dans chaque annonce.
+- [x] Varier les annonces avec les ouvertures, festivals et rencontres réellement présents dans le parc.
+- [x] Ajouter la langue et la voix aux contrôles des Hubs, avec rotation automatique persistante.
