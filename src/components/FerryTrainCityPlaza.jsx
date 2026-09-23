@@ -255,7 +255,7 @@ export function FerryTrainCityPlaza({
         <TrainStationReplicaWorld
           isNight={night}
           isMobile={isMobile}
-          compactScene={false}
+          compactScene={compactScene}
           onTrainHorn={null}
           includeLocalLights={false}
           replicaSouthAvenue

@@ -7239,7 +7239,7 @@ function FerryVehicleCameraRig({ modeRef, boatRef, trainRef, carRef, controlsRef
 }
 
 function FerryGameplayHUD() {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
 
   const cameraActions = [
     { label: 'Navigation libre', Icon: Compass, action: 'setFerryFreeView' },
@@ -7279,22 +7279,20 @@ function FerryGameplayHUD() {
       style={{ pointerEvents: 'auto' }}
       data-testid="ferry-gameplay-hud"
     >
-      <div className="w-[min(94vw,42rem)] rounded-xl border border-cyan-300/30 bg-slate-950/80 px-2.5 py-2 shadow-lg backdrop-blur-md" style={{ pointerEvents: 'auto' }}>
-        <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-[10px] font-semibold uppercase text-cyan-100">Vues du Hub</span>
-          <Button
-            type="button"
-            variant="glass"
-            size="icon"
-            onClick={() => setCollapsed((v) => !v)}
-            style={{ pointerEvents: 'auto', cursor: 'pointer' }}
-            className="h-7 w-7 rounded-full border-white/25 text-white"
-            aria-label={collapsed ? 'Afficher les vues' : 'Masquer les vues'}
-            title={collapsed ? 'Afficher les vues' : 'Masquer les vues'}
-          >
-            <span className={`text-sm transition-transform ${collapsed ? 'rotate-180' : ''}`}>⌄</span>
-          </Button>
-        </div>
+      <div className={`relative rounded-xl border border-cyan-300/30 bg-slate-950/80 shadow-lg backdrop-blur-md transition-[width,padding] duration-150 ease-out ${collapsed ? 'h-10 w-10 p-0' : 'w-[min(94vw,42rem)] px-2.5 pb-2 pt-3'}`} style={{ pointerEvents: 'auto' }}>
+        <Button
+          type="button"
+          variant="glass"
+          size="icon"
+          onClick={() => setCollapsed((v) => !v)}
+          style={{ pointerEvents: 'auto', cursor: 'pointer' }}
+          className={`absolute right-0 top-0 z-10 rounded-full border-white/30 text-white transition-transform duration-100 ${collapsed ? 'h-10 w-10' : 'h-7 w-7 translate-x-1/2 -translate-y-1/2 bg-slate-950/90'}`}
+          aria-label={collapsed ? 'Afficher les vues' : 'Masquer les vues'}
+          title={collapsed ? 'Afficher les vues' : 'Masquer les vues'}
+          data-testid="hub-view-panel-toggle"
+        >
+          <span className={`text-sm leading-none transition-transform duration-100 ${collapsed ? 'rotate-180' : ''}`}>⌄</span>
+        </Button>
 
         {!collapsed && (
           <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-9" data-testid="unified-hub-camera-icons">
@@ -7355,7 +7353,7 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
     animePavilion: { position: [isMobile ? -91 : -88, isMobile ? 12 : 14, isMobile ? -97 : -94], target: [-112, 6, -120], fov: isMobile ? 68 : 62 },
   }), [isMobile]);
 
-  const compactScene = isMobile ? true : (isTablet && (isLowPower || shouldDisableHeavyEffects));
+  const compactScene = isMobile || isTablet || isLowPower || shouldDisableHeavyEffects || shouldReduceParticles;
   const seaQualityBoost = !isMobile && !isTablet && !isLowPower && !shouldDisableHeavyEffects;
   const qualityTier = !isMobile && !isTablet ? 'desktop' : isTablet ? 'tablet' : 'mobile';
   const stopIntroRotation = React.useCallback(() => {
@@ -8018,13 +8016,13 @@ const FerryBackground = memo(() => {
   const [currentAnnouncement, setCurrentAnnouncement] = useState(null);
   const [forcedNight, setForcedNight] = useState(false);
 
-  const canvasShadows = !isMobile && !isLowPower && !shouldDisableHeavyEffects;
+  const canvasShadows = Boolean(threeDSettings?.shadows) && !isMobile && !isLowPower && !shouldDisableHeavyEffects;
   const detectedDpr = threeDSettings?.dpr || 1.35;
   const baseDpr = isMobile
     ? Math.min(detectedDpr, 1.1)
     : isTablet
       ? Math.min(Math.max(detectedDpr, 1.15), 1.3)
-      : Math.min(Math.max(detectedDpr, 1.55), 1.85);
+      : Math.min(detectedDpr, 1.25);
   const initialDpr = Math.max(0.72, baseDpr * 0.82);
 
   // Play seagull sounds periodically
@@ -8095,8 +8093,8 @@ const FerryBackground = memo(() => {
               antialias: !isMobile && !isLowPower,
               alpha: false, 
               powerPreference: isMobile || isLowPower ? 'default' : 'high-performance',
-              precision: 'highp',
-              stencil: true,
+              precision: isMobile || isTablet || isLowPower ? 'mediump' : 'highp',
+              stencil: false,
               depth: true,
               preserveDrawingBuffer: false,
             }}
