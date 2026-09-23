@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Bot, Compass, Film, Home, Mail, Newspaper, Play, ShoppingBag, Trophy } from "lucide-react";
-import footerBannerBackground from "@/assets/footer-banner-background.mp4.asset.json";
 import footerMenuVideo from "@/assets/footer-menu-video.mp4.asset.json";
 import footerMenuVideo2 from "@/assets/footer-menu-video-2.mp4.asset.json";
 
-const FOOTER_BACKDROP_VIDEO = footerBannerBackground.url;
-const FOOTER_MENU_VIDEO = footerMenuVideo.url;
-const FOOTER_MENU_VIDEOS = [FOOTER_MENU_VIDEO, footerMenuVideo2.url];
+const FOOTER_BACKDROP_VIDEO = footerMenuVideo2.url;
+const FOOTER_MENU_VIDEOS = [footerMenuVideo.url];
 
 // Unique destinations — no duplicates between nav and content
 const allDestinations = [
