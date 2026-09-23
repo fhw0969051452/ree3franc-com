@@ -8115,7 +8115,7 @@ const TrainStation = memo(() => {
           <HubAudioControls 
             hubType="train" 
             soundEffects={soundEffects}
-            position="bottom-left"
+            position="top-left"
             onAnnouncement={(announcement) => {
               setCurrentAnnouncement(announcement.text);
               setShowAnnouncement(true);
