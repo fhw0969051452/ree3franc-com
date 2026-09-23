@@ -1,3 +1,4 @@
+import latestVideo from "@/assets/9cb502619925524560_1.mp4.asset.json";
 import legacyVideo from "@/assets/background-video-premier.mp4.asset.json";
 import newDefaultVideo from "@/assets/9cb5026199254560_1.mp4.asset.json";
 import video1 from "@/assets/9cb5026160_1.mp4.asset.json";
@@ -13,19 +14,20 @@ export type BackgroundVideoOption = {
 };
 
 export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
-  { id: "bg-new-default", label: "Fond 1", url: newDefaultVideo.url },
-  { id: "bg-1", label: "Fond 2", url: video1.url },
+  { id: "bg-latest", label: "Fond 1", url: latestVideo.url },
+  { id: "bg-new-default", label: "Fond 2", url: newDefaultVideo.url },
+  { id: "bg-1", label: "Fond 3", url: video1.url },
   { id: "bg-legacy", label: "Fond d'origine", url: legacyVideo.url },
-  { id: "bg-2", label: "Fond 3", url: video2.url },
-  { id: "bg-3", label: "Fond 4", url: video3.url },
-  { id: "bg-4", label: "Fond 5", url: video4.url },
-  { id: "bg-5", label: "Fond 6", url: video5.url },
+  { id: "bg-2", label: "Fond 4", url: video2.url },
+  { id: "bg-3", label: "Fond 5", url: video3.url },
+  { id: "bg-4", label: "Fond 6", url: video4.url },
+  { id: "bg-5", label: "Fond 7", url: video5.url },
 ];
 
 export const DEFAULT_BACKGROUND_VIDEO_ID = BACKGROUND_VIDEOS[0].id;
-export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = ["bg-new-default", "bg-1"];
+export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = ["bg-latest", "bg-new-default", "bg-1"];
 export const BACKGROUND_VIDEO_STORAGE_KEY = "ree3franc:background-video";
-const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "ree3franc:background-video-default:v2";
+const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "ree3franc:background-video-default:v3";
 export const BACKGROUND_VIDEO_PAGES_KEY = "ree3franc:background-video-pages";
 export const BACKGROUND_VIDEO_PLAYBACK_KEY = "ree3franc:background-video-playback";
 export const BACKGROUND_VIDEO_EVENT = "ree3franc:background-video-change";
