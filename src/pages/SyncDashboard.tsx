@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { RefreshCw, CheckCircle2, XCircle, Clock, Users, Trash2, Shield, Activity, HardDrive, Edit, EyeOff, Save } from "lucide-react";
 import { toast } from "sonner";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const API = `${(import.meta.env.VITE_BACKEND_URL ?? "")}/api`;
@@ -201,6 +201,9 @@ export default function SyncDashboard() {
           >
             <HardDrive size={18} /> Système & Cache
           </button>
+          <Button asChild variant="outline" className="w-full justify-start">
+            <Link to="/admin/annonces"><Clock className="mr-3 h-[18px] w-[18px]" />Annonces des Hubs</Link>
+          </Button>
         </div>
 
         {/* Content */}

@@ -1,10 +1,13 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Bot, Compass, Film, Home, Mail, Newspaper, Play, ShoppingBag, Trophy } from "lucide-react";
 import footerBannerBackground from "@/assets/footer-banner-background.mp4.asset.json";
 import footerMenuVideo from "@/assets/footer-menu-video.mp4.asset.json";
+import footerMenuVideo2 from "@/assets/footer-menu-video-2.mp4.asset.json";
 
 const FOOTER_BACKDROP_VIDEO = footerBannerBackground.url;
 const FOOTER_MENU_VIDEO = footerMenuVideo.url;
+const FOOTER_MENU_VIDEOS = [FOOTER_MENU_VIDEO, footerMenuVideo2.url];
 
 // Unique destinations — no duplicates between nav and content
 const allDestinations = [
@@ -25,6 +28,8 @@ const footerPanel =
   "theme-panel-surface rounded-[2rem]";
 
 export const Footer = () => {
+  const [footerVideoIndex, setFooterVideoIndex] = useState(0);
+
   return (
     <footer className="mt-24 px-4 pb-10 sm:px-6 lg:px-8">
       <div className="mx-auto mb-2 flex w-full max-w-6xl justify-end px-3 sm:px-5 lg:px-7">
@@ -71,12 +76,13 @@ export const Footer = () => {
               <div className="glass3d-panel ml-auto aspect-video w-[64%] overflow-hidden rounded-xl border border-white/30 bg-white/10 shadow-xl">
                 <video
                   className="h-full w-full bg-transparent object-contain object-center"
-                  src={FOOTER_MENU_VIDEO}
+                  key={FOOTER_MENU_VIDEOS[footerVideoIndex]}
+                  src={FOOTER_MENU_VIDEOS[footerVideoIndex]}
                   autoPlay
                   muted
-                  loop
                   playsInline
                   preload="auto"
+                  onEnded={() => setFooterVideoIndex((current) => (current + 1) % FOOTER_MENU_VIDEOS.length)}
                   data-testid="footer-menu-video"
                   data-bg-video
                 />

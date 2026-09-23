@@ -38,6 +38,7 @@ import AuthCallback from "./pages/AuthCallback";
 import { Onboarding3D } from "./components/Onboarding3D";
 import { LaunchFormatPicker, getLaunchFormat } from "./components/LaunchFormatPicker";
 import { AiHub } from "./pages/AiHub";
+import AnnouncementManager from "./pages/AnnouncementManager";
 
 import { GlobalTranslateWidget } from "./components/GlobalTranslateWidget";
 import { FloatingDock, FloatingDockSlot } from "./components/FloatingDock";
@@ -185,6 +186,7 @@ const AppShell = () => {
                 <Route key={`redir-${r.from}`} path={r.from} element={<Navigate to={r.to} replace />} />
               ))}
               <Route path="/admin/sync" element={<motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} transition={{ duration: 0.3 }} className="w-full h-full"><SyncDashboard /></motion.div>} />
+              <Route path="/admin/annonces" element={<motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} transition={{ duration: 0.3 }} className="w-full h-full"><AnnouncementManager /></motion.div>} />
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
               <Route path="/login" element={<motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} transition={{ duration: 0.3 }} className="w-full h-full"><Login /></motion.div>} />
               <Route path="/reset-password" element={<ResetPassword />} />

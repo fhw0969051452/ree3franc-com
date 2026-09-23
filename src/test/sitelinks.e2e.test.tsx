@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { Footer } from "@/components/Footer";
 
@@ -50,5 +50,15 @@ describe("E2E — footer navigation", () => {
     user.click(link, { button: 0 });
     expect(await screen.findByRole("heading", { name: `route:${path}` })).toBeInTheDocument();
     unmount();
+  });
+
+  it("plays the new footer video after the existing one", () => {
+    render(<AppUnderTest path="/" />);
+    const firstVideo = screen.getByTestId("footer-menu-video");
+    expect(firstVideo.getAttribute("src")).toContain("footer-menu-video.mp4");
+
+    fireEvent.ended(firstVideo);
+
+    expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-menu-video-2.mp4");
   });
 });

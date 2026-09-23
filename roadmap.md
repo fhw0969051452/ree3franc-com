@@ -35,6 +35,12 @@
 - [x] Varier les annonces avec les ouvertures, festivals et rencontres réellement présents dans le parc.
 - [x] Ajouter la langue et la voix aux contrôles des Hubs, avec rotation automatique persistante.
 - [x] Intégrer les lieux réels des deux Hubs aux annonces sur le sport, l'appétit, la découverte, le style et les rencontres positives.
+- [x] Ajouter une gestion manuelle sécurisée des annonces avec calendrier, horaires et activation individuelle.
+- [x] Préparer les annonces locales pour Marina, Parc, Pont piscine, Gares satellites, Cinéma et Pavillon Anime.
+- [x] Exposer les contrôles de son et de volume dans les deux Hubs.
+
+## Vidéos du bas de page
+- [x] Lire la nouvelle vidéo après la vidéo existante, puis reprendre la séquence à la fin réelle.
 
 ## Caméras embarquées des Hubs
 - [x] Ajouter les vues première personne et suivi extérieur sur un train et une auto du Hub Train.
