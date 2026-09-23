@@ -36,6 +36,28 @@ export const VOICE_PROFILES = [
   { id: 'mikhail-ru', lang: 'ru-RU', label: 'Mikhail (Sankt-Peterburg)', gender: 'male', tone: 'warm', rate: 0.88, pitch: 0.87 },
 ];
 
+export const ANNOUNCEMENT_LANGUAGES = [
+  ['auto', 'Automatique'], ['fr-FR', 'Français'], ['en-GB', 'English UK'], ['en-US', 'English US'],
+  ['de-DE', 'Deutsch'], ['es-ES', 'Español'], ['it-IT', 'Italiano'], ['nl-NL', 'Nederlands'],
+  ['ja-JP', '日本語'], ['pt-PT', 'Português'], ['zh-CN', '中文'], ['ko-KR', '한국어'],
+  ['ar-SA', 'العربية'], ['hi-IN', 'हिन्दी'], ['pl-PL', 'Polski'], ['ru-RU', 'Русский'],
+].map(([code, label]) => ({ code, label }));
+
+const PREFERENCES_KEY = 'ree3franc-hub-announcement-preferences';
+let announcementPreferences = { language: 'auto', voiceId: 'auto' };
+
+try {
+  const saved = JSON.parse(globalThis.localStorage?.getItem(PREFERENCES_KEY) || '{}');
+  announcementPreferences = { ...announcementPreferences, ...saved };
+} catch { /* stockage facultatif */ }
+
+export const setAnnouncementPreferences = (next) => {
+  announcementPreferences = { ...announcementPreferences, ...next };
+  try { globalThis.localStorage?.setItem(PREFERENCES_KEY, JSON.stringify(announcementPreferences)); } catch { /* stockage facultatif */ }
+};
+
+export const getAnnouncementPreferences = () => ({ ...announcementPreferences });
+
 const CONTENT_SPOTLIGHTS = [
   ...SEO_NEWS.slice(0, 24).map((item) => ({ title: item.title, kind: 'actualité' })),
   ...IMPORTED_VIDEOS.slice(0, 18).map((item) => ({ title: item.title, kind: 'cinéma et séries' })),
@@ -46,6 +68,51 @@ const POSITIVE_THEMES = [
   'une belle rencontre', 'un moment de calme', 'une histoire à raconter',
   'un coup de main entre voyageurs', 'une promenade au grand air',
 ];
+
+// Événements réellement présents dans les espaces du parc virtuel.
+const PARK_EVENTS = [
+  { name: 'ouverture de la promenade maritime', place: 'Baie', startHour: 9, endHour: 22 },
+  { name: 'festival musical de la grande scène', place: 'Grande scène', startHour: 18, endHour: 23 },
+  { name: 'rencontre des voyageurs', place: 'Quai central', startHour: 11, endHour: 19 },
+  { name: 'projection Cinéma du parc', place: 'Place Cinéma', startHour: 16, endHour: 23 },
+  { name: 'rendez-vous des prochaines sorties anime', place: 'Pavillon Anime', startHour: 14, endHour: 21 },
+];
+
+const EVENT_INTROS = {
+  'fr-FR': 'Événement du parc : {event}, à {place}, {eventTime}.',
+  'en-GB': 'Park event: {event}, at {place}, {eventTime}.',
+  'en-US': 'Park event: {event}, at {place}, {eventTime}.',
+  'de-DE': 'Parkveranstaltung: {event}, bei {place}, {eventTime}.',
+  'es-ES': 'Evento del parque: {event}, en {place}, {eventTime}.',
+  'it-IT': 'Evento del parco: {event}, presso {place}, {eventTime}.',
+  'nl-NL': 'Parkevenement: {event}, bij {place}, {eventTime}.',
+  'ja-JP': 'パークイベント：{place}で{event}、{eventTime}。',
+  'pt-PT': 'Evento do parque: {event}, em {place}, {eventTime}.',
+  'zh-CN': '园区活动：{place}的{event}，{eventTime}。',
+  'ko-KR': '공원 행사: {place}에서 {event}, {eventTime}.',
+  'ar-SA': 'فعالية الحديقة: {event} في {place}، {eventTime}.',
+  'hi-IN': 'पार्क कार्यक्रम: {place} में {event}, {eventTime}।',
+  'pl-PL': 'Wydarzenie w parku: {event}, w miejscu {place}, {eventTime}.',
+  'ru-RU': 'Событие парка: {event}, место: {place}, {eventTime}.',
+};
+
+const TRAVEL_SUMMARIES = {
+  'fr-FR': 'Train {p} {n} — destination {d} — départ estimé dans {m} minutes — voie {v}.',
+  'en-GB': 'Train {p} {n} — destination {d} — estimated departure in {m} minutes — platform {v}.',
+  'en-US': 'Train {p} {n} — destination {d} — estimated departure in {m} minutes — track {v}.',
+  'de-DE': 'Zug {p} {n} — Ziel {d} — Abfahrt in etwa {m} Minuten — Gleis {v}.',
+  'es-ES': 'Tren {p} {n} — destino {d} — salida estimada en {m} minutos — vía {v}.',
+  'it-IT': 'Treno {p} {n} — destinazione {d} — partenza stimata tra {m} minuti — binario {v}.',
+  'nl-NL': 'Trein {p} {n} — bestemming {d} — vertrek over ongeveer {m} minuten — spoor {v}.',
+  'ja-JP': '{p}{n}号 — 行先{d} — 約{m}分後に出発 — {v}番線。',
+  'pt-PT': 'Comboio {p} {n} — destino {d} — partida estimada dentro de {m} minutos — linha {v}.',
+  'zh-CN': '{p}{n}次列车 — 目的地{d} — 预计{m}分钟后发车 — {v}站台。',
+  'ko-KR': '{p} {n} 열차 — 목적지 {d} — 약 {m}분 후 출발 — {v}번 승강장.',
+  'ar-SA': 'قطار {p} رقم {n} — الوجهة {d} — المغادرة المتوقعة بعد {m} دقائق — الرصيف {v}.',
+  'hi-IN': '{p} {n} ट्रेन — गंतव्य {d} — अनुमानित प्रस्थान {m} मिनट में — प्लेटफॉर्म {v}।',
+  'pl-PL': 'Pociąg {p} {n} — cel {d} — planowany odjazd za {m} minut — peron {v}.',
+  'ru-RU': 'Поезд {p} номер {n} — назначение {d} — отправление примерно через {m} минут — путь {v}.',
+};
 
 const DESTINATIONS = {
   'fr-FR': ['Paris Gare de Lyon', 'Marseille Saint-Charles', 'Bordeaux Saint-Jean', 'Lille Europe', 'Strasbourg Ville', 'Nantes', 'Lyon Part-Dieu', 'Nice Ville', 'Rennes', 'Montpellier Sud de France'],
@@ -288,7 +355,10 @@ const fillTemplate = (template, values) => template
   .replace(/\{m\}/g, String(values.minutes))
   .replace(/\{title\}/g, values.spotlight.title)
   .replace(/\{kind\}/g, values.spotlight.kind)
-  .replace(/\{positive\}/g, values.positive);
+  .replace(/\{positive\}/g, values.positive)
+  .replace(/\{event\}/g, values.event.name)
+  .replace(/\{place\}/g, values.event.place)
+  .replace(/\{eventTime\}/g, values.eventTime);
 
 const buildAnnouncement = (type, profile, hubType = 'train') => {
   const lang = langOf(profile);
@@ -305,14 +375,21 @@ const buildAnnouncement = (type, profile, hubType = 'train') => {
   const secondTrack = track === 12 ? 1 : track + 1;
   const spotlight = pick(CONTENT_SPOTLIGHTS);
   const positive = pick(POSITIVE_THEMES);
-  const values = { prefix, number, destination, track, secondTrack, minutes, spotlight, positive };
-  const text = fillTemplate(template.replace(/\|\|/g, ' '), values);
+  const event = pick(PARK_EVENTS);
+  const hour = new Date().getHours();
+  const eventTime = hour < event.startHour ? `à ${String(event.startHour).padStart(2, '0')}:00` : hour < event.endHour ? `ouvert maintenant jusqu’à ${String(event.endHour).padStart(2, '0')}:00` : `demain à ${String(event.startHour).padStart(2, '0')}:00`;
+  const values = { prefix, number, destination, track, secondTrack, minutes, spotlight, positive, event, eventTime };
+  const travelSummary = fillTemplate(TRAVEL_SUMMARIES[lang] || TRAVEL_SUMMARIES['en-GB'], values);
+  const eventSummary = fillTemplate(EVENT_INTROS[lang] || EVENT_INTROS['en-GB'], values);
+  const eventIncluded = type === 'fun' || Math.random() < 0.34;
+  const body = fillTemplate(template.replace(/\|\|/g, ' '), values);
+  const text = `${travelSummary} ${eventIncluded ? `${eventSummary} ` : ''}${body}`;
 
   const handoff = template.includes('||') || (type === 'fun' && /passe la parole|confie ce message|passes the microphone/i.test(text));
   const sameLanguagePartners = VOICE_PROFILES.filter((candidate) => candidate.id !== profile.id && candidate.lang === profile.lang);
   const partner = pick(sameLanguagePartners.length ? sameLanguagePartners : VOICE_PROFILES.filter((candidate) => candidate.id !== profile.id));
   const segments = handoff
-    ? (template.includes('||') ? template.split('||').map((part) => fillTemplate(part, values)) : text.split(/(?<=\.|\?|!|:)(?:\s+)/)).map((sentence, index) => ({
+    ? [travelSummary, ...(eventIncluded ? [eventSummary] : []), ...(template.includes('||') ? template.split('||').map((part) => fillTemplate(part, values)) : body.split(/(?<=\.|\?|!|:)(?:\s+)/))].map((sentence, index) => ({
         ...(index % 2 === 0 ? profile : partner),
         text: sentence.trim(),
       })).filter((segment) => segment.text)
@@ -327,6 +404,9 @@ const buildAnnouncement = (type, profile, hubType = 'train') => {
     lang: profile.lang,
     voiceProfile: profile,
     destination,
+    train: `${prefix} ${number}`,
+    estimatedMinutes: minutes,
+    event: eventIncluded ? event : null,
     track,
     text,
     segments,
@@ -349,7 +429,20 @@ const recent = [];
 const recentSignatures = [];
 const REMEMBER = 400;
 
-export const getRandomHubAnnouncement = (type, hubType = 'train') => {
+const profilesForPreference = (options = {}) => {
+  const preferences = { ...announcementPreferences, ...options };
+  if (preferences.voiceId && preferences.voiceId !== 'auto') {
+    const selected = VOICE_PROFILES.find((profile) => profile.id === preferences.voiceId);
+    if (selected) return [selected];
+  }
+  if (preferences.language && preferences.language !== 'auto') {
+    const selected = VOICE_PROFILES.filter((profile) => profile.lang === preferences.language);
+    if (selected.length) return selected;
+  }
+  return VOICE_PROFILES;
+};
+
+export const getRandomHubAnnouncement = (type, hubType = 'train', options = {}) => {
   const wantedType = ANNOUNCEMENT_TYPES.includes(type)
     ? type
     : pick(ANNOUNCEMENT_TYPES);
@@ -357,7 +450,7 @@ export const getRandomHubAnnouncement = (type, hubType = 'train') => {
   for (let attempt = 0; attempt < 12; attempt += 1) {
     // Une annonce sur quatre est humoristique, même pour un type demandé.
     const finalType = attempt === 0 && wantedType !== 'fun' && Math.random() < 0.25 ? 'fun' : wantedType;
-    const profile = pick(VOICE_PROFILES);
+    const profile = pick(profilesForPreference(options));
     const announcement = buildAnnouncement(finalType, profile, hubType);
     const signature = `${announcement.theme}:${announcement.voiceProfile.id}:${announcement.text.slice(0, 42)}`;
     if (!recent.includes(announcement.text) && !recentSignatures.includes(signature)) {
@@ -369,15 +462,15 @@ export const getRandomHubAnnouncement = (type, hubType = 'train') => {
     }
   }
 
-  return buildAnnouncement(wantedType, pick(VOICE_PROFILES), hubType);
+  return buildAnnouncement(wantedType, pick(profilesForPreference(options)), hubType);
 };
 
-export const getRandomTrainAnnouncement = (type) => getRandomHubAnnouncement(type, 'train');
+export const getRandomTrainAnnouncement = (type, options = {}) => getRandomHubAnnouncement(type, 'train', options);
 
-export const getHubAnnouncementSequence = (type = 'fun', hubType = 'train') => {
+export const getHubAnnouncementSequence = (type = 'fun', hubType = 'train', options = {}) => {
   const count = type === 'fun' ? 2 + Math.floor(Math.random() * 2) : 1;
   return Array.from({ length: count }, (_, index) =>
-    getRandomHubAnnouncement(index === 0 ? type : (Math.random() < 0.72 ? 'fun' : 'info'), hubType));
+    getRandomHubAnnouncement(index === 0 ? type : (Math.random() < 0.72 ? 'fun' : 'info'), hubType, options));
 };
 
 export const getTrainAnnouncementsByType = (type) =>
