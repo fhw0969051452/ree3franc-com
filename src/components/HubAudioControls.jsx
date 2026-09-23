@@ -286,7 +286,11 @@ const HubAudioControls = ({
       {/* Icône unique sur le bord du hub */}
       <div className="flex items-center">
         <motion.button
-          onClick={() => setIsExpanded(!isExpanded)}
+          onClick={() => {
+            const willOpen = !isExpanded;
+            setIsExpanded(willOpen);
+            if (willOpen && !isMuted) window.setTimeout(() => handleAnnouncement('info'), 180);
+          }}
           data-testid={`hub-audio-expand-button-${hubType}`}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}

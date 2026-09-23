@@ -7261,7 +7261,7 @@ function FerryGameplayHUD() {
       style={{ pointerEvents: 'auto' }}
       data-testid="ferry-gameplay-hud"
     >
-      <div className="rounded-xl border border-cyan-300/30 bg-slate-950/80 px-2.5 py-2 shadow-lg backdrop-blur-md" style={{ pointerEvents: 'auto' }}>
+      <div className="w-[min(94vw,42rem)] rounded-xl border border-cyan-300/30 bg-slate-950/80 px-2.5 py-2 shadow-lg backdrop-blur-md" style={{ pointerEvents: 'auto' }}>
         <div className="mb-2 flex items-center justify-between gap-2">
           <span className="text-[10px] font-semibold uppercase text-cyan-100">Vues du Hub</span>
           <Button
