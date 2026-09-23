@@ -6,6 +6,7 @@ import podiumVideo from "@/assets/podium-video.mp4.asset.json";
 import podiumLogo from "@/assets/podium-logo-transparent.png.asset.json";
 import podiumLeftVideo from "@/assets/podium-left-video.mp4.asset.json";
 import podiumRightVideo from "@/assets/podium-right-video.mp4.asset.json";
+import podiumBottomVideo from "@/assets/podium-bottom-video.mp4.asset.json";
 
 export default function Podium() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -105,6 +106,18 @@ export default function Podium() {
               aria-label={`Vidéo Podium ${index + 3}`}
             />
           ))}
+        </div>
+
+        <div className="mx-auto max-w-2xl py-8 sm:py-12" data-testid="podium-bottom-video">
+          <video
+            src={podiumBottomVideo.url}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="mx-auto aspect-video w-full rounded-2xl border border-border bg-transparent object-cover shadow-2xl"
+            aria-label="Vidéo de fin du Podium"
+          />
         </div>
       </section>
     </PageShell>

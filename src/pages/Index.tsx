@@ -1,6 +1,7 @@
 import { PageShell } from "@/components/PageShell";
 import HomeTrailerShowcase from "@/components/HomeTrailerShowcase";
 import momentsTopVideo from "@/assets/moments-top.mp4.asset.json";
+import momentsMondeBottomVideo from "@/assets/moments-monde-bottom-video.mp4.asset.json";
 
 const Index = () => {
   return (
@@ -34,6 +35,18 @@ const Index = () => {
       </section>
 
       <HomeTrailerShowcase />
+
+      <section className="container mx-auto max-w-4xl px-4 pb-10 pt-8 lg:px-8" data-testid="moments-bottom-video">
+        <video
+          src={momentsMondeBottomVideo.url}
+          className="block aspect-video w-full rounded-2xl border border-white/10 bg-black/40 object-cover shadow-2xl"
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-label="Vidéo de fin de Moments Anime"
+        />
+      </section>
 
     </PageShell>
   );
