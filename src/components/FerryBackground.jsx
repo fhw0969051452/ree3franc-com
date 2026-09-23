@@ -10,6 +10,7 @@ import HubAudioControls from './HubAudioControls';
 import FerryTrainCityPlaza from './FerryTrainCityPlaza';
 import { getHubAnnouncementSequence } from '../data/trainAnnouncements';
 import { getActiveManualHubAnnouncement, toPlayableManualAnnouncement } from '../lib/manualHubAnnouncements';
+import { FiMoon, FiSun } from 'react-icons/fi';
 
 /* ============================================================
    FERRY BACKGROUND 3D v3 — ULTRA FESTIVAL + CONCERT + DISCO
@@ -7172,7 +7173,7 @@ function FerryGameplayHUD() {
 }
 
 // ─── Full Scene with Mobile Optimization ────────────────────
-function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDisableHeavyEffects, preferFastDesktop, sceneHoldPaused, isTouchDevice, threeDSettings }) {
+function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDisableHeavyEffects, preferFastDesktop, sceneHoldPaused, isTouchDevice, threeDSettings, forcedNight }) {
   const todRef = useRef(0.5);
   const [, forceUpdate] = useState(0);
   const controlsRef = useRef();
@@ -7584,7 +7585,7 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const lastUpdateRef = useRef(0);
   useFrame(({ clock }, delta) => {
     const t = clock.getElapsedTime();
-    todRef.current = ((t / DAY) + 0.45) % 1;
+    todRef.current = forcedNight ? 0.92 : ((t / DAY) + 0.45) % 1;
 
     // Fonctions utilitaires caméra
     const applyPresetLerp = (from, to, progress) => {
@@ -7845,6 +7846,7 @@ const FerryBackground = memo(() => {
   const [sceneHoldPaused, setSceneHoldPaused] = useState(false);
   const [instantReady, setInstantReady] = useState(false);
   const [currentAnnouncement, setCurrentAnnouncement] = useState(null);
+  const [forcedNight, setForcedNight] = useState(false);
 
   const canvasShadows = !isMobile && !isLowPower && !shouldDisableHeavyEffects;
   const detectedDpr = threeDSettings?.dpr || 1.35;
@@ -7940,21 +7942,33 @@ const FerryBackground = memo(() => {
               }
             }}
           >
-            <Scene isMobile={isMobile} isTablet={isTablet} isLowPower={isLowPower} shouldReduceParticles={shouldReduceParticles} shouldDisableHeavyEffects={shouldDisableHeavyEffects} preferFastDesktop={preferFastDesktop} sceneHoldPaused={sceneHoldPaused} isTouchDevice={isTouchDevice} threeDSettings={threeDSettings} />
+            <Scene isMobile={isMobile} isTablet={isTablet} isLowPower={isLowPower} shouldReduceParticles={shouldReduceParticles} shouldDisableHeavyEffects={shouldDisableHeavyEffects} preferFastDesktop={preferFastDesktop} sceneHoldPaused={sceneHoldPaused} isTouchDevice={isTouchDevice} threeDSettings={threeDSettings} forcedNight={forcedNight} />
           </Canvas>
         </div>
         
-        {/* Audio Controls for Ferry */}
-        <div style={{ pointerEvents: 'auto' }}>
+        {/* Audio Controls for Ferry — visible on the upper edge like the Train Hub */}
+        <div className="fixed right-3 top-3 z-[410] flex flex-col gap-2" style={{ pointerEvents: 'auto' }}>
           <HubAudioControls 
             hubType="ferry" 
             soundEffects={soundEffects}
-            position="bottom-right"
+            position="inline"
             onAnnouncement={(announcement) => {
               setCurrentAnnouncement(announcement);
               window.setTimeout(() => setCurrentAnnouncement(null), announcement.displayMs || 10000);
             }}
           />
+          <motion.button
+            type="button"
+            onClick={() => setForcedNight((value) => !value)}
+            className="flex h-9 w-9 items-center justify-center rounded-full text-white"
+            style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.22)' }}
+            whileHover={{ background: 'rgba(255,255,255,0.13)', scale: 1.1 }}
+            whileTap={{ scale: 0.88 }}
+            data-testid="ferry-day-night-btn"
+            title={forcedNight ? 'Cycle automatique' : 'Mode Nuit'}
+          >
+            {forcedNight ? <FiSun size={15} /> : <FiMoon size={15} />}
+          </motion.button>
         </div>
         <AnimatePresence>
           {currentAnnouncement && (

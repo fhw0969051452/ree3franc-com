@@ -629,6 +629,7 @@ body[data-hide-decors] [data-animated-bg] {
     --nav-theme-accent-3: #10b981;
     --nav-theme-text: #d1fae5;
     --nav-theme-muted: rgba(167, 243, 208, 0.7);
+    --nav-chevron-color: #ffffff;
     --nav-theme-shadow: 0 18px 54px -28px rgba(0, 0, 0, 0.58);
   }
 
@@ -4864,13 +4865,17 @@ body[data-panel-tint="on"] .glass3d-surface a:not(.glass3d-plain):not([style*="b
   width: 3.05rem;
   height: 3.05rem;
   border: 1px solid color-mix(in srgb, var(--nav-theme-accent, #00ff9d) 52%, rgba(255,255,255,0.26));
-  color: var(--theme-fg-on-card);
+  color: var(--nav-chevron-color);
   background: linear-gradient(180deg, color-mix(in srgb, var(--theme-card) 78%, transparent), color-mix(in srgb, var(--theme-card-2) 82%, transparent));
   box-shadow: var(--theme-glow-2), inset 0 1px 0 rgba(255,255,255,0.18);
   backdrop-filter: blur(18px) saturate(1.16);
   -webkit-backdrop-filter: blur(18px) saturate(1.16);
   opacity: 1;
   transition: opacity 220ms ease, transform 220ms ease;
+}
+.nav-auto-reveal-trigger svg {
+  color: var(--nav-chevron-color);
+  stroke: var(--nav-chevron-color);
 }
 .nav-auto-reveal-trigger--hidden {
   opacity: 0;

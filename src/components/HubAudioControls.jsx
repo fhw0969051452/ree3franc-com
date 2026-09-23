@@ -11,7 +11,7 @@ const HubAudioControls = ({
   onAmbientToggle,
   onAnnouncement,
   showAmbient = true,
-  position = 'bottom-left' // 'bottom-left', 'bottom-right', 'top-left', 'top-right'
+  position = 'bottom-left' // 'bottom-left', 'bottom-right', 'top-left', 'top-right', 'inline'
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [ambientOn, setAmbientOn] = useState(false);
@@ -45,8 +45,10 @@ const HubAudioControls = ({
     'bottom-left': 'bottom-4 left-4',
     'bottom-right': 'bottom-4 right-4',
     'top-left': 'top-4 left-4',
-    'top-right': 'top-4 right-4'
+    'top-right': 'top-4 right-4',
+    inline: 'relative'
   };
+  const isInline = position === 'inline';
 
   // Handle station announcement with loading state
   const handleAnnouncement = (type) => {
@@ -138,7 +140,7 @@ const HubAudioControls = ({
 
   return (
     <div 
-      className={`absolute ${positionClasses[position]} z-[160]`}
+      className={`${isInline ? 'relative' : 'absolute'} ${positionClasses[position]} z-[160]`}
       data-testid="hub-audio-controls"
     >
       <AnimatePresence>
@@ -147,7 +149,7 @@ const HubAudioControls = ({
             initial={{ opacity: 0, scale: 0.8, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 10 }}
-            className={`mb-3 rounded-2xl p-4 border min-w-[180px] ${isTrainHub ? 'bg-slate-950/92 border-cyan-200/20' : 'bg-black/92  border-white/20'}`}
+            className={`${isInline ? 'absolute right-0 top-full mt-2' : 'mb-3'} rounded-2xl p-4 border min-w-[180px] ${isTrainHub ? 'bg-slate-950/92 border-cyan-200/20' : 'bg-black/92 border-white/20'}`}
           >
             {/* Mute */}
             <button
@@ -281,7 +283,7 @@ const HubAudioControls = ({
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           title="Options du son"
-          className="sound-orb-btn p-3 rounded-full"
+          className="sound-orb-btn h-9 w-9 rounded-full"
         >
           {isMuted ? <FiVolumeX size={18} /> : <AudioLines className="h-[18px] w-[18px]" />}
         </motion.button>

@@ -8193,21 +8193,19 @@ const TrainStation = memo(() => {
           onMouseEnter={() => !isMobile && setIsHovered(true)}
           onMouseLeave={() => !isMobile && setIsHovered(false)}
         >
-          {/* Audio Controls */}
-          <HubAudioControls 
-            hubType="train" 
-            soundEffects={soundEffects}
-            position="top-left"
-            onAnnouncement={(announcement) => {
-              setCurrentAnnouncement(announcement.text);
-              setShowAnnouncement(true);
-              window.setTimeout(() => setShowAnnouncement(false), announcement.displayMs || 10000);
-            }}
-          />
-          
           {/* Top Controls Column — icon-only, transparent, far right */}
           <div className="absolute top-3 right-3 z-40 flex flex-col gap-2" data-testid="train-top-controls">
             <FullscreenToggle containerRef={fsContainerRef} position="inline" style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.22)' }} />
+            <HubAudioControls 
+              hubType="train" 
+              soundEffects={soundEffects}
+              position="inline"
+              onAnnouncement={(announcement) => {
+                setCurrentAnnouncement(announcement.text);
+                setShowAnnouncement(true);
+                window.setTimeout(() => setShowAnnouncement(false), announcement.displayMs || 10000);
+              }}
+            />
             <motion.button
               onClick={() => setIsNight(n => !n)}
               className="w-9 h-9 rounded-full flex items-center justify-center text-white"
