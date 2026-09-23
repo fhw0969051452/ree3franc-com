@@ -30,3 +30,4 @@
 - [x] Enrichir les annonces Train et Baie avec humour positif, actualités, cinéma et prochaines sorties.
 - [x] Ajouter des intonations variées, voix locales et dialogues entre plusieurs quais.
 - [x] Faire tourner des séquences multi-annonceurs sans service IA payant.
+- [x] Étendre les annonces locales aux principales langues internationales et conserver les relais dans la même langue.
