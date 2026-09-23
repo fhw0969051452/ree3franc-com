@@ -7069,6 +7069,7 @@ function FerryVehicleCameraRig({ mode, boatRef, controlsRef }) {
   const desiredLookAt = useMemo(() => new THREE.Vector3(), []);
   const localOffset = useMemo(() => new THREE.Vector3(), []);
   const forward = useMemo(() => new THREE.Vector3(), []);
+  const lookLift = useMemo(() => new THREE.Vector3(0, 0.8, 0), []);
   const previousWorldPosition = useMemo(() => new THREE.Vector3(), []);
 
   useFrame(({ camera }, delta) => {
@@ -7079,7 +7080,7 @@ function FerryVehicleCameraRig({ mode, boatRef, controlsRef }) {
     const firstPerson = mode === 'boat-first';
     localOffset.set(0, firstPerson ? 1.15 : 4.8, firstPerson ? 0.15 : -8).applyQuaternion(worldQuaternion);
     desiredPosition.copy(worldPosition).add(localOffset);
-    desiredLookAt.copy(worldPosition).addScaledVector(forward, firstPerson ? 13 : 5).add(new THREE.Vector3(0, 0.8, 0));
+    desiredLookAt.copy(worldPosition).addScaledVector(forward, firstPerson ? 13 : 5).add(lookLift);
     const teleported = previousWorldPosition.distanceToSquared(worldPosition) > 900;
     const blend = teleported ? 1 : 1 - Math.exp(-(firstPerson ? 9 : 4) * Math.min(delta, 0.05));
     camera.position.lerp(desiredPosition, blend);
@@ -7087,7 +7088,7 @@ function FerryVehicleCameraRig({ mode, boatRef, controlsRef }) {
     camera.lookAt(desiredLookAt);
     previousWorldPosition.copy(worldPosition);
     if (controlsRef.current) controlsRef.current.target.copy(desiredLookAt);
-  }, 1);
+  });
 
   return null;
 }

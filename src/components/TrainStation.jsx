@@ -7643,7 +7643,7 @@ function VehicleCameraRig({ mode, trainRef, carRef, controlsRef }) {
     camera.lookAt(desiredLookAt);
     previousWorldPosition.copy(worldPosition);
     if (controlsRef.current) controlsRef.current.target.copy(desiredLookAt);
-  }, 1);
+  });
 
   return null;
 }
