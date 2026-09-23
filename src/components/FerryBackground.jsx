@@ -12,6 +12,7 @@ import { getHubAnnouncementSequence } from '../data/trainAnnouncements';
 import { getActiveManualHubAnnouncement, toPlayableManualAnnouncement } from '../lib/manualHubAnnouncements';
 import { FiMoon, FiSun } from 'react-icons/fi';
 import { Button } from './ui/button';
+import { Bird, Building2, CarFront, Clapperboard, Compass, Eye, PersonStanding, Sailboat, ShipWheel, TrainFront, TramFront, Waves } from 'lucide-react';
 
 /* ============================================================
    FERRY BACKGROUND 3D v3 — ULTRA FESTIVAL + CONCERT + DISCO
@@ -7229,18 +7230,18 @@ function FerryGameplayHUD() {
   const [collapsed, setCollapsed] = useState(false);
 
   const cameraActions = [
-    { label: 'Navigation libre', icon: '🧭', action: 'setFerryFreeView' },
-    { label: 'Parc entier', icon: '🦅', action: 'setFerryPanoramaView' },
-    { label: 'Quais et gare', icon: '🚉', action: 'setFerryTrainCityView' },
-    { label: 'Ville', icon: '🏙️', action: 'setFerryTrainCityView' },
-    { label: 'Promenade piétonne', icon: '🚶', action: 'setFerryStreetView' },
-    { label: 'Vue maritime', icon: '🌊', action: 'setFerrySeaView' },
-    { label: 'À bord du train', icon: '🚆', action: 'setTrainOnboardView' },
-    { label: 'Suivre le train', icon: '🎥', action: 'setTrainFollowView' },
-    { label: 'À bord de l’auto', icon: '🚗', action: 'setCarOnboardView' },
-    { label: 'Suivre l’auto', icon: '🎬', action: 'setCarFollowView' },
-    { label: 'À bord du bateau', icon: '🚤', action: 'setBoatOnboardView' },
-    { label: 'Suivre le bateau', icon: '🛥️', action: 'setBoatFollowView' },
+    { label: 'Navigation libre', Icon: Compass, action: 'setFerryFreeView' },
+    { label: 'Parc entier', Icon: Bird, action: 'setFerryPanoramaView' },
+    { label: 'Quais et gare', Icon: TramFront, action: 'setFerryTrainCityView' },
+    { label: 'Ville', Icon: Building2, action: 'setFerryTrainCityView' },
+    { label: 'Promenade piétonne', Icon: PersonStanding, action: 'setFerryStreetView' },
+    { label: 'Vue maritime', Icon: Waves, action: 'setFerrySeaView' },
+    { label: 'À bord du train', Icon: TrainFront, action: 'setTrainOnboardView' },
+    { label: 'Suivre le train', Icon: Eye, action: 'setTrainFollowView' },
+    { label: 'À bord de l’auto', Icon: CarFront, action: 'setCarOnboardView' },
+    { label: 'Suivre l’auto', Icon: Clapperboard, action: 'setCarFollowView' },
+    { label: 'À bord du bateau', Icon: ShipWheel, action: 'setBoatOnboardView' },
+    { label: 'Suivre le bateau', Icon: Sailboat, action: 'setBoatFollowView' },
   ];
 
   const runCameraAction = (action) => {
@@ -7279,7 +7280,7 @@ function FerryGameplayHUD() {
 
         {!collapsed && (
           <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-12" data-testid="unified-hub-camera-icons">
-              {cameraActions.map(({ label, icon, action }) => (
+              {cameraActions.map(({ label, Icon, action }) => (
                 <Button
                   key={label}
                   type="button"
@@ -7292,7 +7293,7 @@ function FerryGameplayHUD() {
                   title={label}
                   data-testid={`hub-view-${action}-${label.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}
                 >
-                  <span className="text-base" aria-hidden="true">{icon}</span>
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                 </Button>
               ))}
           </div>
