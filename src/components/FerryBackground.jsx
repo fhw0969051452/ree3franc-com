@@ -7347,12 +7347,12 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const streetView = useMemo(() => ({ position: [isMobile ? 9.5 : 8.4, isMobile ? 2.8 : 2.2, isMobile ? 14 : 12.5], target: [7.8, 1.2, -0.6], fov: isMobile ? 70 : 64 }), [isMobile]);
   const panoramaView = useMemo(() => ({ position: [isMobile ? 24 : 22, isMobile ? 21 : 18.5, isMobile ? 56 : 51], target: [20, 2, 18], fov: isMobile ? 106 : 98 }), [isMobile]);
   const placeViews = useMemo(() => ({
-    marina: { position: [isMobile ? 72 : 68, isMobile ? 19 : 16, isMobile ? 24 : 20], target: [38, 6, -12], fov: isMobile ? 76 : 64 },
-    park: { position: [isMobile ? 38 : 30, isMobile ? 23 : 18, isMobile ? -24 : -30], target: [0, 4, -60], fov: isMobile ? 82 : 68 },
-    poolBridge: { position: [isMobile ? 72 : 66, isMobile ? 17 : 13, isMobile ? 5 : 1], target: [41, 2, -22], fov: isMobile ? 76 : 62 },
-    satelliteStations: { position: [isMobile ? 0 : -4, isMobile ? 76 : 64, isMobile ? -24 : -30], target: [0, 4, -100], fov: isMobile ? 100 : 88 },
-    cinema: { position: [isMobile ? -56 : -48, isMobile ? 20 : 16, isMobile ? -174 : -180], target: [-30, 9, -206], fov: isMobile ? 76 : 62 },
-    animePavilion: { position: [isMobile ? 12 : 5, isMobile ? 20 : 16, isMobile ? -190 : -197], target: [-24, 8, -225], fov: isMobile ? 78 : 64 },
+    marina: { position: [isMobile ? 50 : 55, isMobile ? 9 : 12, isMobile ? 6 : 13], target: [38, 6, -12], fov: isMobile ? 72 : 66 },
+    park: { position: [isMobile ? 8 : 11, isMobile ? 6 : 8, isMobile ? -46 : -41], target: [0, 4, -60], fov: isMobile ? 72 : 66 },
+    poolBridge: { position: [isMobile ? 7 : 9, isMobile ? 4.5 : 5, isMobile ? -91 : -95], target: [0, 2, -80], fov: isMobile ? 66 : 60 },
+    satelliteStations: { position: [0, isMobile ? 82 : 72, isMobile ? -42 : -48], target: [0, 5, -100], fov: isMobile ? 106 : 96 },
+    cinema: { position: [isMobile ? -36 : -33, isMobile ? 6 : 7, isMobile ? -145 : -144], target: [-24, 5, -158], fov: isMobile ? 64 : 58 },
+    animePavilion: { position: [isMobile ? -91 : -88, isMobile ? 12 : 14, isMobile ? -97 : -94], target: [-112, 6, -120], fov: isMobile ? 68 : 62 },
   }), [isMobile]);
 
   const compactScene = isMobile ? true : (isTablet && (isLowPower || shouldDisableHeavyEffects));
