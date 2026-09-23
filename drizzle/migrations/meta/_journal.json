@@ -8,6 +8,13 @@
       "when": 1789703534947,
       "tag": "0000_create_orders",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790163455142,
+      "tag": "0001_drop_unused_public_bucket_read_policy",
+      "breakpoints": true
     }
   ]
 }
