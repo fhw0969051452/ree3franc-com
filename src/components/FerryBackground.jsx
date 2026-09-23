@@ -1,5 +1,6 @@
 import React, { useRef, useMemo, useEffect, useState, memo } from 'react';
 import { createPortal } from 'react-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Stars, OrbitControls, Text, RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
