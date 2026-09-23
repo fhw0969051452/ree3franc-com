@@ -26,6 +26,7 @@ const HubAudioControls = ({
     playStationBell,
     playAnnouncementJingle,
     playStationAnnouncement,
+    playHubAnnouncementSequence,
     playPlatformChime,
     playShipHorn,
     playSeagull,
@@ -45,7 +46,11 @@ const HubAudioControls = ({
   const handleAnnouncement = (type) => {
     if (isAnnouncing) return;
     setIsAnnouncing(true);
-    playStationAnnouncement?.(type);
+    if (type === 'fun') {
+      playHubAnnouncementSequence?.(type, hubType);
+    } else {
+      playStationAnnouncement?.(type);
+    }
     // Reset after announcement duration
     setTimeout(() => setIsAnnouncing(false), 8000);
   };
@@ -62,6 +67,7 @@ const HubAudioControls = ({
       { name: 'Quai', icon: '🔊', action: playPlatformChime }
     ],
     ferry: [
+      { name: 'Sourire', icon: '☺', action: () => handleAnnouncement('fun'), isAnnouncement: true },
       { name: 'Corne', icon: '🚢', action: playShipHorn },
       { name: 'Mouette', icon: '🐦', action: playSeagull }
     ],

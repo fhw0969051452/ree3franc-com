@@ -8,7 +8,7 @@ import useSoundEffects from '../hooks/useSoundEffects';
 import { useMobileOptimization } from '../hooks/useMobileOptimization';
 import HubAudioControls from './HubAudioControls';
 import FullscreenToggle from './FullscreenToggle';
-import { getRandomTrainAnnouncement } from '../data/trainAnnouncements';
+import { getHubAnnouncementSequence, getRandomTrainAnnouncement } from '../data/trainAnnouncements';
 
 const PREMIUM_TRAVELER_OUTFITS = [
   { top: '#f05d5e', bottom: '#213547' },
@@ -8043,7 +8043,19 @@ const TrainStation = memo(() => {
   const [showAnnouncement, setShowAnnouncement] = useState(false);
 
   const triggerAnnouncement = useCallback((type) => {
-    const nextAnnouncement = getRandomTrainAnnouncement(type);
+    const sequence = type === 'fun' ? getHubAnnouncementSequence(type, 'train') : [getRandomTrainAnnouncement(type)];
+    const announcements = sequence.filter(Boolean);
+    const firstAnnouncement = announcements[0];
+    const nextAnnouncement = firstAnnouncement ? {
+      ...firstAnnouncement,
+      text: announcements.map((announcement) => announcement.text).join('  '),
+      segments: announcements.flatMap((announcement) => announcement.segments || [{
+        ...(announcement.voiceProfile || {}),
+        text: announcement.text,
+        lang: announcement.lang,
+      }]),
+      displayMs: announcements.reduce((total, announcement) => total + (announcement.displayMs || 7000), 0),
+    } : null;
     if (!nextAnnouncement) {
       return 8000;
     }

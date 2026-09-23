@@ -7,6 +7,7 @@ import { useMobileOptimization } from '../hooks/useMobileOptimization';
 import useSoundEffects from '../hooks/useSoundEffects';
 import HubAudioControls from './HubAudioControls';
 import FerryTrainCityPlaza from './FerryTrainCityPlaza';
+import { getHubAnnouncementSequence } from '../data/trainAnnouncements';
 
 /* ============================================================
    FERRY BACKGROUND 3D v3 — ULTRA FESTIVAL + CONCERT + DISCO
@@ -7776,7 +7777,7 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
 const FerryBackground = memo(() => {
   const { isMobile, isTablet, isLowPower, threeDSettings, isTouchDevice, shouldReduceParticles, shouldDisableHeavyEffects, preferFastDesktop } = useMobileOptimization();
   const soundEffects = useSoundEffects();
-  const { playShipHorn, playSeagull, startOceanAmbient } = soundEffects;
+  const { playShipHorn, playSeagull, startOceanAmbient, playStationAnnouncement, stopAnnouncementAudio, isMuted } = soundEffects;
   const [sceneHoldPaused, setSceneHoldPaused] = useState(false);
   const [instantReady, setInstantReady] = useState(false);
 
@@ -7799,6 +7800,31 @@ const FerryBackground = memo(() => {
     }, 28000);
     return () => clearInterval(seagullInterval);
   }, [playSeagull, isMobile, isLowPower]);
+
+  useEffect(() => {
+    if (isMuted) return undefined;
+    const announce = () => {
+      const announcements = getHubAnnouncementSequence('fun', 'ferry').filter(Boolean);
+      const first = announcements[0];
+      if (!first) return;
+      playStationAnnouncement('fun', {
+        ...first,
+        text: announcements.map((announcement) => announcement.text).join('  '),
+        segments: announcements.flatMap((announcement) => announcement.segments || [{
+          ...(announcement.voiceProfile || {}),
+          text: announcement.text,
+          lang: announcement.lang,
+        }]),
+      });
+    };
+    const initialTimer = setTimeout(announce, 5200);
+    const interval = setInterval(announce, 42000);
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(interval);
+      stopAnnouncementAudio?.();
+    };
+  }, [isMuted, playStationAnnouncement, stopAnnouncementAudio]);
 
   useEffect(() => {
     const timer = setTimeout(() => setInstantReady(true), 900);
