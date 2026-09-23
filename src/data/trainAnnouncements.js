@@ -9,7 +9,7 @@ import { IMPORTED_VIDEOS } from './importedVideos';
  * répète jamais deux fois la même annonce de suite.
  */
 
-// 10 profils de voix : la langue guide le choix de la meilleure voix système
+// Profils internationaux : la langue guide le choix de la meilleure voix système
 // disponible, le débit et la hauteur donnent des timbres distincts et naturels.
 export const VOICE_PROFILES = [
   { id: 'claire-fr', lang: 'fr-FR', label: 'Claire (Paris)', gender: 'female', tone: 'warm', rate: 0.93, pitch: 1.06 },
@@ -22,6 +22,18 @@ export const VOICE_PROFILES = [
   { id: 'daan-nl', lang: 'nl-NL', label: 'Daan (Amsterdam)', gender: 'male', tone: 'calm', rate: 0.92, pitch: 0.9 },
   { id: 'hana-ja', lang: 'ja-JP', label: 'Hana (Tokyo)', gender: 'female', tone: 'soft', rate: 0.92, pitch: 1.1 },
   { id: 'rafael-pt', lang: 'pt-PT', label: 'Rafael (Lisboa)', gender: 'male', tone: 'warm', rate: 0.94, pitch: 0.88 },
+  { id: 'mei-zh', lang: 'zh-CN', label: 'Mei (Shanghai)', gender: 'female', tone: 'warm', rate: 0.92, pitch: 1.06 },
+  { id: 'wei-zh', lang: 'zh-CN', label: 'Wei (Beijing)', gender: 'male', tone: 'proud', rate: 0.9, pitch: 0.9 },
+  { id: 'seo-yeon-ko', lang: 'ko-KR', label: 'Seo-yeon (Seoul)', gender: 'female', tone: 'energetic', rate: 0.94, pitch: 1.06 },
+  { id: 'min-jun-ko', lang: 'ko-KR', label: 'Min-jun (Busan)', gender: 'male', tone: 'calm', rate: 0.9, pitch: 0.9 },
+  { id: 'layla-ar', lang: 'ar-SA', label: 'Layla (Riyadh)', gender: 'female', tone: 'warm', rate: 0.9, pitch: 1.04 },
+  { id: 'omar-ar', lang: 'ar-SA', label: 'Omar (Jeddah)', gender: 'male', tone: 'proud', rate: 0.88, pitch: 0.88 },
+  { id: 'ananya-hi', lang: 'hi-IN', label: 'Ananya (Delhi)', gender: 'female', tone: 'soft', rate: 0.9, pitch: 1.06 },
+  { id: 'arjun-hi', lang: 'hi-IN', label: 'Arjun (Mumbai)', gender: 'male', tone: 'energetic', rate: 0.94, pitch: 0.9 },
+  { id: 'zofia-pl', lang: 'pl-PL', label: 'Zofia (Warszawa)', gender: 'female', tone: 'warm', rate: 0.91, pitch: 1.04 },
+  { id: 'jakub-pl', lang: 'pl-PL', label: 'Jakub (Kraków)', gender: 'male', tone: 'calm', rate: 0.89, pitch: 0.9 },
+  { id: 'alina-ru', lang: 'ru-RU', label: 'Alina (Moskva)', gender: 'female', tone: 'proud', rate: 0.9, pitch: 1.03 },
+  { id: 'mikhail-ru', lang: 'ru-RU', label: 'Mikhail (Sankt-Peterburg)', gender: 'male', tone: 'warm', rate: 0.88, pitch: 0.87 },
 ];
 
 const CONTENT_SPOTLIGHTS = [
@@ -45,6 +57,12 @@ const DESTINATIONS = {
   'nl-NL': ['Amsterdam Centraal', 'Rotterdam Centraal', 'Utrecht Centraal', 'Den Haag HS', 'Eindhoven Centraal'],
   'ja-JP': ['東京駅', '新大阪駅', '京都駅', '名古屋駅', '博多駅', '札幌駅'],
   'pt-PT': ['Lisboa Oriente', 'Porto Campanhã', 'Coimbra B', 'Faro', 'Braga'],
+  'zh-CN': ['北京南站', '上海虹桥站', '广州南站', '深圳北站', '杭州东站', '南京南站'],
+  'ko-KR': ['서울역', '부산역', '대전역', '광주송정역', '강릉역', '수서역'],
+  'ar-SA': ['الرياض', 'جدة', 'المدينة المنورة', 'مكة المكرمة', 'الدمام', 'الهفوف'],
+  'hi-IN': ['नई दिल्ली', 'मुंबई सेंट्रल', 'चेन्नई सेंट्रल', 'हावड़ा', 'जयपुर', 'लखनऊ'],
+  'pl-PL': ['Warszawa Centralna', 'Kraków Główny', 'Gdańsk Główny', 'Wrocław Główny', 'Poznań Główny'],
+  'ru-RU': ['Москва', 'Санкт-Петербург', 'Казань', 'Сочи', 'Нижний Новгород', 'Владивосток'],
 };
 
 const TRAIN_PREFIXES = {
@@ -57,6 +75,12 @@ const TRAIN_PREFIXES = {
   'nl-NL': ['Intercity', 'Sprinter', 'Thalys'],
   'ja-JP': ['のぞみ', 'ひかり', 'こだま', 'はやぶさ'],
   'pt-PT': ['Alfa Pendular', 'Intercidades', 'Urbano'],
+  'zh-CN': ['复兴号', '和谐号', '高铁'],
+  'ko-KR': ['KTX', 'SRT', 'ITX-새마을', '무궁화호'],
+  'ar-SA': ['قطار الحرمين', 'قطار سار', 'قطار الشرق'],
+  'hi-IN': ['Vande Bharat', 'Rajdhani Express', 'Shatabdi Express', 'Duronto Express'],
+  'pl-PL': ['Pendolino', 'InterCity', 'TLK', 'Polregio'],
+  'ru-RU': ['Сапсан', 'Ласточка', 'Стриж', 'Россия'],
 };
 
 // Modèles sérieux : {p} préfixe, {n} numéro, {d} destination, {v} voie, {m} minutes
@@ -80,6 +104,12 @@ const ARRIVAL = {
   'nl-NL': ['De {p} {n} uit {d} komt aan op spoor {v}. Blijf achter de gele streep.'],
   'ja-JP': ['まもなく{v}番線に、{d}発の{p}{n}号が到着します。黄色い線の内側でお待ちください。'],
   'pt-PT': ['O comboio {p} {n} proveniente de {d} está a chegar à linha {v}. Afastem-se do limite do cais.'],
+  'zh-CN': ['从{d}开来的{p}{n}次列车即将到达{v}站台，请站在安全线以内。'],
+  'ko-KR': ['{d}에서 출발한 {p} {n} 열차가 {v}번 승강장에 도착합니다. 안전선 안쪽에서 기다려 주세요.'],
+  'ar-SA': ['يصل الآن قطار {p} رقم {n} القادم من {d} إلى الرصيف {v}. يرجى الابتعاد عن حافة الرصيف.'],
+  'hi-IN': ['{d} से आने वाली {p} {n} ट्रेन प्लेटफॉर्म {v} पर आ रही है। कृपया सुरक्षित दूरी बनाए रखें।'],
+  'pl-PL': ['Pociąg {p} {n} z {d} wjeżdża na peron {v}. Prosimy odsunąć się od krawędzi.'],
+  'ru-RU': ['Поезд {p} номер {n} из {d} прибывает на путь {v}. Пожалуйста, отойдите от края платформы.'],
 };
 
 const DEPARTURE = {
@@ -101,6 +131,12 @@ const DEPARTURE = {
   'nl-NL': ['De {p} {n} naar {d} vertrekt over {m} minuten van spoor {v}.'],
   'ja-JP': ['{v}番線から、{d}行きの{p}{n}号があと{m}分で発車します。ご乗車ください。'],
   'pt-PT': ['O comboio {p} {n} com destino a {d} parte dentro de {m} minutos da linha {v}.'],
+  'zh-CN': ['开往{d}的{p}{n}次列车将在{m}分钟后从{v}站台发车，请及时上车。'],
+  'ko-KR': ['{d}행 {p} {n} 열차가 {m}분 후 {v}번 승강장에서 출발합니다.'],
+  'ar-SA': ['يغادر قطار {p} رقم {n} المتجه إلى {d} من الرصيف {v} بعد {m} دقائق.'],
+  'hi-IN': ['{d} जाने वाली {p} {n} ट्रेन {m} मिनट में प्लेटफॉर्म {v} से रवाना होगी।'],
+  'pl-PL': ['Pociąg {p} {n} do {d} odjedzie za {m} minut z peronu {v}.'],
+  'ru-RU': ['Поезд {p} номер {n} до {d} отправится через {m} минут с пути {v}.'],
 };
 
 const INFO = {
@@ -116,6 +152,12 @@ const INFO = {
   'nl-NL': ['Mededeling: de {p} {n} naar {d} heeft ongeveer {m} minuten vertraging op spoor {v}.'],
   'ja-JP': ['お知らせします。{d}行きの{p}{n}号は、約{m}分遅れて{v}番線に到着します。'],
   'pt-PT': ['Informação: o comboio {p} {n} para {d} circula com {m} minutos de atraso, linha {v}.'],
+  'zh-CN': ['温馨提示：开往{d}的{p}{n}次列车将在{v}站台等候，祝您旅途愉快。'],
+  'ko-KR': ['안내 말씀드립니다. {d}행 {p} {n} 열차는 {v}번 승강장에서 정상 운행합니다.'],
+  'ar-SA': ['إعلان للركاب: يسير قطار {p} رقم {n} إلى {d} بصورة طبيعية من الرصيف {v}. رحلة سعيدة.'],
+  'hi-IN': ['यात्रियों के लिए सूचना: {d} जाने वाली {p} {n} ट्रेन प्लेटफॉर्म {v} से समय पर चलेगी। शुभ यात्रा।'],
+  'pl-PL': ['Informacja: pociąg {p} {n} do {d} kursuje planowo z peronu {v}. Życzymy miłej podróży.'],
+  'ru-RU': ['Информация: поезд {p} номер {n} до {d} следует по расписанию с пути {v}. Счастливого пути.'],
 };
 
 // Annonces humoristiques inspirées des grands classiques des forums d'annonces
@@ -175,6 +217,36 @@ const FUN = {
   'nl-NL': ['Vrolijke mededeling: de koffie wordt op het perron geserveerd, en het wisselgeld dus ook. Ha ha ha!'],
   'ja-JP': ['楽しいお知らせです。コーヒーはホームで提供されます。おつりもホームに移動しました。はは は！'],
   'pt-PT': ['Aviso divertido: o café é servido no cais e o troco também mudou para o cais. Ah ah ah!'],
+  'zh-CN': [
+    '温馨广播：{v}站台的咖啡香得想自己买票去{d}。哈哈哈！',
+    '{v}站台把话筒交给{v2}站台。||{v2}站台回答：祝大家一路顺风，今天也别忘了分享微笑！',
+    '今日好消息：“{title}”值得关注。好奇心不用买票，可以免费同行。',
+  ],
+  'ko-KR': [
+    '{v}번 승강장의 커피가 너무 진해서 {d}행 표를 달라고 합니다. 하하하!',
+    '{v}번 승강장이 {v2}번 승강장에 마이크를 넘깁니다.||{v2}번 승강장의 답변입니다. 모두 즐겁고 따뜻한 여행 되세요!',
+    '오늘의 즐거운 소식, “{title}”을 만나 보세요. 호기심은 무료로 탑승할 수 있습니다.',
+  ],
+  'ar-SA': [
+    'إعلان لطيف: قهوة الرصيف {v} قوية لدرجة أنها طلبت تذكرة إلى {d}. ها ها ها!',
+    'الرصيف {v} يسلّم الميكروفون إلى الرصيف {v2}.||والرصيف {v2} يجيب: نتمنى للجميع رحلة جميلة ويوماً مليئاً بالابتسامات!',
+    'خبر إيجابي اليوم: «{title}» يستحق الاكتشاف، والفضول يسافر مجاناً.',
+  ],
+  'hi-IN': [
+    'मज़ेदार सूचना: प्लेटफॉर्म {v} की चाय इतनी जोशीली है कि उसने {d} का टिकट माँग लिया। हा हा हा!',
+    'प्लेटफॉर्म {v} माइक प्लेटफॉर्म {v2} को दे रहा है।||प्लेटफॉर्म {v2} का जवाब: सभी यात्रियों को खुशियों भरी यात्रा और ढेर सारी मुस्कान!',
+    'आज की अच्छी खबर: “{title}” देखने लायक है। जिज्ञासा का टिकट हमेशा मुफ़्त है।',
+  ],
+  'pl-PL': [
+    'Wesoły komunikat: kawa z peronu {v} jest tak mocna, że poprosiła o bilet do {d}. Ha ha ha!',
+    'Peron {v} przekazuje mikrofon peronowi {v2}.||Peron {v2} odpowiada: życzymy wszystkim pięknej podróży i wielu uśmiechów!',
+    'Dobra wiadomość dnia: „{title}” czeka na odkrycie, a ciekawość podróżuje bez biletu.',
+  ],
+  'ru-RU': [
+    'Весёлое объявление: кофе на пути {v} настолько бодрый, что попросил билет до {d}. Ха-ха-ха!',
+    'Путь {v} передаёт микрофон пути {v2}.||Путь {v2} отвечает: желаем всем доброй дороги и побольше улыбок!',
+    'Хорошая новость дня: «{title}» стоит вашего внимания, а любопытство путешествует бесплатно.',
+  ],
 };
 
 const BAY_FUN = {
@@ -190,6 +262,13 @@ const BAY_FUN = {
     'Le quai remercie celles et ceux qui laissent passer les poussettes et les bagages. La bonne humeur vient de gagner une place assise.',
     'La baie signale une marée de bonne humeur, suivie de quelques vagues de rire. Ah ah ah !',
   ],
+  'en-GB': ['The breeze has given pier {v} a new hairstyle. Pier {v} says it looks magnificent.', 'Pier {v} passes the microphone to pier {v2}.||Pier {v2} replies: welcome, take your time and enjoy the view!'],
+  'zh-CN': ['海风给{v}号码头换了新发型，码头说今天特别精神。', '{v}号码头把话筒交给{v2}号码头。||{v2}号码头回答：欢迎大家，慢慢走，好好欣赏风景！'],
+  'ko-KR': ['바닷바람이 {v}번 부두의 머리를 새롭게 꾸며 주었습니다. 부두도 아주 마음에 든답니다.', '{v}번 부두가 {v2}번 부두에 마이크를 넘깁니다.||환영합니다. 천천히 걸으며 멋진 풍경을 즐겨 주세요!'],
+  'ar-SA': ['منح النسيم الرصيف {v} تسريحة جديدة، والرصيف سعيد جداً بها.', 'الرصيف {v} يسلّم الميكروفون إلى الرصيف {v2}.||أهلاً بالجميع، تمهّلوا واستمتعوا بجمال البحر!'],
+  'hi-IN': ['समुद्री हवा ने घाट {v} को नई हेयरस्टाइल दी है, और घाट को यह बहुत पसंद आई।', 'घाट {v} माइक घाट {v2} को देता है।||सभी का स्वागत है, धीरे चलें और सुंदर नज़ारे का आनंद लें!'],
+  'pl-PL': ['Bryza ułożyła pomostowi {v} nową fryzurę. Pomost twierdzi, że wygląda znakomicie.', 'Pomost {v} przekazuje mikrofon pomostowi {v2}.||Witamy wszystkich, zwolnijcie i nacieszcie się widokiem!'],
+  'ru-RU': ['Морской ветер сделал причалу {v} новую причёску. Причал уверяет, что она ему очень идёт.', 'Причал {v} передаёт микрофон причалу {v2}.||Добро пожаловать, не спешите и наслаждайтесь видом!'],
 };
 
 const TEMPLATES = { arrival: ARRIVAL, departure: DEPARTURE, info: INFO, fun: FUN };
@@ -227,17 +306,16 @@ const buildAnnouncement = (type, profile, hubType = 'train') => {
   const spotlight = pick(CONTENT_SPOTLIGHTS);
   const positive = pick(POSITIVE_THEMES);
   const values = { prefix, number, destination, track, secondTrack, minutes, spotlight, positive };
-  const text = fillTemplate(template, values);
+  const text = fillTemplate(template.replace(/\|\|/g, ' '), values);
 
-  const handoff = type === 'fun' && /passe la parole|confie ce message|passes the microphone/i.test(text);
-  const partner = pick(VOICE_PROFILES.filter((candidate) => candidate.id !== profile.id));
+  const handoff = template.includes('||') || (type === 'fun' && /passe la parole|confie ce message|passes the microphone/i.test(text));
+  const sameLanguagePartners = VOICE_PROFILES.filter((candidate) => candidate.id !== profile.id && candidate.lang === profile.lang);
+  const partner = pick(sameLanguagePartners.length ? sameLanguagePartners : VOICE_PROFILES.filter((candidate) => candidate.id !== profile.id));
   const segments = handoff
-    ? text.split(/(?<=\.|\?|!|:)(?:\s+)/).reduce((parts, sentence, index) => {
-        const current = parts[index % 2] || { ...profile, text: '' };
-        const voice = index % 2 === 0 ? profile : partner;
-        parts[index % 2] = { ...voice, text: `${current.text} ${sentence}`.trim() };
-        return parts;
-      }, []).filter((segment) => segment.text)
+    ? (template.includes('||') ? template.split('||').map((part) => fillTemplate(part, values)) : text.split(/(?<=\.|\?|!|:)(?:\s+)/)).map((sentence, index) => ({
+        ...(index % 2 === 0 ? profile : partner),
+        text: sentence.trim(),
+      })).filter((segment) => segment.text)
     : [{ ...profile, text }];
 
   return {
