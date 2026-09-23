@@ -1,3 +1,6 @@
+import { SEO_NEWS } from './seoNews';
+import { IMPORTED_VIDEOS } from './importedVideos';
+
 /**
  * Générateur d'annonces de gare multilingues et humoristiques.
  *
@@ -9,16 +12,27 @@
 // 10 profils de voix : la langue guide le choix de la meilleure voix système
 // disponible, le débit et la hauteur donnent des timbres distincts et naturels.
 export const VOICE_PROFILES = [
-  { id: 'claire-fr', lang: 'fr-FR', label: 'Claire (Paris)', rate: 0.95, pitch: 1.04 },
-  { id: 'marc-fr', lang: 'fr-FR', label: 'Marc (Lyon)', rate: 0.9, pitch: 0.88 },
-  { id: 'emma-en', lang: 'en-GB', label: 'Emma (London)', rate: 0.97, pitch: 1.06 },
-  { id: 'oliver-en', lang: 'en-US', label: 'Oliver (New York)', rate: 0.94, pitch: 0.92 },
-  { id: 'lena-de', lang: 'de-DE', label: 'Lena (Berlin)', rate: 0.93, pitch: 1.02 },
-  { id: 'sofia-es', lang: 'es-ES', label: 'Sofía (Madrid)', rate: 1.0, pitch: 1.05 },
-  { id: 'giulia-it', lang: 'it-IT', label: 'Giulia (Milano)', rate: 1.0, pitch: 1.08 },
-  { id: 'daan-nl', lang: 'nl-NL', label: 'Daan (Amsterdam)', rate: 0.95, pitch: 0.95 },
-  { id: 'hana-ja', lang: 'ja-JP', label: 'Hana (Tokyo)', rate: 0.95, pitch: 1.1 },
-  { id: 'rafael-pt', lang: 'pt-PT', label: 'Rafael (Lisboa)', rate: 0.95, pitch: 0.9 },
+  { id: 'claire-fr', lang: 'fr-FR', label: 'Claire (Paris)', gender: 'female', tone: 'warm', rate: 0.93, pitch: 1.06 },
+  { id: 'marc-fr', lang: 'fr-FR', label: 'Marc (Lyon)', gender: 'male', tone: 'proud', rate: 0.9, pitch: 0.86 },
+  { id: 'emma-en', lang: 'en-GB', label: 'Emma (London)', gender: 'female', tone: 'soft', rate: 0.94, pitch: 1.08 },
+  { id: 'oliver-en', lang: 'en-US', label: 'Oliver (New York)', gender: 'male', tone: 'energetic', rate: 1.0, pitch: 0.92 },
+  { id: 'lena-de', lang: 'de-DE', label: 'Lena (Berlin)', gender: 'female', tone: 'proud', rate: 0.92, pitch: 1.03 },
+  { id: 'sofia-es', lang: 'es-ES', label: 'Sofía (Madrid)', gender: 'female', tone: 'energetic', rate: 1.02, pitch: 1.06 },
+  { id: 'giulia-it', lang: 'it-IT', label: 'Giulia (Milano)', gender: 'female', tone: 'warm', rate: 0.98, pitch: 1.08 },
+  { id: 'daan-nl', lang: 'nl-NL', label: 'Daan (Amsterdam)', gender: 'male', tone: 'calm', rate: 0.92, pitch: 0.9 },
+  { id: 'hana-ja', lang: 'ja-JP', label: 'Hana (Tokyo)', gender: 'female', tone: 'soft', rate: 0.92, pitch: 1.1 },
+  { id: 'rafael-pt', lang: 'pt-PT', label: 'Rafael (Lisboa)', gender: 'male', tone: 'warm', rate: 0.94, pitch: 0.88 },
+];
+
+const CONTENT_SPOTLIGHTS = [
+  ...SEO_NEWS.slice(0, 24).map((item) => ({ title: item.title, kind: 'actualité' })),
+  ...IMPORTED_VIDEOS.slice(0, 18).map((item) => ({ title: item.title, kind: 'cinéma et séries' })),
+].filter((item) => item.title);
+
+const POSITIVE_THEMES = [
+  'un sourire partagé', 'une découverte inattendue', 'un voyage qui commence bien',
+  'une belle rencontre', 'un moment de calme', 'une histoire à raconter',
+  'un coup de main entre voyageurs', 'une promenade au grand air',
 ];
 
 const DESTINATIONS = {
@@ -116,6 +130,25 @@ const FUN = {
     'Rappel amical : les croissants voyagent gratuitement, les valises à roulettes bruyantes payent plein tarif. Ha ha ha !',
     'Le train pour {d} accueille un chat à bord. Il a déjà pris la meilleure place et refuse de la rendre.',
     'Monnaie, cafés et sourires sont regroupés sur le quai des voies. Les soupirs restent en salle d’attente.',
+    'Message très officiel du quai {v} : les sourires sont autorisés sans titre de transport, et même recommandés autour du parc.',
+    'Le banc du quai {v} remercie la personne qui vient de se lever. Il commençait à croire que ce voyage durerait toute la journée. Ha ha ha !',
+    'Avis aux explorateurs : le plus beau détour du parc est celui où l’on prend le temps de dire bonjour.',
+    'Un passager vient d’aider une valise récalcitrante. La valise n’a pas remercié, mais tout le quai applaudit.',
+    'Le service météo confirme une forte éclaircie dans les sourires, avec des rafales de bonne humeur près de la voie {v}.',
+    'Le prochain départ pour {d} emporte les voyageurs, mais laisse les bons souvenirs en libre circulation.',
+    'Petit défi du quai {v} : offrir un sourire à quelqu’un avant l’arrivée du {p} {n}. Le gagnant reçoit une excellente journée.',
+    'La direction du parc rappelle que marcher doucement permet de voir deux fois plus de belles choses. Et trois fois moins de poteaux. Ha ha ha !',
+    'Une excellente nouvelle circule plus vite que le train pour {d} : aujourd’hui, quelqu’un sera heureux de vous croiser.',
+    'L’équipe du quai {v} cherche le propriétaire d’un rire contagieux. Finalement, gardez-le et partagez-le autour de vous.',
+    'Le pigeon responsable du contrôle des billets est en pause. Profitez-en pour contrôler plutôt votre bonne humeur.',
+    'Si votre train a {m} minutes d’avance dans votre imagination, félicitations : vous voyagez déjà en première classe du rêve.',
+    'Flash positif : « {title} » est à découvrir dans la rubrique {kind}. Prenez votre curiosité, elle voyage gratuitement.',
+    'Annonce cinéma : « {title} » se prépare sous les projecteurs. Le pop-corn du quai {v} demande déjà un rôle principal.',
+    'Prochainement sur les écrans : « {title} ». Merci de ne pas défier les héros en duel avant votre correspondance.',
+    'Actualité du jour : « {title} ». Une bonne occasion d’échanger vos impressions avec les visiteurs du parc.',
+    'Le quai {v} passe le micro au quai {v2}. Quai {v2}, avez-vous une pensée positive ? Oui : bon voyage à toutes et tous !',
+    'Claire passe la parole à Marc. Marc ? Merci Claire : le {p} {n} est prêt, les voyageurs aussi, et le café prétend qu’il conduit.',
+    'Une annonceuse confie ce message à son collègue, qui le confie au quai {v}, qui vous le confie : prenez soin les uns des autres.',
   ],
   'en-GB': [
     'Friendly notice: coffee is now served on the platform, so the change desk has moved to the platform too. Ha ha ha!',
@@ -144,6 +177,21 @@ const FUN = {
   'pt-PT': ['Aviso divertido: o café é servido no cais e o troco também mudou para o cais. Ah ah ah!'],
 };
 
+const BAY_FUN = {
+  'fr-FR': [
+    'Message de la baie : la brise a décoiffé le quai {v}. Le quai affirme que cette nouvelle coupe lui va très bien.',
+    'La mouette du ponton demande le silence, puis crie plus fort que tout le monde. Ha ha ha !',
+    'Avis aux visiteurs du parc : la mer offre aujourd’hui son plus beau bleu. Les lunettes de soleil restent facultatives, le sourire non.',
+    'Le ponton {v} passe la parole au ponton {v2}. Réponse reçue : bienvenue, prenez votre temps et profitez du paysage.',
+    'Le capitaine annonce une traversée calme. Le café annonce qu’il sera fort. Pour une fois, tout le monde est d’accord.',
+    'Actualité positive de la baie : « {title} » est à découvrir dans {kind}. La mouette chargée de la critique lui donne deux ailes levées.',
+    'Annonce cinéma du littoral : « {title} » arrive sous les projecteurs. La mer réclame le rôle du meilleur décor.',
+    'Un visiteur a offert son plan du parc à un autre visiteur. Il s’est peut-être perdu, mais il a trouvé une belle conversation.',
+    'Le quai remercie celles et ceux qui laissent passer les poussettes et les bagages. La bonne humeur vient de gagner une place assise.',
+    'La baie signale une marée de bonne humeur, suivie de quelques vagues de rire. Ah ah ah !',
+  ],
+};
+
 const TEMPLATES = { arrival: ARRIVAL, departure: DEPARTURE, info: INFO, fun: FUN };
 
 export const ANNOUNCEMENT_TYPES = ['arrival', 'departure', 'info', 'fun'];
@@ -152,32 +200,59 @@ const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
 const langOf = (profile) => (DESTINATIONS[profile.lang] ? profile.lang : 'en-GB');
 
-const buildAnnouncement = (type, profile) => {
+const fillTemplate = (template, values) => template
+  .replace(/\{p\}/g, values.prefix)
+  .replace(/\{n\}/g, String(values.number))
+  .replace(/\{d\}/g, values.destination)
+  .replace(/\{v\}/g, String(values.track))
+  .replace(/\{v2\}/g, String(values.secondTrack))
+  .replace(/\{m\}/g, String(values.minutes))
+  .replace(/\{title\}/g, values.spotlight.title)
+  .replace(/\{kind\}/g, values.spotlight.kind)
+  .replace(/\{positive\}/g, values.positive);
+
+const buildAnnouncement = (type, profile, hubType = 'train') => {
   const lang = langOf(profile);
-  const bank = TEMPLATES[type]?.[lang] || TEMPLATES[type]['en-GB'];
+  const isBayFun = hubType === 'ferry' && type === 'fun';
+  const bank = isBayFun
+    ? (BAY_FUN[lang] || BAY_FUN['fr-FR'])
+    : (TEMPLATES[type]?.[lang] || TEMPLATES[type]['en-GB']);
   const template = pick(bank);
   const destination = pick(DESTINATIONS[lang]);
   const prefix = pick(TRAIN_PREFIXES[lang] || TRAIN_PREFIXES['en-GB']);
   const number = 1000 + Math.floor(Math.random() * 8999);
   const track = 1 + Math.floor(Math.random() * 12);
   const minutes = 2 + Math.floor(Math.random() * 18);
+  const secondTrack = track === 12 ? 1 : track + 1;
+  const spotlight = pick(CONTENT_SPOTLIGHTS);
+  const positive = pick(POSITIVE_THEMES);
+  const values = { prefix, number, destination, track, secondTrack, minutes, spotlight, positive };
+  const text = fillTemplate(template, values);
 
-  const text = template
-    .replace(/\{p\}/g, prefix)
-    .replace(/\{n\}/g, String(number))
-    .replace(/\{d\}/g, destination)
-    .replace(/\{v\}/g, String(track))
-    .replace(/\{m\}/g, String(minutes));
+  const handoff = type === 'fun' && /passe la parole|confie ce message|passes the microphone/i.test(text);
+  const partner = pick(VOICE_PROFILES.filter((candidate) => candidate.id !== profile.id));
+  const segments = handoff
+    ? text.split(/(?<=\.|\?|!|:)(?:\s+)/).reduce((parts, sentence, index) => {
+        const current = parts[index % 2] || { ...profile, text: '' };
+        const voice = index % 2 === 0 ? profile : partner;
+        parts[index % 2] = { ...voice, text: `${current.text} ${sentence}`.trim() };
+        return parts;
+      }, []).filter((segment) => segment.text)
+    : [{ ...profile, text }];
 
   return {
     id: `${type}-${profile.id}-${number}-${track}-${minutes}`,
     type,
+    hubType,
+    theme: spotlight.kind,
+    tone: profile.tone,
     lang: profile.lang,
     voiceProfile: profile,
     destination,
     track,
     text,
-    displayMs: Math.min(14000, 4500 + text.length * 55),
+    segments,
+    displayMs: Math.min(22000, 4500 + text.length * 58),
   };
 };
 
@@ -193,9 +268,10 @@ export const ANNOUNCEMENT_POOL_SIZE = VOICE_PROFILES.reduce((total, profile) => 
 }, 0);
 
 const recent = [];
+const recentSignatures = [];
 const REMEMBER = 400;
 
-export const getRandomTrainAnnouncement = (type) => {
+export const getRandomHubAnnouncement = (type, hubType = 'train') => {
   const wantedType = ANNOUNCEMENT_TYPES.includes(type)
     ? type
     : pick(ANNOUNCEMENT_TYPES);
@@ -204,15 +280,26 @@ export const getRandomTrainAnnouncement = (type) => {
     // Une annonce sur quatre est humoristique, même pour un type demandé.
     const finalType = attempt === 0 && wantedType !== 'fun' && Math.random() < 0.25 ? 'fun' : wantedType;
     const profile = pick(VOICE_PROFILES);
-    const announcement = buildAnnouncement(finalType, profile);
-    if (!recent.includes(announcement.text)) {
+    const announcement = buildAnnouncement(finalType, profile, hubType);
+    const signature = `${announcement.theme}:${announcement.voiceProfile.id}:${announcement.text.slice(0, 42)}`;
+    if (!recent.includes(announcement.text) && !recentSignatures.includes(signature)) {
       recent.push(announcement.text);
+      recentSignatures.push(signature);
       if (recent.length > REMEMBER) recent.shift();
+      if (recentSignatures.length > 80) recentSignatures.shift();
       return announcement;
     }
   }
 
-  return buildAnnouncement(wantedType, pick(VOICE_PROFILES));
+  return buildAnnouncement(wantedType, pick(VOICE_PROFILES), hubType);
+};
+
+export const getRandomTrainAnnouncement = (type) => getRandomHubAnnouncement(type, 'train');
+
+export const getHubAnnouncementSequence = (type = 'fun', hubType = 'train') => {
+  const count = type === 'fun' ? 2 + Math.floor(Math.random() * 2) : 1;
+  return Array.from({ length: count }, (_, index) =>
+    getRandomHubAnnouncement(index === 0 ? type : (Math.random() < 0.72 ? 'fun' : 'info'), hubType));
 };
 
 export const getTrainAnnouncementsByType = (type) =>
