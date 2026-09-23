@@ -38,7 +38,10 @@ export const isManualAnnouncementDue = (announcement: ManualHubAnnouncement, now
   return true;
 };
 
-let lastAnnouncementId = "";
+const lastAnnouncementIds: Record<"train" | "ferry", string> = {
+  train: "",
+  ferry: "",
+};
 
 export async function getActiveManualHubAnnouncement(hubType: "train" | "ferry") {
   const { data, error } = await supabase
@@ -55,9 +58,9 @@ export async function getActiveManualHubAnnouncement(hubType: "train" | "ferry")
 
   const due = (data as ManualHubAnnouncement[]).filter((announcement) => isManualAnnouncementDue(announcement));
   if (!due.length) return null;
-  const available = due.filter((announcement) => announcement.id !== lastAnnouncementId);
+  const available = due.filter((announcement) => announcement.id !== lastAnnouncementIds[hubType]);
   const selected = (available.length ? available : due)[Math.floor(Math.random() * (available.length || due.length))];
-  lastAnnouncementId = selected.id;
+  lastAnnouncementIds[hubType] = selected.id;
   return selected;
 }
 

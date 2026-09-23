@@ -7967,7 +7967,9 @@ const FerryBackground = memo(() => {
               data-testid="ferry-announcement-banner"
             >
               <strong className="block text-cyan-300">{currentAnnouncement.train} · {currentAnnouncement.destination}</strong>
-              Départ estimé dans {currentAnnouncement.estimatedMinutes} min · voie {currentAnnouncement.track}
+              {currentAnnouncement.isManual
+                ? currentAnnouncement.ambience
+                : `Départ estimé dans ${currentAnnouncement.estimatedMinutes} min · voie ${currentAnnouncement.track}`}
               <span className="mt-1 block text-white/70">{currentAnnouncement.text}</span>
             </motion.div>
           )}
