@@ -138,7 +138,7 @@ const HubAudioControls = ({
 
   return (
     <div 
-      className={`absolute ${positionClasses[position]} z-20`}
+      className={`absolute ${positionClasses[position]} z-[160]`}
       data-testid="hub-audio-controls"
     >
       <AnimatePresence>
