@@ -12,7 +12,7 @@ import { getHubAnnouncementSequence } from '../data/trainAnnouncements';
 import { getActiveManualHubAnnouncement, toPlayableManualAnnouncement } from '../lib/manualHubAnnouncements';
 import { FiMoon, FiSun } from 'react-icons/fi';
 import { Button } from './ui/button';
-import { Bird, Building2, CarFront, Clapperboard, Compass, Eye, PersonStanding, Sailboat, ShipWheel, TrainFront, TramFront, Waves } from 'lucide-react';
+import { Anchor, Bird, Building2, CarFront, Clapperboard, Compass, Eye, Film, Landmark, PersonStanding, Sailboat, ShipWheel, Sparkles, TrainFront, TramFront, Trees, Waves } from 'lucide-react';
 
 /* ============================================================
    FERRY BACKGROUND 3D v3 — ULTRA FESTIVAL + CONCERT + DISCO
@@ -7097,7 +7097,7 @@ function UnifiedFreeNavigation({ controlsRef, modeRef, stopIntroRotation, isTouc
   return null;
 }
 
-function FerryCameraController({ controlsRef, cameraRef, autoRotateRef, initialView, defaultView, seaView, birdView, trainCityView, streetView, panoramaView, stopIntroRotation, onOrbitMode }) {
+function FerryCameraController({ controlsRef, cameraRef, autoRotateRef, initialView, defaultView, seaView, birdView, trainCityView, streetView, panoramaView, placeViews, stopIntroRotation, onOrbitMode }) {
   const { camera, invalidate } = useThree();
   const ferryAnimRef = useRef(null);
 
@@ -7157,6 +7157,12 @@ function FerryCameraController({ controlsRef, cameraRef, autoRotateRef, initialV
     window.setFerryTrainCityView = () => smoothPreset(trainCityView, false);
     window.setFerryStreetView = () => smoothPreset(streetView, false);
     window.setFerryPanoramaView = () => smoothPreset(panoramaView, false);
+    window.setFerryMarinaView = () => smoothPreset(placeViews.marina, false);
+    window.setFerryParkView = () => smoothPreset(placeViews.park, false);
+    window.setFerryPoolBridgeView = () => smoothPreset(placeViews.poolBridge, false);
+    window.setFerrySatelliteStationsView = () => smoothPreset(placeViews.satelliteStations, false);
+    window.setFerryCinemaView = () => smoothPreset(placeViews.cinema, false);
+    window.setFerryAnimePavilionView = () => smoothPreset(placeViews.animePavilion, false);
     window.stopFerryAutoCameraSequence = () => {
       stopIntroRotation?.();
       autoRotateRef.current = false;
@@ -7178,9 +7184,15 @@ function FerryCameraController({ controlsRef, cameraRef, autoRotateRef, initialV
       delete window.setFerryTrainCityView;
       delete window.setFerryStreetView;
       delete window.setFerryPanoramaView;
+      delete window.setFerryMarinaView;
+      delete window.setFerryParkView;
+      delete window.setFerryPoolBridgeView;
+      delete window.setFerrySatelliteStationsView;
+      delete window.setFerryCinemaView;
+      delete window.setFerryAnimePavilionView;
       delete window.stopFerryAutoCameraSequence;
     };
-  }, [camera, controlsRef, cameraRef, autoRotateRef, initialView, defaultView, seaView, birdView, trainCityView, streetView, panoramaView, stopIntroRotation, invalidate, onOrbitMode]);
+  }, [camera, controlsRef, cameraRef, autoRotateRef, initialView, defaultView, seaView, birdView, trainCityView, streetView, panoramaView, placeViews, stopIntroRotation, invalidate, onOrbitMode]);
   return null;
 }
 
@@ -7236,6 +7248,12 @@ function FerryGameplayHUD() {
     { label: 'Ville', Icon: Building2, action: 'setFerryTrainCityView' },
     { label: 'Promenade piétonne', Icon: PersonStanding, action: 'setFerryStreetView' },
     { label: 'Vue maritime', Icon: Waves, action: 'setFerrySeaView' },
+    { label: 'Vue libre · Marina', Icon: Anchor, action: 'setFerryMarinaView' },
+    { label: 'Vue libre · Parc', Icon: Trees, action: 'setFerryParkView' },
+    { label: 'Vue libre · Pont piscine', Icon: Waves, action: 'setFerryPoolBridgeView' },
+    { label: 'Vue libre · Gares satellites', Icon: Landmark, action: 'setFerrySatelliteStationsView' },
+    { label: 'Vue libre · Cinéma', Icon: Film, action: 'setFerryCinemaView' },
+    { label: 'Vue libre · Pavillon Anime', Icon: Sparkles, action: 'setFerryAnimePavilionView' },
     { label: 'À bord du train', Icon: TrainFront, action: 'setTrainOnboardView' },
     { label: 'Suivre le train', Icon: Eye, action: 'setTrainFollowView' },
     { label: 'À bord de l’auto', Icon: CarFront, action: 'setCarOnboardView' },
@@ -7279,7 +7297,7 @@ function FerryGameplayHUD() {
         </div>
 
         {!collapsed && (
-          <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-12" data-testid="unified-hub-camera-icons">
+          <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-9" data-testid="unified-hub-camera-icons">
               {cameraActions.map(({ label, Icon, action }) => (
                 <Button
                   key={label}
@@ -7328,6 +7346,14 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const trainCityView = useMemo(() => ({ position: [isMobile ? -112 : -124, isMobile ? 31 : 38, isMobile ? -28 : -16], target: [isMobile ? -18 : -18, isMobile ? 7.6 : 8.8, isMobile ? -168 : -170], fov: isMobile ? 80 : 74 }), [isMobile]);
   const streetView = useMemo(() => ({ position: [isMobile ? 9.5 : 8.4, isMobile ? 2.8 : 2.2, isMobile ? 14 : 12.5], target: [7.8, 1.2, -0.6], fov: isMobile ? 70 : 64 }), [isMobile]);
   const panoramaView = useMemo(() => ({ position: [isMobile ? 24 : 22, isMobile ? 21 : 18.5, isMobile ? 56 : 51], target: [20, 2, 18], fov: isMobile ? 106 : 98 }), [isMobile]);
+  const placeViews = useMemo(() => ({
+    marina: { position: [isMobile ? 72 : 68, isMobile ? 19 : 16, isMobile ? 24 : 20], target: [38, 6, -12], fov: isMobile ? 76 : 64 },
+    park: { position: [isMobile ? 38 : 30, isMobile ? 23 : 18, isMobile ? -24 : -30], target: [0, 4, -60], fov: isMobile ? 82 : 68 },
+    poolBridge: { position: [isMobile ? 72 : 66, isMobile ? 17 : 13, isMobile ? 5 : 1], target: [41, 2, -22], fov: isMobile ? 76 : 62 },
+    satelliteStations: { position: [isMobile ? 0 : -4, isMobile ? 76 : 64, isMobile ? -24 : -30], target: [0, 4, -100], fov: isMobile ? 100 : 88 },
+    cinema: { position: [isMobile ? -56 : -48, isMobile ? 20 : 16, isMobile ? -174 : -180], target: [-30, 9, -206], fov: isMobile ? 76 : 62 },
+    animePavilion: { position: [isMobile ? 12 : 5, isMobile ? 20 : 16, isMobile ? -190 : -197], target: [-24, 8, -225], fov: isMobile ? 78 : 64 },
+  }), [isMobile]);
 
   const compactScene = isMobile ? true : (isTablet && (isLowPower || shouldDisableHeavyEffects));
   const seaQualityBoost = !isMobile && !isTablet && !isLowPower && !shouldDisableHeavyEffects;
@@ -7919,7 +7945,7 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const night = tod < 0.18 || tod > 0.82;
 
   return <>
-    <FerryCameraController controlsRef={controlsRef} cameraRef={cameraRef} autoRotateRef={autoRotateRef} initialView={initialView} defaultView={defaultView} seaView={seaView} birdView={birdView} trainCityView={trainCityView} streetView={streetView} panoramaView={panoramaView} stopIntroRotation={stopIntroRotation} onOrbitMode={enableOrbitMode} />
+    <FerryCameraController controlsRef={controlsRef} cameraRef={cameraRef} autoRotateRef={autoRotateRef} initialView={initialView} defaultView={defaultView} seaView={seaView} birdView={birdView} trainCityView={trainCityView} streetView={streetView} panoramaView={panoramaView} placeViews={placeViews} stopIntroRotation={stopIntroRotation} onOrbitMode={enableOrbitMode} />
     <FerryVehicleCameraRig modeRef={vehicleCameraModeRef} boatRef={trackedBoatRef} trainRef={trackedTrainRef} carRef={trackedCarRef} controlsRef={controlsRef} isMobile={isMobile} />
     <UnifiedFreeNavigation controlsRef={controlsRef} modeRef={vehicleCameraModeRef} stopIntroRotation={stopIntroRotation} isTouchDevice={isTouchDevice} />
     <ClickToFly controlsRef={controlsRef} cameraRef={cameraRef} autoRotateRef={autoRotateRef} stopIntroRotation={stopIntroRotation} modeRef={vehicleCameraModeRef} />
