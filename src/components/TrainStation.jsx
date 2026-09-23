@@ -8152,7 +8152,7 @@ const TrainStation = memo(() => {
     if (!isVisible || isMuted) return;
     
     // Initial announcement after 3 seconds
-    const initialTimeout = setTimeout(() => {
+    const initialTimeout = setTimeout(async () => {
       const displayMs = await triggerAnnouncement('info');
       setTimeout(() => setShowAnnouncement(false), displayMs);
     }, 3000);
