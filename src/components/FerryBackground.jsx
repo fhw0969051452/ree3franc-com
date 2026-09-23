@@ -11,6 +11,7 @@ import FerryTrainCityPlaza from './FerryTrainCityPlaza';
 import { getHubAnnouncementSequence } from '../data/trainAnnouncements';
 import { getActiveManualHubAnnouncement, toPlayableManualAnnouncement } from '../lib/manualHubAnnouncements';
 import { FiMoon, FiSun } from 'react-icons/fi';
+import { Button } from './ui/button';
 
 /* ============================================================
    FERRY BACKGROUND 3D v3 — ULTRA FESTIVAL + CONCERT + DISCO
@@ -7227,6 +7228,21 @@ function FerryVehicleCameraRig({ modeRef, boatRef, trainRef, carRef, controlsRef
 function FerryGameplayHUD() {
   const [collapsed, setCollapsed] = useState(false);
 
+  const cameraActions = [
+    { label: 'Navigation libre', icon: '🧭', action: 'setFerryFreeView' },
+    { label: 'Parc entier', icon: '🦅', action: 'setFerryPanoramaView' },
+    { label: 'Quais et gare', icon: '🚉', action: 'setFerryTrainCityView' },
+    { label: 'Ville', icon: '🏙️', action: 'setFerryTrainCityView' },
+    { label: 'Promenade piétonne', icon: '🚶', action: 'setFerryStreetView' },
+    { label: 'Vue maritime', icon: '🌊', action: 'setFerrySeaView' },
+    { label: 'À bord du train', icon: '🚆', action: 'setTrainOnboardView' },
+    { label: 'Suivre le train', icon: '🎥', action: 'setTrainFollowView' },
+    { label: 'À bord de l’auto', icon: '🚗', action: 'setCarOnboardView' },
+    { label: 'Suivre l’auto', icon: '🎬', action: 'setCarFollowView' },
+    { label: 'À bord du bateau', icon: '🚤', action: 'setBoatOnboardView' },
+    { label: 'Suivre le bateau', icon: '🛥️', action: 'setBoatFollowView' },
+  ];
+
   const runCameraAction = (action) => {
     try {
       if (window.stopFerryAutoCameraSequence) window.stopFerryAutoCameraSequence();
@@ -7244,54 +7260,42 @@ function FerryGameplayHUD() {
       style={{ pointerEvents: 'auto' }}
       data-testid="ferry-gameplay-hud"
     >
-      <div className="rounded-2xl border border-cyan-300/30 bg-slate-950/72 px-3 py-3 shadow-[0_20px_50px_-30px_rgba(34,211,238,0.8)] backdrop-blur-md" style={{ pointerEvents: 'auto' }}>
+      <div className="rounded-xl border border-cyan-300/30 bg-slate-950/80 px-2.5 py-2 shadow-lg backdrop-blur-md" style={{ pointerEvents: 'auto' }}>
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200">Hub unifié</span>
-          <button
+          <span className="text-[10px] font-semibold uppercase text-cyan-100">Vues du Hub</span>
+          <Button
             type="button"
+            variant="glass"
+            size="icon"
             onClick={() => setCollapsed((v) => !v)}
             style={{ pointerEvents: 'auto', cursor: 'pointer' }}
-            className="rounded-full border border-white/20 px-2 py-1 text-[10px] font-semibold text-white/90 hover:bg-white/10"
+            className="h-7 w-7 rounded-full border-white/25 text-white"
+            aria-label={collapsed ? 'Afficher les vues' : 'Masquer les vues'}
+            title={collapsed ? 'Afficher les vues' : 'Masquer les vues'}
           >
-            {collapsed ? 'Ouvrir' : '⌄'}
-          </button>
+            <span className={`text-sm transition-transform ${collapsed ? 'rotate-180' : ''}`}>⌄</span>
+          </Button>
         </div>
 
         {!collapsed && (
-          <>
-            <div className="mb-3 grid grid-cols-2 gap-2">
-              {[
-                ['Libre', 'setFerryFreeView'],
-                ['Parc entier', 'setFerryPanoramaView'],
-                ['À bord du train', 'setTrainOnboardView'],
-                ['Suivre le train', 'setTrainFollowView'],
-                ['À bord de l’auto', 'setCarOnboardView'],
-                ['Suivre l’auto', 'setCarFollowView'],
-                ['À bord du bateau', 'setBoatOnboardView'],
-                ['Suivre le bateau', 'setBoatFollowView'],
-              ].map(([label, action]) => (
-                <button
-                  key={action}
+          <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-12" data-testid="unified-hub-camera-icons">
+              {cameraActions.map(({ label, icon, action }) => (
+                <Button
+                  key={label}
                   type="button"
+                  variant="glass"
+                  size="icon"
                   onClick={() => runCameraAction(action)}
                   style={{ pointerEvents: 'auto', cursor: 'pointer' }}
-                  className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-white/20 active:bg-white/30"
+                  className="h-10 w-10 rounded-full border-white/30 bg-white/10 text-white shadow-md hover:bg-white/20"
+                  aria-label={label}
+                  title={label}
+                  data-testid={`hub-view-${action}-${label.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}
                 >
-                  {label}
-                </button>
+                  <span className="text-base" aria-hidden="true">{icon}</span>
+                </Button>
               ))}
-            </div>
-
-            <div className="mb-2 text-[11px] text-cyan-100/90">
-              Maintenir puis glisser pour avancer, reculer ou se déplacer. WASD et flèches sur ordinateur.
-            </div>
-
-            <div className="flex flex-wrap gap-1.5">
-              <span className="rounded-full border border-emerald-300/30 bg-emerald-400/15 px-2 py-1 text-[10px] font-semibold text-emerald-100">Navire amiral</span>
-              <span className="rounded-full border border-sky-300/30 bg-sky-400/15 px-2 py-1 text-[10px] font-semibold text-sky-100">Paquebot</span>
-              <span className="rounded-full border border-fuchsia-300/30 bg-fuchsia-400/15 px-2 py-1 text-[10px] font-semibold text-fuchsia-100">Lieux: Ville & Gare</span>
-            </div>
-          </>
+          </div>
         )}
       </div>
     </div>

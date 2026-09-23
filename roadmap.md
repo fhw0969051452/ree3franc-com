@@ -50,3 +50,5 @@
 - [x] Ajouter une navigation libre continue à la souris, au tactile et au clavier dans le Hub unifié.
 - [ ] Sécuriser la navigation libre et les caméras contre les bâtiments, murs, arbres et poteaux; les vues sont déjà reliées aux véhicules réels.
 - [x] Conserver un seul panneau commun pour les caméras, le son et le mode nuit.
+- [ ] Remplacer le grand panneau texte par les icônes de navigation du Hub actuel et du Hub précédent.
+- [ ] Rendre les choix de langue et de voix lisibles, puis vérifier les boutons et les annonces partout dans le Hub.

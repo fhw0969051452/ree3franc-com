@@ -2,6 +2,27 @@
 import { useCallback, useRef, useState, useEffect } from 'react';
 import { getHubAnnouncementSequence, getRandomHubAnnouncement, getRandomTrainAnnouncement } from '../data/trainAnnouncements';
 
+const HUB_MUTE_KEY = 'ree3franc-hub-audio-muted';
+const HUB_VOLUME_KEY = 'ree3franc-hub-audio-volume';
+
+const readStoredMute = () => {
+  try {
+    const saved = globalThis.localStorage?.getItem(HUB_MUTE_KEY);
+    return saved === null ? false : saved === 'true';
+  } catch {
+    return false;
+  }
+};
+
+const readStoredVolume = () => {
+  try {
+    const saved = Number(globalThis.localStorage?.getItem(HUB_VOLUME_KEY));
+    return Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 0.85;
+  } catch {
+    return 0.85;
+  }
+};
+
 // Create audio context and oscillator-based sounds
 export function useSoundEffects() {
   const audioContextRef = useRef(null);
@@ -10,8 +31,32 @@ export function useSoundEffects() {
   const announcementTimeoutRef = useRef(null);
   const speechRunRef = useRef(0);
   const lastVoiceNameRef = useRef('');
-  const [isMuted, setIsMuted] = useState(true);
-  const [masterVolume, setMasterVolume] = useState(0.5);
+  const [isMuted, setIsMutedState] = useState(readStoredMute);
+  const [masterVolume, setMasterVolumeState] = useState(readStoredVolume);
+
+  const setIsMuted = useCallback((nextValue) => {
+    setIsMutedState((current) => {
+      const next = typeof nextValue === 'function' ? nextValue(current) : Boolean(nextValue);
+      try { globalThis.localStorage?.setItem(HUB_MUTE_KEY, String(next)); } catch { /* stockage facultatif */ }
+      if (!next) {
+        try {
+          const context = audioContextRef.current;
+          if (context?.state === 'suspended') context.resume();
+          globalThis.speechSynthesis?.resume();
+        } catch { /* déverrouillage facultatif */ }
+      }
+      return next;
+    });
+  }, []);
+
+  const setMasterVolume = useCallback((nextValue) => {
+    setMasterVolumeState((current) => {
+      const raw = typeof nextValue === 'function' ? nextValue(current) : Number(nextValue);
+      const next = Number.isFinite(raw) ? Math.min(1, Math.max(0, raw)) : current;
+      try { globalThis.localStorage?.setItem(HUB_VOLUME_KEY, String(next)); } catch { /* stockage facultatif */ }
+      return next;
+    });
+  }, []);
 
   const getAudioContext = useCallback(() => {
     if (!audioContextRef.current) {
@@ -19,6 +64,23 @@ export function useSoundEffects() {
     }
     return audioContextRef.current;
   }, []);
+
+  useEffect(() => {
+    const unlock = () => {
+      if (isMuted) return;
+      try {
+        const context = getAudioContext();
+        if (context.state === 'suspended') context.resume();
+        globalThis.speechSynthesis?.resume();
+      } catch { /* audio indisponible */ }
+    };
+    window.addEventListener('pointerdown', unlock, { passive: true });
+    window.addEventListener('keydown', unlock);
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, [getAudioContext, isMuted]);
 
   // ═══════════════════════════════════════════════════════════════
   // TRAIN SOUNDS

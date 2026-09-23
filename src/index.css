@@ -6171,6 +6171,20 @@ html[data-nav-carousel] .quicknav-floating a:hover {
 .sound-orb-btn:active { transform: translateY(1px) scale(0.98); }
 .sound-orb-btn svg { color: #fff; }
 
+/* Listes du Hub : contraste stable, y compris avec les thèmes RGB globaux. */
+.hub-audio-select,
+.hub-audio-select:focus {
+  color: hsl(var(--foreground)) !important;
+  background-color: hsl(var(--background) / 0.98) !important;
+  -webkit-text-fill-color: hsl(var(--foreground)) !important;
+  color-scheme: dark;
+}
+.hub-audio-select option {
+  color: hsl(var(--foreground)) !important;
+  background: hsl(var(--background)) !important;
+  -webkit-text-fill-color: hsl(var(--foreground)) !important;
+}
+
 /* ===== Portail : effets panorama / flexion 3D aleatoires du bloc video ===== */
 .portal-hero-fx {
   perspective: 1400px;
