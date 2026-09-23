@@ -82,6 +82,14 @@ const HubAudioControls = ({
 
   const availableVoices = VOICE_PROFILES.filter((voice) => language === 'auto' || voice.lang === language);
 
+  const toggleMute = () => {
+    const nextMuted = !isMuted;
+    setIsMuted?.(nextMuted);
+    if (!nextMuted) {
+      window.setTimeout(() => handleAnnouncement('info'), 180);
+    }
+  };
+
   // Hub-specific sounds
   const hubSounds = {
     train: [
@@ -153,7 +161,7 @@ const HubAudioControls = ({
           >
             {/* Mute */}
               <button
-                onClick={() => setIsMuted?.(!isMuted)}
+                onClick={toggleMute}
               data-testid={`hub-audio-mute-button-${hubType}`}
               className="mb-3 w-full py-2 px-3 rounded-xl flex items-center justify-center gap-2 border border-white/20 bg-white/10 text-white/80 hover:bg-white/20 transition-all"
             >
