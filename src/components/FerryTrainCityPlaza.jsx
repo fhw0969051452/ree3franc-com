@@ -19,6 +19,8 @@ export function FerryTrainCityPlaza({
   scale = [1, 1, 1],
   isMobile = false,
   compactScene = false,
+  trackedTrainRef = null,
+  trackedCarRef = null,
 }) {
   const territoryCenterZ = -118;
   const frontBeachZ = territoryCenterZ + 99;
@@ -257,6 +259,8 @@ export function FerryTrainCityPlaza({
           onTrainHorn={null}
           includeLocalLights={false}
           replicaSouthAvenue
+          trackedTrainRef={trackedTrainRef}
+          trackedCarRef={trackedCarRef}
         />
       </group>
 

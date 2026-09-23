@@ -6918,7 +6918,7 @@ function FerryCameraButtons() {
 }
 
 // ─── Click-to-Fly — Double-clic pour voler vers un point (50 unités) ───
-function ClickToFly({ controlsRef, cameraRef, autoRotateRef, stopIntroRotation }) {
+function ClickToFly({ controlsRef, cameraRef, autoRotateRef, stopIntroRotation, modeRef }) {
   const { raycaster, pointer, scene, gl } = useThree();
   const flyRef = useRef({ active: false, start: null, end: null, targetPos: null, progress: 0, duration: 2.0 });
 
@@ -6926,6 +6926,7 @@ function ClickToFly({ controlsRef, cameraRef, autoRotateRef, stopIntroRotation }
     const canvas = gl.domElement;
     const onDblClick = (e) => {
       if (!cameraRef.current || !controlsRef.current) return;
+      if (modeRef.current !== 'orbit') return;
       stopIntroRotation?.();
       // Désactiver l'autoRotate pour garder la position
       autoRotateRef.current = false;
@@ -6953,7 +6954,7 @@ function ClickToFly({ controlsRef, cameraRef, autoRotateRef, stopIntroRotation }
     };
     canvas.addEventListener('dblclick', onDblClick);
     return () => canvas.removeEventListener('dblclick', onDblClick);
-  }, [gl, raycaster, pointer, scene, cameraRef, controlsRef, autoRotateRef, stopIntroRotation]);
+  }, [gl, raycaster, pointer, scene, cameraRef, controlsRef, autoRotateRef, stopIntroRotation, modeRef]);
 
   useFrame((_, delta) => {
     const f = flyRef.current;
@@ -6974,6 +6975,123 @@ function ClickToFly({ controlsRef, cameraRef, autoRotateRef, stopIntroRotation }
     controlsRef.current.update();
   });
 
+  return null;
+}
+
+const FREE_CAMERA_BOUNDS = { minX: -210, maxX: 210, minZ: -310, maxZ: 135, minY: 1.8, maxY: 128 };
+
+function UnifiedFreeNavigation({ controlsRef, modeRef, stopIntroRotation, isTouchDevice }) {
+  const { camera, gl } = useThree();
+  const keysRef = useRef(new Set());
+  const pointerRef = useRef({ down: false, active: false, id: null, x: 0, y: 0, startX: 0, startY: 0, timer: null });
+  const velocityRef = useRef(new THREE.Vector3());
+  const forward = useMemo(() => new THREE.Vector3(), []);
+  const right = useMemo(() => new THREE.Vector3(), []);
+  const move = useMemo(() => new THREE.Vector3(), []);
+
+  useEffect(() => {
+    const canvas = gl.domElement;
+    const pointer = pointerRef.current;
+    const stopTimer = () => {
+      if (pointer.timer) window.clearTimeout(pointer.timer);
+      pointer.timer = null;
+    };
+    const onPointerDown = (event) => {
+      if (modeRef.current !== 'orbit' || event.button > 0) return;
+      pointer.down = true;
+      pointer.active = false;
+      pointer.id = event.pointerId;
+      pointer.startX = event.clientX;
+      pointer.startY = event.clientY;
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      stopTimer();
+      pointer.timer = window.setTimeout(() => {
+        if (!pointer.down || modeRef.current !== 'orbit') return;
+        pointer.active = true;
+        stopIntroRotation?.();
+        if (controlsRef.current) controlsRef.current.enabled = false;
+        canvas.setPointerCapture?.(event.pointerId);
+      }, isTouchDevice ? 220 : 300);
+    };
+    const onPointerMove = (event) => {
+      if (pointer.id !== event.pointerId) return;
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      if (!pointer.active && Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY) > 12) stopTimer();
+    };
+    const finishPointer = (event) => {
+      if (pointer.id !== null && event.pointerId !== pointer.id) return;
+      stopTimer();
+      pointer.down = false;
+      pointer.active = false;
+      pointer.id = null;
+      if (modeRef.current === 'orbit' && controlsRef.current) controlsRef.current.enabled = true;
+    };
+    const onKeyDown = (event) => {
+      if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyQ', 'KeyE'].includes(event.code)) {
+        keysRef.current.add(event.code);
+        stopIntroRotation?.();
+      }
+    };
+    const onKeyUp = (event) => keysRef.current.delete(event.code);
+    canvas.addEventListener('pointerdown', onPointerDown);
+    canvas.addEventListener('pointermove', onPointerMove);
+    canvas.addEventListener('pointerup', finishPointer);
+    canvas.addEventListener('pointercancel', finishPointer);
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    return () => {
+      stopTimer();
+      canvas.removeEventListener('pointerdown', onPointerDown);
+      canvas.removeEventListener('pointermove', onPointerMove);
+      canvas.removeEventListener('pointerup', finishPointer);
+      canvas.removeEventListener('pointercancel', finishPointer);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+    };
+  }, [controlsRef, gl, isTouchDevice, modeRef, stopIntroRotation]);
+
+  useFrame((_, rawDelta) => {
+    if (modeRef.current !== 'orbit' || !controlsRef.current) return;
+    const dt = Math.min(rawDelta, 0.05);
+    const keys = keysRef.current;
+    const pointer = pointerRef.current;
+    let throttle = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0);
+    let strafe = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0);
+    let lift = (keys.has('KeyE') ? 1 : 0) - (keys.has('KeyQ') ? 1 : 0);
+    if (pointer.active) {
+      const rect = gl.domElement.getBoundingClientRect();
+      strafe += THREE.MathUtils.clamp((pointer.x - pointer.startX) / Math.max(90, rect.width * 0.18), -1, 1);
+      throttle += THREE.MathUtils.clamp((pointer.startY - pointer.y) / Math.max(90, rect.height * 0.18), -1, 1);
+    }
+    camera.getWorldDirection(forward);
+    forward.y = 0;
+    if (forward.lengthSq() < 0.001) forward.set(0, 0, -1);
+    forward.normalize();
+    right.crossVectors(forward, camera.up).normalize();
+    move.set(0, 0, 0).addScaledVector(forward, throttle).addScaledVector(right, strafe);
+    move.y = lift;
+    if (move.lengthSq() > 1) move.normalize();
+    const distance = camera.position.distanceTo(controlsRef.current.target);
+    const speed = THREE.MathUtils.clamp(distance * 0.7, 8, 42);
+    const desiredVelocity = move.multiplyScalar(speed);
+    velocityRef.current.lerp(desiredVelocity, 1 - Math.exp(-7 * dt));
+    if (throttle === 0 && strafe === 0 && lift === 0) velocityRef.current.multiplyScalar(Math.exp(-6 * dt));
+    const dx = velocityRef.current.x * dt;
+    const dy = velocityRef.current.y * dt;
+    const dz = velocityRef.current.z * dt;
+    const cam = camera.position;
+    const target = controlsRef.current.target;
+    const nextX = THREE.MathUtils.clamp(cam.x + dx, FREE_CAMERA_BOUNDS.minX, FREE_CAMERA_BOUNDS.maxX);
+    const nextZ = THREE.MathUtils.clamp(cam.z + dz, FREE_CAMERA_BOUNDS.minZ, FREE_CAMERA_BOUNDS.maxZ);
+    const nextY = THREE.MathUtils.clamp(cam.y + dy, FREE_CAMERA_BOUNDS.minY, FREE_CAMERA_BOUNDS.maxY);
+    target.x += nextX - cam.x;
+    target.y += nextY - cam.y;
+    target.z += nextZ - cam.z;
+    cam.set(nextX, nextY, nextZ);
+    controlsRef.current.update();
+  });
   return null;
 }
 
@@ -7064,7 +7182,7 @@ function FerryCameraController({ controlsRef, cameraRef, autoRotateRef, initialV
   return null;
 }
 
-function FerryVehicleCameraRig({ modeRef, boatRef, controlsRef }) {
+function FerryVehicleCameraRig({ modeRef, boatRef, trainRef, carRef, controlsRef, isMobile }) {
   const worldPosition = useMemo(() => new THREE.Vector3(), []);
   const worldQuaternion = useMemo(() => new THREE.Quaternion(), []);
   const desiredPosition = useMemo(() => new THREE.Vector3(), []);
@@ -7077,12 +7195,19 @@ function FerryVehicleCameraRig({ modeRef, boatRef, controlsRef }) {
 
   useFrame(({ camera }, delta) => {
     const mode = modeRef.current;
-    if (mode === 'orbit' || !boatRef.current) return;
-    boatRef.current.getWorldPosition(worldPosition);
-    boatRef.current.getWorldQuaternion(worldQuaternion);
-    forward.set(0, 0, 1).applyQuaternion(worldQuaternion).normalize();
-    const firstPerson = mode === 'boat-first';
-    localOffset.set(0, firstPerson ? 1.15 : 4.8, firstPerson ? 0.15 : -8).applyQuaternion(worldQuaternion);
+    if (mode === 'orbit') return;
+    const [vehicleType, view] = mode.split('-');
+    const target = vehicleType === 'train' ? trainRef.current : vehicleType === 'car' ? carRef.current : boatRef.current;
+    if (!target) return;
+    target.getWorldPosition(worldPosition);
+    target.getWorldQuaternion(worldQuaternion);
+    const localForward = vehicleType === 'boat' ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
+    forward.copy(localForward).applyQuaternion(worldQuaternion).normalize();
+    const firstPerson = view === 'first';
+    const heights = vehicleType === 'train' ? [1.5, 4.8] : vehicleType === 'car' ? [1.25, 3.8] : [1.15, 4.8];
+    const followDistance = isMobile ? 6.2 : vehicleType === 'train' ? 9.5 : 8;
+    localOffset.copy(forward).multiplyScalar(firstPerson ? (vehicleType === 'train' ? 1.8 : 0.65) : -followDistance);
+    localOffset.y = firstPerson ? heights[0] : heights[1];
     desiredPosition.copy(worldPosition).add(localOffset);
     desiredLookAt.copy(worldPosition).addScaledVector(forward, firstPerson ? 13 : 5).add(lookLift);
     const modeChanged = previousModeRef.current !== mode;
@@ -7121,7 +7246,7 @@ function FerryGameplayHUD() {
     >
       <div className="rounded-2xl border border-cyan-300/30 bg-slate-950/72 px-3 py-3 shadow-[0_20px_50px_-30px_rgba(34,211,238,0.8)] backdrop-blur-md" style={{ pointerEvents: 'auto' }}>
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200">Baie</span>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200">Hub unifié</span>
           <button
             type="button"
             onClick={() => setCollapsed((v) => !v)}
@@ -7136,11 +7261,12 @@ function FerryGameplayHUD() {
           <>
             <div className="mb-3 grid grid-cols-2 gap-2">
               {[
-                ['Vue Mer', 'setFerrySeaView'],
-                ['Vue Oiseau', 'setFerryBirdView'],
-                ['Vue Ville', 'setFerryTrainCityView'],
-                ['Vue Rue', 'setFerryStreetView'],
-                ['Panorama', 'setFerryPanoramaView'],
+                ['Libre', 'setFerryFreeView'],
+                ['Parc entier', 'setFerryPanoramaView'],
+                ['À bord du train', 'setTrainOnboardView'],
+                ['Suivre le train', 'setTrainFollowView'],
+                ['À bord de l’auto', 'setCarOnboardView'],
+                ['Suivre l’auto', 'setCarFollowView'],
                 ['À bord du bateau', 'setBoatOnboardView'],
                 ['Suivre le bateau', 'setBoatFollowView'],
               ].map(([label, action]) => (
@@ -7157,7 +7283,7 @@ function FerryGameplayHUD() {
             </div>
 
             <div className="mb-2 text-[11px] text-cyan-100/90">
-              Contrôles: glisser pour tourner, zoomer pour explorer, double-clic pour voler.
+              Maintenir puis glisser pour avancer, reculer ou se déplacer. WASD et flèches sur ordinateur.
             </div>
 
             <div className="flex flex-wrap gap-1.5">
@@ -7180,6 +7306,8 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const cameraRef = useRef();
   const autoRotateRef = useRef(false);
   const trackedBoatRef = useRef();
+  const trackedTrainRef = useRef();
+  const trackedCarRef = useRef();
   const vehicleCameraModeRef = useRef('orbit');
   
   // Séquence caméra automatique au démarrage
@@ -7188,8 +7316,8 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const introProgressRef = useRef(0);
   const introPhaseStartRef = useRef(null);
 
-  const initialView = useMemo(() => ({ position: [0, isMobile ? 4.6 : 4.2, isMobile ? -22 : -24], target: [0, 3.2, -40], fov: isMobile ? 76 : 70 }), [isMobile]);
-  const defaultView = useMemo(() => ({ position: [0, isMobile ? 4.6 : 4.2, isMobile ? -22 : -24], target: [0, 3.2, -40], fov: isMobile ? 76 : 70 }), [isMobile]);
+  const initialView = useMemo(() => ({ position: [isMobile ? -112 : -124, isMobile ? 31 : 38, isMobile ? -28 : -16], target: [-18, isMobile ? 7.6 : 8.8, isMobile ? -168 : -170], fov: isMobile ? 80 : 74 }), [isMobile]);
+  const defaultView = useMemo(() => ({ position: [isMobile ? -112 : -124, isMobile ? 31 : 38, isMobile ? -28 : -16], target: [-18, isMobile ? 7.6 : 8.8, isMobile ? -168 : -170], fov: isMobile ? 80 : 74 }), [isMobile]);
   const seaView = useMemo(() => ({ position: [isMobile ? -0.5 : -1.8, isMobile ? 8.7 : 7.2, isMobile ? 28 : 26], target: [-16, 1.8, 6], fov: isMobile ? 82 : 76 }), [isMobile]);
   const birdView = useMemo(() => ({ position: [isMobile ? 78 : 76, isMobile ? 13.2 : 11.2, isMobile ? 57 : 52], target: [52, 2.2, 31], fov: isMobile ? 94 : 86 }), [isMobile]);
   const trainCityView = useMemo(() => ({ position: [isMobile ? -112 : -124, isMobile ? 31 : 38, isMobile ? -28 : -16], target: [isMobile ? -18 : -18, isMobile ? 7.6 : 8.8, isMobile ? -168 : -170], fov: isMobile ? 80 : 74 }), [isMobile]);
@@ -7210,16 +7338,26 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   }, []);
 
   useEffect(() => {
-    const startBoatCamera = (mode) => {
+    const startVehicleCamera = (mode) => {
       stopIntroRotation();
       vehicleCameraModeRef.current = mode;
       if (controlsRef.current) controlsRef.current.enabled = false;
     };
-    window.setBoatOnboardView = () => startBoatCamera('boat-first');
-    window.setBoatFollowView = () => startBoatCamera('boat-follow');
+    window.setBoatOnboardView = () => startVehicleCamera('boat-first');
+    window.setBoatFollowView = () => startVehicleCamera('boat-follow');
+    window.setTrainOnboardView = () => startVehicleCamera('train-first');
+    window.setTrainFollowView = () => startVehicleCamera('train-follow');
+    window.setCarOnboardView = () => startVehicleCamera('car-first');
+    window.setCarFollowView = () => startVehicleCamera('car-follow');
+    window.setFerryFreeView = () => window.resetFerryCamera?.();
     return () => {
       delete window.setBoatOnboardView;
       delete window.setBoatFollowView;
+      delete window.setTrainOnboardView;
+      delete window.setTrainFollowView;
+      delete window.setCarOnboardView;
+      delete window.setCarFollowView;
+      delete window.setFerryFreeView;
     };
   }, [stopIntroRotation]);
 
@@ -7777,15 +7915,16 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
 
   return <>
     <FerryCameraController controlsRef={controlsRef} cameraRef={cameraRef} autoRotateRef={autoRotateRef} initialView={initialView} defaultView={defaultView} seaView={seaView} birdView={birdView} trainCityView={trainCityView} streetView={streetView} panoramaView={panoramaView} stopIntroRotation={stopIntroRotation} onOrbitMode={enableOrbitMode} />
-    <FerryVehicleCameraRig modeRef={vehicleCameraModeRef} boatRef={trackedBoatRef} controlsRef={controlsRef} />
-    <ClickToFly controlsRef={controlsRef} cameraRef={cameraRef} autoRotateRef={autoRotateRef} stopIntroRotation={stopIntroRotation} />
+    <FerryVehicleCameraRig modeRef={vehicleCameraModeRef} boatRef={trackedBoatRef} trainRef={trackedTrainRef} carRef={trackedCarRef} controlsRef={controlsRef} isMobile={isMobile} />
+    <UnifiedFreeNavigation controlsRef={controlsRef} modeRef={vehicleCameraModeRef} stopIntroRotation={stopIntroRotation} isTouchDevice={isTouchDevice} />
+    <ClickToFly controlsRef={controlsRef} cameraRef={cameraRef} autoRotateRef={autoRotateRef} stopIntroRotation={stopIntroRotation} modeRef={vehicleCameraModeRef} />
     <Sky tod={tod} />
     <Lighting tod={tod} />
     <FerryQualityPolish tod={tod} qualityTier={qualityTier} />
     <Celestial tod={tod} />
     <Ocean tod={tod} qualityBoost={seaQualityBoost} />
     {!isMobile && <Foam qualityBoost={seaQualityBoost} />}
-    <FerryTrainCityPlaza night={night} isMobile={isMobile} compactScene={compactScene} position={[-24, -1.18, -62]} />
+    <FerryTrainCityPlaza night={night} isMobile={isMobile} compactScene={compactScene} position={[-24, -1.18, -62]} trackedTrainRef={trackedTrainRef} trackedCarRef={trackedCarRef} />
     <Ferry tod={tod} />
     <JetSkis tod={tod} />
     <Seagulls tod={tod} />

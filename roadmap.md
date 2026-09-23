@@ -46,3 +46,7 @@
 - [x] Ajouter les vues première personne et suivi extérieur sur un train et une auto du Hub Train.
 - [x] Ajouter les vues première personne et suivi extérieur sur un bateau en mouvement du Hub Baie.
 - [x] Vérifier les six vues, le retour libre et les cadrages sur ordinateur et mobile.
+- [x] Restaurer en priorité la caméra par défaut du Hub Train à son cadrage antérieur à la fusion.
+- [x] Ajouter une navigation libre continue à la souris, au tactile et au clavier dans le Hub unifié.
+- [ ] Sécuriser la navigation libre et les caméras contre les bâtiments, murs, arbres et poteaux; les vues sont déjà reliées aux véhicules réels.
+- [x] Conserver un seul panneau commun pour les caméras, le son et le mode nuit.
