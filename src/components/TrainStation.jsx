@@ -8209,17 +8209,6 @@ const TrainStation = memo(() => {
           <div className="absolute top-3 right-3 z-40 flex flex-col gap-2" data-testid="train-top-controls">
             <FullscreenToggle containerRef={fsContainerRef} position="inline" style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.22)' }} />
             <motion.button
-              onClick={() => window.resetTrainCamera && window.resetTrainCamera()}
-              className="w-9 h-9 rounded-full flex items-center justify-center text-white"
-              style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.22)' }}
-              whileHover={{ background: 'rgba(255,255,255,0.13)', scale: 1.1 }}
-              whileTap={{ scale: 0.88 }}
-              data-testid="train-reset-camera-btn"
-              title="Reset View"
-            >
-              <FiRotateCw size={15} />
-            </motion.button>
-            <motion.button
               onClick={() => setIsNight(n => !n)}
               className="w-9 h-9 rounded-full flex items-center justify-center text-white"
               style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.22)' }}
