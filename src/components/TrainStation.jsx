@@ -7632,9 +7632,9 @@ function VehicleCameraRig({ modeRef, trainRef, carRef, controlsRef }) {
     const forward = 1;
     const isCar = vehicle === 'car';
     desiredPosition.set(
-      worldPosition.x + (isFirstPerson ? (isCar ? 0.35 : 1.4) * forward : (isCar ? -9.5 : -7.5) * forward),
-      worldPosition.y + (isFirstPerson ? (isCar ? 1.6 : 1.45) : (isCar ? 6.8 : 4.2)),
-      worldPosition.z + (isFirstPerson ? 0 : (isCar ? 8.5 : 4.8)),
+      worldPosition.x + (isFirstPerson ? (isCar ? 1.5 : 1.4) * forward : (isCar ? -8.5 : -7.5) * forward),
+      worldPosition.y + (isFirstPerson ? (isCar ? 2.2 : 1.45) : (isCar ? 4.8 : 4.2)),
+      worldPosition.z + (isFirstPerson ? 0 : (isCar ? -2.2 : 4.8)),
     );
     desiredLookAt.set(
       worldPosition.x + (isCar ? 12 : 9) * forward,
