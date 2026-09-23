@@ -6497,7 +6497,13 @@ html[data-nav-carousel] .quicknav-floating a:hover {
 .quicknav-floating__edge-toggle svg {
   width: 14px;
   height: 14px;
+  color: #ffffff !important;
+  stroke: #ffffff !important;
 }
+.quicknav-floating__edge-toggle {
+  color: #ffffff !important;
+}
+
 .quicknav-floating__edge-toggle:hover,
 .quicknav-floating__edge-toggle:focus-visible {
   background: linear-gradient(180deg, hsl(var(--accent) / 0.48), hsl(var(--primary) / 0.24));
