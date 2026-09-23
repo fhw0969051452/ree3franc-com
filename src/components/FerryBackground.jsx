@@ -9,6 +9,7 @@ import useSoundEffects from '../hooks/useSoundEffects';
 import HubAudioControls from './HubAudioControls';
 import FerryTrainCityPlaza from './FerryTrainCityPlaza';
 import { getHubAnnouncementSequence } from '../data/trainAnnouncements';
+import { getActiveManualHubAnnouncement, toPlayableManualAnnouncement } from '../lib/manualHubAnnouncements';
 
 /* ============================================================
    FERRY BACKGROUND 3D v3 — ULTRA FESTIVAL + CONCERT + DISCO
@@ -7868,8 +7869,11 @@ const FerryBackground = memo(() => {
 
   useEffect(() => {
     if (isMuted) return undefined;
-    const announce = () => {
-      const announcements = getHubAnnouncementSequence('fun', 'ferry').filter(Boolean);
+    const announce = async () => {
+      const manual = await getActiveManualHubAnnouncement('ferry');
+      const announcements = manual
+        ? [toPlayableManualAnnouncement(manual)]
+        : getHubAnnouncementSequence('fun', 'ferry').filter(Boolean);
       const first = announcements[0];
       if (!first) return;
       playStationAnnouncement('fun', {

@@ -9,6 +9,7 @@ import { useMobileOptimization } from '../hooks/useMobileOptimization';
 import HubAudioControls from './HubAudioControls';
 import FullscreenToggle from './FullscreenToggle';
 import { getHubAnnouncementSequence, getRandomTrainAnnouncement } from '../data/trainAnnouncements';
+import { getActiveManualHubAnnouncement, toPlayableManualAnnouncement } from '../lib/manualHubAnnouncements';
 
 const PREMIUM_TRAVELER_OUTFITS = [
   { top: '#f05d5e', bottom: '#213547' },
@@ -8120,8 +8121,11 @@ const TrainStation = memo(() => {
   const [currentAnnouncement, setCurrentAnnouncement] = useState('');
   const [showAnnouncement, setShowAnnouncement] = useState(false);
 
-  const triggerAnnouncement = useCallback((type) => {
-    const sequence = type === 'fun' ? getHubAnnouncementSequence(type, 'train') : [getRandomTrainAnnouncement(type)];
+  const triggerAnnouncement = useCallback(async (type) => {
+    const manual = await getActiveManualHubAnnouncement('train');
+    const sequence = manual
+      ? [toPlayableManualAnnouncement(manual)]
+      : type === 'fun' ? getHubAnnouncementSequence(type, 'train') : [getRandomTrainAnnouncement(type)];
     const announcements = sequence.filter(Boolean);
     const firstAnnouncement = announcements[0];
     const nextAnnouncement = firstAnnouncement ? {
@@ -8149,14 +8153,14 @@ const TrainStation = memo(() => {
     
     // Initial announcement after 3 seconds
     const initialTimeout = setTimeout(() => {
-      const displayMs = triggerAnnouncement('info');
+      const displayMs = await triggerAnnouncement('info');
       setTimeout(() => setShowAnnouncement(false), displayMs);
     }, 3000);
     
-    const announcementInterval = setInterval(() => {
+    const announcementInterval = setInterval(async () => {
       const announcementTypes = ['arrival', 'departure', 'info', 'fun', 'fun'];
       const randomType = announcementTypes[Math.floor(Math.random() * announcementTypes.length)];
-      const displayMs = triggerAnnouncement(randomType);
+      const displayMs = await triggerAnnouncement(randomType);
       setTimeout(() => setShowAnnouncement(false), displayMs);
     }, 30000); // Every 30 seconds
     
