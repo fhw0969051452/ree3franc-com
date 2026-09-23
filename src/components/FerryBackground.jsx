@@ -7944,12 +7944,12 @@ const FerryBackground = memo(() => {
           </Canvas>
         </div>
         
-        {/* Audio Controls for Ferry */}
-        <div style={{ pointerEvents: 'auto' }}>
+        {/* Audio Controls for Ferry — visible on the upper edge like the Train Hub */}
+        <div className="fixed right-3 top-3 z-[410]" style={{ pointerEvents: 'auto' }}>
           <HubAudioControls 
             hubType="ferry" 
             soundEffects={soundEffects}
-            position="bottom-right"
+            position="inline"
             onAnnouncement={(announcement) => {
               setCurrentAnnouncement(announcement);
               window.setTimeout(() => setCurrentAnnouncement(null), announcement.displayMs || 10000);
