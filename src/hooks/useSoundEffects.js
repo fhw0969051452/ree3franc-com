@@ -203,8 +203,8 @@ export function useSoundEffects() {
     }
   }, []);
 
-  const playStationAnnouncement = useCallback((announcementType = 'arrival', selectedAnnouncement = null) => {
-    const announcement = selectedAnnouncement || getRandomTrainAnnouncement(announcementType);
+  const playStationAnnouncement = useCallback((announcementType = 'arrival', selectedAnnouncement = null, options = {}) => {
+    const announcement = selectedAnnouncement || getRandomTrainAnnouncement(announcementType, options);
 
     if (!announcement) {
       return null;
@@ -250,9 +250,9 @@ export function useSoundEffects() {
     return announcement;
   }, [isMuted, masterVolume, playAnnouncementJingle, playSpeechFallback, stopAnnouncementAudio]);
 
-  const playHubAnnouncementSequence = useCallback((announcementType = 'fun', hubType = 'train') => {
-    const announcements = getHubAnnouncementSequence(announcementType, hubType);
-    const first = announcements[0] || getRandomHubAnnouncement(announcementType, hubType);
+  const playHubAnnouncementSequence = useCallback((announcementType = 'fun', hubType = 'train', options = {}) => {
+    const announcements = getHubAnnouncementSequence(announcementType, hubType, options);
+    const first = announcements[0] || getRandomHubAnnouncement(announcementType, hubType, options);
     if (!first) return null;
 
     const combined = {
