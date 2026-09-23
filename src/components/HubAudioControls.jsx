@@ -149,6 +149,16 @@ const HubAudioControls = ({
             exit={{ opacity: 0, scale: 0.8, y: 10 }}
             className={`mb-3 rounded-2xl p-4 border min-w-[180px] ${isTrainHub ? 'bg-slate-950/92 border-cyan-200/20' : 'bg-black/92  border-white/20'}`}
           >
+            {/* Mute */}
+            <button
+              onClick={() => setIsMuted?.(!isMuted)}
+              data-testid={`hub-audio-mute-button-${hubType}`}
+              className="mb-3 w-full py-2 px-3 rounded-xl flex items-center justify-center gap-2 border border-white/20 bg-white/10 text-white/80 hover:bg-white/20 transition-all"
+            >
+              {isMuted ? <FiVolumeX /> : <AudioLines className="h-4 w-4" />}
+              <span className="text-xs font-medium">{isMuted ? 'Son coupé' : 'Son actif'}</span>
+            </button>
+
             {/* Volume Slider */}
             <div className="mb-4">
               <div className="flex items-center justify-between mb-2">
