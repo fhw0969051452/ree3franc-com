@@ -7316,8 +7316,8 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const introProgressRef = useRef(0);
   const introPhaseStartRef = useRef(null);
 
-  const initialView = useMemo(() => ({ position: [isMobile ? -1.2 : -1.88, isMobile ? 2.25 : 1.58, isMobile ? -119 : -122.53], target: [4.32, 1.16, -127.8], fov: isMobile ? 56 : 50 }), [isMobile]);
-  const defaultView = useMemo(() => ({ position: [isMobile ? -1.2 : -1.88, isMobile ? 2.25 : 1.58, isMobile ? -119 : -122.53], target: [4.32, 1.16, -127.8], fov: isMobile ? 56 : 50 }), [isMobile]);
+  const initialView = useMemo(() => ({ position: [16, 1.8, isMobile ? 39.5 : 40.5], target: [22, 1.35, 34], fov: isMobile ? 56 : 50 }), [isMobile]);
+  const defaultView = useMemo(() => ({ position: [16, 1.8, isMobile ? 39.5 : 40.5], target: [22, 1.35, 34], fov: isMobile ? 56 : 50 }), [isMobile]);
   const seaView = useMemo(() => ({ position: [isMobile ? -0.5 : -1.8, isMobile ? 8.7 : 7.2, isMobile ? 28 : 26], target: [-16, 1.8, 6], fov: isMobile ? 82 : 76 }), [isMobile]);
   const birdView = useMemo(() => ({ position: [isMobile ? 78 : 76, isMobile ? 13.2 : 11.2, isMobile ? 57 : 52], target: [52, 2.2, 31], fov: isMobile ? 94 : 86 }), [isMobile]);
   const trainCityView = useMemo(() => ({ position: [isMobile ? -112 : -124, isMobile ? 31 : 38, isMobile ? -28 : -16], target: [isMobile ? -18 : -18, isMobile ? 7.6 : 8.8, isMobile ? -168 : -170], fov: isMobile ? 80 : 74 }), [isMobile]);

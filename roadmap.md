@@ -48,5 +48,5 @@
 - [x] Vérifier les six vues, le retour libre et les cadrages sur ordinateur et mobile.
 - [x] Restaurer en priorité la caméra par défaut du Hub Train à son cadrage antérieur à la fusion.
 - [x] Ajouter une navigation libre continue à la souris, au tactile et au clavier dans le Hub unifié.
-- [x] Relier les vues embarquées aux véhicules réels de la scène unifiée et sécuriser caméra et parcours contre les obstacles.
+- [ ] Sécuriser la navigation libre et les caméras contre les bâtiments, murs, arbres et poteaux; les vues sont déjà reliées aux véhicules réels.
 - [x] Conserver un seul panneau commun pour les caméras, le son et le mode nuit.
