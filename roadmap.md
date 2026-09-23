@@ -34,3 +34,4 @@
 - [x] Afficher train, destination, voie et temps estimé dans chaque annonce.
 - [x] Varier les annonces avec les ouvertures, festivals et rencontres réellement présents dans le parc.
 - [x] Ajouter la langue et la voix aux contrôles des Hubs, avec rotation automatique persistante.
+- [x] Intégrer les lieux réels des deux Hubs aux annonces sur le sport, l'appétit, la découverte, le style et les rencontres positives.

@@ -67,7 +67,67 @@ const POSITIVE_THEMES = [
   'un sourire partagé', 'une découverte inattendue', 'un voyage qui commence bien',
   'une belle rencontre', 'un moment de calme', 'une histoire à raconter',
   'un coup de main entre voyageurs', 'une promenade au grand air',
+  'le plaisir du sport', 'un appétit joyeux', 'la curiosité en mouvement',
+  'une élégance féminine ou masculine assumée avec respect',
 ];
+
+// Lieux et activités réellement représentés dans les deux scènes 3D.
+// Les annonces locales restent cohérentes avec le Hub où elles sont diffusées.
+const HUB_PLACES = {
+  train: [
+    { name: 'Hall de la Gare Centrale', activity: 'retrouver les départs et préparer son voyage' },
+    { name: 'Quai central', activity: 'observer les trains internationaux' },
+    { name: 'Place Sud et son jardin', activity: 'marcher, respirer et profiter des bancs' },
+    { name: 'Grand Boulevard', activity: 'faire une promenade sportive en ville' },
+    { name: 'Stade', activity: 'bouger, courir et partager l’énergie du sport' },
+    { name: 'Mega Mall', activity: 'découvrir les boutiques et les nouveautés' },
+    { name: 'Aurora Palace', activity: 'profiter d’une sortie élégante' },
+    { name: 'Arena Live', activity: 'retrouver la musique et les spectacles' },
+    { name: 'Kiosque Presse et Cadeaux', activity: 'trouver une lecture ou un souvenir' },
+    { name: 'Lounge Café et Snacks', activity: 'réveiller son appétit avant le départ' },
+    { name: 'City Lifestyle District', activity: 'découvrir les styles et les rencontres de la ville' },
+    { name: 'Passage souterrain', activity: 'rejoindre rapidement les autres quais' },
+    { name: 'arrêt City Bus et Tram A', activity: 'continuer la découverte de la ville' },
+  ],
+  ferry: [
+    { name: 'Marina', activity: 'admirer les bateaux et commencer une promenade maritime' },
+    { name: 'Yacht Club', activity: 'découvrir les activités nautiques' },
+    { name: 'Sea Dining', activity: 'profiter des saveurs face à la mer' },
+    { name: 'Bar Plage', activity: 'faire une pause gourmande au bord de l’eau' },
+    { name: 'Plage Sud', activity: 'marcher, jouer et respirer l’air marin' },
+    { name: 'Baie Azure', activity: 'observer la mer et les traversées' },
+    { name: 'Quai Est', activity: 'rejoindre les départs et contempler le littoral' },
+    { name: 'promenade maritime', activity: 'courir doucement ou flâner au grand air' },
+    { name: 'club nautique', activity: 'essayer un sport sur l’eau' },
+    { name: 'restaurant flottant', activity: 'ouvrir l’appétit avec une vue panoramique' },
+    { name: 'grande scène', activity: 'profiter des concerts et du festival' },
+    { name: 'ponton de la Baie', activity: 'rencontrer les voyageurs et partager un sourire' },
+  ],
+};
+
+const LOCAL_LIFE = {
+  'fr-FR': [
+    'Annonce locale de {announcer} : rendez-vous à {location} pour {activity}. {partner} reprend le micro : venez comme vous êtes, votre bonne humeur est déjà la meilleure tenue.',
+    '{announcer}, avec une voix {voiceTone}, recommande {location} pour {activity}. Message de {partner} : élégance féminine, charme masculin ou style bien à vous, chacun rayonne quand chacun est respecté.',
+    'Défi positif à {location} : {activity}, puis offrir un sourire à une personne rencontrée. {partner} confirme que les sourires améliorent les performances sportives de cent pour cent, selon une étude menée sur ce quai. Ha ha ha !',
+    'Votre appétit fait une annonce : direction {location} pour {activity}. {announcer} précise que courir après son repas ne compte comme sport que si le dessert tente de s’échapper. Ha ha ha !',
+    '{announcer} passe la parole à {partner}. Première idée : {activity} à {location}. Deuxième idée : inviter quelqu’un à partager la découverte. Troisième idée : garder ce beau souvenir.',
+  ],
+  'en-GB': ['Local tip from {announcer}: visit {location} to {activity}. {partner} adds: bring your energy, curiosity and your own confident style.'],
+  'en-US': ['Positive city update from {announcer}: head to {location} to {activity}. {partner} says sport, discovery and a good appetite make excellent travel companions.'],
+  'de-DE': ['Lokaler Tipp von {announcer}: Besuchen Sie {location}, um {activity}. {partner} ergänzt: Bewegung, Neugier und ein Lächeln stehen allen gut.'],
+  'es-ES': ['Consejo local de {announcer}: visita {location} para {activity}. {partner} añade: deporte, curiosidad y estilo propio hacen sonreír a la ciudad.'],
+  'it-IT': ['Consiglio locale di {announcer}: raggiungete {location} per {activity}. {partner} aggiunge: sport, curiosità e stile personale fanno bene alla città.'],
+  'nl-NL': ['Lokale tip van {announcer}: ga naar {location} om {activity}. {partner} voegt toe: beweging, nieuwsgierigheid en een glimlach staan iedereen goed.'],
+  'ja-JP': ['{announcer}から街のおすすめです。{location}で{activity}を楽しみましょう。{partner}より、運動と好奇心と笑顔をお忘れなく。'],
+  'pt-PT': ['Sugestão local de {announcer}: visite {location} para {activity}. {partner} acrescenta: desporto, curiosidade e estilo próprio ficam bem a toda a gente.'],
+  'zh-CN': ['{announcer}为您推荐本地好去处：前往{location}，体验{activity}。{partner}提醒大家，运动、好奇心和笑容都能让旅程更精彩。'],
+  'ko-KR': ['{announcer}의 지역 추천입니다. {location}에서 {activity}을 즐겨 보세요. {partner}가 운동과 호기심, 환한 미소도 함께 챙기라고 전합니다.'],
+  'ar-SA': ['نصيحة محلية من {announcer}: توجّهوا إلى {location} من أجل {activity}. ويضيف {partner}: الرياضة والفضول والابتسامة تجعل الرحلة أجمل.'],
+  'hi-IN': ['{announcer} की स्थानीय सलाह: {activity} के लिए {location} जाएँ। {partner} कहते हैं कि खेल, जिज्ञासा और मुस्कान हर यात्रा को बेहतर बनाते हैं।'],
+  'pl-PL': ['Lokalna rada od {announcer}: odwiedź {location}, aby {activity}. {partner} dodaje: ruch, ciekawość i uśmiech pasują każdemu.'],
+  'ru-RU': ['Местный совет от {announcer}: посетите {location}, чтобы {activity}. {partner} добавляет: спорт, любопытство и улыбка украшают любое путешествие.'],
+};
 
 // Événements réellement présents dans les espaces du parc virtuel.
 const PARK_EVENTS = [
@@ -358,7 +418,12 @@ const fillTemplate = (template, values) => template
   .replace(/\{positive\}/g, values.positive)
   .replace(/\{event\}/g, values.event.name)
   .replace(/\{place\}/g, values.event.place)
-  .replace(/\{eventTime\}/g, values.eventTime);
+  .replace(/\{eventTime\}/g, values.eventTime)
+  .replace(/\{location\}/g, values.localPlace.name)
+  .replace(/\{activity\}/g, values.localPlace.activity)
+  .replace(/\{announcer\}/g, values.announcer)
+  .replace(/\{partner\}/g, values.partner)
+  .replace(/\{voiceTone\}/g, values.voiceTone);
 
 const buildAnnouncement = (type, profile, hubType = 'train') => {
   const lang = langOf(profile);
@@ -376,20 +441,26 @@ const buildAnnouncement = (type, profile, hubType = 'train') => {
   const spotlight = pick(CONTENT_SPOTLIGHTS);
   const positive = pick(POSITIVE_THEMES);
   const event = pick(PARK_EVENTS);
+  const localPlace = pick(HUB_PLACES[hubType] || HUB_PLACES.train);
+  const sameLanguagePartners = VOICE_PROFILES.filter((candidate) => candidate.id !== profile.id && candidate.lang === profile.lang);
+  const partner = pick(sameLanguagePartners.length ? sameLanguagePartners : VOICE_PROFILES.filter((candidate) => candidate.id !== profile.id));
+  const announcerName = profile.label.split(' (')[0];
+  const partnerName = partner.label.split(' (')[0];
+  const toneLabels = { warm: 'chaleureuse', proud: 'fière', soft: 'douce', energetic: 'énergique', calm: 'calme' };
   const hour = new Date().getHours();
   const eventTime = hour < event.startHour ? `à ${String(event.startHour).padStart(2, '0')}:00` : hour < event.endHour ? `ouvert maintenant jusqu’à ${String(event.endHour).padStart(2, '0')}:00` : `demain à ${String(event.startHour).padStart(2, '0')}:00`;
-  const values = { prefix, number, destination, track, secondTrack, minutes, spotlight, positive, event, eventTime };
+  const values = { prefix, number, destination, track, secondTrack, minutes, spotlight, positive, event, eventTime, localPlace, announcer: announcerName, partner: partnerName, voiceTone: toneLabels[profile.tone] || profile.tone };
   const travelSummary = fillTemplate(TRAVEL_SUMMARIES[lang] || TRAVEL_SUMMARIES['en-GB'], values);
   const eventSummary = fillTemplate(EVENT_INTROS[lang] || EVENT_INTROS['en-GB'], values);
   const eventIncluded = type === 'fun' || Math.random() < 0.34;
-  const body = fillTemplate(template.replace(/\|\|/g, ' '), values);
+  const useLocalLife = type === 'fun' && Math.random() < 0.58;
+  const selectedTemplate = useLocalLife ? pick(LOCAL_LIFE[lang] || LOCAL_LIFE['en-GB']) : template;
+  const body = fillTemplate(selectedTemplate.replace(/\|\|/g, ' '), values);
   const text = `${travelSummary} ${eventIncluded ? `${eventSummary} ` : ''}${body}`;
 
-  const handoff = template.includes('||') || (type === 'fun' && /passe la parole|confie ce message|passes the microphone/i.test(text));
-  const sameLanguagePartners = VOICE_PROFILES.filter((candidate) => candidate.id !== profile.id && candidate.lang === profile.lang);
-  const partner = pick(sameLanguagePartners.length ? sameLanguagePartners : VOICE_PROFILES.filter((candidate) => candidate.id !== profile.id));
+  const handoff = selectedTemplate.includes('||') || (type === 'fun' && /passe la parole|confie ce message|reprend le micro|passes the microphone|adds|ajoute|añade|aggiunge|voegt|acrescenta|добавляет/i.test(text));
   const segments = handoff
-    ? [travelSummary, ...(eventIncluded ? [eventSummary] : []), ...(template.includes('||') ? template.split('||').map((part) => fillTemplate(part, values)) : body.split(/(?<=\.|\?|!|:)(?:\s+)/))].map((sentence, index) => ({
+    ? [travelSummary, ...(eventIncluded ? [eventSummary] : []), ...(selectedTemplate.includes('||') ? selectedTemplate.split('||').map((part) => fillTemplate(part, values)) : body.split(/(?<=\.|\?|!|:)(?:\s+)/))].map((sentence, index) => ({
         ...(index % 2 === 0 ? profile : partner),
         text: sentence.trim(),
       })).filter((segment) => segment.text)
@@ -407,6 +478,7 @@ const buildAnnouncement = (type, profile, hubType = 'train') => {
     train: `${prefix} ${number}`,
     estimatedMinutes: minutes,
     event: eventIncluded ? event : null,
+    localPlace: useLocalLife ? localPlace : null,
     track,
     text,
     segments,
