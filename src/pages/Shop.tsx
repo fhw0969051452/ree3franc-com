@@ -18,6 +18,7 @@ import { Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
 import { videos as VIDEO_LIST } from "@/data/videos";
 import magasinBordGauche from "@/assets/magasin-bord-gauche.mp4.asset.json";
 import magasinBordDroit from "@/assets/magasin-bord-droit.mp4.asset.json";
+import magasinBordDroitHaut from "@/assets/magasin-bord-droit-haut.mp4.asset.json";
 import shopLeftVideo from "@/assets/shop-left-video.mp4.asset.json";
 import shopCenterVideo from "@/assets/shop-center-video.mp4.asset.json";
 import shopLogo from "@/assets/shop-logo-transparent.png.asset.json";
@@ -257,7 +258,7 @@ const Shop = () => {
             aria-label="Vidéo Magasin centre"
           />
           <video
-            src={magasinBordDroit.url}
+            src={magasinBordDroitHaut.url}
             autoPlay
             muted
             loop
