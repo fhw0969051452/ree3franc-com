@@ -6,7 +6,7 @@ const FOOTER_MENU_VIDEOS = [
   "/footer-menu-drive-right.mp4",
   "/footer-menu-drive-background.mp4",
 ];
-const FOOTER_BACKGROUND_VIDEO = "/footer-menu-new-background.mp4";
+const FOOTER_BACKGROUND_VIDEO = "/footer-menu-new-background-2.mp4";
 
 // Unique destinations — no duplicates between nav and content
 const allDestinations = [
@@ -71,7 +71,7 @@ export const Footer = () => {
           loop
           playsInline
           preload="metadata"
-          data-testid="footer-backdrop-image"
+          data-testid="footer-backdrop-video"
         />
         <div className="pointer-events-none absolute inset-0 z-0 bg-[rgba(255,255,255,0.12)]" />
         <div className="pointer-events-none absolute inset-0 z-0 rounded-[2rem] shadow-[inset_0_0_0_10px_rgba(255,255,255,0.14),inset_0_0_26px_rgba(34,211,238,0.22)]" />
