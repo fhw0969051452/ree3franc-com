@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Bot, Compass, Film, Home, Mail, Newspaper, Play, ShoppingBag, Trophy } from "lucide-react";
-import footerMenuVideo from "@/assets/footer-menu-video.mp4.asset.json";
 
-const footerDriveBackgroundVideo = "/footer-menu-drive-background.mp4";
-const FOOTER_BANNER_VIDEOS = [footerDriveBackgroundVideo];
-const FOOTER_MENU_VIDEOS = [footerMenuVideo.url];
+const FOOTER_MENU_VIDEOS = [
+  "/footer-menu-drive-right.mp4",
+  "/footer-menu-drive-background.mp4",
+];
 
 // Unique destinations — no duplicates between nav and content
 const allDestinations = [
@@ -27,7 +27,6 @@ const footerPanel =
 
 export const Footer = () => {
   const [footerVideoIndex, setFooterVideoIndex] = useState(0);
-  const [bannerVideoIndex, setBannerVideoIndex] = useState(0);
 
   return (
     <footer className="mt-24 px-4 pb-10 sm:px-6 lg:px-8">
@@ -37,20 +36,12 @@ export const Footer = () => {
         </span>
       </div>
       <div className={`relative mx-auto w-full max-w-6xl overflow-hidden ${footerPanel}`} data-testid="site-footer-shell">
-        <video
-          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-contain object-center opacity-100"
-          key={FOOTER_BANNER_VIDEOS[bannerVideoIndex]}
-          src={FOOTER_BANNER_VIDEOS[bannerVideoIndex]}
-          autoPlay
-          muted
-          playsInline
-          preload="auto"
-          onEnded={() =>
-            setBannerVideoIndex((current) => (current + 1) % FOOTER_BANNER_VIDEOS.length)
-          }
+        <img
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center opacity-100"
+          src="/footer-menu-drive-background.png"
+          alt=""
           aria-hidden="true"
-          data-testid="footer-backdrop-video"
-          data-bg-video
+          data-testid="footer-backdrop-image"
         />
         <div className="pointer-events-none absolute inset-0 z-0 bg-[rgba(255,255,255,0.12)]" />
         <div className="relative z-10 border-b border-[var(--theme-border-soft)] px-5 py-8 sm:px-7 lg:px-8 lg:py-10">

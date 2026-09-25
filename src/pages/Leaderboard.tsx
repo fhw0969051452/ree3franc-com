@@ -1,6 +1,5 @@
 import { Helmet } from "react-helmet-async";
 import { PageShell } from "@/components/PageShell";
-import podiumLogo from "@/assets/podium-logo-transparent.png.asset.json";
 import podiumLeftVideo from "@/assets/podium-left-video.mp4.asset.json";
 import podiumRightVideo from "@/assets/podium-right-video.mp4.asset.json";
 
@@ -14,8 +13,8 @@ export default function Podium() {
       <section className="container mx-auto px-4 lg:px-8 py-8 md:py-12 max-w-6xl">
         <div className="mx-auto flex max-w-4xl justify-center py-8 sm:py-12" data-testid="podium-transparent-logo">
           <img
-            src={podiumLogo.url}
-            alt="Emblème ree3franc argenté"
+            src="/podium-drive-image.jpg"
+            alt="Illustration du Podium ree3franc"
             className="h-auto w-full max-w-xl object-contain drop-shadow-2xl"
           />
         </div>
