@@ -8306,8 +8306,12 @@ const TrainStation = memo(() => {
                 eventSource={canvasContainerRef}
                 eventPrefix="client"
                 shadows={threeDSettings.shadows}
-                camera={{ position: isMobile ? [0, 10.2, 17.2] : [0, 11.4, 15.4], fov: isMobile ? 56 : 50, far: 420 }}
-                dpr={threeDSettings.dpr}
+                // Le brouillard ci-dessous masque tout au-delà de 250 unités : une distance
+                // de vue plus courte évite de rendre une zone déjà invisible (moins de GPU).
+                camera={{ position: isMobile ? [0, 10.2, 17.2] : [0, 11.4, 15.4], fov: isMobile ? 56 : 50, far: 260 }}
+                // dpr en plage [min, max] : le moniteur de performance ci-dessous peut
+                // réellement réduire la résolution en cas de ralentissement.
+                dpr={[Math.min(0.75, threeDSettings.dpr), threeDSettings.dpr]}
                 gl={{ 
                   antialias: threeDSettings.antialias, 
                   alpha: false,
@@ -8319,7 +8323,7 @@ const TrainStation = memo(() => {
                   precision: isMobile ? 'lowp' : 'mediump',
                 }}
                 frameloop={threeDSettings.frameloop}
-                performance={{ min: 0.6, debounce: 240 }}
+                performance={{ min: 0.5, max: 1, debounce: 200 }}
                 style={{ background: isNight ? '#0a1a2e' : '#87CEEB' }}
                 onCreated={({ gl }) => {
                   gl.setClearColor(isNight ? '#0a1a2e' : '#87CEEB');

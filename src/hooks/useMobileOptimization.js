@@ -160,10 +160,10 @@ export function useMobileOptimization() {
     }
     if (isTablet) {
       return {
-        dpr: Math.min(pixelRatio, 1.2),
+        dpr: Math.min(pixelRatio, 1.05),
         shadows: false,
         antialias: false,
-        pixelRatio: 1.2,
+        pixelRatio: 1.05,
         maxLights: 4,
         geometryDetail: 10,
         particleCount: 36,
@@ -173,10 +173,10 @@ export function useMobileOptimization() {
       };
     }
     return {
-      dpr: Math.min(pixelRatio, 1.35),
+      dpr: Math.min(pixelRatio, 1.15),
       shadows: false,
       antialias: false,
-      pixelRatio: 1.35,
+      pixelRatio: 1.15,
       maxLights: 6,
       geometryDetail: 12,
       particleCount: 48,

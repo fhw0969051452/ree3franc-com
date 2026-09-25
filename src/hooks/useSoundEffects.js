@@ -17,9 +17,9 @@ const readStoredMute = () => {
 const readStoredVolume = () => {
   try {
     const saved = Number(globalThis.localStorage?.getItem(HUB_VOLUME_KEY));
-    return Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 0.85;
+    return Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 1;
   } catch {
-    return 0.85;
+    return 1;
   }
 };
 

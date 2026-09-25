@@ -14,6 +14,9 @@ export const PremiumBorders = () => {
   const backgroundVideoRef = useRef(null);
   const location = useLocation();
   const pathname = location?.pathname;
+  // Le Hub 3D du Magasin est GPU-intensif : mettre le fond en pause sur cette
+  // route lib\u00e8re la bande passante de d\u00e9codage/rendu pour le Hub.
+  const isHubBandwidthRoute = Boolean(pathname && pathname.startsWith('/magasin'));
   const [backgroundVideoId, setBackgroundVideoIdState] = useState(() => getStoredBackgroundVideoId(pathname));
   const [sequenceIndex, setSequenceIndex] = useState(0);
   const [playing, setPlaying] = useState(() => isBackgroundVideoPlaying(pathname));
@@ -21,6 +24,7 @@ export const PremiumBorders = () => {
   const backgroundVideoSequence = getBackgroundVideoSequence(backgroundVideoId);
   const activeBackgroundVideo = backgroundVideoSequence[sequenceIndex] ?? backgroundVideoSequence[0];
   const backgroundVideoUrl = activeBackgroundVideo.url;
+  const effectivePlaying = playing && !isHubBandwidthRoute;
 
 
   useEffect(() => {
@@ -39,10 +43,11 @@ export const PremiumBorders = () => {
   useEffect(() => {
     const video = backgroundVideoRef.current;
     if (!video) return;
-    if (playing) video.play().catch(() => {});
+    if (effectivePlaying) video.play().catch(() => {});
     else video.pause();
 
     const resumeIfStuck = () => {
+      if (isHubBandwidthRoute) return;
       if (!isBackgroundVideoPlaying(pathname)) return;
       if (video.ended) return; // la vraie fin est gérée par le délai de boucle
       video.play().catch(() => {});
@@ -51,6 +56,7 @@ export const PremiumBorders = () => {
     video.addEventListener('stalled', resumeIfStuck);
     video.addEventListener('suspend', resumeIfStuck);
     const watchdog = window.setInterval(() => {
+      if (isHubBandwidthRoute) return;
       if (!isBackgroundVideoPlaying(pathname)) return;
       if (video.paused && !video.ended) video.play().catch(() => {});
     }, 3000);
@@ -60,7 +66,7 @@ export const PremiumBorders = () => {
       video.removeEventListener('suspend', resumeIfStuck);
       window.clearInterval(watchdog);
     };
-  }, [playing, backgroundVideoUrl, pathname]);
+  }, [effectivePlaying, backgroundVideoUrl, pathname, isHubBandwidthRoute]);
 
   // Attendre 20 secondes après la fin de la vidéo avant de la relancer,
   // sans laisser la dernière image figée à l'écran pendant l'attente.
@@ -99,11 +105,11 @@ export const PremiumBorders = () => {
         key={backgroundVideoUrl}
         src={backgroundVideoUrl}
         className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
-        style={{ opacity: resting ? 0 : 1 }}
-        autoPlay={playing}
+        style={{ opacity: resting || isHubBandwidthRoute ? 0 : 1 }}
+        autoPlay={effectivePlaying}
         muted
         playsInline
-        preload="auto"
+        preload={isHubBandwidthRoute ? 'none' : 'auto'}
         data-bg-video
         data-bg-resting={resting ? 'true' : 'false'}
         aria-hidden="true"

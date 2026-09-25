@@ -18,9 +18,6 @@ import { Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
 import { videos as VIDEO_LIST } from "@/data/videos";
 import magasinBordGauche from "@/assets/magasin-bord-gauche.mp4.asset.json";
 import magasinBordDroit from "@/assets/magasin-bord-droit.mp4.asset.json";
-import magasinBordDroitHaut from "@/assets/magasin-bord-droit-haut.mp4.asset.json";
-import shopLeftVideo from "@/assets/shop-left-video.mp4.asset.json";
-import shopCenterVideo from "@/assets/shop-center-video.mp4.asset.json";
 import shopLogo from "@/assets/shop-logo-transparent.png.asset.json";
 import { wishlistApi, recentApi } from "@/components/shop/WidgetDock";
 
@@ -237,40 +234,12 @@ const Shop = () => {
         <title>Magasin ree3franc</title>
         <script type="application/ld+json">{JSON.stringify(shopStructuredData)}</script>
       </Helmet>
-      <section className="relative mx-auto w-full max-w-[1600px] px-3 pt-5 sm:px-6 sm:pt-8 lg:px-10" data-testid="shop-top-media">
-        <div className="grid min-h-[280px] grid-cols-2 items-start gap-6 sm:min-h-[380px] sm:grid-cols-3 sm:gap-10 lg:min-h-[470px] lg:gap-16">
-          <video
-            src={shopLeftVideo.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="h-auto max-h-[70vh] w-full max-w-xs justify-self-start rounded-2xl border border-border bg-transparent object-contain shadow-2xl"
-            aria-label="Vidéo Magasin gauche"
-          />
-          <video
-            src={shopCenterVideo.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="h-auto max-h-[70vh] w-full max-w-xs justify-self-center rounded-2xl border border-border bg-transparent object-contain shadow-2xl"
-            aria-label="Vidéo Magasin centre"
-          />
-          <video
-            src={magasinBordDroitHaut.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="hidden h-auto max-h-[70vh] w-full max-w-xs justify-self-end rounded-2xl border border-border bg-transparent object-contain shadow-2xl sm:block"
-            aria-label="Vidéo Magasin droite"
-          />
-        </div>
+      {/* Aucune vidéo autoplay ici : libère la bande passante GPU/décodage pour le Hub ci-dessous. */}
+      <section className="relative mx-auto w-full max-w-[1600px] px-3 pt-8 pb-4 sm:px-6 sm:pt-10 lg:px-10" data-testid="shop-top-media">
         <img
           src={shopLogo.url}
           alt="Emblème ree3franc argenté"
-          className="pointer-events-none absolute left-1/2 top-8 z-10 h-auto w-[58%] max-w-2xl -translate-x-1/2 object-contain drop-shadow-2xl sm:top-12"
+          className="mx-auto h-auto w-[58%] max-w-2xl object-contain drop-shadow-2xl"
         />
       </section>
       <section className="container mx-auto px-3 sm:px-4 lg:px-8 pt-6 sm:pt-8 pb-5" data-testid="shop-train-station-hub-section">
