@@ -253,7 +253,7 @@ const Shop = () => {
       <section className="container mx-auto px-3 pb-2 pt-2 sm:px-4 sm:pb-4 sm:pt-4 lg:px-8" data-testid="shop-drive-banner">
         <div className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-2xl">
           <img
-            src="/magasin-drive-banner-bottom.jpg"
+            src="/magasin-drive-banner-bottom-2.png"
             alt="Illustration du Magasin"
             className="h-auto w-full object-contain"
           />
