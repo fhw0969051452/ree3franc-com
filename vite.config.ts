@@ -41,6 +41,7 @@ export default defineConfig(({ mode }) => ({
       workbox: {
         importScripts: ["/push-sw.js"],
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
+        globIgnores: ["**/magasin-drive-banner.png"],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         // Pas de navigateFallback precache : les navigations passent par la
         // regle runtime NetworkFirst ci-dessous, sinon un index.html en cache
