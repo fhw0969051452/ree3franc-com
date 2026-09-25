@@ -8079,7 +8079,7 @@ const TrainStation = memo(() => {
   const canvasContainerRef = useRef(null);
   const [canvasMountReady, setCanvasMountReady] = useState(false);
   const soundEffects = useSoundEffects();
-  const { playTrainHorn, playStationAnnouncement, stopAnnouncementAudio, isMuted, setIsMuted } = soundEffects;
+  const { playTrainHorn, playStationAnnouncement, stopAnnouncementAudio, isMuted } = soundEffects;
   const { isMobile, threeDSettings, shouldReduceAnimations, shouldReduceParticles, shouldDisableHeavyEffects, preferFastDesktop } = useMobileOptimization();
 
   // Vérifier le support WebGL au montage
@@ -8092,10 +8092,6 @@ const TrainStation = memo(() => {
       setWebglSupported(false);
     }
   }, []);
-
-  useEffect(() => {
-    setIsMuted?.(true);
-  }, [setIsMuted]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(

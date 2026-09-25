@@ -2,11 +2,9 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Bot, Compass, Film, Home, Mail, Newspaper, Play, ShoppingBag, Trophy } from "lucide-react";
 import footerMenuVideo from "@/assets/footer-menu-video.mp4.asset.json";
-import footerMenuVideo2 from "@/assets/footer-menu-video-2.mp4.asset.json";
 
-// Bottom banner backdrop: new video first, then the original banner video
-// after — each plays to its true end, then the sequence restarts.
-const FOOTER_BANNER_VIDEOS = [footerMenuVideo2.url, footerMenuVideo.url];
+const footerDriveBackgroundVideo = "/footer-menu-drive-background.mp4";
+const FOOTER_BANNER_VIDEOS = [footerDriveBackgroundVideo];
 const FOOTER_MENU_VIDEOS = [footerMenuVideo.url];
 
 // Unique destinations — no duplicates between nav and content

@@ -273,6 +273,13 @@ const Shop = () => {
           className="pointer-events-none absolute left-1/2 top-8 z-10 h-auto w-[58%] max-w-2xl -translate-x-1/2 object-contain drop-shadow-2xl sm:top-12"
         />
       </section>
+      <section className="container mx-auto px-3 pb-2 pt-2 sm:px-4 sm:pb-4 sm:pt-4 lg:px-8" data-testid="shop-drive-banner">
+        <img
+          src="/magasin-drive-banner.png"
+          alt="Illustration du Magasin"
+          className="mx-auto h-auto w-full max-w-5xl object-contain"
+        />
+      </section>
       <section className="container mx-auto px-3 sm:px-4 lg:px-8 pt-6 sm:pt-8 pb-5" data-testid="shop-train-station-hub-section">
         <HubEmbedFrame
           src="/hub/train-station"

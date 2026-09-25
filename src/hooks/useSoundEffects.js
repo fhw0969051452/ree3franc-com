@@ -2,7 +2,7 @@
 import { useCallback, useRef, useState, useEffect } from 'react';
 import { getHubAnnouncementSequence, getRandomHubAnnouncement, getRandomTrainAnnouncement } from '../data/trainAnnouncements';
 
-const HUB_MUTE_KEY = 'ree3franc-hub-audio-muted';
+const HUB_MUTE_KEY = 'ree3franc-hub-audio-muted-v2';
 const HUB_VOLUME_KEY = 'ree3franc-hub-audio-volume';
 
 const readStoredMute = () => {

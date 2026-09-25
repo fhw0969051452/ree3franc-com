@@ -52,11 +52,11 @@ describe("E2E — footer navigation", () => {
     unmount();
   });
 
-  it("plays the new banner video first, then the original one after", () => {
+  it("uses the uploaded video as the footer backdrop", () => {
     render(<AppUnderTest path="/" />);
-    expect(screen.getByTestId("footer-backdrop-video").getAttribute("src")).toContain("footer-menu-video-2.mp4");
+    expect(screen.getByTestId("footer-backdrop-video").getAttribute("src")).toContain("footer-menu-drive-background.mp4");
     expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-menu-video.mp4");
     fireEvent.ended(screen.getByTestId("footer-backdrop-video"));
-    expect(screen.getByTestId("footer-backdrop-video").getAttribute("src")).toContain("footer-menu-video.mp4");
+    expect(screen.getByTestId("footer-backdrop-video").getAttribute("src")).toContain("footer-menu-drive-background.mp4");
   });
 });

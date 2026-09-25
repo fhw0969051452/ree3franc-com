@@ -267,7 +267,7 @@ const HubAudioControls = ({
                 {hubType === 'train' && (
                   <div className="mt-2 text-center">
                     <span className="text-emerald-400/60 text-[10px]">
-                      {isAnnouncing ? 'Annonce en cours...' : 'Train Hub muet par défaut'}
+                      {isAnnouncing ? 'Annonce en cours...' : 'Son actif au démarrage'}
                     </span>
                   </div>
                 )}
