@@ -316,7 +316,7 @@ export const Navbar = () => {
         <RevealIcon className="h-5 w-5" />
       </button>
 
-      <header
+      <header data-nosnippet
         className={cn("site-navbar fixed z-50 px-2 pt-2 sm:px-3 lg:px-4", !navVisible && "site-navbar--idle-hidden")}
         data-nav-position={navPosition}
         data-nav-visible={navVisible ? "true" : "false"}
