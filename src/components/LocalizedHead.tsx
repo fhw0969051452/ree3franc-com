@@ -96,12 +96,12 @@ export function LocalizedHead() {
   const canonical = `${PRIMARY_SITE}${canonicalPath}${deepSeoQuery}`;
   const alternateCanonicals = ALTERNATE_SITES.map((site) => `${site}${canonicalPath}${deepSeoQuery}`);
   const serviceLinks = [
-    { name: "Accueil ree3franc", description: "Accueil ree3franc.", url: `${PRIMARY_SITE}/` },
-    { name: "Monde ree3franc", description: "Monde ree3franc.", url: `${PRIMARY_SITE}/monde` },
-    { name: "Magasin ree3franc", description: "Magasin ree3franc.", url: `${PRIMARY_SITE}/magasin` },
-    { name: "Cinéma ree3franc", description: "ree3franc : films, séries et animés.", url: `${PRIMARY_SITE}/cinema` },
-    { name: "Actus nouveautés", description: "Toute l'actualité et les nouveautés ree3franc.", url: `${PRIMARY_SITE}/actus` },
-    { name: "Podium ree3franc", description: "Podium ree3franc.", url: `${PRIMARY_SITE}/podium` },
+    { name: "Accueil ree3franc", description: "Toute la culture anime et manga sur ree3franc : cinéma, prochaines sorties, sélections, Game Station, jeux et avantages à venir.", url: `${PRIMARY_SITE}/` },
+    { name: "Monde ree3franc", description: "Explorez le Monde ree3franc : univers anime, manga et pop culture japonaise, découvertes et rubriques à parcourir.", url: `${PRIMARY_SITE}/monde` },
+    { name: "Magasin ree3franc", description: "Magasin ree3franc : posters, figurines, vêtements et objets collectors anime et manga, avec le Hub 3D à explorer.", url: `${PRIMARY_SITE}/magasin` },
+    { name: "Cinéma ree3franc", description: "Cinéma ree3franc : bandes-annonces de films, séries et animés de toutes les plateformes, en plusieurs langues.", url: `${PRIMARY_SITE}/cinema` },
+    { name: "Actus nouveautés", description: "Actus ree3franc : toute l'actualité anime, manga, cinéma et gaming, nouveautés et articles mis à jour chaque jour.", url: `${PRIMARY_SITE}/actus` },
+    { name: "Podium ree3franc", description: "Podium ree3franc : classement de la communauté, vidéos à la une et meilleurs moments anime, manga et gaming.", url: `${PRIMARY_SITE}/podium` },
     { name: "Support client ree3franc", description: "Support client et assistance technique pour la communauté ree3franc.", url: `${PRIMARY_SITE}/nous-ecrire` },
     { name: "Informations légales ree3franc", description: "Informations légales et politique de confidentialité dédiées à ree3franc.", url: `${PRIMARY_SITE}/legals` },
   ];

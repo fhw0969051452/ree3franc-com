@@ -43,16 +43,16 @@ type Meta = { title: string; description: string };
 
 // Route-level snippets used by search engines for each service page.
 const ROUTE_DESCRIPTIONS: Record<RouteKey, string> = {
-  "/": "Accueil ree3franc.",
+  "/": "Toute la culture anime et manga sur ree3franc : cinéma, prochaines sorties, sélections, Game Station, jeux et avantages à venir.",
   "/moments": "Retrouvez les Moments Anime de ree3franc : sélections, scènes marquantes, nouveautés et découvertes autour de vos univers préférés.",
-  "/monde": "Monde ree3franc.",
-  "/magasin": "Magasin ree3franc.",
+  "/monde": "Explorez le Monde ree3franc : univers anime, manga et pop culture japonaise, découvertes et rubriques à parcourir.",
+  "/magasin": "Magasin ree3franc : posters, figurines, vêtements et objets collectors anime et manga, avec le Hub 3D à explorer.",
   "/selection": "Parcourez la Sélection ree3franc : fiches, bandes-annonces et recherche de séries et films anime à découvrir.",
   "/prochainement": "Suivez les prochaines sorties anime sur ree3franc avec le calendrier et les comptes à rebours des épisodes et saisons.",
-  "/cinema": "ree3franc : films, séries et animés.",
-  "/actus": "Toute l'actualité et les nouveautés ree3franc.",
+  "/cinema": "Cinéma ree3franc : bandes-annonces de films, séries et animés de toutes les plateformes, en plusieurs langues.",
+  "/actus": "Actus ree3franc : toute l'actualité anime, manga, cinéma et gaming, nouveautés et articles mis à jour chaque jour.",
   "/studio-ia": "Prépare ta Game Station avec le Studio IA ree3franc et explore les jeux, créations et avantages à venir.",
-  "/podium": "Podium ree3franc.",
+  "/podium": "Podium ree3franc : classement de la communauté, vidéos à la une et meilleurs moments anime, manga et gaming.",
   "/profil": "Espace client ree3franc : profil, préférences, favoris et paramètres de compte utilisateur.",
   "/login": "Connexion ree3franc : accès sécurisé à votre compte, à vos favoris et à vos services personnalisés.",
   "/nous-ecrire": "Support client et assistance technique pour la communauté ree3franc.",
