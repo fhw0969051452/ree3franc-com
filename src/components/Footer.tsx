@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { Bot, Compass, Film, Home, Mail, Newspaper, Play, ShoppingBag, Trophy } from "lucide-react";
 
@@ -6,6 +6,7 @@ const FOOTER_MENU_VIDEOS = [
   "/footer-menu-drive-right.mp4",
   "/footer-menu-drive-background.mp4",
 ];
+const FOOTER_BACKGROUND_VIDEO = "/footer-menu-new-background.mp4";
 
 // Unique destinations — no duplicates between nav and content
 const allDestinations = [
@@ -27,6 +28,31 @@ const footerPanel =
 
 export const Footer = () => {
   const [footerVideoIndex, setFooterVideoIndex] = useState(0);
+  const [floatingVideoPosition, setFloatingVideoPosition] = useState<{ left: number; top: number } | null>(null);
+  const [isDraggingVideo, setIsDraggingVideo] = useState(false);
+
+  const handleVideoPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setFloatingVideoPosition({ left: rect.left, top: rect.top });
+    setIsDraggingVideo(true);
+  };
+
+  const handleVideoPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingVideo) return;
+    setFloatingVideoPosition((current) => ({
+      left: (current?.left ?? event.clientX) + event.movementX,
+      top: (current?.top ?? event.clientY) + event.movementY,
+    }));
+  };
+
+  const handleVideoPointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    setIsDraggingVideo(false);
+  };
 
   return (
     <footer className="mt-24 px-4 pb-10 sm:px-6 lg:px-8">
@@ -36,11 +62,15 @@ export const Footer = () => {
         </span>
       </div>
       <div className={`relative mx-auto w-full max-w-6xl overflow-hidden ${footerPanel}`} data-testid="site-footer-shell">
-        <img
+        <video
           className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center opacity-100"
-          src="/footer-menu-drive-background.png"
-          alt=""
+          src={FOOTER_BACKGROUND_VIDEO}
           aria-hidden="true"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
           data-testid="footer-backdrop-image"
         />
         <div className="pointer-events-none absolute inset-0 z-0 bg-[rgba(255,255,255,0.12)]" />
@@ -67,7 +97,15 @@ export const Footer = () => {
 
           <div className="mt-7 flex justify-end pr-1 sm:pr-4" data-testid="footer-video-cluster">
             <div className="w-full max-w-[500px]">
-              <div className="glass3d-panel ml-auto aspect-video w-[64%] overflow-hidden rounded-xl border border-white/30 bg-white/10 shadow-xl">
+              <div
+                className={`glass3d-panel aspect-video w-[64%] overflow-hidden rounded-xl border border-white/30 bg-white/10 shadow-xl ${floatingVideoPosition ? "fixed z-[100]" : "ml-auto"} ${isDraggingVideo ? "cursor-grabbing" : "cursor-grab"}`}
+                style={floatingVideoPosition ? { left: floatingVideoPosition.left, top: floatingVideoPosition.top, touchAction: "none" } : { touchAction: "none" }}
+                onPointerDown={handleVideoPointerDown}
+                onPointerMove={handleVideoPointerMove}
+                onPointerUp={handleVideoPointerUp}
+                title="Faire glisser la vidéo"
+                data-testid="footer-draggable-video"
+              >
                 <video
                   className="h-full w-full bg-transparent object-contain object-center"
                   key={FOOTER_MENU_VIDEOS[footerVideoIndex]}
