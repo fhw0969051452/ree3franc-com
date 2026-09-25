@@ -5,8 +5,8 @@ type HubMode = "free" | "ferry";
 
 const HubModeSwitch = ({ mode, onChange }: { mode: HubMode; onChange: (m: HubMode) => void }) => (
   <div
-    className="fixed top-3 left-1/2 -translate-x-1/2 z-[60] flex gap-2 px-2 py-2 rounded-full"
-    style={{ background: "rgba(10,16,24,0.55)", border: "1px solid rgba(232,196,162,0.3)", backdropFilter: "blur(10px)" }}
+    className="fixed bottom-3 left-1/2 -translate-x-1/2 z-[60] flex gap-1.5 px-1.5 py-1.5 rounded-xl"
+    style={{ background: "rgba(10,16,24,0.82)", border: "1px solid rgba(96,165,250,0.45)", backdropFilter: "blur(10px)" }}
     data-testid="hub-mode-switch"
   >
     {([
@@ -19,12 +19,12 @@ const HubModeSwitch = ({ mode, onChange }: { mode: HubMode; onChange: (m: HubMod
         onClick={() => onChange(option.id)}
         data-testid={`hub-mode-${option.id}`}
         aria-pressed={mode === option.id}
-        className="neon-rgb-text-mini px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.18em] transition-all"
+        className="px-2.5 py-1 rounded-lg text-[9px] uppercase tracking-[0.12em] transition-colors"
         style={{
           fontFamily: "Orbitron, sans-serif",
-          border: `1px solid ${mode === option.id ? "var(--nav-theme-accent, #00ff9d)" : "rgba(232,196,162,0.25)"}`,
-          background: "transparent",
-          opacity: mode === option.id ? 1 : 0.7,
+          color: mode === option.id ? "#fbbf24" : "rgba(226,232,240,0.7)",
+          border: `1px solid ${mode === option.id ? "rgba(251,191,36,0.75)" : "rgba(148,163,184,0.28)"}`,
+          background: mode === option.id ? "rgba(251,191,36,0.12)" : "transparent",
         }}
       >
         {option.label}
@@ -45,7 +45,7 @@ export default function HubTrainStationStandalone() {
     let cancelled = false;
     const applyView = (attempt = 0) => {
       if (cancelled) return;
-      const goCity = (window as unknown as Record<string, undefined | (() => void)>).setFerryTrainCityView;
+      const goCity = (window as unknown as Record<string, undefined | (() => void)>).startFerryAutoTour;
       const goSea = (window as unknown as Record<string, undefined | (() => void)>).setFerrySeaView;
       const target = mode === "ferry" ? goSea : goCity;
       if (typeof target === "function") {

@@ -18,7 +18,6 @@ import { Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
 import { videos as VIDEO_LIST } from "@/data/videos";
 import magasinBordGauche from "@/assets/magasin-bord-gauche.mp4.asset.json";
 import magasinBordDroit from "@/assets/magasin-bord-droit.mp4.asset.json";
-import shopLogo from "@/assets/shop-logo-transparent.png.asset.json";
 import { wishlistApi, recentApi } from "@/components/shop/WidgetDock";
 
 import { useGamification } from "@/contexts/GamificationContext";
@@ -234,14 +233,6 @@ const Shop = () => {
         <title>Magasin ree3franc</title>
         <script type="application/ld+json">{JSON.stringify(shopStructuredData)}</script>
       </Helmet>
-      {/* Aucune vidéo autoplay ici : libère la bande passante GPU/décodage pour le Hub ci-dessous. */}
-      <section className="relative mx-auto w-full max-w-[1600px] px-3 pt-8 pb-4 sm:px-6 sm:pt-10 lg:px-10" data-testid="shop-top-media">
-        <img
-          src={shopLogo.url}
-          alt="Emblème ree3franc argenté"
-          className="mx-auto h-auto w-[58%] max-w-2xl object-contain drop-shadow-2xl"
-        />
-      </section>
       <section className="container mx-auto px-3 sm:px-4 lg:px-8 pt-6 sm:pt-8 pb-5" data-testid="shop-train-station-hub-section">
         <HubEmbedFrame
           src="/hub/train-station"

@@ -7318,11 +7318,13 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const introProgressRef = useRef(0);
   const introPhaseStartRef = useRef(null);
 
-  const initialView = useMemo(() => ({ position: [isMobile ? -112 : -124, isMobile ? 31 : 38, isMobile ? -28 : -16], target: [-18, isMobile ? 7.6 : 8.8, isMobile ? -168 : -170], fov: isMobile ? 80 : 74 }), [isMobile]);
-  const defaultView = useMemo(() => ({ position: [isMobile ? -112 : -124, isMobile ? 31 : 38, isMobile ? -28 : -16], target: [-18, isMobile ? 7.6 : 8.8, isMobile ? -168 : -170], fov: isMobile ? 80 : 74 }), [isMobile]);
+  // Vue par défaut : plus haute et plus proche du centre-ville pour un plan
+  // d'ensemble qui laisse place à la tournée cinématique automatique ci-dessous.
+  const initialView = useMemo(() => ({ position: [isMobile ? -74 : -80, isMobile ? 44 : 54, isMobile ? -78 : -92], target: [-18, isMobile ? 7.6 : 8.8, isMobile ? -168 : -170], fov: isMobile ? 80 : 74 }), [isMobile]);
+  const defaultView = useMemo(() => ({ position: [isMobile ? -74 : -80, isMobile ? 44 : 54, isMobile ? -78 : -92], target: [-18, isMobile ? 7.6 : 8.8, isMobile ? -168 : -170], fov: isMobile ? 80 : 74 }), [isMobile]);
   const seaView = useMemo(() => ({ position: [isMobile ? -0.5 : -1.8, isMobile ? 8.7 : 7.2, isMobile ? 28 : 26], target: [-16, 1.8, 6], fov: isMobile ? 82 : 76 }), [isMobile]);
   const birdView = useMemo(() => ({ position: [isMobile ? 78 : 76, isMobile ? 13.2 : 11.2, isMobile ? 57 : 52], target: [52, 2.2, 31], fov: isMobile ? 94 : 86 }), [isMobile]);
-  const trainCityView = useMemo(() => ({ position: [isMobile ? -112 : -124, isMobile ? 31 : 38, isMobile ? -28 : -16], target: [isMobile ? -18 : -18, isMobile ? 7.6 : 8.8, isMobile ? -168 : -170], fov: isMobile ? 80 : 74 }), [isMobile]);
+  const trainCityView = useMemo(() => ({ position: [isMobile ? -74 : -80, isMobile ? 44 : 54, isMobile ? -78 : -92], target: [isMobile ? -18 : -18, isMobile ? 7.6 : 8.8, isMobile ? -168 : -170], fov: isMobile ? 80 : 74 }), [isMobile]);
   const streetView = useMemo(() => ({ position: [isMobile ? 9.5 : 8.4, isMobile ? 2.8 : 2.2, isMobile ? 14 : 12.5], target: [7.8, 1.2, -0.6], fov: isMobile ? 70 : 64 }), [isMobile]);
   const panoramaView = useMemo(() => ({ position: [isMobile ? 24 : 22, isMobile ? 21 : 18.5, isMobile ? 56 : 51], target: [20, 2, 18], fov: isMobile ? 106 : 98 }), [isMobile]);
   const placeViews = useMemo(() => ({
@@ -7342,6 +7344,18 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
     introProgressRef.current = 0;
     setIntroRotationActive(false);
   }, []);
+  // Démarre (ou relance) la tournée cinématique automatique depuis la position actuelle.
+  const startIntroRotation = React.useCallback(() => {
+    if (!cameraRef.current || !controlsRef.current) return;
+    introPhaseRef.current = 'approach';
+    introProgressRef.current = 0;
+    introPhaseStartRef.current = {
+      position: [cameraRef.current.position.x, cameraRef.current.position.y, cameraRef.current.position.z],
+      target: [controlsRef.current.target.x, controlsRef.current.target.y, controlsRef.current.target.z],
+      fov: cameraRef.current.fov,
+    };
+    setIntroRotationActive(true);
+  }, []);
   const enableOrbitMode = React.useCallback(() => {
     vehicleCameraModeRef.current = 'orbit';
     if (controlsRef.current) controlsRef.current.enabled = true;
@@ -7359,7 +7373,11 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
     window.setTrainFollowView = () => startVehicleCamera('train-follow');
     window.setCarOnboardView = () => startVehicleCamera('car-first');
     window.setCarFollowView = () => startVehicleCamera('car-follow');
-    window.setFerryFreeView = () => window.resetFerryCamera?.();
+    // "Navigation libre" = tournée cinématique automatique (île, porte-avions,
+    // ville piétonne et survols) : rotations douces, s'arrête dès que l'utilisateur
+    // interagit (voir stopIntroRotation dans UnifiedFreeNavigation / ClickToFly).
+    window.setFerryFreeView = () => startIntroRotation();
+    window.startFerryAutoTour = () => startIntroRotation();
     return () => {
       delete window.setBoatOnboardView;
       delete window.setBoatFollowView;
@@ -7368,8 +7386,9 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
       delete window.setCarOnboardView;
       delete window.setCarFollowView;
       delete window.setFerryFreeView;
+      delete window.startFerryAutoTour;
     };
-  }, [stopIntroRotation]);
+  }, [stopIntroRotation, startIntroRotation]);
 
   // Centres d'orbite pour chaque élément
   const jetSkiAreaCenter = useMemo(() => [-70, 2, -28], []);
@@ -7908,8 +7927,8 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
       const cam = cameraRef.current;
       const ctrl = controlsRef.current;
       const isOverNewWorld = ctrl.target.z < 12 && ctrl.target.z > -230 && Math.abs(ctrl.target.x) < 210;
-      const minTargetY = isOverNewWorld ? 0.85 : -1.2;
-      const minCamY = isOverNewWorld ? 1.75 : 0.35;
+      const minTargetY = isOverNewWorld ? 1.1 : -1.0;
+      const minCamY = isOverNewWorld ? 2.2 : 0.55;
       if (ctrl.target.y < minTargetY) ctrl.target.y = minTargetY;
       if (cam.position.y < minCamY) cam.position.y = minCamY;
       ctrl.update();
