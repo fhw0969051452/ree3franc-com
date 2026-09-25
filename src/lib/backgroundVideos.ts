@@ -7,6 +7,8 @@ import video3 from "@/assets/9cb5063160_1.mp4.asset.json";
 import video4 from "@/assets/9cb5061260_1.mp4.asset.json";
 import video5 from "@/assets/9cb5206160_1.mp4.asset.json";
 
+const contactBackgroundVideo = "/nous-ecrire-background.mp4";
+
 export type BackgroundVideoOption = {
   id: string;
   label: string;
@@ -14,6 +16,7 @@ export type BackgroundVideoOption = {
 };
 
 export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
+  { id: "bg-contact", label: "Fond Nous écrire", url: contactBackgroundVideo },
   { id: "bg-latest", label: "Fond 1", url: latestVideo.url },
   { id: "bg-new-default", label: "Fond 2", url: newDefaultVideo.url },
   { id: "bg-1", label: "Fond 3", url: video1.url },
@@ -25,9 +28,9 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
 ];
 
 export const DEFAULT_BACKGROUND_VIDEO_ID = BACKGROUND_VIDEOS[0].id;
-export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = ["bg-latest", "bg-new-default", "bg-1"];
+export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = ["bg-contact", "bg-latest", "bg-new-default", "bg-1"];
 export const BACKGROUND_VIDEO_STORAGE_KEY = "ree3franc:background-video";
-const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "ree3franc:background-video-default:v4";
+const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "ree3franc:background-video-default:v5";
 export const BACKGROUND_VIDEO_PAGES_KEY = "ree3franc:background-video-pages";
 export const BACKGROUND_VIDEO_PLAYBACK_KEY = "ree3franc:background-video-playback";
 export const BACKGROUND_VIDEO_EVENT = "ree3franc:background-video-change";
@@ -69,7 +72,7 @@ export const getGlobalBackgroundVideoId = (): string => {
     const migrated = localStorage.getItem(BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY) === "done";
     if (!migrated) {
       localStorage.setItem(BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY, "done");
-      if (!stored || stored === "bg-1" || stored === "bg-new-default") {
+      if (!stored || stored === "bg-1" || stored === "bg-new-default" || stored === "bg-latest") {
         localStorage.setItem(BACKGROUND_VIDEO_STORAGE_KEY, DEFAULT_BACKGROUND_VIDEO_ID);
         return DEFAULT_BACKGROUND_VIDEO_ID;
       }
