@@ -14,7 +14,7 @@ export default function Podium() {
         <div className="mx-auto flex max-w-4xl justify-center py-8 sm:py-12" data-testid="podium-transparent-logo">
           <div className="relative w-full max-w-xl overflow-hidden rounded-2xl">
             <img
-              src="/podium-drive-image-transparent.png"
+              src="/podium-drive-image-top.png"
               alt="Illustration du Podium ree3franc"
               className="h-auto w-full object-contain drop-shadow-2xl"
             />
