@@ -16,11 +16,11 @@ const Contact = () => {
   return (
     <PageShell>
       <section className="container mx-auto px-4 lg:px-8 py-16">
-        <div className="mx-auto mb-10 max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-white/[0.05] shadow-[0_24px_80px_-28px_rgba(0,0,0,0.75)]" data-testid="contact-hero-image">
+        <div className="mx-auto mb-10 aspect-video max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-transparent shadow-[0_24px_80px_-28px_rgba(0,0,0,0.75)]" data-testid="contact-hero-image">
           <img
-            src="/nous-ecrire-pixverse.jpg"
+            src="/nous-ecrire-pixverse-transparent.png"
             alt="Illustration de la page Nous écrire"
-            className="block h-auto max-h-[420px] w-full object-cover"
+            className="block h-full w-full object-contain"
           />
         </div>
         <div className="relative mx-auto max-w-5xl pt-24 lg:pt-28" data-testid="contact-page-shell">
