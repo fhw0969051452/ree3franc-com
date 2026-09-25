@@ -2601,10 +2601,25 @@ async def list_submissions(limit: int = Query(50, ge=1, le=200)):
 
 app.include_router(api_router)
 
+configured_cors_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.environ.get("CORS_ORIGINS", "").split(",")
+    if origin.strip() and origin.strip() != "*"
+]
+if not configured_cors_origins:
+    configured_cors_origins = [
+        "https://ree3franc.com",
+        "https://www.ree3franc.com",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:8080",
+        "http://127.0.0.1:8080",
+    ]
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=os.environ.get("CORS_ORIGINS", "*").split(","),
+    allow_origins=configured_cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
