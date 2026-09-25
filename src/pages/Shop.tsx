@@ -282,11 +282,14 @@ const Shop = () => {
         />
       </section>
       <section className="container mx-auto px-3 pb-2 pt-2 sm:px-4 sm:pb-4 sm:pt-4 lg:px-8" data-testid="shop-drive-banner">
-        <img
-          src="/magasin-drive-banner.png"
-          alt="Illustration du Magasin"
-          className="mx-auto h-auto w-full max-w-5xl object-contain"
-        />
+        <div className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-2xl">
+          <img
+            src="/magasin-drive-banner.png"
+            alt="Illustration du Magasin"
+            className="h-auto w-full object-contain"
+          />
+          <div className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_0_10px_rgba(255,255,255,0.14),inset_0_0_26px_rgba(34,211,238,0.22)]" />
+        </div>
       </section>
 
       {/* HERO BANNER auto-slide (image + vidéo) */}

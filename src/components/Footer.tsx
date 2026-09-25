@@ -44,6 +44,7 @@ export const Footer = () => {
           data-testid="footer-backdrop-image"
         />
         <div className="pointer-events-none absolute inset-0 z-0 bg-[rgba(255,255,255,0.12)]" />
+        <div className="pointer-events-none absolute inset-0 z-0 rounded-[2rem] shadow-[inset_0_0_0_10px_rgba(255,255,255,0.14),inset_0_0_26px_rgba(34,211,238,0.22)]" />
         <div className="relative z-10 border-b border-[var(--theme-border-soft)] px-5 py-8 sm:px-7 lg:px-8 lg:py-10">
           {/* Premium unified navigation hub — no duplicates */}
           <div className="flex flex-col gap-3">
