@@ -2,8 +2,12 @@
 // serves in the SERP snippet for each supported UI language. Selection is
 // driven by `?hl=<code>` (explicit) or `navigator.language` (implicit).
 
-export const SUPPORTED_LOCALES = ["fr", "en", "es", "de", "it", "pt", "ja", "zh"] as const;
-export type Locale = (typeof SUPPORTED_LOCALES)[number];
+import { EXTRA_LOCALES, EXTRA_SEO, type ExtraLocale } from "./seoI18nExtra";
+
+export const BASE_LOCALES = ["fr", "en", "es", "de", "it", "pt", "ja", "zh"] as const;
+type BaseLocale = (typeof BASE_LOCALES)[number];
+export const SUPPORTED_LOCALES = [...BASE_LOCALES, ...EXTRA_LOCALES] as const;
+export type Locale = BaseLocale | ExtraLocale;
 export const DEFAULT_LOCALE: Locale = "fr";
 
 export type RouteKey =
@@ -42,18 +46,18 @@ export const ROUTES: RouteKey[] = [
 type Meta = { title: string; description: string };
 
 // Route-level snippets used by search engines for each service page.
-const ROUTE_DESCRIPTIONS: Record<Locale, Record<RouteKey, string>> = {
+const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<RouteKey, string>> = {
   fr: {
-    "/": "Accueil ree3franc.",
+    "/": "Toute la culture anime et manga sur ree3franc : cinéma, prochaines sorties, sélections, prépare ta Game Station et explore les jeux et les avantages à venir.",
     "/moments": "Retrouvez les Moments Anime de ree3franc : sélections, scènes marquantes, nouveautés et découvertes autour de vos univers préférés.",
-    "/monde": "Monde ree3franc.",
-    "/magasin": "Magasin ree3franc.",
+    "/monde": "Explorez le Monde ree3franc : vidéos anime, formats courts, catalogue et boutique réunis dans un seul univers.",
+    "/magasin": "Magasin ree3franc : affiches anime, objets de collection et vêtements pour les fans d'anime et de manga.",
     "/selection": "Parcourez la Sélection ree3franc : fiches, bandes-annonces et recherche de séries et films anime à découvrir.",
     "/prochainement": "Suivez les prochaines sorties anime sur ree3franc avec le calendrier et les comptes à rebours des épisodes et saisons.",
-    "/cinema": "ree3franc : films, séries et animés.",
+    "/cinema": "Cinéma ree3franc : films, séries et animés avec bandes-annonces, langues, sous-titres et recherche par plateforme.",
     "/actus": "Toute l'actualité et les nouveautés ree3franc.",
     "/studio-ia": "Prépare ta Game Station avec le Studio IA ree3franc et explore les jeux, créations et avantages à venir.",
-    "/podium": "Podium ree3franc.",
+    "/podium": "Podium ree3franc : le classement de la communauté, les meilleurs scores et les membres les plus actifs.",
     "/profil": "Espace client ree3franc : profil, préférences, favoris et paramètres de compte utilisateur.",
     "/login": "Connexion ree3franc : accès sécurisé à votre compte, à vos favoris et à vos services personnalisés.",
     "/nous-ecrire": "Support client et assistance technique pour la communauté ree3franc.",
@@ -175,7 +179,7 @@ const ROUTE_DESCRIPTIONS: Record<Locale, Record<RouteKey, string>> = {
 
 // Titles use " : " as separator (never em-dash). Homepage title matches the
 // exact wording requested by the brand.
-const TITLES: Record<Locale, Record<RouteKey, string>> = {
+const TITLES: Record<BaseLocale, Record<RouteKey, string>> = {
   fr: {
     "/": "Accueil ree3franc",
     "/moments": "Moments Anime : sélections et nouveautés | ree3franc",
@@ -308,24 +312,22 @@ const TITLES: Record<Locale, Record<RouteKey, string>> = {
 
 function buildLocale(locale: Locale): Record<RouteKey, Meta> {
   const out = {} as Record<RouteKey, Meta>;
-  for (const r of ROUTES) out[r] = { title: TITLES[locale][r], description: ROUTE_DESCRIPTIONS[locale][r] };
+  for (const r of ROUTES) {
+    if ((BASE_LOCALES as readonly string[]).includes(locale)) {
+      out[r] = { title: TITLES[locale as BaseLocale][r], description: ROUTE_DESCRIPTIONS[locale as BaseLocale][r] };
+    } else {
+      const [title, description] = EXTRA_SEO[locale as ExtraLocale][r];
+      out[r] = { title, description };
+    }
+  }
   return out;
 }
 
-export const SEO_I18N: Record<Locale, Record<RouteKey, Meta>> = {
-  fr: buildLocale("fr"),
-  en: buildLocale("en"),
-  es: buildLocale("es"),
-  de: buildLocale("de"),
-  it: buildLocale("it"),
-  pt: buildLocale("pt"),
-  ja: buildLocale("ja"),
-  zh: buildLocale("zh"),
-};
+export const SEO_I18N = Object.fromEntries(
+  SUPPORTED_LOCALES.map((l) => [l, buildLocale(l)]),
+) as Record<Locale, Record<RouteKey, Meta>>;
 
-export const HREFLANG_MAP: Record<Locale, string> = {
-  fr: "fr", en: "en", es: "es", de: "de", it: "it", pt: "pt", ja: "ja", zh: "zh",
-};
+export const HREFLANG_MAP = Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l, l])) as Record<Locale, string>;
 
 export function detectLocale(search: string, navLang: string | undefined): Locale {
   const params = new URLSearchParams(search);
