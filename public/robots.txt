@@ -4,6 +4,7 @@ Allow: /
 # Block duplicate query-param variants (non-canonical)
 Disallow: /*?service=
 Disallow: /*?category=
+Disallow: /*?product=
 
 # Block non-content pages from index
 Disallow: /login
@@ -51,4 +52,5 @@ Sitemap: https://ree3franc.com/sitemap-index.xml
 Sitemap: https://ree3franc.com/sitemap-i18n.xml
 Sitemap: https://ree3franc.com/sitemap-actualites.xml
 Sitemap: https://ree3franc.com/sitemap-images.xml
+Sitemap: https://ree3franc.com/sitemap-videos.xml
 Sitemap: https://ree3franc.com/news-sitemap.xml

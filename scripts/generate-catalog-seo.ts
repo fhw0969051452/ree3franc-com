@@ -109,16 +109,24 @@ async function main() {
 
   console.log(`[catalog-seo] wrote ${slim.length} items to ${OUT_JSON}`);
 
-  if (!existsSync(resolve("public/sitemap-index.xml"))) {
-    const idx = [
-      `<?xml version="1.0" encoding="UTF-8"?>`,
-      `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-      `  <sitemap><loc>${BASE_URL}/sitemap.xml</loc></sitemap>`,
-      `  <sitemap><loc>${BASE_URL}/sitemap-i18n.xml</loc></sitemap>`,
-      `</sitemapindex>`,
-    ].join("\n");
-    writeFileSync(resolve("public/sitemap-index.xml"), idx);
-  }
+  // Regenerated on every run so it never drifts from the sitemaps we actually
+  // serve (a stale hand-written index previously kept referencing an orphaned
+  // sitemap-shop.xml full of non-canonical ?product= URLs, feeding Google
+  // hundreds of low-value duplicate pages flagged as "not indexed").
+  const idx = [
+    `<?xml version="1.0" encoding="UTF-8"?>`,
+    `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+    `  <sitemap><loc>${BASE_URL}/sitemap.xml</loc></sitemap>`,
+    `  <sitemap><loc>${BASE_URL}/sitemap-i18n.xml</loc></sitemap>`,
+    `  <sitemap><loc>${BASE_URL}/sitemap-pages.xml</loc></sitemap>`,
+    `  <sitemap><loc>${BASE_URL}/sitemap-locales.xml</loc></sitemap>`,
+    `  <sitemap><loc>${BASE_URL}/sitemap-images.xml</loc></sitemap>`,
+    `  <sitemap><loc>${BASE_URL}/sitemap-videos.xml</loc></sitemap>`,
+    `  <sitemap><loc>${BASE_URL}/sitemap-actualites.xml</loc></sitemap>`,
+    `  <sitemap><loc>${BASE_URL}/news-sitemap.xml</loc></sitemap>`,
+    `</sitemapindex>`,
+  ].join("\n");
+  writeFileSync(resolve("public/sitemap-index.xml"), idx);
 }
 
 main().catch((err) => {

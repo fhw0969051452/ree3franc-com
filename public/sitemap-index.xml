@@ -2,8 +2,10 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap><loc>https://ree3franc.com/sitemap.xml</loc></sitemap>
   <sitemap><loc>https://ree3franc.com/sitemap-i18n.xml</loc></sitemap>
+  <sitemap><loc>https://ree3franc.com/sitemap-pages.xml</loc></sitemap>
+  <sitemap><loc>https://ree3franc.com/sitemap-locales.xml</loc></sitemap>
   <sitemap><loc>https://ree3franc.com/sitemap-images.xml</loc></sitemap>
-  <sitemap><loc>https://ree3franc.com/news-sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://ree3franc.com/sitemap-videos.xml</loc></sitemap>
   <sitemap><loc>https://ree3franc.com/sitemap-actualites.xml</loc></sitemap>
-  <sitemap><loc>https://ree3franc.com/sitemap-shop.xml</loc></sitemap>
+  <sitemap><loc>https://ree3franc.com/news-sitemap.xml</loc></sitemap>
 </sitemapindex>

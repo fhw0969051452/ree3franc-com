@@ -226,6 +226,49 @@ function rubricImages(entries, list, path, limit) {
   if (images.length) entries.push({ loc: `${SITE}${path}`, images });
 }
 
+// Video sitemap: exposes every trailer (catalogue + cinéma) to Google/Bing/Yandex
+// Video Search with a thumbnail, title, description and playable embed URL.
+function writeVideoSitemap(catalog, prime) {
+  const videoUrl = (path, list, limit) =>
+    list
+      .filter((x) => x.trailerId)
+      .slice(0, limit)
+      .map((x) => ({
+        loc: `${SITE}${path}?anime=${x.id}`,
+        thumbnail: x.cover || x.banner,
+        title: x.title,
+        description: (x.summary || x.title || "").slice(0, 2048) || x.title,
+        playerLoc: `https://www.youtube.com/embed/${x.trailerId}`,
+        publicationDate: x.year ? `${x.year}-01-01T00:00:00+00:00` : undefined,
+      }));
+
+  const entries = [
+    ...videoUrl("/selection", catalog, 1500),
+    ...videoUrl("/cinema", prime, 500),
+  ].filter((v) => v.thumbnail && v.title);
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+${entries
+  .map(
+    (v) => `  <url>
+    <loc>${esc(v.loc)}</loc>
+    <video:video>
+      <video:thumbnail_loc>${esc(v.thumbnail)}</video:thumbnail_loc>
+      <video:title>${esc(v.title)}</video:title>
+      <video:description>${esc(v.description)}</video:description>
+      <video:player_loc allow_embed="yes">${esc(v.playerLoc)}</video:player_loc>${v.publicationDate ? `\n      <video:publication_date>${v.publicationDate}</video:publication_date>` : ""}
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>`,
+  )
+  .join("\n")}
+</urlset>
+`;
+  writeFileSync(resolve(PUBLIC_DIR, "sitemap-videos.xml"), xml);
+  console.log(`[feeds] sitemap-videos.xml — ${entries.length} trailers`);
+}
+
 const articles = await fetchArticles();
 if (articles.length) {
   writeNewsSitemap(articles);
@@ -263,4 +306,5 @@ rubricRss("rss-cinema.xml", "Cinéma anime ree3franc", "/cinema", primeItems);
 rubricRss("rss-prochainement.xml", "Prochaines sorties anime ree3franc", "/prochainement", soonItems);
 
 writeImageSitemap(articles);
+writeVideoSitemap(RUBRIC_DATA.catalog, RUBRIC_DATA.prime);
 console.log(`[feeds] ${articles.length} articles — news/rss/atom/images générés`);

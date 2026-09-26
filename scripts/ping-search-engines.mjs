@@ -12,8 +12,8 @@ const SITEMAPS = [
   `${SITE}/sitemap.xml`,
   `${SITE}/sitemap-i18n.xml`,
   `${SITE}/sitemap-images.xml`,
+  `${SITE}/sitemap-videos.xml`,
   `${SITE}/news-sitemap.xml`,
-  `${SITE}/sitemap-shop.xml`,
   `${SITE}/sitemap-actualites.xml`,
 ];
 const BASE_PATHS = [

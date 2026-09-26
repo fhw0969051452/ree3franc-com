@@ -1324,6 +1324,47 @@ export default function AnimeCatalog() {
             })}
           </script>
         )}
+        {pagedItems.length > 0 && (
+          <script type="application/ld+json">
+            {JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ItemList",
+              "@id": `${PRIMARY_SITE}/selection#anime-list`,
+              name: "Sélection anime ree3franc",
+              numberOfItems: pagedItems.length,
+              itemListElement: pagedItems.slice(0, 60).map((media, i) => {
+                const title = mediaTitle(media);
+                const image = mediaImage(media);
+                const url = `${PRIMARY_SITE}/selection?anime=${media.id}`;
+                return {
+                  "@type": "ListItem",
+                  position: i + 1,
+                  url,
+                  item: hasTrailer(media)
+                    ? {
+                        "@type": "VideoObject",
+                        "@id": `${url}#trailer`,
+                        name: `${title} — Bande-annonce`,
+                        description: mediaDescription(media),
+                        thumbnailUrl: image,
+                        uploadDate: media.seasonYear ? `${media.seasonYear}-01-01` : "2020-01-01",
+                        embedUrl: `https://www.youtube.com/embed/${media.trailer!.id}`,
+                        contentUrl: `https://www.youtube.com/watch?v=${media.trailer!.id}`,
+                        url,
+                      }
+                    : {
+                        "@type": "ImageObject",
+                        "@id": `${url}#image`,
+                        name: title,
+                        description: mediaDescription(media),
+                        contentUrl: image,
+                        url,
+                      },
+                };
+              }),
+            })}
+          </script>
+        )}
       </Helmet>
 
       <PageShell className="page-nav-glass catalogue-monochrome actualites-monochrome min-h-screen overflow-hidden text-foreground">
