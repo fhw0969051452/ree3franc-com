@@ -54,7 +54,7 @@ describe("E2E — footer navigation", () => {
 
   it("uses the uploaded image backdrop and plays the footer clips in order", () => {
     render(<AppUnderTest path="/" />);
-    expect(screen.getByTestId("footer-backdrop-video").getAttribute("src")).toContain("footer-menu-new-background-3.mp4");
+    expect(screen.getByTestId("footer-backdrop-video").getAttribute("src")).toContain("footer-menu-new-background-4.mp4");
     expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-menu-drive-right.mp4");
     fireEvent.ended(screen.getByTestId("footer-menu-video"));
     expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-menu-drive-background.mp4");

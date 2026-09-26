@@ -7,7 +7,7 @@ const FOOTER_MENU_VIDEOS = [
   "/footer-menu-drive-right.mp4",
   "/footer-menu-drive-background.mp4",
 ];
-const FOOTER_BACKGROUND_VIDEO = "/footer-menu-new-background-3.mp4";
+const FOOTER_BACKGROUND_VIDEO = "/footer-menu-new-background-4.mp4";
 
 // Unique destinations — no duplicates between nav and content
 const allDestinations = [
