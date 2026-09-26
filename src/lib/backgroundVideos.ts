@@ -7,7 +7,7 @@ import video3 from "@/assets/9cb5063160_1.mp4.asset.json";
 import video4 from "@/assets/9cb5061260_1.mp4.asset.json";
 import video5 from "@/assets/9cb5206160_1.mp4.asset.json";
 
-const contactBackgroundVideo = "/nous-ecrire-background.mp4";
+const defaultBackgroundVideo = "/background-default-drive.mp4";
 
 export type BackgroundVideoOption = {
   id: string;
@@ -16,7 +16,7 @@ export type BackgroundVideoOption = {
 };
 
 export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
-  { id: "bg-contact", label: "Fond Nous écrire", url: contactBackgroundVideo },
+  { id: "bg-contact", label: "Fond 1", url: defaultBackgroundVideo },
   { id: "bg-latest", label: "Fond 1", url: latestVideo.url },
   { id: "bg-new-default", label: "Fond 2", url: newDefaultVideo.url },
   { id: "bg-1", label: "Fond 3", url: video1.url },
