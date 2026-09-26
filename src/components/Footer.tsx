@@ -1,12 +1,13 @@
-import { useState, type PointerEvent } from "react";
+import { createPortal } from "react-dom";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
-import { Bot, Compass, Film, Home, Mail, Newspaper, Play, ShoppingBag, Trophy } from "lucide-react";
+import { Bot, Compass, Film, GripVertical, Home, Mail, Newspaper, Play, ShoppingBag, Trophy } from "lucide-react";
 
 const FOOTER_MENU_VIDEOS = [
   "/footer-menu-drive-right.mp4",
   "/footer-menu-drive-background.mp4",
 ];
-const FOOTER_BACKGROUND_VIDEO = "/footer-menu-new-background-2.mp4";
+const FOOTER_BACKGROUND_VIDEO = "/footer-menu-new-background-3.mp4";
 
 // Unique destinations — no duplicates between nav and content
 const allDestinations = [
@@ -25,34 +26,92 @@ const allDestinations = [
 
 const footerPanel =
   "theme-panel-surface rounded-[2rem]";
+const FOOTER_VIDEO_POSITION_KEY = "ree3franc.footer-video.position.v1";
+
+type FooterVideoPosition = { left: number; top: number };
+
+const clampFooterVideoPosition = (position: FooterVideoPosition): FooterVideoPosition => {
+  const width = Math.min(window.innerWidth * 0.64, 320);
+  const height = width * 9 / 16;
+  return {
+    left: Math.min(Math.max(8, position.left), Math.max(8, window.innerWidth - width - 8)),
+    top: Math.min(Math.max(8, position.top), Math.max(8, window.innerHeight - height - 8)),
+  };
+};
 
 export const Footer = () => {
   const [footerVideoIndex, setFooterVideoIndex] = useState(0);
-  const [floatingVideoPosition, setFloatingVideoPosition] = useState<{ left: number; top: number } | null>(null);
+  const [floatingVideoPosition, setFloatingVideoPosition] = useState<FooterVideoPosition | null>(() => {
+    try {
+      const saved = localStorage.getItem(FOOTER_VIDEO_POSITION_KEY);
+      return saved ? clampFooterVideoPosition(JSON.parse(saved) as FooterVideoPosition) : null;
+    } catch {
+      return null;
+    }
+  });
   const [isDraggingVideo, setIsDraggingVideo] = useState(false);
+  const dragRef = useRef<{ offsetX: number; offsetY: number; pointerX: number; pointerY: number } | null>(null);
+  const inlineVideoRef = useRef<HTMLDivElement>(null);
 
-  const handleVideoPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+  useLayoutEffect(() => {
+    if (floatingVideoPosition) return;
+    const rect = inlineVideoRef.current?.getBoundingClientRect();
+    if (rect) setFloatingVideoPosition({ left: rect.left, top: rect.top });
+  }, [floatingVideoPosition]);
+
+  useEffect(() => {
+    const keepPanelVisible = () => setFloatingVideoPosition((position) =>
+      position ? clampFooterVideoPosition(position) : position,
+    );
+    window.addEventListener("resize", keepPanelVisible);
+    return () => window.removeEventListener("resize", keepPanelVisible);
+  }, []);
+
+  const handleVideoPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
     event.preventDefault();
-    const rect = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.setPointerCapture(event.pointerId);
-    setFloatingVideoPosition({ left: rect.left, top: rect.top });
+    const rect = (floatingVideoPosition ? event.currentTarget.parentElement : inlineVideoRef.current)?.getBoundingClientRect();
+    if (!rect) return;
+    const pointerX = Number.isFinite(event.clientX) ? event.clientX : rect.left;
+    const pointerY = Number.isFinite(event.clientY) ? event.clientY : rect.top;
+    dragRef.current = { offsetX: pointerX - rect.left, offsetY: pointerY - rect.top, pointerX, pointerY };
+    setFloatingVideoPosition((position) => position ?? { left: rect.left, top: rect.top });
     setIsDraggingVideo(true);
   };
 
-  const handleVideoPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+  useEffect(() => {
     if (!isDraggingVideo) return;
-    setFloatingVideoPosition((current) => ({
-      left: (current?.left ?? event.clientX) + event.movementX,
-      top: (current?.top ?? event.clientY) + event.movementY,
-    }));
-  };
+    const move = (event: globalThis.PointerEvent) => {
+      const offset = dragRef.current;
+      if (!offset) return;
+      offset.pointerX = Number.isFinite(event.clientX) ? event.clientX : offset.pointerX;
+      offset.pointerY = Number.isFinite(event.clientY) ? event.clientY : offset.pointerY;
+      setFloatingVideoPosition(clampFooterVideoPosition({
+        left: offset.pointerX - offset.offsetX,
+        top: offset.pointerY - offset.offsetY,
+      }));
+    };
+    const finish = () => {
+      dragRef.current = null;
+      setIsDraggingVideo(false);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", finish);
+    window.addEventListener("pointercancel", finish);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", finish);
+      window.removeEventListener("pointercancel", finish);
+    };
+  }, [isDraggingVideo]);
 
-  const handleVideoPointerUp = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
+  useEffect(() => {
+    if (!floatingVideoPosition) return;
+    try {
+      localStorage.setItem(FOOTER_VIDEO_POSITION_KEY, JSON.stringify(floatingVideoPosition));
+    } catch {
+      // Position persistence is optional.
     }
-    setIsDraggingVideo(false);
-  };
+  }, [floatingVideoPosition]);
 
   return (
     <footer className="mt-24 px-4 pb-10 sm:px-6 lg:px-8">
@@ -97,33 +156,57 @@ export const Footer = () => {
 
           <div className="mt-7 flex justify-end pr-1 sm:pr-4" data-testid="footer-video-cluster">
             <div className="w-full max-w-[500px]">
-              <div
-                className={`glass3d-panel aspect-video w-[64%] overflow-hidden rounded-xl border border-white/30 bg-white/10 shadow-xl ${floatingVideoPosition ? "fixed z-[100]" : "ml-auto"} ${isDraggingVideo ? "cursor-grabbing" : "cursor-grab"}`}
-                style={floatingVideoPosition ? { left: floatingVideoPosition.left, top: floatingVideoPosition.top, touchAction: "none" } : { touchAction: "none" }}
-                onPointerDown={handleVideoPointerDown}
-                onPointerMove={handleVideoPointerMove}
-                onPointerUp={handleVideoPointerUp}
-                title="Faire glisser la vidéo"
-                data-testid="footer-draggable-video"
-              >
-                <video
-                  className="h-full w-full bg-transparent object-contain object-center"
-                  key={FOOTER_MENU_VIDEOS[footerVideoIndex]}
-                  src={FOOTER_MENU_VIDEOS[footerVideoIndex]}
-                  autoPlay
-                  muted
-                  playsInline
-                  preload="auto"
-                  onEnded={() => setFooterVideoIndex((current) => (current + 1) % FOOTER_MENU_VIDEOS.length)}
-                  data-testid="footer-menu-video"
-                  data-bg-video
-                />
-              </div>
+              {!floatingVideoPosition && <div ref={inlineVideoRef} className="ml-auto aspect-video w-[64%]" aria-hidden="true" />}
             </div>
           </div>
         </div>
 
       </div>
+      {typeof document !== "undefined" && createPortal(
+        <div
+          className={`glass3d-panel fixed z-[100] aspect-video w-[min(64vw,320px)] overflow-hidden rounded-xl border border-white/30 bg-white/10 shadow-xl ${floatingVideoPosition ? "" : "ml-auto"}`}
+          style={floatingVideoPosition ? { left: floatingVideoPosition.left, top: floatingVideoPosition.top } : undefined}
+          data-testid="footer-draggable-video"
+        >
+          <video
+            className="h-full w-full bg-transparent object-contain object-center"
+            key={FOOTER_MENU_VIDEOS[footerVideoIndex]}
+            src={FOOTER_MENU_VIDEOS[footerVideoIndex]}
+            autoPlay
+            muted
+            playsInline
+            preload="auto"
+            onEnded={() => setFooterVideoIndex((current) => (current + 1) % FOOTER_MENU_VIDEOS.length)}
+            data-testid="footer-menu-video"
+            data-bg-video
+          />
+          <button
+            type="button"
+            className={`absolute left-2 top-2 z-10 flex h-8 w-8 touch-none items-center justify-center rounded-md border border-white/35 bg-black/55 text-white shadow ${isDraggingVideo ? "cursor-grabbing" : "cursor-grab"}`}
+            style={{ touchAction: "none" }}
+            aria-label="Déplacer le panneau vidéo"
+            title="Saisir pour déplacer le panneau"
+            onPointerDown={handleVideoPointerDown}
+            onDoubleClick={(event) => {
+              event.stopPropagation();
+              const rect = inlineVideoRef.current?.getBoundingClientRect();
+              if (!rect) return;
+              dragRef.current = null;
+              setIsDraggingVideo(false);
+              setFloatingVideoPosition({ left: rect.left, top: rect.top });
+              try {
+                localStorage.removeItem(FOOTER_VIDEO_POSITION_KEY);
+              } catch {
+                // Position persistence is optional.
+              }
+            }}
+            data-testid="footer-video-drag-handle"
+          >
+            <GripVertical className="h-4 w-4" />
+          </button>
+        </div>,
+        document.body,
+      )}
     </footer>
   );
 };

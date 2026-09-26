@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { Footer } from "@/components/Footer";
 
@@ -54,9 +54,35 @@ describe("E2E — footer navigation", () => {
 
   it("uses the uploaded image backdrop and plays the footer clips in order", () => {
     render(<AppUnderTest path="/" />);
-    expect(screen.getByTestId("footer-backdrop-video").getAttribute("src")).toContain("footer-menu-new-background-2.mp4");
+    expect(screen.getByTestId("footer-backdrop-video").getAttribute("src")).toContain("footer-menu-new-background-3.mp4");
     expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-menu-drive-right.mp4");
     fireEvent.ended(screen.getByTestId("footer-menu-video"));
     expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-menu-drive-background.mp4");
+  });
+
+  it("moves the Footer video only from its handle, not when the video is touched", () => {
+    render(<AppUnderTest path="/" />);
+    const panel = screen.getByTestId("footer-draggable-video");
+    const video = screen.getByTestId("footer-menu-video");
+    const handle = screen.getByTestId("footer-video-drag-handle");
+    const initialLeft = (panel as HTMLDivElement).style.left;
+
+    fireEvent.pointerDown(video, { pointerId: 1, clientX: 10, clientY: 10 });
+    expect((panel as HTMLDivElement).style.left).toBe(initialLeft);
+
+    const dispatchPointer = (target: EventTarget, type: string, x: number, y: number) => {
+      const event = new Event(type, { bubbles: true, cancelable: true });
+      Object.defineProperties(event, {
+        pointerId: { value: 2 },
+        clientX: { value: x },
+        clientY: { value: y },
+      });
+      act(() => target.dispatchEvent(event));
+    };
+    dispatchPointer(handle, "pointerdown", 10, 10);
+    dispatchPointer(window, "pointermove", 90, 70);
+    dispatchPointer(window, "pointerup", 90, 70);
+    expect((panel as HTMLDivElement).style.left).toBe("80px");
+    expect((panel as HTMLDivElement).style.top).toBe("60px");
   });
 });

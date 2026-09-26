@@ -41,7 +41,7 @@ export default defineConfig(({ mode }) => ({
       workbox: {
         importScripts: ["/push-sw.js"],
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
-        globIgnores: ["**/magasin-drive-banner.png", "**/podium-drive-image-top.png", "**/magasin-drive-banner-bottom-2.png", "**/footer-menu-new-background.mp4", "**/magasin-drive-banner-bottom-3.png", "**/footer-menu-new-background-2.mp4", "**/background-default-drive.mp4"],
+        globIgnores: ["**/magasin-drive-banner.png", "**/podium-drive-image-top.png", "**/magasin-drive-banner-bottom-2.png", "**/footer-menu-new-background.mp4", "**/magasin-drive-banner-bottom-3.png", "**/footer-menu-new-background-2.mp4", "**/footer-menu-new-background-3.mp4", "**/background-default-drive.mp4"],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         // Pas de navigateFallback precache : les navigations passent par la
         // regle runtime NetworkFirst ci-dessous, sinon un index.html en cache
