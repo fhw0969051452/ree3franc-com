@@ -7,7 +7,7 @@ import { resolve } from "path";
 
 const BASE_URL = "https://ree3franc.com";
 const DEFAULT_LOCALE = "fr";
-const LOCALES = ["fr", "en", "es", "de", "it", "pt", "ja", "zh"] as const;
+import { SUPPORTED_LOCALES as LOCALES } from "../src/lib/seoI18n";
 
 // Keep in sync with APP_ROUTES in src/App.tsx (public, indexable routes only).
 const ROUTES: Array<{ path: string; changefreq: string; priority: string }> = [

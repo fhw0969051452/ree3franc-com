@@ -1,3 +1,4 @@
+import { EXTRA_OG_LOCALE, RTL_LOCALES } from "../src/lib/seoI18nExtra";
 // Vite plugin: after `vite build` writes dist/index.html, we clone it into
 // dist/{lang}/{route}/index.html for every non-default locale × indexable
 // route, swapping <title>, <meta description>, <html lang>, canonical,
@@ -17,6 +18,7 @@ import { SEO_I18N, SUPPORTED_LOCALES, DEFAULT_LOCALE, ROUTES, type Locale, type 
 const OG_LOCALE: Record<Locale, string> = {
   fr: "fr_FR", en: "en_US", es: "es_ES", de: "de_DE",
   it: "it_IT", pt: "pt_BR", ja: "ja_JP", zh: "zh_CN",
+  ...EXTRA_OG_LOCALE,
 };
 
 type Meta = { title: string; description: string };
@@ -78,7 +80,7 @@ function rewriteHead(html: string, locale: Locale, route: string, meta: Meta): s
     `<meta name="description" content="${esc(meta.description)}" />`,
   );
   // Swap html lang
-  out = out.replace(/<html lang="[^"]*">/, `<html lang="${locale}">`);
+  out = out.replace(/<html lang="[^"]*">/, `<html lang="${locale}"${RTL_LOCALES.has(locale) ? ' dir="rtl"' : ""}>`);
   // Replace canonical
   const canonical = `${SITE}${localizedPath(route, locale)}`;
   out = out.replace(
