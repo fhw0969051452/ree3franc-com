@@ -31,7 +31,7 @@ const FOOTER_VIDEO_POSITION_KEY = "ree3franc.footer-video.position.v1";
 type FooterVideoPosition = { left: number; top: number };
 
 const clampFooterVideoPosition = (position: FooterVideoPosition): FooterVideoPosition => {
-  const width = Math.min(window.innerWidth * 0.64, 320);
+  const width = Math.min(window.innerWidth * 0.8, 512);
   const height = width * 9 / 16;
   return {
     left: Math.min(Math.max(8, position.left), Math.max(8, window.innerWidth - width - 8)),
@@ -115,12 +115,12 @@ export const Footer = () => {
 
   return (
     <footer className="mt-24 px-4 pb-10 sm:px-6 lg:px-8">
-      <div className="mx-auto mb-2 flex w-full max-w-6xl justify-end px-3 sm:px-5 lg:px-7">
+      <div className="mx-auto mb-2 flex w-full max-w-[1600px] justify-end px-3 sm:px-5 lg:px-7">
         <span className="neon-rgb-text-mini text-[11px] font-bold" data-testid="footer-copyright">
           2026 ree3franc
         </span>
       </div>
-      <div className={`relative mx-auto w-full max-w-6xl overflow-hidden ${footerPanel}`} data-testid="site-footer-shell">
+      <div className={`relative mx-auto min-h-[420px] w-full max-w-[1600px] overflow-hidden ${footerPanel}`} data-testid="site-footer-shell">
         <video
           className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center opacity-100"
           src={FOOTER_BACKGROUND_VIDEO}
@@ -154,9 +154,9 @@ export const Footer = () => {
             </div>
           </div>
 
-          <div className="mt-7 flex justify-end pr-1 sm:pr-4" data-testid="footer-video-cluster">
-            <div className="w-full max-w-[500px]">
-              {!floatingVideoPosition && <div ref={inlineVideoRef} className="ml-auto aspect-video w-[64%]" aria-hidden="true" />}
+          <div className="mt-10 flex justify-end pr-1 sm:pr-4" data-testid="footer-video-cluster">
+            <div className="w-full max-w-[640px]">
+              {!floatingVideoPosition && <div ref={inlineVideoRef} className="ml-auto aspect-video w-[80%]" aria-hidden="true" />}
             </div>
           </div>
         </div>
@@ -164,7 +164,7 @@ export const Footer = () => {
       </div>
       {typeof document !== "undefined" && createPortal(
         <div
-          className={`glass3d-panel fixed z-[100] aspect-video w-[min(64vw,320px)] overflow-hidden rounded-xl border border-white/30 bg-white/10 shadow-xl ${floatingVideoPosition ? "" : "ml-auto"}`}
+          className={`glass3d-panel fixed z-[100] aspect-video w-[min(80vw,512px)] overflow-hidden rounded-xl border border-white/30 bg-white/10 shadow-xl ${floatingVideoPosition ? "" : "ml-auto"}`}
           style={floatingVideoPosition ? { left: floatingVideoPosition.left, top: floatingVideoPosition.top } : undefined}
           data-testid="footer-draggable-video"
         >
