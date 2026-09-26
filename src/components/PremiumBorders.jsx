@@ -8,6 +8,7 @@ import {
 } from '@/lib/backgroundVideos';
 
 const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
+const BACKGROUND_IMAGE_DISPLAY_MS = 20000;
 
 // Arrière-plan : uniquement la vidéo de fond, choisie (et mise en pause) par page.
 export const PremiumBorders = () => {
@@ -24,6 +25,7 @@ export const PremiumBorders = () => {
   const backgroundVideoSequence = getBackgroundVideoSequence(backgroundVideoId);
   const activeBackgroundVideo = backgroundVideoSequence[sequenceIndex] ?? backgroundVideoSequence[0];
   const backgroundVideoUrl = activeBackgroundVideo.url;
+  const isBackgroundImage = activeBackgroundVideo.mediaType === 'image';
   const effectivePlaying = playing && !isHubBandwidthRoute;
 
 
@@ -43,6 +45,10 @@ export const PremiumBorders = () => {
   useEffect(() => {
     const video = backgroundVideoRef.current;
     if (!video) return;
+    if (isBackgroundImage) {
+      video.pause();
+      return;
+    }
     if (effectivePlaying) video.play().catch(() => {});
     else video.pause();
 
@@ -66,7 +72,21 @@ export const PremiumBorders = () => {
       video.removeEventListener('suspend', resumeIfStuck);
       window.clearInterval(watchdog);
     };
-  }, [effectivePlaying, backgroundVideoUrl, pathname, isHubBandwidthRoute]);
+  }, [effectivePlaying, backgroundVideoUrl, pathname, isHubBandwidthRoute, isBackgroundImage]);
+
+  useEffect(() => {
+    if (!isBackgroundImage || !effectivePlaying) return;
+    const timer = window.setTimeout(() => {
+      if (!resting) {
+        setResting(true);
+      } else if (backgroundVideoSequence.length > 1) {
+        setSequenceIndex((current) => (current + 1) % backgroundVideoSequence.length);
+      } else {
+        setResting(false);
+      }
+    }, resting ? BACKGROUND_VIDEO_LOOP_DELAY_MS : BACKGROUND_IMAGE_DISPLAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [isBackgroundImage, effectivePlaying, backgroundVideoSequence.length, backgroundVideoUrl, resting]);
 
   // Attendre 20 secondes après la fin de la vidéo avant de la relancer,
   // sans laisser la dernière image figée à l'écran pendant l'attente.
@@ -100,20 +120,32 @@ export const PremiumBorders = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background">
-      <video
-        ref={backgroundVideoRef}
-        key={backgroundVideoUrl}
-        src={backgroundVideoUrl}
-        className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
-        style={{ opacity: resting || isHubBandwidthRoute ? 0 : 1 }}
-        autoPlay={effectivePlaying}
-        muted
-        playsInline
-        preload={isHubBandwidthRoute ? 'none' : 'auto'}
-        data-bg-video
-        data-bg-resting={resting ? 'true' : 'false'}
-        aria-hidden="true"
-      />
+      {isBackgroundImage ? (
+        <img
+          key={backgroundVideoUrl}
+          src={backgroundVideoUrl}
+          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+          style={{ opacity: resting || isHubBandwidthRoute ? 0 : 1 }}
+          alt=""
+          aria-hidden="true"
+          data-testid="global-image-background"
+        />
+      ) : (
+        <video
+          ref={backgroundVideoRef}
+          key={backgroundVideoUrl}
+          src={backgroundVideoUrl}
+          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+          style={{ opacity: resting || isHubBandwidthRoute ? 0 : 1 }}
+          autoPlay={effectivePlaying}
+          muted
+          playsInline
+          preload={isHubBandwidthRoute ? 'none' : 'auto'}
+          data-bg-video
+          data-bg-resting={resting ? 'true' : 'false'}
+          aria-hidden="true"
+        />
+      )}
     </div>
   );
 };

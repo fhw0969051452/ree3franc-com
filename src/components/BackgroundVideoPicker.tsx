@@ -157,15 +157,19 @@ export const BackgroundVideoPicker = () => {
                       data-testid={`background-video-option-${video.id}`}
                       aria-pressed={active}
                     >
-                      <video
-                        src={video.url}
-                        className="aspect-video w-full object-cover"
-                        muted
-                        loop
-                        playsInline
-                        autoPlay
-                        preload="metadata"
-                      />
+                      {video.mediaType === "image" ? (
+                        <img src={video.url} className="aspect-video w-full object-cover" alt="" />
+                      ) : (
+                        <video
+                          src={video.url}
+                          className="aspect-video w-full object-cover"
+                          muted
+                          loop
+                          playsInline
+                          autoPlay
+                          preload="metadata"
+                        />
+                      )}
                       <span className="flex items-center justify-between gap-2 px-3 py-2 text-left font-orbitron text-[0.65rem] uppercase tracking-[0.14em] text-emerald-100">
                         {video.label}
                         {active && <Check className="h-3.5 w-3.5 text-emerald-300" />}
