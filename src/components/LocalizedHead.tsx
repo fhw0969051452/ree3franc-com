@@ -13,6 +13,7 @@ import { getSiteOrigin } from "@/lib/siteOrigin";
 
 const PRIMARY_SITE = getSiteOrigin();
 const ALTERNATE_SITES: string[] = [];
+const SOCIAL_PROFILES = ["https://www.youtube.com/channel/UC0T9pcWA9_lpdB6-ZucZYmw"];
 const HOME_SOCIAL_IMAGE = `${PRIMARY_SITE}/ree3franc-social-home.jpg`;
 const DEFAULT_SOCIAL_IMAGE = `${PRIMARY_SITE}/favicon.png`;
 const LOGO = `${PRIMARY_SITE}/favicon.png`;
@@ -115,7 +116,7 @@ export function LocalizedHead() {
         url: PRIMARY_SITE,
         logo: LOGO,
         image: socialImage,
-        sameAs: ALTERNATE_SITES,
+        sameAs: [...ALTERNATE_SITES, ...SOCIAL_PROFILES],
         contactPoint: [
           {
             "@type": "ContactPoint",

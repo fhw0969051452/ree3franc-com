@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState, useRef } from "react";
 import { createPortal } from "react-dom";
+import { Helmet } from "react-helmet-async";
+import { getSiteOrigin } from "@/lib/siteOrigin";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { PageShell } from "@/components/PageShell";
 import { AudioLines, Clapperboard, Play, PlayCircle, Info, SkipForward, Sparkles, Volume2, VolumeX, Maximize, PictureInPicture2, Pause, Star, Globe, Loader2, Captions, Move } from "lucide-react";
@@ -63,6 +65,7 @@ const TRAILER_VERSION_LABEL: Record<string, string> = {
   endub: "English Dub",
 };
 const VERSION_ORDER = ["vostfr", "vf", "vo", "ensub", "endub"];
+const PRIMARY_SITE = getSiteOrigin();
 
 function loadNumberArray(key: string): number[] {
   if (typeof window === "undefined") return [];
@@ -656,6 +659,48 @@ const PrimeVideo = () => {
 
   return (
     <PageShell className="page-nav-glass cinema-neutral-theme">
+      {filteredPrime.length > 0 && (
+        <Helmet>
+          <script type="application/ld+json">
+            {JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ItemList",
+              "@id": `${PRIMARY_SITE}/cinema#anime-list`,
+              name: "Cinéma ree3franc",
+              numberOfItems: filteredPrime.length,
+              itemListElement: filteredPrime.slice(0, 60).map((anime, i) => {
+                const image = anime.banner || anime.cover || `${PRIMARY_SITE}/lovanet-og.svg`;
+                const url = `${PRIMARY_SITE}/cinema?id=${anime.id}`;
+                return {
+                  "@type": "ListItem",
+                  position: i + 1,
+                  url,
+                  item: anime.trailerId
+                    ? {
+                        "@type": "VideoObject",
+                        "@id": `${url}#trailer`,
+                        name: `${anime.title} — Bande-annonce`,
+                        description: (anime.description || anime.title).slice(0, 500),
+                        thumbnailUrl: image,
+                        uploadDate: anime.year ? `${anime.year}-01-01` : "2020-01-01",
+                        embedUrl: `https://www.youtube.com/embed/${anime.trailerId}`,
+                        contentUrl: `https://www.youtube.com/watch?v=${anime.trailerId}`,
+                        url,
+                      }
+                    : {
+                        "@type": "ImageObject",
+                        "@id": `${url}#image`,
+                        name: anime.title,
+                        description: (anime.description || anime.title).slice(0, 500),
+                        contentUrl: image,
+                        url,
+                      },
+                };
+              }),
+            })}
+          </script>
+        </Helmet>
+      )}
 
       {selectedPrime && (
         <section className="w-full pb-8 pt-24 sm:pt-28" data-testid="prime-main-player-section">
