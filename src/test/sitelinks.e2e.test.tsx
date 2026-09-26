@@ -58,6 +58,8 @@ describe("E2E — footer navigation", () => {
     expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-menu-drive-right.mp4");
     fireEvent.ended(screen.getByTestId("footer-menu-video"));
     expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-menu-drive-background.mp4");
+    fireEvent.ended(screen.getByTestId("footer-menu-video"));
+    expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-menu-drive-third.mp4");
   });
 
   it("moves the Footer video only from its handle, not when the video is touched", () => {

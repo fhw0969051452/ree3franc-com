@@ -6,6 +6,7 @@ import { Bot, Compass, Film, GripVertical, Home, Mail, Newspaper, Play, Shopping
 const FOOTER_MENU_VIDEOS = [
   "/footer-menu-drive-right.mp4",
   "/footer-menu-drive-background.mp4",
+  "/footer-menu-drive-third.mp4",
 ];
 const FOOTER_BACKGROUND_VIDEO = "/footer-menu-new-background-4.mp4";
 
