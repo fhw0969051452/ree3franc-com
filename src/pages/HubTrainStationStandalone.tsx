@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import FerryBackground from "@/components/FerryBackground";
 import { HubExperienceOverlay } from "@/components/HubExperienceOverlay";
+import FlashStyleHub from "@/components/FlashStyleHub";
 
 type HubMode = "free" | "ferry";
 
@@ -77,6 +78,8 @@ export default function HubTrainStationStandalone() {
       <HubModeSwitch mode={mode} onChange={setMode} />
       <FerryBackground />
       <HubExperienceOverlay />
+      <div className="relative z-0 min-h-screen" aria-hidden="true" />
+      <FlashStyleHub />
     </main>
   );
 }
