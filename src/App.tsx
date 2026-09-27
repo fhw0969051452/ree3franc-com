@@ -38,6 +38,7 @@ import AuthCallback from "./pages/AuthCallback";
 import { Onboarding3D } from "./components/Onboarding3D";
 import { LaunchFormatPicker, getLaunchFormat } from "./components/LaunchFormatPicker";
 import { AiHub } from "./pages/AiHub";
+import { LoginSidePanel } from "./components/LoginSidePanel";
 import AnnouncementManager from "./pages/AnnouncementManager";
 
 import { GlobalTranslateWidget } from "./components/GlobalTranslateWidget";
@@ -206,6 +207,7 @@ const AppShell = () => {
           <FloatingDockSlot><Onboarding3D /></FloatingDockSlot>
         </FloatingDock>
       )}
+      {!isHubPreviewRoute && <LoginSidePanel />}
       {!isHubPreviewRoute && <CartDrawer />}
       {!isHubPreviewRoute && <GoogleTranslate />}
           

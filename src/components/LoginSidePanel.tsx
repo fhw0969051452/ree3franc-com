@@ -1,0 +1,56 @@
+import { useEffect, useRef, useState } from "react";
+import { ChevronRight, X } from "lucide-react";
+import { LoginForm } from "@/pages/Login";
+
+/** Panneau fin de connexion au bord gauche, ouvert/fermé par un chevron. */
+export function LoginSidePanel() {
+  const [open, setOpen] = useState(false);
+  const closeTimer = useRef<number>();
+
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener("open-login-panel", onOpen);
+    if (/\/login\/?$/.test(window.location.pathname)) setOpen(true);
+    return () => window.removeEventListener("open-login-panel", onOpen);
+  }, []);
+
+  // Fermeture automatique quand la souris quitte le panneau un moment.
+  const scheduleClose = () => {
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => {
+      const active = document.activeElement;
+      if (active && active.closest?.("[data-login-panel]")) return;
+      setOpen(false);
+    }, 2500);
+  };
+  const cancelClose = () => window.clearTimeout(closeTimer.current);
+
+  return (
+    <div data-login-panel onMouseLeave={scheduleClose} onMouseEnter={cancelClose}>
+      <aside
+        aria-hidden={!open}
+        className={`fixed left-0 top-0 z-[80] h-full w-[min(88vw,340px)] overflow-y-auto border-r border-border bg-background/85 backdrop-blur-xl px-6 py-16 shadow-2xl transition-transform duration-200 ease-out ${open ? "translate-x-0" : "-translate-x-full"}`}
+        data-testid="login-side-panel"
+      >
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          aria-label="Fermer"
+          className="absolute right-3 top-3 rounded-full p-2 shop-rgb-button"
+        >
+          <X className="h-4 w-4" />
+        </button>
+        <LoginForm />
+      </aside>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-label={open ? "Fermer le panneau de compte" : "Ouvrir le panneau de compte"}
+        data-testid="login-side-panel-toggle"
+        className={`fixed top-1/2 z-[81] -translate-y-1/2 rounded-r-xl border border-l-0 border-border bg-background/80 px-1 py-4 backdrop-blur-md transition-[left] duration-200 ${open ? "left-[min(88vw,340px)]" : "left-0"}`}
+      >
+        <ChevronRight className={`h-4 w-4 text-foreground transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+    </div>
+  );
+}

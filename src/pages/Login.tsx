@@ -1,13 +1,10 @@
 // ============= Full file contents =============
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useState } from "react";
 import { Mail, Lock, ShieldCheck, LogIn } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { Navbar } from "@/components/Navbar";
-import loginBackgroundVideo from "@/assets/connexion-background.mp4.asset.json";
-import loginSideVideo1 from "@/assets/login-side-1.mp4.asset.json";
+import RootLandingPage from "./RootLandingPage";
 
 function GoogleLogo({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -20,7 +17,7 @@ function GoogleLogo({ className = "h-5 w-5" }: { className?: string }) {
   );
 }
 
-export default function Login() {
+export function LoginForm() {
   const [isRegister, setIsRegister] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -95,51 +92,8 @@ export default function Login() {
   };
 
   return (
-    <div className="login-theme-exclusion min-h-screen relative bg-transparent flex items-center justify-center">
-      <Navbar />
-      <video
-        className="fixed inset-0 -z-10 h-full w-full object-cover pointer-events-none opacity-100"
-        autoPlay
-        loop
-        muted
-        playsInline
-        src={loginBackgroundVideo.url}
-      />
-
-      <motion.div
-        initial={{ opacity: 0, y: -8, scale: 0.99 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.36 }}
-        className={`fixed inset-0 z-30 flex items-center justify-center p-4 transform-gpu ${compact ? 'items-start justify-end pt-24 pr-6' : ''}`}
-      >
-        <motion.div
-          whileHover={{ translateY: -4 }}
-        className={`w-full max-w-md relative ${compact ? 'w-48 max-w-none' : 'max-w-sm'} glass-panel ${compact ? 'py-2 px-3' : 'px-6 py-10'} rounded-2xl shadow-[0_20px_60px_-30px_rgba(0,0,0,0.6)]`}
-          style={{ perspective: 1200 }}
-        >
-          <div className="flex items-center gap-3">
-            <div className="leading-tight min-w-0">
-              {compact ? (
-                <div className="text-sm font-semibold shop-rgb-text truncate">ree3franc</div>
-              ) : isRegister ? (
-                <div className="text-sm font-semibold shop-rgb-text truncate">Créer un compte</div>
-              ) : (
-                <LogIn className="h-5 w-5 shop-rgb-text" aria-label="Espace membre" />
-              )}
-            </div>
-            {!compact && (
-              <video
-                className="ml-auto h-10 w-20 rounded-lg object-cover pointer-events-none shrink-0"
-                autoPlay
-                loop
-                muted
-                playsInline
-                src={loginSideVideo1.url}
-              />
-            )}
-          </div>
-
-          {!compact && (
+    <div>
+      <h2 className="text-2xl font-semibold shop-rgb-text mb-2">{isRegister ? "Créer un compte" : <LogIn className="h-7 w-7" aria-label="Espace membre" />}</h2>
             <div className="mt-6">
               <form onSubmit={handleSubmit} className="space-y-6" data-testid="auth-form">
                 <div className="space-y-6">
@@ -250,9 +204,14 @@ export default function Login() {
                 </button>
               </p>
             </div>
-          )}
-        </motion.div>
-      </motion.div>
     </div>
   );
+}
+
+/** La page /login affiche le site avec le panneau latéral gauche ouvert. */
+export default function Login() {
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("open-login-panel"));
+  }, []);
+  return <RootLandingPage />;
 }

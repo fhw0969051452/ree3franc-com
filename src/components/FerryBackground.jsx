@@ -8015,6 +8015,23 @@ const FerryBackground = memo(() => {
   const [instantReady, setInstantReady] = useState(false);
   const [currentAnnouncement, setCurrentAnnouncement] = useState(null);
   const [forcedNight, setForcedNight] = useState(false);
+  const [sceneVisible, setSceneVisible] = useState(true);
+  const [canvasKey, setCanvasKey] = useState(0);
+  const sceneWrapRef = useRef(null);
+
+  // Met la 3D en pause quand l'onglet est caché ou que le Hub sort de l'écran :
+  // évite l'accumulation mémoire/GPU qui figeait la page après quelques minutes.
+  useEffect(() => {
+    let inView = true;
+    const update = () => setSceneVisible(!document.hidden && inView);
+    document.addEventListener('visibilitychange', update);
+    let io;
+    if (typeof IntersectionObserver !== 'undefined' && sceneWrapRef.current) {
+      io = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; update(); }, { threshold: 0.01 });
+      io.observe(sceneWrapRef.current);
+    }
+    return () => { document.removeEventListener('visibilitychange', update); io?.disconnect(); };
+  }, []);
 
   const canvasShadows = Boolean(threeDSettings?.shadows) && !isMobile && !isLowPower && !shouldDisableHeavyEffects;
   const detectedDpr = threeDSettings?.dpr || 1.35;
@@ -8022,7 +8039,7 @@ const FerryBackground = memo(() => {
     ? Math.min(detectedDpr, 1.1)
     : isTablet
       ? Math.min(Math.max(detectedDpr, 1.15), 1.3)
-      : Math.min(detectedDpr, 1.25);
+      : Math.min(detectedDpr, 1.1);
   const initialDpr = Math.max(0.72, baseDpr * 0.82);
 
   // Play seagull sounds periodically
@@ -8038,14 +8055,29 @@ const FerryBackground = memo(() => {
 
   useEffect(() => {
     if (isMuted) return undefined;
+    // Équilibre d'origine : d'abord les annonces de gare (départs/arrivées),
+    // puis ponctuellement une annonce de lieux/humour pour varier.
+    const ROTATION = [
+      ['departure', 'train'], ['arrival', 'train'], ['info', 'train'],
+      ['departure', 'train'], ['fun', 'ferry'], ['arrival', 'train'],
+      ['departure', 'train'], ['info', 'ferry'],
+    ];
+    let step = 0;
+    let manualCache = { at: 0, value: null };
     const announce = async () => {
-      const manual = await getActiveManualHubAnnouncement('ferry');
-      const announcements = manual
+      if (document.hidden) return;
+      if (Date.now() - manualCache.at > 300000) {
+        manualCache = { at: Date.now(), value: await getActiveManualHubAnnouncement('ferry') };
+      }
+      const manual = manualCache.value;
+      const [type, hub] = ROTATION[step % ROTATION.length];
+      step += 1;
+      const announcements = manual && step % 3 === 0
         ? [toPlayableManualAnnouncement(manual)]
-        : getHubAnnouncementSequence('fun', 'ferry').filter(Boolean);
+        : getHubAnnouncementSequence(type, hub).filter(Boolean);
       const first = announcements[0];
       if (!first) return;
-      playStationAnnouncement('fun', {
+      playStationAnnouncement(first.type || 'departure', {
         ...first,
         text: announcements.map((announcement) => announcement.text).join('  '),
         segments: announcements.flatMap((announcement) => announcement.segments || [{
@@ -8075,6 +8107,7 @@ const FerryBackground = memo(() => {
     <>
       <div className="fixed inset-0 z-0" style={{ pointerEvents: 'none' }}>
         <div
+          ref={sceneWrapRef}
           style={{ pointerEvents: 'auto', width: '100%', height: '100%', touchAction: 'none' }}
 
           onPointerDown={() => {
@@ -8086,6 +8119,7 @@ const FerryBackground = memo(() => {
           onPointerLeave={() => setSceneHoldPaused(false)}
         >
           <Canvas 
+            key={canvasKey}
             shadows={canvasShadows}
             camera={{ position: [isMobile ? 20 : 19, isMobile ? 9.2 : 7.6, isMobile ? 20 : 18], fov: isMobile ? 74 : 68, near: 0.1, far: 5200 }}
             dpr={instantReady ? baseDpr : initialDpr}
@@ -8098,9 +8132,13 @@ const FerryBackground = memo(() => {
               depth: true,
               preserveDrawingBuffer: false,
             }}
-            frameloop="always"
+            frameloop={sceneVisible ? 'always' : 'never'}
             performance={{ min: instantReady ? (isMobile ? 0.8 : 0.9) : 0.72, debounce: instantReady ? 140 : 80 }}
             onCreated={({ gl }) => {
+              gl.domElement.addEventListener('webglcontextlost', (event) => {
+                event.preventDefault();
+                window.setTimeout(() => setCanvasKey((k) => k + 1), 400);
+              }, { once: true });
               gl.toneMapping = THREE.ACESFilmicToneMapping;
               gl.toneMappingExposure = 1.08;
               gl.outputColorSpace = THREE.SRGBColorSpace;
