@@ -25,6 +25,7 @@ import { motion } from "framer-motion";
 
 import GoogleTranslate from "@/components/GoogleTranslate";
 import BackgroundVideoPicker from "@/components/BackgroundVideoPicker";
+import SiteModePicker from "@/components/SiteModePicker";
 import HelpBubble from "@/components/HelpBubble";
 import { UserProfileWidget } from "@/components/UserProfileWidget";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
@@ -411,6 +412,9 @@ export const Navbar = () => {
                 autoShowDelayMs={4200}
               >
                 <BackgroundVideoPicker />
+              </HelpBubble>
+              <HelpBubble label="Mode du site" hint="Choisis un univers préconçu ou retrouve le site par défaut.">
+                <SiteModePicker />
               </HelpBubble>
               <HelpBubble
                 label="Disposition du menu"

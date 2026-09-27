@@ -1,13 +1,17 @@
 // ============= Full file contents =============
 
 import React, { useState } from "react";
+import "./Login.css";
 import { motion } from "framer-motion";
-import { Mail, Lock, ShieldCheck, LogIn } from "lucide-react";
+import { ChevronRight, Mail, Lock, ShieldCheck, LogIn } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Navbar } from "@/components/Navbar";
 import loginBackgroundVideo from "@/assets/connexion-background.mp4.asset.json";
 import loginSideVideo1 from "@/assets/login-side-1.mp4.asset.json";
+import loginSideVideo2 from "@/assets/login-side-2.mp4.asset.json";
+
+const loginSideVideos = [loginSideVideo1, loginSideVideo2];
 
 function GoogleLogo({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -28,6 +32,7 @@ export default function Login() {
   const [confirmError, setConfirmError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [compact] = useState(false);
+  const [loginSideVideoIndex, setLoginSideVideoIndex] = useState(0);
 
   const googleLogin = async () => {
     const { error } = await supabase.auth.signInWithOAuth({
@@ -114,7 +119,7 @@ export default function Login() {
       >
         <motion.div
           whileHover={{ translateY: -4 }}
-        className={`w-full max-w-md relative ${compact ? 'w-48 max-w-none' : 'max-w-sm'} glass-panel ${compact ? 'py-2 px-3' : 'px-6 py-10'} rounded-2xl shadow-[0_20px_60px_-30px_rgba(0,0,0,0.6)]`}
+        className={`w-full max-w-md relative ${compact ? 'w-48 max-w-none' : 'max-w-sm'} login-auth-panel ${compact ? 'py-2 px-3' : 'px-6 py-10'} rounded-2xl shadow-[0_20px_60px_-30px_rgba(0,0,0,0.6)]`}
           style={{ perspective: 1200 }}
         >
           <div className="flex items-center gap-3">
@@ -128,14 +133,30 @@ export default function Login() {
               )}
             </div>
             {!compact && (
-              <video
-                className="ml-auto h-10 w-20 rounded-lg object-cover pointer-events-none shrink-0"
-                autoPlay
-                loop
-                muted
-                playsInline
-                src={loginSideVideo1.url}
-              />
+              <div className="login-video-picker ml-auto flex shrink-0 items-center gap-1.5 rounded-xl p-1.5">
+                <video
+                  key={loginSideVideos[loginSideVideoIndex].asset_id}
+                  className="h-10 w-20 rounded-lg object-cover pointer-events-none"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  src={loginSideVideos[loginSideVideoIndex].url}
+                  aria-label={`Vidéo de connexion ${loginSideVideoIndex + 1} sur ${loginSideVideos.length}`}
+                  data-testid="login-side-video"
+                />
+                <button
+                  type="button"
+                  className="login-video-next grid h-9 w-9 shrink-0 place-items-center rounded-lg"
+                  onClick={() => setLoginSideVideoIndex((index) => (index + 1) % loginSideVideos.length)}
+                  aria-label="Afficher l’autre vidéo"
+                  title="Afficher l’autre vidéo"
+                  data-testid="login-side-video-next"
+                >
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
             )}
           </div>
 
