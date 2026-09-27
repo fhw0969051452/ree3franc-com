@@ -1,7 +1,7 @@
 import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
-import { Bot, Compass, Film, GripVertical, Home, Mail, Newspaper, Play, ShoppingBag, Trophy } from "lucide-react";
+import { Bot, Compass, Film, GripVertical, Home, Mail, Maximize2, Minimize2, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
 
 const FOOTER_MENU_VIDEOS = [
   "/footer-menu-drive-right.mp4",
@@ -23,16 +23,21 @@ const allDestinations = [
   { to: "/magasin", label: "Magasin", icon: ShoppingBag },
   { to: "/nous-ecrire", label: "Nous écrire", icon: Mail },
   { to: "/podium", label: "Podium", icon: Trophy },
+  { to: "/support", label: "Soutenir", icon: HeartHandshake },
 ];
 
 const footerPanel =
   "theme-panel-surface rounded-[2rem]";
 const FOOTER_VIDEO_POSITION_KEY = "ree3franc.footer-video.position.v1";
+const FOOTER_VIDEO_SIZE_KEY = "ree3franc.footer-video.size.v1";
+const FOOTER_VIDEO_DISMISSED_KEY = "ree3franc.footer-video.dismissed.v1";
 
 type FooterVideoPosition = { left: number; top: number };
 
-const clampFooterVideoPosition = (position: FooterVideoPosition): FooterVideoPosition => {
-  const width = Math.min(window.innerWidth * 0.8, 512);
+const FOOTER_VIDEO_WIDTH = { normal: 512, compact: 240 } as const;
+
+const clampFooterVideoPosition = (position: FooterVideoPosition, widthPx = FOOTER_VIDEO_WIDTH.normal): FooterVideoPosition => {
+  const width = Math.min(window.innerWidth * 0.8, widthPx);
   const height = width * 9 / 16;
   return {
     left: Math.min(Math.max(8, position.left), Math.max(8, window.innerWidth - width - 8)),
@@ -42,6 +47,20 @@ const clampFooterVideoPosition = (position: FooterVideoPosition): FooterVideoPos
 
 export const Footer = () => {
   const [footerVideoIndex, setFooterVideoIndex] = useState(0);
+  const [isVideoCompact, setIsVideoCompact] = useState(() => {
+    try {
+      return localStorage.getItem(FOOTER_VIDEO_SIZE_KEY) === "compact";
+    } catch {
+      return false;
+    }
+  });
+  const [isVideoDismissed, setIsVideoDismissed] = useState(() => {
+    try {
+      return localStorage.getItem(FOOTER_VIDEO_DISMISSED_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
   const [floatingVideoPosition, setFloatingVideoPosition] = useState<FooterVideoPosition | null>(() => {
     try {
       const saved = localStorage.getItem(FOOTER_VIDEO_POSITION_KEY);
@@ -53,6 +72,7 @@ export const Footer = () => {
   const [isDraggingVideo, setIsDraggingVideo] = useState(false);
   const dragRef = useRef<{ offsetX: number; offsetY: number; pointerX: number; pointerY: number } | null>(null);
   const inlineVideoRef = useRef<HTMLDivElement>(null);
+  const videoWidthPx = FOOTER_VIDEO_WIDTH[isVideoCompact ? "compact" : "normal"];
 
   useLayoutEffect(() => {
     if (floatingVideoPosition) return;
@@ -62,11 +82,11 @@ export const Footer = () => {
 
   useEffect(() => {
     const keepPanelVisible = () => setFloatingVideoPosition((position) =>
-      position ? clampFooterVideoPosition(position) : position,
+      position ? clampFooterVideoPosition(position, videoWidthPx) : position,
     );
     window.addEventListener("resize", keepPanelVisible);
     return () => window.removeEventListener("resize", keepPanelVisible);
-  }, []);
+  }, [videoWidthPx]);
 
   const handleVideoPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
     event.preventDefault();
@@ -113,6 +133,37 @@ export const Footer = () => {
       // Position persistence is optional.
     }
   }, [floatingVideoPosition]);
+
+  const toggleVideoCompact = () => {
+    setIsVideoCompact((current) => {
+      const next = !current;
+      try {
+        localStorage.setItem(FOOTER_VIDEO_SIZE_KEY, next ? "compact" : "normal");
+      } catch {
+        // Size persistence is optional.
+      }
+      setFloatingVideoPosition((position) => (position ? clampFooterVideoPosition(position, FOOTER_VIDEO_WIDTH[next ? "compact" : "normal"]) : position));
+      return next;
+    });
+  };
+
+  const dismissVideo = () => {
+    setIsVideoDismissed(true);
+    try {
+      localStorage.setItem(FOOTER_VIDEO_DISMISSED_KEY, "1");
+    } catch {
+      // Dismissal persistence is optional.
+    }
+  };
+
+  const restoreVideo = () => {
+    setIsVideoDismissed(false);
+    try {
+      localStorage.removeItem(FOOTER_VIDEO_DISMISSED_KEY);
+    } catch {
+      // Dismissal persistence is optional.
+    }
+  };
 
   return (
     <footer className="mt-24 px-4 pb-10 sm:px-6 lg:px-8">
@@ -163,10 +214,26 @@ export const Footer = () => {
         </div>
 
       </div>
-      {typeof document !== "undefined" && createPortal(
+      {isVideoDismissed && typeof document !== "undefined" && createPortal(
+        <button
+          type="button"
+          onClick={restoreVideo}
+          className="glass3d-panel fixed bottom-4 right-4 z-[100] flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white shadow-xl"
+          aria-label="Réafficher le lecteur vidéo flottant"
+          title="Réafficher le lecteur vidéo flottant"
+          data-testid="footer-video-restore"
+        >
+          <Video className="h-4 w-4" />
+        </button>,
+        document.body,
+      )}
+      {!isVideoDismissed && typeof document !== "undefined" && createPortal(
         <div
-          className={`glass3d-panel fixed z-[100] aspect-video w-[min(80vw,512px)] overflow-hidden rounded-xl border border-white/30 bg-white/10 shadow-xl ${floatingVideoPosition ? "" : "ml-auto"}`}
-          style={floatingVideoPosition ? { left: floatingVideoPosition.left, top: floatingVideoPosition.top } : undefined}
+          className={`glass3d-panel fixed z-[100] aspect-video overflow-hidden rounded-xl border border-white/30 bg-white/10 shadow-xl ${floatingVideoPosition ? "" : "ml-auto"}`}
+          style={{
+            width: `min(${isVideoCompact ? "45vw" : "80vw"}, ${videoWidthPx}px)`,
+            ...(floatingVideoPosition ? { left: floatingVideoPosition.left, top: floatingVideoPosition.top } : {}),
+          }}
           data-testid="footer-draggable-video"
         >
           <video
@@ -177,6 +244,8 @@ export const Footer = () => {
             muted
             playsInline
             preload="auto"
+            disablePictureInPicture
+            disableRemotePlayback
             onEnded={() => setFooterVideoIndex((current) => (current + 1) % FOOTER_MENU_VIDEOS.length)}
             data-testid="footer-menu-video"
             data-bg-video
@@ -205,6 +274,28 @@ export const Footer = () => {
           >
             <GripVertical className="h-4 w-4" />
           </button>
+          <div className="absolute right-2 top-2 z-10 flex gap-1.5">
+            <button
+              type="button"
+              onClick={toggleVideoCompact}
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-white/35 bg-black/55 text-white shadow"
+              aria-label={isVideoCompact ? "Agrandir le lecteur vidéo" : "Réduire le lecteur vidéo"}
+              title={isVideoCompact ? "Agrandir" : "Réduire"}
+              data-testid="footer-video-resize"
+            >
+              {isVideoCompact ? <Maximize2 className="h-4 w-4" /> : <Minimize2 className="h-4 w-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={dismissVideo}
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-white/35 bg-black/55 text-white shadow"
+              aria-label="Retirer le lecteur vidéo flottant"
+              title="Retirer"
+              data-testid="footer-video-dismiss"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
         </div>,
         document.body,
       )}
