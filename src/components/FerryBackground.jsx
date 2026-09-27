@@ -13,7 +13,7 @@ import { getActiveManualHubAnnouncement, toPlayableManualAnnouncement } from '..
 import { FiMoon, FiSun, FiPlay, FiPause } from 'react-icons/fi';
 import { Button } from './ui/button';
 import { Anchor, Bird, Building2, CarFront, Clapperboard, Compass, Eye, Film, Gamepad2, Landmark, LogOut, PersonStanding, Sailboat, ShipWheel, Sparkles, TrainFront, TramFront, Trees, Waves, Video } from 'lucide-react';
-import { HubArcadeSystem } from './HubArcadeSystem';
+import { HubArcadeSystem, VEHICLES, BUILDING } from './HubArcadeSystem';
 
 /* ============================================================
    FERRY BACKGROUND 3D v3 — ULTRA FESTIVAL + CONCERT + DISCO
@@ -7298,15 +7298,17 @@ function FerryGameplayHUD() {
     { label: 'Suivre le bateau', Icon: Sailboat, action: 'setBoatFollowView' },
     { label: 'Marcher (personnage)', Icon: PersonStanding, action: 'startHubWalk' },
     { label: 'Conduire (kart)', Icon: CarFront, action: 'startHubDrive' },
+    { label: 'Monter sur le bateau', Icon: ShipWheel, action: 'boardHubVehicle', args: ['boat'] },
+    { label: 'Piloter le Superyacht', Icon: Sailboat, action: 'boardHubVehicle', args: ['yacht'] },
     { label: 'Vue 1ère / 3e personne', Icon: Video, action: 'toggleHubView' },
     { label: 'Sortir du jeu', Icon: LogOut, action: 'exitHubPlay' },
   ];
 
-  const runCameraAction = (action) => {
+  const runCameraAction = (action, args) => {
     try {
       if (window.stopFerryAutoCameraSequence) window.stopFerryAutoCameraSequence();
       if (typeof window[action] === 'function') {
-        window[action]();
+        window[action](...(args || []));
       }
     } catch {
       // ignore camera action errors
@@ -7336,13 +7338,13 @@ function FerryGameplayHUD() {
 
         {!collapsed && (
           <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-9" data-testid="unified-hub-camera-icons">
-              {cameraActions.map(({ label, Icon, action }) => (
+              {cameraActions.map(({ label, Icon, action, args }) => (
                 <Button
                   key={label}
                   type="button"
                   variant="glass"
                   size="icon"
-                  onClick={() => runCameraAction(action)}
+                  onClick={() => runCameraAction(action, args)}
                   style={{ pointerEvents: 'auto', cursor: 'pointer' }}
                   className="h-10 w-10 rounded-full border-white/30 bg-white/10 text-white shadow-md hover:bg-white/20"
                   aria-label={label}
@@ -7355,6 +7357,48 @@ function FerryGameplayHUD() {
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+// ─── Invite contextuelle — monter/descendre, entrer/sortir d'un bâtiment ───
+function HubContextPrompt() {
+  const [hubMode, setHubMode] = useState('orbit');
+  const [context, setContext] = useState({ type: null, targetId: null });
+
+  useEffect(() => {
+    const onMode = (event) => setHubMode(event.detail);
+    const onContext = (event) => setContext(event.detail);
+    window.addEventListener('hub-mode-change', onMode);
+    window.addEventListener('hub-context-change', onContext);
+    return () => {
+      window.removeEventListener('hub-mode-change', onMode);
+      window.removeEventListener('hub-context-change', onContext);
+    };
+  }, []);
+
+  let label = null;
+  if (hubMode === 'hub-drive') label = 'Descendre';
+  else if (hubMode === 'hub-indoor') label = 'Sortir';
+  else if (context.type === 'board') {
+    const vehicle = VEHICLES.find((v) => v.id === context.targetId);
+    label = `Monter à bord — ${vehicle?.label ?? 'véhicule'}`;
+  } else if (context.type === 'enter') {
+    label = `Entrer — ${BUILDING.label}`;
+  }
+
+  if (!label) return null;
+
+  return (
+    <div className="fixed left-1/2 bottom-24 z-[405] -translate-x-1/2" style={{ pointerEvents: 'auto' }}>
+      <Button
+        type="button"
+        onClick={() => window.hubInteract?.()}
+        className="rounded-full border border-white/30 bg-slate-950/85 px-5 py-2 text-sm font-semibold text-white shadow-lg backdrop-blur-md hover:bg-slate-900"
+        data-testid="hub-context-prompt"
+      >
+        {label} <span className="ml-2 text-xs text-white/50">(E)</span>
+      </Button>
     </div>
   );
 }
@@ -8315,6 +8359,7 @@ const FerryBackground = memo(() => {
       {/* Camera buttons are created in pure DOM via FerryCameraButtons */}
       <FerryCameraButtons />
       <FerryGameplayHUD />
+      <HubContextPrompt />
     </>
   );
 });
