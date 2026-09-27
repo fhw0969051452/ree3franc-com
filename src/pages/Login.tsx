@@ -25,7 +25,6 @@ export function LoginForm() {
   const [confirmError, setConfirmError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [compact] = useState(false);
-  const [loginSideVideoIndex, setLoginSideVideoIndex] = useState(0);
 
   const googleLogin = async () => {
     const { error } = await supabase.auth.signInWithOAuth({

@@ -1,31 +1,46 @@
-.login-auth-panel {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.055) 58%, rgba(12, 18, 26, 0.12)) !important;
-  border: 1px solid rgba(255, 255, 255, 0.42) !important;
-  backdrop-filter: blur(30px) saturate(1.45) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(1.45) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52), 0 22px 64px -30px rgba(0, 0, 0, 0.72) !important;
+.login-side-panel-glass {
+  border-color: rgba(255, 255, 255, 0.52) !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.075) 48%, rgba(9, 15, 22, 0.14)) !important;
+  box-shadow: inset -1px 0 rgba(255, 255, 255, 0.3), 18px 0 54px -30px rgba(0, 0, 0, 0.72) !important;
+  backdrop-filter: blur(28px) saturate(1.42) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.42) !important;
 }
 
-.login-video-picker {
-  border: 1px solid rgba(255, 255, 255, 0.36);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.045));
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+.login-side-panel-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0 0 1.25rem;
 }
 
-.login-video-next {
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.14));
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84), 0 4px 14px rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  transition: background-color 160ms ease, transform 160ms ease;
+.login-side-panel-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  object-fit: cover;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
-.login-video-next:hover,
-.login-video-next:focus-visible {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0.24));
-  outline: 2px solid rgba(255, 255, 255, 0.72);
+.login-side-panel-close,
+.login-side-panel-toggle {
+  border-color: rgba(255, 255, 255, 0.76) !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.16)) !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 5px 16px rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: blur(18px) saturate(1.45) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.45) !important;
+}
+
+.login-side-panel-close:hover,
+.login-side-panel-close:focus-visible,
+.login-side-panel-toggle:hover,
+.login-side-panel-toggle:focus-visible {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.28)) !important;
+  outline: 2px solid rgba(255, 255, 255, 0.74);
   outline-offset: 2px;
 }
+
+.login-side-panel-toggle svg { color: #fff !important; stroke: #fff !important; }
