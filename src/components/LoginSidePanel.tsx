@@ -10,6 +10,7 @@ export function LoginSidePanel() {
   useEffect(() => {
     const onOpen = () => setOpen(true);
     window.addEventListener("open-login-panel", onOpen);
+    if (/\/login\/?$/.test(window.location.pathname)) setOpen(true);
     return () => window.removeEventListener("open-login-panel", onOpen);
   }, []);
 
