@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import FerryBackground from "@/components/FerryBackground";
+import { HubExperienceOverlay } from "@/components/HubExperienceOverlay";
 
 type HubMode = "free" | "ferry";
 
@@ -40,14 +41,19 @@ const HubModeSwitch = ({ mode, onChange }: { mode: HubMode; onChange: (m: HubMod
  */
 export default function HubTrainStationStandalone() {
   const [mode, setMode] = useState<HubMode>("free");
+  const initialViewApplied = useRef(false);
 
   useEffect(() => {
+    if (!initialViewApplied.current) {
+      initialViewApplied.current = true;
+      return;
+    }
     let cancelled = false;
     const applyView = (attempt = 0) => {
       if (cancelled) return;
-      const goCity = (window as unknown as Record<string, undefined | (() => void)>).startFerryAutoTour;
+      const goPark = (window as unknown as Record<string, undefined | (() => void)>).setFerryParkView;
       const goSea = (window as unknown as Record<string, undefined | (() => void)>).setFerrySeaView;
-      const target = mode === "ferry" ? goSea : goCity;
+      const target = mode === "ferry" ? goSea : goPark;
       if (typeof target === "function") {
         target();
         return;
@@ -70,6 +76,7 @@ export default function HubTrainStationStandalone() {
     >
       <HubModeSwitch mode={mode} onChange={setMode} />
       <FerryBackground />
+      <HubExperienceOverlay />
     </main>
   );
 }

@@ -10,9 +10,10 @@ import HubAudioControls from './HubAudioControls';
 import FerryTrainCityPlaza from './FerryTrainCityPlaza';
 import { getHubAnnouncementSequence } from '../data/trainAnnouncements';
 import { getActiveManualHubAnnouncement, toPlayableManualAnnouncement } from '../lib/manualHubAnnouncements';
-import { FiMoon, FiSun } from 'react-icons/fi';
+import { FiMoon, FiSun, FiPlay, FiPause } from 'react-icons/fi';
 import { Button } from './ui/button';
-import { Anchor, Bird, Building2, CarFront, Clapperboard, Compass, Eye, Film, Landmark, PersonStanding, Sailboat, ShipWheel, Sparkles, TrainFront, TramFront, Trees, Waves } from 'lucide-react';
+import { Anchor, Bird, Building2, CarFront, Clapperboard, Compass, Eye, Film, Gamepad2, Landmark, LogOut, PersonStanding, Sailboat, ShipWheel, Sparkles, TrainFront, TramFront, Trees, Waves, Video } from 'lucide-react';
+import { HubArcadeSystem } from './HubArcadeSystem';
 
 /* ============================================================
    FERRY BACKGROUND 3D v3 — ULTRA FESTIVAL + CONCERT + DISCO
@@ -20,6 +21,17 @@ import { Anchor, Bird, Building2, CarFront, Clapperboard, Compass, Eye, Film, La
    ============================================================ */
 
 const DAY = 1080; // 18 minutes par cycle complet — jour nettement plus long que la nuit
+const FERRY_ANIMATION_PREFERENCE_KEY = 'ree3franc.ferry-hub-animations.v1';
+const FERRY_AUTO_ANIMATION_DELAY = 3 * 60 * 1000;
+
+function readFerryAnimationPreference() {
+  try {
+    const stored = window.localStorage.getItem(FERRY_ANIMATION_PREFERENCE_KEY);
+    return stored === 'enabled' ? true : stored === 'disabled' ? false : null;
+  } catch {
+    return null;
+  }
+}
 
 const FREIGHTER_ROUTE_OBSTACLES = [
   { x: 7.5, z: -1.5, radius: 17, push: 2.9 },
@@ -1726,7 +1738,7 @@ function CoastalCity({ tod, isMobile = false, compactScene = false }) {
       ))}
 
       {/* Nouvelle grande place surélevée + centre-ville importé depuis Train Station */}
-      <FerryTrainCityPlaza night={night} isMobile={isMobile} compactScene={compactScene} position={[-48, -1.18, -62]} />
+      <FerryTrainCityPlaza night={night} isMobile={isMobile} compactScene={compactScene} animationsEnabled={sceneAnimationsEnabled} position={[-48, -1.18, -62]} />
 
       {/* Buildings - Qualité premium */}
       {buildings.map((b, i) => (
@@ -7012,7 +7024,10 @@ function UnifiedFreeNavigation({ controlsRef, modeRef, stopIntroRotation, isTouc
       if (modeRef.current === 'orbit' && controlsRef.current) controlsRef.current.enabled = true;
     };
     const onKeyDown = (event) => {
-      if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyQ', 'KeyE'].includes(event.code)) {
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select, [role="textbox"]'))) return;
+      if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyQ', 'KeyE', 'ShiftLeft', 'ShiftRight'].includes(event.code)) {
+        event.preventDefault();
         keysRef.current.add(event.code);
         stopIntroRotation?.();
       }
@@ -7040,9 +7055,38 @@ function UnifiedFreeNavigation({ controlsRef, modeRef, stopIntroRotation, isTouc
     const dt = Math.min(rawDelta, 0.05);
     const keys = keysRef.current;
     const pointer = pointerRef.current;
-    let throttle = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0);
-    let strafe = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0);
-    let lift = (keys.has('KeyE') ? 1 : 0) - (keys.has('KeyQ') ? 1 : 0);
+    const applyDeadZone = (value) => {
+      const magnitude = Math.abs(value);
+      return magnitude < 0.16 ? 0 : Math.sign(value) * ((magnitude - 0.16) / 0.84);
+    };
+    let gamepad = null;
+    const connectedPads = navigator.getGamepads?.();
+    if (connectedPads) {
+      for (let index = 0; index < connectedPads.length; index += 1) {
+        if (connectedPads[index]?.connected) {
+          gamepad = connectedPads[index];
+          break;
+        }
+      }
+    }
+    const gamepadAxes = gamepad?.axes ?? [];
+    const gamepadButtons = gamepad?.buttons ?? [];
+    const gamepadStrafe = applyDeadZone(gamepadAxes[0] ?? 0);
+    const gamepadThrottle = -applyDeadZone(gamepadAxes[1] ?? 0);
+    const gamepadLookX = applyDeadZone(gamepadAxes[2] ?? 0);
+    const gamepadLookY = applyDeadZone(gamepadAxes[3] ?? 0);
+    const gamepadLift = (gamepadButtons[7]?.value ?? 0) - (gamepadButtons[6]?.value ?? 0);
+    const keyboardThrottle = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0);
+    const keyboardStrafe = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0);
+    let throttle = keyboardThrottle + gamepadThrottle;
+    let strafe = keyboardStrafe + gamepadStrafe;
+    let lift = (keys.has('KeyE') ? 1 : 0) - (keys.has('KeyQ') ? 1 : 0) + gamepadLift;
+    const controls = controlsRef.current;
+    if (gamepadLookX || gamepadLookY) {
+      controls.rotateLeft(gamepadLookX * dt * 2.2);
+      controls.rotateUp(gamepadLookY * dt * 1.6);
+      stopIntroRotation?.();
+    }
     if (pointer.active) {
       const rect = gl.domElement.getBoundingClientRect();
       strafe += THREE.MathUtils.clamp((pointer.x - pointer.startX) / Math.max(90, rect.width * 0.18), -1, 1);
@@ -7057,10 +7101,11 @@ function UnifiedFreeNavigation({ controlsRef, modeRef, stopIntroRotation, isTouc
     move.y = lift;
     if (move.lengthSq() > 1) move.normalize();
     const distance = camera.position.distanceTo(controlsRef.current.target);
-    const speed = THREE.MathUtils.clamp(distance * 0.7, 8, 42);
+    const sprinting = keys.has('ShiftLeft') || keys.has('ShiftRight') || Boolean(gamepadButtons[10]?.pressed);
+    const speed = THREE.MathUtils.clamp(distance * 0.62, 7, 34) * (sprinting ? 1.55 : 1);
     const desiredVelocity = move.multiplyScalar(speed);
-    velocityRef.current.lerp(desiredVelocity, 1 - Math.exp(-7 * dt));
-    if (throttle === 0 && strafe === 0 && lift === 0) velocityRef.current.multiplyScalar(Math.exp(-6 * dt));
+    velocityRef.current.lerp(desiredVelocity, 1 - Math.exp(-8 * dt));
+    if (throttle === 0 && strafe === 0 && lift === 0) velocityRef.current.multiplyScalar(Math.exp(-5.5 * dt));
     const dx = velocityRef.current.x * dt;
     const dy = velocityRef.current.y * dt;
     const dz = velocityRef.current.z * dt;
@@ -7097,6 +7142,16 @@ function FerryCameraController({ controlsRef, cameraRef, autoRotateRef, initialV
       const sT = { x: ctrl.target.x, y: ctrl.target.y, z: ctrl.target.z };
       const eT = { x: preset.target[0], y: preset.target[1], z: preset.target[2] };
       const dist = Math.sqrt((eP.x - sP.x) ** 2 + (eP.y - sP.y) ** 2 + (eP.z - sP.z) ** 2);
+      const targetDist = Math.sqrt((eT.x - sT.x) ** 2 + (eT.y - sT.y) ** 2 + (eT.z - sT.z) ** 2);
+      if (dist < 0.25 && targetDist < 0.25 && (!preset.fov || Math.abs(cameraRef.current.fov - preset.fov) < 0.5)) {
+        cam.position.set(...preset.position);
+        ctrl.target.set(...preset.target);
+        autoRotateRef.current = enableAutoRotate;
+        ctrl.autoRotate = enableAutoRotate;
+        ctrl.update();
+        invalidate();
+        return;
+      }
       const speed = dist > 40 ? 0.012 : dist > 15 ? 0.018 : 0.028;
       let p = 0;
       const anim = () => {
@@ -7190,7 +7245,7 @@ function FerryVehicleCameraRig({ modeRef, boatRef, trainRef, carRef, controlsRef
 
   useFrame(({ camera }, delta) => {
     const mode = modeRef.current;
-    if (mode === 'orbit') return;
+    if (mode === 'orbit' || mode.startsWith('walk') || mode.startsWith('drive')) return;
     const [vehicleType, view] = mode.split('-');
     const target = vehicleType === 'train' ? trainRef.current : vehicleType === 'car' ? carRef.current : boatRef.current;
     if (!target) return;
@@ -7241,6 +7296,10 @@ function FerryGameplayHUD() {
     { label: 'Suivre l’auto', Icon: Clapperboard, action: 'setCarFollowView' },
     { label: 'À bord du bateau', Icon: ShipWheel, action: 'setBoatOnboardView' },
     { label: 'Suivre le bateau', Icon: Sailboat, action: 'setBoatFollowView' },
+    { label: 'Marcher (personnage)', Icon: PersonStanding, action: 'startHubWalk' },
+    { label: 'Conduire (kart)', Icon: CarFront, action: 'startHubDrive' },
+    { label: 'Vue 1ère / 3e personne', Icon: Video, action: 'toggleHubView' },
+    { label: 'Sortir du jeu', Icon: LogOut, action: 'exitHubPlay' },
   ];
 
   const runCameraAction = (action) => {
@@ -7301,7 +7360,7 @@ function FerryGameplayHUD() {
 }
 
 // ─── Full Scene with Mobile Optimization ────────────────────
-function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDisableHeavyEffects, preferFastDesktop, sceneHoldPaused, isTouchDevice, threeDSettings, forcedNight }) {
+function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDisableHeavyEffects, preferFastDesktop, sceneHoldPaused, sceneAnimationsEnabled, isTouchDevice, threeDSettings, forcedNight }) {
   const todRef = useRef(0.5);
   const [, forceUpdate] = useState(0);
   const controlsRef = useRef();
@@ -7318,10 +7377,9 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const introProgressRef = useRef(0);
   const introPhaseStartRef = useRef(null);
 
-  // Vue par défaut : plus haute et plus proche du centre-ville pour un plan
-  // d'ensemble qui laisse place à la tournée cinématique automatique ci-dessous.
-  const initialView = useMemo(() => ({ position: [isMobile ? -74 : -80, isMobile ? 44 : 54, isMobile ? -78 : -92], target: [-18, isMobile ? 7.6 : 8.8, isMobile ? -168 : -170], fov: isMobile ? 80 : 74 }), [isMobile]);
-  const defaultView = useMemo(() => ({ position: [isMobile ? -74 : -80, isMobile ? 44 : 54, isMobile ? -78 : -92], target: [-18, isMobile ? 7.6 : 8.8, isMobile ? -168 : -170], fov: isMobile ? 80 : 74 }), [isMobile]);
+  // Première vue : parc boisé immédiatement au sud de la gare centrale.
+  const initialView = useMemo(() => ({ position: [isMobile ? -58 : -62, isMobile ? 15 : 18, isMobile ? -118 : -116], target: [-34, 4, -148], fov: isMobile ? 76 : 70 }), [isMobile]);
+  const defaultView = initialView;
   const seaView = useMemo(() => ({ position: [isMobile ? -0.5 : -1.8, isMobile ? 8.7 : 7.2, isMobile ? 28 : 26], target: [-16, 1.8, 6], fov: isMobile ? 82 : 76 }), [isMobile]);
   const birdView = useMemo(() => ({ position: [isMobile ? 78 : 76, isMobile ? 13.2 : 11.2, isMobile ? 57 : 52], target: [52, 2.2, 31], fov: isMobile ? 94 : 86 }), [isMobile]);
   const trainCityView = useMemo(() => ({ position: [isMobile ? -74 : -80, isMobile ? 44 : 54, isMobile ? -78 : -92], target: [isMobile ? -18 : -18, isMobile ? 7.6 : 8.8, isMobile ? -168 : -170], fov: isMobile ? 80 : 74 }), [isMobile]);
@@ -7329,7 +7387,7 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const panoramaView = useMemo(() => ({ position: [isMobile ? 24 : 22, isMobile ? 21 : 18.5, isMobile ? 56 : 51], target: [20, 2, 18], fov: isMobile ? 106 : 98 }), [isMobile]);
   const placeViews = useMemo(() => ({
     marina: { position: [isMobile ? 50 : 55, isMobile ? 9 : 12, isMobile ? 6 : 13], target: [38, 6, -12], fov: isMobile ? 72 : 66 },
-    park: { position: [isMobile ? 8 : 11, isMobile ? 6 : 8, isMobile ? -46 : -41], target: [0, 4, -60], fov: isMobile ? 72 : 66 },
+    park: { position: [isMobile ? -58 : -62, isMobile ? 15 : 18, isMobile ? -118 : -116], target: [-34, 4, -148], fov: isMobile ? 76 : 70 },
     poolBridge: { position: [isMobile ? 7 : 9, isMobile ? 4.5 : 5, isMobile ? -91 : -95], target: [0, 2, -80], fov: isMobile ? 66 : 60 },
     satelliteStations: { position: [0, isMobile ? 82 : 72, isMobile ? -42 : -48], target: [0, 5, -100], fov: isMobile ? 106 : 96 },
     cinema: { position: [isMobile ? -36 : -33, isMobile ? 6 : 7, isMobile ? -145 : -144], target: [-24, 5, -158], fov: isMobile ? 64 : 58 },
@@ -7923,7 +7981,7 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
       controlsRef.current.autoRotate = autoRotateRef.current;
     }
 
-    if (cameraRef.current && controlsRef.current) {
+    if (cameraRef.current && controlsRef.current && vehicleCameraModeRef.current === 'orbit') {
       const cam = cameraRef.current;
       const ctrl = controlsRef.current;
       const isOverNewWorld = ctrl.target.z < 12 && ctrl.target.z > -230 && Math.abs(ctrl.target.x) < 210;
@@ -7947,13 +8005,14 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
     <FerryVehicleCameraRig modeRef={vehicleCameraModeRef} boatRef={trackedBoatRef} trainRef={trackedTrainRef} carRef={trackedCarRef} controlsRef={controlsRef} isMobile={isMobile} />
     <UnifiedFreeNavigation controlsRef={controlsRef} modeRef={vehicleCameraModeRef} stopIntroRotation={stopIntroRotation} isTouchDevice={isTouchDevice} />
     <ClickToFly controlsRef={controlsRef} cameraRef={cameraRef} autoRotateRef={autoRotateRef} stopIntroRotation={stopIntroRotation} modeRef={vehicleCameraModeRef} />
+    <HubArcadeSystem controlsRef={controlsRef} modeRef={vehicleCameraModeRef} stopIntroRotation={stopIntroRotation} night={night} />
     <Sky tod={tod} />
     <Lighting tod={tod} />
     <FerryQualityPolish tod={tod} qualityTier={qualityTier} />
     <Celestial tod={tod} />
     <Ocean tod={tod} qualityBoost={seaQualityBoost} />
     {!isMobile && <Foam qualityBoost={seaQualityBoost} />}
-    <FerryTrainCityPlaza night={night} isMobile={isMobile} compactScene={compactScene} position={[-24, -1.18, -62]} trackedTrainRef={trackedTrainRef} trackedCarRef={trackedCarRef} />
+    <FerryTrainCityPlaza night={night} isMobile={isMobile} compactScene={compactScene} animationsEnabled={sceneAnimationsEnabled} position={[-24, -1.18, -62]} trackedTrainRef={trackedTrainRef} trackedCarRef={trackedCarRef} />
     <Ferry tod={tod} />
     <JetSkis tod={tod} />
     <Seagulls tod={tod} />
@@ -8008,14 +8067,17 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
 
 // ─── Export with Performance Optimization ───────────────────
 const FerryBackground = memo(() => {
-  const { isMobile, isTablet, isLowPower, threeDSettings, isTouchDevice, shouldReduceParticles, shouldDisableHeavyEffects, preferFastDesktop } = useMobileOptimization();
+  const { isMobile, isTablet, isLowPower, threeDSettings, isTouchDevice, shouldReduceAnimations, shouldReduceParticles, shouldDisableHeavyEffects, preferFastDesktop } = useMobileOptimization();
   const soundEffects = useSoundEffects();
   const { playShipHorn, playSeagull, startOceanAmbient, playStationAnnouncement, stopAnnouncementAudio, isMuted } = soundEffects;
   const [sceneHoldPaused, setSceneHoldPaused] = useState(false);
+  const [animationPreference, setAnimationPreference] = useState(readFerryAnimationPreference);
+  const [sceneAnimationsEnabled, setSceneAnimationsEnabled] = useState(() => animationPreference === true);
   const [instantReady, setInstantReady] = useState(false);
   const [currentAnnouncement, setCurrentAnnouncement] = useState(null);
   const [forcedNight, setForcedNight] = useState(false);
   const [sceneVisible, setSceneVisible] = useState(true);
+  const [gamepadConnected, setGamepadConnected] = useState(false);
   const [canvasKey, setCanvasKey] = useState(0);
   const sceneWrapRef = useRef(null);
 
@@ -8033,6 +8095,37 @@ const FerryBackground = memo(() => {
     return () => { document.removeEventListener('visibilitychange', update); io?.disconnect(); };
   }, []);
 
+  useEffect(() => {
+    const syncGamepad = () => {
+      const pads = navigator.getGamepads?.();
+      setGamepadConnected(Boolean(pads && Array.from(pads).some((pad) => pad?.connected)));
+    };
+    syncGamepad();
+    window.addEventListener('gamepadconnected', syncGamepad);
+    window.addEventListener('gamepaddisconnected', syncGamepad);
+    return () => {
+      window.removeEventListener('gamepadconnected', syncGamepad);
+      window.removeEventListener('gamepaddisconnected', syncGamepad);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!sceneVisible || animationPreference !== null || sceneAnimationsEnabled || shouldReduceAnimations) return undefined;
+    const autoStart = window.setTimeout(() => setSceneAnimationsEnabled(true), FERRY_AUTO_ANIMATION_DELAY);
+    return () => window.clearTimeout(autoStart);
+  }, [animationPreference, sceneAnimationsEnabled, sceneVisible, shouldReduceAnimations]);
+
+  const toggleSceneAnimations = () => {
+    const nextEnabled = !sceneAnimationsEnabled;
+    setSceneAnimationsEnabled(nextEnabled);
+    setAnimationPreference(nextEnabled);
+    try {
+      window.localStorage.setItem(FERRY_ANIMATION_PREFERENCE_KEY, nextEnabled ? 'enabled' : 'disabled');
+    } catch {
+      // Keep the control usable when browser storage is unavailable.
+    }
+  };
+
   const canvasShadows = Boolean(threeDSettings?.shadows) && !isMobile && !isLowPower && !shouldDisableHeavyEffects;
   const detectedDpr = threeDSettings?.dpr || 1.35;
   const baseDpr = isMobile
@@ -8044,17 +8137,17 @@ const FerryBackground = memo(() => {
 
   // Play seagull sounds periodically
   useEffect(() => {
-    if (isMobile || isLowPower) return undefined;
+    if (!sceneAnimationsEnabled || isMobile || isLowPower) return undefined;
     const seagullInterval = setInterval(() => {
       if (Math.random() > 0.6) {
         playSeagull?.();
       }
     }, 28000);
     return () => clearInterval(seagullInterval);
-  }, [playSeagull, isMobile, isLowPower]);
+  }, [playSeagull, isMobile, isLowPower, sceneAnimationsEnabled]);
 
   useEffect(() => {
-    if (isMuted) return undefined;
+    if (isMuted || !sceneAnimationsEnabled) return undefined;
     // Équilibre d'origine : d'abord les annonces de gare (départs/arrivées),
     // puis ponctuellement une annonce de lieux/humour pour varier.
     const ROTATION = [
@@ -8096,7 +8189,7 @@ const FerryBackground = memo(() => {
       clearInterval(interval);
       stopAnnouncementAudio?.();
     };
-  }, [isMuted, playStationAnnouncement, stopAnnouncementAudio]);
+  }, [isMuted, playStationAnnouncement, stopAnnouncementAudio, sceneAnimationsEnabled]);
 
   useEffect(() => {
     const timer = setTimeout(() => setInstantReady(true), 900);
@@ -8121,18 +8214,18 @@ const FerryBackground = memo(() => {
           <Canvas 
             key={canvasKey}
             shadows={canvasShadows}
-            camera={{ position: [isMobile ? 20 : 19, isMobile ? 9.2 : 7.6, isMobile ? 20 : 18], fov: isMobile ? 74 : 68, near: 0.1, far: 5200 }}
+            camera={{ position: [isMobile ? -58 : -62, isMobile ? 15 : 18, isMobile ? -118 : -116], fov: isMobile ? 76 : 70, near: 0.1, far: 5200 }}
             dpr={instantReady ? baseDpr : initialDpr}
             gl={{ 
               antialias: !isMobile && !isLowPower,
               alpha: false, 
-              powerPreference: isMobile || isLowPower ? 'default' : 'high-performance',
+              powerPreference: isMobile || isLowPower || shouldDisableHeavyEffects ? 'low-power' : 'default',
               precision: isMobile || isTablet || isLowPower ? 'mediump' : 'highp',
               stencil: false,
               depth: true,
               preserveDrawingBuffer: false,
             }}
-            frameloop={sceneVisible ? 'always' : 'never'}
+            frameloop={sceneVisible ? (sceneAnimationsEnabled ? 'always' : 'demand') : 'never'}
             performance={{ min: instantReady ? (isMobile ? 0.8 : 0.9) : 0.72, debounce: instantReady ? 140 : 80 }}
             onCreated={({ gl }) => {
               gl.domElement.addEventListener('webglcontextlost', (event) => {
@@ -8148,12 +8241,22 @@ const FerryBackground = memo(() => {
               }
             }}
           >
-            <Scene isMobile={isMobile} isTablet={isTablet} isLowPower={isLowPower} shouldReduceParticles={shouldReduceParticles} shouldDisableHeavyEffects={shouldDisableHeavyEffects} preferFastDesktop={preferFastDesktop} sceneHoldPaused={sceneHoldPaused} isTouchDevice={isTouchDevice} threeDSettings={threeDSettings} forcedNight={forcedNight} />
+            <Scene isMobile={isMobile} isTablet={isTablet} isLowPower={isLowPower} shouldReduceParticles={shouldReduceParticles} shouldDisableHeavyEffects={shouldDisableHeavyEffects} preferFastDesktop={preferFastDesktop} sceneHoldPaused={sceneHoldPaused} sceneAnimationsEnabled={sceneAnimationsEnabled} isTouchDevice={isTouchDevice} threeDSettings={threeDSettings} forcedNight={forcedNight} />
           </Canvas>
         </div>
         
         {/* Audio Controls for Ferry — visible on the upper edge like the Train Hub */}
         <div className="fixed right-3 top-3 z-[410] flex flex-col gap-2" style={{ pointerEvents: 'auto' }}>
+          <div
+            className="flex h-9 w-9 items-center justify-center rounded-full text-white"
+            style={{ background: 'rgba(8,18,30,0.42)', border: `1px solid ${gamepadConnected ? 'rgba(74,222,128,0.72)' : 'rgba(255,255,255,0.18)'}`, opacity: gamepadConnected ? 1 : 0.55 }}
+            role="status"
+            aria-label={gamepadConnected ? 'Manette connectée' : 'Aucune manette détectée'}
+            title={gamepadConnected ? 'Manette connectée · sticks pour explorer, gâchettes pour monter/descendre' : 'Connecter une manette pour jouer'}
+            data-testid="ferry-gamepad-status"
+          >
+            <Gamepad2 className="h-4 w-4" aria-hidden="true" />
+          </div>
           <HubAudioControls 
             hubType="ferry" 
             soundEffects={soundEffects}
@@ -8163,6 +8266,20 @@ const FerryBackground = memo(() => {
               window.setTimeout(() => setCurrentAnnouncement(null), announcement.displayMs || 10000);
             }}
           />
+          <motion.button
+            type="button"
+            onClick={toggleSceneAnimations}
+            className="flex h-9 w-9 items-center justify-center rounded-full text-white"
+            style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.22)' }}
+            whileHover={{ background: 'rgba(255,255,255,0.13)', scale: 1.1 }}
+            whileTap={{ scale: 0.88 }}
+            data-testid="ferry-scene-animations-toggle"
+            aria-label={sceneAnimationsEnabled ? 'Mettre en pause le mode jeu 3D' : 'Activer le mode jeu 3D'}
+            aria-pressed={sceneAnimationsEnabled}
+            title={sceneAnimationsEnabled ? 'Mettre en pause le monde animé' : shouldReduceAnimations ? 'Lancer manuellement le mode jeu (recommandé sur cet appareil)' : animationPreference === null ? 'Lancer maintenant ; le monde animé démarre automatiquement après 3 minutes' : 'Lancer le monde animé'}
+          >
+            {sceneAnimationsEnabled ? <FiPause size={15} /> : <FiPlay size={15} />}
+          </motion.button>
           <motion.button
             type="button"
             onClick={() => setForcedNight((value) => !value)}

@@ -19,6 +19,7 @@ export function FerryTrainCityPlaza({
   scale = [1, 1, 1],
   isMobile = false,
   compactScene = false,
+  animationsEnabled = false,
   trackedTrainRef = null,
   trackedCarRef = null,
 }) {
@@ -65,7 +66,7 @@ export function FerryTrainCityPlaza({
   const [territoryGroundStep, setTerritoryGroundStep] = useState(-1);
 
   useEffect(() => {
-    if (!shuffledTerritoryGroundPalette.length) return undefined;
+    if (!animationsEnabled || !shuffledTerritoryGroundPalette.length) return undefined;
 
     let rotationInterval;
     const firstShiftTimeout = setTimeout(() => {
@@ -79,7 +80,7 @@ export function FerryTrainCityPlaza({
       clearTimeout(firstShiftTimeout);
       if (rotationInterval) clearInterval(rotationInterval);
     };
-  }, [shuffledTerritoryGroundPalette]);
+  }, [animationsEnabled, shuffledTerritoryGroundPalette]);
 
   const territoryGroundColor = territoryGroundStep < 0
     ? defaultTerritoryGroundColor
