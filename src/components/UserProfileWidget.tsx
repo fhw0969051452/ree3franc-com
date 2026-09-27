@@ -14,7 +14,7 @@ export function UserProfileWidget() {
     return (
       <motion.button
         type="button"
-        onClick={() => navigate("/login")}
+        onClick={() => window.dispatchEvent(new CustomEvent("open-login-panel"))}
         title="Ton espace"
         aria-label="Ton espace"
         data-testid="navbar-login-orb-button"
