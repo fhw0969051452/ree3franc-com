@@ -41,7 +41,6 @@ const clampFooterVideoPosition = (position: FooterVideoPosition, widthPx = FOOTE
 };
 
 export const Footer = () => {
-  const [footerVideoIndex, setFooterVideoIndex] = useState(0);
   const [isVideoCompact, setIsVideoCompact] = useState(() => {
     try {
       return localStorage.getItem(FOOTER_VIDEO_SIZE_KEY) === "compact";
@@ -49,11 +48,12 @@ export const Footer = () => {
       return false;
     }
   });
+  // The floating player ships empty: it starts closed and only offers a way to open it.
   const [isVideoDismissed, setIsVideoDismissed] = useState(() => {
     try {
-      return localStorage.getItem(FOOTER_VIDEO_DISMISSED_KEY) === "1";
+      return localStorage.getItem(FOOTER_VIDEO_DISMISSED_KEY) !== "0";
     } catch {
-      return false;
+      return true;
     }
   });
   const [floatingVideoPosition, setFloatingVideoPosition] = useState<FooterVideoPosition | null>(() => {
