@@ -3,11 +3,6 @@ import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 
 import { Link } from "react-router-dom";
 import { Bot, Compass, Film, GripVertical, Home, Mail, Maximize2, Minimize2, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
 
-const FOOTER_MENU_VIDEOS = [
-  "/footer-menu-drive-right.mp4",
-  "/footer-menu-drive-background.mp4",
-  "/footer-menu-drive-third.mp4",
-];
 const FOOTER_BACKGROUND_VIDEO = "/footer-menu-new-background-4.mp4";
 
 // Unique destinations — no duplicates between nav and content
