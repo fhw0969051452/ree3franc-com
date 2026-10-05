@@ -1,7 +1,6 @@
 import { PageShell } from "@/components/PageShell";
 import HomeTrailerShowcase from "@/components/HomeTrailerShowcase";
 import momentsTopVideo from "@/assets/moments-top.mp4.asset.json";
-import momentsMondeBottomVideo from "@/assets/moments-monde-bottom-video.mp4.asset.json";
 
 const Index = () => {
   return (

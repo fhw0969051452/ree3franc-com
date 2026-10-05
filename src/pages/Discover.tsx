@@ -76,17 +76,6 @@ const Discover = () => {
             />
           </div>
         </section>
-        <section className="container mx-auto max-w-4xl px-4 pb-10 pt-8 lg:px-8">
-          <video
-            src={momentsMondeBottomVideo.url}
-            className="block h-auto max-h-[70vh] w-full rounded-2xl border border-white/10 bg-black/40 object-contain shadow-2xl"
-            autoPlay
-            loop
-            muted
-            playsInline
-            aria-label="Vidéo de fin de la page Monde"
-          />
-        </section>
       </main>
     </PageShell>
   );
