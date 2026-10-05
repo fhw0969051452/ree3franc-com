@@ -802,6 +802,28 @@ function Actualites() {
       } catch (err) {
         if ((err as Error).name === "AbortError") return;
         console.error("Actus fetch error", err);
+        // Secours autonome : archives locales de l'appareil, puis catalogue intégré au site.
+        try {
+          const { readNewsArchive } = await import("@/lib/newsArchive");
+          const { getMockNews } = await import("@/data/mockNews");
+          const archived = await readNewsArchive().catch(() => []);
+          const fallback = getMockNews(PAGE_SIZE, (page - 1) * PAGE_SIZE);
+          if (slug) {
+            const found = [...archived, ...fallback.items].find((i: any) => i.slug === slug);
+            if (found) { setDetail({ item: found, related: [] } as any); setHome(null); setListing(null); return; }
+          } else if (archived.length >= 10) {
+            const items = archived as any[];
+            setHome({ ...fallback.homeData, hero: items.slice(0, 3), featured: items.slice(3, 9), latest: items.slice(9, 21), trending: items.slice(21, 26) } as any);
+            setListing({ ...fallback.listingData, items: items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), total: items.length } as any);
+            setDetail(null);
+            return;
+          } else {
+            setHome(fallback.homeData as any);
+            setListing(fallback.listingData as any);
+            setDetail(null);
+            return;
+          }
+        } catch { /* affiche le message ci-dessous */ }
         setError("Impossible de charger les actus premium pour le moment.");
       } finally {
         setLoading(false);

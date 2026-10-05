@@ -34,7 +34,7 @@ const FOOTER_VIDEO_DISMISSED_KEY = "ree3franc.footer-video.dismissed.v1";
 
 type FooterVideoPosition = { left: number; top: number };
 
-const FOOTER_VIDEO_WIDTH = { normal: 512, compact: 240 } as const;
+const FOOTER_VIDEO_WIDTH: { normal: number; compact: number } = { normal: 512, compact: 240 };
 
 const clampFooterVideoPosition = (position: FooterVideoPosition, widthPx = FOOTER_VIDEO_WIDTH.normal): FooterVideoPosition => {
   const width = Math.min(window.innerWidth * 0.8, widthPx);
