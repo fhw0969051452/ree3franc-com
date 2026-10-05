@@ -154,7 +154,7 @@ export const Footer = () => {
   const restoreVideo = () => {
     setIsVideoDismissed(false);
     try {
-      localStorage.removeItem(FOOTER_VIDEO_DISMISSED_KEY);
+      localStorage.setItem(FOOTER_VIDEO_DISMISSED_KEY, "0");
     } catch {
       // Dismissal persistence is optional.
     }
