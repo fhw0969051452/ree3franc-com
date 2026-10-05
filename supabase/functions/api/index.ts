@@ -1310,15 +1310,31 @@ function mapCinemetaItem(raw: any, kind: "movie" | "tv") {
     platform: "",
     description: String(raw?.description || "").trim(),
     externalUrl: imdb.startsWith("tt") ? `https://www.imdb.com/title/${imdb}/` : null,
-    trailerId: null,
+    trailerId: cinemetaTrailerId(raw),
   };
 }
 
-async function cinemetaCatalog(kind: "movie" | "tv", genre: string, skip: number) {
+// Trailer YouTube fourni gratuitement par Cinemeta (champ trailers / trailerStreams).
+function cinemetaTrailerId(raw: any): string | null {
+  const list = [
+    ...(Array.isArray(raw?.trailers) ? raw.trailers.map((t: any) => t?.source) : []),
+    ...(Array.isArray(raw?.trailerStreams) ? raw.trailerStreams.map((t: any) => t?.ytId) : []),
+  ];
+  const id = list.find((value) => typeof value === "string" && /^[\w-]{11}$/.test(value));
+  return id || null;
+}
+
+// Années récentes explorées en priorité pour remonter les nouveaux trailers.
+const CINEMETA_RECENT_YEARS = (() => {
+  const now = new Date().getFullYear();
+  return [now + 1, now, now - 1, now - 2].map(String);
+})();
+
+async function cinemetaCatalog(kind: "movie" | "tv", genre: string, skip: number, catalog = "top") {
   const type = kind === "movie" ? "movie" : "series";
   const suffix = skip > 0 ? `genre=${encodeURIComponent(genre)}&skip=${skip}` : `genre=${encodeURIComponent(genre)}`;
   try {
-    const res = await fetch(`https://v3-cinemeta.strem.io/catalog/${type}/top/${suffix}.json`, {
+    const res = await fetch(`https://v3-cinemeta.strem.io/catalog/${type}/${catalog}/${suffix}.json`, {
       headers: { accept: "application/json" },
     });
     if (!res.ok) return [];
