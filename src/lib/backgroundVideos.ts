@@ -7,7 +7,7 @@ import video3 from "@/assets/9cb5063160_1.mp4.asset.json";
 import video4 from "@/assets/9cb5061260_1.mp4.asset.json";
 import video5 from "@/assets/9cb5206160_1.mp4.asset.json";
 
-const defaultBackgroundImage = "/background-default-drive.png";
+const defaultBackgroundImage = "/footer-banner-background.jpg";
 
 export type BackgroundVideoOption = {
   id: string;
