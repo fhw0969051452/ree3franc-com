@@ -7,7 +7,7 @@ import video3 from "@/assets/9cb5063160_1.mp4.asset.json";
 import video4 from "@/assets/9cb5061260_1.mp4.asset.json";
 import video5 from "@/assets/9cb5206160_1.mp4.asset.json";
 
-const defaultBackgroundImage = "/background-default-drive.png";
+const defaultBackgroundImage = "/footer-banner-background.jpg";
 
 export type BackgroundVideoOption = {
   id: string;
@@ -29,9 +29,10 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
 ];
 
 export const DEFAULT_BACKGROUND_VIDEO_ID = BACKGROUND_VIDEOS[0].id;
-export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = ["bg-contact", "bg-latest", "bg-new-default", "bg-1"];
+// Fond par défaut : uniquement l'image fournie (la vidéo a été remplacée).
+export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = ["bg-contact"];
 export const BACKGROUND_VIDEO_STORAGE_KEY = "ree3franc:background-video";
-const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "ree3franc:background-video-default:v5";
+const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "ree3franc:background-video-default:v6";
 export const BACKGROUND_VIDEO_PAGES_KEY = "ree3franc:background-video-pages";
 export const BACKGROUND_VIDEO_PLAYBACK_KEY = "ree3franc:background-video-playback";
 export const BACKGROUND_VIDEO_EVENT = "ree3franc:background-video-change";
@@ -72,11 +73,10 @@ export const getGlobalBackgroundVideoId = (): string => {
     const stored = localStorage.getItem(BACKGROUND_VIDEO_STORAGE_KEY);
     const migrated = localStorage.getItem(BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY) === "done";
     if (!migrated) {
+      // Nouveau fond par défaut (image fournie) : on réinitialise une seule fois.
       localStorage.setItem(BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY, "done");
-      if (!stored || stored === "bg-1" || stored === "bg-new-default" || stored === "bg-latest") {
-        localStorage.setItem(BACKGROUND_VIDEO_STORAGE_KEY, DEFAULT_BACKGROUND_VIDEO_ID);
-        return DEFAULT_BACKGROUND_VIDEO_ID;
-      }
+      localStorage.setItem(BACKGROUND_VIDEO_STORAGE_KEY, DEFAULT_BACKGROUND_VIDEO_ID);
+      return DEFAULT_BACKGROUND_VIDEO_ID;
     }
     if (stored && BACKGROUND_VIDEOS.some((video) => video.id === stored)) return stored;
   } catch {
