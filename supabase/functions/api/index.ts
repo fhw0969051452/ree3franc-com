@@ -1348,10 +1348,18 @@ async function cinemetaCatalog(kind: "movie" | "tv", genre: string, skip: number
 type MoviePlan =
   | ["itunes", string, "movie" | "tv", string]
   | ["tvmaze", string, "tv", string]
-  | ["cinemeta", string, "movie" | "tv", string];
+  | ["cinemeta", string, "movie" | "tv", string]
+  | ["cinemeta-year", string, "movie" | "tv", string];
 
 function buildMoviePlans(): MoviePlan[] {
   const plans: MoviePlan[] = [];
+  // Nouveautés d'abord : sorties récentes et à venir (avec trailers).
+  for (const year of CINEMETA_RECENT_YEARS) {
+    for (let page = 0; page < 6; page += 1) {
+      plans.push(["cinemeta-year", year, "movie", String(page * 50)]);
+      plans.push(["cinemeta-year", year, "tv", String(page * 50)]);
+    }
+  }
   // Films & séries IMDb (Cinemeta) : la source principale pour les films.
   for (const genre of CINEMETA_GENRES) {
     for (let page = 0; page < CINEMETA_PAGES; page += 1) {
@@ -1426,6 +1434,7 @@ async function buildMoviesCatalog(previous: any[] = []) {
       slice.map((plan) => {
         if (plan[0] === "tvmaze") return tvmazePage(Number(plan[1]));
         if (plan[0] === "cinemeta") return cinemetaCatalog(plan[2], plan[1], Number(plan[3]));
+        if (plan[0] === "cinemeta-year") return cinemetaCatalog(plan[2], plan[1], Number(plan[3]), "year");
         return itunesSearch(plan[1], plan[2], plan[3]);
       }),
     );
@@ -1434,12 +1443,18 @@ async function buildMoviesCatalog(previous: any[] = []) {
       for (const raw of batch[slot]) {
         const mapped = plan[0] === "tvmaze"
           ? mapTvmazeShow(raw)
-          : plan[0] === "cinemeta"
+          : plan[0] === "cinemeta" || plan[0] === "cinemeta-year"
             ? mapCinemetaItem(raw, plan[2])
             : mapItunesItem(raw, plan[2]);
         if (!mapped) continue;
         const key = titleKeyOf(mapped.title);
-        if (!key || byTitle.has(key)) continue;
+        if (!key) continue;
+        if (byTitle.has(key)) {
+          // Titre connu : on complète seulement son trailer s'il manquait.
+          const existing = byId.get(mapped.id);
+          if (existing && !existing.trailerId && mapped.trailerId) existing.trailerId = mapped.trailerId;
+          continue;
+        }
         byTitle.add(key);
         byId.set(mapped.id, mapped);
       }
