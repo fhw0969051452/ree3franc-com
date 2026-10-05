@@ -73,11 +73,10 @@ export const getGlobalBackgroundVideoId = (): string => {
     const stored = localStorage.getItem(BACKGROUND_VIDEO_STORAGE_KEY);
     const migrated = localStorage.getItem(BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY) === "done";
     if (!migrated) {
+      // Nouveau fond par défaut (image fournie) : on réinitialise une seule fois.
       localStorage.setItem(BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY, "done");
-      if (!stored || stored === "bg-1" || stored === "bg-new-default" || stored === "bg-latest") {
-        localStorage.setItem(BACKGROUND_VIDEO_STORAGE_KEY, DEFAULT_BACKGROUND_VIDEO_ID);
-        return DEFAULT_BACKGROUND_VIDEO_ID;
-      }
+      localStorage.setItem(BACKGROUND_VIDEO_STORAGE_KEY, DEFAULT_BACKGROUND_VIDEO_ID);
+      return DEFAULT_BACKGROUND_VIDEO_ID;
     }
     if (stored && BACKGROUND_VIDEOS.some((video) => video.id === stored)) return stored;
   } catch {
