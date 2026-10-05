@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { PageShell } from "@/components/PageShell";
 import { getSiteOrigin } from "@/lib/siteOrigin";
-import momentsMondeBottomVideo from "@/assets/moments-monde-bottom-video.mp4.asset.json";
 import shopLeftVideo from "@/assets/shop-left-video.mp4.asset.json";
 import shopCenterVideo from "@/assets/shop-center-video.mp4.asset.json";
 import magasinBordDroitHaut from "@/assets/magasin-bord-droit-haut.mp4.asset.json";
@@ -75,17 +74,6 @@ const Discover = () => {
               aria-label="Vidéo Monde droite"
             />
           </div>
-        </section>
-        <section className="container mx-auto max-w-4xl px-4 pb-10 pt-8 lg:px-8">
-          <video
-            src={momentsMondeBottomVideo.url}
-            className="block h-auto max-h-[70vh] w-full rounded-2xl border border-white/10 bg-black/40 object-contain shadow-2xl"
-            autoPlay
-            loop
-            muted
-            playsInline
-            aria-label="Vidéo de fin de la page Monde"
-          />
         </section>
       </main>
     </PageShell>
