@@ -214,8 +214,8 @@ export const Footer = () => {
           type="button"
           onClick={restoreVideo}
           className="glass3d-panel fixed bottom-4 right-4 z-[100] flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white shadow-xl"
-          aria-label="Réafficher le lecteur vidéo flottant"
-          title="Réafficher le lecteur vidéo flottant"
+          aria-label="Ouvrir le lecteur flottant"
+          title="Ouvrir le lecteur flottant"
           data-testid="footer-video-restore"
         >
           <Video className="h-4 w-4" />
