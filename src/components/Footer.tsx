@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 
 import { Link } from "react-router-dom";
 import { Bot, Compass, Film, GripVertical, Home, Mail, Maximize2, Minimize2, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
 
-const FOOTER_BACKGROUND_VIDEO = "/footer-menu-new-background-4.mp4";
+const FOOTER_BACKGROUND_IMAGE = "/footer-banner-background.jpg";
 
 // Unique destinations — no duplicates between nav and content
 const allDestinations = [
@@ -168,15 +168,13 @@ export const Footer = () => {
         </span>
       </div>
       <div className={`relative mx-auto min-h-[420px] w-full max-w-[1600px] overflow-hidden ${footerPanel}`} data-testid="site-footer-shell">
-        <video
+        <img
           className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center opacity-100"
-          src={FOOTER_BACKGROUND_VIDEO}
+          src={FOOTER_BACKGROUND_IMAGE}
+          alt=""
           aria-hidden="true"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
+          loading="lazy"
+          decoding="async"
           data-testid="footer-backdrop-video"
         />
         <div className="pointer-events-none absolute inset-0 z-0 bg-[rgba(255,255,255,0.12)]" />

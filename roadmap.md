@@ -63,5 +63,3 @@
 - [ ] Ajouter la vidéo 7 à droite du Magasin dès sa réception.
 - [x] Vérifier les trois pages sur ordinateur; la vérification mobile finale attend la vidéo 7.
 
-- Bannière menu bas: remplacer l'image de fond par le fichier Drive 1icPBbqxmprOblMTGpxddcSwrpiCIrlks
-- Bannière menu bas: changer aussi la vidéo de fond
