@@ -231,19 +231,10 @@ export const Footer = () => {
           }}
           data-testid="footer-draggable-video"
         >
-          <video
-            className="h-full w-full bg-transparent object-contain object-center"
-            key={FOOTER_MENU_VIDEOS[footerVideoIndex]}
-            src={FOOTER_MENU_VIDEOS[footerVideoIndex]}
-            autoPlay
-            muted
-            playsInline
-            preload="auto"
-            disablePictureInPicture
-            disableRemotePlayback
-            onEnded={() => setFooterVideoIndex((current) => (current + 1) % FOOTER_MENU_VIDEOS.length)}
+          <div
+            className="pointer-events-none flex h-full w-full items-center justify-center"
+            aria-hidden="true"
             data-testid="footer-menu-video"
-            data-bg-video
           />
           <button
             type="button"
