@@ -34,7 +34,7 @@ const Index = () => {
       </section>
 
       <HomeTrailerShowcase />
-
+    </PageShell>
   );
 };
 
