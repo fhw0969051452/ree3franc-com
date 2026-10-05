@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { PageShell } from "@/components/PageShell";
 import { getSiteOrigin } from "@/lib/siteOrigin";
-import momentsMondeBottomVideo from "@/assets/moments-monde-bottom-video.mp4.asset.json";
 import shopLeftVideo from "@/assets/shop-left-video.mp4.asset.json";
 import shopCenterVideo from "@/assets/shop-center-video.mp4.asset.json";
 import magasinBordDroitHaut from "@/assets/magasin-bord-droit-haut.mp4.asset.json";
