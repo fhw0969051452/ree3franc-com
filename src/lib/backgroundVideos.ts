@@ -29,7 +29,8 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
 ];
 
 export const DEFAULT_BACKGROUND_VIDEO_ID = BACKGROUND_VIDEOS[0].id;
-export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = ["bg-contact", "bg-latest", "bg-new-default", "bg-1"];
+// Fond par défaut : uniquement l'image fournie (la vidéo a été remplacée).
+export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = ["bg-contact"];
 export const BACKGROUND_VIDEO_STORAGE_KEY = "ree3franc:background-video";
 const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "ree3franc:background-video-default:v5";
 export const BACKGROUND_VIDEO_PAGES_KEY = "ree3franc:background-video-pages";
