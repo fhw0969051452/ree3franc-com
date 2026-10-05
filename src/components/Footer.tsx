@@ -3,11 +3,6 @@ import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 
 import { Link } from "react-router-dom";
 import { Bot, Compass, Film, GripVertical, Home, Mail, Maximize2, Minimize2, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
 
-const FOOTER_MENU_VIDEOS = [
-  "/footer-menu-drive-right.mp4",
-  "/footer-menu-drive-background.mp4",
-  "/footer-menu-drive-third.mp4",
-];
 const FOOTER_BACKGROUND_VIDEO = "/footer-menu-new-background-4.mp4";
 
 // Unique destinations — no duplicates between nav and content
@@ -46,7 +41,6 @@ const clampFooterVideoPosition = (position: FooterVideoPosition, widthPx = FOOTE
 };
 
 export const Footer = () => {
-  const [footerVideoIndex, setFooterVideoIndex] = useState(0);
   const [isVideoCompact, setIsVideoCompact] = useState(() => {
     try {
       return localStorage.getItem(FOOTER_VIDEO_SIZE_KEY) === "compact";
@@ -54,11 +48,12 @@ export const Footer = () => {
       return false;
     }
   });
+  // The floating player ships empty: it starts closed and only offers a way to open it.
   const [isVideoDismissed, setIsVideoDismissed] = useState(() => {
     try {
-      return localStorage.getItem(FOOTER_VIDEO_DISMISSED_KEY) === "1";
+      return localStorage.getItem(FOOTER_VIDEO_DISMISSED_KEY) !== "0";
     } catch {
-      return false;
+      return true;
     }
   });
   const [floatingVideoPosition, setFloatingVideoPosition] = useState<FooterVideoPosition | null>(() => {
@@ -159,7 +154,7 @@ export const Footer = () => {
   const restoreVideo = () => {
     setIsVideoDismissed(false);
     try {
-      localStorage.removeItem(FOOTER_VIDEO_DISMISSED_KEY);
+      localStorage.setItem(FOOTER_VIDEO_DISMISSED_KEY, "0");
     } catch {
       // Dismissal persistence is optional.
     }
@@ -219,8 +214,8 @@ export const Footer = () => {
           type="button"
           onClick={restoreVideo}
           className="glass3d-panel fixed bottom-4 right-4 z-[100] flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white shadow-xl"
-          aria-label="Réafficher le lecteur vidéo flottant"
-          title="Réafficher le lecteur vidéo flottant"
+          aria-label="Ouvrir le lecteur flottant"
+          title="Ouvrir le lecteur flottant"
           data-testid="footer-video-restore"
         >
           <Video className="h-4 w-4" />
@@ -236,19 +231,10 @@ export const Footer = () => {
           }}
           data-testid="footer-draggable-video"
         >
-          <video
-            className="h-full w-full bg-transparent object-contain object-center"
-            key={FOOTER_MENU_VIDEOS[footerVideoIndex]}
-            src={FOOTER_MENU_VIDEOS[footerVideoIndex]}
-            autoPlay
-            muted
-            playsInline
-            preload="auto"
-            disablePictureInPicture
-            disableRemotePlayback
-            onEnded={() => setFooterVideoIndex((current) => (current + 1) % FOOTER_MENU_VIDEOS.length)}
+          <div
+            className="pointer-events-none flex h-full w-full items-center justify-center"
+            aria-hidden="true"
             data-testid="footer-menu-video"
-            data-bg-video
           />
           <button
             type="button"
