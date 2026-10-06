@@ -8126,6 +8126,7 @@ const FerryBackground = memo(() => {
   const [canvasKey, setCanvasKey] = useState(0);
   const sceneWrapRef = useRef(null);
   const contextLossesRef = useRef([]);
+  const glRef = useRef(null);
 
   // Met la 3D en pause quand l'onglet est caché ou que le Hub sort de l'écran :
   // évite l'accumulation mémoire/GPU qui figeait la page après quelques minutes.
@@ -8155,12 +8156,50 @@ const FerryBackground = memo(() => {
     };
   }, []);
 
+  // Reprise automatique : si le rendu 3D cesse de produire des images alors que le
+  // Hub est visible, la scène est relancée sans clic (remontage puis rechargement borné).
+  useEffect(() => {
+    if (!sceneVisible) return undefined;
+    let lastFrame = -1;
+    let stalledSince = 0;
+    let restarts = 0;
+    const id = window.setInterval(() => {
+      if (document.hidden) { stalledSince = 0; return; }
+      const gl = glRef.current;
+      const frame = gl?.info?.render?.frame ?? -1;
+      const lost = gl?.getContext?.()?.isContextLost?.();
+      if (frame !== lastFrame && !lost) { lastFrame = frame; stalledSince = 0; return; }
+      if (!stalledSince) { stalledSince = Date.now(); return; }
+      if (Date.now() - stalledSince < 3500) return;
+      stalledSince = 0;
+      restarts += 1;
+      if (restarts <= 2) { setCanvasKey((k) => k + 1); return; }
+      const key = 'central20158-hub-watchdog-reload';
+      const previous = Number(sessionStorage.getItem(key) || 0);
+      if (Date.now() - previous < 60000) return;
+      sessionStorage.setItem(key, String(Date.now()));
+      window.location.reload();
+    }, 1500);
+    const wake = () => { if (!document.hidden) setSceneVisible(true); };
+    window.addEventListener('focus', wake);
+    window.addEventListener('pageshow', wake);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener('focus', wake);
+      window.removeEventListener('pageshow', wake);
+    };
+  }, [sceneVisible, canvasKey]);
+
   useEffect(() => {
     if (!sceneVisible || sceneAnimationsEnabled) return undefined;
+    let userDisabled = false;
+    try { userDisabled = window.localStorage.getItem(FERRY_ANIMATION_PREFERENCE_KEY) === 'disabled'; } catch { /* noop */ }
+    const auto = userDisabled ? 0 : window.setTimeout(() => setSceneAnimationsEnabled(true), 1500);
     const resume = () => setSceneAnimationsEnabled(true);
     window.addEventListener('pointerdown', resume, { once: true, passive: true });
     window.addEventListener('keydown', resume, { once: true });
     return () => {
+      window.clearTimeout(auto);
       window.removeEventListener('pointerdown', resume);
       window.removeEventListener('keydown', resume);
     };
@@ -8301,6 +8340,7 @@ const FerryBackground = memo(() => {
             frameloop={sceneVisible ? 'always' : 'never'}
             performance={{ min: instantReady ? (isMobile ? 0.8 : 0.9) : 0.72, debounce: instantReady ? 140 : 80 }}
             onCreated={({ gl }) => {
+              glRef.current = gl;
               gl.domElement.addEventListener('webglcontextlost', (event) => {
                 event.preventDefault();
                 const now = Date.now();

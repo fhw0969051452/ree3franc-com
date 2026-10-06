@@ -2,6 +2,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/contexts/LocaleContext";
+import { mobileNavText, type MobileNavKey } from "@/lib/mobileNavI18n";
 
 interface TrendingTopic {
   id: string;
@@ -13,37 +15,39 @@ interface TrendingTopic {
 }
 
 const trendingTopics: TrendingTopic[] = [
-  { id: "seasonal", label: "Saison 2025", emoji: "🌸", to: "/selection?season=2025", trend: "hot" },
-  { id: "upcoming", label: "Prochainement", emoji: "⏰", to: "/prochainement", trend: "featured" },
-  { id: "trending", label: "Tendances", emoji: "🔥", to: "/podium", trend: "hot" },
-  { id: "exclusive", label: "Exclu Premium", emoji: "👑", to: "/cinema", trend: "new" },
-  { id: "manga", label: "Nouvelles Séries", emoji: "📖", to: "/monde", trend: "new" },
+  { id: "seasonal", label: "season", emoji: "🌸", to: "/selection?season=2025", trend: "hot" },
+  { id: "upcoming", label: "upcoming", emoji: "⏰", to: "/prochainement", trend: "featured" },
+  { id: "trending", label: "trends", emoji: "🔥", to: "/podium", trend: "hot" },
+  { id: "exclusive", label: "premium", emoji: "👑", to: "/cinema", trend: "new" },
+  { id: "manga", label: "newSeries", emoji: "📖", to: "/monde", trend: "new" },
 ];
 
 const contextualChips: Record<string, TrendingTopic[]> = {
   default: [
-    { id: "catalog", label: "Sélection", emoji: "📺", to: "/selection", color: "from-purple-500/20 to-pink-600/20" },
-    { id: "trending", label: "Top 10", emoji: "🏆", to: "/podium", color: "from-amber-500/20 to-orange-600/20" },
-    { id: "breaking", label: "Actus", emoji: "📰", to: "/actus", color: "from-blue-500/20 to-cyan-600/20" },
+    { id: "catalog", label: "selection", emoji: "📺", to: "/selection", color: "from-purple-500/20 to-pink-600/20" },
+    { id: "trending", label: "top10", emoji: "🏆", to: "/podium", color: "from-amber-500/20 to-orange-600/20" },
+    { id: "breaking", label: "news", emoji: "📰", to: "/actus", color: "from-blue-500/20 to-cyan-600/20" },
   ],
   "/moments": [
-    { id: "related", label: "Sélection", emoji: "📺", to: "/selection" },
-    { id: "upcoming", label: "Prochainement", emoji: "⏰", to: "/prochainement" },
-    { id: "trending", label: "Tendances", emoji: "🔥", to: "/podium" },
+    { id: "related", label: "selection", emoji: "📺", to: "/selection" },
+    { id: "upcoming", label: "upcoming", emoji: "⏰", to: "/prochainement" },
+    { id: "trending", label: "trends", emoji: "🔥", to: "/podium" },
   ],
   "/selection": [
-    { id: "watch", label: "Regarder", emoji: "🎬", to: "/cinema" },
-    { id: "news", label: "Actus", emoji: "📰", to: "/actus" },
-    { id: "shop", label: "Shop", emoji: "🛍️", to: "/magasin" },
+    { id: "watch", label: "watch", emoji: "🎬", to: "/cinema" },
+    { id: "news", label: "news", emoji: "📰", to: "/actus" },
+    { id: "shop", label: "shop", emoji: "🛍️", to: "/magasin" },
   ],
   "/magasin": [
-    { id: "inspire", label: "Inspiration", emoji: "🎨", to: "/selection" },
-    { id: "new", label: "Nouveautés", emoji: "🆕", to: "/actus" },
-    { id: "trending", label: "Populaire", emoji: "📊", to: "/podium" },
+    { id: "inspire", label: "inspiration", emoji: "🎨", to: "/selection" },
+    { id: "new", label: "newReleases", emoji: "🆕", to: "/actus" },
+    { id: "trending", label: "popular", emoji: "📊", to: "/podium" },
   ],
 };
 
 export function NavSuggestionsBar() {
+  const { locale } = useLocale();
+  const tr = (k: string) => mobileNavText(locale, k as MobileNavKey);
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [rotationIndex, setRotationIndex] = useState(0);
@@ -83,7 +87,7 @@ export function NavSuggestionsBar() {
             )}
           >
             <span className="mobile-suggestion-chip-icon text-sm">{chip.emoji}</span>
-            <span className="text-white/90">{chip.label}</span>
+            <span className="text-white/90">{tr(chip.label)}</span>
             <div className="absolute inset-0 rounded-full bg-gradient-to-r from-white/0 via-white/10 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity" />
           </motion.button>
         ))}
@@ -92,7 +96,7 @@ export function NavSuggestionsBar() {
       {/* Trending indicator with rotating items */}
       <div className="ml-auto flex items-center gap-1">
         <div className="text-[10px] text-white/40 font-mono uppercase tracking-wider px-1">
-          Trending
+          {tr("trending")}
         </div>
         <AnimatePresence mode="wait">
           <motion.button
@@ -112,7 +116,7 @@ export function NavSuggestionsBar() {
             )}
           >
             <span className="mobile-suggestion-chip-icon animate-pulse text-sm">{trendingTopics[rotationIndex].emoji}</span>
-            <span className="text-orange-300/90">{trendingTopics[rotationIndex].label}</span>
+            <span className="text-orange-300/90">{tr(trendingTopics[rotationIndex].label)}</span>
             <span className="text-[9px] text-orange-300/60 ml-0.5 font-mono">●</span>
           </motion.button>
         </AnimatePresence>

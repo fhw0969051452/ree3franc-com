@@ -3,6 +3,8 @@ import { ChevronUp, Home, Sparkles, Film, Play, ShoppingBag, Compass } from "luc
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/contexts/LocaleContext";
+import { mobileNavText, type MobileNavKey } from "@/lib/mobileNavI18n";
 
 type SuggestionType = "trending" | "recommended" | "context" | "quick-link";
 
@@ -17,34 +19,36 @@ interface QuickSuggestion {
 
 const contextualSuggestions: Record<string, QuickSuggestion[]> = {
   default: [
-    { to: "/selection", label: "Sélection", emoji: "📺", type: "quick-link" },
-    { to: "/actus", label: "Actus", emoji: "📰", type: "trending" },
-    { to: "/monde", label: "Monde", emoji: "🌍", type: "recommended" },
-    { to: "/podium", label: "Palmarès", emoji: "🏆", type: "trending" },
+    { to: "/selection", label: "selection", emoji: "📺", type: "quick-link" },
+    { to: "/actus", label: "news", emoji: "📰", type: "trending" },
+    { to: "/monde", label: "world", emoji: "🌍", type: "recommended" },
+    { to: "/podium", label: "ranking", emoji: "🏆", type: "trending" },
   ],
   "/moments": [
-    { to: "/selection", label: "Plus d'anime", emoji: "📺", type: "context" },
-    { to: "/actus", label: "Prochainement", emoji: "⏰", type: "context" },
-    { to: "/magasin", label: "Merchandise", emoji: "🛍️", type: "recommended" },
+    { to: "/selection", label: "moreAnime", emoji: "📺", type: "context" },
+    { to: "/actus", label: "upcoming", emoji: "⏰", type: "context" },
+    { to: "/magasin", label: "merch", emoji: "🛍️", type: "recommended" },
   ],
   "/selection": [
-    { to: "/cinema", label: "Cinéma", emoji: "🎬", type: "context" },
-    { to: "/moments", label: "Moments", emoji: "✨", type: "recommended" },
-    { to: "/podium", label: "Tendances", emoji: "📊", type: "trending" },
+    { to: "/cinema", label: "cinema", emoji: "🎬", type: "context" },
+    { to: "/moments", label: "moments", emoji: "✨", type: "recommended" },
+    { to: "/podium", label: "trends", emoji: "📊", type: "trending" },
   ],
   "/magasin": [
-    { to: "/selection", label: "Inspirations", emoji: "🎨", type: "context" },
-    { to: "/actus", label: "Nouveautés", emoji: "🆕", type: "trending" },
-    { to: "/", label: "Central", emoji: "🏠", type: "quick-link" },
+    { to: "/selection", label: "inspiration", emoji: "🎨", type: "context" },
+    { to: "/actus", label: "newReleases", emoji: "🆕", type: "trending" },
+    { to: "/", label: "central", emoji: "🏠", type: "quick-link" },
   ],
   "/actus": [
-    { to: "/selection", label: "Sélection", emoji: "📺", type: "recommended" },
-    { to: "/monde", label: "Monde", emoji: "🎪", type: "context" },
-    { to: "/podium", label: "Trending", emoji: "🔥", type: "trending" },
+    { to: "/selection", label: "selection", emoji: "📺", type: "recommended" },
+    { to: "/monde", label: "world", emoji: "🎪", type: "context" },
+    { to: "/podium", label: "trending", emoji: "🔥", type: "trending" },
   ],
 };
 
 export function MobileNavFloater({ isOpen, onToggle }: { isOpen: boolean; onToggle: () => void }) {
+  const { locale } = useLocale();
+  const tr = (k: string) => mobileNavText(locale, k as MobileNavKey);
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -77,13 +81,13 @@ export function MobileNavFloater({ isOpen, onToggle }: { isOpen: boolean; onTogg
           {/* Header with minimize button */}
           <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
             <div>
-              <p className="text-[10px] uppercase tracking-widest text-white/50">Suggestions</p>
-              <p className="text-xs font-semibold text-white/90">Pour vous</p>
+              <p className="text-[10px] uppercase tracking-widest text-white/50">{tr("suggestions")}</p>
+              <p className="text-xs font-semibold text-white/90">{tr("forYou")}</p>
             </div>
             <button
               onClick={onToggle}
               className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/10 hover:bg-white/20 transition-all"
-              aria-label="Réduire le menu"
+              aria-label={tr("collapse")}
             >
               <ChevronUp className="h-4 w-4 text-white/80" />
             </button>
@@ -115,7 +119,7 @@ export function MobileNavFloater({ isOpen, onToggle }: { isOpen: boolean; onTogg
                 {/* Content */}
                 <span className="relative text-xl">{suggestion.emoji || "✨"}</span>
                 <span className="relative text-[11px] font-semibold leading-tight text-white/85">
-                  {suggestion.label}
+                  {tr(suggestion.label)}
                 </span>
 
                 {/* Type indicator */}
@@ -140,7 +144,7 @@ export function MobileNavFloater({ isOpen, onToggle }: { isOpen: boolean; onTogg
           {/* Quick stats / footer */}
           <div className="border-t border-white/10 bg-white/5 px-4 py-2 text-center">
             <p className="text-[10px] text-white/40">
-              ✨ Suggestions intelligentes basées sur votre parcours
+              ✨ {tr("smartNote")}
             </p>
           </div>
         </div>
