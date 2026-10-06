@@ -69,3 +69,6 @@
 - [x] Rendre toute la bannière basse flottante et déplaçable, en conservant sa vidéo en lecture continue.
 - [x] Localiser Sélection, Catégories, Produits, Panier et la bannière basse selon la langue choisie.
 - [x] Ajouter à la barre du menu un sélecteur de langue instantané sans rechargement.
+- [ ] Remplacer les anciennes marques visibles Lovanet et ree3franc par Central 20158 dans les pages, titres et données SEO.
+- [ ] Conserver ree3franc.com comme adresse canonique jusqu’à la connexion de Central20158.com, puis préparer la compatibilité multi-domaines.
+- [ ] Vérifier qu’aucun ancien nom de marque n’apparaît encore dans les résultats de recherche générés.
