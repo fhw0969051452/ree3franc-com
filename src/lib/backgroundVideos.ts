@@ -114,13 +114,72 @@ export const getStoredBackgroundVideoId = (pathname?: string): string => {
   return getGlobalBackgroundVideoId();
 };
 
-export const getBackgroundVideoById = (id: string): BackgroundVideoOption =>
-  BACKGROUND_VIDEOS.find((video) => video.id === id) ?? BACKGROUND_VIDEOS[0];
+/* ---- Diaporama manuel : images ajoutées par le visiteur + liste à faire défiler ---- */
+const CUSTOM_BACKGROUNDS_KEY = "central:custom-backgrounds";
+const SLIDESHOW_KEY = "central:background-slideshow";
 
-/** Le nouveau fond ouvre la séquence, puis redonne la main au fond précédent. */
+const readJson = <T,>(key: string, fallback: T): T => {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+export const getCustomBackgrounds = (): BackgroundVideoOption[] =>
+  readJson<BackgroundVideoOption[]>(CUSTOM_BACKGROUNDS_KEY, []);
+
+export const getAllBackgrounds = (): BackgroundVideoOption[] => [
+  ...getCustomBackgrounds(),
+  ...BACKGROUND_VIDEOS,
+];
+
+export const getSlideshowIds = (): string[] => {
+  const all = getAllBackgrounds();
+  const ids = readJson<string[] | null>(SLIDESHOW_KEY, null) ?? DEFAULT_BACKGROUND_VIDEO_SEQUENCE;
+  return ids.filter((id) => all.some((item) => item.id === id));
+};
+
+const notify = () => window.dispatchEvent(new CustomEvent(BACKGROUND_VIDEO_EVENT));
+
+export const setSlideshowIds = (ids: string[]) => {
+  localStorage.setItem(SLIDESHOW_KEY, JSON.stringify(ids));
+  notify();
+};
+
+export const toggleSlideshowId = (id: string) => {
+  const ids = getSlideshowIds();
+  setSlideshowIds(ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]);
+};
+
+export const addCustomBackground = (url: string, label: string): boolean => {
+  const item: BackgroundVideoOption = { id: `custom-${Date.now()}`, label, url, mediaType: "image" };
+  try {
+    localStorage.setItem(CUSTOM_BACKGROUNDS_KEY, JSON.stringify([item, ...getCustomBackgrounds()]));
+  } catch {
+    return false; // stockage du navigateur plein
+  }
+  setSlideshowIds([item.id, ...getSlideshowIds()]);
+  return true;
+};
+
+export const removeCustomBackground = (id: string) => {
+  localStorage.setItem(
+    CUSTOM_BACKGROUNDS_KEY,
+    JSON.stringify(getCustomBackgrounds().filter((item) => item.id !== id)),
+  );
+  setSlideshowIds(getSlideshowIds().filter((x) => x !== id));
+};
+
+export const getBackgroundVideoById = (id: string): BackgroundVideoOption =>
+  getAllBackgrounds().find((video) => video.id === id) ?? BACKGROUND_VIDEOS[0];
+
+/** Le fond par défaut lance le diaporama choisi par le visiteur. */
 export const getBackgroundVideoSequence = (id: string): BackgroundVideoOption[] => {
   if (id !== DEFAULT_BACKGROUND_VIDEO_ID) return [getBackgroundVideoById(id)];
-  return DEFAULT_BACKGROUND_VIDEO_SEQUENCE.map(getBackgroundVideoById);
+  const ids = getSlideshowIds();
+  return (ids.length ? ids : [DEFAULT_BACKGROUND_VIDEO_ID]).map(getBackgroundVideoById);
 };
 
 /** scope "page" = uniquement la page courante, "site" = tout le site. */

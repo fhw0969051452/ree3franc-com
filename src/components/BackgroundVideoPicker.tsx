@@ -1,18 +1,42 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
-import { Clapperboard, X, Check, Play, Pause, Globe2, FileText } from "lucide-react";
+import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   BACKGROUND_VIDEOS,
   BACKGROUND_VIDEO_EVENT,
+  DEFAULT_BACKGROUND_VIDEO_ID,
   getStoredBackgroundVideoId,
   setBackgroundVideoId,
   isBackgroundVideoPlaying,
   setBackgroundVideoPlaying,
   hasPageBackgroundVideo,
   clearPageBackgroundVideo,
+  getAllBackgrounds,
+  getSlideshowIds,
+  toggleSlideshowId,
+  addCustomBackground,
+  removeCustomBackground,
 } from "@/lib/backgroundVideos";
+
+/** Réduit l'image (max 1920 px, JPEG) pour qu'elle tienne dans le stockage du navigateur. */
+const shrinkImage = (file: File): Promise<string> =>
+  new Promise((resolve, reject) => {
+    const img = new Image();
+    const src = URL.createObjectURL(file);
+    img.onload = () => {
+      const scale = Math.min(1, 1920 / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d")?.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(src);
+      resolve(canvas.toDataURL("image/jpeg", 0.8));
+    };
+    img.onerror = reject;
+    img.src = src;
+  });
 
 export const BackgroundVideoPicker = () => {
   const [open, setOpen] = useState(false);
@@ -23,17 +47,44 @@ export const BackgroundVideoPicker = () => {
   );
   const [current, setCurrent] = useState(() => getStoredBackgroundVideoId(pathname));
   const [playing, setPlaying] = useState(() => isBackgroundVideoPlaying(pathname));
+  const [allBackgrounds, setAllBackgrounds] = useState(getAllBackgrounds);
+  const [slideshow, setSlideshow] = useState(getSlideshowIds);
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     const sync = () => {
       setCurrent(getStoredBackgroundVideoId(pathname));
       setPlaying(isBackgroundVideoPlaying(pathname));
+      setAllBackgrounds(getAllBackgrounds());
+      setSlideshow(getSlideshowIds());
     };
     sync();
     setScope(hasPageBackgroundVideo(pathname) ? "page" : "site");
     window.addEventListener(BACKGROUND_VIDEO_EVENT, sync as EventListener);
     return () => window.removeEventListener(BACKGROUND_VIDEO_EVENT, sync as EventListener);
   }, [pathname]);
+
+  const onUpload = async (event: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files ?? []);
+    event.target.value = "";
+    let added = 0;
+    for (const file of files) {
+      try {
+        const url = await shrinkImage(file);
+        if (!addCustomBackground(url, file.name.replace(/\.[^.]+$/, ""))) {
+          setNotice("Stockage du navigateur plein : retirez une image avant d'en ajouter.");
+          break;
+        }
+        added += 1;
+      } catch {
+        setNotice("Image illisible.");
+      }
+    }
+    if (added) {
+      setNotice(`${added} image(s) ajoutée(s) au défilement.`);
+      setBackgroundVideoId(DEFAULT_BACKGROUND_VIDEO_ID, scope, pathname);
+    }
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -67,11 +118,11 @@ export const BackgroundVideoPicker = () => {
         type="button"
         onClick={() => setOpen((value) => !value)}
         className="nav-theme-chip inline-flex h-11 w-11 items-center justify-center rounded-full"
-        aria-label="Choisir la vidéo de fond"
-        title="Choisir la vidéo de fond"
+        aria-label="Gérer les images de fond"
+        title="Gérer les images de fond"
         data-testid="background-video-toggle"
       >
-        <Clapperboard className="h-4 w-4" />
+        <Images className="h-4 w-4" />
       </button>
 
       {open &&
@@ -87,7 +138,7 @@ export const BackgroundVideoPicker = () => {
             >
               <div className="mb-4 flex items-center justify-between gap-3">
                 <p className="font-orbitron text-sm uppercase tracking-[0.2em] text-emerald-200">
-                  Vidéo de fond
+                  Fonds et défilement
                 </p>
                 <button
                   type="button"
@@ -137,6 +188,60 @@ export const BackgroundVideoPicker = () => {
                 >
                   <Globe2 className="h-3.5 w-3.5" />
                   Tout le site
+                </button>
+              </div>
+
+              <div className="mb-4 rounded-2xl border border-white/15 p-3" data-testid="background-slideshow-manager">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <p className="shop-rgb-text text-xs uppercase tracking-[0.16em]">
+                    Images qui défilent ({slideshow.length})
+                  </p>
+                  <label className="nav-theme-chip inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-[0.65rem] uppercase tracking-[0.14em]">
+                    <ImagePlus className="h-3.5 w-3.5" />
+                    <span className="shop-rgb-text">Ajouter des images</span>
+                    <input type="file" accept="image/*" multiple className="hidden" onChange={onUpload} data-testid="background-slideshow-upload" />
+                  </label>
+                </div>
+                {notice && <p className="mb-2 text-xs text-foreground">{notice}</p>}
+                <div className="flex gap-3 overflow-x-auto pb-1">
+                  {allBackgrounds.filter((item) => item.mediaType === "image").map((item) => {
+                    const inShow = slideshow.includes(item.id);
+                    return (
+                      <div key={item.id} className="relative w-32 shrink-0 overflow-hidden rounded-xl border border-white/15">
+                        <img src={item.url} alt="" className={cn("aspect-video w-full object-cover", !inShow && "opacity-40")} />
+                        <div className="flex items-center justify-between gap-1 p-1">
+                          <button
+                            type="button"
+                            onClick={() => toggleSlideshowId(item.id)}
+                            className="nav-theme-chip inline-flex items-center gap-1 rounded-full px-2 py-1 text-[0.6rem] text-foreground"
+                            aria-pressed={inShow}
+                            title={inShow ? "Retirer du défilement" : "Ajouter au défilement"}
+                          >
+                            {inShow ? <Minus className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
+                            {inShow ? "Retirer" : "Ajouter"}
+                          </button>
+                          {item.id.startsWith("custom-") && (
+                            <button
+                              type="button"
+                              onClick={() => removeCustomBackground(item.id)}
+                              className="nav-theme-chip inline-flex h-6 w-6 items-center justify-center rounded-full text-foreground"
+                              aria-label="Supprimer l'image"
+                              title="Supprimer l'image"
+                            >
+                              <Trash2 className="h-3 w-3" />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => choose(DEFAULT_BACKGROUND_VIDEO_ID)}
+                  className="nav-theme-chip mt-2 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[0.65rem] uppercase tracking-[0.14em] text-foreground"
+                >
+                  <Play className="h-3.5 w-3.5" /> Lancer le défilement
                 </button>
               </div>
 
