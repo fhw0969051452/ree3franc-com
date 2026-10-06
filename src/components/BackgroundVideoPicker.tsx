@@ -118,11 +118,11 @@ export const BackgroundVideoPicker = () => {
         type="button"
         onClick={() => setOpen((value) => !value)}
         className="nav-theme-chip inline-flex h-11 w-11 items-center justify-center rounded-full"
-        aria-label="Choisir la vidéo de fond"
-        title="Choisir la vidéo de fond"
+        aria-label="Gérer les images de fond"
+        title="Gérer les images de fond"
         data-testid="background-video-toggle"
       >
-        <Clapperboard className="h-4 w-4" />
+        <Images className="h-4 w-4" />
       </button>
 
       {open &&
@@ -138,7 +138,7 @@ export const BackgroundVideoPicker = () => {
             >
               <div className="mb-4 flex items-center justify-between gap-3">
                 <p className="font-orbitron text-sm uppercase tracking-[0.2em] text-emerald-200">
-                  Vidéo de fond
+                  Fonds et défilement
                 </p>
                 <button
                   type="button"
