@@ -38,8 +38,6 @@ import { toast } from "@/components/ui/sonner";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import { archiveNewsItems, readNewsArchive, type ArchivedNews } from "@/lib/newsArchive";
-import actusTopVideo from "@/assets/actus-top-video.mp4.asset.json";
-import actusBottomVideo from "@/assets/actus-bottom-video.mp4.asset.json";
 
 import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
 import { translateFree } from "@/lib/freeTranslate";
@@ -50,36 +48,11 @@ const PRIMARY_SITE = getSiteOrigin();
 const INTERNAL_WIDGETS = typeof window !== "undefined"
   && new URLSearchParams(window.location.search).has("widgets");
 
-function ActusVideoBanner({ src, testId, size = "top" }: { src: string; testId: string; size?: "top" | "bottom" }) {
-  // Desktop: la bannière du bas est plus réduite que celle du haut.
-  // Mobile: pleine largeur dans les deux cas.
-  const widthClass = size === "bottom"
-    ? "mx-auto w-full max-w-full sm:max-w-3xl"
-    : "mx-auto w-full max-w-full sm:max-w-6xl";
-  return (
-    <div
-      className={`relative aspect-video ${widthClass} overflow-hidden rounded-[2rem] border border-white/10 bg-black/20 shadow-[0_15px_80px_rgba(0,0,0,0.15)] backdrop-blur-xl`}
-      data-testid={testId}
-    >
-      <video
-        src={src}
-        autoPlay
-        muted
-        loop
-        playsInline
-        data-bg-video
-        className="absolute inset-0 h-full w-full"
-      />
-      <div className="relative" />
-    </div>
-  );
-}
 const PAGE_SIZE = 24;
 const NEWS_CAROUSEL_MODE_KEY = "central20158.actus.carousel-mode.v1";
 
 type NewsCarouselMode = "world" | "selection" | "news";
 
-const ACTUALITES_BANNER_VIDEO = "https://drive.google.com/uc?export=download&id=1Rf2nvttvwP8pLXhgT5pU8vFkPwkwy92N";
 
 const CATEGORY_CONFIG: Record<string, { label: string; eyebrow: string; accent: string; glow: string }> = {
   anime: { label: "Anime Pulse", eyebrow: "Anime", accent: "var(--theme-neon-a)", glow: "rgba(56,189,248,0.24)" },
@@ -1318,7 +1291,6 @@ function Actualites() {
       </Helmet>
 
       <section className="w-full max-w-none space-y-6 px-3 py-8 sm:space-y-8 sm:px-6 sm:py-10 lg:px-10 2xl:px-14" data-testid="actualites-page">
-        <ActusVideoBanner src={actusTopVideo.url} testId="actualites-video-banner-top" />
 
         <NewsCarouselSwitcher
           items={autoReaderItems}
@@ -1607,7 +1579,6 @@ function Actualites() {
           )}
         </section>
 
-        <ActusVideoBanner src={actusBottomVideo.url} testId="actualites-video-banner-bottom" size="bottom" />
       </section>
     </PageShell>
   );
