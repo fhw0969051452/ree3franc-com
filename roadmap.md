@@ -85,3 +85,7 @@
 ## 2026-10-06 (en cours)
 - [x] Page Podium : vidéo et image retirées (page vide)
 - [x] Corriger le build TS2307 (import relatif ./locales)
+- [ ] Abaisser la caméra par défaut du Hub et rendre souris/tactile immédiatement réactifs.
+- [ ] Maintenir le décor et les annonces actifs tant que le Hub est visible, avec récupération automatique après blocage 3D.
+- [ ] Restaurer une rotation fluide d’annonces humoristiques et de voix d’âges/timbres variés.
+- [ ] Exclure le Hub du thème bleu, remplacer l’accent orange inférieur et retirer le mot « Vitrine ».
