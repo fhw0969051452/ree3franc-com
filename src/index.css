@@ -901,16 +901,23 @@ body[data-hide-decors] [data-animated-bg] {
   }
 
   html {
-    /* Fond clair uni : seule la vidéo de fond s'affiche par-dessus */
-    background: #ffffff;
+    /* Fond de secours opaque pendant le chargement des pages et des médias.
+       Il empêche tout flash blanc, bleu ou turquoise avant le premier rendu. */
+    background-color: hsl(var(--background, 150 45% 4%));
+    color-scheme: dark;
   }
 
   body {
     @apply antialiased;
     font-family: var(--font-body);
-    background: transparent;
+    background-color: hsl(var(--background, 150 45% 4%));
     color: var(--theme-fg-on-bg);
     transition: color 220ms ease;
+  }
+
+  #root {
+    min-height: 100vh;
+    background-color: hsl(var(--background, 150 45% 4%));
   }
 
   body::before {

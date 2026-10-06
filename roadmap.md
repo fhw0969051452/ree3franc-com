@@ -83,6 +83,7 @@
 - [x] Regrouper les trois vidéos de la page Monde dans une roulette 3D unique, comme sur Sélection et Cinéma.
 
 ## 2026-10-06 (en cours)
+- [x] Supprimer le flash bleu/turquoise au rafraîchissement avec un fond graphite sombre permanent avant le chargement.
 - [x] Page Podium : vidéo et image retirées (page vide)
 - [x] Corriger le build TS2307 (import relatif ./locales)
 - [x] Abaisser la caméra par défaut du Hub et rendre souris/tactile immédiatement réactifs.
