@@ -5,7 +5,7 @@ const pageStructuredData = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "ree3franc : anime, manga, cinéma et gaming",
-  description: "Toute la culture anime et manga sur ree3franc : cinéma, prochaines sorties, sélections, prépare ta Game Station et explore les jeux et les avantages à venir.",
+  description: "Central 20158",
   url: "https://ree3franc.com/",
 };
 
