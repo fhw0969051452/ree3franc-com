@@ -63,7 +63,7 @@ function breadcrumbFor(route: string, canonical: string) {
     "/monde": "Monde Central 20158",
     "/magasin": "Magasin",
     "/selection": "Sélection Anime",
-    "/prochainement": "Anime prochainement",
+    "/prochainement": "Nouveautés anime",
     "/cinema": "Cinéma",
     "/actus": "Actus",
     "/studio-ia": "Centralc20158",

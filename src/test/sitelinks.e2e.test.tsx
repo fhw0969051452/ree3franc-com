@@ -12,7 +12,7 @@ const InternalSitelinks: Array<[RegExp, string]> = [
   [/^Moments Anime$/i, "/moments"],
   [/^Monde$/i, "/monde"],
   [/^Cinéma$/i, "/cinema"],
-  [/^Prochainement$/i, "/prochainement"],
+  [/^Bientôt$/i, "/prochainement"],
   [/^Sélection$/i, "/selection"],
   [/^Studio IA$/i, "/studio-ia"],
   [/^Actus$/i, "/actus"],

@@ -43,7 +43,7 @@ const GROUPS: { id: string; label: string; items: Item[] }[] = [
     label: "Vidéos",
     items: [
       { to: "/moments", label: "Moments", icon: Sparkles },
-      { to: "/prochainement", label: "Prochainement", icon: Play },
+      { to: "/prochainement", label: "Bientôt", icon: Play },
     ],
   },
   {
