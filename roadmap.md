@@ -91,4 +91,4 @@
 - [x] Exclure le Hub du thème bleu, remplacer l’accent orange inférieur et retirer le mot « Vitrine ».
 - [x] Ajouter une relance automatique bornée et un bouton de secours si le rendu 3D plante.
 - [x] Ajouter sous la première vidéo Actus un sélecteur entre les carrousels Monde, Sélection et Actus, avec préférence locale.
-- [ ] Changer dans le menu : Podium → Palmarès, Thématiques → Guide (18 langues, SEO inclus).
+- [x] Changer dans le menu : Podium → Palmarès, Thématiques → Central 20158 (18 langues, SEO inclus).
