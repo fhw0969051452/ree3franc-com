@@ -323,7 +323,7 @@ const FUN = {
     'Si votre train a {m} minutes d’avance dans votre imagination, félicitations : vous voyagez déjà en première classe du rêve.',
     'Flash positif : « {title} » est à découvrir dans la rubrique {kind}. Prenez votre curiosité, elle voyage gratuitement.',
     'Annonce cinéma : « {title} » se prépare sous les projecteurs. Le pop-corn du quai {v} demande déjà un rôle principal.',
-    'Prochainement sur les écrans : « {title} ». Merci de ne pas défier les héros en duel avant votre correspondance.',
+    'Bientôt sur les écrans : « {title} ». Merci de ne pas défier les héros en duel avant votre correspondance.',
     'Actualité du jour : « {title} ». Une bonne occasion d’échanger vos impressions avec les visiteurs du parc.',
     'Le quai {v} passe le micro au quai {v2}. Quai {v2}, avez-vous une pensée positive ? Oui : bon voyage à toutes et tous !',
     'Claire passe la parole à Marc. Marc ? Merci Claire : le {p} {n} est prêt, les voyageurs aussi, et le café prétend qu’il conduit.',

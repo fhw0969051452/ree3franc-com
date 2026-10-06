@@ -39,9 +39,9 @@ const Discover = () => {
       }
       el.content = value;
     };
-    meta("description", "Monde Central 20158 : la porte d'entrée vers Moments Anime, Cinéma, la Sélection, les sorties Prochainement, les Actus et le Magasin collector.");
+    meta("description", "Monde Central 20158 : la porte d'entrée vers Moments Anime, Cinéma, la Sélection, les nouveautés, les Actus et le Magasin collector.");
     meta("og:title", "Monde Central 20158", true);
-    meta("og:description", "Monde Central 20158 : Moments Anime, Cinéma, Sélection, Prochainement, Actus et Magasin collector.", true);
+    meta("og:description", "Monde Central 20158 : Moments Anime, Cinéma, Sélection, Nouveautés, Actus et Magasin collector.", true);
     meta("og:url", `${PRIMARY_SITE}/monde`, true);
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
