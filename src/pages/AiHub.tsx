@@ -25,7 +25,7 @@ const PERSONAS: Array<{
 }> = [
   { id: "scout", name: "Éclaireur", role: "Guide du quai", summary: "Explore les passages, repère les nouveautés et ouvre la meilleure trajectoire.", icon: Compass },
   { id: "architect", name: "Architecte", role: "Maître des flux", summary: "Compose des sélections et organise les signaux du terminal selon ton humeur.", icon: Boxes },
-  { id: "sentinel", name: "Sentinelle", role: "Gardien du passage", summary: "Surveille les accès, les défis et les expériences réservées de ree3franc.", icon: Shield },
+  { id: "sentinel", name: "Sentinelle", role: "Gardien du passage", summary: "Surveille les accès, les défis et les expériences réservées de Central 20158.", icon: Shield },
 ];
 
 export const AiHub = () => {

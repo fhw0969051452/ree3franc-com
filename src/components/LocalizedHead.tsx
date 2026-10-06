@@ -27,7 +27,7 @@ const NAVER_SITE_VERIFICATION = (import.meta.env.VITE_NAVER_SITE_VERIFICATION ??
 
 const KEYWORDS = [
   "anime",
-  "ree3franc",
+  "Central 20158",
   "ree3franc.com",
   "manga animé",
   "sélection anime",
@@ -58,9 +58,9 @@ function localizedPath(route: string, locale: string) {
 
 function breadcrumbFor(route: string, canonical: string) {
   const labels: Record<string, string> = {
-    "/": "Central ree3franc",
+    "/": "Central Central 20158",
     "/moments": "Moments Anime",
-    "/monde": "Monde ree3franc",
+    "/monde": "Monde Central 20158",
     "/magasin": "Magasin",
     "/selection": "Sélection Anime",
     "/prochainement": "Anime prochainement",
@@ -76,10 +76,10 @@ function breadcrumbFor(route: string, canonical: string) {
   return {
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "ree3franc", item: `${PRIMARY_SITE}/` },
+      { "@type": "ListItem", position: 1, name: "Central 20158", item: `${PRIMARY_SITE}/` },
       ...(route === "/"
         ? []
-        : [{ "@type": "ListItem", position: 2, name: labels[route] || "Page ree3franc", item: canonical }]),
+        : [{ "@type": "ListItem", position: 2, name: labels[route] || "Page Central 20158", item: canonical }]),
     ],
   };
 }
@@ -124,7 +124,7 @@ export function LocalizedHead() {
       {
         "@type": "Organization",
         "@id": `${PRIMARY_SITE}/#organization`,
-        name: "ree3franc",
+        name: "Central 20158",
         url: PRIMARY_SITE,
         logo: LOGO,
         image: socialImage,
@@ -157,7 +157,7 @@ export function LocalizedHead() {
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Catalogue des services ree3franc",
+          name: "Catalogue des services Central 20158",
           itemListElement: [
             { "@type": "Offer", name: "Magasin anime manga", url: `${PRIMARY_SITE}/magasin` },
             { "@type": "Offer", name: "Sélection anime", url: `${PRIMARY_SITE}/selection` },
@@ -169,7 +169,7 @@ export function LocalizedHead() {
         "@type": "WebSite",
         "@id": `${PRIMARY_SITE}/#website`,
         url: PRIMARY_SITE,
-        name: "ree3franc",
+        name: "Central 20158",
         description,
         inLanguage: HREFLANG_MAP[locale],
         publisher: { "@id": `${PRIMARY_SITE}/#organization` },
@@ -182,7 +182,7 @@ export function LocalizedHead() {
       {
         "@type": "ItemList",
         "@id": `${PRIMARY_SITE}/#services`,
-        name: "Services ree3franc",
+        name: "Services Central 20158",
         itemListOrder: "https://schema.org/ItemListOrderAscending",
         numberOfItems: serviceLinks.length,
         itemListElement: serviceLinks.map((item, idx) => ({
@@ -225,9 +225,9 @@ export function LocalizedHead() {
       <meta name="keywords" content={KEYWORDS} />
       <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1" />
       <meta name="googlebot" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1" />
-      <meta name="author" content="ree3franc" />
-      <meta name="publisher" content="ree3franc" />
-      <meta name="news_keywords" content="anime, manga, ree3franc, gaming, Game Station, Studio IA, Cinéma anime" />
+      <meta name="author" content="Central 20158" />
+      <meta name="publisher" content="Central 20158" />
+      <meta name="news_keywords" content="anime, manga, Central 20158, gaming, Game Station, Studio IA, Cinéma anime" />
       {GOOGLE_SITE_VERIFICATION ? <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} /> : null}
       {BING_SITE_VERIFICATION ? <meta name="msvalidate.01" content={BING_SITE_VERIFICATION} /> : null}
       {YANDEX_SITE_VERIFICATION ? <meta name="yandex-verification" content={YANDEX_SITE_VERIFICATION} /> : null}
@@ -238,10 +238,10 @@ export function LocalizedHead() {
       {alternateCanonicals.map((href) => (
         <link key={`domain-alt-${href}`} rel="alternate" href={href} />
       ))}
-      <link rel="alternate" type="application/rss+xml" title="ree3franc Actus RSS" href={`${PRIMARY_SITE}/rss.xml`} />
-      <link rel="alternate" type="application/atom+xml" title="ree3franc Actus Atom" href={`${PRIMARY_SITE}/atom.xml`} />
+      <link rel="alternate" type="application/rss+xml" title="Central 20158 Actus RSS" href={`${PRIMARY_SITE}/rss.xml`} />
+      <link rel="alternate" type="application/atom+xml" title="Central 20158 Actus Atom" href={`${PRIMARY_SITE}/atom.xml`} />
       <link rel="sitemap" type="application/xml" href={`${PRIMARY_SITE}/sitemap.xml`} />
-      <meta property="og:site_name" content="ree3franc" />
+      <meta property="og:site_name" content="Central 20158" />
       <meta property="og:type" content={route === "/actus" ? "article" : "website"} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />

@@ -71,7 +71,7 @@ export const ShopHeroBanner = ({
     >
       <header className="sr-only">
         <h1 className="shop-rgb-text font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold mt-2 leading-[1.05]">
-          ree3franc
+          Central 20158
         </h1>
       </header>
     </section>

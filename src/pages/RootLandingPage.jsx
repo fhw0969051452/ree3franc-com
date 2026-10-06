@@ -4,7 +4,7 @@ import { PageShell } from "@/components/PageShell";
 const pageStructuredData = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "ree3franc : anime, manga, cinéma et gaming",
+  name: "Central 20158 : anime, manga, cinéma et gaming",
   description: "Central 20158",
   url: "https://ree3franc.com/",
 };

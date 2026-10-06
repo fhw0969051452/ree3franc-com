@@ -4,7 +4,7 @@
 // navigateur. Sans connexion, la copie locale est rejouée à la place de la
 // source : la musique et les vidéos continuent de fonctionner.
 
-const CACHE_NAME = "ree3franc-media-v1";
+const CACHE_NAME = "Central 20158-media-v1";
 /** Taille max d'un média copié localement (60 Mo). */
 const MAX_MEDIA_BYTES = 60 * 1024 * 1024;
 

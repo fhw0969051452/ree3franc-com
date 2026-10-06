@@ -29,7 +29,7 @@ export function HubExperienceOverlay({ cinemaTrailerId }: { cinemaTrailerId?: st
       const url = canvas.toDataURL("image/png");
       const link = document.createElement("a");
       link.href = url;
-      link.download = `ree3franc-hub-${Date.now()}.png`;
+      link.download = `Central 20158-hub-${Date.now()}.png`;
       link.click();
       toast.success("Photo enregistrée !");
     } catch {

@@ -52,7 +52,7 @@ export const GDriveCinematicBanner = ({
           loop
           playsInline
           preload="metadata"
-          aria-label={title ?? "Bannière cinématique ree3franc"}
+          aria-label={title ?? "Bannière cinématique Central 20158"}
           data-bg-video
         />
         <div

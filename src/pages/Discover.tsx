@@ -19,7 +19,7 @@ const Discover = () => {
   }, []);
 
   useEffect(() => {
-    document.title = "Monde ree3franc";
+    document.title = "Monde Central 20158";
     const PRIMARY_SITE = getSiteOrigin();
     const meta = (name: string, value: string, prop = false) => {
       const sel = prop ? `meta[property="${name}"]` : `meta[name="${name}"]`;
@@ -32,9 +32,9 @@ const Discover = () => {
       }
       el.content = value;
     };
-    meta("description", "Monde ree3franc : la porte d'entrée vers Moments Anime, Cinéma, la Sélection, les sorties Prochainement, les Actus et le Magasin collector.");
-    meta("og:title", "Monde ree3franc", true);
-    meta("og:description", "Monde ree3franc : Moments Anime, Cinéma, Sélection, Prochainement, Actus et Magasin collector.", true);
+    meta("description", "Monde Central 20158 : la porte d'entrée vers Moments Anime, Cinéma, la Sélection, les sorties Prochainement, les Actus et le Magasin collector.");
+    meta("og:title", "Monde Central 20158", true);
+    meta("og:description", "Monde Central 20158 : Moments Anime, Cinéma, Sélection, Prochainement, Actus et Magasin collector.", true);
     meta("og:url", `${PRIMARY_SITE}/monde`, true);
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }

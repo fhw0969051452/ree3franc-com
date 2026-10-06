@@ -81,7 +81,7 @@ const PRIMARY_SITE = getSiteOrigin();
 const FAVORITES_STORAGE_KEY = "lovanet.catalog.favorites.v2";
 
 function mediaTitle(media: Media | null | undefined) {
-  if (!media) return "Sélection Anime ree3franc";
+  if (!media) return "Sélection Anime Central 20158";
   return media.title.english || media.title.romaji || media.title.native || `Anime ${media.id}`;
 }
 
@@ -1163,7 +1163,7 @@ export default function AnimeCatalog() {
           </div>
           <div class="pip-meta">
             <p class="pip-title">${mediaTitle(activePlayer)}</p>
-            <p class="pip-sub">${activePlayer.format || "Anime"} · ${activePlayer.seasonYear || "Sélection ree3franc"}</p>
+            <p class="pip-sub">${activePlayer.format || "Anime"} · ${activePlayer.seasonYear || "Sélection Central 20158"}</p>
           </div>
         `;
         pipWindow.document.body.appendChild(shell);
@@ -1277,10 +1277,10 @@ export default function AnimeCatalog() {
     };
   }, []);
 
-  const seoTitle = selectedSeoMedia ? `${mediaTitle(selectedSeoMedia)} | Sélection ree3franc` : "Sélection anime : séries et films | ree3franc";
+  const seoTitle = selectedSeoMedia ? `${mediaTitle(selectedSeoMedia)} | Sélection Central 20158` : "Sélection anime : séries et films | Central 20158";
   const seoDescription = selectedSeoMedia
     ? mediaDescription(selectedSeoMedia)
-    : "Parcourez la Sélection ree3franc : fiches, bandes-annonces et recherche de séries et films anime à découvrir.";
+    : "Parcourez la Sélection Central 20158 : fiches, bandes-annonces et recherche de séries et films anime à découvrir.";
   const seoCanonical = selectedSeoMedia ? `${PRIMARY_SITE}/selection?anime=${selectedSeoMedia.id}` : `${PRIMARY_SITE}/selection`;
 
   return (
@@ -1321,7 +1321,7 @@ export default function AnimeCatalog() {
                   ratingValue: ((selectedSeoMedia.averageScore ?? 80) / 20).toFixed(1),
                   bestRating: "5",
                 },
-                author: { "@type": "Organization", name: "ree3franc" },
+                author: { "@type": "Organization", name: "Central 20158" },
               },
             })}
           </script>
@@ -1332,7 +1332,7 @@ export default function AnimeCatalog() {
               "@context": "https://schema.org",
               "@type": "ItemList",
               "@id": `${PRIMARY_SITE}/selection#anime-list`,
-              name: "Sélection anime ree3franc",
+              name: "Sélection anime Central 20158",
               numberOfItems: pagedItems.length,
               itemListElement: pagedItems.slice(0, 60).map((media, i) => {
                 const title = mediaTitle(media);

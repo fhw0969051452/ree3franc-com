@@ -1,4 +1,4 @@
-// Base URL for the ree3franc backend API (edge function `api`).
+// Base URL for the Central 20158 backend API (edge function `api`).
 // Falls back to the legacy VITE_BACKEND_URL when explicitly provided.
 const legacyBase = (import.meta.env.VITE_BACKEND_URL ?? "") as string;
 const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL ?? ((globalThis as any).LOVABLE_SUPABASE_URL ?? "")) as string;

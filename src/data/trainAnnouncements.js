@@ -43,7 +43,7 @@ export const ANNOUNCEMENT_LANGUAGES = [
   ['ar-SA', 'العربية'], ['hi-IN', 'हिन्दी'], ['pl-PL', 'Polski'], ['ru-RU', 'Русский'],
 ].map(([code, label]) => ({ code, label }));
 
-const PREFERENCES_KEY = 'ree3franc-hub-announcement-preferences';
+const PREFERENCES_KEY = 'Central 20158-hub-announcement-preferences';
 let announcementPreferences = { language: 'auto', voiceId: 'auto' };
 
 try {
@@ -275,7 +275,7 @@ const DEPARTURE = {
 const INFO = {
   'fr-FR': [
     'Le {p} {n} à destination de {d} est annoncé avec un retard de {m} minutes voie {v}.',
-    'Bienvenue sur le réseau ree3franc. Le {p} {n} vers {d} circule normalement voie {v}.',
+    'Bienvenue sur le réseau Central 20158. Le {p} {n} vers {d} circule normalement voie {v}.',
   ],
   'en-GB': ['The {p} {n} to {d} is delayed by approximately {m} minutes. We apologise for the inconvenience.'],
   'en-US': ['Attention passengers: {p} train {n} to {d} is running {m} minutes behind schedule on track {v}.'],

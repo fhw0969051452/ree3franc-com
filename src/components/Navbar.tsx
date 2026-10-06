@@ -64,11 +64,11 @@ const HOVER_MEDIA_QUERY = "(hover: hover) and (pointer: fine)";
 const prefersHover = () =>
   typeof window !== "undefined" && window.matchMedia?.(HOVER_MEDIA_QUERY)?.matches === true;
 const NAV_POSITION_KEY = "lovanet.nav.position";
-const NAV_POSITION_DEFAULT_VERSION_KEY = "ree3franc.nav.position-default-version";
+const NAV_POSITION_DEFAULT_VERSION_KEY = "Central 20158.nav.position-default-version";
 const NAV_POSITION_DEFAULT_VERSION = "bottom-v1";
 
 type NavPosition = "top" | "bottom" | "left" | "right";
-const NAV_PINNED_KEY = "ree3franc.nav.pinned";
+const NAV_PINNED_KEY = "Central 20158.nav.pinned";
 
 const navPositions: NavPosition[] = ["top", "right", "bottom", "left"];
 
@@ -292,13 +292,13 @@ export const Navbar = () => {
     <Link
       to="/"
       className="group inline-flex min-h-[52px] items-center rounded-full p-0.5"
-      aria-label="ree3franc — Central"
+      aria-label="Central 20158 — Central"
       data-testid="header-home-logo-link"
     >
       <span className="nav-logo-pin relative inline-flex h-11 w-24 items-center justify-center overflow-hidden rounded-full p-[3px] sm:h-12 sm:w-28">
         <img
           src={siteLogoAsset.url}
-          alt="Logo ree3franc"
+          alt="Logo Central 20158"
           onError={(event) => {
             event.currentTarget.onerror = null;
             event.currentTarget.src = "/ree3franc-social-home.jpg";
