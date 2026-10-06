@@ -3,6 +3,7 @@
 // driven by `?hl=<code>` (explicit) or `navigator.language` (implicit).
 
 import { EXTRA_LOCALES, EXTRA_SEO, type ExtraLocale } from "./seoI18nExtra";
+import { pageCopy } from "./pageCopy";
 
 export const BASE_LOCALES = ["fr", "en", "es", "de", "it", "pt", "ja", "zh"] as const;
 type BaseLocale = (typeof BASE_LOCALES)[number];
@@ -24,6 +25,7 @@ export type RouteKey =
   | "/profil"
   | "/login"
   | "/nous-ecrire"
+  | "/thematiques"
   | "/legals";
 
 export const ROUTES: RouteKey[] = [
@@ -40,13 +42,14 @@ export const ROUTES: RouteKey[] = [
   "/profil",
   "/login",
   "/nous-ecrire",
+  "/thematiques",
   "/legals",
 ];
 
 type Meta = { title: string; description: string };
 
 // Route-level snippets used by search engines for each service page.
-const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<RouteKey, string>> = {
+const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques">, string>> = {
   fr: {
     "/": "Central 20158",
     "/moments": "Retrouvez les Moments Anime de Central 20158 : sélections, scènes marquantes, nouveautés et découvertes autour de vos univers préférés.",
@@ -179,7 +182,7 @@ const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<RouteKey, string>> = {
 
 // Titles use " : " as separator (never em-dash). Homepage title matches the
 // exact wording requested by the brand.
-const TITLES: Record<BaseLocale, Record<RouteKey, string>> = {
+const TITLES: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques">, string>> = {
   fr: {
 "/": "Central 20158 | Central 20158",
     "/moments": "Moments Anime : sélections et nouveautés | Central 20158",
@@ -313,10 +316,16 @@ const TITLES: Record<BaseLocale, Record<RouteKey, string>> = {
 function buildLocale(locale: Locale): Record<RouteKey, Meta> {
   const out = {} as Record<RouteKey, Meta>;
   for (const r of ROUTES) {
+    if (r === "/thematiques") {
+      const copy = pageCopy(locale);
+      out[r] = { title: `${copy.industryTitle} | Central 20158`, description: copy.industryIntro };
+      continue;
+    }
     if ((BASE_LOCALES as readonly string[]).includes(locale)) {
-      out[r] = { title: TITLES[locale as BaseLocale][r], description: ROUTE_DESCRIPTIONS[locale as BaseLocale][r] };
+      const baseRoute = r as Exclude<RouteKey, "/thematiques">;
+      out[r] = { title: TITLES[locale as BaseLocale][baseRoute], description: ROUTE_DESCRIPTIONS[locale as BaseLocale][baseRoute] };
     } else {
-      const [title, description] = EXTRA_SEO[locale as ExtraLocale][r];
+      const [title, description] = EXTRA_SEO[locale as ExtraLocale][r as Exclude<RouteKey, "/thematiques">];
       out[r] = { title, description };
     }
   }
