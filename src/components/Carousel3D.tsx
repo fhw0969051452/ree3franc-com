@@ -15,6 +15,8 @@ const itemImage = (item: AnyItem) =>
   item?.banner ||
   "";
 
+const itemVideo = (item: AnyItem) => item?.video || item?.videoUrl || "";
+
 const itemTitle = (item: AnyItem) =>
   (typeof item?.title === "string" ? item.title : null) ||
   item?.title?.userPreferred ||
