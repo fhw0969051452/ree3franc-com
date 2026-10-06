@@ -80,3 +80,4 @@
 - [x] Harmoniser le titre Central et la poignée flottante avec les boutons en verre fumé RGB de la référence.
 - [x] Séparer les images et la sélection du défilement pour chaque langue.
 - [x] Figer tous les textes RGB afin qu’ils ne clignotent et ne s’animent jamais.
+- [x] Regrouper les trois vidéos de la page Monde dans une roulette 3D unique, comme sur Sélection et Cinéma.

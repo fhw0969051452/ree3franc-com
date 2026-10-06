@@ -53,6 +53,7 @@ export const Carousel3D = ({ items = [], onSelect, activeId }: { items: AnyItem[
         const isHovered = hovered === item.id;
         const isActive = activeId != null && activeId === item.id;
         const image = itemImage(item);
+        const video = itemVideo(item);
         const title = itemTitle(item);
 
         return (
@@ -81,7 +82,18 @@ export const Carousel3D = ({ items = [], onSelect, activeId }: { items: AnyItem[
                       : "border-white/15",
                 ].join(" ")}
               >
-                {image ? (
+                {video ? (
+                  <video
+                    src={video}
+                    aria-label={title}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                ) : image ? (
                   <img
                     src={image}
                     alt={title}
