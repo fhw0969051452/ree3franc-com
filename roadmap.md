@@ -18,7 +18,7 @@
 - [x] Corriger le rail gauche vide (défilement horizontal hérité) et vérifier les trois positions.
 - [x] Vérifier que les archives ne dépendent plus des images externes quand elles sont téléchargeables.
 - [x] Appliquer aux rubriques du menu le style de police coloré statique de la capture (une couleur fixe par rubrique, sans animation).
-- [ ] Appliquer le même style statique non animé aux textes du panneau Connexion (Email, Mot de passe, liens, Google).
+- [x] Appliquer le même style statique non animé aux textes du panneau Connexion (Email, Mot de passe, liens, Google).
 
 - [ ] Corriger la boucle des vidéos de fond : écran neutre pendant 20 s, puis reprise depuis le début sans image figée.
 - [ ] Renommer et reconstruire les trois personnages du Studio IA avec des scènes 3D animées et interactives inspirées des hubs.
