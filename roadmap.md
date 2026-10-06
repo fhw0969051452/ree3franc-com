@@ -84,4 +84,4 @@
 
 ## 2026-10-06 (en cours)
 - [ ] Page Podium : retirer l'image aussi (page vide)
-- [ ] Corriger l'erreur de build TS2307 pageCopy.ts → @/lib/seoI18n
+- [x] Corriger le build TS2307 (import relatif ./locales)
