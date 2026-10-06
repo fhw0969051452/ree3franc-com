@@ -170,7 +170,7 @@ export const Footer = () => {
           2026 ree3franc
         </span>
       </div>
-      <div className={`relative mx-auto min-h-[420px] w-full max-w-[1600px] overflow-hidden ${footerPanel}`} data-testid="site-footer-shell">
+      <div className={`relative mx-auto min-h-[420px] w-full max-w-[1600px] overflow-hidden sm:min-h-[56.25vw] 2xl:min-h-[900px] ${footerPanel}`} data-testid="site-footer-shell">
         <video
           className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center opacity-100"
           src={FOOTER_BACKGROUND_VIDEO}
