@@ -441,7 +441,11 @@ export const Navbar = () => {
                       >
                         <Icon className="h-4 w-4 text-white group-hover:text-fuchsia-300 transition-colors" />
                       </motion.div>
-                      <span key={`desktop-label-${index}-${item.to}-${menuRotationIndex}`} className="inline-block whitespace-nowrap animate-in fade-in zoom-in-95 duration-500 neon-rgb-text-mini text-xs">
+                      <span
+                        key={`desktop-label-${index}-${item.to}-${menuRotationIndex}`}
+                        className="inline-block whitespace-nowrap text-xs font-semibold"
+                        style={{ color: item.color, textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
+                      >
                         {item.label}
                       </span>
                     </Link>
