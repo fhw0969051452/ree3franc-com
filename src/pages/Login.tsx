@@ -161,7 +161,8 @@ export function LoginForm() {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full shop-rgb-button shop-rgb-text font-medium py-3 rounded-lg transition-all mt-2 disabled:opacity-50"
+                    className="w-full shop-rgb-button font-medium py-3 rounded-lg transition-all mt-2 disabled:opacity-50"
+                    style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
                     data-testid="submit-auth-btn"
                   >
                     {isLoading ? "Patientez..." : isRegister ? "S'inscrire" : <LogIn className="h-5 w-5" aria-label="Entrer" />}
@@ -172,7 +173,8 @@ export function LoginForm() {
                       type="button"
                       data-testid="forgot-password-btn"
                       onClick={handleForgotPassword}
-                      className="w-full text-center text-xs shop-rgb-text hover:underline"
+                      className="w-full text-center text-xs hover:underline"
+                      style={{ color: "#a78bfa", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
                     >
                       Mot de passe oublié ?
                     </button>
@@ -182,14 +184,14 @@ export function LoginForm() {
 
               <div className="mt-8 flex items-center justify-between">
                 <span className="w-1/5 border-b border-border"></span>
-                <span className="text-xs shop-rgb-text uppercase">Ou continuer avec</span>
+                <span className="text-xs uppercase" style={{ color: "#facc15", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Ou continuer avec</span>
                 <span className="w-1/5 border-b border-border"></span>
               </div>
 
               <div className="mt-6 flex items-center gap-3">
                 <button onClick={() => googleLogin()} className="flex items-center gap-3 w-full justify-center shop-rgb-button rounded-lg py-3 transition-all">
                   <GoogleLogo className="h-6 w-6" />
-                  <span className="text-sm font-medium shop-rgb-text">Continuer avec Google</span>
+                  <span className="text-sm font-medium" style={{ color: "#60a5fa", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Continuer avec Google</span>
                 </button>
               </div>
 
