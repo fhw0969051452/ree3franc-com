@@ -49,14 +49,25 @@ const navTestIds: Record<string, string> = {
   "/actus": "navbar-news-link",
 };
 
+// Static per-rubric font colours (like platform pills), never animated.
 const DESTINATIONS = [
-  { to: "/", key: "central", icon: Home }, { to: "/moments", key: "moments", icon: Film },
-  { to: "/cinema", key: "cinema", icon: Play }, { to: "/prochainement", key: "upcoming", icon: Play },
-  { to: "/selection", key: "selection", icon: Film }, { to: "/studio-ia", key: "studio", icon: Bot },
-  { to: "/monde", key: "world", icon: Compass }, { to: "/actus", key: "news", icon: Sparkles },
-  { to: "/magasin", key: "shop", icon: ShoppingBag }, { to: "/nous-ecrire", key: "contact", icon: Mail },
-  { to: "/podium", key: "podium", icon: Trophy },
-] satisfies Array<{ to: string; key: UiKey; icon: typeof Home }>;
+  { to: "/", key: "central", icon: Home, color: "#4ade80" },
+  { to: "/moments", key: "moments", icon: Film, color: "#f472b6" },
+  { to: "/cinema", key: "cinema", icon: Play, color: "#f87171" },
+  { to: "/prochainement", key: "upcoming", icon: Play, color: "#fb923c" },
+  { to: "/selection", key: "selection", icon: Film, color: "#a78bfa" },
+  { to: "/studio-ia", key: "studio", icon: Bot, color: "#22d3ee" },
+  { to: "/monde", key: "world", icon: Compass, color: "#38bdf8" },
+  { to: "/actus", key: "news", icon: Sparkles, color: "#facc15" },
+  { to: "/magasin", key: "shop", icon: ShoppingBag, color: "#34d399" },
+  { to: "/nous-ecrire", key: "contact", icon: Mail, color: "#e879f9" },
+  { to: "/podium", key: "podium", icon: Trophy, color: "#fbbf24" },
+] satisfies Array<{ to: string; key: UiKey; icon: typeof Home; color: string }>;
+
+const DESTINATION_COLORS: Record<string, string> = Object.fromEntries(
+  DESTINATIONS.map((d) => [d.to, d.color]),
+);
+const FALLBACK_RUBRIC_COLOR = "#60a5fa";
 
 const desktopSlotCount = 10;
 const menuRotationIntervalMs = 10000;
@@ -430,7 +441,11 @@ export const Navbar = () => {
                       >
                         <Icon className="h-4 w-4 text-white group-hover:text-fuchsia-300 transition-colors" />
                       </motion.div>
-                      <span key={`desktop-label-${index}-${item.to}-${menuRotationIndex}`} className="inline-block whitespace-nowrap animate-in fade-in zoom-in-95 duration-500 neon-rgb-text-mini text-xs">
+                      <span
+                        key={`desktop-label-${index}-${item.to}-${menuRotationIndex}`}
+                        className="inline-block whitespace-nowrap text-xs font-semibold"
+                        style={{ color: DESTINATION_COLORS[item.to] ?? FALLBACK_RUBRIC_COLOR, textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
+                      >
                         {item.label}
                       </span>
                     </Link>
@@ -443,7 +458,11 @@ export const Navbar = () => {
                   onClick={() => navigate(rotatingCta.to)}
                   className="nav-theme-chip nav-theme-chip-active inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
                 >
-                  <span key={`desktop-cta-${rotatingCta.to}-${menuRotationIndex}`} className="inline-flex items-center gap-2 animate-in fade-in zoom-in-95 duration-500 neon-rgb-text-mini text-xs">
+                  <span
+                    key={`desktop-cta-${rotatingCta.to}-${menuRotationIndex}`}
+                    className="inline-flex items-center gap-2 text-xs font-semibold"
+                    style={{ color: DESTINATION_COLORS[rotatingCta.to] ?? FALLBACK_RUBRIC_COLOR, textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
+                  >
                     {rotatingCta.label}
                     <ChevronRight className="h-4 w-4" />
                   </span>

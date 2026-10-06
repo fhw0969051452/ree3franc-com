@@ -93,12 +93,12 @@ export function LoginForm() {
 
   return (
     <div>
-      <h2 className="text-2xl font-semibold shop-rgb-text mb-2">{isRegister ? "Créer un compte" : <LogIn className="h-7 w-7" aria-label="Espace membre" />}</h2>
+      <h2 className="text-2xl font-semibold mb-2" style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>{isRegister ? "Créer un compte" : <LogIn className="h-7 w-7" aria-label="Espace membre" />}</h2>
             <div className="mt-6">
               <form onSubmit={handleSubmit} className="space-y-6" data-testid="auth-form">
                 <div className="space-y-6">
                   <div>
-                    <label className="text-sm font-medium shop-rgb-text">Email</label>
+                    <label className="text-sm font-medium" style={{ color: "#4ade80", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Email</label>
                     <div className="relative mt-2">
                       <input
                         type="email"
@@ -112,7 +112,7 @@ export function LoginForm() {
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm font-medium shop-rgb-text">Mot de passe</label>
+                    <label className="text-sm font-medium" style={{ color: "#f87171", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Mot de passe</label>
                     <div className="relative mt-2">
                       <input
                         type="password"
@@ -128,7 +128,7 @@ export function LoginForm() {
 
                   {isRegister && (
                     <div>
-                      <label className="text-sm font-medium shop-rgb-text">Confirmation du mot de passe</label>
+                      <label className="text-sm font-medium" style={{ color: "#fb923c", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Confirmation du mot de passe</label>
                       <div className="relative mt-2">
                         <input
                           type="password"
@@ -161,7 +161,8 @@ export function LoginForm() {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full shop-rgb-button shop-rgb-text font-medium py-3 rounded-lg transition-all mt-2 disabled:opacity-50"
+                    className="w-full shop-rgb-button font-medium py-3 rounded-lg transition-all mt-2 disabled:opacity-50"
+                    style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
                     data-testid="submit-auth-btn"
                   >
                     {isLoading ? "Patientez..." : isRegister ? "S'inscrire" : <LogIn className="h-5 w-5" aria-label="Entrer" />}
@@ -172,7 +173,8 @@ export function LoginForm() {
                       type="button"
                       data-testid="forgot-password-btn"
                       onClick={handleForgotPassword}
-                      className="w-full text-center text-xs shop-rgb-text hover:underline"
+                      className="w-full text-center text-xs hover:underline"
+                      style={{ color: "#a78bfa", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
                     >
                       Mot de passe oublié ?
                     </button>
@@ -182,14 +184,14 @@ export function LoginForm() {
 
               <div className="mt-8 flex items-center justify-between">
                 <span className="w-1/5 border-b border-border"></span>
-                <span className="text-xs shop-rgb-text uppercase">Ou continuer avec</span>
+                <span className="text-xs uppercase" style={{ color: "#facc15", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Ou continuer avec</span>
                 <span className="w-1/5 border-b border-border"></span>
               </div>
 
               <div className="mt-6 flex items-center gap-3">
                 <button onClick={() => googleLogin()} className="flex items-center gap-3 w-full justify-center shop-rgb-button rounded-lg py-3 transition-all">
                   <GoogleLogo className="h-6 w-6" />
-                  <span className="text-sm font-medium shop-rgb-text">Continuer avec Google</span>
+                  <span className="text-sm font-medium" style={{ color: "#60a5fa", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Continuer avec Google</span>
                 </button>
               </div>
 
