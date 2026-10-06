@@ -38,8 +38,8 @@ const AuthContext = createContext<AuthContextType>({
   refreshProfile: async () => {},
 });
 
-const FAV_KEY = "Central 20158.favorites";
-const RAT_KEY = "Central 20158.ratings";
+const FAV_KEY = "ree3franc.favorites";
+const RAT_KEY = "ree3franc.ratings";
 
 function readLocal<T>(key: string, fallback: T): T {
   try {

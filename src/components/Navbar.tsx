@@ -66,11 +66,11 @@ const HOVER_MEDIA_QUERY = "(hover: hover) and (pointer: fine)";
 const prefersHover = () =>
   typeof window !== "undefined" && window.matchMedia?.(HOVER_MEDIA_QUERY)?.matches === true;
 const NAV_POSITION_KEY = "lovanet.nav.position";
-const NAV_POSITION_DEFAULT_VERSION_KEY = "Central 20158.nav.position-default-version";
+const NAV_POSITION_DEFAULT_VERSION_KEY = "ree3franc.nav.position-default-version";
 const NAV_POSITION_DEFAULT_VERSION = "bottom-v1";
 
 type NavPosition = "top" | "bottom" | "left" | "right";
-const NAV_PINNED_KEY = "Central 20158.nav.pinned";
+const NAV_PINNED_KEY = "ree3franc.nav.pinned";
 
 const navPositions: NavPosition[] = ["top", "right", "bottom", "left"];
 
