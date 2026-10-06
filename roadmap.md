@@ -83,6 +83,7 @@
 - [x] Regrouper les trois vidéos de la page Monde dans une roulette 3D unique, comme sur Sélection et Cinéma.
 
 ## 2026-10-06 (en cours)
+- [x] Appliquer à tous les textes de la page Central 20158 le style RGB fixe de la barre de référence.
 - [x] Supprimer le flash bleu/turquoise au rafraîchissement avec un fond graphite sombre permanent avant le chargement.
 - [x] Page Podium : vidéo et image retirées (page vide)
 - [x] Corriger le build TS2307 (import relatif ./locales)
