@@ -1,7 +1,7 @@
 import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
-import { Bot, Compass, Film, GripVertical, Home, Mail, Maximize2, Minimize2, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
+import { Bot, Compass, Film, Home, Mail, Maximize2, Minimize2, Move, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
 import { useLocale } from "@/contexts/LocaleContext";
 import type { UiKey } from "@/lib/uiI18n";
 
@@ -244,14 +244,14 @@ export const Footer = () => {
           </div>
           <button
             type="button"
-            className={`absolute left-2 top-2 z-10 flex h-8 w-8 touch-none items-center justify-center rounded-md border border-white/35 bg-black/55 text-white shadow ${isDraggingVideo ? "cursor-grabbing" : "cursor-grab"}`}
+            className={`footer-glass-icon absolute left-2 top-2 z-10 flex h-9 w-9 touch-none items-center justify-center rounded-xl ${isDraggingVideo ? "cursor-grabbing" : "cursor-grab"}`}
             style={{ touchAction: "none" }}
              aria-label={t("moveBanner")}
              title={t("moveBanner")}
             onPointerDown={handleVideoPointerDown}
              data-testid="footer-video-drag-handle"
           >
-            <GripVertical className="h-4 w-4" />
+            <Move className="h-4 w-4" />
           </button>
           <div className="absolute right-2 top-2 z-10 flex gap-1.5">
             <button
