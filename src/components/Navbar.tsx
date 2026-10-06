@@ -309,10 +309,14 @@ export const Navbar = () => {
       aria-label="ree3franc — Accueil"
       data-testid="header-home-logo-link"
     >
-      <span className="nav-logo-pin relative inline-flex h-11 w-20 items-center justify-center overflow-hidden rounded-full p-[3px] sm:h-12 sm:w-[5.5rem]">
+      <span className="nav-logo-pin relative inline-flex h-11 w-24 items-center justify-center overflow-hidden rounded-full p-[3px] sm:h-12 sm:w-28">
         <img
           src={siteLogoAsset.url}
           alt="Logo ree3franc"
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src = "/ree3franc-social-home.jpg";
+          }}
           className="relative z-10 h-full w-full rounded-full object-cover object-center"
         />
         <span className="nav-logo-pin-gloss" aria-hidden="true" />
