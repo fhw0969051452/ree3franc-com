@@ -10,7 +10,7 @@ type Pack = Record<R, [string, string]>; // [title, description]
 
 export const EXTRA_SEO: Record<ExtraLocale, Pack> = {
   ko: {
-    "/": ["ree3franc : 공식 애니메이션·만화 포털", "ree3franc에서 애니메이션과 만화 문화를 모두 만나보세요: 영화, 신작 일정, 추천작, 게임 스테이션과 다가올 혜택."],
+    "/": ["센트럴 20158 | ree3franc", "센트럴 20158"],
     "/moments": ["애니 모먼트 : 추천과 신작 | ree3franc", "ree3franc 애니 모먼트: 명장면, 신작, 좋아하는 세계관의 새로운 발견."],
     "/monde": ["ree3franc 월드", "ree3franc 월드를 탐험하세요: 애니메이션 영상, 쇼츠, 카탈로그와 상점."],
     "/magasin": ["ree3franc 상점 : 포스터·굿즈·의류", "ree3franc 상점에서 애니메이션 포스터, 수집품, 의류를 만나보세요."],
@@ -26,7 +26,7 @@ export const EXTRA_SEO: Record<ExtraLocale, Pack> = {
     "/legals": ["법적 고지 | ree3franc", "ree3franc 법적 정보 및 개인정보 처리방침."],
   },
   ar: {
-    "/": ["ree3franc : البوابة الرسمية للأنمي والمانغا", "كل ثقافة الأنمي والمانغا على ree3franc: السينما، الإصدارات القادمة، المختارات، محطة الألعاب والمزايا القادمة."],
+    "/": ["20158 سنترال | ree3franc", "20158 سنترال"],
     "/moments": ["لحظات الأنمي : مختارات وجديد | ree3franc", "لحظات الأنمي على ree3franc: مشاهد مميزة وإصدارات جديدة واكتشافات من عوالمك المفضلة."],
     "/monde": ["عالم ree3franc", "استكشف عالم ree3franc: فيديوهات أنمي، مقاطع قصيرة، كتالوج ومتجر."],
     "/magasin": ["متجر ree3franc : ملصقات ومقتنيات وملابس", "تسوّق ملصقات الأنمي والمقتنيات والملابس في متجر ree3franc."],
@@ -42,7 +42,7 @@ export const EXTRA_SEO: Record<ExtraLocale, Pack> = {
     "/legals": ["المعلومات القانونية | ree3franc", "المعلومات القانونية وسياسة الخصوصية لموقع ree3franc."],
   },
   hi: {
-    "/": ["ree3franc : आधिकारिक एनीमे और मंगा पोर्टल", "ree3franc पर एनीमे और मंगा की पूरी दुनिया: सिनेमा, आने वाली रिलीज़, चयन, गेम स्टेशन और आने वाले लाभ।"],
+    "/": ["सेंट्रल 20158 | ree3franc", "सेंट्रल 20158"],
     "/moments": ["एनीमे मोमेंट्स : चयन और नई रिलीज़ | ree3franc", "ree3franc एनीमे मोमेंट्स: यादगार दृश्य, नई रिलीज़ और आपकी पसंदीदा दुनिया की खोज।"],
     "/monde": ["ree3franc की दुनिया", "ree3franc की दुनिया देखें: एनीमे वीडियो, शॉर्ट्स, कैटलॉग और दुकान।"],
     "/magasin": ["ree3franc दुकान : पोस्टर, संग्रह और कपड़े", "ree3franc दुकान पर एनीमे पोस्टर, संग्रहणीय वस्तुएँ और कपड़े खरीदें।"],
@@ -58,7 +58,7 @@ export const EXTRA_SEO: Record<ExtraLocale, Pack> = {
     "/legals": ["कानूनी जानकारी | ree3franc", "ree3franc की कानूनी जानकारी और गोपनीयता नीति।"],
   },
   ru: {
-    "/": ["ree3franc : официальный портал аниме и манги", "Вся культура аниме и манги на ree3franc: кино, скорые релизы, подборки, игровая станция и будущие бонусы."],
+    "/": ["Центральный 20158 | ree3franc", "Центральный 20158"],
     "/moments": ["Аниме-моменты : подборки и новинки | ree3franc", "Аниме-моменты ree3franc: яркие сцены, новинки и открытия из любимых вселенных."],
     "/monde": ["Мир ree3franc", "Исследуйте мир ree3franc: аниме-видео, шортсы, каталог и магазин."],
     "/magasin": ["Магазин ree3franc : постеры, коллекции и одежда", "Аниме-постеры, коллекционные предметы и одежда в магазине ree3franc."],
@@ -74,7 +74,7 @@ export const EXTRA_SEO: Record<ExtraLocale, Pack> = {
     "/legals": ["Правовая информация | ree3franc", "Правовая информация и политика конфиденциальности ree3franc."],
   },
   tr: {
-    "/": ["ree3franc : resmi anime ve manga portalı", "ree3franc'ta tüm anime ve manga kültürü: sinema, yakında çıkacaklar, seçkiler, oyun istasyonu ve yakında gelecek avantajlar."],
+    "/": ["Santral 20158 | ree3franc", "Santral 20158"],
     "/moments": ["Anime Anları : seçkiler ve yenilikler | ree3franc", "ree3franc Anime Anları: unutulmaz sahneler, yeni çıkanlar ve sevdiğin evrenlerden keşifler."],
     "/monde": ["ree3franc Dünyası", "ree3franc dünyasını keşfet: anime videoları, kısa videolar, katalog ve mağaza."],
     "/magasin": ["ree3franc Mağaza : poster, koleksiyon ve giyim", "ree3franc mağazasında anime posterleri, koleksiyon ürünleri ve giyim."],
@@ -90,7 +90,7 @@ export const EXTRA_SEO: Record<ExtraLocale, Pack> = {
     "/legals": ["Yasal bilgiler | ree3franc", "ree3franc yasal bilgileri ve gizlilik politikası."],
   },
   nl: {
-    "/": ["ree3franc : officieel anime- en mangaportaal", "Alle anime- en mangacultuur op ree3franc: bioscoop, komende releases, selecties, Game Station en toekomstige voordelen."],
+    "/": ["Centraal 20158 | ree3franc", "Centraal 20158"],
     "/moments": ["Anime Momenten : selecties en nieuws | ree3franc", "ree3franc Anime Momenten: memorabele scènes, nieuwe releases en ontdekkingen uit je favoriete werelden."],
     "/monde": ["ree3franc Wereld", "Ontdek de ree3franc-wereld: animevideo's, shorts, catalogus en winkel."],
     "/magasin": ["ree3franc Winkel : posters, verzamelobjecten en kleding", "Koop animeposters, verzamelobjecten en kleding in de ree3franc-winkel."],
@@ -106,7 +106,7 @@ export const EXTRA_SEO: Record<ExtraLocale, Pack> = {
     "/legals": ["Juridische informatie | ree3franc", "Juridische informatie en privacybeleid van ree3franc."],
   },
   pl: {
-    "/": ["ree3franc : oficjalny portal anime i mangi", "Cała kultura anime i mangi na ree3franc: kino, nadchodzące premiery, wybrane tytuły, Game Station i przyszłe korzyści."],
+    "/": ["Centrala 20158 | ree3franc", "Centrala 20158"],
     "/moments": ["Momenty Anime : wybór i nowości | ree3franc", "Momenty Anime ree3franc: pamiętne sceny, nowości i odkrycia z ulubionych światów."],
     "/monde": ["Świat ree3franc", "Odkryj świat ree3franc: filmy anime, shorty, katalog i sklep."],
     "/magasin": ["Sklep ree3franc : plakaty, kolekcje i odzież", "Plakaty anime, przedmioty kolekcjonerskie i odzież w sklepie ree3franc."],
@@ -122,7 +122,7 @@ export const EXTRA_SEO: Record<ExtraLocale, Pack> = {
     "/legals": ["Informacje prawne | ree3franc", "Informacje prawne i polityka prywatności ree3franc."],
   },
   id: {
-    "/": ["ree3franc : portal resmi anime dan manga", "Semua budaya anime dan manga di ree3franc: bioskop, rilis mendatang, pilihan, Game Station dan keuntungan mendatang."],
+    "/": ["Sentral 20158 | ree3franc", "Sentral 20158"],
     "/moments": ["Momen Anime : pilihan dan terbaru | ree3franc", "Momen Anime ree3franc: adegan berkesan, rilis baru dan penemuan dari dunia favoritmu."],
     "/monde": ["Dunia ree3franc", "Jelajahi dunia ree3franc: video anime, shorts, katalog dan toko."],
     "/magasin": ["Toko ree3franc : poster, koleksi dan pakaian", "Belanja poster anime, barang koleksi dan pakaian di toko ree3franc."],
@@ -138,7 +138,7 @@ export const EXTRA_SEO: Record<ExtraLocale, Pack> = {
     "/legals": ["Informasi hukum | ree3franc", "Informasi hukum dan kebijakan privasi ree3franc."],
   },
   th: {
-    "/": ["ree3franc : พอร์ทัลอนิเมะและมังงะอย่างเป็นทางการ", "วัฒนธรรมอนิเมะและมังงะทั้งหมดบน ree3franc: ภาพยนตร์ เรื่องที่กำลังจะออก รายการแนะนำ เกมสเตชัน และสิทธิประโยชน์ที่กำลังจะมา"],
+    "/": ["เซ็นทรัล 20158 | ree3franc", "เซ็นทรัล 20158"],
     "/moments": ["อนิเมะโมเมนต์ : คัดสรรและเรื่องใหม่ | ree3franc", "อนิเมะโมเมนต์ของ ree3franc: ฉากประทับใจ เรื่องใหม่ และการค้นพบจากโลกที่คุณชื่นชอบ"],
     "/monde": ["โลก ree3franc", "สำรวจโลก ree3franc: วิดีโออนิเมะ คลิปสั้น แคตตาล็อก และร้านค้า"],
     "/magasin": ["ร้านค้า ree3franc : โปสเตอร์ ของสะสม และเสื้อผ้า", "เลือกซื้อโปสเตอร์อนิเมะ ของสะสม และเสื้อผ้าที่ร้าน ree3franc"],
@@ -154,7 +154,7 @@ export const EXTRA_SEO: Record<ExtraLocale, Pack> = {
     "/legals": ["ข้อมูลทางกฎหมาย | ree3franc", "ข้อมูลทางกฎหมายและนโยบายความเป็นส่วนตัวของ ree3franc"],
   },
   vi: {
-    "/": ["ree3franc : cổng anime và manga chính thức", "Toàn bộ văn hóa anime và manga trên ree3franc: điện ảnh, phim sắp ra mắt, tuyển chọn, Game Station và ưu đãi sắp tới."],
+    "/": ["Trung tâm 20158 | ree3franc", "Trung tâm 20158"],
     "/moments": ["Khoảnh khắc Anime : tuyển chọn và mới | ree3franc", "Khoảnh khắc Anime của ree3franc: cảnh đáng nhớ, phim mới và khám phá từ thế giới bạn yêu thích."],
     "/monde": ["Thế giới ree3franc", "Khám phá thế giới ree3franc: video anime, video ngắn, danh mục và cửa hàng."],
     "/magasin": ["Cửa hàng ree3franc : poster, đồ sưu tầm và quần áo", "Mua poster anime, đồ sưu tầm và quần áo tại cửa hàng ree3franc."],
