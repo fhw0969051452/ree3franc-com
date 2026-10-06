@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import FerryBackground from "@/components/FerryBackground";
 import { HubExperienceOverlay } from "@/components/HubExperienceOverlay";
+import { Button } from "@/components/ui/button";
 
 type HubMode = "free" | "ferry";
 
