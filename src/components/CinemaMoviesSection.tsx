@@ -42,7 +42,7 @@ type MovieItem = {
 };
 
 const VERSION_ORDER = ["vostfr", "vf", "vo", "ensub", "endub"];
-const CACHE_KEY = "ree3franc.cache.movies.v1";
+const CACHE_KEY = "Central 20158.cache.movies.v1";
 
 const extractIds = (value: any): string[] => {
   if (!Array.isArray(value)) return [];

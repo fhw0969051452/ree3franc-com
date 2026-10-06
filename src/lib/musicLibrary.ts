@@ -221,7 +221,7 @@ export async function fetchCloudTracks(): Promise<MusicTrack[]> {
       return {
         id: row.id,
         title: row.title,
-        artist: row.artist || "Bibliothèque ree3franc",
+        artist: row.artist || "Bibliothèque Central 20158",
         genre: row.genre || "ambiance",
         url,
         source: "cloud" as const,
@@ -251,7 +251,7 @@ export async function uploadCloudTrack(file: File, genre: string, artist: string
   const { data: userData } = await supabase.auth.getUser();
   const { error } = await supabase.from("music_tracks").insert({
     title: cleanTitle(file.name),
-    artist: artist || "Bibliothèque ree3franc",
+    artist: artist || "Bibliothèque Central 20158",
     genre,
     url: path,
     source: "upload",

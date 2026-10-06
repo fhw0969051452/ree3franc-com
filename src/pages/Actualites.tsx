@@ -442,7 +442,7 @@ function collectionJsonLd(items: NewsItem[]) {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Actus premium ree3franc",
+    name: "Actus premium Central 20158",
     description: "Flux premium anime, manga, gaming et culture pop japonaise alimentés par de vraies sources publiques.",
     url: `${PRIMARY_SITE}/actus`,
     hasPart: items.slice(0, 18).map((item) => ({
@@ -454,8 +454,8 @@ function collectionJsonLd(items: NewsItem[]) {
       image: [seoImage(item.image)],
       datePublished: item.published_at,
       url: `${PRIMARY_SITE}/actus/${item.slug}`,
-      author: { "@type": "Organization", name: item.source_name || item.author || "ree3franc" },
-      publisher: { "@type": "Organization", name: "ree3franc", logo: { "@type": "ImageObject", url: `${PRIMARY_SITE}/favicon.png` } },
+      author: { "@type": "Organization", name: item.source_name || item.author || "Central 20158" },
+      publisher: { "@type": "Organization", name: "Central 20158", logo: { "@type": "ImageObject", url: `${PRIMARY_SITE}/favicon.png` } },
     })),
   };
 }
@@ -471,10 +471,10 @@ function articleJsonLd(item: NewsItem) {
     dateModified: item.published_at,
     url: `${PRIMARY_SITE}/actus/${item.slug}`,
     mainEntityOfPage: `${PRIMARY_SITE}/actus/${item.slug}`,
-    author: { "@type": "Organization", name: item.source_name || item.author || "ree3franc" },
+    author: { "@type": "Organization", name: item.source_name || item.author || "Central 20158" },
     publisher: {
       "@type": "Organization",
-      name: "ree3franc",
+      name: "Central 20158",
       logo: { "@type": "ImageObject", url: `${PRIMARY_SITE}/favicon.png` },
     },
     articleSection: item.categoryLabels?.join(", ") || item.categories?.join(", "),
@@ -642,7 +642,7 @@ function NewsArchiveSubPage() {
   return (
     <PageShell className="actualites-monochrome">
       <Helmet>
-        <title>Archives des actus | ree3franc</title>
+        <title>Archives des actus | Central 20158</title>
         <meta name="description" content="Retrouvez et relisez manuellement les articles déjà consultés, conservés sur votre appareil." />
         <meta name="robots" content="noindex,follow" />
       </Helmet>
@@ -918,12 +918,12 @@ function Actualites() {
   }, [detail?.item, newsLang]);
 
   const pageTitle = detail?.item
-    ? `${detail.item.title} | Actus ree3franc`
-    : "Actus nouveautés | ree3franc";
+    ? `${detail.item.title} | Actus Central 20158`
+    : "Actus nouveautés | Central 20158";
 
   const pageDescription = detail?.item
     ? stripHtml(detail.item.description || detail.item.excerpt || detail.item.content).slice(0, 180)
-    : "Toute l'actualité et les nouveautés ree3franc.";
+    : "Toute l'actualité et les nouveautés Central 20158.";
 
   const canonical = detail?.item ? `${PRIMARY_SITE}/actus/${detail.item.slug}` : `${PRIMARY_SITE}/actus`;
   const detailParagraphs = useMemo(() => articleParagraphs(detail?.item), [detail]);

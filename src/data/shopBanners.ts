@@ -40,8 +40,8 @@ export const BANNER_VIDEO_SLIDES: BannerVideoSlide[] = [
   },
   {
     src: "/custom_video_lovanet.mp4",
-    title: "ree3franc Zone \u00b7 Capsule Collector",
-    subtitle: "Pi\u00e8ces exclusives de l'univers ree3franc \u2014 s\u00e9rie limit\u00e9e maison",
-    badge: "Vid\u00e9o \u00b7 Monde ree3franc",
+    title: "Central 20158 Zone \u00b7 Capsule Collector",
+    subtitle: "Pi\u00e8ces exclusives de l'univers Central 20158 \u2014 s\u00e9rie limit\u00e9e maison",
+    badge: "Vid\u00e9o \u00b7 Monde Central 20158",
   },
 ];

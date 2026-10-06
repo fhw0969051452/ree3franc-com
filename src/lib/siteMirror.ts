@@ -89,7 +89,7 @@ function replay(entry: MirrorEntry): Response {
     statusText: "OK (sauvegarde locale)",
     headers: {
       "content-type": entry.contentType || "application/json",
-      "x-ree3franc-mirror": String(entry.savedAt),
+      "x-Central 20158-mirror": String(entry.savedAt),
     },
   });
 }

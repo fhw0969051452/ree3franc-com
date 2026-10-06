@@ -21,7 +21,7 @@ import { HubArcadeSystem, VEHICLES, BUILDING } from './HubArcadeSystem';
    ============================================================ */
 
 const DAY = 1080; // 18 minutes par cycle complet — jour nettement plus long que la nuit
-const FERRY_ANIMATION_PREFERENCE_KEY = 'ree3franc.ferry-hub-animations.v1';
+const FERRY_ANIMATION_PREFERENCE_KEY = 'Central 20158.ferry-hub-animations.v1';
 const FERRY_AUTO_ANIMATION_DELAY = 3 * 60 * 1000;
 
 function readFerryAnimationPreference() {

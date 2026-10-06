@@ -17,7 +17,7 @@ interface HelpBubbleProps {
   className?: string;
 }
 
-const seenKeyPrefix = "ree3franc:help-bubble:";
+const seenKeyPrefix = "lovanet:help-bubble:";
 
 const HelpBubble = ({
   label,

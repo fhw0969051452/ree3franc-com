@@ -53,11 +53,11 @@ export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = [
   "bg-anime-06",
   "bg-anime-07",
 ];
-export const BACKGROUND_VIDEO_STORAGE_KEY = "ree3franc:background-video";
-const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "ree3franc:background-video-default:v7";
-export const BACKGROUND_VIDEO_PAGES_KEY = "ree3franc:background-video-pages";
-export const BACKGROUND_VIDEO_PLAYBACK_KEY = "ree3franc:background-video-playback";
-export const BACKGROUND_VIDEO_EVENT = "ree3franc:background-video-change";
+export const BACKGROUND_VIDEO_STORAGE_KEY = "lovanet:background-video";
+const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "lovanet:background-video-default:v7";
+export const BACKGROUND_VIDEO_PAGES_KEY = "lovanet:background-video-pages";
+export const BACKGROUND_VIDEO_PLAYBACK_KEY = "lovanet:background-video-playback";
+export const BACKGROUND_VIDEO_EVENT = "lovanet:background-video-change";
 
 /** Clé de page normalisée à partir du chemin courant. */
 export const getPageKey = (pathname?: string): string => {

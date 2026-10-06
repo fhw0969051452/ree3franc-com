@@ -147,7 +147,7 @@ function StationBuilding() {
           anchorX="center"
           anchorY="middle"
         >
-          ⚡ ree3franc ⚡
+          ⚡ Central 20158 ⚡
         </Text>
       </Float>
       

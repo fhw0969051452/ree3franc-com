@@ -666,7 +666,7 @@ const PrimeVideo = () => {
               "@context": "https://schema.org",
               "@type": "ItemList",
               "@id": `${PRIMARY_SITE}/cinema#anime-list`,
-              name: "Cinéma ree3franc",
+              name: "Cinéma Central 20158",
               numberOfItems: filteredPrime.length,
               itemListElement: filteredPrime.slice(0, 60).map((anime, i) => {
                 const image = anime.banner || anime.cover || `${PRIMARY_SITE}/lovanet-og.svg`;
