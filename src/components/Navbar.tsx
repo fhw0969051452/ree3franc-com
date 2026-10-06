@@ -49,14 +49,25 @@ const navTestIds: Record<string, string> = {
   "/actus": "navbar-news-link",
 };
 
+// Static per-rubric font colours (like platform pills), never animated.
 const DESTINATIONS = [
-  { to: "/", key: "central", icon: Home }, { to: "/moments", key: "moments", icon: Film },
-  { to: "/cinema", key: "cinema", icon: Play }, { to: "/prochainement", key: "upcoming", icon: Play },
-  { to: "/selection", key: "selection", icon: Film }, { to: "/studio-ia", key: "studio", icon: Bot },
-  { to: "/monde", key: "world", icon: Compass }, { to: "/actus", key: "news", icon: Sparkles },
-  { to: "/magasin", key: "shop", icon: ShoppingBag }, { to: "/nous-ecrire", key: "contact", icon: Mail },
-  { to: "/podium", key: "podium", icon: Trophy },
-] satisfies Array<{ to: string; key: UiKey; icon: typeof Home }>;
+  { to: "/", key: "central", icon: Home, color: "#4ade80" },
+  { to: "/moments", key: "moments", icon: Film, color: "#f472b6" },
+  { to: "/cinema", key: "cinema", icon: Play, color: "#f87171" },
+  { to: "/prochainement", key: "upcoming", icon: Play, color: "#fb923c" },
+  { to: "/selection", key: "selection", icon: Film, color: "#a78bfa" },
+  { to: "/studio-ia", key: "studio", icon: Bot, color: "#22d3ee" },
+  { to: "/monde", key: "world", icon: Compass, color: "#38bdf8" },
+  { to: "/actus", key: "news", icon: Sparkles, color: "#facc15" },
+  { to: "/magasin", key: "shop", icon: ShoppingBag, color: "#34d399" },
+  { to: "/nous-ecrire", key: "contact", icon: Mail, color: "#e879f9" },
+  { to: "/podium", key: "podium", icon: Trophy, color: "#fbbf24" },
+] satisfies Array<{ to: string; key: UiKey; icon: typeof Home; color: string }>;
+
+const DESTINATION_COLORS: Record<string, string> = Object.fromEntries(
+  DESTINATIONS.map((d) => [d.to, d.color]),
+);
+const FALLBACK_RUBRIC_COLOR = "#60a5fa";
 
 const desktopSlotCount = 10;
 const menuRotationIntervalMs = 10000;
