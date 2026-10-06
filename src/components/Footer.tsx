@@ -29,7 +29,7 @@ type FooterVideoPosition = { left: number; top: number };
 const FOOTER_VIDEO_WIDTH: { normal: number; compact: number } = { normal: 1200, compact: 340 };
 
 const clampFooterVideoPosition = (position: FooterVideoPosition, widthPx = FOOTER_VIDEO_WIDTH.normal): FooterVideoPosition => {
-  const width = Math.min(window.innerWidth * 0.8, widthPx);
+  const width = Math.min(window.innerWidth * (widthPx === FOOTER_VIDEO_WIDTH.compact ? 0.72 : 0.94), widthPx);
   const height = width * 9 / 16;
   return {
     left: Math.min(Math.max(8, position.left), Math.max(8, window.innerWidth - width - 8)),
@@ -72,6 +72,7 @@ export const Footer = () => {
   const [isDraggingVideo, setIsDraggingVideo] = useState(false);
   const dragRef = useRef<{ offsetX: number; offsetY: number; pointerX: number; pointerY: number } | null>(null);
   const inlineVideoRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const videoWidthPx = FOOTER_VIDEO_WIDTH[isVideoCompact ? "compact" : "normal"];
 
   useLayoutEffect(() => {
@@ -79,6 +80,24 @@ export const Footer = () => {
     const rect = inlineVideoRef.current?.getBoundingClientRect();
     if (rect) setFloatingVideoPosition(clampFooterVideoPosition({ left: rect.left, top: rect.top }, videoWidthPx));
   }, [floatingVideoPosition, videoWidthPx]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    void video.play().catch(() => undefined);
+    const keepPlaying = () => {
+      if (!document.hidden) void video.play().catch(() => undefined);
+    };
+    video.addEventListener("canplay", keepPlaying);
+    video.addEventListener("pause", keepPlaying);
+    document.addEventListener("visibilitychange", keepPlaying);
+    return () => {
+      video.removeEventListener("canplay", keepPlaying);
+      video.removeEventListener("pause", keepPlaying);
+      document.removeEventListener("visibilitychange", keepPlaying);
+    };
+  }, []);
 
   useEffect(() => {
     const keepPanelVisible = () => setFloatingVideoPosition((position) =>
@@ -191,6 +210,7 @@ export const Footer = () => {
           data-testid="footer-draggable-video"
         >
            <video
+              ref={videoRef}
              className="absolute inset-0 h-full w-full object-cover object-center"
              src={FOOTER_BACKGROUND_VIDEO}
              poster={FOOTER_BACKGROUND_IMAGE}
