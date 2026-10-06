@@ -3,7 +3,10 @@ import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 
 import { Link } from "react-router-dom";
 import { Bot, Compass, Film, GripVertical, Home, Mail, Maximize2, Minimize2, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
 
+import footerBannerVideoAsset from "@/assets/footer-banner-background.mp4.asset.json";
+
 const FOOTER_BACKGROUND_IMAGE = "/footer-banner-background.jpg";
+const FOOTER_BACKGROUND_VIDEO = footerBannerVideoAsset.url;
 
 // Unique destinations — no duplicates between nav and content
 const allDestinations = [
