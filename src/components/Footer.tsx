@@ -167,7 +167,7 @@ export const Footer = () => {
     <footer className="mt-24 px-4 pb-10 sm:px-6 lg:px-8">
       <div className="mx-auto mb-2 flex w-full max-w-[1600px] justify-end px-3 sm:px-5 lg:px-7">
         <span className="neon-rgb-text-mini text-[11px] font-bold" data-testid="footer-copyright">
-          2026 ree3franc
+          Central 20158
         </span>
       </div>
       <div className={`relative mx-auto min-h-[420px] w-full max-w-[1600px] overflow-hidden sm:min-h-[56.25vw] 2xl:min-h-[900px] ${footerPanel}`} data-testid="site-footer-shell">
