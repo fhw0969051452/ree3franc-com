@@ -12,7 +12,7 @@ const BASE: Suggestion[] = [
   { to: "/selection", label: "Sélection", emoji: "📺" },
   { to: "/cinema", label: "Cinéma", emoji: "🎬" },
   { to: "/moments", label: "Moments Anime", emoji: "✨" },
-  { to: "/prochainement", label: "Bientôt", emoji: "⏰" },
+  { to: "/prochainement", label: "Bientôt -o- Nouveautés", emoji: "⏰" },
   { to: "/actus", label: "Actus", emoji: "📰" },
   { to: "/monde", label: "Monde", emoji: "🌍" },
   { to: "/magasin", label: "Magasin", emoji: "🛍️" },

@@ -195,7 +195,7 @@ const TITLES: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques">, strin
     "/monde": "Monde Central 20158",
     "/magasin": "Magasin Central 20158",
     "/selection": "Sélection anime : séries et films | Central 20158",
-    "/prochainement": "Bientôt : nouveautés anime | Central 20158",
+    "/prochainement": "Bientôt -o- Nouveautés | Central 20158",
     "/cinema": "Cinéma Central 20158 : films, séries et animés",
     "/actus": "Actus nouveautés | Central 20158",
     "/studio-ia": "Studio IA et Game Station | Central 20158",
