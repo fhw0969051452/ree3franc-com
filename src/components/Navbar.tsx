@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ChevronDown,
+  ChevronUp,
   ChevronLeft,
   ChevronRight,
   Compass,
@@ -16,6 +17,9 @@ import {
   PanelLeft,
   PanelRight,
   PanelTop,
+  PanelBottom,
+  Pin,
+  PinOff,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -63,14 +67,15 @@ const prefersHover = () =>
   typeof window !== "undefined" && window.matchMedia?.(HOVER_MEDIA_QUERY)?.matches === true;
 const NAV_POSITION_KEY = "lovanet.nav.position";
 
-type NavPosition = "top" | "left" | "right";
+type NavPosition = "top" | "bottom" | "left" | "right";
+const NAV_PINNED_KEY = "ree3franc.nav.pinned";
 
-const navPositions: NavPosition[] = ["top", "right", "left"];
+const navPositions: NavPosition[] = ["top", "right", "bottom", "left"];
 
 const getStoredNavPosition = (): NavPosition => {
   if (typeof window === "undefined") return "right";
   const stored = localStorage.getItem(NAV_POSITION_KEY);
-  return stored === "left" || stored === "right" || stored === "top" ? stored : "right";
+  return stored === "left" || stored === "right" || stored === "top" || stored === "bottom" ? stored : "right";
 };
 
 const getNextNavPosition = (position: NavPosition) => {
@@ -86,6 +91,13 @@ export const Navbar = () => {
   const [floatingMenuOpen, setFloatingMenuOpen] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
   const [navPosition, setNavPosition] = useState<NavPosition>(getStoredNavPosition);
+  const [navPinned, setNavPinned] = useState<boolean>(() => typeof window !== "undefined" && localStorage.getItem(NAV_PINNED_KEY) === "1");
+  const navPinnedRef = useRef(navPinned);
+  useEffect(() => {
+    navPinnedRef.current = navPinned;
+    localStorage.setItem(NAV_PINNED_KEY, navPinned ? "1" : "0");
+    if (navPinned) setNavVisible(true);
+  }, [navPinned]);
   const navHoverRef = useRef(false);
   const navCollapseTimerRef = useRef<number | null>(null);
 
@@ -99,7 +111,9 @@ export const Navbar = () => {
   const scheduleNavCollapse = useCallback(
     (delay: number) => {
       clearNavCollapseTimer();
-      navCollapseTimerRef.current = window.setTimeout(() => setNavVisible(false), delay);
+      navCollapseTimerRef.current = window.setTimeout(() => {
+        if (!navPinnedRef.current) setNavVisible(false);
+      }, delay);
     },
     [clearNavCollapseTimer],
   );
@@ -151,7 +165,7 @@ export const Navbar = () => {
     const onWheel = (event: WheelEvent) => {
       const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
       if (!delta) return;
-      if (navPosition === "top") {
+      if (navPosition === "top" || navPosition === "bottom") {
         if (links.scrollWidth <= links.clientWidth + 1) return;
         links.scrollLeft += delta;
       } else {
@@ -160,7 +174,7 @@ export const Navbar = () => {
       }
       event.preventDefault();
     };
-    const target = navPosition === "top" ? links : shell;
+    const target = navPosition === "top" || navPosition === "bottom" ? links : shell;
     target.addEventListener("wheel", onWheel, { passive: false });
     return () => target.removeEventListener("wheel", onWheel);
   }, [navPosition]);
@@ -189,6 +203,11 @@ export const Navbar = () => {
     if (navPosition === "top") {
       setPositionMenuStyle({
         top: Math.min(rect.bottom + 8, window.innerHeight - menuHeight - 8),
+        left: Math.max(8, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - 8)),
+      });
+    } else if (navPosition === "bottom") {
+      setPositionMenuStyle({
+        top: Math.max(8, rect.top - menuHeight - 8),
         left: Math.max(8, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - 8)),
       });
     } else if (navPosition === "right") {
@@ -257,10 +276,10 @@ export const Navbar = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const isActivePath = (to: string) => (to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`));
-  const PositionIcon = navPosition === "top" ? PanelRight : navPosition === "right" ? PanelLeft : PanelTop;
+  const PositionIcon = navPosition === "top" ? PanelTop : navPosition === "bottom" ? PanelBottom : navPosition === "right" ? PanelRight : PanelLeft;
   // Chevron pointant vers le contenu : le repli s'ouvre vers la barre.
-  const RevealIcon = navPosition === "top" ? ChevronDown : navPosition === "right" ? ChevronLeft : ChevronRight;
-  const nextNavPositionLabel = navPosition === "top" ? "Mettre le menu à droite" : navPosition === "right" ? "Mettre le menu à gauche" : "Remettre le menu en haut";
+  const RevealIcon = navPosition === "top" ? ChevronDown : navPosition === "bottom" ? ChevronUp : navPosition === "right" ? ChevronLeft : ChevronRight;
+  const nextNavPositionLabel = "Disposition du menu";
 
   const rotatingNavItems = Array.from({ length: desktopSlotCount }, (_, index) => getRotatingDestination(index, menuRotationIndex));
   const rotatingCta = getRotatingDestination(desktopSlotCount, menuRotationIndex);
@@ -418,7 +437,7 @@ export const Navbar = () => {
               </HelpBubble>
               <HelpBubble
                 label="Disposition du menu"
-                hint="Place la barre en haut, à gauche ou à droite."
+                hint="Place la barre en haut, en bas, à gauche ou à droite."
                 autoShowKey="nav-position"
                 autoShowDelayMs={1800}
               >
@@ -437,6 +456,18 @@ export const Navbar = () => {
                 >
                   <PositionIcon className="h-4 w-4" />
                   <ChevronDown className={cn("h-3 w-3 transition-transform duration-200", positionMenuOpen && "rotate-180")} />
+                </button>
+              </HelpBubble>
+              <HelpBubble label={navPinned ? "Barre fixée" : "Fixer la barre"} hint="Garde la barre toujours visible ou laisse-la se masquer.">
+                <button
+                  type="button"
+                  onClick={() => setNavPinned((v) => !v)}
+                  className="nav-theme-chip nav-pin-toggle inline-flex h-11 w-11 items-center justify-center rounded-full"
+                  aria-pressed={navPinned}
+                  aria-label={navPinned ? "Libérer la barre de menu" : "Fixer la barre de menu"}
+                  data-testid="nav-pin-toggle"
+                >
+                  {navPinned ? <Pin className="h-4 w-4" /> : <PinOff className="h-4 w-4" />}
                 </button>
               </HelpBubble>
               <HelpBubble label="Panier" hint="Retrouve les articles ajoutés depuis le Magasin.">
@@ -477,10 +508,10 @@ export const Navbar = () => {
             style={{ top: positionMenuStyle.top, left: positionMenuStyle.left }}
             data-testid="nav-position-menu"
           >
-            {(["top", "left", "right"] as NavPosition[]).map((position) => {
-              const Icon = position === "top" ? PanelTop : position === "left" ? PanelLeft : PanelRight;
+            {(["top", "bottom", "left", "right"] as NavPosition[]).map((position) => {
+              const Icon = position === "top" ? PanelTop : position === "bottom" ? PanelBottom : position === "left" ? PanelLeft : PanelRight;
               const label =
-                position === "top" ? "Menu en haut" : position === "left" ? "Menu à gauche" : "Menu à droite";
+                position === "top" ? "Menu en haut" : position === "bottom" ? "Menu en bas" : position === "left" ? "Menu à gauche" : "Menu à droite";
               const active = position === navPosition;
               return (
                 <button
