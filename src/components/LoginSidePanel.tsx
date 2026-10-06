@@ -1,11 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, X } from "lucide-react";
 import { LoginForm } from "@/pages/Login";
-import loginSideVideo1 from "@/assets/login-side-1.mp4.asset.json";
-import loginSideVideo2 from "@/assets/login-side-2.mp4.asset.json";
+import loginSideVideo from "@/assets/connexion-panneau-gauche.mp4.asset.json";
 import "@/pages/Login.css";
-
-const loginVideos = [loginSideVideo1, loginSideVideo2];
 
 /** Panneau fin de connexion au bord gauche, ouvert/fermé par un chevron. */
 export function LoginSidePanel() {
@@ -46,21 +43,18 @@ export function LoginSidePanel() {
           <X className="h-4 w-4" />
         </button>
         {open && (
-          <div className="login-side-panel-media" role="group" aria-label="Vidéos du panneau de connexion">
-            {loginVideos.map((video, index) => (
-              <video
-                key={video.asset_id}
-                src={video.url}
-                className="login-side-panel-video"
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                aria-label={`Vidéo de connexion ${index + 1}`}
-                data-testid={`login-side-panel-video-${index + 1}`}
-              />
-            ))}
+          <div className="login-side-panel-media" role="group" aria-label="Vidéo du panneau de connexion">
+            <video
+              src={loginSideVideo.url}
+              className="login-side-panel-video"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              aria-label="Vidéo de connexion"
+              data-testid="login-side-panel-video"
+            />
           </div>
         )}
         <LoginForm />
