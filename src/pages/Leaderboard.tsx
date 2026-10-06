@@ -5,7 +5,7 @@ export default function Podium() {
   return (
     <PageShell className="actualites-monochrome">
       <Helmet>
-        <title>Podium Central 20158</title>
+        <title>Palmarès Central 20158</title>
       </Helmet>
     </PageShell>
   );
