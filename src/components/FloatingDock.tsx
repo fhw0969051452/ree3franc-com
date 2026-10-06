@@ -1,5 +1,5 @@
 import { Children, ReactNode, useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, GripVertical } from "lucide-react";
+import { ChevronLeft, ChevronRight, Move } from "lucide-react";
 
 const POS_KEY = "lovanet.dock.pos.v1";
 const ORDER_KEY = "lovanet.dock.order.v1";
@@ -184,7 +184,7 @@ export const FloatingDock = ({ children }: { children: ReactNode }) => {
           aria-label="Déplacer la barre d'outils"
           role="button"
         >
-          <GripVertical className="h-3.5 w-3.5 opacity-70" />
+          <Move className="h-4 w-4" />
         </div>
         {order.map((childIndex, slotPos) => (
           <div
