@@ -12,9 +12,6 @@ import { StudioPersonaScene, type StudioPersona } from "@/components/bots/BotMod
 import { PageShell } from "@/components/PageShell";
 import GlassMusicPlayer from "@/components/GlassMusicPlayer";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
-import studioTopVideo from "@/assets/studio-ia-top-video.mp4.asset.json";
-import studioBottomLeftVideo from "@/assets/studio-ia-bottom-left-video.mp4.asset.json";
-import studioBottomRightVideo from "@/assets/studio-ia-bottom-right-video.mp4.asset.json";
 
 const PERSONAS: Array<{
   id: StudioPersona;
@@ -36,7 +33,7 @@ export const AiHub = () => {
   return (
     <PageShell className="ai-hub-page page-nav-glass">
       <section className="ai-studio-shell" data-testid="studio-ia-gallery">
-        <div className="ai-studio-portals" role="tablist" aria-label="Personnages du Studio IA">
+        <div className="ai-studio-portals" role="tablist" aria-label="Personnages de Centralc20158">
           {PERSONAS.map((persona) => {
             const Icon = persona.icon;
             const selected = activeTab === persona.id;
@@ -54,18 +51,6 @@ export const AiHub = () => {
               </button>
             );
           })}
-        </div>
-
-        <div className="mx-auto w-full max-w-sm px-4 pt-6 sm:pt-8" data-testid="studio-top-video">
-          <video
-            src={studioTopVideo.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="block h-auto max-h-[52vh] w-full rounded-2xl border border-white/10 bg-black/40 object-contain shadow-2xl"
-            aria-label="Vidéo supérieure du Studio IA"
-          />
         </div>
 
         <div className="ai-studio-stage">
@@ -105,28 +90,9 @@ export const AiHub = () => {
           </AnimatePresence>}
         </div>
 
-        <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-start gap-6 px-4 pb-8 pt-6 sm:grid-cols-2 sm:gap-10 sm:pt-8" data-testid="studio-bottom-videos">
-          <video
-            src={studioBottomLeftVideo.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="block h-auto max-h-[60vh] w-full rounded-2xl border border-white/10 bg-black/40 object-contain shadow-2xl"
-            aria-label="Vidéo inférieure gauche du Studio IA"
-          />
-          <video
-            src={studioBottomRightVideo.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="block h-auto max-h-[60vh] w-full rounded-2xl border border-white/10 bg-black/40 object-contain shadow-2xl"
-            aria-label="Vidéo inférieure droite du Studio IA"
-          />
+        <div className="ml-auto w-full max-w-xl px-4 pb-8 pt-6 sm:pr-8" data-testid="centralc20158-player">
+          <GlassMusicPlayer className="w-full" />
         </div>
-
-        <div className="ai-studio-audio"><GlassMusicPlayer className="w-full" /></div>
       </section>
     </PageShell>
   );
