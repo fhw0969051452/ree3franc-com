@@ -21,6 +21,7 @@ import {
   Pin,
   PinOff,
   Languages,
+  BookOpen,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -38,6 +39,7 @@ import { MobileNavFloater } from "@/components/MobileNavFloater";
 import { NavSuggestionsBar } from "@/components/NavSuggestionsBar";
 import siteLogoAsset from "@/assets/ree3franc-logo-anime.webp.asset.json";
 import { UI_LANGUAGES, type UiKey } from "@/lib/uiI18n";
+import { pageCopy } from "@/lib/pageCopy";
 
 const navTestIds: Record<string, string> = {
   "/": "navbar-home-link",
@@ -85,7 +87,10 @@ const getStoredNavPosition = (): NavPosition => {
 
 export const Navbar = () => {
   const { locale, setLocale, t } = useLocale();
-  const rotatingDestinations = DESTINATIONS.map(d => ({ ...d, label: t(d.key) }));
+  const rotatingDestinations = [
+    ...DESTINATIONS.map(d => ({ ...d, label: t(d.key) })),
+    { to: "/thematiques", key: "industry", icon: BookOpen, label: pageCopy(locale).industryLabel },
+  ];
   const getRotatingDestination = (slotIndex: number, rotationIndex: number) =>
     rotatingDestinations[(slotIndex + rotationIndex) % rotatingDestinations.length];
 
