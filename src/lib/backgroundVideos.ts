@@ -71,6 +71,7 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
 export const DEFAULT_BACKGROUND_VIDEO_ID = BACKGROUND_VIDEOS[0].id;
 // La dernière image reçue ouvre le diaporama, puis les autres défilent dans l'ordre.
 export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = BACKGROUND_VIDEOS.filter((v) => v.id.startsWith("bg-pix-")).map((v) => v.id);
+const BACKGROUND_LOCALES = ["fr", "en", "es", "de", "it", "pt", "ja", "zh", "ko", "ar", "hi", "ru", "tr", "nl", "pl", "id", "th", "vi"] as const;
 export const BACKGROUND_VIDEO_STORAGE_KEY = "lovanet:background-video";
 const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "lovanet:background-video-default:v8";
 export const BACKGROUND_VIDEO_PAGES_KEY = "lovanet:background-video-pages";
@@ -132,9 +133,24 @@ export const getStoredBackgroundVideoId = (pathname?: string): string => {
   return getGlobalBackgroundVideoId();
 };
 
-/* ---- Diaporama manuel : images ajoutées par le visiteur + liste à faire défiler ---- */
+/* ---- Diaporama manuel : chaque langue garde ses propres images et sa sélection. ---- */
 const CUSTOM_BACKGROUNDS_KEY = "central:custom-backgrounds";
 const SLIDESHOW_KEY = "central:background-slideshow:v2";
+const LANGUAGE_BACKGROUNDS_VERSION = "v1";
+
+const normalizeBackgroundLocale = (locale?: string): string =>
+  locale && BACKGROUND_LOCALES.includes(locale as (typeof BACKGROUND_LOCALES)[number]) ? locale : "fr";
+
+const localizedStorageKey = (key: string, locale?: string): string =>
+  `${key}:${LANGUAGE_BACKGROUNDS_VERSION}:${normalizeBackgroundLocale(locale)}`;
+
+const defaultSequenceForLocale = (locale?: string): string[] => {
+  const normalized = normalizeBackgroundLocale(locale);
+  if (normalized === "fr") return DEFAULT_BACKGROUND_VIDEO_SEQUENCE;
+  const localeIndex = BACKGROUND_LOCALES.indexOf(normalized as (typeof BACKGROUND_LOCALES)[number]);
+  const imageId = DEFAULT_BACKGROUND_VIDEO_SEQUENCE[localeIndex] ?? DEFAULT_BACKGROUND_VIDEO_SEQUENCE[0];
+  return imageId ? [imageId] : [];
+};
 
 const readJson = <T,>(key: string, fallback: T): T => {
   try {
@@ -145,59 +161,72 @@ const readJson = <T,>(key: string, fallback: T): T => {
   }
 };
 
-export const getCustomBackgrounds = (): BackgroundVideoOption[] =>
-  readJson<BackgroundVideoOption[]>(CUSTOM_BACKGROUNDS_KEY, []);
+export const getCustomBackgrounds = (locale?: string): BackgroundVideoOption[] => {
+  const localized = readJson<BackgroundVideoOption[] | null>(localizedStorageKey(CUSTOM_BACKGROUNDS_KEY, locale), null);
+  if (localized) return localized;
+  return normalizeBackgroundLocale(locale) === "fr"
+    ? readJson<BackgroundVideoOption[]>(CUSTOM_BACKGROUNDS_KEY, [])
+    : [];
+};
 
-export const getAllBackgrounds = (): BackgroundVideoOption[] => [
-  ...getCustomBackgrounds(),
+export const getAllBackgrounds = (locale?: string): BackgroundVideoOption[] => [
+  ...getCustomBackgrounds(locale),
   ...BACKGROUND_VIDEOS,
 ];
 
-export const getSlideshowIds = (): string[] => {
-  const all = getAllBackgrounds();
-  const ids = readJson<string[] | null>(SLIDESHOW_KEY, null) ?? DEFAULT_BACKGROUND_VIDEO_SEQUENCE;
+export const getSlideshowIds = (locale?: string): string[] => {
+  const normalized = normalizeBackgroundLocale(locale);
+  const all = getAllBackgrounds(normalized);
+  const localized = readJson<string[] | null>(localizedStorageKey(SLIDESHOW_KEY, normalized), null);
+  const legacyFrench = normalized === "fr" ? readJson<string[] | null>(SLIDESHOW_KEY, null) : null;
+  const ids = localized ?? legacyFrench ?? defaultSequenceForLocale(normalized);
   return ids.filter((id) => all.some((item) => item.id === id));
 };
 
 const notify = () => window.dispatchEvent(new CustomEvent(BACKGROUND_VIDEO_EVENT));
 
-export const setSlideshowIds = (ids: string[]) => {
-  localStorage.setItem(SLIDESHOW_KEY, JSON.stringify(ids));
+export const setSlideshowIds = (ids: string[], locale?: string) => {
+  localStorage.setItem(localizedStorageKey(SLIDESHOW_KEY, locale), JSON.stringify(ids));
   notify();
 };
 
-export const toggleSlideshowId = (id: string) => {
-  const ids = getSlideshowIds();
-  setSlideshowIds(ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]);
+export const toggleSlideshowId = (id: string, locale?: string) => {
+  const ids = getSlideshowIds(locale);
+  setSlideshowIds(ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id], locale);
 };
 
-export const addCustomBackground = (url: string, label: string): boolean => {
-  const item: BackgroundVideoOption = { id: `custom-${Date.now()}`, label, url, mediaType: "image" };
+export const addCustomBackground = (url: string, label: string, locale?: string): boolean => {
+  const normalized = normalizeBackgroundLocale(locale);
+  const item: BackgroundVideoOption = { id: `custom-${normalized}-${Date.now()}`, label, url, mediaType: "image" };
   try {
-    localStorage.setItem(CUSTOM_BACKGROUNDS_KEY, JSON.stringify([item, ...getCustomBackgrounds()]));
+    localStorage.setItem(
+      localizedStorageKey(CUSTOM_BACKGROUNDS_KEY, normalized),
+      JSON.stringify([item, ...getCustomBackgrounds(normalized)]),
+    );
   } catch {
     return false; // stockage du navigateur plein
   }
-  setSlideshowIds([item.id, ...getSlideshowIds()]);
+  setSlideshowIds([item.id, ...getSlideshowIds(normalized)], normalized);
   return true;
 };
 
-export const removeCustomBackground = (id: string) => {
+export const removeCustomBackground = (id: string, locale?: string) => {
+  const normalized = normalizeBackgroundLocale(locale);
   localStorage.setItem(
-    CUSTOM_BACKGROUNDS_KEY,
-    JSON.stringify(getCustomBackgrounds().filter((item) => item.id !== id)),
+    localizedStorageKey(CUSTOM_BACKGROUNDS_KEY, normalized),
+    JSON.stringify(getCustomBackgrounds(normalized).filter((item) => item.id !== id)),
   );
-  setSlideshowIds(getSlideshowIds().filter((x) => x !== id));
+  setSlideshowIds(getSlideshowIds(normalized).filter((x) => x !== id), normalized);
 };
 
-export const getBackgroundVideoById = (id: string): BackgroundVideoOption =>
-  getAllBackgrounds().find((video) => video.id === id) ?? BACKGROUND_VIDEOS[0];
+export const getBackgroundVideoById = (id: string, locale?: string): BackgroundVideoOption =>
+  getAllBackgrounds(locale).find((video) => video.id === id) ?? BACKGROUND_VIDEOS[0];
 
 /** Le fond par défaut lance le diaporama choisi par le visiteur. */
-export const getBackgroundVideoSequence = (id: string): BackgroundVideoOption[] => {
-  if (id !== DEFAULT_BACKGROUND_VIDEO_ID) return [getBackgroundVideoById(id)];
-  const ids = getSlideshowIds();
-  return (ids.length ? ids : [DEFAULT_BACKGROUND_VIDEO_ID]).map(getBackgroundVideoById);
+export const getBackgroundVideoSequence = (id: string, locale?: string): BackgroundVideoOption[] => {
+  if (id !== DEFAULT_BACKGROUND_VIDEO_ID) return [getBackgroundVideoById(id, locale)];
+  const ids = getSlideshowIds(locale);
+  return (ids.length ? ids : defaultSequenceForLocale(locale)).map((itemId) => getBackgroundVideoById(itemId, locale));
 };
 
 /** scope "page" = uniquement la page courante, "site" = tout le site. */

@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/contexts/LocaleContext";
+import { UI_LANGUAGES } from "@/lib/uiI18n";
 import {
   BACKGROUND_VIDEOS,
   BACKGROUND_VIDEO_EVENT,
@@ -40,6 +42,8 @@ const shrinkImage = (file: File): Promise<string> =>
 
 export const BackgroundVideoPicker = () => {
   const [open, setOpen] = useState(false);
+  const { locale } = useLocale();
+  const languageLabel = UI_LANGUAGES.find((language) => language.code === locale)?.label ?? locale.toUpperCase();
   const location = useLocation();
   const pathname = location?.pathname;
   const [scope, setScope] = useState<"page" | "site">(() =>
@@ -47,22 +51,22 @@ export const BackgroundVideoPicker = () => {
   );
   const [current, setCurrent] = useState(() => getStoredBackgroundVideoId(pathname));
   const [playing, setPlaying] = useState(() => isBackgroundVideoPlaying(pathname));
-  const [allBackgrounds, setAllBackgrounds] = useState(getAllBackgrounds);
-  const [slideshow, setSlideshow] = useState(getSlideshowIds);
+  const [allBackgrounds, setAllBackgrounds] = useState(() => getAllBackgrounds(locale));
+  const [slideshow, setSlideshow] = useState(() => getSlideshowIds(locale));
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
     const sync = () => {
       setCurrent(getStoredBackgroundVideoId(pathname));
       setPlaying(isBackgroundVideoPlaying(pathname));
-      setAllBackgrounds(getAllBackgrounds());
-      setSlideshow(getSlideshowIds());
+      setAllBackgrounds(getAllBackgrounds(locale));
+      setSlideshow(getSlideshowIds(locale));
     };
     sync();
     setScope(hasPageBackgroundVideo(pathname) ? "page" : "site");
     window.addEventListener(BACKGROUND_VIDEO_EVENT, sync as EventListener);
     return () => window.removeEventListener(BACKGROUND_VIDEO_EVENT, sync as EventListener);
-  }, [pathname]);
+  }, [pathname, locale]);
 
   const onUpload = async (event: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files ?? []);
@@ -71,7 +75,7 @@ export const BackgroundVideoPicker = () => {
     for (const file of files) {
       try {
         const url = await shrinkImage(file);
-        if (!addCustomBackground(url, file.name.replace(/\.[^.]+$/, ""))) {
+        if (!addCustomBackground(url, file.name.replace(/\.[^.]+$/, ""), locale)) {
           setNotice("Stockage du navigateur plein : retirez une image avant d'en ajouter.");
           break;
         }
@@ -194,7 +198,7 @@ export const BackgroundVideoPicker = () => {
               <div className="mb-4 rounded-2xl border border-white/15 p-3" data-testid="background-slideshow-manager">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <p className="shop-rgb-text text-xs uppercase tracking-[0.16em]">
-                    Images qui défilent ({slideshow.length})
+                     Images qui défilent — {languageLabel} ({slideshow.length})
                   </p>
                   <label className="nav-theme-chip inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-[0.65rem] uppercase tracking-[0.14em]">
                     <ImagePlus className="h-3.5 w-3.5" />
@@ -212,7 +216,7 @@ export const BackgroundVideoPicker = () => {
                         <div className="flex items-center justify-between gap-1 p-1">
                           <button
                             type="button"
-                            onClick={() => toggleSlideshowId(item.id)}
+                             onClick={() => toggleSlideshowId(item.id, locale)}
                             className="nav-theme-chip inline-flex items-center gap-1 rounded-full px-2 py-1 text-[0.6rem] text-foreground"
                             aria-pressed={inShow}
                             title={inShow ? "Retirer du défilement" : "Ajouter au défilement"}
@@ -223,7 +227,7 @@ export const BackgroundVideoPicker = () => {
                           {item.id.startsWith("custom-") && (
                             <button
                               type="button"
-                              onClick={() => removeCustomBackground(item.id)}
+                               onClick={() => removeCustomBackground(item.id, locale)}
                               className="nav-theme-chip inline-flex h-6 w-6 items-center justify-center rounded-full text-foreground"
                               aria-label="Supprimer l'image"
                               title="Supprimer l'image"

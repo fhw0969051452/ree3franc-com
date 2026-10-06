@@ -6,6 +6,7 @@ import {
   getStoredBackgroundVideoId,
   isBackgroundVideoPlaying,
 } from '@/lib/backgroundVideos';
+import { useLocale } from '@/contexts/LocaleContext';
 
 const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
 const BACKGROUND_IMAGE_DISPLAY_MS = 20000;
@@ -13,6 +14,7 @@ const BACKGROUND_IMAGE_DISPLAY_MS = 20000;
 // Arrière-plan : uniquement la vidéo de fond, choisie (et mise en pause) par page.
 export const PremiumBorders = () => {
   const backgroundVideoRef = useRef(null);
+  const { locale } = useLocale();
   const location = useLocation();
   const pathname = location?.pathname;
   // Le Hub 3D du Magasin est GPU-intensif : mettre le fond en pause sur cette
@@ -22,7 +24,7 @@ export const PremiumBorders = () => {
   const [sequenceIndex, setSequenceIndex] = useState(0);
   const [playing, setPlaying] = useState(() => isBackgroundVideoPlaying(pathname));
   const [resting, setResting] = useState(false);
-  const backgroundVideoSequence = getBackgroundVideoSequence(backgroundVideoId);
+  const backgroundVideoSequence = getBackgroundVideoSequence(backgroundVideoId, locale);
   const activeBackgroundVideo = backgroundVideoSequence[sequenceIndex] ?? backgroundVideoSequence[0];
   const backgroundVideoUrl = activeBackgroundVideo.url;
   const isBackgroundImage = activeBackgroundVideo.mediaType === 'image';
@@ -110,7 +112,8 @@ export const PremiumBorders = () => {
 
   useEffect(() => {
     setResting(false);
-  }, [backgroundVideoUrl]);
+    setSequenceIndex(0);
+  }, [backgroundVideoUrl, locale]);
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background">

@@ -4,3 +4,4 @@
 - Version browser and installed-app icon URLs whenever brand imagery changes, so cached devices receive the new identity.
 - Keep the shared Footer mounted outside routed pages so its floating banner video continues playing across navigation.
 - Use LocaleContext and static UI dictionaries for instant interface localization without paid translation services or reloads.
+- Scope custom background images and slideshow selections by locale so changing one language never changes another language's visual rotation.
