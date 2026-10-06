@@ -565,11 +565,11 @@ body[data-hide-decors] [data-animated-bg] {
     --surface-elevated: 150 30% 10%;
     --pill: 150 18% 14%;
 
-    /* Cinéma : verre argenté neutre, indépendant de la couleur du thème. */
+    /* Pastilles multimédia : verre graphite sombre et liseré RGB. */
     --cinema-panel: linear-gradient(180deg, hsl(0 0% 3% / 0.58), hsl(0 0% 0% / 0.42));
-    --cinema-chrome: linear-gradient(180deg, hsl(0 0% 100% / 0.7) 0%, hsl(0 0% 100% / 0.2) 42%, hsl(0 0% 4% / 0.38) 100%);
-    --cinema-chrome-border: hsl(0 0% 100% / 0.62);
-    --cinema-chrome-shadow: 0 7px 16px hsl(0 0% 0% / 0.35), inset 0 2px 2px hsl(0 0% 100% / 0.72), inset 0 -3px 6px hsl(0 0% 0% / 0.28);
+    --cinema-chrome: linear-gradient(180deg, hsl(207 22% 24% / 0.82) 0%, hsl(216 24% 12% / 0.88) 56%, hsl(220 28% 7% / 0.9) 100%);
+    --cinema-chrome-border: hsl(188 52% 72% / 0.46);
+    --cinema-chrome-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.16), inset 0 -1px 0 hsl(210 48% 4% / 0.72), 0 5px 14px hsl(220 50% 2% / 0.36), 0 0 10px hsl(var(--neon-cyan) / 0.08);
 
     /* Gradients */
     --gradient-neon: linear-gradient(135deg, hsl(156 100% 50%) 0%, hsl(191 84% 53%) 50%, hsl(160 84% 40%) 100%);
@@ -6086,27 +6086,27 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   color: hsl(0 0% 100% / 0.94) !important;
 }
 
-/* Ancien bouton chromé de la capture : relief argenté et libellé RGB. */
+/* Pastilles Cinéma : verre sombre translucide et libellé RGB, comme le rail plateformes. */
 .cinema-neutral-theme .cinema-chrome-pill,
 .cinema-neutral-theme .cinema-chrome-control > button {
   border: 1px solid var(--cinema-chrome-border) !important;
   border-radius: 999px !important;
   background: var(--cinema-chrome) !important;
   box-shadow: var(--cinema-chrome-shadow) !important;
-  color: hsl(0 0% 100% / 0.96) !important;
+  color: hsl(var(--nav-theme-accent)) !important;
   font-family: var(--font-display) !important;
   letter-spacing: 0 !important;
   -webkit-text-fill-color: currentColor !important;
   animation: neon-rgb-cycle 6s ease-in-out infinite;
-  backdrop-filter: blur(12px) saturate(0.35);
-  -webkit-backdrop-filter: blur(12px) saturate(0.35);
+  backdrop-filter: blur(14px) saturate(0.8);
+  -webkit-backdrop-filter: blur(14px) saturate(0.8);
 }
 
 .cinema-neutral-theme .cinema-chrome-pill:is(:hover, :focus-visible, .is-active),
 .cinema-neutral-theme .cinema-chrome-control > button:is(:hover, :focus-visible) {
-  border-color: hsl(0 0% 100% / 0.84) !important;
-  background: linear-gradient(180deg, hsl(0 0% 100% / 0.78), hsl(0 0% 100% / 0.24) 45%, hsl(0 0% 4% / 0.34)) !important;
-  box-shadow: 0 8px 20px hsl(0 0% 0% / 0.4), inset 0 2px 3px hsl(0 0% 100% / 0.82), 0 0 14px hsl(var(--nav-theme-accent) / 0.2) !important;
+  border-color: hsl(var(--nav-theme-accent) / 0.72) !important;
+  background: linear-gradient(180deg, hsl(205 25% 30% / 0.88), hsl(216 26% 14% / 0.94) 58%, hsl(220 30% 8% / 0.94)) !important;
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.2), 0 7px 18px hsl(220 50% 2% / 0.42), 0 0 14px hsl(var(--nav-theme-accent) / 0.22) !important;
 }
 
 .cinema-neutral-theme .cinema-chrome-pill svg,
@@ -6115,27 +6115,27 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   filter: drop-shadow(0 0 5px color-mix(in srgb, var(--nav-theme-accent-2) 65%, transparent));
 }
 
-/* Pastille chromée RGB globale — même rendu que les pastilles plateformes. */
+/* Pastille RGB globale — même verre graphite que les plateformes. */
 .chrome-rgb-pill {
   border: 1px solid var(--cinema-chrome-border) !important;
   border-radius: 999px !important;
   background: var(--cinema-chrome) !important;
   box-shadow: var(--cinema-chrome-shadow) !important;
-  color: hsl(0 0% 100% / 0.96) !important;
+  color: hsl(var(--nav-theme-accent)) !important;
   font-family: var(--font-display) !important;
   -webkit-text-fill-color: currentColor !important;
   animation: neon-rgb-cycle 6s ease-in-out infinite;
-  backdrop-filter: blur(12px) saturate(0.35);
-  -webkit-backdrop-filter: blur(12px) saturate(0.35);
+  backdrop-filter: blur(14px) saturate(0.8);
+  -webkit-backdrop-filter: blur(14px) saturate(0.8);
 }
 .chrome-rgb-pill.is-panel {
   border-radius: 1.4rem !important;
   animation: none;
 }
 .chrome-rgb-pill:is(:hover, :focus-visible, .is-active) {
-  border-color: hsl(0 0% 100% / 0.84) !important;
-  background: linear-gradient(180deg, hsl(0 0% 100% / 0.78), hsl(0 0% 100% / 0.24) 45%, hsl(0 0% 4% / 0.34)) !important;
-  box-shadow: 0 8px 20px hsl(0 0% 0% / 0.4), inset 0 2px 3px hsl(0 0% 100% / 0.82), 0 0 14px hsl(var(--nav-theme-accent) / 0.2) !important;
+  border-color: hsl(var(--nav-theme-accent) / 0.72) !important;
+  background: linear-gradient(180deg, hsl(205 25% 30% / 0.88), hsl(216 26% 14% / 0.94) 58%, hsl(220 30% 8% / 0.94)) !important;
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.2), 0 7px 18px hsl(220 50% 2% / 0.42), 0 0 14px hsl(var(--nav-theme-accent) / 0.22) !important;
 }
 .chrome-rgb-pill svg {
   color: var(--nav-theme-accent-2) !important;
