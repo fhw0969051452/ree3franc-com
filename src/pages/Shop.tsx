@@ -16,8 +16,6 @@ import { useCart } from "@/context/CartContext";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
 import { videos as VIDEO_LIST } from "@/data/videos";
-import magasinBordGauche from "@/assets/magasin-bord-gauche.mp4.asset.json";
-import magasinBordDroit from "@/assets/magasin-bord-droit.mp4.asset.json";
 import { wishlistApi, recentApi } from "@/components/shop/WidgetDock";
 
 import { useGamification } from "@/contexts/GamificationContext";
@@ -244,16 +242,6 @@ const Shop = () => {
           testId="shop-train-station-hub"
         />
       </section>
-      <section className="container mx-auto px-3 pb-2 pt-2 sm:px-4 sm:pb-4 sm:pt-4 lg:px-8" data-testid="shop-drive-banner">
-        <div className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-2xl">
-          <img
-            src="/magasin-drive-banner-bottom-3.png"
-            alt={`${t("shop")} Central 20158`}
-            className="h-auto w-full object-contain"
-          />
-          <div className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_0_10px_rgba(255,255,255,0.14),inset_0_0_26px_rgba(34,211,238,0.22)]" />
-        </div>
-      </section>
 
       {/* HERO BANNER auto-slide (image + vidéo) */}
       <ShopHeroBanner
@@ -288,29 +276,6 @@ const Shop = () => {
         </div>
       </section>
 
-      {/* VIDÉOS LATÉRALES — petits écrans aux bords gauche et droit sous la recherche */}
-      <section className="shop-rgb-zone container mx-auto px-3 sm:px-4 lg:px-8 pt-3 sm:pt-4">
-        <div className="flex items-start justify-between gap-2">
-          <video
-            src={magasinBordGauche.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="h-auto max-h-56 w-28 sm:w-36 md:w-44 rounded-xl border border-border/60 shadow-lg shadow-black/20 bg-transparent object-contain"
-            aria-label="Vidéo de la sélection du bord gauche"
-          />
-          <video
-            src={magasinBordDroit.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="h-auto max-h-56 w-28 sm:w-36 md:w-44 rounded-xl border border-border/60 shadow-lg shadow-black/20 bg-transparent object-contain"
-            aria-label="Vidéo de la sélection du bord droit"
-          />
-        </div>
-      </section>
 
       {/* DETAIL */}
       <Dialog open={!!active} onOpenChange={(o) => !o && setActive(null)}>
