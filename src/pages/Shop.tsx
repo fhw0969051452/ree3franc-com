@@ -276,29 +276,6 @@ const Shop = () => {
         </div>
       </section>
 
-      {/* VIDÉOS LATÉRALES — petits écrans aux bords gauche et droit sous la recherche */}
-      <section className="shop-rgb-zone container mx-auto px-3 sm:px-4 lg:px-8 pt-3 sm:pt-4">
-        <div className="flex items-start justify-between gap-2">
-          <video
-            src={magasinBordGauche.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="h-auto max-h-56 w-28 sm:w-36 md:w-44 rounded-xl border border-border/60 shadow-lg shadow-black/20 bg-transparent object-contain"
-            aria-label="Vidéo de la sélection du bord gauche"
-          />
-          <video
-            src={magasinBordDroit.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="h-auto max-h-56 w-28 sm:w-36 md:w-44 rounded-xl border border-border/60 shadow-lg shadow-black/20 bg-transparent object-contain"
-            aria-label="Vidéo de la sélection du bord droit"
-          />
-        </div>
-      </section>
 
       {/* DETAIL */}
       <Dialog open={!!active} onOpenChange={(o) => !o && setActive(null)}>
