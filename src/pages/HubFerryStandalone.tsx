@@ -3,8 +3,8 @@ import FerryBackground from "@/components/FerryBackground";
 export default function HubFerryStandalone() {
   return (
     <main
-      className="min-h-screen relative overflow-hidden"
-      style={{ background: "linear-gradient(180deg, #87CEEB 0%, #4a7aae 100%)" }}
+      className="hub-theme-excluded relative min-h-screen overflow-hidden bg-background"
+      data-theme-exclude="true"
       data-testid="hub-ferry-standalone-page"
     >
       <FerryBackground />

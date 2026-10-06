@@ -38,9 +38,9 @@ export function FerryTrainCityPlaza({
   const stoneColor = night ? '#9099a4' : '#b6bec8';
   const concreteColor = night ? '#bfc8d3' : '#dfe5ec';
 
-  const defaultTerritoryGroundColor = '#0a2f66';
+  const defaultTerritoryGroundColor = '#123a2d';
   const territoryGroundPalette = useMemo(() => ([
-    '#0a2f66', // bleu sombre (défaut)
+    '#123a2d', // vert graphite (défaut, indépendant du thème du site)
     '#ffffff', // blanc
     '#f6d629', // jaune
     '#22c55e', // vert

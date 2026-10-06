@@ -7001,19 +7001,17 @@ function UnifiedFreeNavigation({ controlsRef, modeRef, stopIntroRotation, isTouc
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       stopTimer();
-      pointer.timer = window.setTimeout(() => {
-        if (!pointer.down || modeRef.current !== 'orbit') return;
-        pointer.active = true;
-        stopIntroRotation?.();
-        if (controlsRef.current) controlsRef.current.enabled = false;
-        canvas.setPointerCapture?.(event.pointerId);
-      }, isTouchDevice ? 220 : 300);
     };
     const onPointerMove = (event) => {
       if (pointer.id !== event.pointerId) return;
       pointer.x = event.clientX;
       pointer.y = event.clientY;
-      if (!pointer.active && Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY) > 12) stopTimer();
+      if (!pointer.active && Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY) > (isTouchDevice ? 5 : 3)) {
+        pointer.active = true;
+        stopIntroRotation?.();
+        if (controlsRef.current) controlsRef.current.enabled = false;
+        canvas.setPointerCapture?.(event.pointerId);
+      }
     };
     const finishPointer = (event) => {
       if (pointer.id !== null && event.pointerId !== pointer.id) return;
@@ -7422,7 +7420,7 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const introPhaseStartRef = useRef(null);
 
   // Première vue : parc boisé immédiatement au sud de la gare centrale.
-  const initialView = useMemo(() => ({ position: [isMobile ? -58 : -62, isMobile ? 15 : 18, isMobile ? -118 : -116], target: [-34, 4, -148], fov: isMobile ? 76 : 70 }), [isMobile]);
+  const initialView = useMemo(() => ({ position: [isMobile ? -58 : -62, isMobile ? 10 : 11.5, isMobile ? -118 : -116], target: [-34, 3, -148], fov: isMobile ? 76 : 70 }), [isMobile]);
   const defaultView = initialView;
   const seaView = useMemo(() => ({ position: [isMobile ? -0.5 : -1.8, isMobile ? 8.7 : 7.2, isMobile ? 28 : 26], target: [-16, 1.8, 6], fov: isMobile ? 82 : 76 }), [isMobile]);
   const birdView = useMemo(() => ({ position: [isMobile ? 78 : 76, isMobile ? 13.2 : 11.2, isMobile ? 57 : 52], target: [52, 2.2, 31], fov: isMobile ? 94 : 86 }), [isMobile]);
@@ -7431,7 +7429,7 @@ function Scene({ isMobile, isTablet, isLowPower, shouldReduceParticles, shouldDi
   const panoramaView = useMemo(() => ({ position: [isMobile ? 24 : 22, isMobile ? 21 : 18.5, isMobile ? 56 : 51], target: [20, 2, 18], fov: isMobile ? 106 : 98 }), [isMobile]);
   const placeViews = useMemo(() => ({
     marina: { position: [isMobile ? 50 : 55, isMobile ? 9 : 12, isMobile ? 6 : 13], target: [38, 6, -12], fov: isMobile ? 72 : 66 },
-    park: { position: [isMobile ? -58 : -62, isMobile ? 15 : 18, isMobile ? -118 : -116], target: [-34, 4, -148], fov: isMobile ? 76 : 70 },
+    park: { position: [isMobile ? -58 : -62, isMobile ? 10 : 11.5, isMobile ? -118 : -116], target: [-34, 3, -148], fov: isMobile ? 76 : 70 },
     poolBridge: { position: [isMobile ? 7 : 9, isMobile ? 4.5 : 5, isMobile ? -91 : -95], target: [0, 2, -80], fov: isMobile ? 66 : 60 },
     satelliteStations: { position: [0, isMobile ? 82 : 72, isMobile ? -42 : -48], target: [0, 5, -100], fov: isMobile ? 106 : 96 },
     cinema: { position: [isMobile ? -36 : -33, isMobile ? 6 : 7, isMobile ? -145 : -144], target: [-24, 5, -158], fov: isMobile ? 64 : 58 },
@@ -8116,7 +8114,7 @@ const FerryBackground = memo(() => {
   const { playShipHorn, playSeagull, startOceanAmbient, playStationAnnouncement, stopAnnouncementAudio, isMuted } = soundEffects;
   const [sceneHoldPaused, setSceneHoldPaused] = useState(false);
   const [animationPreference, setAnimationPreference] = useState(readFerryAnimationPreference);
-  const [sceneAnimationsEnabled, setSceneAnimationsEnabled] = useState(() => animationPreference === true);
+  const [sceneAnimationsEnabled, setSceneAnimationsEnabled] = useState(() => animationPreference !== false);
   const [instantReady, setInstantReady] = useState(false);
   const [currentAnnouncement, setCurrentAnnouncement] = useState(null);
   const [forcedNight, setForcedNight] = useState(false);
@@ -8124,6 +8122,7 @@ const FerryBackground = memo(() => {
   const [gamepadConnected, setGamepadConnected] = useState(false);
   const [canvasKey, setCanvasKey] = useState(0);
   const sceneWrapRef = useRef(null);
+  const contextLossesRef = useRef([]);
 
   // Met la 3D en pause quand l'onglet est caché ou que le Hub sort de l'écran :
   // évite l'accumulation mémoire/GPU qui figeait la page après quelques minutes.
@@ -8154,10 +8153,38 @@ const FerryBackground = memo(() => {
   }, []);
 
   useEffect(() => {
-    if (!sceneVisible || animationPreference !== null || sceneAnimationsEnabled || shouldReduceAnimations) return undefined;
-    const autoStart = window.setTimeout(() => setSceneAnimationsEnabled(true), FERRY_AUTO_ANIMATION_DELAY);
-    return () => window.clearTimeout(autoStart);
-  }, [animationPreference, sceneAnimationsEnabled, sceneVisible, shouldReduceAnimations]);
+    if (!sceneVisible || sceneAnimationsEnabled) return undefined;
+    const resume = () => setSceneAnimationsEnabled(true);
+    window.addEventListener('pointerdown', resume, { once: true, passive: true });
+    window.addEventListener('keydown', resume, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', resume);
+      window.removeEventListener('keydown', resume);
+    };
+  }, [sceneAnimationsEnabled, sceneVisible]);
+
+  // Un worker indépendant surveille le fil visuel. Si le navigateur reprend après
+  // un blocage prolongé, le Hub se recharge une seule fois au lieu de rester figé.
+  useEffect(() => {
+    if (typeof Worker === 'undefined') return undefined;
+    const source = `let last=Date.now();setInterval(()=>{if(Date.now()-last>12000)postMessage('stalled')},3000);onmessage=()=>{last=Date.now()}`;
+    const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+    const worker = new Worker(url);
+    const heartbeat = window.setInterval(() => worker.postMessage('alive'), 2000);
+    worker.onmessage = () => {
+      if (document.hidden) return;
+      const key = 'central20158-hub-watchdog-reload';
+      const previous = Number(sessionStorage.getItem(key) || 0);
+      if (Date.now() - previous < 60000) return;
+      sessionStorage.setItem(key, String(Date.now()));
+      window.location.reload();
+    };
+    return () => {
+      window.clearInterval(heartbeat);
+      worker.terminate();
+      URL.revokeObjectURL(url);
+    };
+  }, []);
 
   const toggleSceneAnimations = () => {
     const nextEnabled = !sceneAnimationsEnabled;
@@ -8191,7 +8218,7 @@ const FerryBackground = memo(() => {
   }, [playSeagull, isMobile, isLowPower, sceneAnimationsEnabled]);
 
   useEffect(() => {
-    if (isMuted || !sceneAnimationsEnabled) return undefined;
+    if (isMuted) return undefined;
     // Équilibre d'origine : d'abord les annonces de gare (départs/arrivées),
     // puis ponctuellement une annonce de lieux/humour pour varier.
     const ROTATION = [
@@ -8202,7 +8229,6 @@ const FerryBackground = memo(() => {
     let step = 0;
     let manualCache = { at: 0, value: null };
     const announce = async () => {
-      if (document.hidden) return;
       if (Date.now() - manualCache.at > 300000) {
         manualCache = { at: Date.now(), value: await getActiveManualHubAnnouncement('ferry') };
       }
@@ -8227,13 +8253,13 @@ const FerryBackground = memo(() => {
       window.setTimeout(() => setCurrentAnnouncement(null), first.displayMs || 10000);
     };
     const initialTimer = setTimeout(announce, 5200);
-    const interval = setInterval(announce, 42000);
+    const interval = setInterval(announce, 34000);
     return () => {
       clearTimeout(initialTimer);
       clearInterval(interval);
       stopAnnouncementAudio?.();
     };
-  }, [isMuted, playStationAnnouncement, stopAnnouncementAudio, sceneAnimationsEnabled]);
+  }, [isMuted, playStationAnnouncement, stopAnnouncementAudio]);
 
   useEffect(() => {
     const timer = setTimeout(() => setInstantReady(true), 900);
@@ -8242,7 +8268,7 @@ const FerryBackground = memo(() => {
 
   return (
     <>
-      <div className="fixed inset-0 z-0" style={{ pointerEvents: 'none' }}>
+      <div className="hub-theme-excluded fixed inset-0 z-0 bg-background" style={{ pointerEvents: 'none' }} data-theme-exclude="true">
         <div
           ref={sceneWrapRef}
           style={{ pointerEvents: 'auto', width: '100%', height: '100%', touchAction: 'none' }}
@@ -8258,7 +8284,7 @@ const FerryBackground = memo(() => {
           <Canvas 
             key={canvasKey}
             shadows={canvasShadows}
-            camera={{ position: [isMobile ? -58 : -62, isMobile ? 15 : 18, isMobile ? -118 : -116], fov: isMobile ? 76 : 70, near: 0.1, far: 5200 }}
+            camera={{ position: [isMobile ? -58 : -62, isMobile ? 10 : 11.5, isMobile ? -118 : -116], fov: isMobile ? 76 : 70, near: 0.1, far: 5200 }}
             dpr={instantReady ? baseDpr : initialDpr}
             gl={{ 
               antialias: !isMobile && !isLowPower,
@@ -8269,12 +8295,19 @@ const FerryBackground = memo(() => {
               depth: true,
               preserveDrawingBuffer: false,
             }}
-            frameloop={sceneVisible ? (sceneAnimationsEnabled ? 'always' : 'demand') : 'never'}
+            frameloop={sceneVisible ? 'always' : 'never'}
             performance={{ min: instantReady ? (isMobile ? 0.8 : 0.9) : 0.72, debounce: instantReady ? 140 : 80 }}
             onCreated={({ gl }) => {
               gl.domElement.addEventListener('webglcontextlost', (event) => {
                 event.preventDefault();
-                window.setTimeout(() => setCanvasKey((k) => k + 1), 400);
+                const now = Date.now();
+                contextLossesRef.current = contextLossesRef.current.filter((time) => now - time < 30000);
+                contextLossesRef.current.push(now);
+                if (contextLossesRef.current.length > 1) {
+                  window.location.reload();
+                  return;
+                }
+                window.setTimeout(() => setCanvasKey((k) => k + 1), 250);
               }, { once: true });
               gl.toneMapping = THREE.ACESFilmicToneMapping;
               gl.toneMappingExposure = 1.08;
