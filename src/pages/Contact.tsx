@@ -5,11 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Mail, MessageSquare, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import leftCharacter from "@/assets/contact-left-character.png";
-import rightCharacter from "@/assets/contact-right-character.png";
+import contactHero from "@/assets/contact-hero.webp.asset.json";
 
-const floatingPortraitBase =
-  "pointer-events-none absolute top-0 hidden md:block w-[180px] lg:w-[210px] xl:w-[230px] rounded-[2rem] border border-white/15 bg-white/[0.05] p-2 backdrop-blur-xl shadow-[0_24px_80px_-28px_rgba(0,0,0,0.75),0_0_26px_rgba(232,121,249,0.18),0_0_26px_rgba(34,211,238,0.16)]";
 
 const Contact = () => {
   const { toast } = useToast();
