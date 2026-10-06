@@ -14,16 +14,18 @@ const HubModeSwitch = ({ mode, onChange }: { mode: HubMode; onChange: (m: HubMod
       { id: "free" as HubMode, label: "Navigation libre" },
       { id: "ferry" as HubMode, label: "Quai Littoral" },
     ]).map((option) => (
-      <button
+      <Button
         key={option.id}
         type="button"
         onClick={() => onChange(option.id)}
         data-testid={`hub-mode-${option.id}`}
         aria-pressed={mode === option.id}
-        className={`rounded-lg border px-2.5 py-1 font-display text-[9px] uppercase tracking-[0.12em] transition-colors ${mode === option.id ? "border-primary/70 bg-primary/15 text-primary" : "border-border/50 bg-transparent text-muted-foreground"}`}
+        variant="ghost"
+        size="sm"
+        className={`h-7 rounded-lg border px-2.5 py-1 font-display text-[9px] uppercase tracking-[0.12em] transition-colors ${mode === option.id ? "border-primary/70 bg-primary/15 text-primary" : "border-border/50 bg-transparent text-muted-foreground"}`}
       >
         {option.label}
-      </button>
+      </Button>
     ))}
   </div>
 );

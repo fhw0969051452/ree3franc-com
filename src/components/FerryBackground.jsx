@@ -22,7 +22,6 @@ import { HubArcadeSystem, VEHICLES, BUILDING } from './HubArcadeSystem';
 
 const DAY = 1080; // 18 minutes par cycle complet — jour nettement plus long que la nuit
 const FERRY_ANIMATION_PREFERENCE_KEY = 'Central 20158.ferry-hub-animations.v1';
-const FERRY_AUTO_ANIMATION_DELAY = 3 * 60 * 1000;
 
 function readFerryAnimationPreference() {
   try {
@@ -764,6 +763,7 @@ function DeckParty({ night }) {
   const strobeRef = useRef();
   const colors = ['#FF00FF', '#00FFFF', '#FFD700', '#FF0040', '#00FF41', '#FF6B00', '#8B00FF', '#FF1493'];
   const [strobeColor, setStrobeColor] = useState(0);
+  const lastStrobeColorRef = useRef(-1);
 
   // Palette de vêtements réalistes
   const outfitColors = [
@@ -811,7 +811,10 @@ function DeckParty({ night }) {
     // Strobe effect
     if (night && strobeRef.current) {
       const strobeIndex = Math.floor(t * 6) % colors.length;
-      setStrobeColor(strobeIndex);
+      if (strobeIndex !== lastStrobeColorRef.current) {
+        lastStrobeColorRef.current = strobeIndex;
+        setStrobeColor(strobeIndex);
+      }
     }
   });
 
@@ -8353,7 +8356,7 @@ const FerryBackground = memo(() => {
             data-testid="ferry-scene-animations-toggle"
             aria-label={sceneAnimationsEnabled ? 'Mettre en pause le mode jeu 3D' : 'Activer le mode jeu 3D'}
             aria-pressed={sceneAnimationsEnabled}
-            title={sceneAnimationsEnabled ? 'Mettre en pause le monde animé' : shouldReduceAnimations ? 'Lancer manuellement le mode jeu (recommandé sur cet appareil)' : animationPreference === null ? 'Lancer maintenant ; le monde animé démarre automatiquement après 3 minutes' : 'Lancer le monde animé'}
+            title={sceneAnimationsEnabled ? 'Mettre en pause le monde animé' : 'Lancer le monde animé'}
           >
             {sceneAnimationsEnabled ? <FiPause size={15} /> : <FiPlay size={15} />}
           </motion.button>
