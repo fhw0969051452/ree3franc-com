@@ -15,38 +15,14 @@ const Contact = () => {
       <section className="container mx-auto px-4 lg:px-8 py-16">
         <div className="relative mx-auto mb-10 aspect-video max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-transparent shadow-[0_24px_80px_-28px_rgba(0,0,0,0.75)]" data-testid="contact-hero-image">
           <img
-            src="/magasin-drive-banner-bottom.jpg"
+            src={contactHero.url}
             alt="Illustration de la page Nous écrire"
             className="block h-full w-full object-contain"
           />
           <div className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_0_10px_rgba(255,255,255,0.14),inset_0_0_26px_rgba(34,211,238,0.22)]" />
         </div>
-        <div className="relative mx-auto max-w-5xl pt-24 lg:pt-28" data-testid="contact-page-shell">
-          <div className={`${floatingPortraitBase} left-0 -translate-x-[22%] -translate-y-[20%] animate-[float_7s_ease-in-out_infinite]`} data-testid="contact-left-character-overlay">
-            <div className="relative overflow-hidden rounded-[1.5rem]">
-              <img
-                src={leftCharacter}
-                alt="Portrait premium gauche"
-                className="h-[220px] w-full object-cover scale-[1.08] contrast-[1.06] saturate-[1.12] brightness-[1.02]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-              <div className="absolute inset-0 opacity-30 mix-blend-screen bg-[linear-gradient(115deg,transparent_12%,rgba(255,255,255,0.26)_24%,transparent_38%,transparent_60%,rgba(255,255,255,0.18)_72%,transparent_86%)] animate-[shimmer_9s_linear_infinite]" />
-              <div className="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_22%_22%,rgba(255,120,220,0.28),transparent_28%),radial-gradient(circle_at_80%_32%,rgba(34,211,238,0.22),transparent_26%)] animate-pulse-glow" />
-            </div>
-          </div>
+        <div className="relative mx-auto max-w-5xl pt-8" data-testid="contact-page-shell">
 
-          <div className={`${floatingPortraitBase} right-0 translate-x-[22%] -translate-y-[20%] animate-[float_8s_ease-in-out_infinite]`} data-testid="contact-right-character-overlay">
-            <div className="relative overflow-hidden rounded-[1.5rem]">
-              <img
-                src={rightCharacter}
-                alt="Portrait premium droite"
-                className="h-[220px] w-full object-cover scale-[1.08] contrast-[1.06] saturate-[1.12] brightness-[1.02]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-              <div className="absolute inset-0 opacity-30 mix-blend-screen bg-[linear-gradient(115deg,transparent_12%,rgba(255,255,255,0.26)_24%,transparent_38%,transparent_60%,rgba(255,255,255,0.18)_72%,transparent_86%)] animate-[shimmer_10s_linear_infinite]" />
-              <div className="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_78%_20%,rgba(255,120,220,0.28),transparent_28%),radial-gradient(circle_at_18%_34%,rgba(34,211,238,0.22),transparent_26%)] animate-pulse-glow" />
-            </div>
-          </div>
 
           <div className="mx-auto max-w-md">
             <form
