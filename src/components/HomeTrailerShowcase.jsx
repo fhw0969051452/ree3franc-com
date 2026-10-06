@@ -95,9 +95,6 @@ const catalogRowSize = 6;
 
 
 
-const getPortalDestination = (slotIndex, rotationIndex) =>
-  rotatingPortalDestinations[(slotIndex + rotationIndex) % rotatingPortalDestinations.length];
-
 /* =============================================================================
  * REGLES VERROUILLEES — NE PAS MODIFIER (etat valide le 10/08/2026)
  * 1) BANNIERE TRAILERS : rendu OBLIGATOIRE en 2 lignes defilantes (marquee) :
@@ -121,10 +118,13 @@ const resolveCatalogImage = (item, index) => {
 
 export default function HomeTrailerShowcase() {
   const { locale } = useLocale();
+  const portalKeys = ["moments", "world", "news", "shop", "cinema", "selection", "upcoming", "podium", "contact"];
   const localizedPortalDestinations = useMemo(() => rotatingPortalDestinations.map((item, index) => ({
     ...item,
     label: uiText(locale, ["moments", "world", "news", "shop", "cinema", "selection", "upcoming", "podium", "contact"][index]),
   })), [locale]);
+  const getPortalDestination = useCallback((slotIndex, currentRotationIndex) =>
+    localizedPortalDestinations[(slotIndex + currentRotationIndex) % localizedPortalDestinations.length], [localizedPortalDestinations]);
   const [rotationIndex, setRotationIndex] = useState(0);
   
   const trailerLocked = useTrailerPlaybackLock();
