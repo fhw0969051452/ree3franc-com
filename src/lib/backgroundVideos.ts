@@ -6,13 +6,26 @@ import video2 from "@/assets/9cb5061620_1.mp4.asset.json";
 import video3 from "@/assets/9cb5063160_1.mp4.asset.json";
 import video4 from "@/assets/9cb5061260_1.mp4.asset.json";
 import video5 from "@/assets/9cb5206160_1.mp4.asset.json";
-import animeLatest from "@/assets/background-anime-latest.webp.asset.json";
-import anime02 from "@/assets/background-anime-02.webp.asset.json";
-import anime03 from "@/assets/background-anime-03.webp.asset.json";
-import anime04 from "@/assets/background-anime-04.png.asset.json";
-import anime05 from "@/assets/background-anime-05.webp.asset.json";
-import anime06 from "@/assets/background-anime-06.webp.asset.json";
-import anime07 from "@/assets/background-anime-07.webp.asset.json";
+import bg08 from "@/assets/background-anime-08.webp.asset.json";
+import bg09 from "@/assets/background-anime-09.webp.asset.json";
+import bg10 from "@/assets/background-anime-10.webp.asset.json";
+import bg11 from "@/assets/background-anime-11.webp.asset.json";
+import bg12 from "@/assets/background-anime-12.webp.asset.json";
+import bg13 from "@/assets/background-anime-13.webp.asset.json";
+import bg14 from "@/assets/background-anime-14.webp.asset.json";
+import bg15 from "@/assets/background-anime-15.webp.asset.json";
+import bg16 from "@/assets/background-anime-16.webp.asset.json";
+import bg17 from "@/assets/background-anime-17.webp.asset.json";
+import bg18 from "@/assets/background-anime-18.webp.asset.json";
+import bg19 from "@/assets/background-anime-19.webp.asset.json";
+import bg20 from "@/assets/background-anime-20.webp.asset.json";
+import bg21 from "@/assets/background-anime-21.webp.asset.json";
+import bg22 from "@/assets/background-anime-22.webp.asset.json";
+import bg23 from "@/assets/background-anime-23.webp.asset.json";
+import bg24 from "@/assets/background-anime-24.png.asset.json";
+import bg25 from "@/assets/background-anime-25.webp.asset.json";
+import bg26 from "@/assets/background-anime-26.webp.asset.json";
+import bg27 from "@/assets/background-anime-27.webp.asset.json";
 
 const defaultBackgroundImage = "/footer-banner-background.jpg";
 
@@ -24,13 +37,26 @@ export type BackgroundVideoOption = {
 };
 
 export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
-  { id: "bg-anime-latest", label: "Fond anime 1", url: animeLatest.url, mediaType: "image" },
-  { id: "bg-anime-02", label: "Fond anime 2", url: anime02.url, mediaType: "image" },
-  { id: "bg-anime-03", label: "Fond anime 3", url: anime03.url, mediaType: "image" },
-  { id: "bg-anime-04", label: "Fond anime 4", url: anime04.url, mediaType: "image" },
-  { id: "bg-anime-05", label: "Fond anime 5", url: anime05.url, mediaType: "image" },
-  { id: "bg-anime-06", label: "Fond anime 6", url: anime06.url, mediaType: "image" },
-  { id: "bg-anime-07", label: "Fond anime 7", url: anime07.url, mediaType: "image" },
+  { id: "bg-pix-08", label: "Fond anime 1", url: bg08.url, mediaType: "image" },
+  { id: "bg-pix-09", label: "Fond anime 2", url: bg09.url, mediaType: "image" },
+  { id: "bg-pix-10", label: "Fond anime 3", url: bg10.url, mediaType: "image" },
+  { id: "bg-pix-11", label: "Fond anime 4", url: bg11.url, mediaType: "image" },
+  { id: "bg-pix-12", label: "Fond anime 5", url: bg12.url, mediaType: "image" },
+  { id: "bg-pix-13", label: "Fond anime 6", url: bg13.url, mediaType: "image" },
+  { id: "bg-pix-14", label: "Fond anime 7", url: bg14.url, mediaType: "image" },
+  { id: "bg-pix-15", label: "Fond anime 8", url: bg15.url, mediaType: "image" },
+  { id: "bg-pix-16", label: "Fond anime 9", url: bg16.url, mediaType: "image" },
+  { id: "bg-pix-17", label: "Fond anime 10", url: bg17.url, mediaType: "image" },
+  { id: "bg-pix-18", label: "Fond anime 11", url: bg18.url, mediaType: "image" },
+  { id: "bg-pix-19", label: "Fond anime 12", url: bg19.url, mediaType: "image" },
+  { id: "bg-pix-20", label: "Fond anime 13", url: bg20.url, mediaType: "image" },
+  { id: "bg-pix-21", label: "Fond anime 14", url: bg21.url, mediaType: "image" },
+  { id: "bg-pix-22", label: "Fond anime 15", url: bg22.url, mediaType: "image" },
+  { id: "bg-pix-23", label: "Fond anime 16", url: bg23.url, mediaType: "image" },
+  { id: "bg-pix-24", label: "Fond anime 17", url: bg24.url, mediaType: "image" },
+  { id: "bg-pix-25", label: "Fond anime 18", url: bg25.url, mediaType: "image" },
+  { id: "bg-pix-26", label: "Fond anime 19", url: bg26.url, mediaType: "image" },
+  { id: "bg-pix-27", label: "Fond anime 20", url: bg27.url, mediaType: "image" },
   { id: "bg-contact", label: "Fond image", url: defaultBackgroundImage, mediaType: "image" },
   { id: "bg-latest", label: "Fond 1", url: latestVideo.url },
   { id: "bg-new-default", label: "Fond 2", url: newDefaultVideo.url },
@@ -44,17 +70,9 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
 
 export const DEFAULT_BACKGROUND_VIDEO_ID = BACKGROUND_VIDEOS[0].id;
 // La dernière image reçue ouvre le diaporama, puis les autres défilent dans l'ordre.
-export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = [
-  "bg-anime-latest",
-  "bg-anime-02",
-  "bg-anime-03",
-  "bg-anime-04",
-  "bg-anime-05",
-  "bg-anime-06",
-  "bg-anime-07",
-];
+export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = BACKGROUND_VIDEOS.filter((v) => v.id.startsWith("bg-pix-")).map((v) => v.id);
 export const BACKGROUND_VIDEO_STORAGE_KEY = "lovanet:background-video";
-const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "lovanet:background-video-default:v7";
+const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "lovanet:background-video-default:v8";
 export const BACKGROUND_VIDEO_PAGES_KEY = "lovanet:background-video-pages";
 export const BACKGROUND_VIDEO_PLAYBACK_KEY = "lovanet:background-video-playback";
 export const BACKGROUND_VIDEO_EVENT = "lovanet:background-video-change";
@@ -116,7 +134,7 @@ export const getStoredBackgroundVideoId = (pathname?: string): string => {
 
 /* ---- Diaporama manuel : images ajoutées par le visiteur + liste à faire défiler ---- */
 const CUSTOM_BACKGROUNDS_KEY = "central:custom-backgrounds";
-const SLIDESHOW_KEY = "central:background-slideshow";
+const SLIDESHOW_KEY = "central:background-slideshow:v2";
 
 const readJson = <T,>(key: string, fallback: T): T => {
   try {
