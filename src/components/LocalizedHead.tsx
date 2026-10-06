@@ -67,11 +67,11 @@ function breadcrumbFor(route: string, canonical: string) {
     "/cinema": "Cinéma",
     "/actus": "Actus",
     "/studio-ia": "Studio IA",
-    "/podium": "Podium",
+    "/podium": "Palmarès",
     "/profil": "Espace client",
     "/login": "Connexion",
     "/nous-ecrire": "Nous écrire",
-    "/thematiques": "Thématiques",
+    "/thematiques": "Central 20158",
     "/legals": "Mentions légales",
   };
   return {
