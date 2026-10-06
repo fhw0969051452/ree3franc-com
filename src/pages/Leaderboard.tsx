@@ -1,7 +1,5 @@
 import { Helmet } from "react-helmet-async";
 import { PageShell } from "@/components/PageShell";
-import podiumLeftVideo from "@/assets/podium-left-video.mp4.asset.json";
-import podiumRightVideo from "@/assets/podium-right-video.mp4.asset.json";
 
 export default function Podium() {
   return (
