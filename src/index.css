@@ -6616,3 +6616,60 @@ html[data-nav-carousel] .quicknav-floating a:hover {
     opacity: 1;
   }
 }
+
+/* ===== Sélection : boutons verre fumé + texte RGB (capture de référence) ===== */
+.selection-rgb-pills [data-testid$="-select"],
+.selection-rgb-pills button[data-testid^="catalog-"]:not(.chrome-rgb-pill):not(.sound-orb-btn):not([data-testid*="item"]):not([data-testid*="close"]) {
+  border-radius: 1rem !important;
+  border: 1px solid hsl(0 0% 100% / 0.22) !important;
+  background-color: hsl(215 25% 22% / 0.55) !important;
+  background-image: linear-gradient(90deg, #ff9a3c, #ffe14d, #3dff9a, #22d3ee, #a78bfa, #ff5fd2) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.18), inset 0 0 0 999px hsl(215 25% 22% / 0.55), 0 6px 18px hsl(220 40% 4% / 0.35) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  font-weight: 600;
+}
+.selection-rgb-pills [data-testid$="-select"] svg,
+.selection-rgb-pills button[data-testid^="catalog-"] svg { stroke: #a5b4fc; color: #a5b4fc; }
+
+/* ===== Menu en bas ===== */
+.site-navbar[data-nav-position="bottom"] {
+  inset-inline: 0;
+  bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+  top: auto !important;
+  padding-top: 0;
+}
+.site-navbar[data-nav-position="bottom"] .nav-bar-shell { flex-wrap: nowrap; overflow-x: hidden; }
+.site-navbar[data-nav-position="bottom"] .nav-primary-links { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.site-navbar[data-nav-position="bottom"] .nav-suggestions-zone { flex: 0 1 auto; overflow: hidden; }
+.site-navbar[data-nav-position="bottom"].site-navbar--idle-hidden {
+  transform: translateY(calc(100% + 1rem));
+  opacity: 0;
+  pointer-events: none;
+}
+.nav-auto-reveal-trigger[data-nav-position="bottom"] {
+  bottom: max(0.55rem, env(safe-area-inset-bottom, 0px));
+  top: auto;
+  left: 50%;
+  border-radius: 999px;
+  transform: translateX(-50%);
+}
+
+/* ===== Bulles du menu latéral agrandies ===== */
+.site-navbar[data-nav-position="left"],
+.site-navbar[data-nav-position="right"] { width: min(7.6rem, calc(100vw - 1rem)); }
+.site-navbar[data-nav-position="left"] .nav-theme-chip,
+.site-navbar[data-nav-position="right"] .nav-theme-chip { min-height: 3.9rem; min-width: 3.9rem; }
+.site-navbar[data-nav-position="left"] .nav-theme-chip svg,
+.site-navbar[data-nav-position="right"] .nav-theme-chip svg { width: 1.4rem !important; height: 1.4rem !important; }
+.site-navbar[data-nav-position="left"] .nav-primary-links .nav-theme-chip span,
+.site-navbar[data-nav-position="right"] .nav-primary-links .nav-theme-chip span { font-size: 0.68rem; max-width: 6.2rem; }
+.site-navbar[data-nav-position="left"] .nav-logo-pin,
+.site-navbar[data-nav-position="right"] .nav-logo-pin { width: 3.6rem; height: 3.6rem; }
+@media (max-width: 767px) {
+  .site-navbar[data-nav-position="left"],
+  .site-navbar[data-nav-position="right"] { width: min(6.4rem, calc(100vw - 0.75rem)); }
+}
+.nav-pin-toggle[aria-pressed="true"] { box-shadow: 0 0 0 2px hsl(160 100% 50% / 0.7), 0 0 14px hsl(160 100% 50% / 0.45); }
