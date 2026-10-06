@@ -6,6 +6,13 @@ import video2 from "@/assets/9cb5061620_1.mp4.asset.json";
 import video3 from "@/assets/9cb5063160_1.mp4.asset.json";
 import video4 from "@/assets/9cb5061260_1.mp4.asset.json";
 import video5 from "@/assets/9cb5206160_1.mp4.asset.json";
+import animeLatest from "@/assets/background-anime-latest.webp.asset.json";
+import anime02 from "@/assets/background-anime-02.webp.asset.json";
+import anime03 from "@/assets/background-anime-03.webp.asset.json";
+import anime04 from "@/assets/background-anime-04.png.asset.json";
+import anime05 from "@/assets/background-anime-05.webp.asset.json";
+import anime06 from "@/assets/background-anime-06.webp.asset.json";
+import anime07 from "@/assets/background-anime-07.webp.asset.json";
 
 const defaultBackgroundImage = "/footer-banner-background.jpg";
 
@@ -17,6 +24,13 @@ export type BackgroundVideoOption = {
 };
 
 export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
+  { id: "bg-anime-latest", label: "Fond anime 1", url: animeLatest.url, mediaType: "image" },
+  { id: "bg-anime-02", label: "Fond anime 2", url: anime02.url, mediaType: "image" },
+  { id: "bg-anime-03", label: "Fond anime 3", url: anime03.url, mediaType: "image" },
+  { id: "bg-anime-04", label: "Fond anime 4", url: anime04.url, mediaType: "image" },
+  { id: "bg-anime-05", label: "Fond anime 5", url: anime05.url, mediaType: "image" },
+  { id: "bg-anime-06", label: "Fond anime 6", url: anime06.url, mediaType: "image" },
+  { id: "bg-anime-07", label: "Fond anime 7", url: anime07.url, mediaType: "image" },
   { id: "bg-contact", label: "Fond image", url: defaultBackgroundImage, mediaType: "image" },
   { id: "bg-latest", label: "Fond 1", url: latestVideo.url },
   { id: "bg-new-default", label: "Fond 2", url: newDefaultVideo.url },
@@ -29,10 +43,18 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
 ];
 
 export const DEFAULT_BACKGROUND_VIDEO_ID = BACKGROUND_VIDEOS[0].id;
-// Fond par défaut : uniquement l'image fournie (la vidéo a été remplacée).
-export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = ["bg-contact"];
+// La dernière image reçue ouvre le diaporama, puis les autres défilent dans l'ordre.
+export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = [
+  "bg-anime-latest",
+  "bg-anime-02",
+  "bg-anime-03",
+  "bg-anime-04",
+  "bg-anime-05",
+  "bg-anime-06",
+  "bg-anime-07",
+];
 export const BACKGROUND_VIDEO_STORAGE_KEY = "ree3franc:background-video";
-const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "ree3franc:background-video-default:v6";
+const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "ree3franc:background-video-default:v7";
 export const BACKGROUND_VIDEO_PAGES_KEY = "ree3franc:background-video-pages";
 export const BACKGROUND_VIDEO_PLAYBACK_KEY = "ree3franc:background-video-playback";
 export const BACKGROUND_VIDEO_EVENT = "ree3franc:background-video-change";
@@ -73,7 +95,7 @@ export const getGlobalBackgroundVideoId = (): string => {
     const stored = localStorage.getItem(BACKGROUND_VIDEO_STORAGE_KEY);
     const migrated = localStorage.getItem(BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY) === "done";
     if (!migrated) {
-      // Nouveau fond par défaut (image fournie) : on réinitialise une seule fois.
+      // Nouveau diaporama anime par défaut : on réinitialise une seule fois.
       localStorage.setItem(BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY, "done");
       localStorage.setItem(BACKGROUND_VIDEO_STORAGE_KEY, DEFAULT_BACKGROUND_VIDEO_ID);
       return DEFAULT_BACKGROUND_VIDEO_ID;
