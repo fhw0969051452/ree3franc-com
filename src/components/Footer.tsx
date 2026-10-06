@@ -84,10 +84,15 @@ export const Footer = () => {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    const safePlay = () => {
+      if (navigator.userAgent.toLowerCase().includes("jsdom")) return;
+      const attempt = video.play();
+      if (attempt && typeof attempt.catch === "function") void attempt.catch(() => undefined);
+    };
     video.muted = true;
-    void video.play().catch(() => undefined);
+    safePlay();
     const keepPlaying = () => {
-      if (!document.hidden) void video.play().catch(() => undefined);
+      if (!document.hidden) safePlay();
     };
     video.addEventListener("canplay", keepPlaying);
     video.addEventListener("pause", keepPlaying);
