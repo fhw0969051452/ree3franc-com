@@ -15,11 +15,11 @@ export default function RootLandingPage() {
       </Helmet>
       <main className="mx-auto max-w-6xl px-4 pb-24 pt-28 sm:px-6">
         <div className="flex max-w-5xl flex-col items-start gap-3">
-          <h1 className="landing-glass-control landing-glass-control--title shop-rgb-text font-display text-3xl font-black sm:text-5xl">
-            {copy.homeTitle}
+          <h1 className="landing-glass-control landing-glass-control--title font-display text-3xl font-black sm:text-5xl">
+            <span className="shop-rgb-text">{copy.homeTitle}</span>
           </h1>
           <p className="landing-glass-control landing-glass-control--intro max-w-3xl text-sm font-semibold leading-6 sm:text-base">
-            {copy.homeIntro}
+            <span className="shop-rgb-text">{copy.homeIntro}</span>
           </p>
         </div>
       </main>
