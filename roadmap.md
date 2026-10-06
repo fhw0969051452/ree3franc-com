@@ -95,3 +95,4 @@
 - [x] Ajouter une relance automatique bornée et un bouton de secours si le rendu 3D plante.
 - [x] Ajouter sous la première vidéo Actus un sélecteur entre les carrousels Monde, Sélection et Actus, avec préférence locale.
 - [x] Changer dans le menu : Podium → Palmarès, Thématiques → Central 20158 (18 langues, SEO inclus).
+- [x] Page Prochainement : retirer les deux vidéos et renommer « Prochainement » en « Bientôt » et « Animés prochainement » en « Nouveautés ».
