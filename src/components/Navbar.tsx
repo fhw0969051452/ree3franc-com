@@ -46,7 +46,7 @@ const navTestIds: Record<string, string> = {
 };
 
 const rotatingDestinations = [
-  { to: "/", label: "Accueil", icon: Home },
+  { to: "/", label: "Central", icon: Home },
   { to: "/moments", label: "Moments Anime", icon: Film },
   { to: "/cinema", label: "Cinéma", icon: Play },
   { to: "/prochainement", label: "Prochainement", icon: Play },
@@ -306,7 +306,7 @@ export const Navbar = () => {
     <Link
       to="/"
       className="group inline-flex min-h-[52px] items-center rounded-full p-0.5"
-      aria-label="ree3franc — Accueil"
+      aria-label="ree3franc — Central"
       data-testid="header-home-logo-link"
     >
       <span className="nav-logo-pin relative inline-flex h-11 w-24 items-center justify-center overflow-hidden rounded-full p-[3px] sm:h-12 sm:w-28">

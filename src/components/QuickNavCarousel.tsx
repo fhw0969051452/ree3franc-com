@@ -21,7 +21,7 @@ type QuickNavItem = {
 };
 
 const DEFAULT_ITEMS: QuickNavItem[] = [
-  { id: "home", title: "Accueil", to: "/moments", color: "linear-gradient(45deg, #22d3ee, #6366f1)" },
+  { id: "home", title: "Central", to: "/moments", color: "linear-gradient(45deg, #22d3ee, #6366f1)" },
   { id: "catalog", title: "Sélection", to: "/selection", color: "linear-gradient(45deg, #fbbf24, #ef4444)" },
   { id: "ai", title: "AI", to: "/studio-ia", color: "linear-gradient(45deg, #00ff9d, #22d3ee)" },
   { id: "shop", title: "Magasin", to: "/magasin", color: "linear-gradient(45deg, #f472b6, #9333ea)" },

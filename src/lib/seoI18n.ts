@@ -181,7 +181,7 @@ const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<RouteKey, string>> = {
 // exact wording requested by the brand.
 const TITLES: Record<BaseLocale, Record<RouteKey, string>> = {
   fr: {
-    "/": "Accueil ree3franc",
+    "/": "Central ree3franc",
     "/moments": "Moments Anime : sélections et nouveautés | ree3franc",
     "/monde": "Monde ree3franc",
     "/magasin": "Magasin ree3franc",

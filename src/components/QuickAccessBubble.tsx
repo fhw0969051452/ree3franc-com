@@ -31,7 +31,7 @@ const GROUPS: { id: string; label: string; items: Item[] }[] = [
     id: "priority",
     label: "Accès rapide",
     items: [
-      { to: "/", label: "Accueil", icon: Home },
+      { to: "/", label: "Central", icon: Home },
       { to: "/selection", label: "Sélection", icon: Film },
       { to: "/studio-ia", label: "AI", icon: Bot },
       { to: "/cinema", label: "Cinéma", icon: Play },

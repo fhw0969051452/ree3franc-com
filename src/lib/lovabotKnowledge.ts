@@ -11,7 +11,7 @@ export type KnowledgeEntry = {
 export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
   {
     id: "accueil",
-    keywords: ["accueil", "accueil", "home", "page principale", "landing", "demarrer", "commencer"],
+    keywords: ["central", "accueil", "home", "page principale", "landing", "demarrer", "commencer"],
     answer:
       "Le Accueil est la page d'accueil de ree3franc : bannière vidéo, trailers en avant-première et accès rapide vers toutes les plateformes (Cinéma, Sélection, Magasin, Studio IA).",
     link: { label: "Aller au Accueil", to: "/" },
