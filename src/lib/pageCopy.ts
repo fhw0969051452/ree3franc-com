@@ -9,16 +9,14 @@ type Copy = {
   topics: [string, string][];
 };
 
-const topics = (anime: string, manga: string, cinema: string, gaming: string, culture: string): [string, string][] => [
-  [anime, `${anime} : séries, nouveautés, bandes-annonces, doublages et sous-titres.`],
-  [manga, `${manga} : œuvres, éditions, adaptations et objets de collection.`],
-  [cinema, `${cinema} : films, séries, sorties et plateformes de diffusion.`],
-  [gaming, `${gaming} : jeux vidéo, univers interactifs et culture numérique.`],
-  [culture, `${culture} : tendances, créations, musique, mode et communautés.`],
-];
+const topicDetails: Record<Locale, string> = {
+  fr:"Actualités, sorties, bandes-annonces, créations et sélections à découvrir.", en:"News, releases, trailers, creations and curated selections to discover.", es:"Noticias, estrenos, tráileres, creaciones y selecciones por descubrir.", de:"News, Veröffentlichungen, Trailer, Kreationen und kuratierte Auswahl.", it:"Notizie, uscite, trailer, creazioni e selezioni da scoprire.", pt:"Notícias, lançamentos, trailers, criações e seleções para descobrir.", ja:"ニュース、新作、予告編、作品、厳選コンテンツを紹介します。", zh:"探索新闻、新作、预告片、创作与精选内容。", ko:"뉴스, 신작, 예고편, 창작물과 엄선된 콘텐츠를 만나보세요.", ar:"اكتشف الأخبار والإصدارات والإعلانات والإبداعات والمختارات.", hi:"समाचार, नई रिलीज़, ट्रेलर, रचनाएँ और चुनिंदा सामग्री देखें।", ru:"Новости, премьеры, трейлеры, творчество и тематические подборки.", tr:"Haberleri, yeni çıkışları, fragmanları, yapımları ve seçkileri keşfedin.", nl:"Ontdek nieuws, releases, trailers, creaties en zorgvuldig gekozen selecties.", pl:"Odkrywaj wiadomości, premiery, zwiastuny, twórczość i wybrane kolekcje.", id:"Jelajahi berita, rilisan, trailer, kreasi, dan pilihan terkurasi.", th:"สำรวจข่าว ผลงานใหม่ ตัวอย่าง ผลงานสร้างสรรค์ และรายการคัดสรร", vi:"Khám phá tin tức, nội dung mới, trailer, sáng tạo và các tuyển chọn nổi bật.",
+};
+const topics = (locale: Locale, anime: string, manga: string, cinema: string, gaming: string, culture: string): [string, string][] =>
+  [anime, manga, cinema, gaming, culture].map((name) => [name, `${name}: ${topicDetails[locale]}`]);
 
 export const PAGE_COPY: Record<Locale, Copy> = {
-  fr:{homeTitle:"Central 20158 : anime, manga, cinéma et gaming",homeIntro:"Explorez les bandes-annonces, nouveautés, sélections, actualités et créations de Central 20158.",industryLabel:"Thématiques",industryTitle:"Anime, manga, cinéma, gaming et pop culture",industryIntro:"Un guide clair des univers couverts par Central 20158, avec un accès direct aux contenus, sorties et sélections.",topics:topics("Anime","Manga","Cinéma et séries","Gaming","Pop culture")},
+  fr:{homeTitle:"Central 20158 : anime, manga, cinéma et gaming",homeIntro:"Explorez les bandes-annonces, nouveautés, sélections, actualités et créations de Central 20158.",industryLabel:"Thématiques",industryTitle:"Anime, manga, cinéma, gaming et pop culture",industryIntro:"Un guide clair des univers couverts par Central 20158, avec un accès direct aux contenus, sorties et sélections.",topics:topics("fr","Anime","Manga","Cinéma et séries","Gaming","Pop culture")},
   en:{homeTitle:"Central 20158: anime, manga, cinema and gaming",homeIntro:"Explore trailers, new releases, selections, news and creations from Central 20158.",industryLabel:"Topics",industryTitle:"Anime, manga, cinema, gaming and pop culture",industryIntro:"A clear guide to the worlds covered by Central 20158, with direct access to content, releases and selections.",topics:topics("Anime","Manga","Movies and series","Gaming","Pop culture")},
   es:{homeTitle:"Central 20158: anime, manga, cine y gaming",homeIntro:"Explora tráileres, novedades, selecciones, noticias y creaciones de Central 20158.",industryLabel:"Temas",industryTitle:"Anime, manga, cine, gaming y cultura pop",industryIntro:"Una guía clara de los universos de Central 20158 con acceso directo a contenidos y estrenos.",topics:topics("Anime","Manga","Cine y series","Gaming","Cultura pop")},
   de:{homeTitle:"Central 20158: Anime, Manga, Kino und Gaming",homeIntro:"Entdecke Trailer, Neuheiten, Auswahlen, Nachrichten und Kreationen von Central 20158.",industryLabel:"Themen",industryTitle:"Anime, Manga, Kino, Gaming und Popkultur",industryIntro:"Ein klarer Leitfaden zu den Welten von Central 20158 mit direktem Zugang zu Inhalten und Neuheiten.",topics:topics("Anime","Manga","Filme und Serien","Gaming","Popkultur")},
