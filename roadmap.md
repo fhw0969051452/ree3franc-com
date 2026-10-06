@@ -75,3 +75,4 @@
 - [x] Localiser les textes visibles de Central, Sélection et ses filtres dans les 18 langues, pas seulement leur SEO.
 - [x] Créer une page éditoriale dédiée aux thèmes majeurs anime, manga, cinéma, gaming et pop culture.
 - [x] Relier cette page au menu et aux métadonnées indexables sans bourrage de mots-clés.
+- [x] Harmoniser le titre Central et la poignée flottante avec les boutons en verre fumé RGB de la référence.
