@@ -9,6 +9,7 @@ import {
   normalizeRoute,
   metaFor,
 } from "@/lib/seoI18n";
+import { EXTRA_OG_LOCALE } from "@/lib/seoI18nExtra";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 
 const PRIMARY_SITE = getSiteOrigin();
@@ -39,6 +40,15 @@ const KEYWORDS = [
   "figurine anime",
   "manga",
 ].join(", ");
+
+const BASE_OG_LOCALE: Record<string, string> = {
+  fr: "fr_FR", en: "en_US", es: "es_ES", de: "de_DE",
+  it: "it_IT", pt: "pt_BR", ja: "ja_JP", zh: "zh_CN",
+};
+
+function ogLocale(locale: string) {
+  return BASE_OG_LOCALE[locale] ?? EXTRA_OG_LOCALE[locale as keyof typeof EXTRA_OG_LOCALE] ?? locale;
+}
 
 function localizedPath(route: string, locale: string) {
   const suffix = route === "/" ? "" : route;
@@ -207,7 +217,7 @@ export function LocalizedHead() {
 
   return (
     <Helmet>
-      <html lang={HREFLANG_MAP[locale]} />
+      <html lang={HREFLANG_MAP[locale]} dir={locale === "ar" ? "rtl" : "ltr"} />
       <title>{title}</title>
       {!pageOwnsCoreSeo && <meta name="description" key="localized-description" content={description} />}
       <meta name="keywords" content={KEYWORDS} />
@@ -239,27 +249,9 @@ export function LocalizedHead() {
       <meta property="og:image:type" content={route === "/" ? "image/jpeg" : "image/png"} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:locale" content={
-        locale === "fr" ? "fr_FR"
-        : locale === "en" ? "en_US"
-        : locale === "es" ? "es_ES"
-        : locale === "de" ? "de_DE"
-        : locale === "it" ? "it_IT"
-        : locale === "pt" ? "pt_BR"
-        : locale === "ja" ? "ja_JP"
-        : "zh_CN"
-      } />
+      <meta property="og:locale" content={ogLocale(locale)} />
       {SUPPORTED_LOCALES.filter((l) => l !== locale).map((l) => (
-        <meta key={`ogalt-${l}`} property="og:locale:alternate" content={
-          l === "fr" ? "fr_FR"
-          : l === "en" ? "en_US"
-          : l === "es" ? "es_ES"
-          : l === "de" ? "de_DE"
-          : l === "it" ? "it_IT"
-          : l === "pt" ? "pt_BR"
-          : l === "ja" ? "ja_JP"
-          : "zh_CN"
-        } />
+        <meta key={`ogalt-${l}`} property="og:locale:alternate" content={ogLocale(l)} />
       ))}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
