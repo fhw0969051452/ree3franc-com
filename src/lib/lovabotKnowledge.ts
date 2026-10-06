@@ -13,8 +13,8 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     id: "accueil",
     keywords: ["central", "accueil", "home", "page principale", "landing", "demarrer", "commencer"],
     answer:
-      "Le Accueil est la page d'accueil de ree3franc : bannière vidéo, trailers en avant-première et accès rapide vers toutes les plateformes (Cinéma, Sélection, Magasin, Studio IA).",
-    link: { label: "Aller au Accueil", to: "/" },
+      "Le Central est la page principale de ree3franc : bannière vidéo, trailers en avant-première et accès rapide vers toutes les plateformes (Cinéma, Sélection, Magasin, Studio IA).",
+    link: { label: "Aller au Central", to: "/" },
   },
   {
     id: "catalogue",
@@ -109,7 +109,7 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     id: "navigation",
     keywords: ["menu", "navigation", "acces rapide", "accès rapide", "chercher", "trouver page"],
     answer:
-      "Le menu de navigation est accessible en haut (PC) et via l'accès rapide sur mobile : boutons Accueil, Sélection, Cinéma, Studio IA, Magasin, Actus, Profil. Les listes de boutons défilent par simple glissement.",
+      "Le menu de navigation est accessible en haut (PC) et via l'accès rapide sur mobile : boutons Central, Sélection, Cinéma, Studio IA, Magasin, Actus, Profil. Les listes de boutons défilent par simple glissement.",
   },
   {
     id: "lecteur",
@@ -222,7 +222,7 @@ export function answerQuestion(question: string, botId: BotId = "lova-bot"): Bot
   if (!best) {
     return {
       text:
-        "Je n'ai pas la réponse exacte à ça. Je peux t'aider sur : les pages du site (Accueil, Sélection, Cinéma, Magasin, Actus, Studio IA), le lecteur et les langues, la personnalisation (thème, bulles, couleurs des cartes), les comptes et les commandes.",
+        "Je n'ai pas la réponse exacte à ça. Je peux t'aider sur : les pages du site (Central, Sélection, Cinéma, Magasin, Actus, Studio IA), le lecteur et les langues, la personnalisation (thème, bulles, couleurs des cartes), les comptes et les commandes.",
       matched: false,
     };
   }
