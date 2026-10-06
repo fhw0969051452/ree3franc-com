@@ -93,12 +93,12 @@ export function LoginForm() {
 
   return (
     <div>
-      <h2 className="text-2xl font-semibold shop-rgb-text mb-2">{isRegister ? "Créer un compte" : <LogIn className="h-7 w-7" aria-label="Espace membre" />}</h2>
+      <h2 className="text-2xl font-semibold mb-2" style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>{isRegister ? "Créer un compte" : <LogIn className="h-7 w-7" aria-label="Espace membre" />}</h2>
             <div className="mt-6">
               <form onSubmit={handleSubmit} className="space-y-6" data-testid="auth-form">
                 <div className="space-y-6">
                   <div>
-                    <label className="text-sm font-medium shop-rgb-text">Email</label>
+                    <label className="text-sm font-medium" style={{ color: "#4ade80", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Email</label>
                     <div className="relative mt-2">
                       <input
                         type="email"
@@ -112,7 +112,7 @@ export function LoginForm() {
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm font-medium shop-rgb-text">Mot de passe</label>
+                    <label className="text-sm font-medium" style={{ color: "#f87171", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Mot de passe</label>
                     <div className="relative mt-2">
                       <input
                         type="password"
@@ -128,7 +128,7 @@ export function LoginForm() {
 
                   {isRegister && (
                     <div>
-                      <label className="text-sm font-medium shop-rgb-text">Confirmation du mot de passe</label>
+                      <label className="text-sm font-medium" style={{ color: "#fb923c", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Confirmation du mot de passe</label>
                       <div className="relative mt-2">
                         <input
                           type="password"
