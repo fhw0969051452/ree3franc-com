@@ -83,5 +83,5 @@
 - [x] Regrouper les trois vidéos de la page Monde dans une roulette 3D unique, comme sur Sélection et Cinéma.
 
 ## 2026-10-06 (en cours)
-- [ ] Page Podium : retirer l'image aussi (page vide)
+- [x] Page Podium : vidéo et image retirées (page vide)
 - [x] Corriger le build TS2307 (import relatif ./locales)
