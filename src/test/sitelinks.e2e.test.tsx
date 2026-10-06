@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { Footer } from "@/components/Footer";
+import { LocaleProvider } from "@/contexts/LocaleContext";
 
 // Minimal in-memory routing harness — simulates a click on each footer link
 // and asserts the router lands on the exact internal URL.
@@ -23,7 +24,7 @@ const InternalSitelinks: Array<[RegExp, string]> = [
 function AppUnderTest({ path }: { path: string }) {
   return (
     <MemoryRouter initialEntries={[path]}>
-      <Routes>
+      <LocaleProvider><Routes>
         <Route path="/" element={<div><h1>route:/</h1><Footer /></div>} />
         <Route path="/monde" element={<div><h1>route:/monde</h1><Footer /></div>} />
         <Route path="/magasin" element={<div><h1>route:/magasin</h1><Footer /></div>} />
@@ -35,7 +36,7 @@ function AppUnderTest({ path }: { path: string }) {
         <Route path="/studio-ia" element={<div><h1>route:/studio-ia</h1><Footer /></div>} />
         <Route path="/nous-ecrire" element={<div><h1>route:/nous-ecrire</h1><Footer /></div>} />
         <Route path="/podium" element={<div><h1>route:/podium</h1><Footer /></div>} />
-      </Routes>
+      </Routes></LocaleProvider>
     </MemoryRouter>
   );
 }

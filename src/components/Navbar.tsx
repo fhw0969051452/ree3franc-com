@@ -20,14 +20,15 @@ import {
   PanelBottom,
   Pin,
   PinOff,
+  Languages,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
 import { motion } from "framer-motion";
+import { useLocale } from "@/contexts/LocaleContext";
 
-import GoogleTranslate from "@/components/GoogleTranslate";
 import BackgroundVideoPicker from "@/components/BackgroundVideoPicker";
 import SiteModePicker from "@/components/SiteModePicker";
 import HelpBubble from "@/components/HelpBubble";
@@ -36,6 +37,7 @@ import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { MobileNavFloater } from "@/components/MobileNavFloater";
 import { NavSuggestionsBar } from "@/components/NavSuggestionsBar";
 import siteLogoAsset from "@/assets/ree3franc-logo-anime.webp.asset.json";
+import { UI_LANGUAGES, type UiKey } from "@/lib/uiI18n";
 
 const navTestIds: Record<string, string> = {
   "/": "navbar-home-link",
@@ -45,19 +47,14 @@ const navTestIds: Record<string, string> = {
   "/actus": "navbar-news-link",
 };
 
-const rotatingDestinations = [
-  { to: "/", label: "Central", icon: Home },
-  { to: "/moments", label: "Moments Anime", icon: Film },
-  { to: "/cinema", label: "Cinéma", icon: Play },
-  { to: "/prochainement", label: "Prochainement", icon: Play },
-  { to: "/selection", label: "Sélection", icon: Film },
-  { to: "/studio-ia", label: "Studio IA", icon: Bot },
-  { to: "/monde", label: "Monde", icon: Compass },
-  { to: "/actus", label: "Actus", icon: Sparkles },
-  { to: "/magasin", label: "Magasin", icon: ShoppingBag },
-  { to: "/nous-ecrire", label: "Nous écrire", icon: Mail },
-  { to: "/podium", label: "Podium", icon: Trophy },
-];
+const DESTINATIONS = [
+  { to: "/", key: "central", icon: Home }, { to: "/moments", key: "moments", icon: Film },
+  { to: "/cinema", key: "cinema", icon: Play }, { to: "/prochainement", key: "upcoming", icon: Play },
+  { to: "/selection", key: "selection", icon: Film }, { to: "/studio-ia", key: "studio", icon: Bot },
+  { to: "/monde", key: "world", icon: Compass }, { to: "/actus", key: "news", icon: Sparkles },
+  { to: "/magasin", key: "shop", icon: ShoppingBag }, { to: "/nous-ecrire", key: "contact", icon: Mail },
+  { to: "/podium", key: "podium", icon: Trophy },
+] satisfies Array<{ to: string; key: UiKey; icon: typeof Home }>;
 
 const desktopSlotCount = 10;
 const menuRotationIntervalMs = 10000;
@@ -86,15 +83,12 @@ const getStoredNavPosition = (): NavPosition => {
   return stored === "left" || stored === "right" || stored === "top" || stored === "bottom" ? stored : "bottom";
 };
 
-const getNextNavPosition = (position: NavPosition) => {
-  const index = navPositions.indexOf(position);
-  return navPositions[(index + 1) % navPositions.length];
-};
-
-const getRotatingDestination = (slotIndex: number, rotationIndex: number) =>
-  rotatingDestinations[(slotIndex + rotationIndex) % rotatingDestinations.length];
-
 export const Navbar = () => {
+  const { locale, setLocale, t } = useLocale();
+  const rotatingDestinations = DESTINATIONS.map(d => ({ ...d, label: t(d.key) }));
+  const getRotatingDestination = (slotIndex: number, rotationIndex: number) =>
+    rotatingDestinations[(slotIndex + rotationIndex) % rotatingDestinations.length];
+
   const [menuRotationIndex, setMenuRotationIndex] = useState(0);
   const [floatingMenuOpen, setFloatingMenuOpen] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
@@ -128,8 +122,6 @@ export const Navbar = () => {
 
   const revealNav = useCallback(() => {
     setNavVisible(true);
-    // Sur souris : repli rapide en chevron dès que la barre n'est plus survolée.
-    // Sinon (tactile / clavier) : repli après le délai d'inactivité long.
     scheduleNavCollapse(navHoverRef.current || !prefersHover() ? NAV_IDLE_MS : NAV_HOVER_COLLAPSE_MS);
   }, [scheduleNavCollapse]);
 
@@ -165,7 +157,6 @@ export const Navbar = () => {
     [revealNav],
   );
 
-  // Molette de souris : fait défiler les rubriques du menu (horizontal en haut, vertical en rail).
   useEffect(() => {
     const links = navLinksRef.current;
     const shell = navShellRef.current;
@@ -187,8 +178,6 @@ export const Navbar = () => {
     return () => target.removeEventListener("wheel", onWheel);
   }, [navPosition]);
 
-  // Le conteneur garde un défilement horizontal hérité du mode haut :
-  // en rail gauche/droite on le force à zéro et on l'annule en continu.
   useEffect(() => {
     const el = navShellRef.current;
     if (!el) return;
@@ -269,8 +258,6 @@ export const Navbar = () => {
   }, [navPosition]);
 
   useEffect(() => {
-    // pointermove exclu : la barre ne doit pas clignoter à chaque déplacement
-    // de souris hors de la barre ; le survol du chevron ou de la barre l'ouvre.
     const activityEvents: Array<keyof WindowEventMap> = ["pointerdown", "keydown", "scroll", "touchstart", "wheel"];
     activityEvents.forEach((eventName) => window.addEventListener(eventName, revealNav, { passive: true }));
     revealNav();
@@ -285,7 +272,6 @@ export const Navbar = () => {
   const navigate = useNavigate();
   const isActivePath = (to: string) => (to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`));
   const PositionIcon = navPosition === "top" ? PanelTop : navPosition === "bottom" ? PanelBottom : navPosition === "right" ? PanelRight : PanelLeft;
-  // Chevron pointant vers le contenu : le repli s'ouvre vers la barre.
   const RevealIcon = navPosition === "top" ? ChevronDown : navPosition === "bottom" ? ChevronUp : navPosition === "right" ? ChevronLeft : ChevronRight;
   const nextNavPositionLabel = "Disposition du menu";
 
@@ -296,7 +282,7 @@ export const Navbar = () => {
       setMenuRotationIndex((value) => (value + 1) % rotatingDestinations.length);
     }, menuRotationIntervalMs);
     return () => window.clearInterval(id);
-  }, []);
+  }, [rotatingDestinations.length]);
 
   useEffect(() => {
     revealNav();
@@ -350,7 +336,6 @@ export const Navbar = () => {
         className={cn("site-navbar fixed z-50 px-2 pt-2 sm:px-3 lg:px-4", !navVisible && "site-navbar--idle-hidden")}
         data-nav-position={navPosition}
         data-nav-visible={navVisible ? "true" : "false"}
-        data-testid="site-navbar"
         onPointerEnter={onNavPointerEnter}
         onPointerLeave={onNavPointerLeave}
         onFocusCapture={clearNavCollapseTimer}
@@ -363,20 +348,15 @@ export const Navbar = () => {
         <div className="mx-auto w-full max-w-[95vw] sm:max-w-[98vw] lg:max-w-[1600px] xl:max-w-[1800px] 2xl:max-w-[1920px]">
           <div className="relative">
             <div ref={navShellRef} className="nav-theme-shell nav-bar-shell flex min-h-[56px] items-center gap-2 rounded-[1.35rem] px-3 py-2 sm:min-h-[64px] sm:px-4 lg:px-5 xl:px-6">
-
               <span className="nav-cloud nav-cloud-1" aria-hidden="true" />
               <span className="nav-cloud nav-cloud-2" aria-hidden="true" />
               <span className="nav-cloud nav-cloud-3" aria-hidden="true" />
               <div className="flex items-center gap-2">
                 {renderLogo()}
               </div>
-
               <div className="nav-top-only nav-suggestions-zone flex min-w-0 flex-1 items-center gap-2">
                 <NavSuggestionsBar />
               </div>
-
-
-
               <nav ref={navLinksRef} className="nav-primary-links mx-auto hidden flex-1 items-center justify-center gap-1 md:flex">
                 {rotatingNavItems.map((item, index) => {
                   const active = isActivePath(item.to);
@@ -385,7 +365,6 @@ export const Navbar = () => {
                     <Link
                       key={`desktop-rotating-nav-${index}-${item.to}`}
                       to={item.to}
-                      data-testid={`navbar-rotating-link-${index + 1}`}
                       className={cn(
                         "group nav-theme-chip nav-3d inline-flex shrink-0 min-h-[44px] items-center gap-2 rounded-full px-3 py-2 text-sm font-medium lg:px-3 xl:px-4",
                         active && "nav-theme-chip-active",
@@ -407,14 +386,11 @@ export const Navbar = () => {
                   );
                 })}
               </nav>
-
-
               <div className="ml-auto hidden items-center gap-2 md:flex">
                 <button
                   type="button"
                   onClick={() => navigate(rotatingCta.to)}
                   className="nav-theme-chip nav-theme-chip-active inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
-                  data-testid="desktop-rotating-cta-button"
                 >
                   <span key={`desktop-cta-${rotatingCta.to}-${menuRotationIndex}`} className="inline-flex items-center gap-2 animate-in fade-in zoom-in-95 duration-500 neon-rgb-text-mini text-xs">
                     {rotatingCta.label}
@@ -422,16 +398,19 @@ export const Navbar = () => {
                   </span>
                 </button>
               </div>
-
-              <HelpBubble label="Ton profil" hint="Connexion, favoris et infos de compte.">
+              <HelpBubble label="Profil" hint="Compte et favoris">
                 <UserProfileWidget />
               </HelpBubble>
+              <label className="nav-theme-chip relative inline-flex h-11 min-w-14 shrink-0 items-center justify-center gap-1 rounded-full px-2" title={t("language")}>
+                <Languages className="h-4 w-4" aria-hidden="true" />
+                <span className="text-[10px] font-bold">{UI_LANGUAGES.find((item) => item.code === locale)?.short}</span>
+                <select value={locale} onChange={(event) => setLocale(event.target.value as typeof locale)} className="absolute inset-0 cursor-pointer opacity-0" aria-label={t("language")} data-testid="navbar-language-select">
+                  {UI_LANGUAGES.map((language) => <option key={language.code} value={language.code}>{language.label}</option>)}
+                </select>
+              </label>
               <div className="nav-desktop-tools hidden md:flex gap-2 items-center">
                 <HelpBubble label="Ambiance du site" hint="Change les couleurs et le thème néon.">
                   <ThemeSwitcher />
-                </HelpBubble>
-                <HelpBubble label="Langue" hint="Traduit le site dans ta langue.">
-                  <GoogleTranslate />
                 </HelpBubble>
               </div>
               <HelpBubble
@@ -442,106 +421,84 @@ export const Navbar = () => {
               >
                 <BackgroundVideoPicker />
               </HelpBubble>
-              <HelpBubble label="Mode du site" hint="Choisis un univers préconçu ou retrouve le site par défaut.">
-                <SiteModePicker />
-              </HelpBubble>
-              <HelpBubble
-                label="Disposition du menu"
-                hint="Place la barre en haut, en bas, à gauche ou à droite."
-                autoShowKey="nav-position"
-                autoShowDelayMs={1800}
-              >
-                <button
-                  type="button"
-                  ref={positionToggleRef}
-                  onClick={() => {
-                    setPositionMenuOpen((open) => !open);
-                    revealNav();
-                  }}
-                  className="nav-theme-chip nav-position-toggle inline-flex h-11 items-center justify-center gap-1 rounded-full px-2"
-                  aria-label={nextNavPositionLabel}
-                  aria-haspopup="menu"
-                  aria-expanded={positionMenuOpen}
-                  data-testid="nav-position-toggle"
+              <div className="nav-desktop-tools hidden xl:flex gap-2 items-center">
+                <HelpBubble label="Mode de vue" hint="Plein écran ou fenêtré.">
+                  <SiteModePicker />
+                </HelpBubble>
+              </div>
+              <div className="flex items-center gap-2">
+                <Link
+                  to="/magasin"
+                  className="group relative flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 shadow-inner transition-all hover:bg-white/10 hover:shadow-white/20"
+                  aria-label="Accéder au panier"
                 >
-                  <PositionIcon className="h-4 w-4" />
-                  <ChevronDown className={cn("h-3 w-3 transition-transform duration-200", positionMenuOpen && "rotate-180")} />
-                </button>
-              </HelpBubble>
-              <HelpBubble label={navPinned ? "Barre fixée" : "Fixer la barre"} hint="Garde la barre toujours visible ou laisse-la se masquer.">
-                <button
-                  type="button"
-                  onClick={() => setNavPinned((v) => !v)}
-                  className="nav-theme-chip nav-pin-toggle inline-flex h-11 w-11 items-center justify-center rounded-full"
-                  aria-pressed={navPinned}
-                  aria-label={navPinned ? "Libérer la barre de menu" : "Fixer la barre de menu"}
-                  data-testid="nav-pin-toggle"
-                >
-                  {navPinned ? <Pin className="h-4 w-4" /> : <PinOff className="h-4 w-4" />}
-                </button>
-              </HelpBubble>
-              <HelpBubble label="Panier" hint="Retrouve les articles ajoutés depuis le Magasin.">
-                <button
-                  type="button"
-                  onClick={() => setCartOpen(true)}
-                  className="nav-theme-chip relative hidden h-11 w-11 items-center justify-center rounded-full lg:inline-flex"
-                  aria-label={`Ouvrir le panier (${count} article${count > 1 ? "s" : ""})`}
-                  data-testid="navbar-cart-button"
-                >
-                  <ShoppingCart className="h-4 w-4" />
+                  <ShoppingCart className="h-5 w-5 text-white transition-transform group-hover:scale-110" />
                   {count > 0 && (
-                    <span className="nav-theme-active-dot absolute -right-1 -top-1 grid h-[20px] min-w-[20px] place-items-center rounded-full px-1 text-[10px] font-bold text-white">
-                      {count > 99 ? "99+" : count}
+                    <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-fuchsia-500 text-[10px] font-bold text-white shadow-lg ring-2 ring-black">
+                      {count}
                     </span>
                   )}
-                </button>
-              </HelpBubble>
-
+                </Link>
+                <div className="relative">
+                  <button
+                    ref={positionToggleRef}
+                    type="button"
+                    onClick={() => setPositionMenuOpen(!positionMenuOpen)}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 shadow-inner transition-all hover:bg-white/10"
+                    aria-label={nextNavPositionLabel}
+                  >
+                    <PositionIcon className="h-5 w-5 text-white" />
+                  </button>
+                  {positionMenuOpen && positionMenuStyle && createPortal(
+                    <div
+                      ref={positionMenuRef}
+                      className="glass3d-panel fixed z-[100] w-[190px] overflow-hidden rounded-2xl border border-white/25 bg-black/60 shadow-2xl backdrop-blur-xl animate-in fade-in zoom-in-95 duration-200"
+                      style={{ top: positionMenuStyle.top, left: positionMenuStyle.left }}
+                    >
+                      <div className="flex flex-col p-2">
+                        <div className="mb-2 px-3 py-1.5 border-b border-white/10">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-white/50">{nextNavPositionLabel}</span>
+                        </div>
+                        {(["top", "right", "bottom", "left"] as NavPosition[]).map((pos) => {
+                          const Icon = pos === "top" ? PanelTop : pos === "bottom" ? PanelBottom : pos === "right" ? PanelRight : PanelLeft;
+                          const labels = { top: "Haut", bottom: "Bas", left: "Gauche", right: "Droite" };
+                          return (
+                            <button
+                              key={pos}
+                              onClick={() => selectNavPosition(pos)}
+                              className={cn(
+                                "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all hover:bg-white/10",
+                                navPosition === pos ? "bg-white/15 text-white" : "text-white/60 hover:text-white"
+                              )}
+                            >
+                              <Icon className="h-4 w-4" />
+                              <span>{labels[pos]}</span>
+                            </button>
+                          );
+                        })}
+                        <div className="mt-2 border-t border-white/10 pt-2">
+                          <button
+                            onClick={() => setNavPinned(!navPinned)}
+                            className={cn(
+                              "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all hover:bg-white/10",
+                              navPinned ? "text-fuchsia-400" : "text-white/60"
+                            )}
+                          >
+                            {navPinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />}
+                            <span>{navPinned ? "Détacher" : "Fixer la barre"}</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>,
+                    document.body
+                  )}
+                </div>
+              </div>
             </div>
-
           </div>
         </div>
       </header>
-
-      {/* Floating menu suggestions overlay */}
-      <MobileNavFloater isOpen={floatingMenuOpen} onToggle={() => setFloatingMenuOpen(!floatingMenuOpen)} />
-
-      {/* Menu de placement de la barre : haut / gauche / droite */}
-      {positionMenuOpen &&
-        positionMenuStyle &&
-        createPortal(
-          <div
-            ref={positionMenuRef}
-            className="nav-position-menu"
-            role="menu"
-            aria-label="Position du menu"
-            style={{ top: positionMenuStyle.top, left: positionMenuStyle.left }}
-            data-testid="nav-position-menu"
-          >
-            {(["top", "bottom", "left", "right"] as NavPosition[]).map((position) => {
-              const Icon = position === "top" ? PanelTop : position === "bottom" ? PanelBottom : position === "left" ? PanelLeft : PanelRight;
-              const label =
-                position === "top" ? "Menu en haut" : position === "bottom" ? "Menu en bas" : position === "left" ? "Menu à gauche" : "Menu à droite";
-              const active = position === navPosition;
-              return (
-                <button
-                  key={position}
-                  type="button"
-                  role="menuitemradio"
-                  aria-checked={active}
-                  onClick={() => selectNavPosition(position)}
-                  className={cn("nav-position-menu-item", active && "nav-position-menu-item-active")}
-                  data-testid={`nav-position-option-${position}`}
-                >
-                  <Icon className="h-4 w-4 shrink-0" />
-                  <span>{label}</span>
-                  {active && <span className="nav-position-menu-dot" aria-hidden="true" />}
-                </button>
-              );
-            })}
-          </div>,
-          document.body,
-        )}
+      <MobileNavFloater isOpen={floatingMenuOpen} onToggle={() => setFloatingMenuOpen((open) => !open)} />
     </>
   );
 };

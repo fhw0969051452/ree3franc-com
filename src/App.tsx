@@ -30,7 +30,6 @@ import Login from "./pages/Login";
 import { ThemeBubble } from "./components/ThemeBubble";
 import { CartProvider } from "./context/CartContext";
 import { CartDrawer } from "./components/CartDrawer";
-import GoogleTranslate from "./components/GoogleTranslate";
 import { LocalizedHead } from "./components/LocalizedHead";
 import { AuthProvider } from "./contexts/AuthContext";
 import { GoogleOAuthProvider } from "@react-oauth/google";
@@ -40,6 +39,7 @@ import { LaunchFormatPicker, getLaunchFormat } from "./components/LaunchFormatPi
 import { AiHub } from "./pages/AiHub";
 import { LoginSidePanel } from "./components/LoginSidePanel";
 import AnnouncementManager from "./pages/AnnouncementManager";
+import { LocaleProvider } from "./contexts/LocaleContext";
 
 import { GlobalTranslateWidget } from "./components/GlobalTranslateWidget";
 import { FloatingDock, FloatingDockSlot } from "./components/FloatingDock";
@@ -56,6 +56,7 @@ import { SuggestionsBubble } from "./components/SuggestionsBubble";
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from "@/lib/seoI18n";
 import { usePushNotifications } from "./hooks/usePushNotifications";
 import { ForceReloadBubble } from "./components/ForceReloadBubble";
+import { Footer } from "./components/Footer";
 
 
 const queryClient = new QueryClient();
@@ -209,7 +210,7 @@ const AppShell = () => {
       )}
       {!isHubPreviewRoute && <LoginSidePanel />}
       {!isHubPreviewRoute && <CartDrawer />}
-      {!isHubPreviewRoute && <GoogleTranslate />}
+      {!isHubPreviewRoute && <Footer />}
           
           {!isHubPreviewRoute && <LaunchFormatPicker />}
         </CartProvider>
@@ -223,11 +224,13 @@ const App = () => (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <BrowserRouter>
-          <AuthProvider>
-            <PerformanceProvider>
-              <AppShell />
-            </PerformanceProvider>
-          </AuthProvider>
+          <LocaleProvider>
+            <AuthProvider>
+              <PerformanceProvider>
+                <AppShell />
+              </PerformanceProvider>
+            </AuthProvider>
+          </LocaleProvider>
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

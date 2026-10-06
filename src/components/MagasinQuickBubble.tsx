@@ -12,6 +12,8 @@ import {
   Move,
   ArrowRight,
 } from "lucide-react";
+import { useLocale } from "@/contexts/LocaleContext";
+import { localizedCategoryLabel } from "@/lib/uiI18n";
 
 export const OPEN_SHOP_EVENT = "lovanet:open-shop-panel";
 
@@ -20,6 +22,7 @@ export const OPEN_SHOP_EVENT = "lovanet:open-shop-panel";
  * accès rapide Magasin qui redirige vers la magasin.
  */
 export const MagasinQuickBubble = () => {
+  const { locale, t } = useLocale();
   const [open, setOpen] = useState(() => {
     try {
       return localStorage.getItem("lovanet.magasin.open") === "1";
@@ -76,7 +79,7 @@ export const MagasinQuickBubble = () => {
             >
               <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80">
                 <Move className="h-3.5 w-3.5 opacity-70" />
-                Magasin
+                 {t("shop")}
               </span>
               <div className="flex items-center gap-1.5">
                 <button
@@ -111,14 +114,14 @@ export const MagasinQuickBubble = () => {
               >
                 <span className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.15em] text-white">
                   <ShoppingBag className="h-5 w-5 text-primary" />
-                  Voir la magasin
+                   {t("shop")}
                 </span>
                 <ArrowRight className="h-4 w-4 text-white/70" />
               </Link>
 
               <div className="glass3d-group rounded-2xl p-2">
                 <p className="px-1 pb-2 text-[9px] font-black uppercase tracking-[0.18em] text-white/60">
-                  Catégories
+                   {t("categories")}
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   {SHOP_CATEGORIES.map((cat) => (
@@ -130,7 +133,7 @@ export const MagasinQuickBubble = () => {
                     >
                       <Sparkles className="h-4 w-4 text-white" />
                       <span className="line-clamp-1 text-[10px] font-bold uppercase tracking-wide text-white/90">
-                        {cat.label}
+                         {localizedCategoryLabel(cat.id, locale)}
                       </span>
                     </Link>
                   ))}

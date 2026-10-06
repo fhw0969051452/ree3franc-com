@@ -66,3 +66,6 @@
 
 - [x] Placer le menu en bas par défaut.
 - [x] Transformer la bannière vidéo basse en panneau flottant, déplaçable, réductible et fermable.
+- [x] Rendre toute la bannière basse flottante et déplaçable, en conservant sa vidéo en lecture continue.
+- [x] Localiser Sélection, Catégories, Produits, Panier et la bannière basse selon la langue choisie.
+- [x] Ajouter à la barre du menu un sélecteur de langue instantané sans rechargement.

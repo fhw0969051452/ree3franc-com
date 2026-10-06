@@ -22,6 +22,8 @@ import { wishlistApi, recentApi } from "@/components/shop/WidgetDock";
 
 import { useGamification } from "@/contexts/GamificationContext";
 import { getSiteOrigin } from "@/lib/siteOrigin";
+import { useLocale } from "@/contexts/LocaleContext";
+import { localizedCategoryLabel } from "@/lib/uiI18n";
 const DEFAULT_SHOP_ORIGIN = getSiteOrigin();
 const HIDDEN_SHOP_CATEGORIES = new Set<ShopCategory>(["poster", "apparel", "lovacoins"]);
 const SOURCE_LABEL: Record<ShopProduct["source"], string> = {
@@ -31,6 +33,7 @@ const SOURCE_LABEL: Record<ShopProduct["source"], string> = {
 };
 
 const Shop = () => {
+  const { locale, t } = useLocale();
   const { incrementEpic } = useGamification();
   const isAdmin = useIsAdmin();
   const { add, setOpen: openCart, count } = useCart();
@@ -222,7 +225,7 @@ const Shop = () => {
   }, [uniqueProducts]);
 
   const addToCart = (p: ShopProduct) => {
-    add({ id: p.id, name: p.name, price: p.price, category: categoryLabel(p.category) });
+    add({ id: p.id, name: p.name, price: p.price, category: localizedCategoryLabel(p.category, locale) });
     incrementEpic("shop_add_cart", 1);
     openCart(true);
   };
@@ -230,7 +233,7 @@ const Shop = () => {
   return (
     <PageShell>
       <Helmet>
-        <title>Magasin ree3franc</title>
+        <title>{t("shop")} ree3franc</title>
         <script type="application/ld+json">{JSON.stringify(shopStructuredData)}</script>
       </Helmet>
       <section className="container mx-auto px-3 sm:px-4 lg:px-8 pt-6 sm:pt-8 pb-5" data-testid="shop-train-station-hub-section">
@@ -245,7 +248,7 @@ const Shop = () => {
         <div className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-2xl">
           <img
             src="/magasin-drive-banner-bottom-3.png"
-            alt="Illustration du Magasin"
+            alt={`${t("shop")} ree3franc`}
             className="h-auto w-full object-contain"
           />
           <div className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_0_10px_rgba(255,255,255,0.14),inset_0_0_26px_rgba(34,211,238,0.22)]" />
@@ -265,7 +268,7 @@ const Shop = () => {
       <nav className="shop-rgb-zone sticky top-12 z-30 border-y border-border bg-transparent backdrop-blur-xl">
         <div className="container mx-auto px-3 sm:px-4 lg:px-8 flex items-center gap-1 overflow-x-auto no-scrollbar py-2 text-xs">
           <div className="ml-auto flex items-center gap-2 shrink-0">
-            <span className="shop-rgb-text hidden sm:inline font-semibold">{filtered.length.toLocaleString()} produits</span>
+             <span className="shop-rgb-text hidden sm:inline font-semibold">{filtered.length.toLocaleString(locale)} {t("products").toLowerCase()}</span>
             <span className="shop-rgb-text hidden md:inline">·</span>
             <span className="shop-rgb-text inline-flex items-center gap-1 font-semibold"><Heart className="w-3.5 h-3.5" /> {wl.length}</span>
           </div>
@@ -276,11 +279,11 @@ const Shop = () => {
       <section className="shop-rgb-zone container mx-auto px-3 sm:px-4 lg:px-8 pt-4 sm:pt-6">
         <div className="flex flex-wrap gap-2 sm:gap-3 items-center">
           <div className="relative flex-1 min-w-[180px] sm:min-w-[220px] max-w-lg">
-            <Input className="shop-rgb-search pl-4 h-10 sm:h-11 text-sm" placeholder="Trouver" value={query} onChange={(e) => setQuery(e.target.value)} />
+             <Input className="shop-rgb-search pl-4 h-10 sm:h-11 text-sm" placeholder={t("search")} value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
           <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="shop-rgb-button rounded-md border px-2 sm:px-3 h-10 sm:h-11 text-xs sm:text-sm">
-            <option value="asc">Prix ↑</option>
-            <option value="desc">Prix ↓</option>
+             <option value="asc">{t("priceAsc")}</option>
+             <option value="desc">{t("priceDesc")}</option>
           </select>
         </div>
       </section>
@@ -317,10 +320,10 @@ const Shop = () => {
               <DialogHeader>
                 <DialogTitle className="font-display text-2xl">{active.name}</DialogTitle>
                 <DialogDescription className="flex flex-wrap gap-2 items-center pt-1">
-                  <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/15 text-primary">{categoryLabel(active.category)}</span>
+                   <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/15 text-primary">{localizedCategoryLabel(active.category, locale)}</span>
                   <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-secondary text-foreground/80">{SOURCE_LABEL[active.source]}</span>
                   {active.type === "digital" && (
-                    <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/40">Numérique</span>
+                     <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/40">{t("digital")}</span>
                   )}
                 </DialogDescription>
               </DialogHeader>
@@ -344,7 +347,7 @@ const Shop = () => {
                   <div className="flex items-center gap-2 text-sm">
                     <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                     <span className="font-semibold">{active.rating ?? 4.7}</span>
-                    <span className="text-muted-foreground">· {(active.reviews ?? 24).toLocaleString()} avis · {(active.sold ?? 100).toLocaleString()} vendus</span>
+                     <span className="text-muted-foreground">· {(active.reviews ?? 24).toLocaleString(locale)} {t("reviews")} · {(active.sold ?? 100).toLocaleString(locale)} {t("sold")}</span>
                   </div>
                   <div className="mt-3 flex items-baseline gap-3">
                     <span className="font-display text-3xl font-extrabold gradient-text">{active.price} {active.currency === 'LC' ? 'LC' : '€'}</span>
@@ -359,9 +362,9 @@ const Shop = () => {
                   </div>
                   <Tabs defaultValue="desc" className="mt-4">
                     <TabsList className="w-full grid grid-cols-3">
-                      <TabsTrigger value="desc">Description</TabsTrigger>
-                      <TabsTrigger value="specs">Caractéristiques</TabsTrigger>
-                      <TabsTrigger value="ship">Livraison</TabsTrigger>
+                       <TabsTrigger value="desc">{t("description")}</TabsTrigger>
+                       <TabsTrigger value="specs">{t("specs")}</TabsTrigger>
+                       <TabsTrigger value="ship">{t("shipping")}</TabsTrigger>
                     </TabsList>
                     <TabsContent value="desc" className="mt-3">
                       <p className="text-sm text-muted-foreground leading-relaxed">{active.description}</p>
@@ -373,7 +376,7 @@ const Shop = () => {
                     </TabsContent>
                     <TabsContent value="specs" className="mt-3">
                       <dl className="text-sm grid grid-cols-[max-content,1fr] gap-x-4 gap-y-1">
-                        {Object.entries(active.specs ?? { Référence: active.id, Marque: "ree3franc", Catégorie: categoryLabel(active.category), Tag: active.tag }).map(([k, v]) => (
+                         {Object.entries(active.specs ?? { [t("reference")]: active.id, [t("brand")]: "ree3franc", [t("category")]: localizedCategoryLabel(active.category, locale), [t("tag")]: active.tag }).map(([k, v]) => (
                           <div key={k} className="contents">
                             <dt className="text-muted-foreground">{k}</dt>
                             <dd>{v}</dd>
@@ -382,23 +385,23 @@ const Shop = () => {
                       </dl>
                     </TabsContent>
                     <TabsContent value="ship" className="mt-3 text-sm text-muted-foreground space-y-2">
-                      <p><strong className="text-foreground">Expédition :</strong> {active.shippingDays ?? "3–7j"} · suivi inclus</p>
-                      <p><strong className="text-foreground">Retour :</strong> 14 jours satisfait ou remboursé</p>
-                      <p><strong className="text-foreground">Stock :</strong> {active.stock ?? 99} disponibles</p>
+                       <p><strong className="text-foreground">{t("dispatch")} :</strong> {active.shippingDays ?? "3–7j"}</p>
+                       <p><strong className="text-foreground">{t("returns")} :</strong> 14 jours</p>
+                       <p><strong className="text-foreground">{t("stock")} :</strong> {active.stock ?? 99} {t("available")}</p>
                     </TabsContent>
                   </Tabs>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Button className="rounded-full flex-1" onClick={() => { addToCart(active); setActive(null); }}>
-                      <ShoppingCart className="w-4 h-4 mr-2" /> Ajouter au panier
+                       <ShoppingCart className="w-4 h-4 mr-2" /> {t("addCart")}
                     </Button>
                     {active.affiliateUrl && (
                       <a href={active.affiliateUrl} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full border border-primary/60 text-primary px-4 py-2 text-sm hover:bg-primary/10">
-                        <ExternalLink className="w-4 h-4 mr-2" /> Voir chez le partenaire
+                         <ExternalLink className="w-4 h-4 mr-2" /> {t("partner")}
                       </a>
                     )}
                     {isAdmin && (
                       <Button variant="outline" className="rounded-full" onClick={() => { hide(active.id); setActive(null); }}>
-                        <EyeOff className="w-4 h-4 mr-2" /> Masquer
+                         <EyeOff className="w-4 h-4 mr-2" /> {t("hide")}
                       </Button>
                     )}
                   </div>

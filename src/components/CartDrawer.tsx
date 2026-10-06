@@ -4,10 +4,12 @@ import { useCart } from "@/context/CartContext";
 import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { useGamification } from "@/contexts/GamificationContext";
+import { useLocale } from "@/contexts/LocaleContext";
 
 export const CartDrawer = () => {
   const { items, open, setOpen, remove, setQty, clear, total, count } = useCart();
   const { incrementEpic } = useGamification();
+  const { t } = useLocale();
   
   const handleCheckout = () => {
     if (!items.length) return;
@@ -15,7 +17,7 @@ export const CartDrawer = () => {
     incrementEpic("epic_shop_vip", 1);
     incrementEpic("epic_shop_whale", Math.round(total));
     clear();
-    toast({ title: "Commande validée !", description: `Vos ${count} article(s) sont en cours de préparation.` });
+    toast({ title: t("orderDone"), description: t("orderPreparing") });
     setOpen(false);
   };
   
@@ -28,11 +30,11 @@ export const CartDrawer = () => {
         <SheetHeader className="space-y-0">
           <SheetTitle className="mnav-text flex items-center gap-2 font-display text-sm">
             <ShoppingBag className="w-4 h-4 text-primary" />
-            Panier · {count} article{count > 1 ? "s" : ""}
+            {t("cart")} · {count} {t(count > 1 ? "items" : "item")}
           </SheetTitle>
         </SheetHeader>
         <div className="flex-1 overflow-y-auto py-2 space-y-2">
-          {items.length === 0 && <p className="mnav-text text-xs opacity-70 py-6 text-center">Votre panier est vide.</p>}
+          {items.length === 0 && <p className="mnav-text text-xs opacity-70 py-6 text-center">{t("emptyCart")}</p>}
           {items.map((i) => (
             <div key={i.id} className="mnav-section flex items-start gap-2 rounded-lg border border-white/10 p-2">
               <div className="flex-1 min-w-0">
@@ -52,13 +54,13 @@ export const CartDrawer = () => {
         </div>
         <div className="border-t border-white/15 pt-2 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="mnav-text text-xs opacity-80">Total</span>
+            <span className="mnav-text text-xs opacity-80">{t("total")}</span>
             <span className="font-display text-lg font-extrabold gradient-text">{total.toFixed(2)} €</span>
           </div>
           <div className="flex gap-2">
-            <Button size="sm" variant="outline" className="flex-1 bg-transparent" onClick={clear} disabled={!items.length}>Vider</Button>
+            <Button size="sm" variant="outline" className="flex-1 bg-transparent" onClick={clear} disabled={!items.length}>{t("clear")}</Button>
             <Button size="sm" className="flex-1" disabled={!items.length} onClick={handleCheckout}>
-              Commander
+              {t("checkout")}
             </Button>
           </div>
         </div>

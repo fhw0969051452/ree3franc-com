@@ -2,3 +2,5 @@
 
 - Store uploaded brand artwork through Lovable Assets and import its pointer in the interface, so large media stays outside the repository.
 - Version browser and installed-app icon URLs whenever brand imagery changes, so cached devices receive the new identity.
+- Keep the shared Footer mounted outside routed pages so its floating banner video continues playing across navigation.
+- Use LocaleContext and static UI dictionaries for instant interface localization without paid translation services or reloads.
