@@ -1,9 +1,16 @@
 import { useEffect } from "react";
 import { PageShell } from "@/components/PageShell";
+import { Carousel3DSection } from "@/components/Carousel3DSection";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import shopLeftVideo from "@/assets/shop-left-video.mp4.asset.json";
 import shopCenterVideo from "@/assets/shop-center-video.mp4.asset.json";
 import magasinBordDroitHaut from "@/assets/magasin-bord-droit-haut.mp4.asset.json";
+
+const MONDE_VIDEOS = [
+  { id: "monde-video-1", title: "Monde 01", video: shopLeftVideo.url },
+  { id: "monde-video-2", title: "Monde 02", video: shopCenterVideo.url },
+  { id: "monde-video-3", title: "Monde 03", video: magasinBordDroitHaut.url },
+];
 
 /**
  * /monde — Page Monde.
@@ -44,36 +51,12 @@ const Discover = () => {
   return (
     <PageShell>
       <main className="min-h-[60vh]" data-testid="monde-page">
-        <section className="relative mx-auto w-full max-w-[1600px] px-4 pt-8 lg:px-8" data-testid="monde-video-trio">
-          <div className="grid min-h-[280px] grid-cols-2 items-start gap-6 sm:min-h-[380px] sm:grid-cols-3 sm:gap-10 lg:min-h-[470px] lg:gap-16">
-            <video
-              src={shopLeftVideo.url}
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="h-auto max-h-[70vh] w-full max-w-xs justify-self-start rounded-2xl border border-border bg-transparent object-contain shadow-2xl"
-              aria-label="Vidéo Monde gauche"
-            />
-            <video
-              src={shopCenterVideo.url}
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="h-auto max-h-[70vh] w-full max-w-xs justify-self-center rounded-2xl border border-border bg-transparent object-contain shadow-2xl"
-              aria-label="Vidéo Monde centre"
-            />
-            <video
-              src={magasinBordDroitHaut.url}
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="hidden h-auto max-h-[70vh] w-full max-w-xs justify-self-end rounded-2xl border border-border bg-transparent object-contain shadow-2xl sm:block"
-              aria-label="Vidéo Monde droite"
-            />
-          </div>
+        <section className="relative mx-auto w-full max-w-[1600px] px-4 pt-8 lg:px-8" data-testid="monde-video-carousel">
+          <Carousel3DSection
+            items={MONDE_VIDEOS}
+            className="h-[440px] sm:h-[560px]"
+            hint="Faites glisser pour tourner"
+          />
         </section>
       </main>
     </PageShell>

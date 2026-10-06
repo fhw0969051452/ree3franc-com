@@ -5,3 +5,4 @@
 - Keep the shared Footer mounted outside routed pages so its floating banner video continues playing across navigation.
 - Use LocaleContext and static UI dictionaries for instant interface localization without paid translation services or reloads.
 - Scope custom background images and slideshow selections by locale so changing one language never changes another language's visual rotation.
+- Render image and video media through the shared 3D carousel so rotating reels behave consistently across catalog pages.
