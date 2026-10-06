@@ -16,8 +16,6 @@ import { useCart } from "@/context/CartContext";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
 import { videos as VIDEO_LIST } from "@/data/videos";
-import magasinBordGauche from "@/assets/magasin-bord-gauche.mp4.asset.json";
-import magasinBordDroit from "@/assets/magasin-bord-droit.mp4.asset.json";
 import { wishlistApi, recentApi } from "@/components/shop/WidgetDock";
 
 import { useGamification } from "@/contexts/GamificationContext";
