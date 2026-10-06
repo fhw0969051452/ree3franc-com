@@ -8192,7 +8192,9 @@ const FerryBackground = memo(() => {
 
   useEffect(() => {
     if (!sceneVisible || sceneAnimationsEnabled) return undefined;
-    const auto = window.setTimeout(() => setSceneAnimationsEnabled(true), 1500);
+    let userDisabled = false;
+    try { userDisabled = window.localStorage.getItem(FERRY_ANIMATION_PREFERENCE_KEY) === 'disabled'; } catch { /* noop */ }
+    const auto = userDisabled ? 0 : window.setTimeout(() => setSceneAnimationsEnabled(true), 1500);
     const resume = () => setSceneAnimationsEnabled(true);
     window.addEventListener('pointerdown', resume, { once: true, passive: true });
     window.addEventListener('keydown', resume, { once: true });
