@@ -58,7 +58,7 @@ function localizedPath(route: string, locale: string) {
 
 function breadcrumbFor(route: string, canonical: string) {
   const labels: Record<string, string> = {
-    "/": "Central Central 20158",
+    "/": "Central 20158",
     "/moments": "Moments Anime",
     "/monde": "Monde Central 20158",
     "/magasin": "Magasin",
@@ -71,6 +71,7 @@ function breadcrumbFor(route: string, canonical: string) {
     "/profil": "Espace client",
     "/login": "Connexion",
     "/nous-ecrire": "Nous écrire",
+    "/thematiques": "Thématiques",
     "/legals": "Mentions légales",
   };
   return {
@@ -108,7 +109,7 @@ export function LocalizedHead() {
   const canonicalPath = localizedPath(route, locale);
   const canonical = `${PRIMARY_SITE}${canonicalPath}${deepSeoQuery}`;
   const alternateCanonicals = ALTERNATE_SITES.map((site) => `${site}${canonicalPath}${deepSeoQuery}`);
-  const serviceRoutes = ["/", "/monde", "/magasin", "/cinema", "/actus", "/podium", "/nous-ecrire", "/legals"] as const;
+  const serviceRoutes = ["/", "/monde", "/magasin", "/cinema", "/actus", "/podium", "/thematiques", "/nous-ecrire", "/legals"] as const;
   const serviceLinks = serviceRoutes.map((serviceRoute) => {
     const serviceMeta = metaFor(locale, serviceRoute);
     return {

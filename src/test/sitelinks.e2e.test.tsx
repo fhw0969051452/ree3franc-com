@@ -57,7 +57,7 @@ describe("E2E — footer navigation", () => {
     render(<AppUnderTest path="/" />);
     const restore = screen.queryByTestId("footer-video-restore");
     if (restore) fireEvent.click(restore);
-    expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-banner-background.mp4");
+    expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-banner-background.webm");
   });
 
   it("moves the Footer video only from its handle, not when the video is touched", () => {

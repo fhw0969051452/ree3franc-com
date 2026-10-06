@@ -22,6 +22,7 @@ const ROUTES: Array<{ path: string; changefreq: string; priority: string }> = [
   { path: "/actus", changefreq: "daily", priority: "0.8" },
   { path: "/studio-ia", changefreq: "weekly", priority: "0.7" },
   { path: "/podium", changefreq: "weekly", priority: "0.5" },
+  { path: "/thematiques", changefreq: "weekly", priority: "0.8" },
   { path: "/nous-ecrire", changefreq: "monthly", priority: "0.5" },
   { path: "/legals", changefreq: "yearly", priority: "0.3" },
 ];

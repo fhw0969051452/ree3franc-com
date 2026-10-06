@@ -57,6 +57,7 @@ import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from "@/lib/seoI18n";
 import { usePushNotifications } from "./hooks/usePushNotifications";
 import { ForceReloadBubble } from "./components/ForceReloadBubble";
 import { Footer } from "./components/Footer";
+import IndustryTopics from "./pages/IndustryTopics";
 
 
 const queryClient = new QueryClient();
@@ -77,6 +78,7 @@ const APP_ROUTES: Array<{ path: string; element: JSX.Element }> = [
   { path: "/actus/:slug", element: <Actualites /> },
   { path: "/studio-ia", element: <AiHub /> },
   { path: "/monde", element: <Discover /> },
+  { path: "/thematiques", element: <IndustryTopics /> },
   { path: "/hub/train-station", element: <HubTrainStationStandalone /> },
   { path: "/hub/ferry", element: <HubFerryStandalone /> },
   { path: "/login", element: <Login /> },

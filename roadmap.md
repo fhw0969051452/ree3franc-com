@@ -72,3 +72,6 @@
 - [x] Remplacer les anciennes marques visibles Lovanet et ree3franc par Central 20158 dans les pages, titres et données SEO.
 - [x] Conserver ree3franc.com comme adresse canonique jusqu’à la connexion de Central20158.com, puis préparer la compatibilité multi-domaines.
 - [x] Vérifier qu’aucun ancien nom de marque n’apparaît encore dans les résultats de recherche générés.
+- [x] Localiser les textes visibles de Central, Sélection et ses filtres dans les 18 langues, pas seulement leur SEO.
+- [x] Créer une page éditoriale dédiée aux thèmes majeurs anime, manga, cinéma, gaming et pop culture.
+- [x] Relier cette page au menu et aux métadonnées indexables sans bourrage de mots-clés.

@@ -127,10 +127,10 @@ const enforceCurrentBuild = async () => {
 };
 
 // Ensure old service workers and caches are unregistered to avoid stale preview assets.
-const ree3franc_RELOAD_FLAG = "lovanet_sw_unregistered";
-const ree3franc_RELOAD_VERSION = "19"; // force la purge et le renouvellement de la PWA
+const LOVANET_RELOAD_FLAG = "lovanet_sw_unregistered";
+const LOVANET_RELOAD_VERSION = "19"; // force la purge et le renouvellement de la PWA
 
-const forceree3francReload = () => {
+const forceLovableReload = () => {
   if (typeof window === "undefined") return;
 
   const doReload = () => {
@@ -143,8 +143,8 @@ const forceree3francReload = () => {
 
   const clearStorages = () => {
     try {
-      localStorage.removeItem(ree3franc_RELOAD_FLAG);
-      sessionStorage.removeItem(ree3franc_RELOAD_FLAG);
+      localStorage.removeItem(LOVANET_RELOAD_FLAG);
+      sessionStorage.removeItem(LOVANET_RELOAD_FLAG);
     } catch {
       // ignore
     }
@@ -172,7 +172,7 @@ const forceree3francReload = () => {
 };
 
 if (typeof window !== "undefined") {
-  (window as any).forceree3francReload = forceree3francReload;
+  (window as any).forceLovableReload = forceLovableReload;
   applyLaunchFormatBodyClass();
 
   window.addEventListener("lovanet:launch-format", () => {
@@ -200,8 +200,8 @@ if (typeof window !== "undefined") {
   if ("serviceWorker" in navigator && swIsPreview) {
     try {
       const alreadyCleaned =
-        localStorage.getItem(ree3franc_RELOAD_FLAG) === ree3franc_RELOAD_VERSION ||
-        sessionStorage.getItem(ree3franc_RELOAD_FLAG) === ree3franc_RELOAD_VERSION;
+        localStorage.getItem(LOVANET_RELOAD_FLAG) === LOVANET_RELOAD_VERSION ||
+        sessionStorage.getItem(LOVANET_RELOAD_FLAG) === LOVANET_RELOAD_VERSION;
 
       if (!alreadyCleaned) {
         navigator.serviceWorker
@@ -210,8 +210,8 @@ if (typeof window !== "undefined") {
           .then(() => caches.keys())
           .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
           .then(() => {
-            localStorage.setItem(ree3franc_RELOAD_FLAG, ree3franc_RELOAD_VERSION);
-            sessionStorage.setItem(ree3franc_RELOAD_FLAG, ree3franc_RELOAD_VERSION);
+            localStorage.setItem(LOVANET_RELOAD_FLAG, LOVANET_RELOAD_VERSION);
+            sessionStorage.setItem(LOVANET_RELOAD_FLAG, LOVANET_RELOAD_VERSION);
           })
           .catch(() => {
             // ignore errors

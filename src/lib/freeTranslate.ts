@@ -11,7 +11,7 @@
  */
 import { API_BASE, API_HEADERS } from "@/lib/apiBase";
 
-const CACHE_PREFIX = "Central 20158.tr.";
+const CACHE_PREFIX = "ree3franc.tr.";
 
 export function detectSourceLang(text: string): string {
   const value = text.trim();
