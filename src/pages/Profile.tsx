@@ -12,6 +12,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { User, LogOut, Mail, Trash2, KeyRound } from "lucide-react";
 import { toast } from "sonner";
+import { useLocale } from "@/contexts/LocaleContext";
 
 type ProfileRow = {
   id: string;
@@ -51,6 +52,7 @@ function euros(cents: number, currency = "EUR") {
 }
 
 export default function Profile() {
+  const { locale, t } = useLocale();
   const { user, logout, loading, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const cart = useCart();
@@ -185,7 +187,7 @@ export default function Profile() {
 
         <Tabs defaultValue="panier" className="w-full">
           <TabsList className="grid w-full grid-cols-4 rounded-xl border border-white/10 bg-white/5 p-1">
-            <TabsTrigger value="panier">Panier</TabsTrigger>
+            <TabsTrigger value="panier">{t("cart")}</TabsTrigger>
             <TabsTrigger value="commandes">Commandes</TabsTrigger>
             <TabsTrigger value="suivi">Suivi</TabsTrigger>
             <TabsTrigger value="infos">Mes infos</TabsTrigger>
@@ -195,7 +197,7 @@ export default function Profile() {
             <Card className="border-white/10 bg-white/5 backdrop-blur-sm">
               <CardContent className="space-y-4 p-6">
                 {cart.items.length === 0 ? (
-                  <p className="text-sm opacity-70">Ton panier est vide.</p>
+                  <p className="text-sm opacity-70">{t("emptyCart")}</p>
                 ) : (
                   <>
                     {cart.items.map((item) => (
@@ -217,11 +219,11 @@ export default function Profile() {
                       </div>
                     ))}
                     <div className="flex items-center justify-between pt-2">
-                      <span className="text-sm opacity-70">Total</span>
+                       <span className="text-sm opacity-70">{t("total")}</span>
                       <span className="text-lg font-black shop-rgb-text">{euros(Math.round(cart.total * 100))}</span>
                     </div>
                     <Button className="shop-rgb-button shop-rgb-text w-full" disabled={placing} onClick={placeOrder}>
-                      {placing ? "Enregistrement..." : "Valider ma commande"}
+                       {placing ? t("loading") : t("checkout")}
                     </Button>
                   </>
                 )}

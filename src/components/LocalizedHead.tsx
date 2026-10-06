@@ -11,6 +11,7 @@ import {
 } from "@/lib/seoI18n";
 import { EXTRA_OG_LOCALE } from "@/lib/seoI18nExtra";
 import { getSiteOrigin } from "@/lib/siteOrigin";
+import { useLocale } from "@/contexts/LocaleContext";
 
 const PRIMARY_SITE = getSiteOrigin();
 const ALTERNATE_SITES: string[] = [];
@@ -84,11 +85,12 @@ function breadcrumbFor(route: string, canonical: string) {
 }
 
 export function LocalizedHead() {
+  const { locale: selectedLocale } = useLocale();
   const location = useLocation();
   const pathLocale = localeFromPathname(location.pathname);
   // Localized URLs are authoritative. Unprefixed URLs always remain French,
   // regardless of the visitor's browser language.
-  const locale = pathLocale ?? detectLocale(location.search, undefined);
+  const locale = pathLocale ?? selectedLocale ?? detectLocale(location.search, undefined);
   const route = normalizeRoute(location.pathname);
   const seoParams = new URLSearchParams(location.search);
   const isShopPage = location.pathname.includes("/magasin");

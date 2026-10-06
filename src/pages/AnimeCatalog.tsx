@@ -6,6 +6,7 @@ import { useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import NeonFooterBar from "@/components/NeonFooterBar";
+import { useLocale } from "@/contexts/LocaleContext";
 import MangaNeonBar from "@/components/MangaNeonBar";
 import BlisterFrame from "@/components/BlisterFrame";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
@@ -203,6 +204,7 @@ import { OrbitControls } from "@react-three/drei";
 
 import { ErrorBoundary } from "react-error-boundary";
 export default function AnimeCatalog() {
+  const { locale, t } = useLocale();
   const [searchParams, setSearchParams] = useSearchParams();
   const [items, setItems] = useState<Media[]>([]);
   const [gridItems, setGridItems] = useState<Media[]>([]);
@@ -1795,21 +1797,21 @@ export default function AnimeCatalog() {
                   {filteredSorted.length}
                 </h2>
               </div>
-              {gridLoading && <span className="text-xs text-white/52" data-testid="catalog-grid-loading-label">Indexation en cours…</span>}
+              {gridLoading && <span className="text-xs text-white/52" data-testid="catalog-grid-loading-label">{t("loading")}</span>}
             </div>
 
             <Card className="theme-panel-surface overflow-hidden rounded-[1.9rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="catalog-filter-panel">
               <CardContent className="grid gap-4 p-4 sm:p-5 lg:grid-cols-[1.2fr_repeat(4,minmax(0,1fr))] lg:items-center">
                 <div className="relative">
-                  <Input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Trouver" className="theme-search-input h-12 rounded-2xl pl-4 text-white placeholder:text-white/40" aria-label="Trouver dans le catalogue" data-testid="catalog-search-input" />
+                  <Input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("search")} className="theme-search-input h-12 rounded-2xl pl-4 text-white placeholder:text-white/40" aria-label={t("search")} data-testid="catalog-search-input" />
                 </div>
 
                 <Select value={filterGenre} onValueChange={setFilterGenre}>
                   <SelectTrigger className="theme-search-input h-12 rounded-2xl text-white" data-testid="catalog-genre-select">
-                    <SelectValue placeholder="Genre" />
+                    <SelectValue placeholder={t("genre")} />
                   </SelectTrigger>
                   <SelectContent className="theme-panel-surface border-[var(--theme-border-soft)] bg-[rgba(10,14,24,0.95)] text-white">
-                    <SelectItem value="all">Tous les genres</SelectItem>
+                    <SelectItem value="all">{t("allGenres")}</SelectItem>
                     {allGenres.map((genre) => (
                       <SelectItem key={genre} value={genre}>{genre}</SelectItem>
                     ))}
@@ -1818,24 +1820,24 @@ export default function AnimeCatalog() {
 
                 <Select value={filterStatus} onValueChange={setFilterStatus}>
                   <SelectTrigger className="theme-search-input h-12 rounded-2xl text-white" data-testid="catalog-status-select">
-                    <SelectValue placeholder="Statut" />
+                    <SelectValue placeholder={t("status")} />
                   </SelectTrigger>
                   <SelectContent className="theme-panel-surface border-[var(--theme-border-soft)] bg-[rgba(10,14,24,0.95)] text-white">
-                    <SelectItem value="all">Tous les statuts</SelectItem>
-                    <SelectItem value="releasing">En cours</SelectItem>
-                    <SelectItem value="finished">Terminé</SelectItem>
-                    <SelectItem value="upcoming">Prochainement</SelectItem>
-                    <SelectItem value="hiatus">En pause</SelectItem>
-                    <SelectItem value="cancelled">Annulé</SelectItem>
+                    <SelectItem value="all">{t("allStatuses")}</SelectItem>
+                    <SelectItem value="releasing">{t("releasing")}</SelectItem>
+                    <SelectItem value="finished">{t("finished")}</SelectItem>
+                    <SelectItem value="upcoming">{t("upcoming")}</SelectItem>
+                    <SelectItem value="hiatus">{t("paused")}</SelectItem>
+                    <SelectItem value="cancelled">{t("cancelled")}</SelectItem>
                   </SelectContent>
                 </Select>
 
                 <Select value={minScore} onValueChange={setMinScore}>
                   <SelectTrigger className="theme-search-input h-12 rounded-2xl text-white" data-testid="catalog-score-select">
-                    <SelectValue placeholder="Score" />
+                    <SelectValue placeholder={t("score")} />
                   </SelectTrigger>
                   <SelectContent className="theme-panel-surface border-[var(--theme-border-soft)] bg-[rgba(10,14,24,0.95)] text-white">
-                    <SelectItem value="0">Tous les scores</SelectItem>
+                    <SelectItem value="0">{t("allScores")}</SelectItem>
                     <SelectItem value="60">≥ 60</SelectItem>
                     <SelectItem value="70">≥ 70</SelectItem>
                     <SelectItem value="80">≥ 80</SelectItem>
@@ -1847,10 +1849,10 @@ export default function AnimeCatalog() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Select value={minYear} onValueChange={setMinYear}>
                     <SelectTrigger className="theme-search-input h-12 rounded-2xl text-white" data-testid="catalog-year-select">
-                      <SelectValue placeholder="Année" />
+                      <SelectValue placeholder={t("year")} />
                     </SelectTrigger>
                     <SelectContent className="theme-panel-surface border-[var(--theme-border-soft)] bg-[rgba(10,14,24,0.95)] text-white">
-                      <SelectItem value="0">Chaque année</SelectItem>
+                      <SelectItem value="0">{t("everyYear")}</SelectItem>
                       <SelectItem value="2026">≥ 2026</SelectItem>
                       <SelectItem value="2025">≥ 2025</SelectItem>
                       <SelectItem value="2024">≥ 2024</SelectItem>
@@ -1863,12 +1865,12 @@ export default function AnimeCatalog() {
 
                   <Select value={sortBy} onValueChange={(value) => setSortBy(value as typeof sortBy)}>
                     <SelectTrigger className="theme-search-input h-12 rounded-2xl text-white" data-testid="catalog-sort-select">
-                      <SelectValue placeholder="Tri" />
+                      <SelectValue placeholder={t("sort")} />
                     </SelectTrigger>
                     <SelectContent className="theme-panel-surface border-[var(--theme-border-soft)] bg-[rgba(10,14,24,0.95)] text-white">
-                      <SelectItem value="default">Tendances</SelectItem>
-                      <SelectItem value="newest">Plus récents</SelectItem>
-                      <SelectItem value="score">Meilleurs scores</SelectItem>
+                      <SelectItem value="default">{t("trending")}</SelectItem>
+                      <SelectItem value="newest">{t("newest")}</SelectItem>
+                      <SelectItem value="score">{t("bestScores")}</SelectItem>
                       <SelectItem value="alpha">A → Z</SelectItem>
                     </SelectContent>
                   </Select>
@@ -1879,14 +1881,14 @@ export default function AnimeCatalog() {
             {(filterGenre !== "all" || filterStatus !== "all" || minScore !== "0" || minYear !== "0" || sortBy !== "default" || search) && (
               <div className="flex justify-end">
                 <Button type="button" variant="glass" className="rounded-full text-white" onClick={() => { setFilterGenre("all"); setFilterStatus("all"); setMinScore("0"); setMinYear("0"); setSortBy("default"); setSearch(""); }} data-testid="catalog-reset-filters-button">
-                  Réinitialiser les filtres
+                  {t("resetFilters")}
                 </Button>
               </div>
             )}
 
             {recommendations.length > 0 && !search && filterGenre === "all" && (
               <div className="mb-8" data-testid="catalog-recommendations-section">
-                <h3 className="mb-4 font-display text-2xl font-bold tracking-wider text-white">Recommandé Pour Vous</h3>
+                <h3 className="mb-4 font-display text-2xl font-bold tracking-wider text-white">{t("recommended")}</h3>
                 <div className="flex overflow-x-auto gap-4 pb-4 snap-x snap-mandatory hide-scrollbar">
                   {recommendations.map((m) => {
                     const title = mediaTitle(m);
@@ -1958,12 +1960,12 @@ export default function AnimeCatalog() {
             {!pagedItems.length && (
               <Card className="theme-panel-surface rounded-[1.9rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="catalog-grid-empty-state">
                 <CardContent className="space-y-4 p-8 text-center">
-                  <p className="text-[11px] uppercase tracking-[0.3em] text-white/50">Aucun résultat</p>
-                  <h3 className="font-display text-3xl font-black">Aucun animé ne correspond à ces filtres.</h3>
-                  <p className="text-sm leading-7 text-white/68">Réinitialisez les filtres ou modifiez votre recherche pour réafficher le catalogue complet.</p>
+                  <p className="text-[11px] uppercase tracking-[0.3em] text-white/50">{t("noResults")}</p>
+                  <h3 className="font-display text-3xl font-black">{t("noAnime")}</h3>
+                  <p className="text-sm leading-7 text-white/68">{t("changeSearch")}</p>
                   <div className="flex justify-center">
                     <Button variant="glass" className="rounded-full text-white" onClick={() => { setFilterGenre("all"); setFilterStatus("all"); setMinScore("0"); setMinYear("0"); setSortBy("default"); setSearch(""); }} data-testid="catalog-grid-empty-reset-button">
-                      Réinitialiser
+                      {t("resetFilters")}
                     </Button>
                   </div>
                 </CardContent>
@@ -1972,9 +1974,9 @@ export default function AnimeCatalog() {
 
             <div ref={sentinelRef} className="flex h-16 items-center justify-center text-xs text-white/52" data-testid="catalog-grid-sentinel">
               {renderCount < filteredSorted.length
-                ? "Chargement…"
+                ? t("loading")
                 : filteredSorted.length > 0
-                  ? "Fin du catalogue"
+                  ? t("catalogEnd")
                   : null}
             </div>
           </div>
