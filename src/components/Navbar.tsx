@@ -180,7 +180,53 @@ export const Navbar = () => {
     };
     const target = navPosition === "top" || navPosition === "bottom" ? links : shell;
     target.addEventListener("wheel", onWheel, { passive: false });
-    return () => target.removeEventListener("wheel", onWheel);
+    // Glisser à la souris (le toucher défile nativement) ; un vrai glissé n'ouvre pas le lien.
+    const horizontal = navPosition === "top" || navPosition === "bottom";
+    let down = false;
+    let moved = false;
+    let startPos = 0;
+    let startScroll = 0;
+    const onDown = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      down = true;
+      moved = false;
+      startPos = horizontal ? event.clientX : event.clientY;
+      startScroll = horizontal ? target.scrollLeft : target.scrollTop;
+    };
+    const onMove = (event: PointerEvent) => {
+      if (!down) return;
+      const diff = (horizontal ? event.clientX : event.clientY) - startPos;
+      if (Math.abs(diff) > 5) moved = true;
+      if (!moved) return;
+      if (horizontal) target.scrollLeft = startScroll - diff;
+      else target.scrollTop = startScroll - diff;
+      target.style.cursor = "grabbing";
+    };
+    const onUp = () => {
+      down = false;
+      target.style.cursor = "";
+    };
+    const onClick = (event: MouseEvent) => {
+      if (moved) {
+        event.preventDefault();
+        event.stopPropagation();
+        moved = false;
+      }
+    };
+    const onDragStart = (event: DragEvent) => event.preventDefault();
+    target.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    target.addEventListener("click", onClick, true);
+    target.addEventListener("dragstart", onDragStart);
+    return () => {
+      target.removeEventListener("wheel", onWheel);
+      target.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      target.removeEventListener("click", onClick, true);
+      target.removeEventListener("dragstart", onDragStart);
+    };
   }, [navPosition]);
 
   useEffect(() => {
