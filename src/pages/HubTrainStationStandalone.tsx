@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import FerryBackground from "@/components/FerryBackground";
 import { HubExperienceOverlay } from "@/components/HubExperienceOverlay";
 import { Button } from "@/components/ui/button";
+import { ErrorBoundary } from "react-error-boundary";
 
 type HubMode = "free" | "ferry";
 
@@ -72,7 +73,16 @@ export default function HubTrainStationStandalone() {
       data-hub-unified="true"
     >
       <HubModeSwitch mode={mode} onChange={setMode} />
-      <FerryBackground />
+      <ErrorBoundary
+        fallbackRender={() => (
+          <div className="fixed inset-0 flex items-center justify-center bg-background text-foreground" role="alert">
+            <Button onClick={() => window.location.reload()}>Relancer le Hub</Button>
+          </div>
+        )}
+        onError={() => window.setTimeout(() => window.location.reload(), 1200)}
+      >
+        <FerryBackground />
+      </ErrorBoundary>
       <HubExperienceOverlay />
     </main>
   );
