@@ -49,6 +49,7 @@ import { useFrenchTranslation } from "@/hooks/useFrenchTranslation";
 import { useAuth } from "@/contexts/AuthContext";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import { startFloatingVideoResize } from "@/lib/floatingVideoFrame";
+import { catalogText } from "@/lib/catalogI18n";
 
 
 type Media = {
@@ -205,6 +206,7 @@ import { OrbitControls } from "@react-three/drei";
 import { ErrorBoundary } from "react-error-boundary";
 export default function AnimeCatalog() {
   const { locale, t } = useLocale();
+  const ct = (key: Parameters<typeof catalogText>[1]) => catalogText(locale, key);
   const [searchParams, setSearchParams] = useSearchParams();
   const [items, setItems] = useState<Media[]>([]);
   const [gridItems, setGridItems] = useState<Media[]>([]);
@@ -1374,10 +1376,10 @@ export default function AnimeCatalog() {
           <div className="mx-auto max-w-[1120px] space-y-6">
             {activePlayer && (
               <div className="flex flex-wrap items-center gap-2" data-testid="catalog-external-language-controls">
-                <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-10 w-10 rounded-full" onClick={togglePlayback} aria-label={isPlaying ? "Mettre en pause" : "Lire"} title={isPlaying ? "Mettre en pause" : "Lire"} data-testid="catalog-external-play-button">
+                <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-10 w-10 rounded-full" onClick={togglePlayback} aria-label={isPlaying ? t("pause") : t("play")} title={isPlaying ? t("pause") : t("play")} data-testid="catalog-external-play-button">
                   {isPlaying ? <Pause className="h-5 w-5" /> : <PlayCircle className="h-5 w-5" />}
                 </Button>
-                <Button type="button" size="icon" variant="glass" className="sound-orb-btn rgb-color-exclusion h-10 w-10 rounded-full" onClick={toggleMute} aria-label={isMuted ? "Activer le son" : "Couper le son"} title={isMuted ? "Activer le son" : "Couper le son"} data-testid="catalog-external-mute-button">
+                <Button type="button" size="icon" variant="glass" className="sound-orb-btn rgb-color-exclusion h-10 w-10 rounded-full" onClick={toggleMute} aria-label={isMuted ? t("soundOn") : t("soundOff")} title={isMuted ? t("soundOn") : t("soundOff")} data-testid="catalog-external-mute-button">
                   {isMuted ? <VolumeX className="h-5 w-5" /> : <AudioLines className="h-5 w-5" />}
                 </Button>
                 <p className="chrome-rgb-text min-w-0 flex-1 truncate px-2 font-display text-sm font-bold sm:text-base" data-testid="catalog-external-player-title">{mediaTitle(activePlayer)}</p>
@@ -1400,18 +1402,18 @@ export default function AnimeCatalog() {
                   className={`chrome-rgb-pill h-10 rounded-full px-3 text-xs ${forceFrSubs ? "is-active" : ""}`}
                   onClick={() => setForceFrSubs((value) => !value)}
                   aria-pressed={forceFrSubs}
-                  title="Forcer les sous-titres français si disponibles"
+                   title={ct("subtitles")}
                   data-testid="catalog-subtitle-toggle"
                 >
                   ST FR
                 </Button>
-                <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-10 w-10 rounded-full" onClick={openMiniPlayer} aria-label="Ouvrir l’image dans l’image" title="Image dans l’image">
+                 <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-10 w-10 rounded-full" onClick={openMiniPlayer} aria-label={ct("openPip")} title={ct("openPip")}>
                   <PictureInPicture2 className="h-5 w-5" />
                 </Button>
-                <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-10 w-10 rounded-full" onClick={toggleCatalogFullscreen} aria-label="Plein écran" title="Plein écran">
+                 <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-10 w-10 rounded-full" onClick={toggleCatalogFullscreen} aria-label={ct("fullscreen")} title={ct("fullscreen")}>
                   <Maximize className="h-5 w-5" />
                 </Button>
-                <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-10 w-10 rounded-full" onClick={toggleFloatingPlayer} aria-label={floatingPlayer ? "Replacer le lecteur" : "Détacher et déplacer le lecteur"} title={floatingPlayer ? "Replacer le lecteur" : "Détacher et déplacer le lecteur"} data-testid="catalog-floating-toggle-button">
+                 <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-10 w-10 rounded-full" onClick={toggleFloatingPlayer} aria-label={floatingPlayer ? ct("dock") : ct("detach")} title={floatingPlayer ? ct("dock") : ct("detach")} data-testid="catalog-floating-toggle-button">
                   <Move className="h-5 w-5" />
                 </Button>
               </div>
@@ -1434,7 +1436,7 @@ export default function AnimeCatalog() {
                   >
                     <Move className="h-4 w-4 shrink-0" /> <span className="truncate">{mediaTitle(activePlayer)}</span>
                   </button>
-                  <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-8 w-8 rounded-full" onClick={togglePlayback} aria-label={isPlaying ? "Mettre en pause" : "Lire"}>
+                   <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-8 w-8 rounded-full" onClick={togglePlayback} aria-label={isPlaying ? t("pause") : t("play")}>
                     {isPlaying ? <Pause className="h-4 w-4" /> : <PlayCircle className="h-4 w-4" />}
                   </Button>
                   <Button
@@ -1443,14 +1445,14 @@ export default function AnimeCatalog() {
                     variant="glass"
                     className="sound-orb-btn rgb-color-exclusion h-8 w-8 rounded-full"
                     onClick={toggleMute}
-                    aria-label={isMuted ? "Activer le son" : "Couper le son"}
-                    title={isMuted ? "Activer le son" : "Couper le son"}
+                     aria-label={isMuted ? t("soundOn") : t("soundOff")}
+                     title={isMuted ? t("soundOn") : t("soundOff")}
                     data-testid="catalog-floating-mute-button"
                   >
                     {isMuted ? <VolumeX className="h-4 w-4" /> : <AudioLines className="h-4 w-4" />}
                   </Button>
                   <Button type="button" size="icon" variant="glass" className="h-8 w-8 rounded-full text-white" onClick={() => setFloatingPlayer(null)} data-testid="catalog-floating-player-close">
-                    <X className="h-4 w-4" /><span className="sr-only">Fermer le lecteur</span>
+                     <X className="h-4 w-4" /><span className="sr-only">{ct("closePlayer")}</span>
                   </Button>
                 </div>
               )}
@@ -1522,7 +1524,7 @@ export default function AnimeCatalog() {
                               className="absolute inset-0 z-[1] bg-transparent"
                               style={{ background: "transparent", border: "none", boxShadow: "none" }}
                               data-no-glass
-                              aria-label="Activer le son du lecteur vidéo"
+                               aria-label={t("soundOn")}
                               data-testid="catalog-player-activate-sound-overlay"
                             />
                           )}
@@ -1533,16 +1535,16 @@ export default function AnimeCatalog() {
                           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,10,24,0.04),rgba(5,10,24,0.84))]" />
                           <div className="relative z-10 space-y-3 p-5 sm:p-6 lg:p-8">
                             <Badge className="rounded-full border border-white/10 bg-[rgba(8,12,24,0.48)] px-3 py-1 text-[11px] uppercase tracking-[0.22em] text-white/82" data-testid="catalog-player-fallback-badge">
-                              {playerMode === "hidden" ? "Vidéo indisponible" : "Prévisualisation catalogue"}
+                               {playerMode === "hidden" ? ct("videoUnavailable") : ct("catalogPreview")}
                             </Badge>
                             <h2 className="max-w-2xl font-display text-2xl font-black text-white sm:text-3xl" data-testid="catalog-player-fallback-title">
                               {showTranslatedCards ? translatedMediaTitle(activePlayer) : mediaTitle(activePlayer)}
                             </h2>
                             <div className="flex flex-wrap items-center gap-2" data-testid="catalog-player-fallback-translation-controls">
-                              <span className="text-[11px] uppercase tracking-[0.2em] text-white/58">Traduction</span>
+                               <span className="text-[11px] uppercase tracking-[0.2em] text-white/58">{t("translation")}</span>
                               <Select value={translationLang} onValueChange={setTranslationLang}>
                                 <SelectTrigger className="h-9 w-[210px] rounded-xl border-white/20 bg-black/50 text-white">
-                                  <SelectValue placeholder="Choisir une langue" />
+                                   <SelectValue placeholder={t("chooseLanguage")} />
                                 </SelectTrigger>
                                 <SelectContent className="max-h-72 bg-black/95 text-white">
                                   {TRANSLATION_LANGUAGE_OPTIONS.map((option) => (
@@ -1573,8 +1575,8 @@ export default function AnimeCatalog() {
                           variant="glass"
                           className="chrome-rgb-pill absolute bottom-2 right-2 z-30 h-10 w-10 touch-none cursor-nwse-resize rounded-full"
                           onPointerDown={startFloatingResize}
-                          aria-label="Redimensionner le lecteur"
-                          title="Glisser pour redimensionner"
+                           aria-label={ct("resize")}
+                           title={ct("resize")}
                           data-testid="catalog-floating-player-resize"
                         >
                           <Maximize className="h-4 w-4" />
@@ -1599,7 +1601,7 @@ export default function AnimeCatalog() {
                             </Badge>
                           )}
                           <Badge variant="outline" className="rounded-full border-[var(--theme-border-soft)] bg-[rgba(255,255,255,0.03)] px-3 py-1 text-white/82" data-testid="catalog-player-queue-badge">
-                            <Clapperboard className="mr-1 h-3.5 w-3.5" /> File {Math.max(playerQueue.length, favoriteItems.length)}
+                             <Clapperboard className="mr-1 h-3.5 w-3.5" /> {ct("queue")} {Math.max(playerQueue.length, favoriteItems.length)}
                           </Badge>
                         </div>
 
@@ -1608,10 +1610,10 @@ export default function AnimeCatalog() {
                             {showTranslatedCards ? translatedMediaTitle(activePlayer) : mediaTitle(activePlayer)}
                           </h2>
                           <div className="flex flex-wrap items-center gap-2" data-testid="catalog-player-translation-controls">
-                            <span className="text-[11px] uppercase tracking-[0.2em] text-white/58">Traduction</span>
+                             <span className="text-[11px] uppercase tracking-[0.2em] text-white/58">{t("translation")}</span>
                             <Select value={translationLang} onValueChange={setTranslationLang}>
                               <SelectTrigger className="h-9 w-[210px] rounded-xl border-white/20 bg-black/50 text-white">
-                                <SelectValue placeholder="Choisir une langue" />
+                                 <SelectValue placeholder={t("chooseLanguage")} />
                               </SelectTrigger>
                               <SelectContent className="max-h-72 bg-black/95 text-white">
                                 {TRANSLATION_LANGUAGE_OPTIONS.map((option) => (
@@ -1646,32 +1648,30 @@ export default function AnimeCatalog() {
                     <div className="rounded-[1.75rem] border border-white/10 bg-[rgba(255,255,255,0.03)] text-white shadow-[0_20px_40px_rgba(6,12,24,0.28)] glass3d-panel glass3d-surface" data-testid="catalog-player-controls-card">
                       <CardContent className="space-y-5 p-5 sm:p-6">
                         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                          <Button type="button" variant="glass" className="min-h-[48px] rounded-2xl text-white" onClick={handlePrevious} disabled={!playerQueue.length} data-testid="catalog-player-prev-button" aria-label="Précédent">
+                         <Button type="button" variant="glass" className="min-h-[48px] rounded-2xl text-white" onClick={handlePrevious} disabled={!playerQueue.length} data-testid="catalog-player-prev-button" aria-label={t("previous")}>
                             <SkipBack className="h-4 w-4" />
                           </Button>
                           <Button type="button" className="btn-neon-rainbow min-h-[48px] rounded-2xl text-white" onClick={togglePlayback} disabled={!activePlayer || !hasTrailer(activePlayer) || playerMode === "hidden"} data-testid="catalog-player-play-toggle-button">
                             {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                            {isPlaying ? "Pause" : "Lecture"}
+                             {isPlaying ? t("pause") : t("play")}
                           </Button>
                           <Button type="button" variant="glass" className="min-h-[48px] rounded-2xl text-white" onClick={handleNext} disabled={!playerQueue.length} data-testid="catalog-player-next-button">
-                            <SkipForward className="h-4 w-4" /> Suivant
+                             <SkipForward className="h-4 w-4" /> {t("next")}
                           </Button>
                           <Button type="button" variant="glass" className="sound-orb-btn min-h-[48px] rounded-2xl text-white" onClick={toggleMute} disabled={!activePlayer || !hasTrailer(activePlayer) || playerMode === "hidden"} data-testid="catalog-player-mute-button">
                             {isMuted ? <VolumeX className="h-4 w-4" /> : <AudioLines className="h-4 w-4" />}
-                            {isMuted ? "Activer" : "Couper"}
+                             {isMuted ? t("soundOn") : t("soundOff")}
                           </Button>
                           
                           <Button type="button" variant="glass" className="min-h-[48px] rounded-2xl text-white" onClick={openMiniPlayer} disabled={!activePlayer} data-testid="catalog-player-pip-button">
-                            <PictureInPicture2 className="h-4 w-4" /> {pipOpen ? "Fermer PiP" : "Ouvrir PiP"}
+                             <PictureInPicture2 className="h-4 w-4" /> {pipOpen ? ct("closePip") : ct("openPip")}
                           </Button>
                           <Button type="button" variant="outline" className="min-h-[48px] rounded-2xl text-white" onClick={() => setDetailMedia(activePlayer)} data-testid="catalog-player-details-button">
-                            <Info className="h-4 w-4" /> Détails
+                             <Info className="h-4 w-4" /> {t("details")}
                           </Button>
                         </div>
                         <div className="rounded-[1.3rem] border border-white/10 bg-[rgba(7,12,24,0.48)] p-4 text-sm text-white/72" data-testid="catalog-player-status-note">
-                          {playerQueue.length
-                            ? `Playlist actuelle : ${playerQueue.length} vidéo${playerQueue.length > 1 ? "s" : ""} favorites prêtes pour la lecture complète en continu.`
-                            : "Ajoutez un titre en favori avec la bulle flottante des cartes pour créer votre file de lecture géante."}
+                           {playerQueue.length ? `${ct("playlistReady")} · ${playerQueue.length}` : ct("emptyQueue")}
                         </div>
                       </CardContent>
                     </div>
@@ -1729,10 +1729,10 @@ export default function AnimeCatalog() {
                   </div>
                   <div className="flex flex-wrap gap-3">
                     <Button className="btn-neon-rainbow rounded-full text-white" onClick={addSuggestedSelectionToFavorites} data-testid="catalog-video-selection-add-button">
-                      <Check className="h-4 w-4" /> Ajouter la sélection aux favoris
+                       <Check className="h-4 w-4" /> {ct("addSelection")}
                     </Button>
                     <Button variant="glass" className="rounded-full text-white" onClick={playSuggestedSelectionNow} data-testid="catalog-video-selection-play-button">
-                      <Play className="h-4 w-4" /> Lire maintenant
+                       <Play className="h-4 w-4" /> {ct("playNow")}
                     </Button>
                   </div>
                 </CardContent>
@@ -1743,11 +1743,11 @@ export default function AnimeCatalog() {
               <div className="rounded-[1.75rem] border border-white/10 bg-[rgba(255,255,255,0.03)] p-4 text-white shadow-[0_20px_40px_rgba(6,12,24,0.28)] sm:p-5" data-testid="catalog-favorites-strip">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.3em] text-white/50">File personnelle</p>
-                    <h2 className="mt-2 font-display text-2xl font-black">Favoris prêts pour le grand lecteur</h2>
+                     <p className="text-[11px] uppercase tracking-[0.3em] text-white/50">{ct("personalQueue")}</p>
+                     <h2 className="mt-2 font-display text-2xl font-black">{ct("favoritesReady")}</h2>
                   </div>
                   <Badge variant="outline" className="rounded-full border-[var(--theme-border-soft)] bg-[rgba(255,255,255,0.03)] px-4 py-2 text-white/78" data-testid="catalog-favorites-badge">
-                    {favoriteItems.length} élément{favoriteItems.length > 1 ? "s" : ""}
+                     {favoriteItems.length} {favoriteItems.length > 1 ? ct("elements") : ct("element")}
                   </Badge>
                 </div>
                 <div className="flex gap-3 overflow-x-auto pb-2" data-testid="catalog-favorites-scroll-row">
@@ -2002,11 +2002,11 @@ export default function AnimeCatalog() {
                   {availableCatalogLangs.length > 0 && (
                     <div className="mb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-xl border-2 border-amber-500/80 bg-amber-500/20 p-3 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
                       <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-400 flex items-center gap-2">
-                        <Sparkles className="w-4 h-4" /> Choisir la version du trailer :
+                         <Sparkles className="w-4 h-4" /> {ct("chooseTrailer")} :
                       </span>
                       <Select value={activeTrailerLang} onValueChange={(val) => { releaseDeepLink(); setActiveTrailerLang(val); setIsPlaying(true); }}>
                         <SelectTrigger className="w-full sm:w-[220px] h-10 bg-black/80 border-amber-500/50 text-white font-bold text-sm">
-                          <SelectValue placeholder="Changer la version..." />
+                           <SelectValue placeholder={ct("changeVersion")} />
                         </SelectTrigger>
                         <SelectContent className="bg-black/95 border-amber-500/50 text-white">
                           {availableCatalogLangs.map((lang) => (
@@ -2046,10 +2046,10 @@ export default function AnimeCatalog() {
                       
                       {availableCatalogLangs.length > 0 && (
                         <div className="flex items-center gap-3" data-testid="catalog-detail-language-selector-container">
-                          <span className="text-xs text-white/50 font-bold uppercase tracking-wider">Version du Trailer :</span>
+                           <span className="text-xs text-white/50 font-bold uppercase tracking-wider">{ct("trailerVersion")} :</span>
                           <Select value={activeTrailerLang} onValueChange={setActiveTrailerLang}>
                             <SelectTrigger className="w-[140px] h-8 bg-white/5 border-white/10 text-xs" data-testid="catalog-detail-language-selector">
-                              <SelectValue placeholder="Choisir..." />
+                               <SelectValue placeholder={ct("chooseTrailer")} />
                             </SelectTrigger>
                             <SelectContent data-testid="catalog-detail-language-options">
                               {availableCatalogLangs.map((lang) => (
@@ -2074,24 +2074,24 @@ export default function AnimeCatalog() {
                   <div className="space-y-5">
 
                     <div className="grid gap-3 sm:grid-cols-4">
-                      <Card className="theme-subpanel border-none bg-transparent text-white"><CardContent className="p-4"><p className="text-[11px] uppercase tracking-[0.24em] text-white/50">Score</p><p className="mt-2 font-display text-3xl font-black">{detailMedia.averageScore ?? "—"}</p></CardContent></Card>
-                      <Card className="theme-subpanel border-none bg-transparent text-white"><CardContent className="p-4"><p className="text-[11px] uppercase tracking-[0.24em] text-white/50">Année</p><p className="mt-2 font-display text-3xl font-black">{detailMedia.seasonYear ?? "—"}</p></CardContent></Card>
-                      <Card className="theme-subpanel border-none bg-transparent text-white"><CardContent className="p-4"><p className="text-[11px] uppercase tracking-[0.24em] text-white/50">Épisodes</p><p className="mt-2 font-display text-3xl font-black">{detailMedia.episodes ?? "—"}</p></CardContent></Card>
-                      <Card className="theme-subpanel border-none bg-transparent text-white"><CardContent className="p-4"><p className="text-[11px] uppercase tracking-[0.24em] text-white/50">Ma Note</p><div className="mt-4"><StarRating initialRating={ratings[detailMedia.id] || 0} onRate={(r) => rateAnime(detailMedia.id, r)} /></div></CardContent></Card>
+                       <Card className="theme-subpanel border-none bg-transparent text-white"><CardContent className="p-4"><p className="text-[11px] uppercase tracking-[0.24em] text-white/50">{t("score")}</p><p className="mt-2 font-display text-3xl font-black">{detailMedia.averageScore ?? "—"}</p></CardContent></Card>
+                       <Card className="theme-subpanel border-none bg-transparent text-white"><CardContent className="p-4"><p className="text-[11px] uppercase tracking-[0.24em] text-white/50">{t("year")}</p><p className="mt-2 font-display text-3xl font-black">{detailMedia.seasonYear ?? "—"}</p></CardContent></Card>
+                       <Card className="theme-subpanel border-none bg-transparent text-white"><CardContent className="p-4"><p className="text-[11px] uppercase tracking-[0.24em] text-white/50">{ct("episodes")}</p><p className="mt-2 font-display text-3xl font-black">{detailMedia.episodes ?? "—"}</p></CardContent></Card>
+                       <Card className="theme-subpanel border-none bg-transparent text-white"><CardContent className="p-4"><p className="text-[11px] uppercase tracking-[0.24em] text-white/50">{ct("myRating")}</p><div className="mt-4"><StarRating initialRating={ratings[detailMedia.id] || 0} onRate={(r) => rateAnime(detailMedia.id, r)} /></div></CardContent></Card>
                     </div>
 
 
                     <Card className="theme-subpanel border-none bg-transparent text-white" data-testid="catalog-detail-copy-card">
                       <CardContent className="space-y-4 p-5">
-                        <p className="text-[11px] uppercase tracking-[0.28em] text-white/50">Synopsis</p>
+                         <p className="text-[11px] uppercase tracking-[0.28em] text-white/50">{ct("synopsis")}</p>
                         <p className="text-sm leading-8 text-white/76">{showTranslatedCards ? translatedMediaDescription(detailMedia) : mediaDescription(detailMedia)}</p>
                         <div className="flex flex-wrap gap-2">
                           <Button type="button" className="btn-neon-rainbow rounded-full text-white" onClick={() => { activatePlayer(detailMedia, { forceFavorite: true, unlockSound: true }); setDetailMedia(null); }} data-testid="catalog-detail-launch-button">
-                            <Play className="h-4 w-4" /> Lancer sur l’écran géant
+                             <Play className="h-4 w-4" /> {ct("launchLarge")}
                           </Button>
                           <Button type="button" variant="glass" className="rounded-full text-white" onClick={() => toggleFavorite(detailMedia)} data-testid="catalog-detail-favorite-button">
                             <Heart className={`h-4 w-4 ${favoriteIds.includes(detailMedia.id) ? "fill-current" : ""}`} />
-                            {favoriteIds.includes(detailMedia.id) ? "Retirer des favoris" : "Ajouter aux favoris"}
+                             {favoriteIds.includes(detailMedia.id) ? t("removeFavorites") : t("addFavorites")}
                           </Button>
                         </div>
                       </CardContent>
