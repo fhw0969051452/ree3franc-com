@@ -1,9 +1,10 @@
 import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
-import { Bot, Compass, Film, GripVertical, Home, Mail, Maximize2, Minimize2, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
+import { BookOpen, Bot, Compass, Film, GripVertical, Home, Mail, Maximize2, Minimize2, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
 import { useLocale } from "@/contexts/LocaleContext";
 import type { UiKey } from "@/lib/uiI18n";
+import { pageCopy } from "@/lib/pageCopy";
 
 const FOOTER_BACKGROUND_IMAGE = "/footer-banner-background.jpg";
 const FOOTER_BACKGROUND_VIDEO = "/footer-banner-background.mp4";
@@ -37,7 +38,11 @@ const clampFooterVideoPosition = (position: FooterVideoPosition, widthPx = FOOTE
 
 export const Footer = () => {
   const { t } = useLocale();
-  const destinations = ALL_DESTINATIONS.map(d => ({ ...d, label: t(d.key) }));
+  const { locale } = useLocale();
+  const destinations = [
+    ...ALL_DESTINATIONS.map(d => ({ ...d, label: t(d.key) })),
+    { to: "/thematiques", key: "industry", icon: BookOpen, label: pageCopy(locale).industryLabel },
+  ];
 
   const [isVideoCompact, setIsVideoCompact] = useState(() => {
     try {

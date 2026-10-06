@@ -9,6 +9,8 @@ import { createImageFallbackHandler, siteFallbackImage } from "@/lib/mediaFallba
 import { hydrateYouTubeAvailability } from "@/lib/youtubeAvailability";
 import { useTrailerPlaybackLock } from "@/lib/trailerPlaybackLock";
 import { Badge } from "@/components/ui/badge";
+import { useLocale } from "@/contexts/LocaleContext";
+import { uiText } from "@/lib/uiI18n";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { usePortalAudio } from "@/hooks/usePortalAudio";
@@ -118,6 +120,11 @@ const resolveCatalogImage = (item, index) => {
 };
 
 export default function HomeTrailerShowcase() {
+  const { locale } = useLocale();
+  const localizedPortalDestinations = useMemo(() => rotatingPortalDestinations.map((item, index) => ({
+    ...item,
+    label: uiText(locale, ["moments", "world", "news", "shop", "cinema", "selection", "upcoming", "podium", "contact"][index]),
+  })), [locale]);
   const [rotationIndex, setRotationIndex] = useState(0);
   
   const trailerLocked = useTrailerPlaybackLock();
@@ -126,10 +133,10 @@ export default function HomeTrailerShowcase() {
 
   useEffect(() => {
     const id = window.setInterval(() => {
-      setRotationIndex((value) => (value + 1) % rotatingPortalDestinations.length);
+      setRotationIndex((value) => (value + 1) % localizedPortalDestinations.length);
     }, portalRotationIntervalMs);
     return () => window.clearInterval(id);
-  }, []);
+  }, [localizedPortalDestinations.length]);
 
   useEffect(() => {
     let cancelled = false;
