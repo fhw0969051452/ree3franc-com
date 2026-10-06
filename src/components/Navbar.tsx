@@ -35,6 +35,7 @@ import { UserProfileWidget } from "@/components/UserProfileWidget";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { MobileNavFloater } from "@/components/MobileNavFloater";
 import { NavSuggestionsBar } from "@/components/NavSuggestionsBar";
+import siteLogoAsset from "@/assets/ree3franc-logo-anime.webp.asset.json";
 
 const navTestIds: Record<string, string> = {
   "/": "navbar-home-link",
@@ -66,6 +67,8 @@ const HOVER_MEDIA_QUERY = "(hover: hover) and (pointer: fine)";
 const prefersHover = () =>
   typeof window !== "undefined" && window.matchMedia?.(HOVER_MEDIA_QUERY)?.matches === true;
 const NAV_POSITION_KEY = "lovanet.nav.position";
+const NAV_POSITION_DEFAULT_VERSION_KEY = "ree3franc.nav.position-default-version";
+const NAV_POSITION_DEFAULT_VERSION = "bottom-v1";
 
 type NavPosition = "top" | "bottom" | "left" | "right";
 const NAV_PINNED_KEY = "ree3franc.nav.pinned";
@@ -73,9 +76,14 @@ const NAV_PINNED_KEY = "ree3franc.nav.pinned";
 const navPositions: NavPosition[] = ["top", "right", "bottom", "left"];
 
 const getStoredNavPosition = (): NavPosition => {
-  if (typeof window === "undefined") return "right";
+  if (typeof window === "undefined") return "bottom";
+  if (localStorage.getItem(NAV_POSITION_DEFAULT_VERSION_KEY) !== NAV_POSITION_DEFAULT_VERSION) {
+    localStorage.setItem(NAV_POSITION_KEY, "bottom");
+    localStorage.setItem(NAV_POSITION_DEFAULT_VERSION_KEY, NAV_POSITION_DEFAULT_VERSION);
+    return "bottom";
+  }
   const stored = localStorage.getItem(NAV_POSITION_KEY);
-  return stored === "left" || stored === "right" || stored === "top" || stored === "bottom" ? stored : "right";
+  return stored === "left" || stored === "right" || stored === "top" || stored === "bottom" ? stored : "bottom";
 };
 
 const getNextNavPosition = (position: NavPosition) => {
@@ -301,12 +309,10 @@ export const Navbar = () => {
       aria-label="ree3franc — Accueil"
       data-testid="header-home-logo-link"
     >
-      <span
-        className="nav-logo-pin relative inline-flex h-11 w-11 items-center justify-center rounded-full p-[3px] sm:h-12 sm:w-12"
-      >
+      <span className="nav-logo-pin relative inline-flex h-11 w-20 items-center justify-center overflow-hidden rounded-full p-[3px] sm:h-12 sm:w-[5.5rem]">
         <img
-          src="/ree3franc-icon-192.png?v=23"
-          alt="ree3franc"
+          src={siteLogoAsset.url}
+          alt="Logo ree3franc"
           className="relative z-10 h-full w-full rounded-full object-cover object-center"
         />
         <span className="nav-logo-pin-gloss" aria-hidden="true" />
