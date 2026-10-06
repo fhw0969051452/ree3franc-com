@@ -10,7 +10,7 @@ const FOOTER_BACKGROUND_VIDEO = footerBannerVideoAsset.url;
 
 // Unique destinations — no duplicates between nav and content
 const allDestinations = [
-  { to: "/", label: "Accueil", icon: Home },
+  { to: "/", label: "Central", icon: Home },
   { to: "/moments", label: "Moments Anime", icon: Film },
   { to: "/cinema", label: "Cinéma", icon: Play },
   { to: "/prochainement", label: "Prochainement", icon: Play },

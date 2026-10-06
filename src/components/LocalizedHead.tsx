@@ -47,7 +47,7 @@ function localizedPath(route: string, locale: string) {
 
 function breadcrumbFor(route: string, canonical: string) {
   const labels: Record<string, string> = {
-    "/": "Accueil ree3franc",
+    "/": "Central ree3franc",
     "/moments": "Moments Anime",
     "/monde": "Monde ree3franc",
     "/magasin": "Magasin",

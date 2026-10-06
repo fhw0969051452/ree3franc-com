@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 // and asserts the router lands on the exact internal URL.
 
 const InternalSitelinks: Array<[RegExp, string]> = [
-  [/^Accueil$/i, "/"],
+  [/^Central$/i, "/"],
   [/^Moments Anime$/i, "/moments"],
   [/^Monde$/i, "/monde"],
   [/^Cinéma$/i, "/cinema"],

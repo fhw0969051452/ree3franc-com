@@ -8,7 +8,7 @@ export const SUGGESTIONS_STATE_EVENT = "lovanet:suggestions-state";
 type Suggestion = { to: string; label: string; emoji: string };
 
 const BASE: Suggestion[] = [
-  { to: "/", label: "Accueil", emoji: "🏠" },
+  { to: "/", label: "Central", emoji: "🏠" },
   { to: "/selection", label: "Sélection", emoji: "📺" },
   { to: "/cinema", label: "Cinéma", emoji: "🎬" },
   { to: "/moments", label: "Moments Anime", emoji: "✨" },

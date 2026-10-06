@@ -35,7 +35,7 @@ const contextualSuggestions: Record<string, QuickSuggestion[]> = {
   "/magasin": [
     { to: "/selection", label: "Inspirations", emoji: "🎨", type: "context" },
     { to: "/actus", label: "Nouveautés", emoji: "🆕", type: "trending" },
-    { to: "/", label: "Accueil", emoji: "🏠", type: "quick-link" },
+    { to: "/", label: "Central", emoji: "🏠", type: "quick-link" },
   ],
   "/actus": [
     { to: "/selection", label: "Sélection", emoji: "📺", type: "recommended" },
