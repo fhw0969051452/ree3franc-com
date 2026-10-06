@@ -10,8 +10,6 @@ import TopVideoBanner from "@/components/TopVideoBanner";
 import PosterCoverflow from "@/components/PosterCoverflow";
 import { translateFree } from "@/lib/freeTranslate";
 import { PageShell } from "@/components/PageShell";
-import countdownVideo from "@/assets/9cb5026160_1.mp4.asset.json";
-import bottomVideo from "@/assets/prochainement-bottom.mp4.asset.json";
 
 type Media = {
   id: number;
@@ -273,20 +271,6 @@ export default function AnimeCountdown() {
       </div>
 
 
-      <section className="relative px-4 md:px-10 pt-6">
-        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_28px_90px_-42px_rgba(34,211,238,0.5)] aspect-video">
-          <video
-            src={countdownVideo.url}
-            className="absolute inset-0 h-full w-full object-cover"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            aria-label="Bannière vidéo Animés prochainement"
-          />
-        </div>
-      </section>
 
       <header className="relative px-4 md:px-10 pt-10 pb-6 nav-bar-shell nav-theme-shell glass3d-panel">
         <div className="text-center">
@@ -296,7 +280,8 @@ export default function AnimeCountdown() {
             animate={{ scale: [1, 1.02, 1] }}
             transition={{ duration: 4, repeat: Infinity }}
           >
-            Animés prochainement
+            Nouveautés
+
           </motion.h1>
         </div>
 
@@ -373,21 +358,6 @@ export default function AnimeCountdown() {
         document.body,
       )}
 
-      <section className="relative px-4 pb-6 pt-10">
-        <div className="relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-white/10 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.6)] aspect-video">
-          <video
-            src={bottomVideo.url}
-            className="h-full w-full object-cover"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            aria-label="Vidéo Animés prochainement"
-          />
-          <div className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_0_10px_rgba(255,255,255,0.14),inset_0_0_26px_rgba(34,211,238,0.22)]" />
-        </div>
-      </section>
 
       <NeonFooterBar />
     </PageShell>
