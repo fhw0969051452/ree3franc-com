@@ -1,10 +1,12 @@
+import type React from "react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES, localeFromPathname, type Locale } from "@/lib/seoI18n";
 import { uiText, type UiKey } from "@/lib/uiI18n";
 
 const STORAGE_KEY = "lovanet.globalLang";
 type LocaleContextValue = { locale: Locale; setLocale: (locale: Locale) => void; t: (key: UiKey) => string };
-const LocaleContext = createContext<LocaleContextValue | null>(null);
+const globalStore = globalThis as unknown as { __central20158LocaleContext?: React.Context<LocaleContextValue | null> };
+const LocaleContext = globalStore.__central20158LocaleContext ?? (globalStore.__central20158LocaleContext = createContext<LocaleContextValue | null>(null));
 
 function initialLocale(): Locale {
   if (typeof window === "undefined") return DEFAULT_LOCALE;
@@ -28,8 +30,16 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }
 
-export function useLocale() {
+export function useLocale(): LocaleContextValue {
   const value = useContext(LocaleContext);
-  if (!value) throw new Error("useLocale must be used inside LocaleProvider");
-  return value;
+  if (value) return value;
+  const locale = initialLocale();
+  return {
+    locale,
+    setLocale: (next: Locale) => {
+      localStorage.setItem(STORAGE_KEY, next);
+      window.dispatchEvent(new CustomEvent("lovanet.languageChanged", { detail: next }));
+    },
+    t: (key: UiKey) => uiText(locale, key),
+  };
 }
