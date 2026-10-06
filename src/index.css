@@ -6670,6 +6670,47 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   backdrop-filter: blur(16px) saturate(1.35);
   -webkit-backdrop-filter: blur(16px) saturate(1.35);
 }
+
+/* Accessibilité visuelle : les couleurs RGB restent fixes, aucun texte ne clignote ni ne défile. */
+:where(
+  .shop-rgb-text,
+  .shop-rgb-button,
+  .neon-rgb-text,
+  .neon-rgb-text-soft,
+  .neon-rgb-text-mini,
+  .neon-rainbow-text,
+  .chrome-rgb-text,
+  .chrome-rgb-pill,
+  .cinema-chrome-pill,
+  .cinema-chrome-control > button,
+  .help-bubble-label,
+  .help-bubble-hint,
+  [class*="rgb-text"],
+  [class*="rainbow-text"]
+) {
+  animation: none !important;
+  background-position: 35% 50% !important;
+  will-change: auto !important;
+}
+
+.site-rgb-controls :where(
+  .site-rgb-control,
+  button[class*="bg-"],
+  [role="button"][class*="bg-"],
+  a[class*="rounded-full"][class*="bg-"],
+  span[class*="rounded-full"][class*="bg-"]
+):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]),
+.site-rgb-controls :where(
+  .site-rgb-control,
+  button[class*="bg-"],
+  [role="button"][class*="bg-"],
+  a[class*="rounded-full"][class*="bg-"],
+  span[class*="rounded-full"][class*="bg-"]
+):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) :where(span, strong, em) {
+  animation: none !important;
+  background-position: 35% 50% !important;
+  will-change: auto !important;
+}
 .floating-dock-move {
   border: 1px solid hsl(var(--foreground) / 0.24);
   background: hsl(var(--card) / 0.46);
