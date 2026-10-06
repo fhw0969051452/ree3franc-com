@@ -23,6 +23,8 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
+import { Carousel3DSection } from "@/components/Carousel3DSection";
+import PosterCoverflow from "@/components/PosterCoverflow";
 import { NewsTranslationProvider, NewsLanguageBar, useNewsTranslation } from "@/components/news/NewsTranslation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -73,6 +75,9 @@ function ActusVideoBanner({ src, testId, size = "top" }: { src: string; testId: 
   );
 }
 const PAGE_SIZE = 24;
+const NEWS_CAROUSEL_MODE_KEY = "central20158.actus.carousel-mode.v1";
+
+type NewsCarouselMode = "world" | "selection" | "news";
 
 const ACTUALITES_BANNER_VIDEO = "https://drive.google.com/uc?export=download&id=1Rf2nvttvwP8pLXhgT5pU8vFkPwkwy92N";
 
@@ -438,6 +443,82 @@ function AutoArticleViewer({ items }: { items: NewsItem[] }) {
   );
 }
 
+function NewsCarouselSwitcher({
+  items,
+  mode,
+  onModeChange,
+  onSelect,
+}: {
+  items: NewsItem[];
+  mode: NewsCarouselMode;
+  onModeChange: (mode: NewsCarouselMode) => void;
+  onSelect: (item: NewsItem) => void;
+}) {
+  if (!items.length) return null;
+
+  const carouselItems = items.slice(0, 18).map((item) => ({
+    ...item,
+    id: item.id || item.slug,
+    image: displayImage(item.image),
+  }));
+
+  const modes: Array<{ id: NewsCarouselMode; label: string; icon: typeof Globe; color: string }> = [
+    { id: "world", label: "Monde", icon: Globe, color: "var(--theme-neon-a)" },
+    { id: "selection", label: "Sélection", icon: Sparkles, color: "var(--theme-neon-b)" },
+    { id: "news", label: "Actus", icon: Newspaper, color: "var(--theme-link)" },
+  ];
+
+  return (
+    <section className="space-y-4" data-testid="actualites-carousel-switcher">
+      <div
+        className="mx-auto flex w-fit max-w-full gap-2 overflow-x-auto rounded-2xl border border-[var(--theme-border-soft)] bg-[rgba(5,10,18,0.78)] p-2 backdrop-blur-xl"
+        role="group"
+        aria-label="Présentation des articles"
+        data-testid="actualites-carousel-mode-selector"
+      >
+        {modes.map(({ id, label, icon: Icon, color }) => (
+          <Button
+            key={id}
+            type="button"
+            variant="glass"
+            aria-pressed={mode === id}
+            onClick={() => onModeChange(id)}
+            className={`min-w-[112px] rounded-xl border px-4 text-sm ${
+              mode === id
+                ? "border-[var(--theme-border-strong)] bg-[rgba(255,255,255,0.12)] shadow-[var(--theme-glow-2)]"
+                : "border-transparent bg-transparent"
+            }`}
+            style={{ color }}
+            data-testid={`actualites-carousel-mode-${id}`}
+          >
+            <Icon className="h-4 w-4" />
+            {label}
+          </Button>
+        ))}
+      </div>
+
+      {mode === "world" && (
+        <Carousel3DSection
+          items={carouselItems.slice(0, 12)}
+          onSelect={onSelect}
+          className="h-[440px] sm:h-[560px]"
+          hint="Faites glisser pour tourner"
+        />
+      )}
+
+      {mode === "selection" && (
+        <PosterCoverflow
+          items={carouselItems}
+          onSelect={onSelect}
+          className="h-[440px] sm:h-[500px]"
+        />
+      )}
+
+      {mode === "news" && <AutoArticleViewer items={items} />}
+    </section>
+  );
+}
+
 function collectionJsonLd(items: NewsItem[]) {
   return {
     "@context": "https://schema.org",
@@ -731,11 +812,21 @@ function Actualites() {
   const [category, setCategory] = useState("all");
   const [source, setSource] = useState("all");
   const [sort, setSort] = useState("trending");
+  const [carouselMode, setCarouselMode] = useState<NewsCarouselMode>(() => {
+    if (typeof window === "undefined") return "world";
+    const saved = window.localStorage.getItem(NEWS_CAROUSEL_MODE_KEY);
+    return saved === "selection" || saved === "news" || saved === "world" ? saved : "world";
+  });
   const isAdmin = useIsAdmin();
   const [page, setPage] = useState(1);
   const [loadingMore, setLoadingMore] = useState(false);
   const observerRef = useRef<IntersectionObserver | null>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
+
+  const changeCarouselMode = (mode: NewsCarouselMode) => {
+    setCarouselMode(mode);
+    window.localStorage.setItem(NEWS_CAROUSEL_MODE_KEY, mode);
+  };
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1227,6 +1318,15 @@ function Actualites() {
       </Helmet>
 
       <section className="w-full max-w-none space-y-6 px-3 py-8 sm:space-y-8 sm:px-6 sm:py-10 lg:px-10 2xl:px-14" data-testid="actualites-page">
+        <ActusVideoBanner src={actusTopVideo.url} testId="actualites-video-banner-top" />
+
+        <NewsCarouselSwitcher
+          items={autoReaderItems}
+          mode={carouselMode}
+          onModeChange={changeCarouselMode}
+          onSelect={(item) => navigate(`/actus/${item.slug}`)}
+        />
+
         <header className="theme-panel-surface relative overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] p-5 sm:p-7 lg:p-9" data-testid="actualites-premium-hero">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_18%,rgba(244,114,182,0.16),transparent_24%),radial-gradient(circle_at_82%_16%,rgba(56,189,248,0.16),transparent_22%),linear-gradient(135deg,rgba(255,255,255,0.03),transparent_42%)]" />
           <div className="relative grid xl:grid-cols-1">
@@ -1257,10 +1357,6 @@ function Actualites() {
             </div>
           </div>
         </header>
-
-        <ActusVideoBanner src={actusTopVideo.url} testId="actualites-video-banner-top" />
-
-        {autoReaderItems.length > 0 && <AutoArticleViewer items={autoReaderItems} />}
 
         <NewsLanguageBar />
 
