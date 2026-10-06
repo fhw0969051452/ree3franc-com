@@ -16,7 +16,7 @@ const BASE: Suggestion[] = [
   { to: "/actus", label: "Actus", emoji: "📰" },
   { to: "/monde", label: "Monde", emoji: "🌍" },
   { to: "/magasin", label: "Magasin", emoji: "🛍️" },
-  { to: "/podium", label: "Podium", emoji: "🏆" },
+  { to: "/podium", label: "Palmarès", emoji: "🏆" },
 ];
 
 export function SuggestionsBubble() {

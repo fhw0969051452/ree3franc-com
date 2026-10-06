@@ -20,7 +20,7 @@ const contextualSuggestions: Record<string, QuickSuggestion[]> = {
     { to: "/selection", label: "Sélection", emoji: "📺", type: "quick-link" },
     { to: "/actus", label: "Actus", emoji: "📰", type: "trending" },
     { to: "/monde", label: "Monde", emoji: "🌍", type: "recommended" },
-    { to: "/podium", label: "Podium", emoji: "🏆", type: "trending" },
+    { to: "/podium", label: "Palmarès", emoji: "🏆", type: "trending" },
   ],
   "/moments": [
     { to: "/selection", label: "Plus d'anime", emoji: "📺", type: "context" },

@@ -52,7 +52,7 @@ const GROUPS: { id: string; label: string; items: Item[] }[] = [
     items: [
       { to: "/monde", label: "Monde", icon: Compass },
       { to: "/actus", label: "Actus", icon: Sparkles },
-      { to: "/podium", label: "Podium", icon: Trophy },
+      { to: "/podium", label: "Palmarès", icon: Trophy },
       { to: "/profil", label: "Profil", icon: User },
       { to: "/nous-ecrire", label: "Nous écrire", icon: Mail },
     ],
