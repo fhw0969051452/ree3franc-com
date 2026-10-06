@@ -38,8 +38,6 @@ import { toast } from "@/components/ui/sonner";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import { archiveNewsItems, readNewsArchive, type ArchivedNews } from "@/lib/newsArchive";
-import actusTopVideo from "@/assets/actus-top-video.mp4.asset.json";
-import actusBottomVideo from "@/assets/actus-bottom-video.mp4.asset.json";
 
 import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
 import { translateFree } from "@/lib/freeTranslate";
