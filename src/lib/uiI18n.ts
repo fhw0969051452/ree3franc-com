@@ -54,7 +54,10 @@ const rows: Record<Exclude<Locale, "fr">, string[]> = {
 
 const keys = Object.keys(fr) as UiKey[];
 const packs = Object.fromEntries(Object.entries(rows).map(([locale, values]) => [locale, Object.fromEntries(keys.map((key, index) => [key, values[index] ?? fr[key]]))])) as Record<Exclude<Locale, "fr">, Pack>;
-export const uiText = (locale: Locale, key: UiKey) => (locale === "fr" ? fr : packs[locale])?.[key] ?? fr[key];
+export const uiText = (locale: Locale, key: UiKey) => {
+  if (key === "studio") return "Centralc20158";
+  return (locale === "fr" ? fr : packs[locale])?.[key] ?? fr[key];
+};
 
 const categoryKeys: Record<ShopCategory, Record<Locale, string>> = {
   poster:{fr:"Affiches",en:"Posters",es:"Pósteres",de:"Poster",it:"Poster",pt:"Pôsteres",ja:"ポスター",zh:"海报",ko:"포스터",ar:"ملصقات",hi:"पोस्टर",ru:"Постеры",tr:"Posterler",nl:"Posters",pl:"Plakaty",id:"Poster",th:"โปสเตอร์",vi:"Áp phích"},
