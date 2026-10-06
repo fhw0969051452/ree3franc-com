@@ -5,10 +5,8 @@ import { Bot, Compass, Film, GripVertical, Home, Mail, Maximize2, Minimize2, New
 import { useLocale } from "@/contexts/LocaleContext";
 import type { UiKey } from "@/lib/uiI18n";
 
-import footerBannerVideoAsset from "@/assets/footer-banner-background.mp4.asset.json";
-
 const FOOTER_BACKGROUND_IMAGE = "/footer-banner-background.jpg";
-const FOOTER_BACKGROUND_VIDEO = footerBannerVideoAsset.url;
+const FOOTER_BACKGROUND_VIDEO = "/footer-banner-background.mp4";
 
 const ALL_DESTINATIONS = [
   { to: "/", key: "central", icon: Home }, { to: "/moments", key: "moments", icon: Film },
