@@ -611,6 +611,7 @@ body[data-hide-decors] [data-animated-bg] {
     --sidebar-ring: 156 100% 50%;
 
     --theme-bg: #06120d;
+    --page-fallback-bg: #06120d;
     --theme-card: #0a1f15;
     --theme-card-2: #0f2a1d;
     --theme-border: rgba(0, 255, 157, 0.4);
@@ -903,21 +904,21 @@ body[data-hide-decors] [data-animated-bg] {
   html {
     /* Fond de secours opaque pendant le chargement des pages et des médias.
        Il empêche tout flash blanc, bleu ou turquoise avant le premier rendu. */
-    background-color: hsl(var(--background, 150 45% 4%));
+    background-color: var(--page-fallback-bg);
     color-scheme: dark;
   }
 
   body {
     @apply antialiased;
     font-family: var(--font-body);
-    background-color: hsl(var(--background, 150 45% 4%));
+    background-color: var(--page-fallback-bg);
     color: var(--theme-fg-on-bg);
     transition: color 220ms ease;
   }
 
   #root {
     min-height: 100vh;
-    background-color: hsl(var(--background, 150 45% 4%));
+    background-color: var(--page-fallback-bg);
   }
 
   body::before {
