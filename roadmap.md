@@ -89,3 +89,4 @@
 - [x] Maintenir le décor et les annonces actifs tant que le Hub est visible, avec récupération automatique après blocage 3D.
 - [x] Restaurer une rotation fluide d’annonces humoristiques et de voix d’âges/timbres variés.
 - [x] Exclure le Hub du thème bleu, remplacer l’accent orange inférieur et retirer le mot « Vitrine ».
+- [x] Ajouter une relance automatique bornée et un bouton de secours si le rendu 3D plante.
