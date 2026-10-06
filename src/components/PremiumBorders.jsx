@@ -75,18 +75,12 @@ export const PremiumBorders = () => {
   }, [effectivePlaying, backgroundVideoUrl, pathname, isHubBandwidthRoute, isBackgroundImage]);
 
   useEffect(() => {
-    if (!isBackgroundImage || !effectivePlaying) return;
+    if (!isBackgroundImage || !effectivePlaying || backgroundVideoSequence.length <= 1) return;
     const timer = window.setTimeout(() => {
-      if (!resting) {
-        setResting(true);
-      } else if (backgroundVideoSequence.length > 1) {
-        setSequenceIndex((current) => (current + 1) % backgroundVideoSequence.length);
-      } else {
-        setResting(false);
-      }
-    }, resting ? BACKGROUND_VIDEO_LOOP_DELAY_MS : BACKGROUND_IMAGE_DISPLAY_MS);
+      setSequenceIndex((current) => (current + 1) % backgroundVideoSequence.length);
+    }, BACKGROUND_IMAGE_DISPLAY_MS);
     return () => window.clearTimeout(timer);
-  }, [isBackgroundImage, effectivePlaying, backgroundVideoSequence.length, backgroundVideoUrl, resting]);
+  }, [isBackgroundImage, effectivePlaying, backgroundVideoSequence.length, backgroundVideoUrl]);
 
   // Attendre 20 secondes après la fin de la vidéo avant de la relancer,
   // sans laisser la dernière image figée à l'écran pendant l'attente.
