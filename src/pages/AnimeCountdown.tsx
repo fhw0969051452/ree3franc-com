@@ -274,15 +274,12 @@ export default function AnimeCountdown() {
 
       <header className="relative px-4 md:px-10 pt-10 pb-6 nav-bar-shell nav-theme-shell glass3d-panel">
         <div className="text-center">
-          <motion.h1
+          <h1
             className="text-3xl md:text-5xl font-black tracking-wide"
             style={{ color: "#ffffff" }}
-            animate={{ scale: [1, 1.02, 1] }}
-            transition={{ duration: 4, repeat: Infinity }}
           >
-            Nouveautés
-
-          </motion.h1>
+            Bientôt -o- Nouveautés
+          </h1>
         </div>
 
       </header>
