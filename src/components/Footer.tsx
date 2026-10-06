@@ -17,6 +17,13 @@ const ALL_DESTINATIONS = [
   { to: "/podium", key: "podium", icon: Trophy }, { to: "/support", key: "support", icon: HeartHandshake },
 ] satisfies Array<{ to: string; key: UiKey; icon: typeof Home }>;
 
+// Static per-rubric font colours (like platform pills), never animated.
+const RUBRIC_TEXT_COLORS: Record<string, string> = {
+  "/": "#4ade80", "/moments": "#f472b6", "/cinema": "#f87171", "/prochainement": "#fb923c",
+  "/selection": "#a78bfa", "/studio-ia": "#22d3ee", "/monde": "#38bdf8", "/actus": "#facc15",
+  "/magasin": "#34d399", "/nous-ecrire": "#e879f9", "/podium": "#fbbf24", "/support": "#f9a8d4",
+};
+
 const footerPanel = "theme-panel-surface rounded-[2rem]";
 const FOOTER_VIDEO_POSITION_KEY = "ree3franc.footer-video.position.v1";
 const FOOTER_VIDEO_SIZE_KEY = "ree3franc.footer-video.size.v1";
