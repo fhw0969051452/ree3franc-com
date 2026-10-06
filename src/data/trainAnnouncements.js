@@ -12,10 +12,14 @@ import { IMPORTED_VIDEOS } from './importedVideos';
 // Profils internationaux : la langue guide le choix de la meilleure voix système
 // disponible, le débit et la hauteur donnent des timbres distincts et naturels.
 export const VOICE_PROFILES = [
+  { id: 'lina-fr', lang: 'fr-FR', label: 'Lina (jeune)', gender: 'female', age: 'young', tone: 'energetic', rate: 1.02, pitch: 1.16 },
   { id: 'claire-fr', lang: 'fr-FR', label: 'Claire (Paris)', gender: 'female', tone: 'warm', rate: 0.93, pitch: 1.06 },
   { id: 'marc-fr', lang: 'fr-FR', label: 'Marc (Lyon)', gender: 'male', tone: 'proud', rate: 0.9, pitch: 0.86 },
+  { id: 'andre-fr', lang: 'fr-FR', label: 'André (voix posée)', gender: 'male', age: 'senior', tone: 'calm', rate: 0.82, pitch: 0.76 },
+  { id: 'mia-en', lang: 'en-GB', label: 'Mia (young)', gender: 'female', age: 'young', tone: 'energetic', rate: 1.03, pitch: 1.15 },
   { id: 'emma-en', lang: 'en-GB', label: 'Emma (London)', gender: 'female', tone: 'soft', rate: 0.94, pitch: 1.08 },
   { id: 'oliver-en', lang: 'en-US', label: 'Oliver (New York)', gender: 'male', tone: 'energetic', rate: 1.0, pitch: 0.92 },
+  { id: 'george-en', lang: 'en-GB', label: 'George (calm)', gender: 'male', age: 'senior', tone: 'calm', rate: 0.84, pitch: 0.78 },
   { id: 'lena-de', lang: 'de-DE', label: 'Lena (Berlin)', gender: 'female', tone: 'proud', rate: 0.92, pitch: 1.03 },
   { id: 'sofia-es', lang: 'es-ES', label: 'Sofía (Madrid)', gender: 'female', tone: 'energetic', rate: 1.02, pitch: 1.06 },
   { id: 'giulia-it', lang: 'it-IT', label: 'Giulia (Milano)', gender: 'female', tone: 'warm', rate: 0.98, pitch: 1.08 },
@@ -547,8 +551,17 @@ export const getRandomTrainAnnouncement = (type, options = {}) => getRandomHubAn
 
 export const getHubAnnouncementSequence = (type = 'fun', hubType = 'train', options = {}) => {
   const count = type === 'fun' ? 2 + Math.floor(Math.random() * 2) : 1;
-  return Array.from({ length: count }, (_, index) =>
-    getRandomHubAnnouncement(index === 0 ? type : (Math.random() < 0.72 ? 'fun' : 'info'), hubType, options));
+  const sequence = [];
+  let previousVoiceId = '';
+  for (let index = 0; index < count; index += 1) {
+    let announcement = getRandomHubAnnouncement(index === 0 ? type : (Math.random() < 0.82 ? 'fun' : 'info'), hubType, options);
+    for (let attempt = 0; attempt < 5 && announcement.voiceProfile?.id === previousVoiceId; attempt += 1) {
+      announcement = getRandomHubAnnouncement('fun', hubType, options);
+    }
+    previousVoiceId = announcement.voiceProfile?.id || '';
+    sequence.push(announcement);
+  }
+  return sequence;
 };
 
 export const getTrainAnnouncementsByType = (type) =>

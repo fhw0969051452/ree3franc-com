@@ -48,26 +48,30 @@ export function HubExperienceOverlay({ cinemaTrailerId }: { cinemaTrailerId?: st
             <Clapperboard className="mr-1 h-4 w-4" /> Cinéma
           </Button>
         )}
-        <div className="flex items-center gap-1 rounded-full bg-white/5 px-2 py-1">
+        <div className="flex items-center gap-1 rounded-full bg-muted/40 px-2 py-1">
           <Music3 className="h-4 w-4 opacity-70" />
           {AMBIENT_ZONES.map((z) => (
-            <button
+            <Button
               key={z.id}
               type="button"
               onClick={() => setZone(z.id)}
-              className={`rounded-full px-2 py-0.5 text-xs ${zone === z.id ? "bg-primary text-primary-foreground" : "opacity-60"}`}
+              size="sm"
+              variant="ghost"
+              className={`h-7 rounded-full px-2 text-xs ${zone === z.id ? "bg-primary/20 text-primary" : "opacity-60"}`}
               data-testid={`hub-ambient-zone-${z.id}`}
             >
               {z.label}
-            </button>
+            </Button>
           ))}
         </div>
         <a
           href={`/magasin?product=${SHOWCASE_PRODUCT.id}`}
-          className="flex items-center gap-1 rounded-full bg-white/5 px-3 py-1 text-xs hover:bg-white/10"
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-muted/40 text-foreground hover:bg-muted/60"
           data-testid="hub-product-showcase-link"
+          aria-label="Magasin"
+          title="Magasin"
         >
-          <ShoppingBag className="h-3.5 w-3.5" /> Vitrine
+          <ShoppingBag className="h-3.5 w-3.5" />
         </a>
       </div>
 

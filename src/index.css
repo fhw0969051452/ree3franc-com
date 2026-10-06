@@ -40,6 +40,23 @@ form.contact-form-exclude button[type="submit"] svg {
 @tailwind components;
 @tailwind utilities;
 
+/* Le Hub conserve sa palette menthe/graphite, indépendamment du thème actif. */
+.hub-theme-excluded {
+  --background: 156 32% 5%;
+  --foreground: 150 30% 96%;
+  --card: 158 24% 8%;
+  --card-foreground: 150 30% 96%;
+  --primary: 156 100% 50%;
+  --primary-foreground: 158 45% 4%;
+  --secondary: 187 86% 53%;
+  --muted: 158 18% 14%;
+  --muted-foreground: 154 14% 70%;
+  --accent: 156 100% 50%;
+  --border: 156 32% 34%;
+  --ring: 156 100% 50%;
+  isolation: isolate;
+}
+
 body {
   cursor: url('https://cdn.custom-cursor.com/db/8573/32/anime-naruto-kunai-cursor.png'), auto !important;
 }

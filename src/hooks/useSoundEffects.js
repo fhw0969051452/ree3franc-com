@@ -224,10 +224,22 @@ export function useSoundEffects() {
           utterance.voice = voice;
           utterance.lang = voice.lang || lang;
         }
-        utterance.onend = () => {
+        const keepAlive = window.setInterval(() => {
+          if (speechRunRef.current !== runId) {
+            window.clearInterval(keepAlive);
+            return;
+          }
+          if (!window.speechSynthesis.speaking) return;
+          window.speechSynthesis.pause();
+          window.speechSynthesis.resume();
+        }, 9000);
+        const continueSequence = () => {
+          window.clearInterval(keepAlive);
           if (speechRunRef.current !== runId) return;
           setTimeout(() => speakSegment(index + 1), 420 + Math.floor(Math.random() * 380));
         };
+        utterance.onend = continueSequence;
+        utterance.onerror = continueSequence;
         window.speechSynthesis.speak(utterance);
       };
 
