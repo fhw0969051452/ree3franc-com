@@ -46,7 +46,7 @@ const clampFooterVideoPosition = (position: FooterVideoPosition, widthPx = FOOTE
 export const Footer = () => {
   const [isVideoCompact, setIsVideoCompact] = useState(() => {
     try {
-      return localStorage.getItem(FOOTER_VIDEO_SIZE_KEY) === "compact";
+      return localStorage.getItem(FOOTER_VIDEO_SIZE_KEY) !== "normal";
     } catch {
       return false;
     }
@@ -107,7 +107,7 @@ export const Footer = () => {
       setFloatingVideoPosition(clampFooterVideoPosition({
         left: offset.pointerX - offset.offsetX,
         top: offset.pointerY - offset.offsetY,
-      }));
+      }, videoWidthPx));
     };
     const finish = () => {
       dragRef.current = null;
@@ -121,7 +121,7 @@ export const Footer = () => {
       window.removeEventListener("pointerup", finish);
       window.removeEventListener("pointercancel", finish);
     };
-  }, [isDraggingVideo]);
+  }, [isDraggingVideo, videoWidthPx]);
 
   useEffect(() => {
     if (!floatingVideoPosition) return;
@@ -171,18 +171,6 @@ export const Footer = () => {
         </span>
       </div>
       <div className={`relative mx-auto min-h-[420px] w-full max-w-[1600px] overflow-hidden sm:min-h-[56.25vw] 2xl:min-h-[900px] ${footerPanel}`} data-testid="site-footer-shell">
-        <video
-          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center opacity-100"
-          src={FOOTER_BACKGROUND_VIDEO}
-          poster={FOOTER_BACKGROUND_IMAGE}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          data-testid="footer-backdrop-video"
-        />
         <div className="pointer-events-none absolute inset-0 z-0 bg-[rgba(255,255,255,0.12)]" />
         <div className="pointer-events-none absolute inset-0 z-0 rounded-[2rem] shadow-[inset_0_0_0_10px_rgba(255,255,255,0.14),inset_0_0_26px_rgba(34,211,238,0.22)]" />
         <div className="relative z-10 border-b border-[var(--theme-border-soft)] px-5 py-8 sm:px-7 lg:px-8 lg:py-10">
@@ -235,11 +223,18 @@ export const Footer = () => {
           }}
           data-testid="footer-draggable-video"
         >
-          <div
-            className="pointer-events-none flex h-full w-full items-center justify-center"
-            aria-hidden="true"
-            data-testid="footer-menu-video"
-          />
+           <video
+             className="h-full w-full object-cover object-center"
+             src={FOOTER_BACKGROUND_VIDEO}
+             poster={FOOTER_BACKGROUND_IMAGE}
+             autoPlay
+             muted
+             loop
+             playsInline
+             preload="metadata"
+             aria-label="Bannière vidéo du menu"
+             data-testid="footer-menu-video"
+           />
           <button
             type="button"
             className={`absolute left-2 top-2 z-10 flex h-8 w-8 touch-none items-center justify-center rounded-md border border-white/35 bg-black/55 text-white shadow ${isDraggingVideo ? "cursor-grabbing" : "cursor-grab"}`}

@@ -65,3 +65,4 @@
 
 
 - [x] Placer le menu en bas par défaut.
+- [x] Transformer la bannière vidéo basse en panneau flottant, déplaçable, réductible et fermable.
