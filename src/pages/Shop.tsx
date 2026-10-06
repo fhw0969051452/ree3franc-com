@@ -116,10 +116,10 @@ const Shop = () => {
       "@graph": [
         {
           "@type": "CollectionPage",
-          name: "Magasin ree3franc",
+          name: "Magasin Central 20158",
           url: `${origin}/magasin`,
           image: shopImage,
-          description: "Magasin ree3franc avec produits anime, manga et culture pop japonaise.",
+          description: "Magasin Central 20158 avec produits anime, manga et culture pop japonaise.",
           mainEntity: {
             "@id": `${origin}/magasin#item-list`,
           },
@@ -127,14 +127,14 @@ const Shop = () => {
         {
           "@type": "ItemList",
           "@id": `${origin}/magasin#item-list`,
-          name: "Magasin ree3franc",
+          name: "Magasin Central 20158",
           numberOfItems: uniqueProducts.length,
           itemListElement: uniqueProducts.slice(0, 200).map((p, i) => {
             const ratingValue = Number((p.rating ?? 4.7).toFixed(1));
             const reviewCount = p.reviews ?? Math.max(12, Math.round((p.sold ?? 100) / 4));
             const productImage = p.id.startsWith("am-") ? `${origin}/products/${p.id}.svg` : fallbackImage;
             const productUrl = `${origin}/magasin#${p.id}`;
-            const brandName = "ree3franc";
+            const brandName = "Central 20158";
             const mpn = `${p.id.toUpperCase()}-${String(p.category).toUpperCase()}`;
             const stockCount = p.stock ?? 25;
             const availability = stockCount > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock";
@@ -174,7 +174,7 @@ const Shop = () => {
                     name: `Avis client ${p.name}`,
                     reviewBody: p.description,
                     reviewRating: { "@type": "Rating", ratingValue: `${ratingValue}`, bestRating: "5", worstRating: "1" },
-                    author: { "@type": "Organization", name: "ree3franc" },
+                    author: { "@type": "Organization", name: "Central 20158" },
                     datePublished: "2026-01-01",
                   },
                 ],
@@ -188,7 +188,7 @@ const Shop = () => {
                     value: stockCount,
                   },
                   url: productUrl,
-                  seller: { "@type": "Organization", name: "ree3franc" },
+                  seller: { "@type": "Organization", name: "Central 20158" },
                   itemCondition: "https://schema.org/NewCondition",
                   shippingDetails: {
                     "@type": "OfferShippingDetails",
@@ -233,7 +233,7 @@ const Shop = () => {
   return (
     <PageShell>
       <Helmet>
-        <title>{t("shop")} ree3franc</title>
+        <title>{t("shop")} Central 20158</title>
         <script type="application/ld+json">{JSON.stringify(shopStructuredData)}</script>
       </Helmet>
       <section className="container mx-auto px-3 sm:px-4 lg:px-8 pt-6 sm:pt-8 pb-5" data-testid="shop-train-station-hub-section">
@@ -248,7 +248,7 @@ const Shop = () => {
         <div className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-2xl">
           <img
             src="/magasin-drive-banner-bottom-3.png"
-            alt={`${t("shop")} ree3franc`}
+            alt={`${t("shop")} Central 20158`}
             className="h-auto w-full object-contain"
           />
           <div className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_0_10px_rgba(255,255,255,0.14),inset_0_0_26px_rgba(34,211,238,0.22)]" />
@@ -376,7 +376,7 @@ const Shop = () => {
                     </TabsContent>
                     <TabsContent value="specs" className="mt-3">
                       <dl className="text-sm grid grid-cols-[max-content,1fr] gap-x-4 gap-y-1">
-                         {Object.entries(active.specs ?? { [t("reference")]: active.id, [t("brand")]: "ree3franc", [t("category")]: localizedCategoryLabel(active.category, locale), [t("tag")]: active.tag }).map(([k, v]) => (
+                         {Object.entries(active.specs ?? { [t("reference")]: active.id, [t("brand")]: "Central 20158", [t("category")]: localizedCategoryLabel(active.category, locale), [t("tag")]: active.tag }).map(([k, v]) => (
                           <div key={k} className="contents">
                             <dt className="text-muted-foreground">{k}</dt>
                             <dd>{v}</dd>

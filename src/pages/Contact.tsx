@@ -55,7 +55,7 @@ const Contact = () => {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                toast({ title: "Message transmis", description: "ree3franc te répond rapidement." });
+                toast({ title: "Message transmis", description: "Central 20158 te répond rapidement." });
                 (e.target as HTMLFormElement).reset();
               }}
               className="contact-form-exclude trailer-no-theme tilt-card space-y-5 p-6 rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 shadow-[0_24px_80px_-28px_rgba(0,0,0,0.75)]"
