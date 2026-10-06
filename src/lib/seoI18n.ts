@@ -181,7 +181,7 @@ const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<RouteKey, string>> = {
 // exact wording requested by the brand.
 const TITLES: Record<BaseLocale, Record<RouteKey, string>> = {
   fr: {
-    "/": "Central 20158",
+"/": "Central ree3franc",
     "/moments": "Moments Anime : sélections et nouveautés | ree3franc",
     "/monde": "Monde ree3franc",
     "/magasin": "Magasin ree3franc",
@@ -197,7 +197,7 @@ const TITLES: Record<BaseLocale, Record<RouteKey, string>> = {
     "/legals": "Informations légales | ree3franc",
   },
   en: {
-    "/": "Central 20158",
+"/": "ree3franc : official anime manga portal",
     "/moments": "ree3franc : official ree3franc page",
     "/monde": "ree3franc World : anime videos, shorts, catalog and shop",
     "/magasin": "ree3franc Shop : anime posters, collectors and apparel",
@@ -213,7 +213,7 @@ const TITLES: Record<BaseLocale, Record<RouteKey, string>> = {
     "/legals": "Legal notice : ree3franc ree3franc",
   },
   es: {
-    "/": "Central 20158",
+"/": "ree3franc : portal oficial de anime y manga",
     "/moments": "ree3franc : página oficial ree3franc",
     "/monde": "Mundo ree3franc : vídeos anime, shorts, catálogo y tienda",
     "/magasin": "Tienda ree3franc : pósteres, coleccionables y ropa anime",
@@ -229,7 +229,7 @@ const TITLES: Record<BaseLocale, Record<RouteKey, string>> = {
     "/legals": "Aviso legal : ree3franc ree3franc",
   },
   de: {
-    "/": "Central 20158",
+"/": "ree3franc : offizielles Anime- und Manga-Portal",
     "/moments": "ree3franc : offizielle ree3franc-Seite",
     "/monde": "ree3franc-Welt : Anime-Videos, Shorts, Katalog und Shop",
     "/magasin": "ree3franc Shop : Anime-Poster, Sammlerstuecke und Kleidung",
@@ -245,7 +245,7 @@ const TITLES: Record<BaseLocale, Record<RouteKey, string>> = {
     "/legals": "Impressum : ree3franc ree3franc",
   },
   it: {
-    "/": "Central 20158",
+"/": "ree3franc : portale ufficiale anime e manga",
     "/moments": "ree3franc : pagina ufficiale ree3franc",
     "/monde": "Mundo ree3franc : video anime, shorts, catalogo e shop",
     "/magasin": "Shop ree3franc : poster, collector e abbigliamento anime",
@@ -261,7 +261,7 @@ const TITLES: Record<BaseLocale, Record<RouteKey, string>> = {
     "/legals": "Note legali : ree3franc ree3franc",
   },
   pt: {
-    "/": "Central 20158",
+"/": "ree3franc : portal oficial de anime e manga",
     "/moments": "ree3franc : página oficial ree3franc",
     "/monde": "Mundo ree3franc : vídeos anime, shorts, catálogo e loja",
     "/magasin": "Loja ree3franc : pôsteres, colecionáveis e roupas anime",
@@ -277,7 +277,7 @@ const TITLES: Record<BaseLocale, Record<RouteKey, string>> = {
     "/legals": "Aviso legal : ree3franc ree3franc",
   },
   ja: {
-    "/": "Central 20158",
+"/": "ree3franc : 公式アニメ・マンガポータル",
     "/moments": "ree3franc : ree3franc 公式ページ",
     "/monde": "ree3francの世界 : アニメ動画、ショート、カタログ、ショップ",
     "/magasin": "ree3franc ショップ : アニメポスター・コレクション・アパレル",
@@ -293,7 +293,7 @@ const TITLES: Record<BaseLocale, Record<RouteKey, string>> = {
     "/legals": "法的通知 : ree3franc ree3franc",
   },
   zh: {
-    "/": "Central 20158",
+"/": "ree3franc : 官方动漫漫画门户",
     "/moments": "ree3franc : ree3franc 官方页面",
     "/monde": "ree3franc宇宙 : 动漫视频、短片、目录与商店",
     "/magasin": "ree3franc 商店 : 动漫海报、收藏品与服饰",
