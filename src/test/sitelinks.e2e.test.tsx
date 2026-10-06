@@ -52,18 +52,15 @@ describe("E2E — footer navigation", () => {
     unmount();
   });
 
-  it("uses the uploaded image backdrop and plays the footer clips in order", () => {
+  it("uses the uploaded video inside the movable footer banner", () => {
     render(<AppUnderTest path="/" />);
-    expect(screen.getByTestId("footer-backdrop-video").getAttribute("src")).toContain("footer-menu-new-background-4.mp4");
-    expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-menu-drive-right.mp4");
-    fireEvent.ended(screen.getByTestId("footer-menu-video"));
-    expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-menu-drive-background.mp4");
-    fireEvent.ended(screen.getByTestId("footer-menu-video"));
-    expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-menu-drive-third.mp4");
+    fireEvent.click(screen.getByTestId("footer-video-restore"));
+    expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-banner-background.mp4");
   });
 
   it("moves the Footer video only from its handle, not when the video is touched", () => {
     render(<AppUnderTest path="/" />);
+    fireEvent.click(screen.getByTestId("footer-video-restore"));
     const panel = screen.getByTestId("footer-draggable-video");
     const video = screen.getByTestId("footer-menu-video");
     const handle = screen.getByTestId("footer-video-drag-handle");
