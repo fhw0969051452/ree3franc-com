@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/seoI18n";
+import type { Locale } from "./locales";
 
 type Copy = {
   homeTitle: string;

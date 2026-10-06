@@ -4,12 +4,18 @@
 
 import { EXTRA_LOCALES, EXTRA_SEO, type ExtraLocale } from "./seoI18nExtra";
 import { pageCopy } from "./pageCopy";
+import {
+  BASE_LOCALES,
+  DEFAULT_LOCALE,
+  type BaseLocale,
+  type Locale,
+} from "./locales";
 
-export const BASE_LOCALES = ["fr", "en", "es", "de", "it", "pt", "ja", "zh"] as const;
-type BaseLocale = (typeof BASE_LOCALES)[number];
+export { BASE_LOCALES, DEFAULT_LOCALE };
+export type { Locale, BaseLocale };
+export type { ExtraLocale } from "./seoI18nExtra";
+
 export const SUPPORTED_LOCALES = [...BASE_LOCALES, ...EXTRA_LOCALES] as const;
-export type Locale = BaseLocale | ExtraLocale;
-export const DEFAULT_LOCALE: Locale = "fr";
 
 export type RouteKey =
   | "/"

@@ -81,3 +81,7 @@
 - [x] Séparer les images et la sélection du défilement pour chaque langue.
 - [x] Figer tous les textes RGB afin qu’ils ne clignotent et ne s’animent jamais.
 - [x] Regrouper les trois vidéos de la page Monde dans une roulette 3D unique, comme sur Sélection et Cinéma.
+
+## 2026-10-06 (en cours)
+- [x] Page Podium : vidéo et image retirées (page vide)
+- [x] Corriger le build TS2307 (import relatif ./locales)
