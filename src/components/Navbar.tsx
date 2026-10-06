@@ -184,7 +184,7 @@ export const Navbar = () => {
   useEffect(() => {
     const el = navShellRef.current;
     if (!el) return;
-    if (navPosition !== "top") {
+    if (navPosition !== "top" && navPosition !== "bottom") {
       el.scrollLeft = 0;
       el.scrollTop = 0;
       const onScroll = () => {
