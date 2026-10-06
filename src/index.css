@@ -4998,11 +4998,12 @@ body[data-panel-tint="on"] .glass3d-surface a:not(.glass3d-plain):not([style*="b
 }
 /* le logo remplit toute la bulle et se bombe comme sous une lentille */
 .nav-logo-pin > img {
-  /* logo déjà rond : il remplit toute la bulle */
+  /* l'identité panoramique remplit la bulle sans déformation */
   transform: scale(1) !important;
   animation: none !important;
   border-radius: 999px;
   object-fit: cover;
+  object-position: center;
   filter: saturate(1.35) contrast(1.24) brightness(0.82);
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.32), 0 2px 8px rgba(0,0,0,0.58);
 }
@@ -6667,7 +6668,7 @@ html[data-nav-carousel] .quicknav-floating a:hover {
 .site-navbar[data-nav-position="left"] .nav-primary-links .nav-theme-chip span,
 .site-navbar[data-nav-position="right"] .nav-primary-links .nav-theme-chip span { font-size: 0.68rem; max-width: 6.2rem; }
 .site-navbar[data-nav-position="left"] .nav-logo-pin,
-.site-navbar[data-nav-position="right"] .nav-logo-pin { width: 3.6rem; height: 3.6rem; }
+.site-navbar[data-nav-position="right"] .nav-logo-pin { width: 6.4rem; height: 3.6rem; }
 @media (max-width: 767px) {
   .site-navbar[data-nav-position="left"],
   .site-navbar[data-nav-position="right"] { width: min(6.4rem, calc(100vw - 0.75rem)); }
