@@ -53,7 +53,6 @@ const NEWS_CAROUSEL_MODE_KEY = "central20158.actus.carousel-mode.v1";
 
 type NewsCarouselMode = "world" | "selection" | "news";
 
-const ACTUALITES_BANNER_VIDEO = "https://drive.google.com/uc?export=download&id=1Rf2nvttvwP8pLXhgT5pU8vFkPwkwy92N";
 
 const CATEGORY_CONFIG: Record<string, { label: string; eyebrow: string; accent: string; glow: string }> = {
   anime: { label: "Anime Pulse", eyebrow: "Anime", accent: "var(--theme-neon-a)", glow: "rgba(56,189,248,0.24)" },
@@ -1292,7 +1291,6 @@ function Actualites() {
       </Helmet>
 
       <section className="w-full max-w-none space-y-6 px-3 py-8 sm:space-y-8 sm:px-6 sm:py-10 lg:px-10 2xl:px-14" data-testid="actualites-page">
-        <ActusVideoBanner src={actusTopVideo.url} testId="actualites-video-banner-top" />
 
         <NewsCarouselSwitcher
           items={autoReaderItems}
@@ -1581,7 +1579,6 @@ function Actualites() {
           )}
         </section>
 
-        <ActusVideoBanner src={actusBottomVideo.url} testId="actualites-video-banner-bottom" size="bottom" />
       </section>
     </PageShell>
   );
