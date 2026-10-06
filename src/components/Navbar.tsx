@@ -444,7 +444,7 @@ export const Navbar = () => {
                       <span
                         key={`desktop-label-${index}-${item.to}-${menuRotationIndex}`}
                         className="inline-block whitespace-nowrap text-xs font-semibold"
-                        style={{ color: item.color, textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
+                        style={{ color: DESTINATION_COLORS[item.to] ?? FALLBACK_RUBRIC_COLOR, textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
                       >
                         {item.label}
                       </span>
