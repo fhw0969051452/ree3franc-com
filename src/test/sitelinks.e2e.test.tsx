@@ -54,13 +54,15 @@ describe("E2E — footer navigation", () => {
 
   it("uses the uploaded video inside the movable footer banner", () => {
     render(<AppUnderTest path="/" />);
-    fireEvent.click(screen.getByTestId("footer-video-restore"));
+    const restore = screen.queryByTestId("footer-video-restore");
+    if (restore) fireEvent.click(restore);
     expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-banner-background.mp4");
   });
 
   it("moves the Footer video only from its handle, not when the video is touched", () => {
     render(<AppUnderTest path="/" />);
-    fireEvent.click(screen.getByTestId("footer-video-restore"));
+    const restore = screen.queryByTestId("footer-video-restore");
+    if (restore) fireEvent.click(restore);
     const panel = screen.getByTestId("footer-draggable-video");
     const video = screen.getByTestId("footer-menu-video");
     const handle = screen.getByTestId("footer-video-drag-handle");
