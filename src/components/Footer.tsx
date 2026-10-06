@@ -1,13 +1,12 @@
 import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
-import { BookOpen, Bot, Compass, Film, GripVertical, Home, Mail, Maximize2, Minimize2, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
+import { Bot, Compass, Film, GripVertical, Home, Mail, Maximize2, Minimize2, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
 import { useLocale } from "@/contexts/LocaleContext";
 import type { UiKey } from "@/lib/uiI18n";
-import { pageCopy } from "@/lib/pageCopy";
 
 const FOOTER_BACKGROUND_IMAGE = "/footer-banner-background.jpg";
-const FOOTER_BACKGROUND_VIDEO = "/footer-banner-background.mp4";
+const FOOTER_BACKGROUND_VIDEO = "/footer-banner-background.webm";
 
 const ALL_DESTINATIONS = [
   { to: "/", key: "central", icon: Home }, { to: "/moments", key: "moments", icon: Film },
@@ -38,11 +37,7 @@ const clampFooterVideoPosition = (position: FooterVideoPosition, widthPx = FOOTE
 
 export const Footer = () => {
   const { t } = useLocale();
-  const { locale } = useLocale();
-  const destinations = [
-    ...ALL_DESTINATIONS.map(d => ({ ...d, label: t(d.key) })),
-    { to: "/thematiques", key: "industry", icon: BookOpen, label: pageCopy(locale).industryLabel },
-  ];
+  const destinations = ALL_DESTINATIONS.map(d => ({ ...d, label: t(d.key) }));
 
   const [isVideoCompact, setIsVideoCompact] = useState(() => {
     try {
@@ -226,7 +221,7 @@ export const Footer = () => {
              muted
              loop
              playsInline
-             preload="metadata"
+              preload="auto"
              data-bg-video
              aria-label={t("bannerTitle")}
              data-testid="footer-menu-video"
