@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Retirer la barre de torse, diversifier vêtements, visages et silhouettes masculines/féminines ; ajouter une scène adaptée aux 10 catégories et 50 modes, puis proposer 30 créations 3D.
+- [x] Retirer la barre de torse, diversifier vêtements, visages et silhouettes masculines/féminines ; ajouter une scène adaptée aux 10 catégories et 50 modes, puis proposer 30 créations 3D.
 - [x] Compléter tous les personnages de Centralc20158, blanchir le fond de scène et ajouter des décors pleine section changeants avec sols, lampes et spots ; vérifier les gestes et les changements à l’écran.
 - [x] Rendre le panneau des rubriques déplaçable et redimensionnable, avec molette bidirectionnelle, réduction/agrandissement et espacement adaptatif du carrousel.
 - [x] Agrandir la scène personnage de Centralc20158, placer le personnage au sol et relier ses animations au lecteur musical.
