@@ -126,6 +126,7 @@ export const PremiumBorders = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[1] overflow-hidden" data-testid="global-video-background">
+      {!isHubBandwidthRoute && <BorderBackground />}
       {isBackgroundImage ? (
         <img
           key={backgroundVideoUrl}
@@ -157,7 +158,6 @@ export const PremiumBorders = () => {
           aria-hidden="true"
         />
       )}
-      {!isHubBandwidthRoute && <BorderBackground />}
     </div>
   );
 };
