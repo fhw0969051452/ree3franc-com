@@ -6827,7 +6827,7 @@ html[data-nav-carousel] .quicknav-floating a:hover {
 }
 
 [data-testid="global-image-background"] {
-  background-color: hsl(var(--slideshow-letterbox));
+  background-color: hsl(var(--slideshow-letterbox) / 0.06);
 }
 
 /* Accessibilité visuelle : les couleurs RGB restent fixes, aucun texte ne clignote ni ne défile. */
