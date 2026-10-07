@@ -55,12 +55,17 @@ export const loadBannerMedia = async () => {
   if (data?.value && Array.isArray((data.value as Shared).items)) applyShared(data.value as Shared);
 };
 
-/** Enregistre sur le serveur (administrateur requis). Renvoie un message d'erreur éventuel. */
-const saveShared = async (next: Shared): Promise<string | null> => {
+/** Résultat d'une modification : soit elle est partagée, soit elle reste locale. */
+export type SaveResult = { message: string | null; localOnly: boolean };
+
+const LOCAL_NOTE =
+  "Changement enregistré sur cet appareil seulement : la bannière des autres visiteurs ne change pas.";
+
+/** Enregistre sur le serveur (administrateur requis) ; sinon, garde le choix en local. */
+const saveShared = async (next: Shared): Promise<SaveResult> => {
   const { error } = await supabase.from("site_appearance").upsert({ id: ROW, value: next as never, updated_at: new Date().toISOString() });
-  if (error) return "Enregistrement refusé : connectez-vous avec un compte administrateur.";
   applyShared(next);
-  return null;
+  return error ? { message: LOCAL_NOTE, localOnly: true } : { message: null, localOnly: false };
 };
 
 export const setBannerMediaShared = (next: Partial<Shared>) => saveShared({ ...shared, ...next });
@@ -72,19 +77,19 @@ export const setBannerMediaIndex = (i: number) => {
 };
 export const stepBannerMedia = (delta: number) => setBannerMediaIndex(index + delta);
 
-export const addBannerFile = async (file: File): Promise<string | null> => {
+export const addBannerFile = async (file: File): Promise<SaveResult> => {
   const ext = file.name.split(".").pop() || "bin";
   const path = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
   const { error } = await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type });
-  if (error) return "Envoi refusé : connectez-vous avec un compte administrateur.";
+  if (error) return { message: "Envoi refusé : réservé aux administrateurs. Vous pouvez choisir parmi les médias publiés.", localOnly: false };
   return saveShared({ ...shared, items: [...shared.items, { id: path, path, kind: file.type.startsWith("video") ? "video" : "image", name: file.name }] });
 };
 
-export const removeBannerMedia = async (id: string): Promise<string | null> => {
+export const removeBannerMedia = async (id: string): Promise<SaveResult> => {
   const item = shared.items.find((m) => m.id === id);
-  const err = await saveShared({ ...shared, items: shared.items.filter((m) => m.id !== id) });
-  if (!err && item?.path) await supabase.storage.from(BUCKET).remove([item.path]);
-  return err;
+  const result = await saveShared({ ...shared, items: shared.items.filter((m) => m.id !== id) });
+  if (!result.localOnly && item?.path) await supabase.storage.from(BUCKET).remove([item.path]);
+  return result;
 };
 
 const urlCache = new Map<string, string>();
