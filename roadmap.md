@@ -117,6 +117,6 @@
 - [x] Bannière flottante : réglable par tous ses bords, le menu des rubriques n'apparaît qu'une fois assez étirée
 - [x] Bouton fermer de la bannière à l'extérieur, blanc translucide
 - [x] Menu images : ajouter/retirer/réordonner/faire défiler manuellement vidéos et images de la bannière
-- [ ] Bouton fermer en bas à droite
-- [ ] Médias bannière sur serveur (visibles par tous)
-- [ ] Menu images : fond du site, couleur des textes, thème jour/nuit
+- [x] Bouton fermer en bas à droite
+- [x] Médias bannière sur serveur (visibles par tous)
+- [x] Menu images : fond du site, couleur des textes, thème jour/nuit
