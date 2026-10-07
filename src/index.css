@@ -547,6 +547,7 @@ body[data-hide-decors] [data-animated-bg] {
     /* Default: Menthe Vibrant Cypher (mint #00ff9d, cyan #22d3ee, emerald #10b981) */
     --background: 150 45% 4%;
     --slideshow-letterbox: 0 0% 4%;
+    --upcoming-text-spectrum: linear-gradient(100deg, hsl(95 85% 76%), hsl(178 90% 75%) 35%, hsl(270 90% 82%) 68%, hsl(320 90% 80%));
     --foreground: 150 30% 96%;
 
     --card: 150 35% 7%;
@@ -6698,6 +6699,26 @@ html[data-nav-carousel] .quicknav-floating a:hover {
 }
 
 /* Keep uncropped slideshow margins neutral regardless of the selected theme. */
+.upcoming-glass-card {
+  border: 1px solid var(--cinema-chrome-border);
+  background: var(--cinema-chrome);
+  box-shadow: var(--cinema-chrome-shadow);
+  backdrop-filter: blur(14px) saturate(0.8);
+  -webkit-backdrop-filter: blur(14px) saturate(0.8);
+}
+
+[data-testid="upcoming-article-grid"] .upcoming-static-text {
+  background: var(--upcoming-text-spectrum) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: none !important;
+  transition: none !important;
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
 [data-testid="global-image-background"] {
   background-color: hsl(var(--slideshow-letterbox));
 }
