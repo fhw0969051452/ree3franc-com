@@ -1,14 +1,14 @@
 import * as THREE from "three";
 
 export type StudioWorld = "atrium" | "terrace" | "garden";
-export function readStudioPalette() {
-  const element = document.querySelector(".ai-hub-page");
+export function readStudioPalette(selector = ".ai-hub-page") {
+  const element = document.querySelector(selector);
   const css = getComputedStyle(element ?? document.documentElement);
   const read = (name: string) => css.getPropertyValue(`--studio-${name}`).trim();
   return {
     white: read("white"), stone: read("stone"), joint: read("joint"), metal: read("metal"),
     mint: read("mint"), cyan: read("cyan"), rose: read("rose"), gold: read("gold"),
-    skin: read("skin"), ink: read("ink"), grass: read("grass"),
+    skin: read("skin"), skinLight: read("skin-light"), skinDeep: read("skin-deep"), skinWarm: read("skin-warm"), hairBrown: read("hair-brown"), ink: read("ink"), grass: read("grass"),
   };
 }
 export type StudioPalette = ReturnType<typeof readStudioPalette>;

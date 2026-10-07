@@ -98,7 +98,7 @@ body[data-hide-decors] [data-animated-bg] {
   display: none !important;
 }
 
-.ai-hub-page {
+.ai-hub-page, .site-mode-stage {
   --studio-white: #ffffff;
   --studio-stone: #e4e8e5;
   --studio-joint: #65716f;
@@ -108,6 +108,10 @@ body[data-hide-decors] [data-animated-bg] {
   --studio-rose: #f09daf;
   --studio-gold: #e3c176;
   --studio-skin: #dba985;
+  --studio-skin-light: #f0d1b5;
+  --studio-skin-deep: #815239;
+  --studio-skin-warm: #b87e56;
+  --studio-hair-brown: #705140;
   --studio-ink: #293c38;
   --studio-grass: #86ab8c;
   position: relative;
