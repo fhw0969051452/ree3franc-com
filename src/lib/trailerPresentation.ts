@@ -11,7 +11,13 @@ export type TrailerTitle = {
   format?: string;
   year?: number | null;
   seasonYear?: number;
+  trailerId?: string | null;
+  trailer?: { id?: string; site?: string } | null;
 };
+export const titleTrailerId = (item?: TrailerTitle) => item?.trailerId || (item?.trailer?.id && (!item.trailer.site || item.trailer.site.toLowerCase() === 'youtube') ? item.trailer.id : undefined);
+/** Localized search terms used to find public dubbed / subtitled trailer versions. */
+export const DUB_TERMS: Record<string, string> = { fr:'bande annonce VF', en:'official trailer English dub', es:'tráiler doblado español', de:'Trailer deutsch', it:'trailer italiano doppiato', pt:'trailer dublado português', ja:'予告 日本語吹替', zh:'预告片 中文配音', ko:'예고편 한국어 더빙', ar:'إعلان مدبلج عربي', hi:'ट्रेलर हिंदी डब', ru:'трейлер русский дубляж', tr:'fragman türkçe dublaj', nl:'trailer nederlands', pl:'zwiastun dubbing pl', id:'trailer sulih suara indonesia', th:'ตัวอย่าง พากย์ไทย', vi:'trailer lồng tiếng việt' };
+export const preloadImages = (urls: string[]) => urls.forEach(u => { const img = new Image(); img.decoding = 'async'; img.src = u; });
 export const titleName = (item: TrailerTitle) => typeof item.title === 'string' ? item.title : item.title.english || item.title.romaji || item.title.native || '';
 export const titlePoster = (item: TrailerTitle) => item.coverImage?.extraLarge || item.coverImage?.large || item.cover || item.bannerImage || item.banner || '';
 export const cleanSynopsis = (text = '') => text.replace(/<br\s*\/?\s*>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
