@@ -283,7 +283,7 @@ export const Navbar = () => {
       });
     } else if (navPosition === "bottom") {
       setPositionMenuStyle({
-        top: Math.max(8, rect.top - menuHeight - 8),
+        top: Math.max(8, rect.top - menuHeight - 24),
         left: Math.max(8, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - 8)),
       });
     } else if (navPosition === "right") {
