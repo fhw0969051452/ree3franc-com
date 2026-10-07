@@ -15,7 +15,10 @@ const SITEMAPS = [
   `${SITE}/sitemap-videos.xml`,
   `${SITE}/news-sitemap.xml`,
   `${SITE}/sitemap-actualites.xml`,
+  `${SITE}/sitemap-repertoire.xml`,
 ];
+import { readdirSync } from "node:fs";
+const REPERTOIRE = readdirSync("public").filter((f) => /^repertoire.*\.html$/.test(f)).map((f) => `/${f}`);
 const BASE_PATHS = [
   "/",
   "/moments",
@@ -33,6 +36,7 @@ const BASE_PATHS = [
 const LOCALES = ["en", "es", "de", "it", "pt", "ja", "zh"];
 const KEY_PATHS = [
   ...BASE_PATHS,
+  ...REPERTOIRE,
   ...LOCALES.flatMap((l) => BASE_PATHS.map((p) => (p === "/" ? `/${l}` : `/${l}${p}`))),
 ];
 

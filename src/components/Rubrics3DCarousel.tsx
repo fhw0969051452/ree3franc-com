@@ -7,11 +7,11 @@ type Item = { to: string; label: string; icon: LucideIcon };
 /** Free two-way draggable 3D ring of rubrics (like the Monde video carousel). */
 export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; onPick: () => void; isActive: (to: string) => boolean }) {
   const [angle, setAngle] = useState(0);
-  const [tilt, setTilt] = useState(-8);
+  const [tilt, setTilt] = useState(-22);
   const drag = useRef<{ x: number; y: number; a: number; t: number; moved: boolean; v: number; last: number } | null>(null);
   const raf = useRef(0);
   const step = 360 / Math.max(items.length, 1);
-  const radius = Math.max(150, items.length * 22);
+  const radius = Math.max(140, Math.round((items.length * 92) / (2 * Math.PI)));
 
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
@@ -43,10 +43,16 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
       onClickCapture={(e) => { if (drag.current?.moved) e.preventDefault(); }}
       data-testid="rubrics-3d-carousel"
     >
-      <div className="rubrics-3d-ring" style={{ transform: `translateZ(-${radius}px) rotateX(${tilt}deg) rotateY(${angle}deg)` }}>
+      <div className="rubrics-3d-ring" style={{ transform: `scale(0.78) translateZ(-${radius}px) rotateX(${tilt}deg) rotateY(${angle}deg)` }}>
         {items.map((item, i) => {
           const Icon = item.icon;
           return (
+            item.to.endsWith(".html") ? (
+              <a key={item.to} href={item.to} draggable={false} onClick={onPick} className="rubrics-3d-card capture-pill" style={{ transform: `rotateY(${i * step}deg) translateZ(${radius}px)` }}>
+                <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
+                <span className="capture-pill-text">{item.label}</span>
+              </a>
+            ) : (
             <Link
               key={item.to}
               to={item.to}
@@ -59,6 +65,7 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
               <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
               <span className="capture-pill-text">{item.label}</span>
             </Link>
+            )
           );
         })}
       </div>

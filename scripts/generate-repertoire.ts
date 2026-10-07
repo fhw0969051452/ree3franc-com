@@ -15,7 +15,7 @@ type Rubric = { slug: string; name: string; intro: string; items: Item[]; schema
 const esc = (s: unknown) => String(s ?? "").replace(/[<>&"']/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;" }[c]!));
 const clip = (s = "", n = 180) => (s.length > n ? s.slice(0, n).trim() + "…" : s);
 const slug = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "autres";
-const load = (n: string): Item[] => { const f = resolve("scripts/data", `repertoire-${n}.json`); return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : []; };
+const load = (n: string): Item[] => { const dir = resolve("scripts/data"); if (!existsSync(dir)) return []; return readdirSync(dir).filter((f) => new RegExp(`^repertoire-${n}(-\\d+)?\\.json$`).test(f)).flatMap((f) => JSON.parse(readFileSync(resolve(dir, f), "utf8"))); };
 const dedupe = (l: Item[]) => { const s = new Set<string>(); return l.filter((i) => { const k = `${i.title}|${i.year}`.toLowerCase(); if (!i.title || s.has(k)) return false; s.add(k); return true; }); };
 const pageUrl = (r: string, n: number) => `/repertoire-${r}${n > 1 ? `-${n}` : ""}.html`;
 
@@ -53,7 +53,7 @@ function main() {
   if (!RUBRICS.length) { console.warn("[repertoire] empty cache, keeping existing files"); return; }
 
   for (const f of readdirSync(PUB)) if (/^repertoire.*\.html$/.test(f)) rmSync(resolve(PUB, f));
-  const sitemapUrls: string[] = [];
+  const sitemapUrls: string[] = []; const perRubric: Record<string, string[]> = {};
   const total = RUBRICS.reduce((n, r) => n + r.items.length, 0);
   const trailers = RUBRICS.reduce((n, r) => n + r.items.filter((i) => i.trailer).length, 0);
 
@@ -78,7 +78,7 @@ function main() {
         mainEntity: { "@type": "ItemList", numberOfItems: chunk.length, itemListElement: chunk.map((i, n) => ({ "@type": "ListItem", position: (p - 1) * PER_PAGE + n + 1, item: { "@type": r.schema, name: i.title, image: i.image, genre: fr(i.genre), ...(i.year ? { dateCreated: i.year } : {}), ...(i.trailer && /youtube|apple/.test(i.trailer) ? { trailer: { "@type": "VideoObject", name: `${i.title} — bande-annonce`, description: clip(i.summary || `Bande-annonce de ${i.title}`, 140), thumbnailUrl: i.image, contentUrl: i.trailer, uploadDate: `${i.year || "2024"}-01-01` } } : {}) } })) } };
       const head = (p > 1 ? `<link rel="prev" href="${BASE}${pageUrl(r.slug, p - 1)}">` : "") + (p < pages ? `<link rel="next" href="${BASE}${pageUrl(r.slug, p + 1)}">` : "");
       writeFileSync(resolve(PUB, path.slice(1)), shell(`${r.name} ${range}${p > 1 ? ` (page ${p})` : ""} : affiches et bandes-annonces | Central 20158`, `${r.name} ${range} : ${chunk.length} titres avec affiche, résumé et bande-annonce sur Central 20158.`, path, body, [ld], head));
-      sitemapUrls.push(`<url><loc>${BASE}${path}</loc>${chunk.slice(0, 1000).map((i) => `<image:image><image:loc>${esc(i.image)}</image:loc><image:title>${esc(i.title)}</image:title></image:image>`).join("")}</url>`);
+      (perRubric[r.slug] ??= []).push(`<url><loc>${BASE}${path}</loc>${chunk.slice(0, 400).map((i) => `<image:image><image:loc>${esc(i.image)}</image:loc><image:title>${esc(i.title)}</image:title></image:image>`).join("")}</url>`);
     }
   }
 
@@ -86,7 +86,18 @@ function main() {
     RUBRICS.map((r) => { const sorted = [...r.items].filter((i) => i.trailer).slice(0, 12); return `<section><h2><a href="${pageUrl(r.slug, 1)}">${esc(r.name)}</a></h2><ul class="g">${sorted.map((i) => card(i, r)).join("")}</ul><p><a href="${pageUrl(r.slug, 1)}">Voir tous les ${esc(r.name.toLowerCase())} →</a></p></section>`; }).join("");
   writeFileSync(resolve(PUB, "repertoire.html"), shell("Répertoire films, séries, anime et bandes-annonces | Central 20158", `${total.toLocaleString("fr-FR")} films, séries et anime avec affiches et bandes-annonces, classés par rubrique et catégorie sur Central 20158.`, "/repertoire.html", idx,
     [{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Répertoire Central 20158", url: `${BASE}/repertoire.html`, hasPart: RUBRICS.map((r) => ({ "@type": "CollectionPage", name: r.name, url: `${BASE}${pageUrl(r.slug, 1)}` })) }]));
-  writeFileSync(resolve(PUB, "sitemap-repertoire.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url><loc>${BASE}/repertoire.html</loc></url>${sitemapUrls.join("")}</urlset>`);
+  for (const f of readdirSync(PUB)) if (/^sitemap-repertoire.*\.xml$/.test(f)) rmSync(resolve(PUB, f));
+  const head = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">`;
+  const files: string[] = [];
+  for (const [slugName, urls] of Object.entries(perRubric)) {
+    for (let k = 0; k * 20 < urls.length; k++) {
+      const name = `sitemap-repertoire-${slugName}-${k + 1}.xml`; files.push(name);
+      writeFileSync(resolve(PUB, name), `${head}${urls.slice(k * 20, (k + 1) * 20).join("")}</urlset>`);
+      sitemapUrls.push(name);
+    }
+  }
+  writeFileSync(resolve(PUB, "sitemap-repertoire.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${BASE}/sitemap-repertoire-index.xml</loc></sitemap>${files.map((f) => `<sitemap><loc>${BASE}/${f}</loc></sitemap>`).join("")}</sitemapindex>`);
+  writeFileSync(resolve(PUB, "sitemap-repertoire-index.xml"), `${head}<url><loc>${BASE}/repertoire.html</loc></url></urlset>`);
   console.log(`[repertoire] ${total} titles (${trailers} trailers), ${sitemapUrls.length + 1} pages`);
 }
 main();
