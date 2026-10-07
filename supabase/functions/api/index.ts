@@ -706,8 +706,12 @@ async function handleBannerMediaUrl(req: Request): Promise<Response> {
   const data = await res.json();
   const signed = typeof data?.signedURL === "string" ? data.signedURL : "";
   if (!signed) return json({ error: "signing-failed" }, 502);
-  bannerUrlCache.set(path, { at: Date.now(), url: signed });
-  return json({ url: signed });
+  // Le service de stockage renvoie un chemin relatif : on le rend complet.
+  const absolute = signed.startsWith("http")
+    ? signed
+    : `${DB_URL}/storage/v1${signed.startsWith("/") ? "" : "/"}${signed}`;
+  bannerUrlCache.set(path, { at: Date.now(), url: absolute });
+  return json({ url: absolute });
 }
 
 async function buildNews(): Promise<NewsItem[]> {
