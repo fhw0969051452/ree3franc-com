@@ -69,7 +69,7 @@ function main() {
       const groups: [string, Item[]][] = [];
       for (const i of chunk) { const g = fr(i.genre); const last = groups[groups.length - 1]; if (last?.[0] === g) last[1].push(i); else groups.push([g, [i]]); }
       const pg = `<p class="pg">Pages : ${Array.from({ length: pages }, (_, k) => k + 1 === p ? `<b>${k + 1}</b>` : `<a href="${pageUrl(r.slug, k + 1)}">${k + 1}</a>`).join("")}</p>`;
-      const range = `${groups[0][0]} – ${groups[groups.length - 1][0]}`;
+      const range = groups[0][0] === groups[groups.length - 1][0] ? groups[0][0] : `${groups[0][0]} – ${groups[groups.length - 1][0]}`;
       const path = pageUrl(r.slug, p);
       const body = `<h1>${esc(r.name)}${p > 1 ? ` — page ${p}` : ""} sur Central 20158</h1><p>${esc(r.intro)} ${r.items.length} titres au total. Cette page : ${esc(range)}.</p>${toc}${pg}` +
         groups.map(([g, l]) => `<section><h2 id="${slug(g)}">${esc(r.name)} · ${esc(g)}</h2><ul class="g">${l.map((i) => card(i, r)).join("")}</ul></section>`).join("") + pg;
