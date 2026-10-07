@@ -7,7 +7,6 @@ import video3 from "@/assets/9cb5063160_1.mp4.asset.json";
 import video4 from "@/assets/9cb5061260_1.mp4.asset.json";
 import video5 from "@/assets/9cb5206160_1.mp4.asset.json";
 import bg11 from "@/assets/background-anime-11.webp.asset.json";
-import bg14 from "@/assets/background-anime-14.webp.asset.json";
 import bg15 from "@/assets/background-anime-15.webp.asset.json";
 import bg16 from "@/assets/background-anime-16.webp.asset.json";
 import bg17 from "@/assets/background-anime-17.webp.asset.json";
@@ -18,10 +17,9 @@ import bg21 from "@/assets/background-anime-21.webp.asset.json";
 import bg22 from "@/assets/background-anime-22.webp.asset.json";
 import bg23 from "@/assets/background-anime-23.webp.asset.json";
 import bg24 from "@/assets/background-anime-24.png.asset.json";
-import bg26 from "@/assets/background-anime-26.webp.asset.json";
 import bg27 from "@/assets/background-anime-27.webp.asset.json";
-import gardenStairs from "@/assets/garden-stairs-current.png.asset.json";
-import gardenSky from "@/assets/garden-sky-current.webp.asset.json";
+import gardenStairs from "@/assets/space-background-1.webp.asset.json";
+import gardenSky from "@/assets/space-background-2.webp.asset.json";
 
 const defaultBackgroundImage = "/footer-banner-background.jpg";
 
@@ -34,7 +32,6 @@ export type BackgroundVideoOption = {
 
 export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
   { id: "bg-pix-11", label: "Fond anime 4", url: bg11.url, mediaType: "image" },
-  { id: "bg-pix-14", label: "Fond anime 7", url: bg14.url, mediaType: "image" },
   { id: "bg-pix-15", label: "Fond anime 8", url: bg15.url, mediaType: "image" },
   { id: "bg-pix-16", label: "Fond anime 9", url: bg16.url, mediaType: "image" },
   { id: "bg-pix-17", label: "Fond anime 10", url: bg17.url, mediaType: "image" },
@@ -45,10 +42,9 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
   { id: "bg-pix-22", label: "Fond anime 15", url: bg22.url, mediaType: "image" },
   { id: "bg-pix-23", label: "Fond anime 16", url: bg23.url, mediaType: "image" },
   { id: "bg-pix-24", label: "Fond anime 17", url: bg24.url, mediaType: "image" },
-  { id: "bg-pix-26", label: "Fond anime 19", url: bg26.url, mediaType: "image" },
   { id: "bg-pix-27", label: "Fond anime 20", url: bg27.url, mediaType: "image" },
-  { id: "bg-garden-01", label: "Jardin 1", url: gardenStairs.url, mediaType: "image" },
-  { id: "bg-garden-02", label: "Jardin 2", url: gardenSky.url, mediaType: "image" },
+  { id: "bg-garden-01", label: "Univers 1", url: gardenStairs.url, mediaType: "image" },
+  { id: "bg-garden-02", label: "Univers 2", url: gardenSky.url, mediaType: "image" },
   { id: "bg-contact", label: "Fond image", url: defaultBackgroundImage, mediaType: "image" },
   { id: "bg-latest", label: "Fond 1", url: latestVideo.url },
   { id: "bg-new-default", label: "Fond 2", url: newDefaultVideo.url },
