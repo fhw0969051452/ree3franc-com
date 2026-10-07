@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Download, ExternalLink, Smartphone } from "lucide-react";
+import { Download, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
