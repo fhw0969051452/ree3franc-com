@@ -6,7 +6,7 @@ import { Suspense, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Lightformer, Environment, OrbitControls } from "@react-three/drei";
 import { AnimatePresence, motion } from "framer-motion";
-import { Boxes, CheckCircle2, Compass, LockKeyhole, PlayCircle, Shield } from "lucide-react";
+import { AudioLines, Boxes, CheckCircle2, Compass, LockKeyhole, PlayCircle, Shield, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StudioPersonaScene, type StudioPersona } from "@/components/bots/BotModels";
 import { PageShell } from "@/components/PageShell";
@@ -27,6 +27,7 @@ const PERSONAS: Array<{
 
 export const AiHub = () => {
   const [activeTab, setActiveTab] = useState<StudioPersona>("scout");
+  const [audioLinked, setAudioLinked] = useState(true);
   const { threeDSettings, shouldDisableHeavyEffects } = useMobileOptimization();
   const active = PERSONAS.find((persona) => persona.id === activeTab) ?? PERSONAS[0];
 
@@ -55,12 +56,15 @@ export const AiHub = () => {
 
         <div className="ai-studio-stage">
           <div className="ai-studio-canvas" data-testid="studio-3d-canvas">
+            <Button type="button" variant="ghost" size="icon" className="ai-studio-audio-link" aria-label={audioLinked ? "Désactiver la scène musicale" : "Relier le lecteur à la scène"} title={audioLinked ? "Scène reliée au lecteur" : "Relier le lecteur à la scène"} aria-pressed={audioLinked} onClick={() => setAudioLinked((value) => !value)} data-testid="studio-audio-link">
+              {audioLinked ? <AudioLines className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
+            </Button>
             <Canvas
               shadows={Boolean(threeDSettings.shadows)}
               dpr={threeDSettings.dpr}
-              frameloop={threeDSettings.frameloop as "always" | "demand" | "never"}
+              frameloop="always"
               gl={{ antialias: Boolean(threeDSettings.antialias), powerPreference: "high-performance" }}
-              camera={{ position: [0, 1.1, 9.2], fov: 43 }}
+              camera={{ position: [0, 2.2, 12.5], fov: 47 }}
             >
               <color attach="background" args={["#05110d"]} />
               <fog attach="fog" args={["#05110d", 10, 24]} />
@@ -69,7 +73,7 @@ export const AiHub = () => {
               <pointLight position={[-4, 2, 4]} color="#00ff9d" intensity={1.6} distance={12} />
               <pointLight position={[4, 1, 3]} color="#22d3ee" intensity={1.4} distance={12} />
               <Suspense fallback={null}>
-                <StudioPersonaScene key={activeTab} persona={activeTab} />
+                <StudioPersonaScene key={activeTab} persona={activeTab} audioLinked={audioLinked} crowdCount={shouldDisableHeavyEffects ? 30 : 96} />
                 {!shouldDisableHeavyEffects && (
                   <Environment resolution={64}>
                     <Lightformer intensity={2.2} position={[0, 5, 2]} scale={[8, 2, 1]} />
@@ -78,7 +82,7 @@ export const AiHub = () => {
                   </Environment>
                 )}
               </Suspense>
-              <OrbitControls enablePan={false} enableZoom minDistance={7.5} maxDistance={11} minPolarAngle={Math.PI / 2.8} maxPolarAngle={Math.PI / 1.75} minAzimuthAngle={-0.62} maxAzimuthAngle={0.62} />
+              <OrbitControls enablePan={false} enableZoom minDistance={8.5} maxDistance={15} minPolarAngle={Math.PI / 3.2} maxPolarAngle={Math.PI / 1.75} minAzimuthAngle={-0.78} maxAzimuthAngle={0.78} target={[0, 1.35, 0]} />
             </Canvas>
           </div>
 

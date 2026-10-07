@@ -2,11 +2,14 @@ import { useMemo, useRef, type RefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
+import { getStudioAudio } from "@/lib/studioAudioBus";
 
 export type StudioPersona = "scout" | "architect" | "sentinel";
 
 type PersonaProps = {
   active?: boolean;
+  audioLinked?: boolean;
+  crowdCount?: number;
 };
 
 const MINT = "#00ff9d";
@@ -26,16 +29,19 @@ function usePointerLook(root: RefObject<THREE.Group>, intensity = 0.16) {
   });
 }
 
-function Limb({ side, accent, gesture = "idle" }: { side: -1 | 1; accent: string; gesture?: "idle" | "scan" | "guard" }) {
+function Limb({ side, accent, gesture = "idle", audioLinked = true }: { side: -1 | 1; accent: string; gesture?: "idle" | "scan" | "guard"; audioLinked?: boolean }) {
   const ref = useRef<THREE.Group>(null);
   useFrame(({ clock }, rawDelta) => {
     const node = ref.current;
     if (!node) return;
     const dt = Math.min(rawDelta, 0.05);
     const t = clock.elapsedTime;
-    const target = gesture === "scan" && side === 1 ? -1.05 : gesture === "guard" ? -0.3 : Math.sin(t * 1.2 + side) * 0.08;
+    const audio = getStudioAudio();
+    const dancing = audioLinked && audio.playing;
+    const pace = audio.genre.includes("rock") || audio.genre.includes("metal") || audio.genre === "dubstep" ? 5.8 : audio.genre === "jazz" ? 3.2 : 4.2;
+    const target = dancing ? Math.sin(t * pace + side * 1.8) * (0.65 + audio.energy * 1.2) - 0.25 : gesture === "scan" && side === 1 ? -1.05 : gesture === "guard" ? -0.3 : Math.sin(t * 1.2 + side) * 0.08;
     node.rotation.x = THREE.MathUtils.damp(node.rotation.x, target, 5, dt);
-    node.rotation.z = side * (gesture === "guard" ? -0.42 : 0.14);
+    node.rotation.z = side * (dancing ? Math.sin(t * pace * 0.5) * 0.45 : gesture === "guard" ? -0.42 : 0.14);
   });
   return (
     <group ref={ref} position={[side * 0.78, 1.55, 0]}>
@@ -55,11 +61,14 @@ function Limb({ side, accent, gesture = "idle" }: { side: -1 | 1; accent: string
   );
 }
 
-function Leg({ side, accent }: { side: -1 | 1; accent: string }) {
+function Leg({ side, accent, audioLinked = true }: { side: -1 | 1; accent: string; audioLinked?: boolean }) {
   const ref = useRef<THREE.Group>(null);
-  useFrame(({ clock }) => {
+  useFrame(({ clock }, rawDelta) => {
     if (!ref.current) return;
-    ref.current.position.y = Math.sin(clock.elapsedTime * 1.4 + side) * 0.012;
+    const audio = getStudioAudio();
+    const pace = audio.genre.includes("rock") || audio.genre.includes("metal") ? 6.2 : 4.1;
+    const target = audioLinked && audio.playing ? Math.max(0, Math.sin(clock.elapsedTime * pace + side) * (0.14 + audio.energy * 0.22)) : Math.sin(clock.elapsedTime * 1.4 + side) * 0.012;
+    ref.current.position.y = THREE.MathUtils.damp(ref.current.position.y, target, 9, Math.min(rawDelta, 0.05));
   });
   return (
     <group ref={ref} position={[side * 0.34, 0.52, 0]}>
@@ -78,7 +87,7 @@ function Leg({ side, accent }: { side: -1 | 1; accent: string }) {
   );
 }
 
-function HumanoidCore({ persona, active = true }: { persona: StudioPersona; active?: boolean }) {
+function HumanoidCore({ persona, active = true, audioLinked = true }: { persona: StudioPersona; active?: boolean; audioLinked?: boolean }) {
   const root = useRef<THREE.Group>(null);
   const head = useRef<THREE.Group>(null);
   const chest = useRef<THREE.Mesh>(null);
@@ -94,7 +103,15 @@ function HumanoidCore({ persona, active = true }: { persona: StudioPersona; acti
   useFrame(({ clock }, rawDelta) => {
     const dt = Math.min(rawDelta, 0.05);
     const t = clock.elapsedTime;
-    if (root.current) root.current.position.y = Math.sin(t * 1.2) * 0.035;
+    const audio = getStudioAudio();
+    const dancing = audioLinked && audio.playing;
+    const genreCode = Array.from(audio.genre).reduce((sum, char) => sum + char.charCodeAt(0), 0) % 17;
+    const pace = audio.genre.includes("rock") || audio.genre.includes("metal") || audio.genre === "dubstep" ? 6.4 : audio.genre === "classique" || audio.genre === "ambiance" ? 2.7 : 4.4;
+    if (root.current) {
+      root.current.position.y = 0.1 + (dancing ? Math.max(0, Math.sin(t * pace) * (0.12 + audio.energy * 0.22)) : Math.sin(t * 1.2) * 0.035);
+      root.current.rotation.z = THREE.MathUtils.damp(root.current.rotation.z, dancing ? Math.sin(t * pace * 0.5 + genreCode) * (0.08 + audio.energy * 0.14) : 0, 8, dt);
+      root.current.rotation.y = THREE.MathUtils.damp(root.current.rotation.y, dancing ? Math.sin(t * pace * 0.24 + genreCode) * 0.34 : 0, 6, dt);
+    }
     if (head.current) {
       head.current.rotation.y = THREE.MathUtils.damp(head.current.rotation.y, Math.sin(t * 0.45) * 0.16, 4, dt);
       head.current.position.y = 2.55 + Math.sin(t * 1.25) * 0.025;
@@ -110,9 +127,9 @@ function HumanoidCore({ persona, active = true }: { persona: StudioPersona; acti
   });
 
   return (
-    <group ref={root} position={[0, -1.35, 0]}>
-      <Leg side={-1} accent={config.accent} />
-      <Leg side={1} accent={config.accent} />
+    <group ref={root} position={[0, 0.1, 0]}>
+      <Leg side={-1} accent={config.accent} audioLinked={audioLinked} />
+      <Leg side={1} accent={config.accent} audioLinked={audioLinked} />
 
       <group position={[0, 1.52, 0]}>
         <RoundedBox args={[1.18, 1.36, 0.72]} radius={0.22} smoothness={4} castShadow>
@@ -133,8 +150,8 @@ function HumanoidCore({ persona, active = true }: { persona: StudioPersona; acti
         ))}
       </group>
 
-      <Limb side={-1} accent={config.accent} gesture={config.gesture} />
-      <Limb side={1} accent={config.secondary} gesture={config.gesture} />
+      <Limb side={-1} accent={config.accent} gesture={config.gesture} audioLinked={audioLinked} />
+      <Limb side={1} accent={config.secondary} gesture={config.gesture} audioLinked={audioLinked} />
 
       <group ref={head} position={[0, 2.55, 0]}>
         <RoundedBox args={[0.92, 0.72, 0.72]} radius={0.24} smoothness={5} castShadow>
@@ -170,22 +187,75 @@ function HumanoidCore({ persona, active = true }: { persona: StudioPersona; acti
   );
 }
 
-function WaterDeck() {
+function WaterDeck({ audioLinked }: { audioLinked: boolean }) {
   const water = useRef<THREE.Mesh>(null);
   useFrame(({ clock }) => {
     const mat = water.current?.material;
-    if (mat && "emissiveIntensity" in mat) mat.emissiveIntensity = 0.2 + Math.sin(clock.elapsedTime * 1.2) * 0.08;
+    const audio = getStudioAudio();
+    if (mat && "emissiveIntensity" in mat) mat.emissiveIntensity = 0.25 + Math.sin(clock.elapsedTime * 1.2) * 0.08 + (audioLinked && audio.playing ? audio.energy * 2.4 : 0);
   });
   return (
-    <group position={[0, -2.05, 0]}>
-      <mesh receiveShadow><cylinderGeometry args={[3.7, 4.2, 0.42, 48]} /><meshStandardMaterial color={DEEP} metalness={0.8} roughness={0.22} /></mesh>
-      <mesh ref={water} position={[0, 0.23, 0]}><cylinderGeometry args={[3.45, 3.45, 0.05, 48]} /><meshStandardMaterial color={CYAN} emissive={CYAN} emissiveIntensity={0.22} metalness={0.7} roughness={0.08} /></mesh>
-      {[0, 1, 2].map((ring) => <mesh key={ring} position={[0, 0.29 + ring * 0.018, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[2.1 + ring * 0.55, 0.018, 8, 64]} /><meshStandardMaterial color={ring % 2 ? CYAN : MINT} emissive={ring % 2 ? CYAN : MINT} emissiveIntensity={1.5} /></mesh>)}
+    <group position={[0, -0.24, 0]}>
+      <mesh receiveShadow><cylinderGeometry args={[4.4, 4.8, 0.42, 48]} /><meshStandardMaterial color={DEEP} metalness={0.8} roughness={0.22} /></mesh>
+      <mesh ref={water} position={[0, 0.23, 0]}><cylinderGeometry args={[4.15, 4.15, 0.05, 48]} /><meshStandardMaterial color={CYAN} emissive={CYAN} emissiveIntensity={0.22} metalness={0.7} roughness={0.08} /></mesh>
+      {[0, 1, 2].map((ring) => <mesh key={ring} position={[0, 0.29 + ring * 0.018, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[2.6 + ring * 0.6, 0.018, 8, 64]} /><meshStandardMaterial color={ring % 2 ? CYAN : MINT} emissive={ring % 2 ? CYAN : MINT} emissiveIntensity={1.5} /></mesh>)}
     </group>
   );
 }
 
-function PortArchitecture({ persona }: { persona: StudioPersona }) {
+function ConcertCrowd({ count, audioLinked }: { count: number; audioLinked: boolean }) {
+  const bodies = useRef<THREE.InstancedMesh>(null);
+  const heads = useRef<THREE.InstancedMesh>(null);
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const people = useMemo(() => Array.from({ length: count }, (_, i) => {
+    const side = i % 2 ? 1 : -1;
+    const row = Math.floor(i / 12);
+    const lane = (i % 12) / 11;
+    return { x: side * (4.6 + row * 0.48 + lane * 1.8), z: -1.5 + lane * 5.8, phase: i * 1.73, scale: 0.72 + (i % 5) * 0.055 };
+  }), [count]);
+  useFrame(({ clock }) => {
+    const body = bodies.current;
+    const head = heads.current;
+    if (!body || !head) return;
+    const audio = getStudioAudio();
+    const pulse = audioLinked && audio.playing ? 1 + audio.energy * 2.2 : 0.35;
+    people.forEach((person, i) => {
+      const bounce = Math.max(0, Math.sin(clock.elapsedTime * (2.2 + pulse) + person.phase)) * 0.22 * pulse;
+      dummy.position.set(person.x, 0.55 + bounce, person.z);
+      dummy.scale.set(person.scale, person.scale * 1.35, person.scale);
+      dummy.rotation.y = person.x > 0 ? -1.25 : 1.25;
+      dummy.updateMatrix(); body.setMatrixAt(i, dummy.matrix);
+      dummy.position.y = 1.34 * person.scale + bounce;
+      dummy.scale.setScalar(person.scale * 0.48);
+      dummy.updateMatrix(); head.setMatrixAt(i, dummy.matrix);
+    });
+    body.instanceMatrix.needsUpdate = true;
+    head.instanceMatrix.needsUpdate = true;
+  });
+  return <group>
+    <instancedMesh ref={bodies} args={[undefined, undefined, count]} castShadow><capsuleGeometry args={[0.22, 0.54, 4, 7]} /><meshStandardMaterial color={STEEL} metalness={0.35} roughness={0.48} /></instancedMesh>
+    <instancedMesh ref={heads} args={[undefined, undefined, count]} castShadow><sphereGeometry args={[0.32, 8, 6]} /><meshStandardMaterial color={ICE} emissive={MINT} emissiveIntensity={0.22} /></instancedMesh>
+  </group>;
+}
+
+function StageLights({ audioLinked }: { audioLinked: boolean }) {
+  const rig = useRef<THREE.Group>(null);
+  useFrame(({ clock }, rawDelta) => {
+    if (!rig.current) return;
+    const audio = getStudioAudio();
+    const speed = audioLinked && audio.playing ? 0.7 + audio.energy * 2.4 : 0.25;
+    rig.current.rotation.y += Math.min(rawDelta, 0.05) * speed;
+    rig.current.rotation.z = Math.sin(clock.elapsedTime * speed) * 0.08;
+  });
+  return <group ref={rig} position={[0, 5.5, -1.5]}>
+    {[-3.6, -1.2, 1.2, 3.6].map((x, index) => <group key={x} position={[x, 0, 0]} rotation={[index % 2 ? 0.28 : -0.28, 0, index % 2 ? 0.35 : -0.35]}>
+      <mesh><cylinderGeometry args={[0.18, 0.28, 0.5, 12]} /><meshStandardMaterial color={STEEL} metalness={0.8} /></mesh>
+      <mesh position={[0, -2.2, 0]}><coneGeometry args={[1.1, 4, 18, 1, true]} /><meshBasicMaterial color={index % 2 ? CYAN : MINT} transparent opacity={0.085} side={THREE.DoubleSide} depthWrite={false} /></mesh>
+    </group>)}
+  </group>;
+}
+
+function PortArchitecture({ persona, audioLinked, crowdCount }: { persona: StudioPersona; audioLinked: boolean; crowdCount: number }) {
   const traffic = useRef<THREE.Group>(null);
   useFrame((_, rawDelta) => {
     if (!traffic.current) return;
@@ -195,7 +265,9 @@ function PortArchitecture({ persona }: { persona: StudioPersona }) {
   const pillars = useMemo(() => [-4.4, -2.8, 2.8, 4.4], []);
   return (
     <group>
-      <WaterDeck />
+      <WaterDeck audioLinked={audioLinked} />
+      <ConcertCrowd count={crowdCount} audioLinked={audioLinked} />
+      <StageLights audioLinked={audioLinked} />
       <group ref={traffic} position={[0, -0.65, -3.5]}>
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <mesh key={i} position={[Math.cos((i / 6) * Math.PI * 2) * 4.7, Math.sin(i) * 0.16, Math.sin((i / 6) * Math.PI * 2) * 1.6]}>
@@ -231,11 +303,11 @@ function PortArchitecture({ persona }: { persona: StudioPersona }) {
   );
 }
 
-export function StudioPersonaScene({ persona, active = true }: PersonaProps & { persona: StudioPersona }) {
+export function StudioPersonaScene({ persona, active = true, audioLinked = true, crowdCount = 72 }: PersonaProps & { persona: StudioPersona }) {
   return (
     <group>
-      <PortArchitecture persona={persona} />
-      <HumanoidCore persona={persona} active={active} />
+      <PortArchitecture persona={persona} audioLinked={audioLinked} crowdCount={crowdCount} />
+      <HumanoidCore persona={persona} active={active} audioLinked={audioLinked} />
     </group>
   );
 }
