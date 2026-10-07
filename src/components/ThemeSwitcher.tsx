@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Palette, Check } from "lucide-react";
+import { Wand2, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
