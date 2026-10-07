@@ -140,7 +140,7 @@ export const Footer = () => {
     // Position par défaut : centrée horizontalement, en bas de l'écran.
     setFloatingVideoPosition({
       left: Math.max(8, (window.innerWidth - box.width) / 2),
-      top: Math.max(8, window.innerHeight - box.height - 24),
+      top: Math.max(8, window.innerHeight - box.height - 8),
     });
   }, [floatingVideoPosition, box.width, box.height]);
 
@@ -196,7 +196,9 @@ export const Footer = () => {
       pointerY,
       startY: pointerY,
       box,
-      atBottom: rect.top >= maxTop - 6,
+      // Le panneau est « posé en bas » dès qu'il touche presque le bord :
+      // c'est là que le tirer vers le bas le retire.
+      atBottom: rect.top >= maxTop - 56,
     };
     setFloatingVideoPosition((position) => position ?? { left: rect.left, top: rect.top });
     setIsDraggingVideo(true);
