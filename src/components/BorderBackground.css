@@ -3,8 +3,8 @@
 .border-background-ribbon { width: 102%; height: 100%; animation: border-ribbon-roll 30s linear infinite alternate; }
 .border-background-tile { position: relative; width: 100%; height: 100%; overflow: hidden; }
 .border-background-image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-position: center; object-fit: cover; opacity: 1; filter: none; }
-.central-slideshow-image { position: absolute; inset: 22% 24%; width: 52%; height: 56%; z-index: 1; filter: none; }
-@media (max-width: 600px) { .central-slideshow-image { inset: 16% 12%; width: 76%; height: 68%; } }
+.central-slideshow-image { position: absolute; top: 24%; left: 17%; width: 66%; height: 63%; z-index: 1; filter: none; }
+@media (max-width: 600px) { .central-slideshow-image { top: 21%; left: 8%; width: 84%; height: 60%; } }
 .border-background-ribbon[data-playing="false"] { animation-play-state: paused; }
 .border-background-layer[data-mode="front"] { z-index: 45; }
 .border-background-layer[data-mode="minimized"] .border-background-frame { inset: auto 12px 90px auto; width: min(220px, 40vw); height: 130px; }
