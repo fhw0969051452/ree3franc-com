@@ -1,4 +1,5 @@
 # Roadmap
+ - [ ] Corriger les bordures zoomées en panneaux latéraux 3D avec images entières et commandes extérieures : ouverture, premier plan, réduction, masquage et maintien.
  
 - [x] Ajouter les quatre images de bordure en superposition transparente animée, avec lecture automatique, pause et ajout/retrait manuel.
 
