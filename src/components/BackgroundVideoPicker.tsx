@@ -5,7 +5,6 @@ import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/contexts/LocaleContext";
 import { UI_LANGUAGES } from "@/lib/uiI18n";
-import { BorderBackgroundControls } from '@/components/BorderBackgroundControls';
 import {
   BACKGROUND_VIDEOS,
   BACKGROUND_VIDEO_EVENT,
@@ -209,11 +208,16 @@ export const BackgroundVideoPicker = () => {
                 </div>
                 {notice && <p className="mb-2 text-xs text-foreground">{notice}</p>}
                 <div className="flex gap-3 overflow-x-auto pb-1">
-                  {allBackgrounds.filter((item) => item.mediaType === "image").map((item) => {
+                  {allBackgrounds.filter((item) => item.mediaType === "image").map((item, index) => {
                     const inShow = slideshow.includes(item.id);
                     return (
                       <div key={item.id} className="relative w-32 shrink-0 overflow-hidden rounded-xl border border-white/15">
-                        <img src={item.url} alt="" className={cn("aspect-video w-full object-cover", !inShow && "opacity-40")} />
+                        <div className="relative">
+                          <img src={item.url} alt={`Image ${String(index + 1).padStart(2, "0")}`} className={cn("aspect-video w-full object-cover", !inShow && "opacity-40")} />
+                          <span className="absolute left-1.5 top-1.5 rounded-md border border-white/20 bg-black/75 px-2 py-1 text-xs font-bold text-white">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                        </div>
                         <div className="flex items-center justify-between gap-1 p-1">
                           <button
                             type="button"
@@ -250,7 +254,6 @@ export const BackgroundVideoPicker = () => {
                 </button>
               </div>
 
-              <BorderBackgroundControls shrinkImage={shrinkImage} />
               <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2">
                 {BACKGROUND_VIDEOS.map((video) => {
                   const active = video.id === current;
