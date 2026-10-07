@@ -120,9 +120,11 @@
 - [x] Bouton fermer en bas à droite
 - [x] Médias bannière sur serveur (visibles par tous)
 - [x] Menu images : fond du site, couleur des textes, thème jour/nuit
-- [ ] Remonter les images centrales derrière la bannière.
-- [ ] Retirer les images carrées du défilement central.
-- [ ] Remplacer les deux fonds par les deux nouvelles images fournies.
-- [ ] Refaire l’installation Android/iOS avec l’icône fournie et nettoyer les anciens caches de l’application.
-- [ ] Agrandir les commandes mobiles et proposer toutes les rubriques sans barre bloquée.
-- [ ] Vérifier l’affichage mobile et sécuriser la lecture des médias de bannière.
+- [x] Remonter les images centrales derrière la bannière.
+- [x] Retirer les images carrées du défilement central.
+- [x] Remplacer les deux fonds par les deux nouvelles images fournies.
+- [x] Refaire l’installation Android/iOS avec l’icône fournie et nettoyer les anciens caches de l’application.
+- [x] Agrandir les commandes mobiles et proposer toutes les rubriques sans barre bloquée.
+- [x] Vérifier l’affichage et la navigation à 360, 390 et 430 pixels, et les nouveaux fichiers d’installation (installation réelle Android/iOS non vérifiable ici).
+- [ ] Confirmer le rendu des images servies par Lovable Assets dans l’aperçu hébergé : le serveur local ne les résout pas.
+- [ ] Sécuriser la lecture des médias de bannière : choix utilisateur requis, les fichiers publics sont bloqués par la politique de l’espace de travail.

@@ -59,7 +59,7 @@ const HANDLE_CLASS: Record<ResizeDir, string> = {
 
 const clampFooterVideoPosition = (position: FooterVideoPosition, box: FooterBannerBox): FooterVideoPosition => ({
   left: Math.min(Math.max(8, position.left), Math.max(8, window.innerWidth - box.width - 8)),
-  top: Math.min(Math.max(8, position.top), Math.max(8, window.innerHeight - box.height - 8)),
+  top: Math.min(Math.max(8, position.top), Math.max(8, window.innerHeight - box.height - (window.innerWidth < 768 ? 100 : 8))),
 });
 
 // Course du doigt vers le bas (fraction de la hauteur) avant que le relâchement retire la bannière.
@@ -165,9 +165,19 @@ export const Footer = () => {
     // Position par défaut : centrée horizontalement, en bas de l'écran.
     setFloatingVideoPosition({
       left: Math.max(8, (window.innerWidth - box.width) / 2),
-      top: Math.max(8, window.innerHeight - box.height - 8),
+      top: Math.max(8, window.innerHeight - box.height - (window.innerWidth < 768 ? 100 : 8)),
     });
   }, [floatingVideoPosition, box.width, box.height]);
+
+  useEffect(() => {
+    const fit = () => {
+      const next = clampFooterBannerBox(liveBoxRef.current);
+      setBox(next);
+      setFloatingVideoPosition((position) => position ? clampFooterVideoPosition(position, next) : null);
+    };
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;

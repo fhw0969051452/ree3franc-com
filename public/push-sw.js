@@ -1,15 +1,17 @@
-// Handlers push/notifications importes par le service worker genere (Workbox).
+// Notification-only worker: pages and media always come from the current site.
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
 self.addEventListener('push', (event) => {
   let payload = {};
   try { payload = event.data ? event.data.json() : {}; } catch (_) {
     payload = { body: event.data ? event.data.text() : '' };
   }
-  const title = payload.title || 'ree3franc';
+  const title = payload.title || 'Central 20158';
   event.waitUntil(
     self.registration.showNotification(title, {
-      body: payload.body || 'Nouveau contenu disponible sur ree3franc.',
-      icon: payload.icon || '/ree3franc-pwa-icon-192.png?v=24',
-      badge: payload.badge || '/ree3franc-pwa-icon-192.png?v=24',
+      body: payload.body || 'Nouveau contenu disponible sur Central 20158.',
+      icon: payload.icon || '/central-app-192-v26.png',
+      badge: payload.badge || '/central-app-192-v26.png',
       data: { url: payload.url || '/' },
       tag: payload.tag || 'lovanet-push',
       renotify: true,

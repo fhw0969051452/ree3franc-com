@@ -134,6 +134,10 @@ export const Navbar = () => {
   const scheduleNavCollapse = useCallback(
     (delay: number) => {
       clearNavCollapseTimer();
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        setNavVisible(true);
+        return;
+      }
       navCollapseTimerRef.current = window.setTimeout(() => {
         if (!navPinnedRef.current) setNavVisible(false);
       }, delay);

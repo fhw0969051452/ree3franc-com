@@ -9,7 +9,7 @@ type Settings = { images: BorderImage[]; removed: string[]; playing: boolean; mo
 export function getBorderSettings(locale: string): Settings {
   try {
     const stored = localStorage.getItem(key(locale));
-    const migrationKey = `${key(locale)}:two-new-gardens`;
+    const migrationKey = `${key(locale)}:two-space-backgrounds`;
     if (localStorage.getItem(migrationKey) !== 'done') {
       const previous = stored ? JSON.parse(stored) : {};
       const restarted = { images: [], removed: [], ...previous, playing: true, mode: 'edges' as const, pinned: false };
