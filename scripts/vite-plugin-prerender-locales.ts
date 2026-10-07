@@ -23,7 +23,7 @@ const OG_LOCALE: Record<Locale, string> = {
 
 type Meta = { title: string; description: string };
 
-const SITE = "https://ree3franc.com";
+const SITE = "https://ree-3.com";
 
 function localizedPath(route: string, locale: Locale) {
   const suffix = route === "/" ? "" : route;
@@ -65,7 +65,7 @@ function renderHead(locale: Locale, route: string, meta: Meta): string {
       description: meta.description,
       url: canonical,
       inLanguage: locale,
-      isPartOf: { "@type": "WebSite", "@id": "https://ree3franc.com/#website" },
+      isPartOf: { "@type": "WebSite", "@id": "https://ree-3.com/#website" },
     })}</script>`,
   ].join("\n    ");
 }
@@ -116,7 +116,7 @@ function rewriteHead(html: string, locale: Locale, route: string, meta: Meta): s
       description: meta.description,
       url: canonical,
       inLanguage: locale,
-      isPartOf: { "@type": "WebSite", "@id": "https://ree3franc.com/#website" },
+      isPartOf: { "@type": "WebSite", "@id": "https://ree-3.com/#website" },
     })}</script>`,
   ].join("\n    ");
   out = out.replace("</head>", `    ${injected}\n  </head>`);

@@ -4,7 +4,7 @@
 // Naver, Yep...). Ne fait jamais échouer le déploiement : toute erreur est
 // simplement journalisée.
 
-const SITE = "https://ree3franc.com";
+const SITE = "https://ree-3.com";
 const HOST = new URL(SITE).host;
 const INDEXNOW_KEY = "b7f3c1d94e2a4f5aa1c6d80e39b27c4f";
 const SITEMAPS = [
