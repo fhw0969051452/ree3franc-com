@@ -12,6 +12,7 @@ import { translateFree } from "@/lib/freeTranslate";
 import { PageShell } from "@/components/PageShell";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import UpcomingTextColors from "@/components/UpcomingTextColors";
 
 type Media = {
   id: number;
@@ -298,6 +299,7 @@ export default function AnimeCountdown() {
           </div>
         )}
         {items.length > 0 && (
+          <UpcomingTextColors>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="upcoming-article-grid">
             {items.slice(0, 30).map((m) => {
               const t = m.title.english || m.title.romaji;
@@ -317,6 +319,7 @@ export default function AnimeCountdown() {
               );
             })}
           </div>
+          </UpcomingTextColors>
         )}
       </section>
 
