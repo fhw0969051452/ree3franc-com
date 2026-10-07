@@ -221,11 +221,13 @@ export const Footer = () => {
       )}
       {typeof document !== "undefined" && createPortal(
         <div
-          className={`glass3d-panel fixed z-[100] aspect-video rounded-2xl border border-white/30 bg-white/10 shadow-2xl transition-[opacity,transform] duration-150 ${isVideoDismissed ? "pointer-events-none scale-95 opacity-0" : "opacity-100"}`}
+          className={`glass3d-panel fixed z-[100] aspect-video rounded-2xl border border-white/30 bg-white/10 shadow-2xl transition-[opacity,transform] duration-150 ${isDraggingVideo ? "cursor-grabbing" : "cursor-grab"} ${isVideoDismissed ? "pointer-events-none scale-95 opacity-0" : "opacity-100"}`}
           style={{
             width: `min(${isVideoCompact ? "72vw" : "94vw"}, ${videoWidthPx}px)`,
+            touchAction: "none",
             ...(floatingVideoPosition ? { left: floatingVideoPosition.left, top: floatingVideoPosition.top } : {}),
           }}
+          onPointerDown={handleVideoPointerDown}
           data-testid="footer-draggable-video"
         >
           <div className="absolute inset-0 overflow-hidden rounded-2xl">
