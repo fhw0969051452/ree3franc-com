@@ -127,7 +127,7 @@
 - [x] Agrandir les commandes mobiles et proposer toutes les rubriques sans barre bloquée.
 - [x] Vérifier l’affichage et la navigation à 360, 390 et 430 pixels, et les nouveaux fichiers d’installation (installation réelle Android/iOS non vérifiable ici).
 - [x] Confirmer les deux nouvelles images sur l’hébergement : réponses 200 et formats 1920×1080 / 1280×720 ; le serveur local ne résout pas ces images.
-- [ ] Sécuriser la lecture des médias de bannière : choix utilisateur requis, les fichiers publics sont bloqués par la politique de l’espace de travail.
+- [x] Sécuriser la lecture des médias de bannière : fichiers privés, lien temporaire délivré par le serveur pour les médias publiés, écriture réservée aux administrateurs, protection contre le téléchargement en un clic.
 - [x] Rendre le panneau des modes blanc translucide avec textes blancs forts.
 - [x] Ajouter l’installation Android/iOS et l’accès au site publié dans ce panneau ; vérifier le panneau à 390 px, les instructions et l’application du mode.
 
@@ -139,3 +139,7 @@
 - [x] Panneaux en menu 3D type carrousel (comme Monde), glissement libre dans les deux sens, forte interactivité 3D
 - [x] Rehausser le panneau « Disposition du menu » (hauteur réelle + marge au-dessus de la barre).
 - [x] Magasin : passer Photo/Cinéma et les ambiances en icônes seules, rangées sous les boutons Navigation libre / Quai Littoral ; changer l icône 3D du thème (baguette).
+
+## Bannière (demande 17:07)
+- [x] Retirer de la bannière les images 4, 5 et 6 (les trois couples en tenue noire, gare écran départs, gare quai) ; ordre conservé : vidéo d'origine, vidéo fournie, groupe au forum, couple au balcon.
+- [x] Retirer aussi ces trois images de la mémoire des appareils qui les avaient gardées ; vérifier les quatre positions affichées (les fichiers restent disponibles sur l'hébergement en cas de retour).
