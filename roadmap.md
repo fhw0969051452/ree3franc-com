@@ -1,6 +1,6 @@
 # Roadmap
-- [ ] Restaurer les deux jardins défilants derrière les images centrales, avec cadres doux et marges fines, comme sur la capture.
-- [ ] Rétablir les cadres arrondis, les dimensions centrées et le pourtour noir neutre du défilement ; retirer le voile du grand lecteur Sélection et réparer l’agrandissement/réduction des petits lecteurs.
+- [x] Restaurer les deux jardins défilants derrière les images centrales, avec cadres doux et marges fines, comme sur la capture.
+- [x] Rétablir les cadres arrondis, les dimensions centrées et le pourtour noir neutre du défilement ; retirer le voile du grand lecteur Sélection et réparer l’agrandissement/réduction des petits lecteurs.
 - [x] Ajouter dans le menu un gestionnaire autonome pour importer, glisser et réordonner les images du défilement sans planche externe.
 - [x] Retirer du défilement de devant les images numérotées 01, 02, 03, 05, 06 et 18, puis réinitialiser la sélection sans doublon.
 - [x] Déplacer les deux jardins du fond dans la liste numérotée des images de devant, supprimer les doublons et garantir un cycle complet sans répétition.
