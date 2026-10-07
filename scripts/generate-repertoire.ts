@@ -32,6 +32,18 @@ async function films(): Promise<Item[]> {
       }
     } catch (e) { console.warn("[repertoire] films", t, (e as Error).message); }
   }
+  if (!out.length) {
+    for (const g of ["Action","Comedy","Drama","Thriller","Horror","Sci-Fi","Romance","Adventure","Family","Crime","Fantasy","Animation"]) {
+      try {
+        const j = await json(`https://v3-cinemeta.strem.io/catalog/movie/top/genre=${g}.json`);
+        for (const m of j.metas ?? []) {
+          const key = m.name?.toLowerCase(); if (!key || seen.has(key) || !m.poster) continue; seen.add(key);
+          const yt = m.trailers?.[0]?.source;
+          out.push({ title: m.name, year: m.releaseInfo, summary: m.description, image: m.poster, genre: g, trailer: yt ? `https://www.youtube.com/watch?v=${yt}` : undefined, link: `${BASE}/cinema` });
+        }
+      } catch (e) { console.warn("[repertoire] cinemeta", g, (e as Error).message); }
+    }
+  }
   return out;
 }
 
