@@ -83,23 +83,7 @@ export const BackgroundVideoPicker = () => {
   const onUpload = async (event: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files ?? []);
     event.target.value = "";
-    let added = 0;
-    for (const file of files) {
-      try {
-        const url = await shrinkImage(file);
-        if (!addCustomBackground(url, file.name.replace(/\.[^.]+$/, ""), locale)) {
-          setNotice("Stockage du navigateur plein : retirez une image avant d'en ajouter.");
-          break;
-        }
-        added += 1;
-      } catch {
-        setNotice("Image illisible.");
-      }
-    }
-    if (added) {
-      setNotice(`${added} image(s) ajoutée(s) au défilement.`);
-      setBackgroundVideoId(DEFAULT_BACKGROUND_VIDEO_ID, scope, pathname);
-    }
+    await importFiles(files);
   };
 
   const importFiles = async (files: File[]) => {
