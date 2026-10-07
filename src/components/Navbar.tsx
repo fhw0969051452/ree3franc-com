@@ -1,3 +1,4 @@
+import { Rubrics3DCarousel } from "./Rubrics3DCarousel";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ChevronDown,
@@ -582,12 +583,13 @@ export const Navbar = () => {
         </div>
       </header>
       <Dialog open={rubricsOpen} onOpenChange={setRubricsOpen}>
-        <DialogContent className="rubrics-dialog bg-background/95 text-foreground" aria-describedby={undefined}>
+        <DialogContent className="rubrics-dialog glass-clear-panel" aria-describedby={undefined}>
           <DialogTitle className="pr-10">{t("categories")}</DialogTitle>
-          <nav className="rubrics-grid" aria-label={t("categories")}>
+          <div className="md:hidden"><Rubrics3DCarousel items={rotatingDestinations} onPick={() => setRubricsOpen(false)} isActive={isActivePath} /></div>
+          <nav className="rubrics-grid hidden md:grid" aria-label={t("categories")}>
             {rotatingDestinations.map((item) => {
               const Icon = item.icon;
-              return <Button key={item.to} asChild variant="outline" className="gap-3" onClick={() => setRubricsOpen(false)}>
+              return <Button key={item.to} asChild variant="outline" className="capture-pill gap-3" onClick={() => setRubricsOpen(false)}>
                 <Link to={item.to} aria-current={isActivePath(item.to) ? "page" : undefined}><Icon aria-hidden="true" /><span>{item.label}</span></Link>
               </Button>;
             })}

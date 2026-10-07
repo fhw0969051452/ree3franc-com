@@ -195,12 +195,12 @@ export const BackgroundVideoPicker = () => {
       {open &&
         createPortal(
           <div
-            className={cn("fixed inset-0 z-[120] flex items-end justify-center p-4 sm:items-center", lightPanel ? "bg-black/10" : "bg-black/70")}
+            className="fixed inset-0 z-[120] flex items-end justify-center bg-transparent p-3 sm:items-center"
             onClick={() => setOpen(false)}
             data-testid="background-video-carousel"
           >
             <div
-              className={cn("w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl p-5 backdrop-blur-xl", lightPanel ? "border border-white/60 bg-white/15 text-white shadow-[0_8px_40px_rgba(0,0,0,0.35)] [&_*]:!text-white [&_*]:[text-shadow:0_1px_3px_rgba(0,0,0,0.85)]" : "border border-emerald-400/30 bg-[rgba(6,20,16,0.92)] shadow-[0_0_60px_rgba(0,255,157,0.18)]")}
+              className="glass-clear-panel glass-tilt w-full max-w-2xl max-h-[72vh] overflow-y-auto rounded-3xl p-4"
               data-panel-mode={lightPanel ? "light" : "dark"}
               onClick={(event) => event.stopPropagation()}
             >
