@@ -148,3 +148,4 @@
 ## Bannière (demande 17:07)
 - [x] Retirer de la bannière les images 4, 5 et 6 (les trois couples en tenue noire, gare écran départs, gare quai) ; ordre conservé : vidéo d'origine, vidéo fournie, groupe au forum, couple au balcon.
 - [x] Retirer aussi ces trois images de la mémoire des appareils qui les avaient gardées ; vérifier les quatre positions affichées (les fichiers restent disponibles sur l'hébergement en cas de retour).
+- [x] Ajouter l’image de la gare futuriste fournie après le quatrième média de la bannière, sans changer les quatre premiers.
