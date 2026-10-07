@@ -275,7 +275,7 @@ export const Navbar = () => {
     const rect = positionToggleRef.current?.getBoundingClientRect();
     if (!rect) return;
     const menuWidth = 190;
-    const menuHeight = 176;
+    const menuHeight = 280;
     if (navPosition === "top") {
       setPositionMenuStyle({
         top: Math.min(rect.bottom + 8, window.innerHeight - menuHeight - 8),
