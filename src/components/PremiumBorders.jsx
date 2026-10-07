@@ -112,8 +112,11 @@ export const PremiumBorders = () => {
 
   useEffect(() => {
     setResting(false);
+  }, [backgroundVideoUrl]);
+
+  useEffect(() => {
     setSequenceIndex(0);
-  }, [backgroundVideoUrl, locale]);
+  }, [backgroundVideoId, locale]);
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background">

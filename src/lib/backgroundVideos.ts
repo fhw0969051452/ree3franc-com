@@ -75,7 +75,7 @@ const BACKGROUND_LOCALES = ["fr", "en", "es", "de", "it", "pt", "ja", "zh", "ko"
 export const BACKGROUND_VIDEO_STORAGE_KEY = "lovanet:background-video";
 const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "lovanet:background-video-default:v8";
 export const BACKGROUND_VIDEO_PAGES_KEY = "lovanet:background-video-pages";
-export const BACKGROUND_VIDEO_PLAYBACK_KEY = "lovanet:background-video-playback";
+export const BACKGROUND_VIDEO_PLAYBACK_KEY = "central:background-playback:v2";
 export const BACKGROUND_VIDEO_EVENT = "lovanet:background-video-change";
 
 /** Clé de page normalisée à partir du chemin courant. */

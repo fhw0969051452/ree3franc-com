@@ -1,62 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ree3franc.com/</loc>
+    <loc>https://ree-3.com/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/moments</loc>
+    <loc>https://ree-3.com/moments</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/cinema</loc>
+    <loc>https://ree-3.com/cinema</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/prochainement</loc>
+    <loc>https://ree-3.com/prochainement</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/selection</loc>
+    <loc>https://ree-3.com/selection</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/studio-ia</loc>
+    <loc>https://ree-3.com/studio-ia</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/monde</loc>
+    <loc>https://ree-3.com/monde</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/actus</loc>
+    <loc>https://ree-3.com/actus</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/magasin</loc>
+    <loc>https://ree-3.com/magasin</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/nous-ecrire</loc>
+    <loc>https://ree-3.com/nous-ecrire</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/podium</loc>
+    <loc>https://ree-3.com/podium</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ree3franc.com/legals</loc>
+    <loc>https://ree-3.com/legals</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

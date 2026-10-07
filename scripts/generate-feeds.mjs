@@ -10,7 +10,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 
-const SITE = "https://ree3franc.com";
+const SITE = "https://ree-3.com";
 const PUBLIC_DIR = resolve(process.cwd(), "public");
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;

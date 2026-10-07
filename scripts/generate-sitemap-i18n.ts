@@ -5,7 +5,7 @@
 import { writeFileSync } from "fs";
 import { resolve } from "path";
 
-const BASE_URL = "https://ree3franc.com";
+const BASE_URL = "https://ree-3.com";
 const DEFAULT_LOCALE = "fr";
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 import { SUPPORTED_LOCALES as LOCALES } from "../src/lib/seoI18n";

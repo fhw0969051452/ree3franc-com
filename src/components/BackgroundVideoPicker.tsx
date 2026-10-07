@@ -242,7 +242,7 @@ export const BackgroundVideoPicker = () => {
                 </div>
                 <button
                   type="button"
-                  onClick={() => choose(DEFAULT_BACKGROUND_VIDEO_ID)}
+                  onClick={() => { choose(DEFAULT_BACKGROUND_VIDEO_ID); setBackgroundVideoPlaying(true, pathname); setPlaying(true); }}
                   className="nav-theme-chip mt-2 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[0.65rem] uppercase tracking-[0.14em] text-foreground"
                 >
                   <Play className="h-3.5 w-3.5" /> Lancer le défilement

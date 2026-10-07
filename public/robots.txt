@@ -45,12 +45,12 @@ Allow: /
 Host: ree3franc.com
 
 # XML sitemaps
-Sitemap: https://ree3franc.com/sitemap.xml
-Sitemap: https://ree3franc.com/sitemap-pages.xml
-Sitemap: https://ree3franc.com/sitemap-locales.xml
-Sitemap: https://ree3franc.com/sitemap-index.xml
-Sitemap: https://ree3franc.com/sitemap-i18n.xml
-Sitemap: https://ree3franc.com/sitemap-actualites.xml
-Sitemap: https://ree3franc.com/sitemap-images.xml
-Sitemap: https://ree3franc.com/sitemap-videos.xml
-Sitemap: https://ree3franc.com/news-sitemap.xml
+Sitemap: https://ree-3.com/sitemap.xml
+Sitemap: https://ree-3.com/sitemap-pages.xml
+Sitemap: https://ree-3.com/sitemap-locales.xml
+Sitemap: https://ree-3.com/sitemap-index.xml
+Sitemap: https://ree-3.com/sitemap-i18n.xml
+Sitemap: https://ree-3.com/sitemap-actualites.xml
+Sitemap: https://ree-3.com/sitemap-images.xml
+Sitemap: https://ree-3.com/sitemap-videos.xml
+Sitemap: https://ree-3.com/news-sitemap.xml
