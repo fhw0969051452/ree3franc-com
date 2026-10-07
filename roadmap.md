@@ -128,5 +128,5 @@
 - [x] Vérifier l’affichage et la navigation à 360, 390 et 430 pixels, et les nouveaux fichiers d’installation (installation réelle Android/iOS non vérifiable ici).
 - [x] Confirmer les deux nouvelles images sur l’hébergement : réponses 200 et formats 1920×1080 / 1280×720 ; le serveur local ne résout pas ces images.
 - [ ] Sécuriser la lecture des médias de bannière : choix utilisateur requis, les fichiers publics sont bloqués par la politique de l’espace de travail.
-- [ ] Rendre le panneau des modes blanc translucide avec textes blancs forts.
-- [ ] Ajouter l’installation Android/iOS et l’accès au site publié dans ce panneau, puis vérifier.
+- [x] Rendre le panneau des modes blanc translucide avec textes blancs forts.
+- [x] Ajouter l’installation Android/iOS et l’accès au site publié dans ce panneau ; vérifier le panneau à 390 px, les instructions et l’application du mode.
