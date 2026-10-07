@@ -23,7 +23,9 @@ import {
   MUSIC_GENRES, MusicTrack, fetchGenreTracks, fetchCloudTracks, getStoredCloudTracks, prefetchAllGenres,
   makeLocalTrack, uploadCloudTrack,
 } from "@/lib/musicLibrary";
+import { SITE_AMBIENCE } from "@/lib/siteModeAmbience";
 import { updateStudioAudio } from "@/lib/studioAudioBus";
+import { Button } from "@/components/ui/button";
 
 
 
@@ -43,11 +45,11 @@ function shuffledIds(ids: string[]) {
   return result;
 }
 
-export default function GlassMusicPlayer({ className = "" }: { className?: string }) {
+export default function GlassMusicPlayer({ className = "", ambienceCategory }: { className?: string; ambienceCategory?: string }) {
   const isAdmin = useIsAdmin();
   const { toast } = useToast();
 
-  const [genre, setGenre] = useState(MUSIC_GENRES[0].id);
+  const [genre, setGenre] = useState(ambienceCategory ? SITE_AMBIENCE[ambienceCategory]?.[0] ?? "ambiance" : MUSIC_GENRES[0].id);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
@@ -77,7 +79,16 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
   const analyserRef = useRef<AnalyserNode | null>(null);
   const rafRef = useRef<number | null>(null);
 
-  const tracks = useMemo(() => [...local, ...cloud, ...remote], [local, cloud, remote]);
+  const ambientGenres = ambienceCategory ? SITE_AMBIENCE[ambienceCategory] ?? ["ambiance"] : null;
+  const tracks = useMemo(() => {
+    const list = [...local, ...cloud, ...remote];
+    return ambienceCategory ? list.filter(t => (SITE_AMBIENCE[ambienceCategory] ?? ["ambiance"]).includes(t.genre) || t.source === "local") : list;
+  }, [local, cloud, remote, ambienceCategory]);
+  useEffect(() => {
+    if (!ambienceCategory) return;
+    audioRef.current?.pause(); setPlaying(false); setIndex(0); setTone(null); setPage(1); setQuery(""); setSearch("");
+    setGenre(SITE_AMBIENCE[ambienceCategory]?.[0] ?? "ambiance");
+  }, [ambienceCategory]);
   useEffect(() => {
     if (!remote.length) return;
     const nextIds = remote.slice(0, 50).map((item) => item.id);
@@ -85,14 +96,14 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
   }, [remote]);
 
   const playlistTracks = useMemo(() => {
-    const hidden = preloadedRemoved ? new Set(preloadedIds) : null;
+    const hidden = !ambienceCategory && preloadedRemoved ? new Set(preloadedIds) : null;
     const available = hidden ? tracks.filter((item) => !hidden.has(item.id)) : tracks;
     if (!mixedPlaylist) return available;
     const byId = new Map(available.map((item) => [item.id, item]));
     const ordered = playlistOrder.map((id) => byId.get(id)).filter((item): item is MusicTrack => Boolean(item));
     const orderedIds = new Set(ordered.map((item) => item.id));
     return [...ordered, ...available.filter((item) => !orderedIds.has(item.id))];
-  }, [mixedPlaylist, playlistOrder, preloadedIds, preloadedRemoved, tracks]);
+  }, [mixedPlaylist, playlistOrder, preloadedIds, preloadedRemoved, tracks, ambienceCategory]);
   const visibleTracks = useMemo(
     () => (tone ? playlistTracks.filter((t) => TONE_GENRES[tone].includes(t.genre)) : playlistTracks),
     [playlistTracks, tone],
@@ -129,9 +140,9 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
     let cancelled = false;
     getStoredCloudTracks().then((list) => { if (!cancelled && list.length) setCloud(list); }).catch(() => {});
     fetchCloudTracks().then((list) => { if (!cancelled) setCloud(list); }).catch(() => {});
-    const idle = window.setTimeout(() => { void prefetchAllGenres(); }, 2500);
+    const idle = window.setTimeout(() => { if (!ambienceCategory) void prefetchAllGenres(); }, 2500);
     return () => { cancelled = true; window.clearTimeout(idle); };
-  }, []);
+  }, [ambienceCategory]);
 
   const ensureGraph = useCallback(() => {
     const el = audioRef.current;
@@ -164,7 +175,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
       if (!ctx2d) return;
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
-      if (canvas.width !== Math.floor(rect.width * dpr)) {
+      if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
         canvas.width = Math.floor(rect.width * dpr);
         canvas.height = Math.floor(rect.height * dpr);
       }
@@ -253,7 +264,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
       ctx2d.shadowBlur = 0;
 
       const energy = sum / (bars * 255);
-      updateStudioAudio({ energy, playing: playing && !visualizerPaused, genre: track?.genre || genre, tone });
+      if (playing) updateStudioAudio({ energy, playing: true, genre: track?.genre || genre, tone });
       const shell = shellRef.current;
       if (shell) {
         shell.style.setProperty("--audio-energy", energy.toFixed(3));
@@ -264,8 +275,8 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
    }, [genre, playing, tone, track, visualizerPaused]);
 
   useEffect(() => {
-    updateStudioAudio({ playing, genre: track?.genre || genre, tone });
-    return () => updateStudioAudio({ playing: false, energy: 0 });
+    if (playing) updateStudioAudio({ playing: true, genre: track?.genre || genre, tone });
+    return () => { if (playing) updateStudioAudio({ playing: false, energy: 0 }); };
   }, [genre, playing, tone, track?.genre]);
 
   useEffect(() => {
@@ -333,8 +344,8 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
 
   /** « Charger plus » : en mode ton, on avance dans les genres du ton puis on pagine. */
   const loadMore = useCallback(() => {
-    if (tone) {
-      const list = TONE_FETCH[tone];
+    if (ambientGenres || tone) {
+      const list = ambientGenres ?? (tone ? TONE_FETCH[tone] : []);
       const idx = list.indexOf(genre);
       if (idx >= 0 && idx < list.length - 1) {
         setPage(1);
@@ -343,7 +354,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
       }
     }
     setPage((p) => p + 1);
-  }, [tone, genre]);
+  }, [tone, genre, ambientGenres]);
 
   const onVisitorFiles = (files: FileList | null) => {
     if (!files?.length) return;
@@ -528,12 +539,15 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
         </div>
       </div>
 
-      <div className="chrome-rgb-pill is-panel relative mt-4 max-h-80 overflow-y-auto p-3">
+      <div className="chrome-rgb-pill is-panel relative mt-4 max-h-80 overflow-y-auto p-3" data-ambience-category={ambienceCategory}>
         <div className="chrome-rgb-text mb-2 flex items-center gap-2 px-2 text-[11px] font-bold uppercase tracking-wide">
           <ListMusic className="h-4 w-4" /> Playlist ambiance
         </div>
 
-        <div className="mb-3 flex items-center justify-center gap-2" role="group" aria-label="Filtrer par ton">
+        {ambientGenres && <div className="mb-3 flex flex-wrap justify-center gap-2" data-testid="ambience-genres">
+          {ambientGenres.map(id => <Button key={id} variant="ghost" className={`chrome-rgb-pill ${genre === id ? "is-active" : ""}`} aria-pressed={genre === id} onClick={() => { setGenre(id); setPage(1); setQuery(""); setSearch(""); }} data-genre={id}>{MUSIC_GENRES.find(g => g.id === id)?.label ?? id}</Button>)}
+        </div>}
+        <div className="mb-3 flex items-center justify-center gap-2" role="group" aria-label="Filtrer par ton" hidden={Boolean(ambienceCategory)}>
           <button
             type="button"
             onClick={() => selectTone("doux")}

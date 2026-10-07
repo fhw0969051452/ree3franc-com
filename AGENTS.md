@@ -23,3 +23,5 @@
 
 - Render the shared Studio rig and environment in every active site-mode category, selecting category props and versioned scenery; source animal GLBs as hosted CC0 assets to avoid geometry placeholders and external runtime dependencies.
 - Keep day/night appearance in data-site-theme independently of category selection in data-site-mode, so delayed appearance loading cannot erase the chosen scene.
+
+- Keep all fifty scene layouts deterministic in a category/version catalog with batched modular scenery; scoped category playlists reuse the existing audio library without autoplay or AI music generation.

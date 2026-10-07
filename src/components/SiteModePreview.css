@@ -300,3 +300,5 @@ html[data-site-mode^="pets-"] .site-mode-atmosphere { opacity: 0.23; }
   .site-mode-experience .site-mode-shortcuts, .site-mode-experience .site-mode-controls { grid-column: 1; grid-row: auto; }
   .site-mode-stage { height: 460px; }
 }
+
+.site-mode-ambience { grid-column: 1 / -1; min-width: 0; width: 100%; }

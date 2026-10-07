@@ -106,9 +106,9 @@ export function StudioPeople({ count, audioLinked, palette, variant = 0, animate
     if (!animate && meshes.current[0]?.userData.initialized) return;
     const dt = Math.min(rawDelta, .05);
     const audio = getStudioAudio();
-    const dance = audioLinked && audio.playing;
+    const dance = audioLinked && animate;
     const speed = /rock|metal|dubstep|electro/i.test(audio.genre) ? 5.6 : /jazz|class|ambiance/i.test(audio.genre) ? 2.6 : 4;
-    const energy = dance ? .35 + audio.energy * .65 : .06;
+    const energy = dance ? (audio.playing ? .35 + audio.energy * .65 : .35) : .06;
     people.forEach((person, i) => {
       const j = person.joints;
       const t = clock.elapsedTime * speed + person.phase;

@@ -7,6 +7,8 @@ import { Pause, Play, RotateCcw, SlidersHorizontal, Sparkles } from "lucide-reac
 import { getSiteModeProfile } from "@/components/SiteModePicker";
 import { type ActiveMode } from "@/components/SiteModeAtmosphere";
 import { SiteModeScene } from "@/components/bots/SiteModeScene";
+import GlassMusicPlayer from "@/components/GlassMusicPlayer";
+import { MODE_LAYOUTS } from "@/lib/siteModeAmbience";
 import { cn } from "@/lib/utils";
 
 const readMode = (): ActiveMode | null => {
@@ -78,14 +80,15 @@ export const SiteModeExperienceBar = () => {
           <input type="range" min="15" max="100" value={intensity} onChange={(event) => setIntensity(Number(event.currentTarget.value))} aria-label="Intensité des effets et de la scène 3D" />
         </label>
       </div>
-      <div className="site-mode-stage" data-testid="site-mode-3d-stage" data-category={profile.category.id} data-version={profile.version}>
+      <div className="site-mode-stage" data-testid="site-mode-3d-stage" data-category={profile.category.id} data-version={profile.version} data-layout={MODE_LAYOUTS[profile.category.id]?.[profile.index]}>
         <ErrorBoundary fallback={<div className="site-mode-object-fallback"><Icon className="h-8 w-8" /></div>}>
           <Canvas key={`${mode.id}-${resetKey}`} camera={{ position: [0, 4.2, 15], fov: 48 }} dpr={[.7, 1.25]} frameloop={isAnimating ? "always" : "demand"} gl={{ antialias: true, powerPreference: "low-power" }}>
-            <SiteModeScene category={profile.category.id} version={profile.version} accent={mode.accent} secondary={mode.secondary} animate={isAnimating} />
+            <SiteModeScene category={profile.category.id} version={profile.version} accent={mode.accent} secondary={mode.secondary} animate={isAnimating} intensity={intensity} />
             <OrbitControls target={[0, 1.4, -1]} minDistance={6} maxDistance={25} maxPolarAngle={Math.PI / 2.05} enablePan />
           </Canvas>
         </ErrorBoundary>
       </div>
+      <div className="site-mode-ambience" data-testid="site-mode-ambience"><GlassMusicPlayer key={profile.category.id} ambienceCategory={profile.category.id} /></div>
     </section>
   );
 };
