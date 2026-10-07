@@ -6831,10 +6831,10 @@ html[data-nav-carousel] .quicknav-floating a:hover {
 }
 [data-testid="global-image-background"].square-edge-right {
   object-position: right center !important;
-  /* Image carrée : beaucoup plus petite, collée au bord droit et centrée verticalement. */
-  inset: auto 0 50% auto !important;
-  width: 30vh !important;
-  height: 30vh !important;
+  /* Image carrée : agrandie et décalée du bord droit, centrée verticalement. */
+  inset: auto 4vw 50% auto !important;
+  width: 44vh !important;
+  height: 44vh !important;
   left: auto !important;
   bottom: 50% !important;
   transform: translateY(50%);

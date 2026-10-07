@@ -26,6 +26,9 @@ export const PremiumBorders = () => {
   const [playing, setPlaying] = useState(() => isBackgroundVideoPlaying(pathname));
   const [resting, setResting] = useState(false);
   const [imageShape, setImageShape] = useState({ url: '', square: false });
+  // Chaque changement (composition du diaporama, lecture, choix) force un
+  // re-rendu même si l'état reste identique, sinon l'affichage ne suit pas.
+  const [backgroundRevision, setBackgroundRevision] = useState(0);
   const backgroundVideoSequence = getBackgroundVideoSequence(backgroundVideoId, locale);
   const activeBackgroundVideo = backgroundVideoSequence[sequenceIndex] ?? backgroundVideoSequence[0];
   const backgroundVideoUrl = activeBackgroundVideo.url;
@@ -38,6 +41,7 @@ export const PremiumBorders = () => {
       setBackgroundVideoIdState(getStoredBackgroundVideoId(pathname));
       setSequenceIndex(0);
       setPlaying(isBackgroundVideoPlaying(pathname));
+      setBackgroundRevision((revision) => revision + 1);
     };
     sync();
     window.addEventListener(BACKGROUND_VIDEO_EVENT, sync);
