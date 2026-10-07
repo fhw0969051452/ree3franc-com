@@ -8,7 +8,7 @@ type HubMode = "free" | "ferry";
 
 const HubModeSwitch = ({ mode, onChange }: { mode: HubMode; onChange: (m: HubMode) => void }) => (
   <div
-    className="hub-theme-excluded fixed bottom-3 left-1/2 z-[60] flex -translate-x-1/2 gap-1.5 rounded-xl border border-primary/35 bg-background/80 px-1.5 py-1.5 backdrop-blur-md"
+    className="hub-theme-excluded fixed bottom-12 left-1/2 z-[60] flex -translate-x-1/2 gap-1.5 rounded-xl border border-primary/35 bg-background/80 px-1.5 py-1.5 backdrop-blur-md"
     data-theme-exclude="true"
     data-testid="hub-mode-switch"
   >

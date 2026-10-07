@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Camera, Clapperboard, Music3, ShoppingBag, X } from "lucide-react";
+import { Camera, Clapperboard, ShoppingBag, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { toast } from "sonner";
@@ -38,29 +38,30 @@ export function HubExperienceOverlay({ cinemaTrailerId }: { cinemaTrailerId?: st
   };
 
   return (
-    <div ref={canvasWrapRef} className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center gap-2 px-4">
-      <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3 py-2 backdrop-blur-xl">
-        <Button size="sm" variant="glass" className="rounded-full" onClick={takePhoto} data-testid="hub-photo-mode-button">
-          <Camera className="mr-1 h-4 w-4" /> Photo
+    <div ref={canvasWrapRef} className="pointer-events-none fixed inset-x-0 bottom-1.5 z-40 flex flex-col items-center gap-2 px-4">
+      <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-white/15 bg-black/40 px-2.5 py-1.5 backdrop-blur-xl">
+        <Button size="icon" variant="glass" className="h-9 w-9 rounded-full" onClick={takePhoto} aria-label="Photo" title="Photo" data-testid="hub-photo-mode-button">
+          <Camera className="h-4 w-4" />
         </Button>
         {cinemaTrailerId && (
-          <Button size="sm" variant="glass" className="rounded-full" onClick={() => setCinemaOpen(true)} data-testid="hub-cinema-room-button">
-            <Clapperboard className="mr-1 h-4 w-4" /> Cinéma
+          <Button size="icon" variant="glass" className="h-9 w-9 rounded-full" onClick={() => setCinemaOpen(true)} aria-label="Cinéma" title="Cinéma" data-testid="hub-cinema-room-button">
+            <Clapperboard className="h-4 w-4" />
           </Button>
         )}
-        <div className="flex items-center gap-1 rounded-full bg-muted/40 px-2 py-1">
-          <Music3 className="h-4 w-4 opacity-70" />
+        <div className="flex items-center gap-0.5 rounded-full bg-muted/40 px-1.5 py-0.5">
           {AMBIENT_ZONES.map((z) => (
             <Button
               key={z.id}
               type="button"
               onClick={() => setZone(z.id)}
-              size="sm"
+              size="icon"
               variant="ghost"
-              className={`h-7 rounded-full px-2 text-xs ${zone === z.id ? "bg-primary/20 text-primary" : "opacity-60"}`}
+              aria-label={z.label.replace(/^[^\w]+/, "")}
+              title={z.label.replace(/^[^\w]+/, "")}
+              className={`h-8 w-8 rounded-full text-base leading-none ${zone === z.id ? "bg-primary/20 text-primary" : "opacity-60"}`}
               data-testid={`hub-ambient-zone-${z.id}`}
             >
-              {z.label}
+              {z.label.match(/^\S+/)?.[0] ?? z.label}
             </Button>
           ))}
         </div>

@@ -275,7 +275,7 @@ export const Navbar = () => {
     const rect = positionToggleRef.current?.getBoundingClientRect();
     if (!rect) return;
     const menuWidth = 190;
-    const menuHeight = 176;
+    const menuHeight = 280;
     if (navPosition === "top") {
       setPositionMenuStyle({
         top: Math.min(rect.bottom + 8, window.innerHeight - menuHeight - 8),
@@ -283,7 +283,7 @@ export const Navbar = () => {
       });
     } else if (navPosition === "bottom") {
       setPositionMenuStyle({
-        top: Math.max(8, rect.top - menuHeight - 8),
+        top: Math.max(8, rect.top - menuHeight - 24),
         left: Math.max(8, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - 8)),
       });
     } else if (navPosition === "right") {
