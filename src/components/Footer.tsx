@@ -82,9 +82,14 @@ export const Footer = () => {
 
   useLayoutEffect(() => {
     if (floatingVideoPosition) return;
-    const rect = inlineVideoRef.current?.getBoundingClientRect();
-    if (rect) setFloatingVideoPosition(clampFooterVideoPosition({ left: rect.left, top: rect.top }, videoWidthPx));
-  }, [floatingVideoPosition, videoWidthPx]);
+    // Position par défaut : centrée horizontalement, en bas de l'écran.
+    const width = Math.min(window.innerWidth * (isVideoCompact ? 0.72 : 0.94), videoWidthPx);
+    const height = width * 9 / 16;
+    setFloatingVideoPosition({
+      left: Math.max(8, (window.innerWidth - width) / 2),
+      top: Math.max(8, window.innerHeight - height - 24),
+    });
+  }, [floatingVideoPosition, videoWidthPx, isVideoCompact]);
 
   useEffect(() => {
     const video = videoRef.current;
