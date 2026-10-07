@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import PosterCoverflow from "@/components/PosterCoverflow";
+import TrailerPresentation from "@/components/TrailerPresentation";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { AudioLanguageSwitcher } from "@/components/AudioLanguageSwitcher";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
@@ -661,7 +662,9 @@ export const CinemaMoviesSection = () => {
 
       {filtered.length > 0 && (
         <div className="mt-10" data-testid="movies-carousel-3d">
+          <TrailerPresentation items={filtered} scope="cinema" anime={false} onSelect={openFromCard}>
           <PosterCoverflow items={filtered} activeId={selectedId} onSelect={(item: any) => openFromCard(item)} />
+          </TrailerPresentation>
         </div>
       )}
 

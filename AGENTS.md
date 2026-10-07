@@ -1,4 +1,5 @@
 # Project architecture rules
+- Share trailer presentation modes across catalogue pages; fetch up to eight unique title-matched images on demand from public sources and cache successful galleries locally, preserving existing artwork when unavailable.
 - Share raised capsule styling between article modes and phone navigation using global semantic surface tokens, preserving carousel positioning transforms.
 - Persist button and rubric-carousel finishes independently in browser storage and apply scoped semantic token overrides so changing one never changes the other.
 

@@ -11,6 +11,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { TranslateCardButton } from "@/components/TranslateCardButton";
 import { AudioLanguageSwitcher } from "@/components/AudioLanguageSwitcher";
 import PosterCoverflow from "@/components/PosterCoverflow";
+import TrailerPresentation from "@/components/TrailerPresentation";
 import { CinemaMoviesSection } from "@/components/CinemaMoviesSection";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -1142,11 +1143,13 @@ const PrimeVideo = () => {
 
         {filteredPrime.length > 0 && (
           <div className="mb-12" data-testid="prime-carousel-3d">
+            <TrailerPresentation items={filteredPrime} scope="cinema-anime" onSelect={openFloatingFromCard}>
             <PosterCoverflow
               items={filteredPrime}
               activeId={selectedPrimeId}
               onSelect={(anime: any) => openFloatingFromCard(anime)}
             />
+            </TrailerPresentation>
           </div>
         )}
 

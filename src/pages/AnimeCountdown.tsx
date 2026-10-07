@@ -13,6 +13,7 @@ import { PageShell } from "@/components/PageShell";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import UpcomingTextColors from "@/components/UpcomingTextColors";
+import TrailerPresentation from "@/components/TrailerPresentation";
 import { Carousel3DSection } from "@/components/Carousel3DSection";
 
 type Media = {
@@ -300,7 +301,9 @@ export default function AnimeCountdown() {
           </div>
         )}
         <UpcomingTextColors>
-        {items.length > 0 && <UpcomingAutoReader items={items.slice(0, 20)} />}
+        <TrailerPresentation items={items} scope="upcoming" onSelect={openFloatingFromCard}>
+          {items.length > 0 && <UpcomingAutoReader items={items.slice(0, 20)} />}
+        </TrailerPresentation>
         {items.length > 0 && (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="upcoming-article-grid">
             {items.slice(0, 30).map((m) => {
