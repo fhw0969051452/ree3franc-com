@@ -109,7 +109,7 @@ export const Onboarding3D = () => {
       >
         <div
           className="glass3d-btn relative flex h-14 w-14 items-center justify-center rounded-full border border-white/35 bg-white/10 backdrop-blur-xl"
-          aria-label="Ouvrir LovaBot"
+          aria-label="Ouvrir l'assistant Central 20158"
         >
           <MessagesSquare className="h-6 w-6 text-white/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]" strokeWidth={1.6} />
         </div>
@@ -141,10 +141,10 @@ export const Onboarding3D = () => {
             </div>
           </div>
 
-          <div className="relative z-10 flex flex-col justify-end border-t border-white/15 bg-white/[0.05] p-4 text-center sm:p-5">
-            <h3 className={`text-xl font-black text-transparent bg-clip-text bg-gradient-to-r ${currentData.color} mb-2 flex items-center justify-center gap-2`}>
-              <span className={`text-${currentData.color.split(' ')[1].replace('to-', '')}`}><SparkleIcon className="w-4 h-4" /></span>
-              {currentData.name}
+          <div className="relative z-10 flex flex-col justify-end border-t border-white/15 bg-black/30 p-4 text-center sm:p-5">
+            <h3 className="mb-2 flex items-center justify-center gap-2 text-xl font-black text-white" style={{ textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>
+              <SparkleIcon className="w-4 h-4 text-emerald-300" />
+              Assistant Central 20158
             </h3>
 
             <div className="mb-3 flex max-h-[190px] min-h-[110px] flex-col gap-2 overflow-y-auto custom-scrollbar rounded-lg border border-white/10 bg-white/5 p-2 text-left">
@@ -187,13 +187,13 @@ export const Onboarding3D = () => {
                 type="text"
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
-                placeholder={`Demander à ${currentData.name}...`}
-                className="flex-1 bg-black/50 border border-white/20 rounded-full px-3 py-1.5 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-cyan-400"
+                placeholder="Posez votre question…"
+                className="flex-1 bg-black/50 border border-white/20 rounded-full px-3 py-1.5 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-emerald-400"
               />
               <button
                 type="submit"
                 disabled={isTyping || !chatInput.trim()}
-                className={`px-3 rounded-full bg-gradient-to-r ${currentData.color} text-white font-bold text-xs shadow-lg disabled:opacity-50 transition-all`}
+                className="px-3 rounded-full border border-white/25 bg-emerald-500/80 text-white font-bold text-xs shadow-lg disabled:opacity-50 transition-all hover:bg-emerald-500"
               >
                 Envoyer
               </button>
@@ -205,8 +205,8 @@ export const Onboarding3D = () => {
                   <button
                     key={i}
                     onClick={() => setStep(i)}
-                    className={`w-2 h-2 rounded-full transition-all duration-300 ${i === step ? 'bg-gradient-to-r ' + currentData.color + ' w-4' : 'bg-white/20'}`}
-                    aria-label={`Bot ${i + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 ${i === step ? 'w-4 bg-emerald-400' : 'w-2 bg-white/20'}`}
+                    aria-label={`Assistant ${i + 1}`}
                   />
                 ))}
               </div>
