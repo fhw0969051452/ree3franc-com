@@ -121,11 +121,12 @@ export const PremiumBorders = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background">
+      {!isHubBandwidthRoute && <BorderBackground />}
       {isBackgroundImage ? (
         <img
           key={backgroundVideoUrl}
           src={backgroundVideoUrl}
-          className="absolute inset-0 h-full w-full bg-background object-contain object-center transition-opacity duration-700"
+          className="central-slideshow-image object-contain object-center transition-opacity duration-700"
           style={{ opacity: resting || isHubBandwidthRoute ? 0 : 1 }}
           alt=""
           aria-hidden="true"
@@ -147,7 +148,6 @@ export const PremiumBorders = () => {
           aria-hidden="true"
         />
       )}
-      {!isHubBandwidthRoute && <BorderBackground />}
     </div>
   );
 };

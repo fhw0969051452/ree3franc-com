@@ -75,7 +75,7 @@ const BACKGROUND_LOCALES = ["fr", "en", "es", "de", "it", "pt", "ja", "zh", "ko"
 export const BACKGROUND_VIDEO_STORAGE_KEY = "lovanet:background-video";
 const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "lovanet:background-video-default:v8";
 export const BACKGROUND_VIDEO_PAGES_KEY = "lovanet:background-video-pages";
-export const BACKGROUND_VIDEO_PLAYBACK_KEY = "central:background-playback:v2";
+export const BACKGROUND_VIDEO_PLAYBACK_KEY = "central:background-playback:v3";
 export const BACKGROUND_VIDEO_EVENT = "lovanet:background-video-change";
 
 /** Clé de page normalisée à partir du chemin courant. */
@@ -177,6 +177,15 @@ export const getAllBackgrounds = (locale?: string): BackgroundVideoOption[] => [
 export const getSlideshowIds = (locale?: string): string[] => {
   const normalized = normalizeBackgroundLocale(locale);
   const all = getAllBackgrounds(normalized);
+  const restartKey = localizedStorageKey('central:twenty-slides-restart', normalized);
+  if (readJson<boolean>(restartKey, false) !== true) {
+    try {
+      const ids = [...DEFAULT_BACKGROUND_VIDEO_SEQUENCE, ...getCustomBackgrounds(normalized).map(item => item.id)];
+      localStorage.setItem(localizedStorageKey(SLIDESHOW_KEY, normalized), JSON.stringify(ids));
+      localStorage.setItem(restartKey, 'true');
+      return ids;
+    } catch { /* keep the saved selection when storage is unavailable */ }
+  }
   const localized = readJson<string[] | null>(localizedStorageKey(SLIDESHOW_KEY, normalized), null);
   const legacyFrench = normalized === "fr" ? readJson<string[] | null>(SLIDESHOW_KEY, null) : null;
   const ids = localized ?? legacyFrench ?? defaultSequenceForLocale(normalized);

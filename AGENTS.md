@@ -8,4 +8,4 @@
 - Render image and video media through the shared 3D carousel so rotating reels behave consistently across catalog pages.
 - Keep the unified Hub on a continuous render loop while visible, with bounded automatic recovery from stalls, because camera controls and animated announcements must remain responsive.
 - Keep upcoming-card text preferences browser-local and apply semantic CSS palette tokens through a scoped wrapper so visitor choices require no service and do not recolor other pages.
-- Render border artwork as a single viewport-clipped, pointer-transparent image within the background stacking context, with minimal horizontal travel and no fill duplicate, so it cannot obscure page content; portal only the explicitly selected foreground mode and external controls.
+- Render border artwork as a single viewport-clipped, pointer-transparent image behind the centered contained slideshow within the background stacking context, with minimal horizontal travel and no fill duplicate, so it fills margins without obscuring slides or page content; portal only the explicitly selected foreground mode and external controls.
