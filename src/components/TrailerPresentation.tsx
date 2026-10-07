@@ -31,11 +31,11 @@ function PresentationPlayer({ item, locale }: { item: TrailerTitle; locale: stri
  useEffect(() => { setFailed(false); setDub(false); }, [item.id]);
  const lang = locale.split('-')[0];
  const start = (edge: 'e'|'s'|'se') => (e: RPointerEvent<HTMLDivElement>) => {
-  e.preventDefault(); e.stopPropagation(); const el = e.currentTarget; el.setPointerCapture(e.pointerId);
+  e.preventDefault(); e.stopPropagation(); 
   const r = box.current!.getBoundingClientRect(); const x0 = e.clientX, y0 = e.clientY; let next = { w: r.width as number | null, h: r.height };
   const move = (ev: PointerEvent) => { next = { w: edge === 's' ? r.width : Math.max(260, Math.min(window.innerWidth - 32, r.width + ev.clientX - x0)), h: edge === 'e' ? r.height : Math.max(160, Math.min(window.innerHeight - 80, r.height + ev.clientY - y0)) }; setSize(next); };
-  const up = () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); try { localStorage.setItem('central20158.presentation.player', JSON.stringify(next)); } catch { /* optional */ } };
-  el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); try { localStorage.setItem('central20158.presentation.player', JSON.stringify(next)); } catch { /* optional */ } };
+  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
  };
  const active = Boolean(dub || (trailerId && !failed));
  return <div className="space-y-2" data-testid="presentation-player">
