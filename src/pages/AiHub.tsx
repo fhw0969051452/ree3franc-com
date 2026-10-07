@@ -2,16 +2,17 @@ import "@fontsource/sora/600.css";
 import "@fontsource/sora/700.css";
 import "@fontsource/manrope/400.css";
 import "@fontsource/manrope/600.css";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Lightformer, Environment, OrbitControls } from "@react-three/drei";
 import { AnimatePresence, motion } from "framer-motion";
-import { AudioLines, Boxes, CheckCircle2, Compass, LockKeyhole, PlayCircle, Shield, VolumeX } from "lucide-react";
+import { AudioLines, Boxes, CheckCircle2, Compass, LockKeyhole, PlayCircle, Shield, VolumeX, Building2, Waves, TreePine, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StudioPersonaScene, type StudioPersona } from "@/components/bots/BotModels";
 import { PageShell } from "@/components/PageShell";
 import GlassMusicPlayer from "@/components/GlassMusicPlayer";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
+import { readStudioPalette, type StudioPalette, type StudioWorld } from "@/components/bots/studioPalette";
 
 const PERSONAS: Array<{
   id: StudioPersona;
@@ -28,6 +29,15 @@ const PERSONAS: Array<{
 export const AiHub = () => {
   const [activeTab, setActiveTab] = useState<StudioPersona>("scout");
   const [audioLinked, setAudioLinked] = useState(true);
+  const [world, setWorld] = useState<StudioWorld>("atrium");
+  const [autoWorld, setAutoWorld] = useState(true);
+  const [palette, setPalette] = useState<StudioPalette | null>(null);
+  useEffect(() => { setPalette(readStudioPalette()); }, []);
+  useEffect(() => {
+    if (!autoWorld || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const interval = window.setInterval(() => setWorld(current => current === "atrium" ? "terrace" : current === "terrace" ? "garden" : "atrium"), 35000);
+    return () => window.clearInterval(interval);
+  }, [autoWorld]);
   const { threeDSettings, shouldDisableHeavyEffects } = useMobileOptimization();
   const active = PERSONAS.find((persona) => persona.id === activeTab) ?? PERSONAS[0];
 
@@ -39,51 +49,59 @@ export const AiHub = () => {
             const Icon = persona.icon;
             const selected = activeTab === persona.id;
             return (
-              <button
+              <Button
                 key={persona.id}
                 type="button"
                 role="tab"
                 aria-selected={selected}
+                aria-label={persona.name}
+                title={persona.name}
+                variant="ghost"
+                size="icon"
                 onClick={() => setActiveTab(persona.id)}
                 className={`ai-studio-portal ${selected ? "is-active" : ""}`}
                 data-testid={`studio-persona-${persona.id}`}
               >
                 <span className="ai-studio-portal-icon"><Icon /></span>
-              </button>
+              </Button>
             );
           })}
         </div>
 
         <div className="ai-studio-stage">
           <div className="ai-studio-canvas" data-testid="studio-3d-canvas">
+            <div className="ai-studio-world-controls" role="group" aria-label="Décors">
+              {([{ id: "atrium", icon: Building2 }, { id: "terrace", icon: Waves }, { id: "garden", icon: TreePine }] as const).map(place => <Button key={place.id} variant="ghost" size="icon" className={`ai-studio-portal ${world === place.id ? "is-active" : ""}`} title={place.id === "atrium" ? "Atrium" : place.id === "terrace" ? "Terrasse" : "Jardin"} aria-label={place.id === "atrium" ? "Atrium" : place.id === "terrace" ? "Terrasse" : "Jardin"} aria-pressed={world === place.id} data-testid={`studio-world-${place.id}`} onClick={() => { setWorld(place.id); setAutoWorld(false); }}><place.icon className="h-5 w-5" /></Button>)}
+              <Button variant="ghost" size="icon" className={`ai-studio-portal ${autoWorld ? "is-active" : ""}`} title="Rotation des décors" aria-label="Rotation des décors" aria-pressed={autoWorld} onClick={() => setAutoWorld(value => !value)} data-testid="studio-world-auto"><RotateCw className="h-5 w-5" /></Button>
+            </div>
             <Button type="button" variant="ghost" size="icon" className="ai-studio-audio-link" aria-label={audioLinked ? "Désactiver la scène musicale" : "Relier le lecteur à la scène"} title={audioLinked ? "Scène reliée au lecteur" : "Relier le lecteur à la scène"} aria-pressed={audioLinked} onClick={() => setAudioLinked((value) => !value)} data-testid="studio-audio-link">
               {audioLinked ? <AudioLines className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
             </Button>
-            <Canvas
+            {palette && <Canvas
               shadows={Boolean(threeDSettings.shadows)}
               dpr={threeDSettings.dpr}
               frameloop="always"
               gl={{ antialias: Boolean(threeDSettings.antialias), powerPreference: "high-performance" }}
-              camera={{ position: [0, 2.2, 12.5], fov: 47 }}
+              camera={{ position: [0, 3.4, 13.5], fov: 48 }}
             >
-              <color attach="background" args={["#05110d"]} />
-              <fog attach="fog" args={["#05110d", 10, 24]} />
-              <hemisphereLight args={["#e8fff6", "#05110d", 1.05]} />
-              <directionalLight position={[5, 8, 6]} intensity={1.75} castShadow={!shouldDisableHeavyEffects} shadow-mapSize-width={1024} shadow-mapSize-height={1024} />
-              <pointLight position={[-4, 2, 4]} color="#00ff9d" intensity={1.6} distance={12} />
-              <pointLight position={[4, 1, 3]} color="#22d3ee" intensity={1.4} distance={12} />
+              <color attach="background" args={[palette.white]} />
+              <fog attach="fog" args={[palette.white, 22, 65]} />
+              <hemisphereLight args={[palette.white, palette.stone, 1.6]} />
+              <directionalLight position={[5, 10, 6]} intensity={2.4} castShadow={!shouldDisableHeavyEffects} shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={12} shadow-camera-bottom={-12} shadow-bias={-.0003} />
+              <pointLight position={[-4, 2, 4]} color={palette.mint} intensity={3} distance={12} />
+              <pointLight position={[4, 3, 3]} color={palette.rose} intensity={3} distance={12} />
               <Suspense fallback={null}>
-                <StudioPersonaScene key={activeTab} persona={activeTab} audioLinked={audioLinked} crowdCount={shouldDisableHeavyEffects ? 30 : 96} />
+                <StudioPersonaScene persona={activeTab} audioLinked={audioLinked} palette={palette} world={world} crowdCount={shouldDisableHeavyEffects ? 16 : 40} />
                 {!shouldDisableHeavyEffects && (
                   <Environment resolution={64}>
                     <Lightformer intensity={2.2} position={[0, 5, 2]} scale={[8, 2, 1]} />
-                    <Lightformer intensity={1.5} color="#00ff9d" position={[-5, 1, -1]} rotation-y={Math.PI / 2} scale={[12, 1, 1]} />
-                    <Lightformer intensity={1.2} color="#22d3ee" position={[5, 2, -1]} rotation-y={-Math.PI / 2} scale={[12, 1, 1]} />
+                    <Lightformer intensity={1.5} color={palette.white} position={[-5, 1, -1]} rotation-y={Math.PI / 2} scale={[12, 1, 1]} />
+                    <Lightformer intensity={1.2} color={palette.rose} position={[5, 2, -1]} rotation-y={-Math.PI / 2} scale={[12, 1, 1]} />
                   </Environment>
                 )}
               </Suspense>
-              <OrbitControls enablePan={false} enableZoom minDistance={8.5} maxDistance={15} minPolarAngle={Math.PI / 3.2} maxPolarAngle={Math.PI / 1.75} minAzimuthAngle={-0.78} maxAzimuthAngle={0.78} target={[0, 1.35, 0]} />
-            </Canvas>
+              <OrbitControls enablePan={false} enableZoom minDistance={5.5} maxDistance={19} minPolarAngle={Math.PI / 3.2} maxPolarAngle={Math.PI / 2.05} minAzimuthAngle={-1.3} maxAzimuthAngle={1.3} target={[0, 1.5, 0]} />
+            </Canvas>}
           </div>
 
           {active.id !== "scout" && <AnimatePresence mode="wait">
