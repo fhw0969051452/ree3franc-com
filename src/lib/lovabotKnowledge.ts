@@ -1,4 +1,4 @@
-// Base de connaissances locale de Lova-Bot (100% offline, gratuite).
+// Base de connaissances locale de l'assistant Central 20158 (100% offline, gratuite).
 export type BotId = "lova-bot" | "lova-ai" | "lova-king";
 
 export type KnowledgeEntry = {
@@ -147,7 +147,7 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     id: "prix-bot",
     keywords: ["gratuit", "payant", "abonnement bot", "cout", "credit"],
     answer:
-      "Moi, Lova-Bot, je suis 100% gratuit et je réponds directement depuis le site, sans compte ni abonnement.",
+      "L'assistant est 100% gratuit et répond directement depuis le site, sans compte ni abonnement.",
   },
 ];
 
@@ -161,11 +161,11 @@ export const SUGGESTIONS = [
 
 export const BOT_GREETINGS: Record<BotId, string> = {
   "lova-bot":
-    "Bonjour ! Je suis Lova-Bot. Pose-moi une question sur les pages ou les vidéos.",
+    "Bonjour ! Pose-moi une question sur les pages ou les vidéos.",
   "lova-ai":
-    "Lova-AI en ligne. Je t'oriente vers le bon contenu : catalogue, filtres, langues du lecteur, recommandations.",
+    "Je peux t'aider à trouver le bon contenu : catalogue, filtres, langues du lecteur, recommandations.",
   "lova-king":
-    "Lova King AI, gardien de l'écosystème. Je réponds sur les comptes, les commandes, la sécurité et les infos légales.",
+    "Je réponds sur les comptes, les commandes, la sécurité et les infos légales.",
 };
 
 const STOP_WORDS = new Set([
