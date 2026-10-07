@@ -124,6 +124,17 @@ div:has(+ .rubrics-dialog) { background: transparent !important; backdrop-filter
   --pill-raised-shadow: inset 0 2px 3px hsl(var(--pill-edge)), 0 4px 0 hsl(var(--pill-edge) / .5), 0 8px 14px hsl(var(--pill-shadow) / .35), 0 0 12px hsl(var(--pill-edge) / .35);
 }
 .menu-finish-options { padding-bottom: 6px; }
+:root[data-button-finish] .rubrics-dialog.glass-clear-panel :is(.rubrics-orient, .menu-finish-options) .capture-pill,
+:root[data-button-finish] .raised-pill-rail .capture-pill {
+  background: var(--pill-surface) !important;
+  box-shadow: var(--pill-raised-shadow) !important;
+}
+:root[data-button-finish] .rubrics-dialog.glass-clear-panel :is(.rubrics-orient, .menu-finish-options) .capture-pill-text {
+  background: var(--pill-label-spectrum) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+}
 @media (max-width: 767px) {
   .rubrics-dialog.glass-clear-panel:has(.menu-finish-options) { max-height: calc(100dvh - 24px); overflow-y: auto; overflow-x: hidden; }
   .rubrics-dialog:has(.menu-finish-options) .rubrics-3d-stage { height: 220px; }
