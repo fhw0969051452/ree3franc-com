@@ -30,16 +30,16 @@ const itemTitle = (item: AnyItem) =>
  * Using <Html transform> avoids WebGL texture CORS/rate-limit issues that
  * previously left the carousel showing blank plates.
  */
-export const Carousel3D = ({ items = [], onSelect, activeId }: { items: AnyItem[]; onSelect?: (item: AnyItem) => void; activeId?: any }) => {
+export const Carousel3D = ({ items = [], onSelect, activeId, spacing = 0.42, paused = false }: { items: AnyItem[]; onSelect?: (item: AnyItem) => void; activeId?: any; spacing?: number; paused?: boolean }) => {
   const groupRef = useRef<any>(null);
   const [hovered, setHovered] = useState<any>(null);
 
   const count = Math.max(items.length, 1);
-  const radius = Math.max(5, count * 0.42);
+  const radius = Math.max(5, count * spacing);
   const angleStep = (Math.PI * 2) / count;
 
   useFrame((_state, delta) => {
-    if (groupRef.current && hovered === null) {
+    if (groupRef.current && hovered === null && !paused) {
       groupRef.current.rotation.y += delta * 0.1;
     }
   });
