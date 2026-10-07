@@ -75,9 +75,6 @@ export function HubExperienceOverlay({ cinemaTrailerId }: { cinemaTrailerId?: st
           <ShoppingBag className="h-3.5 w-3.5" />
         </a>
       </div>
-    </div>
-  );
-}
 
       {cinemaOpen && cinemaTrailerId && (
         <div className="pointer-events-auto fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
