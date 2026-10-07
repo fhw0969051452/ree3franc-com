@@ -37,8 +37,7 @@ const clampFooterVideoPosition = (position: FooterVideoPosition, widthPx = FOOTE
   const width = Math.min(window.innerWidth * (widthPx === FOOTER_VIDEO_WIDTH.compact ? 0.72 : 0.94), widthPx);
   const height = width * 9 / 16;
   return {
-    left: Math.min(Math.max(8, position.left), Math.max(8, window.innerWidth - width - 60)),
-    top: Math.min(Math.max(8, position.top), Math.max(8, window.innerHeight - height - 8)),
+    left: Math.min(Math.max(8, position.left), Math.max(8, window.innerWidth - width - 8)),
   };
 };
 
