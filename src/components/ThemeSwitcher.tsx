@@ -158,7 +158,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
            transition={{ duration: 0.4 }}
            className="relative z-10"
         >
-          <Palette className="h-5 w-5" strokeWidth={2.5} />
+          <Wand2 className="h-5 w-5" strokeWidth={2.5} />
         </motion.div>
         
         {/* Lueur 3D interne au hover */}
