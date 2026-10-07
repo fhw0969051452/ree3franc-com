@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus, Trash2, GripVertical, ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { BorderModeButtons } from "@/components/BorderBackground";
 import { useLocale } from "@/contexts/LocaleContext";
 import { UI_LANGUAGES } from "@/lib/uiI18n";
 import {
@@ -154,6 +155,9 @@ export const BackgroundVideoPicker = () => {
     else setBackgroundVideoId(current, "page", pathname);
   };
 
+  const [lightPanel, setLightPanel] = useState(() => { try { return localStorage.getItem("bg-panel-mode") === "light"; } catch { return false; } });
+  const setPanelMode = (light: boolean) => { setLightPanel(light); try { localStorage.setItem("bg-panel-mode", light ? "light" : "dark"); } catch { /* optional */ } };
+
   return (
     <>
       <button
@@ -170,12 +174,13 @@ export const BackgroundVideoPicker = () => {
       {open &&
         createPortal(
           <div
-            className="fixed inset-0 z-[120] flex items-end justify-center bg-black/70 p-4 sm:items-center"
+            className={cn("fixed inset-0 z-[120] flex items-end justify-center p-4 sm:items-center", lightPanel ? "bg-black/10" : "bg-black/70")}
             onClick={() => setOpen(false)}
             data-testid="background-video-carousel"
           >
             <div
-              className="w-full max-w-4xl rounded-3xl border border-emerald-400/30 bg-[rgba(6,20,16,0.92)] p-5 shadow-[0_0_60px_rgba(0,255,157,0.18)] backdrop-blur-xl"
+              className={cn("w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl p-5 backdrop-blur-xl", lightPanel ? "border border-white/60 bg-white/15 text-white shadow-[0_8px_40px_rgba(0,0,0,0.35)] [&_*]:!text-white [&_*]:[text-shadow:0_1px_3px_rgba(0,0,0,0.85)]" : "border border-emerald-400/30 bg-[rgba(6,20,16,0.92)] shadow-[0_0_60px_rgba(0,255,157,0.18)]")}
+              data-panel-mode={lightPanel ? "light" : "dark"}
               onClick={(event) => event.stopPropagation()}
             >
               <div className="mb-4 flex items-center justify-between gap-3">
@@ -231,6 +236,17 @@ export const BackgroundVideoPicker = () => {
                   <Globe2 className="h-3.5 w-3.5" />
                   Tout le site
                 </button>
+              </div>
+
+              <div className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-white/15 p-3" data-testid="background-border-section">
+                <p className="mr-auto text-xs uppercase tracking-[0.16em]">Affichage du fond</p>
+                <BorderModeButtons />
+              </div>
+
+              <div className="mb-4 flex flex-wrap items-center gap-2 rounded-2xl border border-white/15 p-3" data-testid="background-panel-mode">
+                <p className="mr-auto text-xs uppercase tracking-[0.16em]">Mode du panneau</p>
+                <button type="button" onClick={() => setPanelMode(false)} aria-pressed={!lightPanel} className={cn("nav-theme-chip rounded-full px-4 py-2 text-[0.65rem] uppercase tracking-[0.14em]", !lightPanel && "ring-1 ring-emerald-400")}>Sombre</button>
+                <button type="button" onClick={() => setPanelMode(true)} aria-pressed={lightPanel} className={cn("nav-theme-chip rounded-full px-4 py-2 text-[0.65rem] uppercase tracking-[0.14em]", lightPanel && "ring-1 ring-white")} data-testid="background-panel-mode-light">Blanc translucide</button>
               </div>
 
               <div className="mb-4 rounded-2xl border border-white/15 p-3" data-testid="background-slideshow-manager">

@@ -40,13 +40,25 @@ export function BorderBackground() {
   );
   return <>
     {settings.mode === 'front' ? createPortal(layer, document.body) : layer}
-    {createPortal(<div className="border-background-toolbar" role="toolbar" aria-label={french ? 'Ruban de bordure' : 'Border ribbon'} data-testid="border-background-toolbar">
+  </>;
+}
+
+export function BorderModeButtons() {
+  const { locale } = useLocale();
+  const [, setRevision] = useState(0);
+  useEffect(() => {
+    const sync = () => setRevision(value => value + 1);
+    window.addEventListener(BORDER_EVENT, sync);
+    return () => window.removeEventListener(BORDER_EVENT, sync);
+  }, []);
+  const settings = getBorderSettings(locale);
+  const french = locale === 'fr';
+  return <div className="border-background-toolbar-inline flex flex-wrap gap-1.5" role="toolbar" aria-label={french ? 'Ruban de bordure' : 'Border ribbon'} data-testid="border-background-toolbar">
       <Button variant="ghost" size="icon" title={french ? 'Afficher le fond' : 'Show background'} aria-label={french ? 'Afficher le fond' : 'Show background'} aria-pressed={settings.mode === 'edges'} onClick={() => saveBorderSettings(locale, { mode: 'edges' })}><PanelLeftOpen className="h-4 w-4" /></Button>
       <Button variant="ghost" size="icon" title={french ? 'Afficher devant' : 'Show in front'} aria-label={french ? 'Afficher devant' : 'Show in front'} aria-pressed={settings.mode === 'front'} onClick={() => saveBorderSettings(locale, { mode: 'front' })}><Maximize2 className="h-4 w-4" /></Button>
       <Button variant="ghost" size="icon" title={french ? 'Réduire' : 'Minimize'} aria-label={french ? 'Réduire' : 'Minimize'} aria-pressed={settings.mode === 'minimized'} onClick={() => saveBorderSettings(locale, { mode: 'minimized' })}><Minimize2 className="h-4 w-4" /></Button>
       <Button variant="ghost" size="icon" title={french ? 'Masquer' : 'Hide'} aria-label={french ? 'Masquer' : 'Hide'} onClick={() => saveBorderSettings(locale, { mode: 'hidden' })}><EyeOff className="h-4 w-4" /></Button>
       <Button variant="ghost" size="icon" title={french ? 'Garder cette vue' : 'Keep this view'} aria-label={french ? 'Garder cette vue' : 'Keep this view'} aria-pressed={settings.pinned} onClick={() => saveBorderSettings(locale, { pinned: !settings.pinned })}><Pin className="h-4 w-4" /></Button>
       <Button variant="ghost" size="icon" title={settings.playing ? 'Pause' : (french ? 'Lecture' : 'Play')} aria-label={settings.playing ? 'Pause' : (french ? 'Lecture' : 'Play')} aria-pressed={!settings.playing} onClick={() => saveBorderSettings(locale, { playing: !settings.playing })}>{settings.playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}</Button>
-    </div>, document.body)}
-  </>;
+    </div>;
 }
