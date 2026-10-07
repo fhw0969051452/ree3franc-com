@@ -260,17 +260,6 @@ export const Footer = () => {
               )}
             </div>
           </div>
-          <button
-            type="button"
-            className={`footer-glass-icon absolute -right-12 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 touch-none items-center justify-center rounded-xl ${isDraggingVideo ? "cursor-grabbing" : "cursor-grab"}`}
-            style={{ touchAction: "none" }}
-             aria-label={t("moveBanner")}
-             title={t("moveBanner")}
-            onPointerDown={handleVideoPointerDown}
-             data-testid="footer-video-drag-handle"
-          >
-            <Move className="h-4 w-4" />
-          </button>
           <div className="absolute right-2 top-2 z-10 flex gap-1.5">
             <button
               type="button"
