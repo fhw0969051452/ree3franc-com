@@ -8,7 +8,7 @@ type Item = { title: string; year?: string; summary?: string; image: string; gen
 const DIR = resolve("scripts/data"); mkdirSync(DIR, { recursive: true });
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const strip = (s: string | null = "") => (s ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().slice(0, 300);
-const save = (name: string, items: Item[]) => writeFileSync(resolve(DIR, `repertoire-${name}.json`), JSON.stringify(items));
+const save = (name: string, items: Item[]) => writeFileSync(resolve(DIR, `repertoire-${name}.json`), JSON.stringify(items.slice(0, 15000).map((i) => ({ ...i, summary: i.summary?.slice(0, 140) }))));
 
 async function anime() {
   const out: Item[] = []; const seen = new Set<number>();
