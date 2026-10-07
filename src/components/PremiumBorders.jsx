@@ -25,6 +25,7 @@ export const PremiumBorders = () => {
   const [sequenceIndex, setSequenceIndex] = useState(0);
   const [playing, setPlaying] = useState(() => isBackgroundVideoPlaying(pathname));
   const [resting, setResting] = useState(false);
+  const [imageShape, setImageShape] = useState({ url: '', square: false });
   const backgroundVideoSequence = getBackgroundVideoSequence(backgroundVideoId, locale);
   const activeBackgroundVideo = backgroundVideoSequence[sequenceIndex] ?? backgroundVideoSequence[0];
   const backgroundVideoUrl = activeBackgroundVideo.url;
@@ -125,7 +126,12 @@ export const PremiumBorders = () => {
         <img
           key={backgroundVideoUrl}
           src={backgroundVideoUrl}
-          className="absolute inset-0 h-full w-full bg-background object-contain object-center transition-opacity duration-700"
+          className={`absolute inset-0 h-full w-full bg-background object-contain ${imageShape.url === backgroundVideoUrl && imageShape.square ? 'object-left' : 'object-center'} transition-opacity duration-700`}
+          onLoad={(event) => {
+            const { naturalWidth, naturalHeight } = event.currentTarget;
+            const ratio = naturalHeight > 0 ? naturalWidth / naturalHeight : 0;
+            setImageShape({ url: backgroundVideoUrl, square: ratio >= 0.95 && ratio <= 1.05 });
+          }}
           style={{ opacity: resting || isHubBandwidthRoute ? 0 : 1 }}
           alt=""
           aria-hidden="true"
