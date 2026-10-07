@@ -449,13 +449,13 @@ export const Navbar = () => {
     <Link
       to="/"
       className="group inline-flex min-h-[52px] items-center rounded-full p-0.5"
-      aria-label="Central 20158 — Central"
+      aria-label={`Central 20158 — ${t("central")}`}
       data-testid="header-home-logo-link"
     >
       <span className="nav-logo-pin relative inline-flex h-11 w-24 items-center justify-center overflow-hidden rounded-full p-[3px] sm:h-12 sm:w-28">
         <img
           src={siteLogoAsset.url}
-          alt="Logo Central 20158"
+          alt="Central 20158"
           onError={(event) => {
             event.currentTarget.onerror = null;
             event.currentTarget.src = "/ree3franc-social-home.jpg";
@@ -482,7 +482,7 @@ export const Navbar = () => {
         }}
         className={cn("nav-auto-reveal-trigger", navVisible && "nav-auto-reveal-trigger--hidden")}
         data-nav-position={navPosition}
-        aria-label="Afficher la navigation"
+        aria-label={menuText(locale, "showNavigation")}
         aria-hidden={navVisible}
         data-testid="nav-auto-reveal-trigger"
       >
@@ -566,7 +566,7 @@ export const Navbar = () => {
                   </span>
                 </button>
               </div>
-              <HelpBubble label="Profil" hint="Compte et favoris">
+              <HelpBubble label={menuText(locale, "profile")} hint={t("favorites")}>
                 <UserProfileWidget />
               </HelpBubble>
               <label className="nav-theme-chip relative inline-flex h-11 min-w-14 shrink-0 items-center justify-center gap-1 rounded-full px-2" title={t("language")}>
@@ -577,20 +577,20 @@ export const Navbar = () => {
                 </select>
               </label>
               <div className="nav-desktop-tools hidden md:flex gap-2 items-center">
-                <HelpBubble label="Ambiance du site" hint="Change les couleurs et le thème néon.">
+                <HelpBubble label={menuText(locale, "appearance")} hint={menuText(locale, "appearance")}>
                   <ThemeSwitcher />
                 </HelpBubble>
               </div>
               <HelpBubble
-                label="Vidéo de fond"
-                hint="Choisis la vidéo qui s'affiche derrière le site."
+                label={menuText(locale, "backgroundMedia")}
+                hint={menuText(locale, "backgroundMedia")}
                 autoShowKey="background-video"
                 autoShowDelayMs={4200}
               >
                 <BackgroundVideoPicker />
               </HelpBubble>
               <div className="nav-desktop-tools hidden xl:flex gap-2 items-center">
-                <HelpBubble label="Mode de vue" hint="Plein écran ou fenêtré.">
+                <HelpBubble label={menuText(locale, "siteMode")} hint={menuText(locale, "siteMode")}>
                   <SiteModePicker />
                 </HelpBubble>
               </div>
@@ -598,7 +598,7 @@ export const Navbar = () => {
                 <Link
                   to="/magasin"
                   className="group relative flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 shadow-inner transition-all hover:bg-white/10 hover:shadow-white/20"
-                  aria-label="Accéder au panier"
+                  aria-label={t("cart")}
                 >
                   <ShoppingCart className="h-5 w-5 text-white transition-transform group-hover:scale-110" />
                   {count > 0 && (
