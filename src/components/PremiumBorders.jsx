@@ -126,7 +126,7 @@ export const PremiumBorders = () => {
         <img
           key={backgroundVideoUrl}
           src={backgroundVideoUrl}
-          className={`absolute inset-0 h-full w-full bg-background object-contain ${imageShape.url === backgroundVideoUrl && imageShape.square ? 'object-left' : 'object-center'} transition-opacity duration-700`}
+          className={`absolute inset-0 h-full w-full bg-background object-contain ${imageShape.url === backgroundVideoUrl && imageShape.square ? 'square-edge-right' : 'object-center'} transition-opacity duration-700`}
           onLoad={(event) => {
             const { naturalWidth, naturalHeight } = event.currentTarget;
             const ratio = naturalHeight > 0 ? naturalWidth / naturalHeight : 0;
