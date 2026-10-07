@@ -2,6 +2,7 @@ import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDownToLine, Bot, Compass, Film, Home, Mail, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
+import { BANNER_MEDIA_EVENT, getBannerMediaState, resolveBannerMediaUrl, stepBannerMedia } from "@/lib/footerBannerMedia";
 import { useLocale } from "@/contexts/LocaleContext";
 import type { UiKey } from "@/lib/uiI18n";
 import {
@@ -116,6 +117,27 @@ export const Footer = () => {
   navHeightRef.current = navHeight;
   dismissProgressRef.current = dismissProgress;
   dragDismissRef.current = dragDismiss;
+
+  // Médias de la bannière choisis à la main dans le menu des images.
+  const [mediaState, setMediaState] = useState(getBannerMediaState);
+  const [mediaUrl, setMediaUrl] = useState<string | undefined>(FOOTER_BACKGROUND_VIDEO);
+  const currentMedia = mediaState.items[mediaState.index % Math.max(1, mediaState.items.length)];
+  useEffect(() => {
+    const sync = () => setMediaState(getBannerMediaState());
+    window.addEventListener(BANNER_MEDIA_EVENT, sync);
+    return () => window.removeEventListener(BANNER_MEDIA_EVENT, sync);
+  }, []);
+  useEffect(() => {
+    let alive = true;
+    if (!currentMedia) { setMediaUrl(undefined); return; }
+    resolveBannerMediaUrl(currentMedia).then((u) => { if (alive) setMediaUrl(u); });
+    return () => { alive = false; };
+  }, [currentMedia?.id]);
+  useEffect(() => {
+    if (!mediaState.auto || mediaState.items.length < 2 || currentMedia?.kind !== "image") return;
+    const timer = window.setTimeout(() => stepBannerMedia(1), 8000);
+    return () => window.clearTimeout(timer);
+  }, [mediaState, currentMedia?.kind]);
 
   // Le panneau « Fonds et défilement » peut changer la taille ou le mode de retrait.
   useEffect(() => {
@@ -384,20 +406,26 @@ export const Footer = () => {
           data-testid="footer-draggable-video"
         >
           <div className="absolute inset-0 overflow-hidden rounded-2xl">
-            <video
-              ref={videoRef}
-              className="absolute inset-0 h-full w-full object-cover object-center"
-              src={FOOTER_BACKGROUND_VIDEO}
-              poster={FOOTER_BACKGROUND_IMAGE}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              data-bg-video
-              aria-label={t("bannerTitle")}
-              data-testid="footer-menu-video"
-            />
+            {currentMedia?.kind === "image" ? (
+              <img src={mediaUrl} alt={t("bannerTitle")} className="absolute inset-0 h-full w-full object-cover object-center" data-testid="footer-menu-image" />
+            ) : (
+              <video
+                ref={videoRef}
+                key={mediaUrl ?? "none"}
+                className="absolute inset-0 h-full w-full object-cover object-center"
+                src={mediaUrl}
+                poster={FOOTER_BACKGROUND_IMAGE}
+                autoPlay
+                muted
+                loop={!mediaState.auto || mediaState.items.length < 2}
+                onEnded={() => stepBannerMedia(1)}
+                playsInline
+                preload="auto"
+                data-bg-video
+                aria-label={t("bannerTitle")}
+                data-testid="footer-menu-video"
+              />
+            )}
             <div className="absolute inset-x-0 top-0 z-[2] p-3 sm:p-5">
               <div className="mb-2 flex justify-end pr-12 sm:pr-14">
                 <span className="text-[10px] font-bold sm:text-xs" style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }} data-testid="footer-copyright">{t("bannerTitle")}</span>
@@ -438,18 +466,16 @@ export const Footer = () => {
             />
           ))}
           <div className="pointer-events-none absolute left-1/2 top-1 z-[5] h-1.5 w-24 -translate-x-1/2 rounded-full bg-white/45" aria-hidden="true" />
-          <div className="absolute right-2 top-2 z-[6] flex gap-1.5">
-            <button
-              type="button"
-              onClick={dismissVideo}
-              className="flex h-8 w-8 items-center justify-center rounded-md border border-white/35 bg-black/55 text-white shadow"
-              aria-label={t("closeBanner")}
-              title={t("closeBanner")}
-              data-testid="footer-video-dismiss"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={dismissVideo}
+            className="absolute -right-11 top-0 z-[6] flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-white/25 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-white/40"
+            aria-label={t("closeBanner")}
+            title={t("closeBanner")}
+            data-testid="footer-video-dismiss"
+          >
+            <X className="h-4 w-4" />
+          </button>
         </div>,
         document.body,
       )}
