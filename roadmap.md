@@ -111,3 +111,4 @@
 
 - [x] Ouvrir automatiquement la bulle palette de couleurs du texte à l'arrivée sur Bientôt -o- Nouveautés (une fois par session).
 - [x] Retirer les noms Lova-Bot / Lova-AI / Lova King AI et le texte d'orientation ; panneau renommé « Assistant Central 20158 » aux couleurs du site.
+- [x] Bannière flottante : déplacement par les bords du panneau, sans icône dédiée

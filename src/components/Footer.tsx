@@ -1,7 +1,7 @@
 import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
-import { Bot, Compass, Film, Home, Mail, Maximize2, Minimize2, Move, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
+import { Bot, Compass, Film, Home, Mail, Maximize2, Minimize2, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
 import { useLocale } from "@/contexts/LocaleContext";
 import type { UiKey } from "@/lib/uiI18n";
 
@@ -25,7 +25,7 @@ const RUBRIC_TEXT_COLORS: Record<string, string> = {
 };
 
 const footerPanel = "theme-panel-surface rounded-[2rem]";
-const FOOTER_VIDEO_POSITION_KEY = "ree3franc.footer-video.position.v1";
+const FOOTER_VIDEO_POSITION_KEY = "ree3franc.footer-video.position.v2";
 const FOOTER_VIDEO_SIZE_KEY = "ree3franc.footer-video.size.v1";
 const FOOTER_VIDEO_DISMISSED_KEY = "ree3franc.footer-video.dismissed.v1";
 const FOOTER_BANNER_DEFAULT_KEY = "ree3franc.footer-banner.floating-v2";
@@ -82,9 +82,14 @@ export const Footer = () => {
 
   useLayoutEffect(() => {
     if (floatingVideoPosition) return;
-    const rect = inlineVideoRef.current?.getBoundingClientRect();
-    if (rect) setFloatingVideoPosition(clampFooterVideoPosition({ left: rect.left, top: rect.top }, videoWidthPx));
-  }, [floatingVideoPosition, videoWidthPx]);
+    // Position par défaut : centrée horizontalement, en bas de l'écran.
+    const width = Math.min(window.innerWidth * (isVideoCompact ? 0.72 : 0.94), videoWidthPx);
+    const height = width * 9 / 16;
+    setFloatingVideoPosition({
+      left: Math.max(8, (window.innerWidth - width) / 2),
+      top: Math.max(8, window.innerHeight - height - 24),
+    });
+  }, [floatingVideoPosition, videoWidthPx, isVideoCompact]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -117,9 +122,13 @@ export const Footer = () => {
     return () => window.removeEventListener("resize", keepPanelVisible);
   }, [videoWidthPx]);
 
-  const handleVideoPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
+  const handleVideoPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    // Le panneau se déplace en le saisissant par ses bords ou son fond :
+    // les liens et boutons gardent leur comportement normal.
+    const target = event.target as Element | null;
+    if (target?.closest("a, button, input, select, textarea")) return;
     event.preventDefault();
-    const rect = (floatingVideoPosition ? event.currentTarget.parentElement : inlineVideoRef.current)?.getBoundingClientRect();
+    const rect = event.currentTarget.getBoundingClientRect();
     if (!rect) return;
     const pointerX = Number.isFinite(event.clientX) ? event.clientX : rect.left;
     const pointerY = Number.isFinite(event.clientY) ? event.clientY : rect.top;
@@ -212,54 +221,47 @@ export const Footer = () => {
       )}
       {typeof document !== "undefined" && createPortal(
         <div
-          className={`glass3d-panel fixed z-[100] aspect-video overflow-hidden rounded-2xl border border-white/30 bg-white/10 shadow-2xl transition-[opacity,transform] duration-150 ${isVideoDismissed ? "pointer-events-none scale-95 opacity-0" : "opacity-100"}`}
+          className={`glass3d-panel fixed z-[100] aspect-video rounded-2xl border border-white/30 bg-white/10 shadow-2xl transition-[opacity,transform] duration-150 ${isDraggingVideo ? "cursor-grabbing" : "cursor-grab"} ${isVideoDismissed ? "pointer-events-none scale-95 opacity-0" : "opacity-100"}`}
           style={{
             width: `min(${isVideoCompact ? "72vw" : "94vw"}, ${videoWidthPx}px)`,
+            touchAction: "none",
             ...(floatingVideoPosition ? { left: floatingVideoPosition.left, top: floatingVideoPosition.top } : {}),
           }}
+          onPointerDown={handleVideoPointerDown}
           data-testid="footer-draggable-video"
         >
-           <video
+          <div className="absolute inset-0 overflow-hidden rounded-2xl">
+            <video
               ref={videoRef}
-             className="absolute inset-0 h-full w-full object-cover object-center"
-             src={FOOTER_BACKGROUND_VIDEO}
-             poster={FOOTER_BACKGROUND_IMAGE}
-             autoPlay
-             muted
-             loop
-             playsInline
+              className="absolute inset-0 h-full w-full object-cover object-center"
+              src={FOOTER_BACKGROUND_VIDEO}
+              poster={FOOTER_BACKGROUND_IMAGE}
+              autoPlay
+              muted
+              loop
+              playsInline
               preload="auto"
-             data-bg-video
-             aria-label={t("bannerTitle")}
-             data-testid="footer-menu-video"
-           />
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,12,18,0.52),rgba(3,12,18,0.08)_50%,rgba(3,12,18,0.36))]" />
-          <div className="absolute inset-x-0 top-0 z-[2] p-3 sm:p-5">
-            <div className="mb-2 flex justify-end pr-24 sm:pr-28">
-              <span className="text-[10px] font-bold sm:text-xs" style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }} data-testid="footer-copyright">{t("bannerTitle")}</span>
+              data-bg-video
+              aria-label={t("bannerTitle")}
+              data-testid="footer-menu-video"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,12,18,0.52),rgba(3,12,18,0.08)_50%,rgba(3,12,18,0.36))]" />
+            <div className="absolute inset-x-0 top-0 z-[2] p-3 sm:p-5">
+              <div className="mb-2 flex justify-end pr-24 sm:pr-28">
+                <span className="text-[10px] font-bold sm:text-xs" style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }} data-testid="footer-copyright">{t("bannerTitle")}</span>
+              </div>
+              {!isVideoCompact && (
+                <nav className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 lg:grid-cols-6" aria-label={t("bannerTitle")}>
+                  {destinations.map((item) => (
+                    <Link key={item.to} to={item.to} className="glass3d-btn flex min-h-9 items-center gap-2 rounded-xl px-2 py-1.5 text-[10px] font-bold sm:min-h-10 sm:px-3">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white"><item.icon className="h-3.5 w-3.5" /></span>
+                      <span className="truncate" style={{ color: RUBRIC_TEXT_COLORS[item.to] ?? "#e2e8f0", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>{item.label}</span>
+                    </Link>
+                  ))}
+                </nav>
+              )}
             </div>
-            {!isVideoCompact && (
-              <nav className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 lg:grid-cols-6" aria-label={t("bannerTitle")}>
-                {destinations.map((item) => (
-                  <Link key={item.to} to={item.to} className="glass3d-btn flex min-h-9 items-center gap-2 rounded-xl px-2 py-1.5 text-[10px] font-bold sm:min-h-10 sm:px-3">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white"><item.icon className="h-3.5 w-3.5" /></span>
-                    <span className="truncate" style={{ color: RUBRIC_TEXT_COLORS[item.to] ?? "#e2e8f0", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>{item.label}</span>
-                  </Link>
-                ))}
-              </nav>
-            )}
           </div>
-          <button
-            type="button"
-            className={`footer-glass-icon absolute left-2 top-2 z-10 flex h-9 w-9 touch-none items-center justify-center rounded-xl ${isDraggingVideo ? "cursor-grabbing" : "cursor-grab"}`}
-            style={{ touchAction: "none" }}
-             aria-label={t("moveBanner")}
-             title={t("moveBanner")}
-            onPointerDown={handleVideoPointerDown}
-             data-testid="footer-video-drag-handle"
-          >
-            <Move className="h-4 w-4" />
-          </button>
           <div className="absolute right-2 top-2 z-10 flex gap-1.5">
             <button
               type="button"
