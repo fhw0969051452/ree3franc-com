@@ -258,7 +258,7 @@ export const Footer = () => {
           </div>
           <button
             type="button"
-            className={`footer-glass-icon absolute left-2 top-2 z-10 flex h-9 w-9 touch-none items-center justify-center rounded-xl ${isDraggingVideo ? "cursor-grabbing" : "cursor-grab"}`}
+            className={`footer-glass-icon absolute -right-12 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 touch-none items-center justify-center rounded-xl ${isDraggingVideo ? "cursor-grabbing" : "cursor-grab"}`}
             style={{ touchAction: "none" }}
              aria-label={t("moveBanner")}
              title={t("moveBanner")}
