@@ -302,15 +302,15 @@ export default function AnimeCountdown() {
             {items.slice(0, 30).map((m) => {
               const t = m.title.english || m.title.romaji;
               return (
-                <article key={m.id} className="flex gap-3 rounded-2xl border border-border bg-background/60 p-3 backdrop-blur-xl">
+                <article key={m.id} className="upcoming-glass-card flex gap-3 rounded-lg p-3">
                   <img src={m.coverImage.large || m.coverImage.extraLarge} alt={t} loading="lazy" className="h-28 w-20 shrink-0 rounded-xl object-cover" />
                   <div className="flex min-w-0 flex-1 flex-col gap-2">
-                    <h2 className="line-clamp-2 text-sm font-bold text-foreground">{t}</h2>
+                    <h2 className="upcoming-static-text line-clamp-2 text-sm font-bold">{t}</h2>
                     {m.nextAiringEpisode && (
-                      <p className="text-xs text-muted-foreground">Ép. {m.nextAiringEpisode.episode} · {new Date(m.nextAiringEpisode.airingAt * 1000).toLocaleDateString()}</p>
+                      <p className="upcoming-static-text text-xs">Ép. {m.nextAiringEpisode.episode} · {new Date(m.nextAiringEpisode.airingAt * 1000).toLocaleDateString()}</p>
                     )}
-                    <Button asChild variant="glass" size="sm" className="mt-auto w-fit">
-                      <Link to={`/prochainement/${m.id}`} data-testid="upcoming-article-open">Lire la fiche</Link>
+                    <Button asChild variant="glass" size="sm" className="chrome-rgb-pill rgb-color-exclusion mt-auto w-fit">
+                      <Link to={`/prochainement/${m.id}`} data-testid="upcoming-article-open"><span className="upcoming-static-text">Lire la fiche</span></Link>
                     </Button>
                   </div>
                 </article>
