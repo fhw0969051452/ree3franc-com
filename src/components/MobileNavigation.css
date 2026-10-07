@@ -1,5 +1,5 @@
 .rubrics-dialog { width: min(60rem, calc(100vw - 2rem)); max-height: calc(100dvh - 6rem); overflow: visible !important; border-radius: 28px !important; overscroll-behavior: contain; z-index: 10010 !important; display: flex !important; flex-direction: column; min-width: 280px; min-height: 72px; padding: 12px 18px 18px; }
-.rubrics-dialog > button { position: absolute !important; min-width: 44px; min-height: 44px; top: 8px !important; right: 8px !important; bottom: auto !important; left: auto !important; }
+.rubrics-dialog > button { position: absolute !important; z-index: 6; min-width: 44px; min-height: 44px; top: 8px !important; right: 8px !important; bottom: auto !important; left: auto !important; border-radius: 999px; }
 .rubrics-panel-toolbar { display: flex; min-height: 48px; align-items: center; justify-content: center; margin: -12px -18px 0; border-radius: 28px 28px 0 0; padding: 4px 50px; cursor: grab; touch-action: none; user-select: none; }
 .rubrics-panel-grip { width: 72px; height: 5px; border-radius: 999px; background: hsl(var(--pill-edge) / .6); }
 .rubrics-panel-external-controls { position: absolute; top: calc(100% + 12px); right: 0; display: flex; gap: 12px; }
