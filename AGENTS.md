@@ -11,3 +11,6 @@
 - Keep every built-in background image in one numbered foreground slideshow, deduplicated by asset URL, so each image appears once per complete cycle before repetition.
 - Keep the garden ribbon mounted behind a transparent PremiumBorders layer in PageShell, and import framing styles directly from PremiumBorders, so both slideshow planes and frames survive navigation and refreshes.
 - Store site-wide appearance and banner media lists in the `site_appearance` table (admin-write, public-read) with files in the private `banner-media` bucket served via signed URLs, so every visitor sees the same choices while only admins edit.
+
+- Use manifest-only home-screen installation with stable identity/start URL and versioned app icons; retire old app-shell workers using scoped kill switches, keeping dedicated push workers and user content intact, to avoid stale installed pages.
+- Offer the same localized all-rubrics dialog on phones and desktop, with a compact touch navbar on phones, so navigation does not depend on rotating horizontal slots.

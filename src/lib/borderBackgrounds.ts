@@ -1,9 +1,9 @@
-import gardenStairs from '@/assets/garden-stairs-current.png.asset.json';
-import gardenSky from '@/assets/garden-sky-current.webp.asset.json';
+import gardenStairs from '@/assets/space-background-1.webp.asset.json';
+import gardenSky from '@/assets/space-background-2.webp.asset.json';
 
 export type BorderImage = { id: string; url: string; label: string };
 export const BORDER_EVENT = 'central:border-background-change';
-const defaults: BorderImage[] = [gardenStairs, gardenSky].map((asset, i) => ({ id: `garden-current-${i + 1}`, url: asset.url, label: `Jardin ${i + 1}` }));
+const defaults: BorderImage[] = [gardenStairs, gardenSky].map((asset, i) => ({ id: `garden-current-${i + 1}`, url: asset.url, label: `Univers ${i + 1}` }));
 const key = (locale: string) => `central:border-backgrounds:v1:${locale}`;
 type Settings = { images: BorderImage[]; removed: string[]; playing: boolean; mode: 'edges' | 'front' | 'minimized' | 'hidden'; pinned: boolean };
 export function getBorderSettings(locale: string): Settings {

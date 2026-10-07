@@ -1,7 +1,7 @@
 {
   "name": "Central 20158",
   "short_name": "Central 20158",
-  "description": "Central 20158, central anime, manga, gaming et pop culture japonaise",
+  "description": "Central 20158 — anime, manga, cinéma et gaming",
   "id": "/",
   "start_url": "/?pwa=25",
   "scope": "/",
@@ -10,51 +10,35 @@
     "standalone",
     "minimal-ui"
   ],
-  "orientation": "portrait",
+  "orientation": "any",
   "lang": "fr",
   "dir": "ltr",
-  "theme_color": "#061410",
-  "background_color": "#061410",
+  "theme_color": "#080808",
+  "background_color": "#080808",
   "icons": [
     {
-      "src": "/ree3franc-pwa-icon-192.png?v=25",
+      "src": "/central-app-192-v26.png",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "any"
     },
     {
-      "src": "/ree3franc-pwa-maskable-192.png?v=25",
+      "src": "/central-app-maskable-192-v26.png",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "maskable"
     },
     {
-      "src": "/ree3franc-pwa-icon-512.png?v=25",
+      "src": "/central-app-512-v26.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any"
     },
     {
-      "src": "/ree3franc-pwa-maskable-512.png?v=25",
+      "src": "/central-app-maskable-512-v26.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "maskable"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "/ree3franc-pwa-icon-512.png?v=25",
-      "sizes": "512x512",
-      "type": "image/png",
-      "form_factor": "wide",
-      "purpose": "any"
-    },
-    {
-      "src": "/ree3franc-pwa-icon-512.png?v=25",
-      "sizes": "512x512",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "purpose": "any"
     }
   ]
 }
