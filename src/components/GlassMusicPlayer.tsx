@@ -23,6 +23,7 @@ import {
   MUSIC_GENRES, MusicTrack, fetchGenreTracks, fetchCloudTracks, getStoredCloudTracks, prefetchAllGenres,
   makeLocalTrack, uploadCloudTrack,
 } from "@/lib/musicLibrary";
+import { updateStudioAudio } from "@/lib/studioAudioBus";
 
 
 
@@ -252,6 +253,7 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
       ctx2d.shadowBlur = 0;
 
       const energy = sum / (bars * 255);
+      updateStudioAudio({ energy, playing: playing && !visualizerPaused, genre: track?.genre || genre, tone });
       const shell = shellRef.current;
       if (shell) {
         shell.style.setProperty("--audio-energy", energy.toFixed(3));
@@ -259,7 +261,12 @@ export default function GlassMusicPlayer({ className = "" }: { className?: strin
     };
     draw();
     return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); };
-   }, [playing, track, visualizerPaused]);
+   }, [genre, playing, tone, track, visualizerPaused]);
+
+  useEffect(() => {
+    updateStudioAudio({ playing, genre: track?.genre || genre, tone });
+    return () => updateStudioAudio({ playing: false, energy: 0 });
+  }, [genre, playing, tone, track?.genre]);
 
   useEffect(() => {
     const el = audioRef.current;
