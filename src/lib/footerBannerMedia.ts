@@ -5,6 +5,7 @@
  * La position de lecture reste propre à chaque visiteur.
  */
 import { supabase } from "@/integrations/supabase/client";
+import { API_BASE, API_HEADERS } from "@/lib/apiBase";
 
 export type BannerMediaKind = "video" | "image";
 export type BannerMedia = { id: string; kind: BannerMediaKind; name: string; url?: string; path?: string };
@@ -87,11 +88,26 @@ export const removeBannerMedia = async (id: string): Promise<string | null> => {
 };
 
 const urlCache = new Map<string, string>();
+/**
+ * Lien temporaire vers un fichier de la bannière. Le fichier reste privé :
+ * le serveur ne délivre un lien que pour un média réellement publié.
+ */
 export const resolveBannerMediaUrl = async (m: BannerMedia): Promise<string | undefined> => {
   if (m.url) return m.url;
   if (!m.path) return undefined;
   if (urlCache.has(m.path)) return urlCache.get(m.path);
-  const { data } = await supabase.storage.from(BUCKET).createSignedUrl(m.path, 60 * 60 * 24 * 7);
-  if (data?.signedUrl) urlCache.set(m.path, data.signedUrl);
-  return data?.signedUrl;
+  try {
+    const res = await fetch(`${API_BASE}/banner-media/url`, {
+      method: "POST",
+      headers: { ...API_HEADERS, "Content-Type": "application/json" },
+      body: JSON.stringify({ path: m.path }),
+    });
+    if (!res.ok) return undefined;
+    const data = (await res.json()) as { url?: unknown };
+    const signed = typeof data?.url === "string" ? data.url : undefined;
+    if (signed) urlCache.set(m.path, signed);
+    return signed;
+  } catch {
+    return undefined;
+  }
 };
