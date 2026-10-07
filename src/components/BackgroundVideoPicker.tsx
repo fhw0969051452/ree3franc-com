@@ -5,6 +5,7 @@ import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/contexts/LocaleContext";
 import { UI_LANGUAGES } from "@/lib/uiI18n";
+import { BorderBackgroundControls } from '@/components/BorderBackgroundControls';
 import {
   BACKGROUND_VIDEOS,
   BACKGROUND_VIDEO_EVENT,
@@ -249,6 +250,7 @@ export const BackgroundVideoPicker = () => {
                 </button>
               </div>
 
+              <BorderBackgroundControls shrinkImage={shrinkImage} />
               <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2">
                 {BACKGROUND_VIDEOS.map((video) => {
                   const active = video.id === current;

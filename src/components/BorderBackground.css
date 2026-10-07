@@ -1,0 +1,6 @@
+.border-background-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.border-background-image { position: absolute; width: 100%; height: 120%; top: -10%; object-fit: cover; opacity: .32; filter: none; animation: border-background-drift 20s ease-in-out infinite alternate; }
+.border-background-image[data-direction="down"] { animation-direction: alternate-reverse; }
+.border-background-image[data-playing="false"] { animation-play-state: paused; }
+@keyframes border-background-drift { from { transform: translateY(-5%); } to { transform: translateY(5%); } }
+@media (prefers-reduced-motion: reduce) { .border-background-image { animation: none; } }

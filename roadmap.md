@@ -1,4 +1,6 @@
 # Roadmap
+ 
+- [x] Ajouter les quatre images de bordure en superposition transparente animée, avec lecture automatique, pause et ajout/retrait manuel.
 
 - [x] Renommer Prime Vidéo en Cinéma, Catalogue en Sélection et Univers en Monde dans l’interface et le SEO.
 - [x] Retirer les cinq boutons visibles sur la capture de la page d’accueil.
