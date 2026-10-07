@@ -1,4 +1,4 @@
-// Builds a crawlable, JavaScript-free directory (public/repertoire/**) so search
+// Builds a crawlable, JavaScript-free directory (public/repertoire*.html) so search
 // engines index every catalogue title: rubrics stacked in order, then categories,
 // each card = poster image + title (+ trailer as VideoObject). Non-fatal on network errors.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
