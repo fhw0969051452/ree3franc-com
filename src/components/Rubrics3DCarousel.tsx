@@ -10,6 +10,7 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
   const [tilt, setTilt] = useState(-22);
   const [stageWidth, setStageWidth] = useState(420);
   const stageRef = useRef<HTMLDivElement>(null);
+  const suppressClick = useRef(false);
   const drag = useRef<{ x: number; y: number; a: number; t: number; moved: boolean; v: number; last: number } | null>(null);
   const raf = useRef(0);
   const step = 360 / Math.max(items.length, 1);
@@ -55,9 +56,9 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
         setAngle(d.a + dx * 0.5);
         setTilt(Math.max(-35, Math.min(25, d.t - dy * 0.25)));
       }}
-      onPointerUp={() => { const d = drag.current; drag.current = null; if (d?.moved) glide(d.v); }}
-      onPointerLeave={() => { const d = drag.current; drag.current = null; if (d?.moved) glide(d.v); }}
-      onClickCapture={(e) => { if (drag.current?.moved) e.preventDefault(); }}
+      onPointerUp={() => { const d = drag.current; drag.current = null; suppressClick.current = Boolean(d?.moved); if (d?.moved) glide(d.v); }}
+      onPointerLeave={() => { const d = drag.current; drag.current = null; suppressClick.current = Boolean(d?.moved); if (d?.moved) glide(d.v); }}
+      onClickCapture={(e) => { if (suppressClick.current) { e.preventDefault(); e.stopPropagation(); suppressClick.current = false; } }}
       data-testid="rubrics-3d-carousel"
     >
       <div className="rubrics-3d-ring" style={{ transform: `scale(${scale}) translateZ(-${radius}px) rotateX(${tilt}deg) rotateY(${angle}deg)` }}>

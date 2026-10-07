@@ -30,7 +30,7 @@ import {
   Move,
   RotateCcw,
 } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
@@ -406,7 +406,7 @@ export const Navbar = () => {
     };
   }, []);
 
-  const startPanelGesture = (event: React.PointerEvent, mode: "move" | "resize", edge?: string) => {
+  const startPanelGesture = (event: ReactPointerEvent, mode: "move" | "resize", edge?: string) => {
     event.preventDefault();
     panelGestureRef.current = { mode, edge, startX: event.clientX, startY: event.clientY, start: rubricsPanel };
     document.body.classList.add("is-resizing-rubrics");
