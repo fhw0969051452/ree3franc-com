@@ -32,6 +32,7 @@ import { cn } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
 import { motion } from "framer-motion";
 import { useLocale } from "@/contexts/LocaleContext";
+import { menuText } from "@/lib/menuI18n";
 
 import BackgroundVideoPicker from "@/components/BackgroundVideoPicker";
 import SiteModePicker from "@/components/SiteModePicker";
@@ -90,11 +91,11 @@ type NavPosition = "top" | "bottom" | "left" | "right";
 const NAV_PINNED_KEY = "ree3franc.nav.pinned";
 
 const REPERTOIRE_LINKS = [
-  { to: "/repertoire.html", label: "Répertoire", icon: BookOpen },
-  { to: "/repertoire-films.html", label: "Films", icon: BookOpen },
-  { to: "/repertoire-series.html", label: "Séries TV", icon: BookOpen },
-  { to: "/repertoire-series-anime.html", label: "Séries anime", icon: BookOpen },
-  { to: "/repertoire-films-anime.html", label: "Films anime", icon: BookOpen },
+  { to: "/repertoire.html", label: "directory", icon: BookOpen },
+  { to: "/repertoire-films.html", label: "films", icon: BookOpen },
+  { to: "/repertoire-series.html", label: "tv", icon: BookOpen },
+  { to: "/repertoire-series-anime.html", label: "animeSeries", icon: BookOpen },
+  { to: "/repertoire-films-anime.html", label: "animeFilms", icon: BookOpen },
 ];
 const navPositions: NavPosition[] = ["top", "right", "bottom", "left"];
 
@@ -353,7 +354,7 @@ export const Navbar = () => {
   const isActivePath = (to: string) => (to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`));
   const PositionIcon = navPosition === "top" ? PanelTop : navPosition === "bottom" ? PanelBottom : navPosition === "right" ? PanelRight : PanelLeft;
   const RevealIcon = navPosition === "top" ? ChevronDown : navPosition === "bottom" ? ChevronUp : navPosition === "right" ? ChevronLeft : ChevronRight;
-  const nextNavPositionLabel = "Disposition du menu";
+  const nextNavPositionLabel = menuText(locale, "layout");
 
   const rotatingNavItems = Array.from({ length: desktopSlotCount }, (_, index) => getRotatingDestination(index, menuRotationIndex));
   const rotatingCta = getRotatingDestination(desktopSlotCount, menuRotationIndex);
@@ -553,7 +554,7 @@ export const Navbar = () => {
                         </div>
                         {(["top", "right", "bottom", "left"] as NavPosition[]).map((pos) => {
                           const Icon = pos === "top" ? PanelTop : pos === "bottom" ? PanelBottom : pos === "right" ? PanelRight : PanelLeft;
-                          const labels = { top: "Haut", bottom: "Bas", left: "Gauche", right: "Droite" };
+                          const labels = { top: menuText(locale, "top"), bottom: menuText(locale, "bottom"), left: menuText(locale, "left"), right: menuText(locale, "right") };
                           return (
                             <button
                               key={pos}
@@ -577,7 +578,7 @@ export const Navbar = () => {
                             )}
                           >
                             {navPinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />}
-                            <span>{navPinned ? "Détacher" : "Fixer la barre"}</span>
+                            <span>{navPinned ? menuText(locale, "unpin") : menuText(locale, "pin")}</span>
                           </button>
                         </div>
                       </div>
@@ -593,7 +594,7 @@ export const Navbar = () => {
       <Dialog open={rubricsOpen} onOpenChange={setRubricsOpen}>
         <DialogContent className="rubrics-dialog glass-clear-panel" aria-describedby={undefined}>
           <DialogTitle className="pr-10">{t("categories")}</DialogTitle>
-          <div className="md:hidden"><Rubrics3DCarousel items={[...rotatingDestinations, ...REPERTOIRE_LINKS]} onPick={() => setRubricsOpen(false)} isActive={isActivePath} /></div>
+          <div className="md:hidden"><Rubrics3DCarousel items={[...rotatingDestinations, ...REPERTOIRE_LINKS.map((l) => ({ ...l, label: menuText(locale, l.label as "films") }))]} onPick={() => setRubricsOpen(false)} isActive={isActivePath} /></div>
           <nav className="rubrics-grid hidden md:grid" aria-label={t("categories")}>
             {rotatingDestinations.map((item) => {
               const Icon = item.icon;
@@ -602,11 +603,11 @@ export const Navbar = () => {
               </Button>;
             })}
           </nav>
-          <div className="rubrics-orient md:hidden" role="group" aria-label="Position du menu">
-            <span className="text-xs uppercase tracking-[0.14em]">Menu</span>
+          <div className="rubrics-orient md:hidden" role="group" aria-label={menuText(locale, "position")}>
+            <span className="text-xs uppercase tracking-[0.14em]">{menuText(locale, "menu")}</span>
             {(["top", "bottom", "left"] as NavPosition[]).map((pos) => (
               <Button key={pos} type="button" variant="ghost" className="capture-pill" aria-current={navPosition === pos ? "page" : undefined} onClick={() => selectNavPosition(pos)}>
-                <span className="capture-pill-text">{pos === "top" ? "Haut" : pos === "bottom" ? "Bas" : "Gauche"}</span>
+                <span className="capture-pill-text">{menuText(locale, pos as "top" | "bottom" | "left")}</span>
               </Button>
             ))}
             <MenuFinishControl />
