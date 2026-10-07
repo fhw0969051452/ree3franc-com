@@ -29,20 +29,17 @@ export default function UpcomingTextColors({ children }: { children: ReactNode }
     } catch { return 0; }
   });
   const [open, setOpen] = useState(false);
-  const introShown = useRef(false);
   const [title, defaultLabel] = LABELS[locale] ?? LABELS.fr;
 
   // Propose the palette automatically once per page visit, so visitors notice the option.
   useEffect(() => {
-    if (introShown.current) return;
-    introShown.current = true;
     let seen = false;
-    try {
-      seen = sessionStorage.getItem(SEEN_KEY) === "1";
-      sessionStorage.setItem(SEEN_KEY, "1");
-    } catch { /* Offer the palette even if storage is blocked. */ }
+    try { seen = sessionStorage.getItem(SEEN_KEY) === "1"; } catch { /* Offer the palette even if storage is blocked. */ }
     if (seen) return;
-    const timer = window.setTimeout(() => setOpen(true), INTRO_DELAY_MS);
+    const timer = window.setTimeout(() => {
+      setOpen(true);
+      try { sessionStorage.setItem(SEEN_KEY, "1"); } catch { /* Keep offering next visit. */ }
+    }, INTRO_DELAY_MS);
     return () => window.clearTimeout(timer);
   }, []);
 
