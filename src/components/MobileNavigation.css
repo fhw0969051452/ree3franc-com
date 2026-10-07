@@ -86,15 +86,15 @@ div:has(+ .rubrics-dialog) { background: transparent !important; backdrop-filter
     -webkit-backdrop-filter: none !important;
   }
   :is(.site-navbar, .floating-dock-panel, .detached-bubble-panel--quick-access) :is(button, a, .nav-theme-chip) {
-    background: var(--pill-surface) !important;
+    background: var(--pill-dark-surface) !important;
     border: 1px solid hsl(var(--pill-edge) / .45) !important;
     border-radius: 9999px !important;
-    box-shadow: var(--pill-raised-shadow) !important;
-    color: hsl(var(--pill-icon)) !important;
+    box-shadow: var(--pill-dark-shadow) !important;
+    color: hsl(165 82% 75%) !important;
     transition: transform .18s ease, box-shadow .18s ease;
   }
   :is(.site-navbar, .floating-dock-panel, .detached-bubble-panel--quick-access) :is(button, a) > span:not(:has(svg)) {
-    background: var(--pill-label-spectrum) !important;
+    background: var(--pill-dark-spectrum) !important;
     background-clip: text !important;
     -webkit-background-clip: text !important;
     color: transparent !important;
