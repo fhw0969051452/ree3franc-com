@@ -31,7 +31,6 @@ export function SiteModeAppInstall() {
     <div className="min-w-0 flex-1"><h3 className="flex items-center gap-2 text-base font-bold"><Smartphone className="h-4 w-4" />Application Central 20158</h3><p className="mt-1 text-sm">Android · iPhone · iPad</p></div>
     <div className="flex flex-wrap gap-2">
       <Button variant="outline" className="gap-2" onClick={install} disabled={busy} data-testid="site-mode-install"><Download className="h-4 w-4" />Installer l’application</Button>
-      <Button asChild variant="outline" className="gap-2"><a href="https://ree-3.com" target="_blank" rel="noopener noreferrer"><ExternalLink className="h-4 w-4" />Ouvrir le site publié</a></Button>
     </div>
     {notice && <p role="status" className="w-full text-sm font-semibold">{notice}</p>}
   </div>;
