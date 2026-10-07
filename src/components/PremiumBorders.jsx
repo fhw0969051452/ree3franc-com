@@ -25,10 +25,6 @@ export const PremiumBorders = () => {
   const [sequenceIndex, setSequenceIndex] = useState(0);
   const [playing, setPlaying] = useState(() => isBackgroundVideoPlaying(pathname));
   const [resting, setResting] = useState(false);
-  const [imageShape, setImageShape] = useState({ url: '', square: false });
-  // Chaque changement (composition du diaporama, lecture, choix) force un
-  // re-rendu même si l'état reste identique, sinon l'affichage ne suit pas.
-  const [backgroundRevision, setBackgroundRevision] = useState(0);
   const backgroundVideoSequence = getBackgroundVideoSequence(backgroundVideoId, locale);
   const activeBackgroundVideo = backgroundVideoSequence[sequenceIndex] ?? backgroundVideoSequence[0];
   const backgroundVideoUrl = activeBackgroundVideo.url;
@@ -41,7 +37,6 @@ export const PremiumBorders = () => {
       setBackgroundVideoIdState(getStoredBackgroundVideoId(pathname));
       setSequenceIndex(0);
       setPlaying(isBackgroundVideoPlaying(pathname));
-      setBackgroundRevision((revision) => revision + 1);
     };
     sync();
     window.addEventListener(BACKGROUND_VIDEO_EVENT, sync);
@@ -125,18 +120,12 @@ export const PremiumBorders = () => {
   }, [backgroundVideoId, locale]);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-[1] overflow-hidden" data-testid="global-video-background">
-      {!isHubBandwidthRoute && <BorderBackground />}
+    <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background">
       {isBackgroundImage ? (
         <img
           key={backgroundVideoUrl}
           src={backgroundVideoUrl}
-          className={`absolute inset-0 h-full w-full object-contain ${imageShape.url === backgroundVideoUrl && imageShape.square ? 'square-edge-right' : 'object-center'} transition-opacity duration-700`}
-          onLoad={(event) => {
-            const { naturalWidth, naturalHeight } = event.currentTarget;
-            const ratio = naturalHeight > 0 ? naturalWidth / naturalHeight : 0;
-            setImageShape({ url: backgroundVideoUrl, square: ratio >= 0.95 && ratio <= 1.05 });
-          }}
+          className="absolute inset-0 h-full w-full bg-background object-contain object-center transition-opacity duration-700"
           style={{ opacity: resting || isHubBandwidthRoute ? 0 : 1 }}
           alt=""
           aria-hidden="true"
@@ -158,6 +147,7 @@ export const PremiumBorders = () => {
           aria-hidden="true"
         />
       )}
+      {!isHubBandwidthRoute && <BorderBackground />}
     </div>
   );
 };

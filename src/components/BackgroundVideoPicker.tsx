@@ -107,12 +107,6 @@ export const BackgroundVideoPicker = () => {
 
   const togglePlayback = () => {
     const next = !playing;
-    if (next && current !== DEFAULT_BACKGROUND_VIDEO_ID) {
-      // Reprendre la lecture = relancer le défilement complet,
-      // anciennes images de la séquence et images importées comprises.
-      setBackgroundVideoId(DEFAULT_BACKGROUND_VIDEO_ID, scope, pathname);
-      setCurrent(DEFAULT_BACKGROUND_VIDEO_ID);
-    }
     setBackgroundVideoPlaying(next, pathname);
     setPlaying(next);
   };
