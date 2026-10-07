@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ChangeEvent, type DragEvent } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
-import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus, Trash2, GripVertical, ArrowLeft, ArrowRight } from "lucide-react";
+import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus, Trash2, GripVertical, ArrowLeft, ArrowRight, ArrowDownToLine } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BorderModeButtons } from "@/components/BorderBackground";
 import { useLocale } from "@/contexts/LocaleContext";
@@ -23,6 +23,14 @@ import {
   addCustomBackground,
   removeCustomBackground,
 } from "@/lib/backgroundVideos";
+import {
+  FOOTER_BANNER_EVENT,
+  getFooterBannerSize,
+  isDragDismissEnabled,
+  setDragDismissEnabled,
+  setFooterBannerSize,
+  type FooterBannerSize,
+} from "@/lib/footerBannerPrefs";
 
 /** Réduit l'image (max 1920 px, JPEG) pour qu'elle tienne dans le stockage du navigateur. */
 const shrinkImage = (file: File): Promise<string> =>
@@ -158,6 +166,18 @@ export const BackgroundVideoPicker = () => {
   const [lightPanel, setLightPanel] = useState(() => { try { return localStorage.getItem("bg-panel-mode") === "light"; } catch { return false; } });
   const setPanelMode = (light: boolean) => { setLightPanel(light); try { localStorage.setItem("bg-panel-mode", light ? "light" : "dark"); } catch { /* optional */ } };
 
+  const [bannerSize, setBannerSize] = useState<FooterBannerSize>(() => getFooterBannerSize());
+  const [dragDismiss, setDragDismiss] = useState(() => isDragDismissEnabled());
+  useEffect(() => {
+    const sync = () => {
+      setBannerSize(getFooterBannerSize());
+      setDragDismiss(isDragDismissEnabled());
+    };
+    sync();
+    window.addEventListener(FOOTER_BANNER_EVENT, sync as EventListener);
+    return () => window.removeEventListener(FOOTER_BANNER_EVENT, sync as EventListener);
+  }, []);
+
   return (
     <>
       <button
@@ -247,6 +267,16 @@ export const BackgroundVideoPicker = () => {
                 <p className="mr-auto text-xs uppercase tracking-[0.16em]">Mode du panneau</p>
                 <button type="button" onClick={() => setPanelMode(false)} aria-pressed={!lightPanel} className={cn("nav-theme-chip rounded-full px-4 py-2 text-[0.65rem] uppercase tracking-[0.14em]", !lightPanel && "ring-1 ring-emerald-400")}>Sombre</button>
                 <button type="button" onClick={() => setPanelMode(true)} aria-pressed={lightPanel} className={cn("nav-theme-chip rounded-full px-4 py-2 text-[0.65rem] uppercase tracking-[0.14em]", lightPanel && "ring-1 ring-white")} data-testid="background-panel-mode-light">Blanc translucide</button>
+              </div>
+
+              <div className="mb-4 flex flex-wrap items-center gap-2 rounded-2xl border border-white/15 p-3" data-testid="footer-banner-options">
+                <p className="mr-auto text-xs uppercase tracking-[0.16em]">Bannière flottante</p>
+                <button type="button" onClick={() => setFooterBannerSize("compact")} aria-pressed={bannerSize === "compact"} className={cn("nav-theme-chip rounded-full px-4 py-2 text-[0.65rem] uppercase tracking-[0.14em]", bannerSize === "compact" && "ring-1 ring-emerald-400")} data-testid="footer-banner-size-compact">Réduite</button>
+                <button type="button" onClick={() => setFooterBannerSize("normal")} aria-pressed={bannerSize === "normal"} className={cn("nav-theme-chip rounded-full px-4 py-2 text-[0.65rem] uppercase tracking-[0.14em]", bannerSize === "normal" && "ring-1 ring-emerald-400")} data-testid="footer-banner-size-normal">Grande</button>
+                <button type="button" onClick={() => setDragDismissEnabled(!dragDismiss)} aria-pressed={dragDismiss} className={cn("nav-theme-chip inline-flex items-center gap-2 rounded-full px-4 py-2 text-[0.65rem] uppercase tracking-[0.14em]", dragDismiss && "ring-1 ring-emerald-400")} data-testid="footer-banner-drag-dismiss">
+                  <ArrowDownToLine className="h-3.5 w-3.5" />
+                  Retirer en tirant
+                </button>
               </div>
 
               <div className="mb-4 rounded-2xl border border-white/15 p-3" data-testid="background-slideshow-manager">
