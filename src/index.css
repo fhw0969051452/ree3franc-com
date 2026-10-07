@@ -6720,26 +6720,96 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   letter-spacing: 0;
 }
 
-[data-text-colour="0"] { --upcoming-selected-text: var(--upcoming-text-default); }
-[data-text-colour="1"] { --upcoming-selected-text: 210 20% 94%; }
-[data-text-colour="2"] { --upcoming-selected-text: 220 16% 85%; }
-[data-text-colour="3"] { --upcoming-selected-text: 205 45% 90%; }
-[data-text-colour="4"] { --upcoming-selected-text: 210 65% 84%; }
-[data-text-colour="5"] { --upcoming-selected-text: 220 60% 82%; }
-[data-text-colour="6"] { --upcoming-selected-text: 235 50% 86%; }
-[data-text-colour="7"] { --upcoming-selected-text: 250 42% 87%; }
-[data-text-colour="8"] { --upcoming-selected-text: 270 38% 86%; }
-[data-text-colour="9"] { --upcoming-selected-text: 290 35% 87%; }
-[data-text-colour="10"] { --upcoming-selected-text: 315 38% 87%; }
-[data-text-colour="11"] { --upcoming-selected-text: 340 48% 88%; }
-[data-text-colour="12"] { --upcoming-selected-text: 10 55% 87%; }
-[data-text-colour="13"] { --upcoming-selected-text: 25 60% 87%; }
-[data-text-colour="14"] { --upcoming-selected-text: 40 55% 86%; }
-[data-text-colour="15"] { --upcoming-selected-text: 55 50% 85%; }
-[data-text-colour="16"] { --upcoming-selected-text: 85 35% 85%; }
-[data-text-colour="17"] { --upcoming-selected-text: 135 30% 84%; }
-[data-text-colour="18"] { --upcoming-selected-text: 165 40% 84%; }
-[data-text-colour="19"] { --upcoming-selected-text: 185 48% 85%; }
+[data-text-colour="0"] { --upcoming-selected-text: var(--upcoming-text-default); --upcoming-accent: 210 25% 55%; }
+[data-text-colour="1"] { --upcoming-selected-text: 210 20% 94%; --upcoming-accent: 210 60% 68%; }
+[data-text-colour="2"] { --upcoming-selected-text: 220 16% 85%; --upcoming-accent: 220 60% 68%; }
+[data-text-colour="3"] { --upcoming-selected-text: 205 45% 90%; --upcoming-accent: 205 60% 68%; }
+[data-text-colour="4"] { --upcoming-selected-text: 210 65% 84%; --upcoming-accent: 210 65% 68%; }
+[data-text-colour="5"] { --upcoming-selected-text: 220 60% 82%; --upcoming-accent: 220 60% 67%; }
+[data-text-colour="6"] { --upcoming-selected-text: 235 50% 86%; --upcoming-accent: 235 60% 68%; }
+[data-text-colour="7"] { --upcoming-selected-text: 250 42% 87%; --upcoming-accent: 250 60% 68%; }
+[data-text-colour="8"] { --upcoming-selected-text: 270 38% 86%; --upcoming-accent: 270 60% 68%; }
+[data-text-colour="9"] { --upcoming-selected-text: 290 35% 87%; --upcoming-accent: 290 60% 68%; }
+[data-text-colour="10"] { --upcoming-selected-text: 315 38% 87%; --upcoming-accent: 315 60% 68%; }
+[data-text-colour="11"] { --upcoming-selected-text: 340 48% 88%; --upcoming-accent: 340 60% 68%; }
+[data-text-colour="12"] { --upcoming-selected-text: 10 55% 87%; --upcoming-accent: 10 60% 68%; }
+[data-text-colour="13"] { --upcoming-selected-text: 25 60% 87%; --upcoming-accent: 25 60% 68%; }
+[data-text-colour="14"] { --upcoming-selected-text: 40 55% 86%; --upcoming-accent: 40 60% 68%; }
+[data-text-colour="15"] { --upcoming-selected-text: 55 50% 85%; --upcoming-accent: 55 60% 68%; }
+[data-text-colour="16"] { --upcoming-selected-text: 85 35% 85%; --upcoming-accent: 85 60% 68%; }
+[data-text-colour="17"] { --upcoming-selected-text: 135 30% 84%; --upcoming-accent: 135 60% 68%; }
+[data-text-colour="18"] { --upcoming-selected-text: 165 40% 84%; --upcoming-accent: 165 60% 68%; }
+[data-text-colour="19"] { --upcoming-selected-text: 185 48% 85%; --upcoming-accent: 185 60% 68%; }
+[data-text-colour="20"] { --upcoming-selected-text: 142 71% 65%; --upcoming-accent: 142 71% 50%; }
+[data-text-colour="21"] { --upcoming-selected-text: 323 86% 70%; --upcoming-accent: 323 86% 55%; }
+[data-text-colour="22"] { --upcoming-selected-text: 187 92% 60%; --upcoming-accent: 187 92% 45%; }
+[data-text-colour="23"] { --upcoming-selected-text: 300 90% 70%; --upcoming-accent: 300 90% 55%; }
+[data-text-colour="24"] { --upcoming-selected-text: 265 90% 72%; --upcoming-accent: 265 90% 57%; }
+[data-text-colour="25"] { --upcoming-selected-text: 160 84% 55%; --upcoming-accent: 160 84% 45%; }
+[data-text-colour="26"] { --upcoming-selected-text: 48 96% 62%; --upcoming-accent: 48 95% 47%; }
+[data-text-colour="27"] { --upcoming-selected-text: 25 95% 60%; --upcoming-accent: 25 95% 45%; }
+[data-text-colour="28"] { --upcoming-selected-text: 0 84% 66%; --upcoming-accent: 0 84% 51%; }
+[data-text-colour="29"] { --upcoming-selected-text: 210 100% 66%; --upcoming-accent: 210 95% 51%; }
+[data-text-colour="30"] { --upcoming-selected-text: 120 70% 60%; --upcoming-accent: 120 70% 45%; }
+[data-text-colour="31"] { --upcoming-selected-text: 350 85% 68%; --upcoming-accent: 350 85% 53%; }
+[data-text-colour="32"] { --upcoming-selected-text: 280 85% 70%; --upcoming-accent: 280 85% 55%; }
+[data-text-colour="33"] { --upcoming-selected-text: 200 95% 62%; --upcoming-accent: 200 95% 47%; }
+[data-text-colour="34"] { --upcoming-selected-text: 60 90% 60%; --upcoming-accent: 60 90% 45%; }
+[data-text-colour="35"] { --upcoming-selected-text: 15 90% 64%; --upcoming-accent: 15 90% 49%; }
+[data-text-colour="36"] { --upcoming-selected-text: 330 80% 66%; --upcoming-accent: 330 80% 51%; }
+[data-text-colour="37"] { --upcoming-selected-text: 240 80% 74%; --upcoming-accent: 240 80% 59%; }
+[data-text-colour="38"] { --upcoming-selected-text: 100 65% 58%; --upcoming-accent: 100 65% 45%; }
+[data-text-colour="39"] { --upcoming-selected-text: 175 80% 50%; --upcoming-accent: 175 80% 45%; }
+[data-text-colour="40"] { --upcoming-selected-text: 220 90% 70%; --upcoming-accent: 220 90% 55%; }
+[data-text-colour="41"] { --upcoming-selected-text: 45 100% 58%; --upcoming-accent: 45 95% 45%; }
+[data-text-colour="42"] { --upcoming-selected-text: 0 45% 55%; --upcoming-accent: 0 60% 45%; }
+[data-text-colour="43"] { --upcoming-selected-text: 9 57% 65%; --upcoming-accent: 9 60% 50%; }
+[data-text-colour="44"] { --upcoming-selected-text: 18 69% 75%; --upcoming-accent: 18 69% 60%; }
+[data-text-colour="45"] { --upcoming-selected-text: 27 81% 55%; --upcoming-accent: 27 81% 45%; }
+[data-text-colour="46"] { --upcoming-selected-text: 36 45% 65%; --upcoming-accent: 36 60% 50%; }
+[data-text-colour="47"] { --upcoming-selected-text: 45 57% 75%; --upcoming-accent: 45 60% 60%; }
+[data-text-colour="48"] { --upcoming-selected-text: 54 69% 55%; --upcoming-accent: 54 69% 45%; }
+[data-text-colour="49"] { --upcoming-selected-text: 63 81% 65%; --upcoming-accent: 63 81% 50%; }
+[data-text-colour="50"] { --upcoming-selected-text: 72 45% 75%; --upcoming-accent: 72 60% 60%; }
+[data-text-colour="51"] { --upcoming-selected-text: 81 57% 55%; --upcoming-accent: 81 60% 45%; }
+[data-text-colour="52"] { --upcoming-selected-text: 90 69% 65%; --upcoming-accent: 90 69% 50%; }
+[data-text-colour="53"] { --upcoming-selected-text: 99 81% 75%; --upcoming-accent: 99 81% 60%; }
+[data-text-colour="54"] { --upcoming-selected-text: 108 45% 55%; --upcoming-accent: 108 60% 45%; }
+[data-text-colour="55"] { --upcoming-selected-text: 117 57% 65%; --upcoming-accent: 117 60% 50%; }
+[data-text-colour="56"] { --upcoming-selected-text: 126 69% 75%; --upcoming-accent: 126 69% 60%; }
+[data-text-colour="57"] { --upcoming-selected-text: 135 81% 55%; --upcoming-accent: 135 81% 45%; }
+[data-text-colour="58"] { --upcoming-selected-text: 144 45% 65%; --upcoming-accent: 144 60% 50%; }
+[data-text-colour="59"] { --upcoming-selected-text: 153 57% 75%; --upcoming-accent: 153 60% 60%; }
+[data-text-colour="60"] { --upcoming-selected-text: 162 69% 55%; --upcoming-accent: 162 69% 45%; }
+[data-text-colour="61"] { --upcoming-selected-text: 171 81% 65%; --upcoming-accent: 171 81% 50%; }
+[data-text-colour="62"] { --upcoming-selected-text: 180 45% 75%; --upcoming-accent: 180 60% 60%; }
+[data-text-colour="63"] { --upcoming-selected-text: 189 57% 55%; --upcoming-accent: 189 60% 45%; }
+[data-text-colour="64"] { --upcoming-selected-text: 198 69% 65%; --upcoming-accent: 198 69% 50%; }
+[data-text-colour="65"] { --upcoming-selected-text: 207 81% 75%; --upcoming-accent: 207 81% 60%; }
+[data-text-colour="66"] { --upcoming-selected-text: 216 45% 55%; --upcoming-accent: 216 60% 45%; }
+[data-text-colour="67"] { --upcoming-selected-text: 225 57% 65%; --upcoming-accent: 225 60% 50%; }
+[data-text-colour="68"] { --upcoming-selected-text: 234 69% 75%; --upcoming-accent: 234 69% 60%; }
+[data-text-colour="69"] { --upcoming-selected-text: 243 81% 55%; --upcoming-accent: 243 81% 45%; }
+[data-text-colour="70"] { --upcoming-selected-text: 252 45% 65%; --upcoming-accent: 252 60% 50%; }
+[data-text-colour="71"] { --upcoming-selected-text: 261 57% 75%; --upcoming-accent: 261 60% 60%; }
+[data-text-colour="72"] { --upcoming-selected-text: 270 69% 55%; --upcoming-accent: 270 69% 45%; }
+[data-text-colour="73"] { --upcoming-selected-text: 279 81% 65%; --upcoming-accent: 279 81% 50%; }
+[data-text-colour="74"] { --upcoming-selected-text: 288 45% 75%; --upcoming-accent: 288 60% 60%; }
+[data-text-colour="75"] { --upcoming-selected-text: 297 57% 55%; --upcoming-accent: 297 60% 45%; }
+[data-text-colour="76"] { --upcoming-selected-text: 306 69% 65%; --upcoming-accent: 306 69% 50%; }
+[data-text-colour="77"] { --upcoming-selected-text: 315 81% 75%; --upcoming-accent: 315 81% 60%; }
+[data-text-colour="78"] { --upcoming-selected-text: 324 45% 55%; --upcoming-accent: 324 60% 45%; }
+[data-text-colour="79"] { --upcoming-selected-text: 333 57% 65%; --upcoming-accent: 333 60% 50%; }
+
+/* La nuance choisie teinte aussi les panneaux des fiches et les boutons. */
+.upcoming-text-preferences .upcoming-glass-card {
+  border-color: hsl(var(--upcoming-accent, 220 28% 40%) / 0.55);
+  box-shadow: 0 10px 30px -12px hsl(var(--upcoming-accent, 220 28% 40%) / 0.45), var(--cinema-chrome-shadow);
+}
+.upcoming-text-preferences .chrome-rgb-pill {
+  border-color: hsl(var(--upcoming-accent, 220 28% 40%) / 0.6);
+  box-shadow: 0 6px 18px -8px hsl(var(--upcoming-accent, 220 28% 40%) / 0.5);
+}
 
 .upcoming-colour-picker {
   background: hsl(var(--upcoming-picker-surface));
