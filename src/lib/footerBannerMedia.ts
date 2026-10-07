@@ -1,17 +1,20 @@
 /**
- * Médias de la bannière flottante : liste ordonnée de vidéos et d'images,
- * gérée à la main depuis le menu des images. Les fichiers importés restent
- * dans le navigateur (IndexedDB), la liste et l'ordre dans localStorage.
+ * Médias de la bannière flottante, partagés avec tous les visiteurs :
+ * la liste est stockée sur le serveur (table site_appearance, ligne "banner_media")
+ * et les fichiers dans le stockage "banner-media". Seuls les administrateurs modifient.
+ * La position de lecture reste propre à chaque visiteur.
  */
+import { supabase } from "@/integrations/supabase/client";
+
 export type BannerMediaKind = "video" | "image";
-export type BannerMedia = { id: string; kind: BannerMediaKind; name: string; url?: string };
+export type BannerMedia = { id: string; kind: BannerMediaKind; name: string; url?: string; path?: string };
 export type BannerMediaState = { items: BannerMedia[]; index: number; auto: boolean };
 
 export const BANNER_MEDIA_EVENT = "central20158:banner-media";
-export const BANNER_MEDIA_NEXT_EVENT = "central20158:banner-media-step";
-const KEY = "central20158.banner-media.v1";
-const DB = "central20158-banner-media";
-const STORE = "files";
+const CACHE_KEY = "central20158.banner-media.shared.v2";
+const INDEX_KEY = "central20158.banner-media.index.v2";
+const BUCKET = "banner-media";
+const ROW = "banner_media";
 
 export const DEFAULT_BANNER_MEDIA: BannerMedia = {
   id: "default-video",
@@ -20,71 +23,75 @@ export const DEFAULT_BANNER_MEDIA: BannerMedia = {
   url: "/footer-banner-background.webm",
 };
 
-export const getBannerMediaState = (): BannerMediaState => {
+type Shared = { items: BannerMedia[]; auto: boolean };
+const fallback: Shared = { items: [DEFAULT_BANNER_MEDIA], auto: true };
+
+let shared: Shared = (() => {
   try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) {
-      const s = JSON.parse(raw) as BannerMediaState;
-      if (Array.isArray(s.items)) return { items: s.items, index: Math.max(0, s.index | 0), auto: s.auto !== false };
-    }
-  } catch {
-    // illisible : valeurs par défaut
-  }
-  return { items: [DEFAULT_BANNER_MEDIA], index: 0, auto: true };
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (raw) return JSON.parse(raw) as Shared;
+  } catch { /* ignore */ }
+  return fallback;
+})();
+let index = (() => { try { return Number(localStorage.getItem(INDEX_KEY)) || 0; } catch { return 0; } })();
+
+const emit = () => window.dispatchEvent(new Event(BANNER_MEDIA_EVENT));
+const norm = (i: number) => (shared.items.length ? ((i % shared.items.length) + shared.items.length) % shared.items.length : 0);
+
+export const getBannerMediaState = (): BannerMediaState => ({ items: shared.items, auto: shared.auto, index: norm(index) });
+
+const applyShared = (next: Shared) => {
+  shared = next;
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+  emit();
 };
 
-export const setBannerMediaState = (state: BannerMediaState) => {
-  const index = state.items.length ? ((state.index % state.items.length) + state.items.length) % state.items.length : 0;
-  try {
-    localStorage.setItem(KEY, JSON.stringify({ ...state, index }));
-  } catch {
-    // stockage plein
-  }
-  window.dispatchEvent(new Event(BANNER_MEDIA_EVENT));
+let loaded = false;
+export const loadBannerMedia = async () => {
+  if (loaded) return;
+  loaded = true;
+  const { data } = await supabase.from("site_appearance").select("value").eq("id", ROW).maybeSingle();
+  if (data?.value && Array.isArray((data.value as Shared).items)) applyShared(data.value as Shared);
 };
 
-export const stepBannerMedia = (delta: number) => {
-  const s = getBannerMediaState();
-  setBannerMediaState({ ...s, index: s.index + delta });
+/** Enregistre sur le serveur (administrateur requis). Renvoie un message d'erreur éventuel. */
+const saveShared = async (next: Shared): Promise<string | null> => {
+  const { error } = await supabase.from("site_appearance").upsert({ id: ROW, value: next as never, updated_at: new Date().toISOString() });
+  if (error) return "Enregistrement refusé : connectez-vous avec un compte administrateur.";
+  applyShared(next);
+  return null;
 };
 
-const openDb = () =>
-  new Promise<IDBDatabase>((resolve, reject) => {
-    const req = indexedDB.open(DB, 1);
-    req.onupgradeneeded = () => req.result.createObjectStore(STORE);
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
+export const setBannerMediaShared = (next: Partial<Shared>) => saveShared({ ...shared, ...next });
 
-const tx = async <T,>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T>) => {
-  const db = await openDb();
-  return new Promise<T>((resolve, reject) => {
-    const r = fn(db.transaction(STORE, mode).objectStore(STORE));
-    r.onsuccess = () => resolve(r.result);
-    r.onerror = () => reject(r.error);
-  });
+export const setBannerMediaIndex = (i: number) => {
+  index = norm(i);
+  try { localStorage.setItem(INDEX_KEY, String(index)); } catch { /* ignore */ }
+  emit();
+};
+export const stepBannerMedia = (delta: number) => setBannerMediaIndex(index + delta);
+
+export const addBannerFile = async (file: File): Promise<string | null> => {
+  const ext = file.name.split(".").pop() || "bin";
+  const path = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+  const { error } = await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type });
+  if (error) return "Envoi refusé : connectez-vous avec un compte administrateur.";
+  return saveShared({ ...shared, items: [...shared.items, { id: path, path, kind: file.type.startsWith("video") ? "video" : "image", name: file.name }] });
 };
 
-export const addBannerFile = async (file: File) => {
-  const id = `file-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-  await tx("readwrite", (s) => s.put(file, id));
-  const s = getBannerMediaState();
-  setBannerMediaState({ ...s, items: [...s.items, { id, kind: file.type.startsWith("video") ? "video" : "image", name: file.name }] });
-};
-
-export const removeBannerMedia = async (id: string) => {
-  const s = getBannerMediaState();
-  setBannerMediaState({ ...s, items: s.items.filter((m) => m.id !== id) });
-  if (id.startsWith("file-")) await tx("readwrite", (st) => st.delete(id)).catch(() => undefined);
+export const removeBannerMedia = async (id: string): Promise<string | null> => {
+  const item = shared.items.find((m) => m.id === id);
+  const err = await saveShared({ ...shared, items: shared.items.filter((m) => m.id !== id) });
+  if (!err && item?.path) await supabase.storage.from(BUCKET).remove([item.path]);
+  return err;
 };
 
 const urlCache = new Map<string, string>();
 export const resolveBannerMediaUrl = async (m: BannerMedia): Promise<string | undefined> => {
   if (m.url) return m.url;
-  if (urlCache.has(m.id)) return urlCache.get(m.id);
-  const blob = await tx<Blob | undefined>("readonly", (s) => s.get(m.id) as IDBRequest<Blob | undefined>).catch(() => undefined);
-  if (!blob) return undefined;
-  const url = URL.createObjectURL(blob);
-  urlCache.set(m.id, url);
-  return url;
+  if (!m.path) return undefined;
+  if (urlCache.has(m.path)) return urlCache.get(m.path);
+  const { data } = await supabase.storage.from(BUCKET).createSignedUrl(m.path, 60 * 60 * 24 * 7);
+  if (data?.signedUrl) urlCache.set(m.path, data.signedUrl);
+  return data?.signedUrl;
 };
