@@ -13,7 +13,7 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     id: "accueil",
     keywords: ["central", "accueil", "home", "page principale", "landing", "demarrer", "commencer"],
     answer:
-      "Le Central est la page principale de Central 20158 : bannière vidéo, trailers en avant-première et accès rapide vers toutes les plateformes (Cinéma, Sélection, Magasin, Studio IA).",
+      "Le Central est la page principale de Central 20158 : bannière vidéo, trailers en avant-première et accès rapide vers toutes les plateformes (Cinéma, Sélection, Magasin, Centralc20158).",
     link: { label: "Aller au Central", to: "/" },
   },
   {
@@ -76,8 +76,8 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     id: "aihub",
     keywords: ["ai", "ai hub", "ia", "intelligence", "hub"],
     answer:
-      "L'Studio IA réunit les outils et expériences IA de Central 20158, avec sa bannière vidéo immersive.",
-    link: { label: "Ouvrir l'Studio IA", to: "/studio-ia" },
+      "Centralc20158 réunit les outils et expériences IA de Central 20158, avec sa bannière vidéo immersive.",
+    link: { label: "Ouvrir l'Centralc20158", to: "/studio-ia" },
   },
   {
     id: "leaderboard",
@@ -109,7 +109,7 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     id: "navigation",
     keywords: ["menu", "navigation", "acces rapide", "accès rapide", "chercher", "trouver page"],
     answer:
-      "Le menu de navigation est accessible en haut (PC) et via l'accès rapide sur mobile : boutons Central, Sélection, Cinéma, Studio IA, Magasin, Actus, Profil. Les listes de boutons défilent par simple glissement.",
+      "Le menu de navigation est accessible en haut (PC) et via l'accès rapide sur mobile : boutons Central, Sélection, Cinéma, Centralc20158, Magasin, Actus, Profil. Les listes de boutons défilent par simple glissement.",
   },
   {
     id: "lecteur",
@@ -222,7 +222,7 @@ export function answerQuestion(question: string, botId: BotId = "lova-bot"): Bot
   if (!best) {
     return {
       text:
-        "Je n'ai pas la réponse exacte à ça. Je peux t'aider sur : les pages du site (Central, Sélection, Cinéma, Magasin, Actus, Studio IA), le lecteur et les langues, la personnalisation (thème, bulles, couleurs des cartes), les comptes et les commandes.",
+        "Je n'ai pas la réponse exacte à ça. Je peux t'aider sur : les pages du site (Central, Sélection, Cinéma, Magasin, Actus, Centralc20158), le lecteur et les langues, la personnalisation (thème, bulles, couleurs des cartes), les comptes et les commandes.",
       matched: false,
     };
   }

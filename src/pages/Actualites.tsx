@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useRef } from "react";
+import { X as CloseIcon, ArrowRight as ArrowRightIcon } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { Helmet } from "react-helmet-async";
@@ -427,7 +428,9 @@ function NewsCarouselSwitcher({
   onModeChange: (mode: NewsCarouselMode) => void;
   onSelect: (item: NewsItem) => void;
 }) {
+  const [focused, setFocused] = useState<NewsItem | null>(null);
   if (!items.length) return null;
+  const stripText = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 900);
 
   const carouselItems = items.slice(0, 18).map((item) => ({
     ...item,
@@ -471,12 +474,50 @@ function NewsCarouselSwitcher({
       </div>
 
       {mode === "world" && (
-        <Carousel3DSection
-          items={carouselItems.slice(0, 12)}
-          onSelect={onSelect}
-          className="h-[440px] sm:h-[560px]"
-          hint="Faites glisser pour tourner"
-        />
+        <div className="relative">
+          <Carousel3DSection
+            items={carouselItems.slice(0, 12)}
+            onSelect={(item) => setFocused(item as NewsItem)}
+            spacing={0.75}
+            paused={Boolean(focused)}
+            className="h-[480px] sm:h-[600px]"
+            hint="Faites glisser pour tourner · touchez une carte pour la lire"
+          />
+          {focused && (
+            <div
+              className="absolute inset-3 z-20 flex animate-in fade-in zoom-in-95 duration-300 flex-col gap-4 overflow-y-auto rounded-[1.75rem] border border-[var(--theme-border-strong)] bg-[rgba(5,10,18,0.72)] p-4 shadow-[var(--theme-glow-2)] backdrop-blur-2xl sm:inset-8 sm:flex-row sm:p-6"
+              role="dialog"
+              aria-label={focused.title}
+              data-testid="actualites-carousel-zoom"
+            >
+              <img
+                src={displayImage(focused.image)}
+                alt={focused.title}
+                referrerPolicy="no-referrer"
+                className="h-48 w-full shrink-0 rounded-2xl object-cover sm:h-full sm:w-[45%]"
+              />
+              <div className="flex min-w-0 flex-1 flex-col gap-3 text-[var(--theme-text,#e2e8f0)]">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-xl font-bold leading-tight sm:text-2xl" style={{ color: "#e2e8f0" }}>{focused.title}</h3>
+                  <Button type="button" variant="glass" size="icon" aria-label="Fermer" onClick={() => setFocused(null)}>
+                    <CloseIcon className="h-4 w-4" />
+                  </Button>
+                </div>
+                {(focused.source_name || focused.published_at) && (
+                  <p className="text-xs uppercase tracking-[0.14em]" style={{ color: "#94a3b8" }}>
+                    {[focused.source_name, focused.published_at ? new Date(focused.published_at).toLocaleDateString() : ""].filter(Boolean).join(" · ")}
+                  </p>
+                )}
+                <p className="whitespace-pre-line text-sm leading-relaxed sm:text-base" style={{ color: "#cbd5e1" }}>
+                  {stripText(focused.excerpt || focused.description || focused.content || "")}
+                </p>
+                <Button type="button" variant="glass" className="mt-auto w-fit" onClick={() => onSelect(focused)} data-testid="actualites-carousel-zoom-open">
+                  Lire l'article complet <ArrowRightIcon className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+          )}
+        </div>
       )}
 
       {mode === "selection" && (

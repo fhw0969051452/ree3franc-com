@@ -14,7 +14,7 @@ const InternalSitelinks: Array<[RegExp, string]> = [
   [/^Cinéma$/i, "/cinema"],
   [/^Bientôt -o- Nouveautés$/i, "/prochainement"],
   [/^Sélection$/i, "/selection"],
-  [/^Studio IA$/i, "/studio-ia"],
+  [/^Centralc20158$/i, "/studio-ia"],
   [/^Actus$/i, "/actus"],
   [/^Magasin$/i, "/magasin"],
   [/^Nous écrire$/i, "/nous-ecrire"],
