@@ -714,6 +714,42 @@ async function handleBannerMediaUrl(req: Request): Promise<Response> {
   return json({ url: absolute });
 }
 
+/**
+ * Retire du stockage les fichiers de la bannière qui ne sont plus publiés
+ * (orphelins). Jamais de média publié n'est supprimé : la vidéo et les images
+ * visibles par les visiteurs restent en place.
+ */
+async function handleBannerMediaCleanup(): Promise<Response> {
+  if (!DB_URL || !DB_KEY) return json({ error: "unavailable" }, 503);
+  const published = await publishedBannerPaths();
+  const listRes = await fetch(`${DB_URL}/storage/v1/object/list/${BANNER_BUCKET}`, {
+    method: "POST",
+    headers: {
+      apikey: DB_KEY,
+      Authorization: `Bearer ${DB_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ prefix: "", limit: 1000 }),
+  });
+  if (!listRes.ok) return json({ error: "list-failed" }, 502);
+  const entries = (await listRes.json()) as Array<{ name?: string }>;
+  const orphans = entries
+    .map((e) => e.name)
+    .filter((n): n is string => typeof n === "string" && !n.includes("/") && !published.includes(n));
+  if (orphans.length) {
+    await fetch(`${DB_URL}/storage/v1/object/${BANNER_BUCKET}`, {
+      method: "DELETE",
+      headers: {
+        apikey: DB_KEY,
+        Authorization: `Bearer ${DB_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ prefixes: orphans }),
+    });
+  }
+  return json({ ok: true, removed: orphans });
+}
+
 async function buildNews(): Promise<NewsItem[]> {
   const lists = await Promise.all(NEWS_SOURCES.map(fetchFeed));
   const items = lists.flat().sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
@@ -1623,6 +1659,10 @@ Deno.serve(async (req) => {
       // publiés par un administrateur reçoivent un lien.
       if (!requirePublicClientKey(req)) return json({ error: "unauthorized" }, 401);
       return await handleBannerMediaUrl(req);
+    }
+    if (route === "banner-media/cleanup" && req.method === "POST") {
+      if (!requirePublicClientKey(req)) return json({ error: "unauthorized" }, 401);
+      return await handleBannerMediaCleanup();
     }
     if (route === "prime/catalog") return await handlePrimeCatalog(url);
     if (route === "movies/catalog") return await handleMoviesCatalog(url);
