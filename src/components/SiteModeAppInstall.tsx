@@ -23,9 +23,7 @@ export function SiteModeAppInstall() {
       return;
     }
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-    setNotice(window.self !== window.top
-      ? "Ouvrez le site publié avec le bouton ci-dessous, puis installez-le depuis votre navigateur."
-      : ios ? "Dans Safari : Partager → Sur l’écran d’accueil → Ajouter."
+    setNotice(ios ? "Dans Safari : Partager → Sur l’écran d’accueil → Ajouter."
       : "Dans Chrome ou Edge : menu ⋮ → Installer l’application ou Ajouter à l’écran d’accueil.");
   };
   return <div className="site-mode-app flex flex-wrap items-center gap-4 px-4 py-3 sm:px-6" data-testid="site-mode-app">
