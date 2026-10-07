@@ -170,6 +170,16 @@ export const Footer = () => {
   }, [floatingVideoPosition, box.width, box.height]);
 
   useEffect(() => {
+    const fit = () => {
+      const next = clampFooterBannerBox(liveBoxRef.current);
+      setBox(next);
+      setFloatingVideoPosition((position) => position ? clampFooterVideoPosition(position, next) : null);
+    };
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
+
+  useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
     const safePlay = () => {

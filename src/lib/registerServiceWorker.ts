@@ -9,6 +9,8 @@ export async function registerServiceWorker() {
       const path = new URL(worker.scriptURL).pathname;
       return path === "/sw.js" || path === "/service-worker.js";
     }).map((registration) => registration.unregister()));
+    // Dedicated notification worker has no fetch handler or app-shell cache.
+    await navigator.serviceWorker.register("/push-sw.js", { scope: "/", updateViaCache: "none" });
     if (!("caches" in window)) return;
     const names = await caches.keys();
     await Promise.allSettled(names.filter((name) =>
