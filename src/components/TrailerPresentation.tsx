@@ -47,7 +47,7 @@ export default function TrailerPresentation({ items, scope, anime = true, onSele
  return <div className="trailer-presentation mb-6" data-testid={`trailer-presentation-${scope}`}>
    <div className="mb-3 flex justify-end">
     <Popover><PopoverTrigger asChild><Button variant="glass" size="icon" className="chrome-rgb-pill rgb-color-exclusion" aria-label={labels[0]} title={labels[0]} data-testid={`trailer-modes-${scope}`}><Images className="h-5 w-5" /></Button></PopoverTrigger>
-     <PopoverContent align="end" className="w-64"><div className="raised-pill-rail flex gap-2 p-2" role="group" aria-label={labels[0]}>
+     <PopoverContent align="end" className="z-[100] w-64"><div className="raised-pill-rail flex gap-2 p-2" role="group" aria-label={labels[0]}>
       {(['selection','synopsis'] as const).map((value,i) => <Button key={value} variant="glass" className="capture-pill flex-1 gap-1" aria-pressed={mode===value} onClick={() => changeMode(value)} data-testid={`trailer-mode-${scope}-${value}`}>{i===0?<LayoutGrid className="h-4 w-4"/>:<BookOpen className="h-4 w-4"/>}<span className="capture-pill-text">{labels[i+1]}</span></Button>)}
      </div></PopoverContent>
     </Popover>
