@@ -25,7 +25,7 @@ const RUBRIC_TEXT_COLORS: Record<string, string> = {
 };
 
 const footerPanel = "theme-panel-surface rounded-[2rem]";
-const FOOTER_VIDEO_POSITION_KEY = "ree3franc.footer-video.position.v1";
+const FOOTER_VIDEO_POSITION_KEY = "ree3franc.footer-video.position.v2";
 const FOOTER_VIDEO_SIZE_KEY = "ree3franc.footer-video.size.v1";
 const FOOTER_VIDEO_DISMISSED_KEY = "ree3franc.footer-video.dismissed.v1";
 const FOOTER_BANNER_DEFAULT_KEY = "ree3franc.footer-banner.floating-v2";
