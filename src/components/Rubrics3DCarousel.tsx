@@ -8,12 +8,22 @@ type Item = { to: string; label: string; icon: LucideIcon };
 export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; onPick: () => void; isActive: (to: string) => boolean }) {
   const [angle, setAngle] = useState(0);
   const [tilt, setTilt] = useState(-22);
+  const [stageWidth, setStageWidth] = useState(420);
+  const stageRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; a: number; t: number; moved: boolean; v: number; last: number } | null>(null);
   const raf = useRef(0);
   const step = 360 / Math.max(items.length, 1);
-  const radius = Math.max(140, Math.round((items.length * 92) / (2 * Math.PI)));
+  const baseRadius = Math.max(140, Math.round((items.length * 92) / (2 * Math.PI)));
+  const radius = Math.min(470, Math.max(baseRadius, stageWidth * 0.42));
+  const scale = Math.min(1.08, Math.max(0.64, stageWidth / 650));
 
-  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const observer = new ResizeObserver(([entry]) => setStageWidth(entry.contentRect.width));
+    observer.observe(stage);
+    return () => { observer.disconnect(); cancelAnimationFrame(raf.current); };
+  }, []);
 
   const glide = (v: number) => {
     cancelAnimationFrame(raf.current);
@@ -28,7 +38,14 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
 
   return (
     <div
+      ref={stageRef}
       className="rubrics-3d-stage"
+      onWheel={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+        setAngle((current) => current - Math.sign(delta) * step * Math.min(2.2, Math.max(0.3, Math.abs(delta) / 80)));
+      }}
       onPointerDown={(e) => { cancelAnimationFrame(raf.current); drag.current = { x: e.clientX, y: e.clientY, a: angle, t: tilt, moved: false, v: 0, last: e.clientX }; }}
       onPointerMove={(e) => {
         const d = drag.current; if (!d) return;
@@ -43,7 +60,7 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
       onClickCapture={(e) => { if (drag.current?.moved) e.preventDefault(); }}
       data-testid="rubrics-3d-carousel"
     >
-      <div className="rubrics-3d-ring" style={{ transform: `scale(0.78) translateZ(-${radius}px) rotateX(${tilt}deg) rotateY(${angle}deg)` }}>
+      <div className="rubrics-3d-ring" style={{ transform: `scale(${scale}) translateZ(-${radius}px) rotateX(${tilt}deg) rotateY(${angle}deg)` }}>
         {items.map((item, i) => {
           const Icon = item.icon;
           return (
