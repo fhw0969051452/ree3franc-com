@@ -7,6 +7,7 @@ import {
   isBackgroundVideoPlaying,
 } from '@/lib/backgroundVideos';
 import { useLocale } from '@/contexts/LocaleContext';
+import { BorderBackground } from '@/components/BorderBackground';
 
 const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
 const BACKGROUND_IMAGE_DISPLAY_MS = 20000;
@@ -146,6 +147,7 @@ export const PremiumBorders = () => {
           aria-hidden="true"
         />
       )}
+      {!isHubBandwidthRoute && <BorderBackground />}
     </div>
   );
 };
