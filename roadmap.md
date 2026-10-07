@@ -114,4 +114,4 @@
 - [x] Bannière flottante : déplacement par les bords du panneau, sans icône dédiée
 - [x] Bannière flottante : icône d'agrandissement retirée, taille et options reprises dans le panneau des fonds
 - [x] Bannière flottante : mode « retirer en tirant » vers le bas, avec repère visuel et préférence locale
-- [ ] Bannière flottante : réglable par tous ses bords, le menu des rubriques n'apparaît qu'une fois assez étirée
+- [x] Bannière flottante : réglable par tous ses bords, le menu des rubriques n'apparaît qu'une fois assez étirée
