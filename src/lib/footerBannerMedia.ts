@@ -12,7 +12,7 @@ export type BannerMedia = { id: string; kind: BannerMediaKind; name: string; url
 export type BannerMediaState = { items: BannerMedia[]; index: number; auto: boolean };
 
 export const BANNER_MEDIA_EVENT = "central20158:banner-media";
-const CACHE_KEY = "central20158.banner-media.shared.v2";
+const CACHE_KEY = "central20158.banner-media.shared.v3";
 const INDEX_KEY = "central20158.banner-media.index.v2";
 const BUCKET = "banner-media";
 const ROW = "banner_media";

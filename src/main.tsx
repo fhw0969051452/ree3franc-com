@@ -1,3 +1,5 @@
+import { installMediaProtection } from "./lib/mediaProtection";
+installMediaProtection();
 import { createRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
 import App from "./App";
