@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Camera, Clapperboard, Music3, ShoppingBag, X } from "lucide-react";
+import { Camera, Clapperboard, ShoppingBag, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { toast } from "sonner";
