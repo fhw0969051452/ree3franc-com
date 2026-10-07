@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import catAsset from "@/assets/studio-cat.glb.asset.json";
 import dogAsset from "@/assets/studio-dog.glb.asset.json";
+import { ModeScenography } from "./ModeScenography";
 import { StudioEnvironment } from "./StudioEnvironment";
 import { StudioPeople } from "./StudioPeople";
 import { readStudioPalette, type StudioPalette, type StudioWorld } from "./studioPalette";
@@ -69,11 +70,11 @@ function CategoryDecor({ category, version, palette, animate }: { category: stri
   </group>;
 }
 
-export function SiteModeScene({ category, version, accent, secondary, animate }: { category: string; version: number; accent: string; secondary: string; animate: boolean }) {
+export function SiteModeScene({ category, version, accent, secondary, animate, intensity = 62 }: { category: string; version: number; accent: string; secondary: string; animate: boolean; intensity?: number }) {
   const base = useMemo(() => readStudioPalette(".site-mode-stage"), []);
   const palette = useMemo(() => ({ ...base, cyan: accent, rose: secondary }), [base, accent, secondary]);
   const outdoors = ["pets", "nature", "sport", "exploration"].includes(category);
-  const world: StudioWorld = outdoors ? version % 2 ? "garden" : "terrace" : version % 3 === 0 ? "terrace" : "atrium";
+  const world: StudioWorld = outdoors ? (["garden", "garden", "terrace", "terrace", "garden"] as const)[version - 1] : (["atrium", "terrace", "atrium", "terrace", "garden"] as const)[version - 1];
   return <>
     <color attach="background" args={[palette.white]} />
     <fog attach="fog" args={[palette.white, 22, 70]} />
@@ -81,7 +82,8 @@ export function SiteModeScene({ category, version, accent, secondary, animate }:
     <directionalLight position={[4, 8, 8]} intensity={2} />
     <Environment resolution={64}><Lightformer intensity={2} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[15, 15, 1]} /><Lightformer color={palette.cyan} intensity={1} position={[-6, 2, 0]} rotation-y={Math.PI / 2} scale={[8, 4, 1]} /></Environment>
     <StudioEnvironment world={world} palette={palette} audioLinked={animate && category === "music"} />
-    <StudioPeople count={12} palette={palette} audioLinked={animate && category === "music"} variant={version + ["gaming", "cinema", "music", "sport", "pets", "exploration", "racing", "anime", "nature", "creation"].indexOf(category) * 5} animate={animate} />
+    <StudioPeople count={category === "music" ? 24 : 10 + version * 2} palette={palette} audioLinked={animate && category === "music"} variant={version + ["gaming", "cinema", "music", "sport", "pets", "exploration", "racing", "anime", "nature", "creation"].indexOf(category) * 5} animate={animate} />
+    <ModeScenography category={category} version={version} palette={palette} animate={animate} intensity={intensity} />
     <CategoryDecor category={category} version={version} palette={palette} animate={animate} />
     {["pets", "nature"].includes(category) && <Suspense fallback={null}>
       <Animal kind="cat" position={[-1.9, 0, 2.2]} animate={animate} phase={version} />
