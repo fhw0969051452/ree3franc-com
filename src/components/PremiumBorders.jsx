@@ -41,6 +41,7 @@ export const PremiumBorders = () => {
       setBackgroundVideoIdState(getStoredBackgroundVideoId(pathname));
       setSequenceIndex(0);
       setPlaying(isBackgroundVideoPlaying(pathname));
+      setBackgroundRevision((revision) => revision + 1);
     };
     sync();
     window.addEventListener(BACKGROUND_VIDEO_EVENT, sync);
