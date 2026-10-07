@@ -28,8 +28,15 @@ const json = async (url: string) => {
   if (!response.ok) throw new Error('Image source unavailable');
   return response.json();
 };
+import DUB_INDEX from '@/data/trailerDubs.json';
+import GALLERY_INDEX from '@/data/titleGalleries.json';
+const normKey = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}_]/gu, '');
+/** Pre-imported localized trailer (no runtime search). */
+export const importedVersion = (item: TrailerTitle, lang: string): string | undefined => (DUB_INDEX as Record<string, Record<string, string>>)[normKey(titleName(item))]?.[lang];
 export function titleImages(item: TrailerTitle, anime: boolean): Promise<string[]> {
-  const key = `central20158.gallery.v1.${anime ? 'anime' : 'screen'}.${item.id}`;
+  const stored = (GALLERY_INDEX as Record<string, string[]>)[normKey(titleName(item))];
+  if (stored && stored.length >= 8) return Promise.resolve(stored.slice(0, 8));
+  const key = `central20158.gallery.v2.${anime ? 'anime' : 'screen'}.${item.id}`;
   try { const cached = JSON.parse(localStorage.getItem(key) || 'null'); if (Array.isArray(cached) && cached.length) return Promise.resolve(cached); } catch { /* Storage is optional. */ }
   const existing = pending.get(key);
   if (existing) return existing;
@@ -47,7 +54,7 @@ export function titleImages(item: TrailerTitle, anime: boolean): Promise<string[
             for (let i = 0; i < Math.min(8, stills.length); i++) images.push(stills[Math.floor(i * stills.length / Math.min(8, stills.length))]);
           }
         } catch { /* Try the secondary public archive. */ }
-        if (!images.length) {
+        if (images.length < 8) {
           const id = item.idMal || (await json(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(titleName(item))}&limit=1`)).data?.[0]?.mal_id;
           if (id) {
             const result = await json(`https://api.jikan.moe/v4/anime/${id}/pictures`);
@@ -69,8 +76,8 @@ export function titleImages(item: TrailerTitle, anime: boolean): Promise<string[
         }
       }
     } catch { /* Retain genuine existing artwork when a public source is unavailable. */ }
-    const result = unique([...images, item.bannerImage, item.banner, titlePoster(item)]);
-    if (images.length) try { localStorage.setItem(key, JSON.stringify(result)); } catch { /* Cache is best effort. */ }
+    const result = unique([...(stored || []), ...images, item.bannerImage, item.banner, titlePoster(item)]);
+    if (result.length) try { localStorage.setItem(key, JSON.stringify(result)); } catch { /* Cache is best effort. */ }
     return result;
   })();
   pending.set(key, task);
