@@ -1,11 +1,13 @@
 import { ReactNode } from "react";
 import { Navbar } from "./Navbar";
 import { PremiumBorders } from "./PremiumBorders";
+import { BorderBackground } from "./BorderBackground";
 import { SiteModeAtmosphere } from "./SiteModeAtmosphere";
 import { SiteModeExperienceBar } from "./SiteModeExperienceBar";
 
 export const PageShell = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
   <>
+    <BorderBackground />
     <PremiumBorders />
     <Navbar />
     <SiteModeExperienceBar />
