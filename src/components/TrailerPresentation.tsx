@@ -1,12 +1,57 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from 'react';
 import { BookOpen, ChevronLeft, ChevronRight, Images, LayoutGrid, Loader2, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useLocale } from '@/contexts/LocaleContext';
 import PosterCoverflow from '@/components/PosterCoverflow';
 import { translateFree } from '@/lib/freeTranslate';
-import { cleanSynopsis, PRESENTATION_LABELS, titleImages, titleName, type TrailerTitle } from '@/lib/trailerPresentation';
+import YouTubeEmbed from '@/components/YouTubeEmbed';
+import { cleanSynopsis, DUB_TERMS, PRESENTATION_LABELS, preloadImages, titleImages, titleName, titleTrailerId, type TrailerTitle } from '@/lib/trailerPresentation';
 import './TrailerPresentation.css';
+
+const PLAYER_LABELS: Record<string, [string, string, string]> = {
+ fr:['VO sous-titrée','Version doublée','Bande-annonce indisponible'], en:['Original + subtitles','Dubbed version','Trailer unavailable'],
+ es:['VO subtitulada','Versión doblada','Tráiler no disponible'], de:['OV mit Untertiteln','Synchronfassung','Trailer nicht verfügbar'],
+ it:['VO sottotitolata','Versione doppiata','Trailer non disponibile'], pt:['VO legendada','Versão dublada','Trailer indisponível'],
+ ja:['原語・字幕','吹替版','予告編なし'], zh:['原声字幕','配音版','暂无预告片'], ko:['원어 자막','더빙판','예고편 없음'],
+ ar:['نسخة أصلية مترجمة','نسخة مدبلجة','الإعلان غير متاح'], hi:['मूल + उपशीर्षक','डब संस्करण','ट्रेलर उपलब्ध नहीं'],
+ ru:['Оригинал с субтитрами','Дубляж','Трейлер недоступен'], tr:['Orijinal altyazılı','Dublajlı','Fragman yok'],
+ nl:['Origineel ondertiteld','Nagesynchroniseerd','Trailer niet beschikbaar'], pl:['Oryginał z napisami','Dubbing','Brak zwiastuna'],
+ id:['Asli + subtitle','Sulih suara','Trailer tidak tersedia'], th:['เสียงต้นฉบับ+ซับ','พากย์','ไม่มีตัวอย่าง'], vi:['Bản gốc phụ đề','Lồng tiếng','Không có trailer'],
+};
+
+/** Inline trailer player resizable from its edges (no visible handle icon). */
+function PresentationPlayer({ item, locale }: { item: TrailerTitle; locale: string }) {
+ const pl = PLAYER_LABELS[locale] || PLAYER_LABELS.fr;
+ const trailerId = titleTrailerId(item);
+ const [dub, setDub] = useState(false);
+ const [failed, setFailed] = useState(false);
+ const [size, setSize] = useState<{ w: number | null; h: number }>(() => { try { return JSON.parse(localStorage.getItem('central20158.presentation.player') || '') ; } catch { return { w: null, h: 320 }; } });
+ const box = useRef<HTMLDivElement>(null);
+ useEffect(() => { setFailed(false); setDub(false); }, [item.id]);
+ const lang = locale.split('-')[0];
+ const start = (edge: 'e'|'s'|'se') => (e: RPointerEvent<HTMLDivElement>) => {
+  e.preventDefault(); e.stopPropagation(); const el = e.currentTarget; el.setPointerCapture(e.pointerId);
+  const r = box.current!.getBoundingClientRect(); const x0 = e.clientX, y0 = e.clientY; let next = { w: r.width as number | null, h: r.height };
+  const move = (ev: PointerEvent) => { next = { w: edge === 's' ? r.width : Math.max(260, Math.min(window.innerWidth - 32, r.width + ev.clientX - x0)), h: edge === 'e' ? r.height : Math.max(160, Math.min(window.innerHeight - 80, r.height + ev.clientY - y0)) }; setSize(next); };
+  const up = () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); try { localStorage.setItem('central20158.presentation.player', JSON.stringify(next)); } catch { /* optional */ } };
+  el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+ };
+ const active = Boolean(dub || (trailerId && !failed));
+ return <div className="space-y-2" data-testid="presentation-player">
+  <div className="raised-pill-rail flex gap-2 p-1" role="group">
+   <Button variant="glass" size="sm" className="capture-pill flex-1" aria-pressed={!dub} disabled={!trailerId} onClick={() => setDub(false)} data-testid="presentation-player-vo">{pl[0]}</Button>
+   <Button variant="glass" size="sm" className="capture-pill flex-1" aria-pressed={dub} onClick={() => setDub(true)} data-testid="presentation-player-dub">{pl[1]}</Button>
+  </div>
+  <div ref={box} className="trailer-inline-player" style={{ width: size.w ?? undefined, height: size.h }}>
+   {active ? <YouTubeEmbed key={`${item.id}-${dub}-${lang}`} videoId={dub ? undefined : trailerId} searchQuery={dub ? `${titleName(item)} ${DUB_TERMS[lang] || DUB_TERMS.fr}` : undefined} captionLang={dub ? undefined : lang} autoplay={false} muted={false} hideControls={false} onUnavailable={() => !dub && setFailed(true)} onExhausted={() => setFailed(true)} title={titleName(item)} />
+    : <div className="flex h-full items-center justify-center text-sm opacity-70" data-testid="presentation-player-inactive"><Play className="mr-2 h-5 w-5" />{pl[2]}</div>}
+   <div className="trailer-resize trailer-resize-e" onPointerDown={start('e')} aria-hidden />
+   <div className="trailer-resize trailer-resize-s" onPointerDown={start('s')} aria-hidden />
+   <div className="trailer-resize trailer-resize-se" onPointerDown={start('se')} aria-hidden />
+  </div>
+ </div>;
+}
 
 export default function TrailerPresentation({ items, scope, anime = true, onSelect, children }: {
  items: TrailerTitle[]; scope: string; anime?: boolean; onSelect?: (item: any) => void; children?: ReactNode;
@@ -26,7 +71,9 @@ export default function TrailerPresentation({ items, scope, anime = true, onSele
  useEffect(() => {
    if (mode !== 'synopsis' || !current) return;
    let live = true; setLoading(true); setImages([]); setImageIndex(0);
-   void titleImages(current, anime).then(result => { if (live) { setImages(result); setLoading(false); } });
+   void titleImages(current, anime).then(result => { if (live) { preloadImages(result); setImages(result); setLoading(false); } });
+   const next = items[(index + 1) % items.length];
+   if (next && next !== current) void titleImages(next, anime).then(preloadImages);
    return () => { live = false; };
  }, [current?.id, mode, anime]);
  useEffect(() => {
@@ -48,7 +95,7 @@ export default function TrailerPresentation({ items, scope, anime = true, onSele
    <div className="mb-3 flex justify-end">
     <Popover><PopoverTrigger asChild><Button variant="glass" size="icon" className="chrome-rgb-pill rgb-color-exclusion" aria-label={labels[0]} title={labels[0]} data-testid={`trailer-modes-${scope}`}><Images className="h-5 w-5" /></Button></PopoverTrigger>
      <PopoverContent align="end" className="z-[100] w-64"><div className="raised-pill-rail flex gap-2 p-2" role="group" aria-label={labels[0]}>
-      {(['selection','synopsis'] as const).map((value,i) => <Button key={value} variant="glass" className="capture-pill flex-1 gap-1" aria-pressed={mode===value} onClick={() => changeMode(value)} data-testid={`trailer-mode-${scope}-${value}`}>{i===0?<LayoutGrid className="h-4 w-4"/>:<BookOpen className="h-4 w-4"/>}<span className="capture-pill-text">{labels[i+1]}</span></Button>)}
+      {(['selection','synopsis'] as const).map((value,i) => <Button key={value} variant="glass" className="capture-pill flex-1 gap-1" aria-pressed={mode===value} onClick={() => changeMode(value)} data-testid={`trailer-mode-${scope}-${value}`}>{i===0?<LayoutGrid className="h-4 w-4"/>:<BookOpen className="h-4 w-4"/>}<span className="capture-pill-text">{i===0?labels[1]:labels[0]}</span></Button>)}
      </div></PopoverContent>
     </Popover>
    </div>
@@ -65,7 +112,7 @@ export default function TrailerPresentation({ items, scope, anime = true, onSele
      <div className="min-w-0 space-y-3" aria-label={labels[10]}>
       {loading?<div className="flex aspect-video items-center justify-center"><Loader2 className="h-6 w-6 animate-spin" aria-label={labels[10]}/></div>:images.length?<><img className="trailer-gallery-main" src={images[imageIndex%images.length]} alt={`${titleName(current)} · ${imageIndex+1}`} draggable={false}/><div className="trailer-gallery-strip">{images.map((url,i)=><Button key={url} variant="ghost" aria-label={`${labels[10]} ${i+1}`} aria-pressed={imageIndex===i} onClick={()=>{setImageIndex(i);setPaused(true);}}><img className="trailer-gallery-thumb" src={url} alt={`${titleName(current)} · ${i+1}`} loading="lazy" draggable={false}/></Button>)}</div><p className="text-xs">{imageIndex+1} / {images.length}</p></>:<p>{labels[8]}</p>}
      </div>
-     <div className="min-w-0"><h3 className="upcoming-static-text mb-3 text-base font-semibold">{labels[2]}</h3><p className="upcoming-static-text whitespace-pre-line text-sm leading-relaxed sm:text-base" data-testid="trailer-full-synopsis">{description || labels[9]}</p>{onSelect && <Button variant="glass" className="chrome-rgb-pill mt-5 gap-2" onClick={()=>onSelect(current)}><Play className="h-4 w-4"/>{labels[7]}</Button>}</div>
+     <div className="min-w-0"><PresentationPlayer item={current} locale={locale}/><div className="mt-4"/><p className="upcoming-static-text whitespace-pre-line text-sm leading-relaxed sm:text-base" data-testid="trailer-full-synopsis">{description}</p>{onSelect && <Button variant="glass" className="chrome-rgb-pill mt-5 gap-2" onClick={()=>onSelect(current)}><Play className="h-4 w-4"/>{labels[7]}</Button>}</div>
     </div>
    </section>}
  </div>;
