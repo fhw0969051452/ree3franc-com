@@ -125,12 +125,12 @@ export const PremiumBorders = () => {
   }, [backgroundVideoId, locale]);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background">
+    <div className="fixed inset-0 pointer-events-none z-[1] overflow-hidden" data-testid="global-video-background">
       {isBackgroundImage ? (
         <img
           key={backgroundVideoUrl}
           src={backgroundVideoUrl}
-          className={`absolute inset-0 h-full w-full bg-background object-contain ${imageShape.url === backgroundVideoUrl && imageShape.square ? 'square-edge-right' : 'object-center'} transition-opacity duration-700`}
+          className={`absolute inset-0 h-full w-full object-contain ${imageShape.url === backgroundVideoUrl && imageShape.square ? 'square-edge-right' : 'object-center'} transition-opacity duration-700`}
           onLoad={(event) => {
             const { naturalWidth, naturalHeight } = event.currentTarget;
             const ratio = naturalHeight > 0 ? naturalWidth / naturalHeight : 0;
