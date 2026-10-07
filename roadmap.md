@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Ajouter dans le menu un gestionnaire autonome pour importer, glisser et réordonner les images du défilement sans planche externe.
 - [x] Retirer du défilement de devant les images numérotées 01, 02, 03, 05, 06 et 18, puis réinitialiser la sélection sans doublon.
 - [x] Déplacer les deux jardins du fond dans la liste numérotée des images de devant, supprimer les doublons et garantir un cycle complet sans répétition.
 - [x] Remplacer les trois jardins par les deux images fournies, ajuster le fond sans recadrage et ajouter des cadres intérieurs doux et translucides aux deux plans ; vérifier la rotation.

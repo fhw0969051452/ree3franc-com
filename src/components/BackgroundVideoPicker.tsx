@@ -1,7 +1,7 @@
-import { useEffect, useState, type ChangeEvent } from "react";
+import { useEffect, useMemo, useState, type ChangeEvent, type DragEvent } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
-import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus, Trash2 } from "lucide-react";
+import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus, Trash2, GripVertical, ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/contexts/LocaleContext";
 import { UI_LANGUAGES } from "@/lib/uiI18n";
@@ -17,6 +17,7 @@ import {
   clearPageBackgroundVideo,
   getAllBackgrounds,
   getSlideshowIds,
+  setSlideshowIds,
   toggleSlideshowId,
   addCustomBackground,
   removeCustomBackground,
@@ -54,6 +55,17 @@ export const BackgroundVideoPicker = () => {
   const [allBackgrounds, setAllBackgrounds] = useState(() => getAllBackgrounds(locale));
   const [slideshow, setSlideshow] = useState(() => getSlideshowIds(locale));
   const [notice, setNotice] = useState("");
+  const [draggedId, setDraggedId] = useState<string | null>(null);
+
+  const manageableBackgrounds = useMemo(() => {
+    const images = allBackgrounds.filter((item) =>
+      item.id.startsWith("bg-pix-") || item.id.startsWith("bg-garden-") || item.id.startsWith("custom-"),
+    );
+    const byId = new Map(images.map((item) => [item.id, item]));
+    const active = slideshow.map((id) => byId.get(id)).filter((item): item is (typeof images)[number] => Boolean(item));
+    const inactive = images.filter((item) => !slideshow.includes(item.id));
+    return [...active, ...inactive];
+  }, [allBackgrounds, slideshow]);
 
   useEffect(() => {
     const sync = () => {
@@ -71,8 +83,12 @@ export const BackgroundVideoPicker = () => {
   const onUpload = async (event: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files ?? []);
     event.target.value = "";
+    await importFiles(files);
+  };
+
+  const importFiles = async (files: File[]) => {
     let added = 0;
-    for (const file of files) {
+    for (const file of files.filter((item) => item.type.startsWith("image/"))) {
       try {
         const url = await shrinkImage(file);
         if (!addCustomBackground(url, file.name.replace(/\.[^.]+$/, ""), locale)) {
@@ -88,6 +104,28 @@ export const BackgroundVideoPicker = () => {
       setNotice(`${added} image(s) ajoutée(s) au défilement.`);
       setBackgroundVideoId(DEFAULT_BACKGROUND_VIDEO_ID, scope, pathname);
     }
+  };
+
+  const onDropFiles = (event: DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    void importFiles(Array.from(event.dataTransfer.files));
+  };
+
+  const moveSlide = (id: string, direction: -1 | 1) => {
+    const currentIndex = slideshow.indexOf(id);
+    const targetIndex = currentIndex + direction;
+    if (currentIndex < 0 || targetIndex < 0 || targetIndex >= slideshow.length) return;
+    const next = [...slideshow];
+    [next[currentIndex], next[targetIndex]] = [next[targetIndex], next[currentIndex]];
+    setSlideshowIds(next, locale);
+  };
+
+  const dropSlideBefore = (targetId: string) => {
+    if (!draggedId || draggedId === targetId || !slideshow.includes(draggedId) || !slideshow.includes(targetId)) return;
+    const next = slideshow.filter((id) => id !== draggedId);
+    next.splice(next.indexOf(targetId), 0, draggedId);
+    setSlideshowIds(next, locale);
+    setDraggedId(null);
   };
 
   useEffect(() => {
@@ -200,26 +238,42 @@ export const BackgroundVideoPicker = () => {
                   <p className="shop-rgb-text text-xs uppercase tracking-[0.16em]">
                      Images qui défilent — {languageLabel} ({slideshow.length})
                   </p>
-                  <label className="nav-theme-chip inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-[0.65rem] uppercase tracking-[0.14em]">
+                  <label
+                    className="nav-theme-chip inline-flex min-h-20 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-emerald-300/40 px-6 py-3 text-center text-[0.65rem] uppercase tracking-[0.14em]"
+                    onDragOver={(event) => event.preventDefault()}
+                    onDrop={onDropFiles}
+                    data-testid="background-upload-zone"
+                  >
                     <ImagePlus className="h-3.5 w-3.5" />
-                    <span className="shop-rgb-text">Ajouter des images</span>
+                    <span className="shop-rgb-text">Importer mes images</span>
+                    <span className="text-[0.6rem] normal-case text-foreground/70">Cliquez ou déposez-les ici</span>
                     <input type="file" accept="image/*" multiple className="hidden" onChange={onUpload} data-testid="background-slideshow-upload" />
                   </label>
                 </div>
                 {notice && <p className="mb-2 text-xs text-foreground">{notice}</p>}
                 <div className="flex gap-3 overflow-x-auto pb-1">
-                  {allBackgrounds.filter((item) =>
-                    item.id.startsWith("bg-pix-") || item.id.startsWith("bg-garden-") || item.id.startsWith("custom-"),
-                  ).map((item, index) => {
+                  {manageableBackgrounds.map((item, index) => {
                     const inShow = slideshow.includes(item.id);
+                    const slideIndex = slideshow.indexOf(item.id);
                     return (
-                      <div key={item.id} className="relative w-32 shrink-0 overflow-hidden rounded-xl border border-white/15">
+                      <div
+                        key={item.id}
+                        className={cn("relative w-36 shrink-0 overflow-hidden rounded-xl border border-white/15", draggedId === item.id && "opacity-50")}
+                        draggable={inShow}
+                        onDragStart={() => setDraggedId(item.id)}
+                        onDragEnd={() => setDraggedId(null)}
+                        onDragOver={(event) => inShow && event.preventDefault()}
+                        onDrop={() => dropSlideBefore(item.id)}
+                        data-testid={`slideshow-card-${item.id}`}
+                      >
                         <div className="relative">
                           <img src={item.url} alt={`Image ${String(index + 1).padStart(2, "0")}`} className={cn("aspect-video w-full object-cover", !inShow && "opacity-40")} />
                           <span className="absolute left-1.5 top-1.5 rounded-md border border-white/20 bg-black/75 px-2 py-1 text-xs font-bold text-white">
-                            {String(index + 1).padStart(2, "0")}
+                            {inShow ? String(slideIndex + 1).padStart(2, "0") : "—"}
                           </span>
+                          {inShow && <GripVertical className="absolute right-1.5 top-1.5 h-5 w-5 text-white drop-shadow" aria-hidden="true" />}
                         </div>
+                        <p className="truncate px-2 pt-1 text-[0.65rem] text-foreground" title={item.label}>{item.label}</p>
                         <div className="flex items-center justify-between gap-1 p-1">
                           <button
                             type="button"
@@ -243,6 +297,17 @@ export const BackgroundVideoPicker = () => {
                             </button>
                           )}
                         </div>
+                        {inShow && (
+                          <div className="flex items-center justify-center gap-1 border-t border-white/10 p-1">
+                            <button type="button" onClick={() => moveSlide(item.id, -1)} disabled={slideIndex === 0} className="nav-theme-chip inline-flex h-7 w-7 items-center justify-center rounded-full disabled:opacity-30" aria-label="Déplacer vers la gauche" title="Déplacer vers la gauche">
+                              <ArrowLeft className="h-3.5 w-3.5" />
+                            </button>
+                            <span className="text-[0.55rem] uppercase text-foreground/65">Glisser</span>
+                            <button type="button" onClick={() => moveSlide(item.id, 1)} disabled={slideIndex === slideshow.length - 1} className="nav-theme-chip inline-flex h-7 w-7 items-center justify-center rounded-full disabled:opacity-30" aria-label="Déplacer vers la droite" title="Déplacer vers la droite">
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        )}
                       </div>
                     );
                   })}
