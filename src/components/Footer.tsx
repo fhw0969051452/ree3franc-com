@@ -245,7 +245,6 @@ export const Footer = () => {
               aria-label={t("bannerTitle")}
               data-testid="footer-menu-video"
             />
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,12,18,0.52),rgba(3,12,18,0.08)_50%,rgba(3,12,18,0.36))]" />
             <div className="absolute inset-x-0 top-0 z-[2] p-3 sm:p-5">
               <div className="mb-2 flex justify-end pr-24 sm:pr-28">
                 <span className="text-[10px] font-bold sm:text-xs" style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }} data-testid="footer-copyright">{t("bannerTitle")}</span>
