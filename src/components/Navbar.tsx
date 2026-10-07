@@ -594,8 +594,8 @@ export const Navbar = () => {
       <Dialog open={rubricsOpen} onOpenChange={setRubricsOpen}>
         <DialogContent className="rubrics-dialog glass-clear-panel" aria-describedby={undefined}>
           <DialogTitle className="pr-10">{t("categories")}</DialogTitle>
-          <div className="md:hidden"><Rubrics3DCarousel items={[...rotatingDestinations, ...REPERTOIRE_LINKS.map((l) => ({ ...l, label: menuText(locale, l.label as "films") }))]} onPick={() => setRubricsOpen(false)} isActive={isActivePath} /></div>
-          <nav className="rubrics-grid hidden md:grid" aria-label={t("categories")}>
+          <div><Rubrics3DCarousel items={[...rotatingDestinations, ...REPERTOIRE_LINKS.map((l) => ({ ...l, label: menuText(locale, l.label as "films") }))]} onPick={() => setRubricsOpen(false)} isActive={isActivePath} /></div>
+          <nav className="rubrics-grid hidden" aria-label={t("categories")}>
             {rotatingDestinations.map((item) => {
               const Icon = item.icon;
               return <Button key={item.to} asChild variant="outline" className="capture-pill gap-3" onClick={() => setRubricsOpen(false)}>
@@ -603,11 +603,11 @@ export const Navbar = () => {
               </Button>;
             })}
           </nav>
-          <div className="rubrics-orient md:hidden" role="group" aria-label={menuText(locale, "position")}>
+          <div className="rubrics-orient" role="group" aria-label={menuText(locale, "position")}>
             <span className="text-xs uppercase tracking-[0.14em]">{menuText(locale, "menu")}</span>
-            {(["top", "bottom", "left"] as NavPosition[]).map((pos) => (
+            {(["top", "bottom", "left", "right"] as NavPosition[]).map((pos) => (
               <Button key={pos} type="button" variant="ghost" className="capture-pill" aria-current={navPosition === pos ? "page" : undefined} onClick={() => selectNavPosition(pos)}>
-                <span className="capture-pill-text">{menuText(locale, pos as "top" | "bottom" | "left")}</span>
+                <span className="capture-pill-text">{menuText(locale, pos)}</span>
               </Button>
             ))}
             <MenuFinishControl />
