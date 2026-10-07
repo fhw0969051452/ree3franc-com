@@ -7,7 +7,7 @@ type Item = { to: string; label: string; icon: LucideIcon };
 /** Free two-way draggable 3D ring of rubrics (like the Monde video carousel). */
 export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; onPick: () => void; isActive: (to: string) => boolean }) {
   const [angle, setAngle] = useState(0);
-  const [tilt, setTilt] = useState(-8);
+  const [tilt, setTilt] = useState(-22);
   const drag = useRef<{ x: number; y: number; a: number; t: number; moved: boolean; v: number; last: number } | null>(null);
   const raf = useRef(0);
   const step = 360 / Math.max(items.length, 1);
@@ -43,7 +43,7 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
       onClickCapture={(e) => { if (drag.current?.moved) e.preventDefault(); }}
       data-testid="rubrics-3d-carousel"
     >
-      <div className="rubrics-3d-ring" style={{ transform: `translateZ(-${radius}px) rotateX(${tilt}deg) rotateY(${angle}deg)` }}>
+      <div className="rubrics-3d-ring" style={{ transform: `scale(0.78) translateZ(-${radius}px) rotateX(${tilt}deg) rotateY(${angle}deg)` }}>
         {items.map((item, i) => {
           const Icon = item.icon;
           return (
