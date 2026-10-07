@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowRight, Shield, Cpu, Bot, MessagesSquare, Sparkles as SparkleIcon } from 'lucide-react';
+import { X, ArrowRight, Shield, Cpu, Bot, MessagesSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import { answerQuestion, BOT_GREETINGS, SUGGESTIONS, type BotId } from '@/lib/lovabotKnowledge';
@@ -142,10 +142,6 @@ export const Onboarding3D = () => {
           </div>
 
           <div className="relative z-10 flex flex-col justify-end border-t border-white/15 bg-black/30 p-4 text-center sm:p-5">
-            <h3 className="mb-2 flex items-center justify-center gap-2 text-xl font-black text-white" style={{ textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>
-              <SparkleIcon className="w-4 h-4 text-emerald-300" />
-              Assistant Central 20158
-            </h3>
 
             <div className="mb-3 flex max-h-[190px] min-h-[110px] flex-col gap-2 overflow-y-auto custom-scrollbar rounded-lg border border-white/10 bg-white/5 p-2 text-left">
               {messages.map((m, i) => (
@@ -187,7 +183,7 @@ export const Onboarding3D = () => {
                 type="text"
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
-                placeholder="Posez votre question…"
+                placeholder=""
                 className="flex-1 bg-black/50 border border-white/20 rounded-full px-3 py-1.5 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-emerald-400"
               />
               <button
