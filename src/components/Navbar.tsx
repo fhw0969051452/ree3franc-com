@@ -1,4 +1,5 @@
 import { Rubrics3DCarousel } from "./Rubrics3DCarousel";
+import { MenuFinishControl } from "./MenuFinishControl";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ChevronDown,
@@ -604,10 +605,11 @@ export const Navbar = () => {
           <div className="rubrics-orient md:hidden" role="group" aria-label="Position du menu">
             <span className="text-xs uppercase tracking-[0.14em]">Menu</span>
             {(["top", "bottom", "left"] as NavPosition[]).map((pos) => (
-              <button key={pos} type="button" className="capture-pill" aria-current={navPosition === pos ? "page" : undefined} onClick={() => selectNavPosition(pos)}>
+              <Button key={pos} type="button" variant="ghost" className="capture-pill" aria-current={navPosition === pos ? "page" : undefined} onClick={() => selectNavPosition(pos)}>
                 <span className="capture-pill-text">{pos === "top" ? "Haut" : pos === "bottom" ? "Bas" : "Gauche"}</span>
-              </button>
+              </Button>
             ))}
+            <MenuFinishControl />
           </div>
           <label className="flex items-center gap-3 text-sm"><Languages className="h-5 w-5" />{t("language")}
             <select value={locale} onChange={(event) => setLocale(event.target.value as typeof locale)} aria-label={t("language")} className="min-h-12 min-w-0 flex-1 rounded-md border border-input bg-background px-2 text-foreground">

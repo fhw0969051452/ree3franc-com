@@ -1,0 +1,37 @@
+import { useEffect, useState } from "react";
+import { Gem, Moon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+type Finish = "pearl" | "dark";
+const KEY = "central20158.menu-finishes.v1";
+
+export function MenuFinishControl() {
+  const [open, setOpen] = useState(false);
+  const [finishes, setFinishes] = useState<{ buttons: Finish; carousel: Finish }>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+      return { buttons: saved?.buttons === "dark" ? "dark" : "pearl", carousel: saved?.carousel === "dark" ? "dark" : "pearl" };
+    } catch { return { buttons: "pearl", carousel: "pearl" }; }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.buttonFinish = finishes.buttons;
+    document.documentElement.dataset.carouselFinish = finishes.carousel;
+    try { localStorage.setItem(KEY, JSON.stringify(finishes)); } catch { /* browser storage unavailable */ }
+  }, [finishes]);
+
+  return <>
+    <Button type="button" variant="ghost" size="icon" className="capture-pill shrink-0" aria-label="Aspect des boutons et du carrousel" title="Aspect des boutons et du carrousel" aria-expanded={open} onClick={() => setOpen((value) => !value)} data-testid="menu-finish-trigger">
+      <Gem className="h-5 w-5" />
+    </Button>
+    {open && <div className="menu-finish-options basis-full space-y-3 pt-3" role="group" aria-label="Aspect des menus">
+      {(["buttons", "carousel"] as const).map((target) => <div key={target} className="flex flex-wrap items-center gap-2">
+        <span className="w-full text-xs font-semibold">{target === "buttons" ? "Boutons du menu" : "Carrousel au-dessus"}</span>
+        {(["dark", "pearl"] as const).map((finish) => <Button key={finish} type="button" variant="ghost" className="capture-pill gap-2 px-3 text-xs" aria-pressed={finishes[target] === finish} data-testid={`finish-${target}-${finish}`} onClick={() => setFinishes((previous) => ({ ...previous, [target]: finish }))}>
+          {finish === "pearl" ? <Gem className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          <span className="capture-pill-text">{finish === "pearl" ? "Blanc nacré" : "Sombre actuel"}</span>
+        </Button>)}
+      </div>)}
+    </div>}
+  </>;
+}

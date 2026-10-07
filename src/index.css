@@ -1,15 +1,25 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap');
 
 :root {
-  --pill-top: 194 13% 30%;
-  --pill-bottom: 220 12% 8%;
+  --pill-top: 0 0% 100%;
+  --pill-bottom: 180 16% 87%;
   --pill-edge: 0 0% 100%;
   --pill-shadow: 220 20% 2%;
-  --pill-icon: 165 82% 75%;
-  --pill-label-spectrum: linear-gradient(90deg, hsl(142 77% 72%), hsl(177 78% 72%), hsl(280 83% 78%), hsl(325 90% 76%), hsl(54 93% 74%));
-  --pill-surface: linear-gradient(180deg, hsl(var(--pill-top) / .94), hsl(var(--pill-bottom) / .96));
-  --pill-raised-shadow: inset 0 2px 3px hsl(var(--pill-edge) / .4), inset 0 -3px 5px hsl(var(--pill-shadow) / .7), 0 5px 0 hsl(var(--pill-shadow) / .85), 0 9px 13px hsl(var(--pill-shadow) / .45);
+  --pill-icon: 168 65% 26%;
+  --pill-label-spectrum: linear-gradient(90deg, hsl(142 70% 24%), hsl(177 80% 25%), hsl(280 70% 37%), hsl(325 80% 35%), hsl(43 85% 27%));
+  --pill-surface: linear-gradient(115deg, transparent 38%, hsl(0 0% 100% / .85) 40%, transparent 43%, transparent 72%, hsl(0 0% 100% / .75) 74%, transparent 77%), linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(180 12% 96%) 42%, hsl(290 24% 91%) 58%, hsl(175 26% 89%) 76%, hsl(0 0% 100%) 100%);
+  --pill-raised-shadow: inset 0 2px 3px hsl(var(--pill-edge)), inset 0 -3px 5px hsl(180 12% 65% / .5), 0 4px 0 hsl(180 12% 65% / .7), 0 8px 14px hsl(var(--pill-shadow) / .35), 0 0 12px hsl(var(--pill-edge) / .35);
+  --pill-dark-surface: linear-gradient(180deg, hsl(194 13% 30% / .94), hsl(220 12% 8% / .96));
+  --pill-dark-spectrum: linear-gradient(90deg, hsl(142 77% 72%), hsl(177 78% 72%), hsl(280 83% 78%), hsl(325 90% 76%), hsl(54 93% 74%));
+  --pill-dark-shadow: inset 0 2px 3px hsl(var(--pill-edge) / .4), inset 0 -3px 5px hsl(var(--pill-shadow) / .7), 0 5px 0 hsl(var(--pill-shadow) / .85), 0 9px 13px hsl(var(--pill-shadow) / .45);
   --pill-glass-rail: 0 0% 100%;
+}
+
+:root[data-button-finish="dark"] {
+  --pill-surface: var(--pill-dark-surface);
+  --pill-label-spectrum: var(--pill-dark-spectrum);
+  --pill-raised-shadow: var(--pill-dark-shadow);
+  --pill-icon: 165 82% 75%;
 }
 
 /* ─── Formulaire Nous écrire : exclusion du thème bleu global ─────────────── */

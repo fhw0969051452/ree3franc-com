@@ -111,6 +111,34 @@ div:has(+ .rubrics-dialog) { background: transparent !important; backdrop-filter
 }
 
 /* Strong 3D interactivity */
+:root[data-carousel-finish="dark"] .rubrics-3d-stage {
+  --pill-surface: var(--pill-dark-surface);
+  --pill-label-spectrum: var(--pill-dark-spectrum);
+  --pill-raised-shadow: var(--pill-dark-shadow);
+  --pill-icon: 165 82% 75%;
+}
+:root[data-carousel-finish="pearl"] .rubrics-3d-stage {
+  --pill-surface: linear-gradient(115deg, transparent 38%, hsl(var(--pill-edge) / .85) 40%, transparent 43%, transparent 72%, hsl(var(--pill-edge) / .75) 74%, transparent 77%), linear-gradient(180deg, hsl(var(--pill-top)), hsl(var(--pill-bottom)), hsl(var(--pill-edge)));
+  --pill-label-spectrum: linear-gradient(90deg, hsl(142 70% 24%), hsl(177 80% 25%), hsl(280 70% 37%), hsl(325 80% 35%), hsl(43 85% 27%));
+  --pill-icon: 168 65% 26%;
+  --pill-raised-shadow: inset 0 2px 3px hsl(var(--pill-edge)), 0 4px 0 hsl(var(--pill-edge) / .5), 0 8px 14px hsl(var(--pill-shadow) / .35), 0 0 12px hsl(var(--pill-edge) / .35);
+}
+.menu-finish-options { padding-bottom: 6px; }
+:root[data-button-finish] .rubrics-dialog.glass-clear-panel :is(.rubrics-orient, .menu-finish-options) .capture-pill,
+:root[data-button-finish] .raised-pill-rail .capture-pill {
+  background: var(--pill-surface) !important;
+  box-shadow: var(--pill-raised-shadow) !important;
+}
+:root[data-button-finish] .rubrics-dialog.glass-clear-panel :is(.rubrics-orient, .menu-finish-options) .capture-pill-text {
+  background: var(--pill-label-spectrum) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+}
+@media (max-width: 767px) {
+  .rubrics-dialog.glass-clear-panel:has(.menu-finish-options) { max-height: calc(100dvh - 24px); overflow-y: auto; overflow-x: hidden; }
+  .rubrics-dialog:has(.menu-finish-options) .rubrics-3d-stage { height: 220px; }
+}
 .glass-tilt { transform: perspective(900px) rotateX(4deg); transform-origin: bottom center; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
 .glass-tilt:hover, .glass-tilt:focus-within { transform: perspective(900px) rotateX(0deg) translateZ(10px); }
 .rubrics-3d-stage { position: relative; height: 230px; perspective: 900px; touch-action: none; cursor: grab; user-select: none; overflow: visible; }
