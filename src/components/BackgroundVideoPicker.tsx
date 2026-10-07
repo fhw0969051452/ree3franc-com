@@ -208,7 +208,9 @@ export const BackgroundVideoPicker = () => {
                 </div>
                 {notice && <p className="mb-2 text-xs text-foreground">{notice}</p>}
                 <div className="flex gap-3 overflow-x-auto pb-1">
-                  {allBackgrounds.filter((item) => item.mediaType === "image").map((item, index) => {
+                  {allBackgrounds.filter((item) =>
+                    item.id.startsWith("bg-pix-") || item.id.startsWith("bg-garden-") || item.id.startsWith("custom-"),
+                  ).map((item, index) => {
                     const inShow = slideshow.includes(item.id);
                     return (
                       <div key={item.id} className="relative w-32 shrink-0 overflow-hidden rounded-xl border border-white/15">
