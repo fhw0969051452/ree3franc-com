@@ -6,8 +6,8 @@ import type { StudioPalette } from "./studioPalette";
 
 type Part = { joint: string; at: [number, number, number]; size: [number, number, number]; shape: "round" | "capsule" | "shoe"; material: "suit" | "skin" | "trim" | "dark" | "accent" };
 const parts: Part[] = [
-  { joint: "torso", at: [0, 0, 0], size: [.42, .52, .23], shape: "round", material: "suit" },
-  { joint: "hips", at: [0, 0, 0], size: [.36, .22, .23], shape: "round", material: "trim" },
+  { joint: "torso", at: [0, .015, 0], size: [.255, .30, .15], shape: "round", material: "suit" },
+  { joint: "hips", at: [0, 0, 0], size: [.23, .14, .16], shape: "round", material: "suit" },
   { joint: "neck", at: [0, .04, 0], size: [.095, .14, .095], shape: "capsule", material: "skin" },
   { joint: "head", at: [0, .14, 0], size: [.17, .23, .17], shape: "round", material: "skin" },
   { joint: "head", at: [0, .27, -.025], size: [.177, .11, .175], shape: "round", material: "dark" },
@@ -20,21 +20,21 @@ for (const side of [-1, 1]) {
     { joint: "head", at: [side * .066, .18, .155], size: [.022, .017, .012], shape: "round", material: "dark" },
     { joint: "head", at: [side * .175, .13, 0], size: [.025, .047, .036], shape: "round", material: "skin" },
     { joint: `arm${s}`, at: [0, -.025, 0], size: [.135, .13, .14], shape: "round", material: "suit" },
-    { joint: `arm${s}`, at: [0, -.19, 0], size: [.09, .36, .09], shape: "capsule", material: "suit" },
+    { joint: `arm${s}`, at: [0, -.19, 0], size: [.17, .25, .17], shape: "capsule", material: "suit" },
     { joint: `elbow${s}`, at: [0, 0, 0], size: [.082, .082, .082], shape: "round", material: "trim" },
-    { joint: `elbow${s}`, at: [0, -.16, 0], size: [.072, .30, .074], shape: "capsule", material: "suit" },
+    { joint: `elbow${s}`, at: [0, -.16, 0], size: [.14, .22, .14], shape: "capsule", material: "suit" },
     { joint: `hand${s}`, at: [0, -.075, 0], size: [.066, .09, .04], shape: "round", material: "skin" },
     { joint: `hand${s}`, at: [side * .065, -.065, .005], size: [.017, .075, .017], shape: "capsule", material: "skin" },
-    { joint: `leg${s}`, at: [0, -.21, 0], size: [.13, .42, .13], shape: "capsule", material: "suit" },
+    { joint: `leg${s}`, at: [0, -.21, 0], size: [.22, .30, .23], shape: "capsule", material: "suit" },
     { joint: `knee${s}`, at: [0, 0, .008], size: [.105, .105, .10], shape: "round", material: "trim" },
-    { joint: `knee${s}`, at: [0, -.20, 0], size: [.09, .40, .095], shape: "capsule", material: "suit" },
+    { joint: `knee${s}`, at: [0, -.20, 0], size: [.17, .28, .18], shape: "capsule", material: "suit" },
     { joint: `foot${s}`, at: [0, .045, .09], size: [.20, .12, .35], shape: "shoe", material: "dark" },
     { joint: `foot${s}`, at: [0, -.005, .09], size: [.21, .04, .36], shape: "shoe", material: "suit" },
     { joint: `foot${s}`, at: [0, .085, .13], size: [.13, .018, .12], shape: "shoe", material: "accent" },
   );
   for (let f = 0; f < 4; f++) parts.push({ joint: `hand${s}`, at: [(f - 1.5) * .027, -.18 + Math.abs(f - 1.5) * .009, .012], size: [.011, .072, .013], shape: "capsule", material: "skin" });
 }
-parts.push({ joint: "torso", at: [0, .06, .222], size: [.13, .028, .012], shape: "shoe", material: "accent" });
+parts.push({ joint: "torso", at: [0, .06, .15], size: [.13, .028, .012], shape: "shoe", material: "accent" });
 
 function makeRig() {
   const root = new THREE.Object3D();
