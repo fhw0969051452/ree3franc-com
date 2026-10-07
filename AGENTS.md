@@ -9,3 +9,4 @@
 - Keep the unified Hub on a continuous render loop while visible, with bounded automatic recovery from stalls, because camera controls and animated announcements must remain responsive.
 - Keep upcoming-card text preferences browser-local and apply semantic CSS palette tokens through a scoped wrapper so visitor choices require no service and do not recolor other pages.
 - Keep every built-in background image in one numbered foreground slideshow, deduplicated by asset URL, so each image appears once per complete cycle before repetition.
+- Import slideshow framing styles directly from PremiumBorders, independently of the retired background ribbon, so shared image sizing and frames survive navigation and refreshes.
