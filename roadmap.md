@@ -120,3 +120,7 @@
 - [x] Bouton fermer en bas à droite
 - [x] Médias bannière sur serveur (visibles par tous)
 - [x] Menu images : fond du site, couleur des textes, thème jour/nuit
+- [ ] Remonter les images centrales derrière la bannière.
+- [ ] Refaire l’installation Android/iOS avec l’icône fournie et nettoyer les anciens caches de l’application.
+- [ ] Agrandir les commandes mobiles et proposer toutes les rubriques sans barre bloquée.
+- [ ] Vérifier l’affichage mobile et sécuriser la lecture des médias de bannière.
