@@ -27,25 +27,19 @@ const LovaOrb = ({ color, isSpeaking }: { color: string; isSpeaking?: boolean })
 
 const stepsData = [
   {
-    name: "Lova-Bot",
     icon: <Bot className="w-4 h-4" />,
-    color: "from-cyan-300 to-blue-600",
     orb: "linear-gradient(135deg,#67e8f9,#0ea5e9,#3b82f6)",
-    text: "Je suis Lova-Bot ! Je t'accompagne dans tes premiers pas. N'hésite pas à explorer les vidéos et le magasin magique.",
+    text: "Bienvenue sur Central 20158 ! Je t'accompagne dans tes premiers pas. N'hésite pas à explorer les vidéos et le magasin magique.",
   },
   {
-    name: "Lova-AI",
     icon: <Cpu className="w-4 h-4" />,
-    color: "from-sky-400 to-indigo-400",
     orb: "linear-gradient(135deg,#7dd3fc,#6366f1,#a855f7)",
-    text: "Intelligence cristalline connectée. Je filtre et optimise tes recommandations pour un univers Central 20158 sur-mesure.",
+    text: "Je filtre et optimise tes recommandations pour un univers Central 20158 sur-mesure.",
   },
   {
-    name: "Lova King AI",
     icon: <Shield className="w-4 h-4" />,
-    color: "from-amber-400 to-emerald-600",
     orb: "linear-gradient(135deg,#fbbf24,#34d399,#10b981)",
-    text: "Je suis Lova King AI, l'esprit millénaire de la forêt numérique. Je protège l'écosystème et garantis la puissance de Central 20158.",
+    text: "Je protège l'écosystème et garantis la puissance de Central 20158.",
   }
 ];
 
