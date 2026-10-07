@@ -29,15 +29,17 @@ export function BorderBackground() {
   const moving = settings.playing && !settings.pinned;
   return createPortal(<>
     <div className="border-background-layer" data-mode={settings.mode} data-testid="border-background-layer" aria-hidden="true">
-      {settings.mode !== 'hidden' && ['left', 'right'].map((side, sideIndex) => <div key={side} className="border-background-panel" data-side={side} data-playing={moving}>
-        {[0, 1].map(slot => {
-          const current = images[(index + sideIndex * 2 + slot) % images.length];
-          return <img key={slot} src={current.url} alt="" className="border-background-image" data-playing={moving} data-testid="border-background-image" />;
-        })}
-      </div>)}
+      {settings.mode !== 'hidden' && <div className="border-background-frame">
+        <div className="border-background-ribbon" data-playing={moving}>
+          {[0, 1, 2].map(slot => <div key={slot} className="border-background-tile">
+            <img src={image.url} alt="" className="border-background-fill" />
+            <img src={image.url} alt="" className="border-background-image" data-testid="border-background-image" />
+          </div>)}
+        </div>
+      </div>}
     </div>
-    <div className="border-background-toolbar" role="toolbar" aria-label={french ? 'Panneaux de bordure' : 'Border panels'} data-testid="border-background-toolbar">
-      <Button variant="ghost" size="icon" title={french ? 'Ouvrir aux bords' : 'Open at edges'} aria-label={french ? 'Ouvrir aux bords' : 'Open at edges'} aria-pressed={settings.mode === 'edges'} onClick={() => saveBorderSettings(locale, { mode: 'edges' })}><PanelLeftOpen className="h-4 w-4" /></Button>
+    <div className="border-background-toolbar" role="toolbar" aria-label={french ? 'Ruban de bordure' : 'Border ribbon'} data-testid="border-background-toolbar">
+      <Button variant="ghost" size="icon" title={french ? 'Afficher le fond' : 'Show background'} aria-label={french ? 'Afficher le fond' : 'Show background'} aria-pressed={settings.mode === 'edges'} onClick={() => saveBorderSettings(locale, { mode: 'edges' })}><PanelLeftOpen className="h-4 w-4" /></Button>
       <Button variant="ghost" size="icon" title={french ? 'Afficher devant' : 'Show in front'} aria-label={french ? 'Afficher devant' : 'Show in front'} aria-pressed={settings.mode === 'front'} onClick={() => saveBorderSettings(locale, { mode: 'front' })}><Maximize2 className="h-4 w-4" /></Button>
       <Button variant="ghost" size="icon" title={french ? 'Réduire' : 'Minimize'} aria-label={french ? 'Réduire' : 'Minimize'} aria-pressed={settings.mode === 'minimized'} onClick={() => saveBorderSettings(locale, { mode: 'minimized' })}><Minimize2 className="h-4 w-4" /></Button>
       <Button variant="ghost" size="icon" title={french ? 'Masquer' : 'Hide'} aria-label={french ? 'Masquer' : 'Hide'} onClick={() => saveBorderSettings(locale, { mode: 'hidden' })}><EyeOff className="h-4 w-4" /></Button>
