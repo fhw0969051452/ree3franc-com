@@ -125,7 +125,7 @@ export const Footer = () => {
   const handleVideoPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
     event.preventDefault();
     const rect = (floatingVideoPosition ? event.currentTarget.parentElement : inlineVideoRef.current)?.getBoundingClientRect();
-    if (!rect) return;
+    if (!rect && !floatingVideoPosition) return;
     const pointerX = Number.isFinite(event.clientX) ? event.clientX : rect.left;
     const pointerY = Number.isFinite(event.clientY) ? event.clientY : rect.top;
     dragRef.current = { offsetX: pointerX - rect.left, offsetY: pointerY - rect.top, pointerX, pointerY };
