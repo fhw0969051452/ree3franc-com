@@ -25,6 +25,10 @@ import {
   Languages,
   BookOpen,
   LayoutGrid,
+  Maximize2,
+  Minimize2,
+  Move,
+  RotateCcw,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -89,6 +93,24 @@ const NAV_POSITION_DEFAULT_VERSION = "bottom-v1";
 
 type NavPosition = "top" | "bottom" | "left" | "right";
 const NAV_PINNED_KEY = "ree3franc.nav.pinned";
+const RUBRICS_PANEL_KEY = "central20158.rubrics-panel.v1";
+
+type PanelRect = { x: number; y: number; width: number; height: number };
+const defaultPanelRect = (): PanelRect => {
+  const width = Math.min(760, Math.max(340, window.innerWidth - 32));
+  const height = Math.min(720, Math.max(480, window.innerHeight - 64));
+  return { x: Math.max(16, (window.innerWidth - width) / 2), y: Math.max(16, (window.innerHeight - height) / 2), width, height };
+};
+const clampPanelRect = (rect: PanelRect): PanelRect => {
+  const width = Math.min(Math.max(320, rect.width), Math.max(320, window.innerWidth - 16));
+  const height = Math.min(Math.max(180, rect.height), Math.max(180, window.innerHeight - 16));
+  return {
+    width,
+    height,
+    x: Math.min(Math.max(8, rect.x), Math.max(8, window.innerWidth - width - 8)),
+    y: Math.min(Math.max(8, rect.y), Math.max(8, window.innerHeight - height - 8)),
+  };
+};
 
 const REPERTOIRE_LINKS = [
   { to: "/repertoire.html", label: "directory", icon: BookOpen },
@@ -122,6 +144,16 @@ export const Navbar = () => {
   const [menuRotationIndex, setMenuRotationIndex] = useState(0);
   const [floatingMenuOpen, setFloatingMenuOpen] = useState(false);
   const [rubricsOpen, setRubricsOpen] = useState(false);
+  const [rubricsMinimized, setRubricsMinimized] = useState(false);
+  const [rubricsPanel, setRubricsPanel] = useState<PanelRect>(() => {
+    if (typeof window === "undefined") return { x: 16, y: 16, width: 620, height: 650 };
+    try {
+      const stored = JSON.parse(localStorage.getItem(RUBRICS_PANEL_KEY) || "null");
+      if (stored && [stored.x, stored.y, stored.width, stored.height].every(Number.isFinite)) return clampPanelRect(stored);
+    } catch { /* use default */ }
+    return defaultPanelRect();
+  });
+  const panelGestureRef = useRef<{ mode: "move" | "resize"; edge?: string; startX: number; startY: number; start: PanelRect } | null>(null);
   const [navVisible, setNavVisible] = useState(true);
   const [navPosition, setNavPosition] = useState<NavPosition>(getStoredNavPosition);
   const [navPinned, setNavPinned] = useState<boolean>(() => typeof window !== "undefined" && localStorage.getItem(NAV_PINNED_KEY) === "1");
@@ -337,6 +369,48 @@ export const Navbar = () => {
   useEffect(() => {
     localStorage.setItem(NAV_POSITION_KEY, navPosition);
   }, [navPosition]);
+
+  useEffect(() => {
+    try { localStorage.setItem(RUBRICS_PANEL_KEY, JSON.stringify(rubricsPanel)); } catch { /* browser storage unavailable */ }
+  }, [rubricsPanel]);
+
+  useEffect(() => {
+    const onMove = (event: PointerEvent) => {
+      const gesture = panelGestureRef.current;
+      if (!gesture) return;
+      const dx = event.clientX - gesture.startX;
+      const dy = event.clientY - gesture.startY;
+      if (gesture.mode === "move") {
+        setRubricsPanel(clampPanelRect({ ...gesture.start, x: gesture.start.x + dx, y: gesture.start.y + dy }));
+        return;
+      }
+      const edge = gesture.edge || "";
+      const next = { ...gesture.start };
+      if (edge.includes("e")) next.width = gesture.start.width + dx;
+      if (edge.includes("s")) next.height = gesture.start.height + dy;
+      if (edge.includes("w")) { next.x = gesture.start.x + dx; next.width = gesture.start.width - dx; }
+      if (edge.includes("n")) { next.y = gesture.start.y + dy; next.height = gesture.start.height - dy; }
+      setRubricsPanel(clampPanelRect(next));
+    };
+    const onUp = () => { panelGestureRef.current = null; document.body.classList.remove("is-resizing-rubrics"); };
+    const onResize = () => setRubricsPanel((current) => clampPanelRect(current));
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
+  const startPanelGesture = (event: React.PointerEvent, mode: "move" | "resize", edge?: string) => {
+    event.preventDefault();
+    panelGestureRef.current = { mode, edge, startX: event.clientX, startY: event.clientY, start: rubricsPanel };
+    document.body.classList.add("is-resizing-rubrics");
+  };
 
   useEffect(() => {
     const activityEvents: Array<keyof WindowEventMap> = ["pointerdown", "keydown", "scroll", "touchstart", "wheel"];
@@ -592,8 +666,23 @@ export const Navbar = () => {
         </div>
       </header>
       <Dialog open={rubricsOpen} onOpenChange={setRubricsOpen}>
-        <DialogContent className="rubrics-dialog glass-clear-panel" aria-describedby={undefined}>
-          <DialogTitle className="pr-10">{t("categories")}</DialogTitle>
+        <DialogContent
+          className={cn("rubrics-dialog glass-clear-panel", rubricsMinimized && "is-minimized")}
+          aria-describedby={undefined}
+          style={{ left: rubricsPanel.x, top: rubricsPanel.y, width: rubricsPanel.width, height: rubricsMinimized ? 72 : rubricsPanel.height, maxWidth: "none", transform: "none" }}
+          data-testid="rubrics-movable-panel"
+        >
+          <div className="rubrics-panel-toolbar" onPointerDown={(event) => startPanelGesture(event, "move")}>
+            <Move className="h-5 w-5" aria-hidden="true" />
+            <DialogTitle className="min-w-0 flex-1 truncate">{t("categories")}</DialogTitle>
+            <Button type="button" variant="ghost" size="icon" className="capture-pill" aria-label={rubricsMinimized ? menuText(locale, "maximizePanel") : menuText(locale, "minimizePanel")} title={rubricsMinimized ? menuText(locale, "maximizePanel") : menuText(locale, "minimizePanel")} onPointerDown={(event) => event.stopPropagation()} onClick={() => setRubricsMinimized((value) => !value)}>
+              {rubricsMinimized ? <Maximize2 className="h-4 w-4" /> : <Minimize2 className="h-4 w-4" />}
+            </Button>
+            <Button type="button" variant="ghost" size="icon" className="capture-pill" aria-label={menuText(locale, "restorePanel")} title={menuText(locale, "restorePanel")} onPointerDown={(event) => event.stopPropagation()} onClick={() => { setRubricsMinimized(false); setRubricsPanel(defaultPanelRect()); }}>
+              <RotateCcw className="h-4 w-4" />
+            </Button>
+          </div>
+          <div className="rubrics-panel-body">
           <div><Rubrics3DCarousel items={[...rotatingDestinations, ...REPERTOIRE_LINKS.map((l) => ({ ...l, label: menuText(locale, l.label as "films") }))]} onPick={() => setRubricsOpen(false)} isActive={isActivePath} /></div>
           <nav className="rubrics-grid hidden" aria-label={t("categories")}>
             {rotatingDestinations.map((item) => {
@@ -617,6 +706,8 @@ export const Navbar = () => {
               {UI_LANGUAGES.map((language) => <option key={language.code} value={language.code}>{language.label}</option>)}
             </select>
           </label>
+          </div>
+          {["n", "ne", "e", "se", "s", "sw", "w", "nw"].map((edge) => <span key={edge} className={`rubrics-resize-handle rubrics-resize-${edge}`} aria-hidden="true" onPointerDown={(event) => startPanelGesture(event, "resize", edge)} />)}
         </DialogContent>
       </Dialog>
       <MobileNavFloater isOpen={floatingMenuOpen} onToggle={() => setFloatingMenuOpen((open) => !open)} />
