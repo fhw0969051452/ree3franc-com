@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Ajouter un blanc nacré lumineux aux boutons et un réglage près de Gauche, avec choix indépendants mémorisés pour le menu et le carrousel.
 - [x] Actus et menu smartphone : pastilles bombées RGB fixes, relief interactif et barre translucide selon les deux captures.
 - [x] Restaurer les deux jardins défilants derrière les images centrales, avec cadres doux et marges fines, comme sur la capture.
 - [x] Rétablir les cadres arrondis, les dimensions centrées et le pourtour noir neutre du défilement ; retirer le voile du grand lecteur Sélection et réparer l’agrandissement/réduction des petits lecteurs.
