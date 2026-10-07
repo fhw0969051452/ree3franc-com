@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import SiteModePreview from "@/components/SiteModePreview";
+import { SiteModeAppInstall } from "@/components/SiteModeAppInstall";
 
 const STORAGE_KEY = "lovanet:site-mode:v1";
 
@@ -175,7 +176,7 @@ export const SiteModePicker = () => {
 
       {open && createPortal(
         <div
-          className="fixed inset-0 z-[125] flex items-end justify-center bg-black/75 p-2 backdrop-blur-sm sm:items-center sm:p-5"
+          className="site-mode-overlay fixed inset-0 flex items-end justify-center p-2 sm:items-center sm:p-5"
           onClick={() => setOpen(false)}
           data-testid="site-mode-picker"
         >
@@ -264,6 +265,7 @@ export const SiteModePicker = () => {
               </div>
             </div>
 
+            <SiteModeAppInstall />
             <footer className="flex flex-col-reverse gap-2 border-t border-white/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <button type="button" onClick={restoreDefault} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3 text-sm text-white/65 transition hover:bg-white/5 hover:text-white" data-testid="site-mode-reset">
                 <RotateCcw className="h-4 w-4" /> Revenir au site par défaut
