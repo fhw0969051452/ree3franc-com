@@ -96,3 +96,6 @@
 - [x] Ajouter sous la première vidéo Actus un sélecteur entre les carrousels Monde, Sélection et Actus, avec préférence locale.
 - [x] Changer dans le menu : Podium → Palmarès, Thématiques → Central 20158 (18 langues, SEO inclus).
 - [x] Page Prochainement : retirer les deux vidéos et renommer « Prochainement » en « Bientôt » et « Animés prochainement » en « Nouveautés ».
+
+## 2026-10-07 — Domaines
+- [ ] Corriger chez LWS les enregistrements DNS concurrents de ree-3.com et www.ree-3.com (accès LWS requis).
