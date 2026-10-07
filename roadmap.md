@@ -99,3 +99,6 @@
 
 ## 2026-10-07 — Domaines
 - [ ] Corriger chez LWS les enregistrements DNS concurrents de ree-3.com et www.ree-3.com (accès LWS requis).
+
+- [x] Ouvrir automatiquement la bulle palette de couleurs du texte à l'arrivée sur Bientôt -o- Nouveautés (une fois par session).
+- [ ] Renommer Lova-Bot / Lova-AI / Lova King AI avec un nom de la marque (nom choisi par l'utilisateur).

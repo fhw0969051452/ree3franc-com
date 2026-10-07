@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Palette, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -17,6 +17,9 @@ const LABELS: Record<string, [string, string]> = {
   vi: ["Màu chữ", "Trắng mặc định"],
 };
 
+const SEEN_KEY = "central20158.upcoming.text-color-intro";
+const INTRO_DELAY_MS = 900;
+
 export default function UpcomingTextColors({ children }: { children: ReactNode }) {
   const { locale } = useLocale();
   const [colour, setColour] = useState(() => {
@@ -25,15 +28,35 @@ export default function UpcomingTextColors({ children }: { children: ReactNode }
       return Number.isInteger(stored) && stored >= 0 && stored < 20 ? stored : 0;
     } catch { return 0; }
   });
+  const [open, setOpen] = useState(false);
+  const introShown = useRef(false);
   const [title, defaultLabel] = LABELS[locale] ?? LABELS.fr;
+
+  // Propose the palette automatically once per page visit, so visitors notice the option.
+  useEffect(() => {
+    if (introShown.current) return;
+    introShown.current = true;
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(SEEN_KEY) === "1";
+      sessionStorage.setItem(SEEN_KEY, "1");
+    } catch { /* Offer the palette even if storage is blocked. */ }
+    if (seen) return;
+    const timer = window.setTimeout(() => setOpen(true), INTRO_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   const select = (next: number) => {
     setColour(next);
     try { localStorage.setItem(STORAGE_KEY, String(next)); } catch { /* Keep session choice. */ }
   };
   return (
     <div className="upcoming-text-preferences" data-text-colour={colour}>
-      <div className="mb-3 flex justify-end">
-        <Popover>
+      <div className="mb-3 flex items-center justify-end gap-2">
+        <span className="rgb-color-exclusion text-xs font-medium text-white/70" style={{ textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>
+          {title}
+        </span>
+        <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger asChild>
             <Button variant="ghost" size="icon" className="chrome-rgb-pill rgb-color-exclusion" aria-label={title} title={title} data-testid="upcoming-text-colours">
               <Palette className="h-5 w-5" />
