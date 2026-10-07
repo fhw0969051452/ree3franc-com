@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import { Wand2, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
+import { useLocale } from "@/contexts/LocaleContext";
+import { menuText } from "@/lib/menuI18n";
 
 type ThemeDef = {
   id: string;
@@ -83,6 +85,7 @@ function setEffective(effectiveId: string, animate: boolean) {
 }
 
 export function ThemeSwitcher({ className }: { className?: string }) {
+  const { locale } = useLocale();
   const [open, setOpen] = useState(false);
   const [activeTheme, setActiveTheme] = useState("menthe-vibrant-cypher");
   const [hovered, setHovered] = useState<ThemeDef | null>(null);
@@ -146,7 +149,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
         style={{
           boxShadow: open ? "0 10px 25px -5px var(--nav-theme-accent)" : "0 10px 25px -5px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.1)"
         }}
-        aria-label="Changer le thème"
+        aria-label={menuText(locale, "appearance")}
         data-testid="theme-switcher-button"
       >
         <motion.div

@@ -14,9 +14,9 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
   const drag = useRef<{ x: number; y: number; a: number; t: number; moved: boolean; v: number; last: number } | null>(null);
   const raf = useRef(0);
   const step = 360 / Math.max(items.length, 1);
-  const baseRadius = Math.max(140, Math.round((items.length * 92) / (2 * Math.PI)));
-  const radius = Math.min(470, Math.max(baseRadius, stageWidth * 0.42));
-  const scale = Math.min(1.08, Math.max(0.64, stageWidth / 650));
+  const baseRadius = Math.max(220, Math.round((items.length * 190) / (2 * Math.PI)));
+  const radius = Math.max(baseRadius, stageWidth * 0.44);
+  const scale = Math.min(1.2, Math.max(0.86, stageWidth / 780));
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -52,11 +52,13 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
         const d = drag.current; if (!d) return;
         const dx = e.clientX - d.x, dy = e.clientY - d.y;
         if (Math.abs(dx) + Math.abs(dy) > 6) d.moved = true;
+        if (d.moved && !e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId);
         d.v = (e.clientX - d.last) * 0.5; d.last = e.clientX;
         setAngle(d.a + dx * 0.5);
         setTilt(Math.max(-35, Math.min(25, d.t - dy * 0.25)));
       }}
       onPointerUp={() => { const d = drag.current; drag.current = null; suppressClick.current = Boolean(d?.moved); if (d?.moved) glide(d.v); }}
+      onPointerCancel={() => { drag.current = null; suppressClick.current = true; }}
       onPointerLeave={() => { const d = drag.current; drag.current = null; suppressClick.current = Boolean(d?.moved); if (d?.moved) glide(d.v); }}
       onClickCapture={(e) => { if (suppressClick.current) { e.preventDefault(); e.stopPropagation(); suppressClick.current = false; } }}
       data-testid="rubrics-3d-carousel"

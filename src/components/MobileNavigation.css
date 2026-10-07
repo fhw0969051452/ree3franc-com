@@ -1,16 +1,21 @@
-.rubrics-dialog { width: min(38rem, calc(100vw - 1rem)); max-height: calc(100dvh - 2rem); overflow: hidden; overscroll-behavior: contain; z-index: 10010 !important; display: flex !important; flex-direction: column; min-width: 320px; min-height: 180px; }
-.rubrics-dialog > button { position: absolute !important; min-width: 44px; min-height: 44px; top: 8px !important; right: 8px !important; bottom: auto !important; left: auto !important; }
-.rubrics-panel-toolbar { display: flex; min-height: 48px; align-items: center; gap: 10px; padding: 4px 50px 4px 4px; cursor: move; touch-action: none; user-select: none; }
+.rubrics-dialog { width: min(60rem, calc(100vw - 2rem)); max-height: calc(100dvh - 6rem); overflow: visible !important; border-radius: 28px !important; overscroll-behavior: contain; z-index: 10010 !important; display: flex !important; flex-direction: column; min-width: 280px; min-height: 72px; padding: 12px 18px 18px; }
+.rubrics-dialog > button { position: absolute !important; z-index: 6; min-width: 44px; min-height: 44px; top: 8px !important; right: 8px !important; bottom: auto !important; left: auto !important; border-radius: 999px; }
+.rubrics-panel-toolbar { display: flex; min-height: 48px; align-items: center; justify-content: center; margin: -12px -18px 0; border-radius: 28px 28px 0 0; padding: 4px 50px; cursor: grab; touch-action: none; user-select: none; }
+.rubrics-panel-grip { width: 72px; height: 5px; border-radius: 999px; background: hsl(var(--pill-edge) / .6); }
+.rubrics-panel-external-controls { position: absolute; top: calc(100% + 12px); right: 0; display: flex; gap: 12px; }
+.rubrics-panel-external-controls .capture-pill { width: 48px; height: 48px; padding: 0; }
+.rubrics-dialog[data-state="open"] { animation: none !important; transition: none !important; }
 .rubrics-panel-toolbar .capture-pill { flex: 0 0 40px; width: 40px; height: 40px; min-height: 40px; padding: 0; }
-.rubrics-panel-body { min-height: 0; flex: 1; overflow-y: auto; overflow-x: hidden; padding: 0 4px 4px; }
-.rubrics-dialog.is-minimized { min-height: 72px; overflow: hidden; }
+.rubrics-panel-body { min-height: 0; flex: 1; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; overflow-x: hidden; padding: 0 4px 4px; border-radius: 20px; }
+.rubrics-dialog.is-minimized { min-height: 72px; }
 .rubrics-dialog.is-minimized .rubrics-panel-body, .rubrics-dialog.is-minimized .rubrics-resize-handle { display: none; }
-.rubrics-resize-handle { position: absolute; z-index: 5; touch-action: none; }
-.rubrics-resize-n, .rubrics-resize-s { left: 14px; right: 14px; height: 12px; cursor: ns-resize; }
-.rubrics-resize-e, .rubrics-resize-w { top: 14px; bottom: 14px; width: 12px; cursor: ew-resize; }
+.rubrics-resize-handle { position: absolute; z-index: 5; touch-action: none; user-select: none; }
+.rubrics-resize-n, .rubrics-resize-s { left: 32px; right: 32px; height: 24px; cursor: ns-resize; }
+.rubrics-resize-e, .rubrics-resize-w { top: 48px; bottom: 32px; width: 24px; cursor: ew-resize; }
 .rubrics-resize-n { top: -4px; } .rubrics-resize-s { bottom: -4px; }
 .rubrics-resize-e { right: -4px; } .rubrics-resize-w { left: -4px; }
-.rubrics-resize-ne, .rubrics-resize-nw, .rubrics-resize-se, .rubrics-resize-sw { width: 22px; height: 22px; }
+.rubrics-resize-ne, .rubrics-resize-nw, .rubrics-resize-se, .rubrics-resize-sw { width: 36px; height: 36px; }
+.rubrics-resize-se::after, .rubrics-resize-sw::after { content: ''; position: absolute; inset: 12px; border-bottom: 2px solid hsl(var(--pill-edge) / .7); border-right: 2px solid hsl(var(--pill-edge) / .7); border-radius: 0 0 6px 0; }
 .rubrics-resize-ne { right: -4px; top: -4px; cursor: nesw-resize; }
 .rubrics-resize-nw { left: -4px; top: -4px; cursor: nwse-resize; }
 .rubrics-resize-se { right: -4px; bottom: -4px; cursor: nwse-resize; }
@@ -152,15 +157,14 @@ div:has(+ .rubrics-dialog) { background: transparent !important; backdrop-filter
   color: transparent !important;
 }
 @media (max-width: 767px) {
-  .rubrics-dialog.glass-clear-panel:has(.menu-finish-options) { max-height: none; overflow: hidden; }
-  .rubrics-dialog:has(.menu-finish-options) .rubrics-3d-stage { height: 220px; }
+  .rubrics-dialog.glass-clear-panel:has(.menu-finish-options) { max-height: none; overflow: visible; }
 }
 .glass-tilt { transform: perspective(900px) rotateX(4deg); transform-origin: bottom center; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
 .glass-tilt:hover, .glass-tilt:focus-within { transform: perspective(900px) rotateX(0deg) translateZ(10px); }
-.rubrics-3d-stage { position: relative; height: 230px; perspective: 900px; touch-action: none; cursor: grab; user-select: none; overflow: visible; }
+.rubrics-3d-stage { position: relative; height: 420px; min-height: 280px; flex: 1 0 280px; perspective: 1200px; touch-action: none; cursor: grab; user-select: none; overflow: hidden; border-radius: 24px; }
 .rubrics-3d-stage:active { cursor: grabbing; }
 .rubrics-3d-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
-.rubrics-3d-card { position: absolute; left: -75px; top: -28px; width: 150px; min-height: 56px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; font-size: 13px; backface-visibility: hidden; }
+.rubrics-3d-card { position: absolute; left: -100px; top: -36px; width: 200px; min-height: 72px; display: flex; align-items: center; gap: 10px; padding: 12px 18px; font-size: 15px; backface-visibility: hidden; white-space: normal; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { .glass-tilt { transform: none; transition: none; } }
 
 /* Phone menu orientation: top / bottom / left */
@@ -175,8 +179,10 @@ div:has(+ .rubrics-dialog) { background: transparent !important; backdrop-filter
 .rubrics-orient { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .rubrics-orient .capture-pill { padding: 8px 14px; font-size: 12px; min-height: 40px; }
 @media (max-width: 767px) {
-  .rubrics-dialog.glass-clear-panel { overflow: hidden; max-height: none; min-width: min(320px, calc(100vw - 16px)); }
+  .rubrics-dialog.glass-clear-panel { overflow: visible !important; max-height: none; min-width: min(280px, calc(100vw - 32px)); }
   .rubrics-panel-toolbar { padding-right: 46px; gap: 6px; }
-  .rubrics-3d-stage { height: clamp(210px, 46dvh, 360px); margin: 8px -12px; }
-  .rubrics-3d-card { backface-visibility: visible; width: 136px; left: -68px; font-size: 12px; }
+  .rubrics-3d-stage { height: 360px; min-height: 250px; flex-basis: 250px; margin: 0; }
+  .rubrics-3d-card { backface-visibility: hidden; width: 180px; left: -90px; font-size: 14px; }
+  .rubrics-resize-e, .rubrics-resize-w { width: 30px; }
+  .rubrics-resize-ne, .rubrics-resize-nw, .rubrics-resize-se, .rubrics-resize-sw { width: 44px; height: 44px; }
 }
