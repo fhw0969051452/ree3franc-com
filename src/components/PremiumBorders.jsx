@@ -124,7 +124,7 @@ export const PremiumBorders = () => {
         <img
           key={backgroundVideoUrl}
           src={backgroundVideoUrl}
-          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+          className="absolute inset-0 h-full w-full bg-background object-contain object-center transition-opacity duration-700"
           style={{ opacity: resting || isHubBandwidthRoute ? 0 : 1 }}
           alt=""
           aria-hidden="true"
