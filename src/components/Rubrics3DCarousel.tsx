@@ -11,7 +11,7 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
   const drag = useRef<{ x: number; y: number; a: number; t: number; moved: boolean; v: number; last: number } | null>(null);
   const raf = useRef(0);
   const step = 360 / Math.max(items.length, 1);
-  const radius = Math.max(150, items.length * 22);
+  const radius = Math.max(140, Math.round((items.length * 92) / (2 * Math.PI)));
 
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
@@ -47,6 +47,12 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
         {items.map((item, i) => {
           const Icon = item.icon;
           return (
+            item.to.endsWith(".html") ? (
+              <a key={item.to} href={item.to} draggable={false} onClick={onPick} className="rubrics-3d-card capture-pill" style={{ transform: `rotateY(${i * step}deg) translateZ(${radius}px)` }}>
+                <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
+                <span className="capture-pill-text">{item.label}</span>
+              </a>
+            ) : (
             <Link
               key={item.to}
               to={item.to}
@@ -59,6 +65,7 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
               <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
               <span className="capture-pill-text">{item.label}</span>
             </Link>
+            )
           );
         })}
       </div>

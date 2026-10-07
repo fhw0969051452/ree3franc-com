@@ -88,6 +88,13 @@ const NAV_POSITION_DEFAULT_VERSION = "bottom-v1";
 type NavPosition = "top" | "bottom" | "left" | "right";
 const NAV_PINNED_KEY = "ree3franc.nav.pinned";
 
+const REPERTOIRE_LINKS = [
+  { to: "/repertoire.html", label: "Répertoire", icon: BookOpen },
+  { to: "/repertoire-films.html", label: "Films", icon: BookOpen },
+  { to: "/repertoire-series.html", label: "Séries TV", icon: BookOpen },
+  { to: "/repertoire-series-anime.html", label: "Séries anime", icon: BookOpen },
+  { to: "/repertoire-films-anime.html", label: "Films anime", icon: BookOpen },
+];
 const navPositions: NavPosition[] = ["top", "right", "bottom", "left"];
 
 const getStoredNavPosition = (): NavPosition => {
@@ -585,7 +592,7 @@ export const Navbar = () => {
       <Dialog open={rubricsOpen} onOpenChange={setRubricsOpen}>
         <DialogContent className="rubrics-dialog glass-clear-panel" aria-describedby={undefined}>
           <DialogTitle className="pr-10">{t("categories")}</DialogTitle>
-          <div className="md:hidden"><Rubrics3DCarousel items={rotatingDestinations} onPick={() => setRubricsOpen(false)} isActive={isActivePath} /></div>
+          <div className="md:hidden"><Rubrics3DCarousel items={[...rotatingDestinations, ...REPERTOIRE_LINKS]} onPick={() => setRubricsOpen(false)} isActive={isActivePath} /></div>
           <nav className="rubrics-grid hidden md:grid" aria-label={t("categories")}>
             {rotatingDestinations.map((item) => {
               const Icon = item.icon;
