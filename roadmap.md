@@ -126,5 +126,5 @@
 - [x] Refaire l’installation Android/iOS avec l’icône fournie et nettoyer les anciens caches de l’application.
 - [x] Agrandir les commandes mobiles et proposer toutes les rubriques sans barre bloquée.
 - [x] Vérifier l’affichage et la navigation à 360, 390 et 430 pixels, et les nouveaux fichiers d’installation (installation réelle Android/iOS non vérifiable ici).
-- [ ] Confirmer le rendu des images servies par Lovable Assets dans l’aperçu hébergé : le serveur local ne les résout pas.
+- [x] Confirmer les deux nouvelles images sur l’hébergement : réponses 200 et formats 1920×1080 / 1280×720 ; le serveur local ne résout pas ces images.
 - [ ] Sécuriser la lecture des médias de bannière : choix utilisateur requis, les fichiers publics sont bloqués par la politique de l’espace de travail.
