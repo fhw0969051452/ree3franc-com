@@ -15,7 +15,7 @@ type Rubric = { slug: string; name: string; intro: string; items: Item[]; schema
 const esc = (s: unknown) => String(s ?? "").replace(/[<>&"']/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;" }[c]!));
 const clip = (s = "", n = 180) => (s.length > n ? s.slice(0, n).trim() + "…" : s);
 const slug = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "autres";
-const load = (n: string): Item[] => { const f = resolve("scripts/data", `repertoire-${n}.json`); return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : []; };
+const load = (n: string): Item[] => { const dir = resolve("scripts/data"); if (!existsSync(dir)) return []; return readdirSync(dir).filter((f) => new RegExp(`^repertoire-${n}(-\\d+)?\\.json$`).test(f)).flatMap((f) => JSON.parse(readFileSync(resolve(dir, f), "utf8"))); };
 const dedupe = (l: Item[]) => { const s = new Set<string>(); return l.filter((i) => { const k = `${i.title}|${i.year}`.toLowerCase(); if (!i.title || s.has(k)) return false; s.add(k); return true; }); };
 const pageUrl = (r: string, n: number) => `/repertoire-${r}${n > 1 ? `-${n}` : ""}.html`;
 

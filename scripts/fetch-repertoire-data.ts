@@ -1,14 +1,18 @@
 // One-off / occasional refresh of the large repertoire catalogue cache
 // (scripts/data/repertoire-<source>.json). Pages are generated offline from this cache.
 // Usage: bunx tsx scripts/fetch-repertoire-data.ts anime|series|films
-import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
+import { writeFileSync, mkdirSync, existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 
 type Item = { title: string; year?: string; summary?: string; image: string; genre: string; trailer?: string; kind: string };
 const DIR = resolve("scripts/data"); mkdirSync(DIR, { recursive: true });
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const strip = (s: string | null = "") => (s ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().slice(0, 300);
-const save = (name: string, items: Item[]) => writeFileSync(resolve(DIR, `repertoire-${name}.json`), JSON.stringify(items.slice(0, 15000).map((i) => ({ ...i, summary: i.summary?.slice(0, 140) }))));
+const save = (name: string, items: Item[]) => {
+  const slim = items.slice(0, 40000).map((i) => ({ ...i, summary: i.summary?.slice(0, 140) }));
+  for (const f of readdirSync(DIR)) if (f.startsWith(`repertoire-${name}`) && f.endsWith(".json") && /^repertoire-[a-z-]+?(-\d+)?\.json$/.test(f) && f.replace(/-\d+\.json$|\.json$/, "") === `repertoire-${name}`) rmSync(resolve(DIR, f));
+  for (let k = 0; k * 6000 < slim.length; k++) writeFileSync(resolve(DIR, `repertoire-${name}-${k + 1}.json`), JSON.stringify(slim.slice(k * 6000, (k + 1) * 6000)));
+};
 
 async function anime() {
   const out: Item[] = []; const seen = new Set<number>();
@@ -53,7 +57,7 @@ async function cinemeta(type: "movie" | "series", name: string, kind: string) {
   const out: Item[] = []; const seen = new Set<string>();
   const genres = ["Action","Adventure","Biography","Comedy","Crime","Documentary","Drama","Family","Fantasy","History","Horror","Mystery","Romance","Sci-Fi","Sport","Thriller","War","Western"];
   for (const g of genres) {
-    for (let skip = 0; skip < 3000; skip += 50) {
+    for (let skip = 0; skip < 6000; skip += 50) {
       let metas: any[] = [];
       try { const r = await fetch(`https://cinemeta-catalogs.strem.io/top/catalog/${type}/top/genre=${g}&skip=${skip}.json`, { headers: { "User-Agent": "Mozilla/5.0" } }); metas = (await r.json()).metas ?? []; } catch { break; }
       if (!metas.length) break;
