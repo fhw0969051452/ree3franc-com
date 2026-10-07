@@ -11,19 +11,20 @@ import {
   setBannerMediaIndex,
   setBannerMediaShared,
   stepBannerMedia,
+  type SaveResult,
 } from "@/lib/footerBannerMedia";
 import { SITE_THEME_EVENT, getSiteTheme, saveSiteTheme } from "@/lib/siteAppearance";
 
 const chip = "nav-theme-chip inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.65rem] uppercase tracking-[0.12em]";
 
-function SiteThemeOptions({ onError }: { onError: (m: string | null) => void }) {
+function SiteThemeOptions({ onNote }: { onNote: (m: string | null) => void }) {
   const [theme, setTheme] = useState(getSiteTheme);
   useEffect(() => {
     const sync = () => setTheme(getSiteTheme());
     window.addEventListener(SITE_THEME_EVENT, sync);
     return () => window.removeEventListener(SITE_THEME_EVENT, sync);
   }, []);
-  const save = async (p: Parameters<typeof saveSiteTheme>[0]) => onError(await saveSiteTheme(p));
+  const save = async (p: Parameters<typeof saveSiteTheme>[0]) => onNote(await saveSiteTheme(p));
   return (
     <div className="mb-4 flex flex-wrap items-center gap-2 rounded-2xl border border-white/15 p-3" data-testid="site-theme-options">
       <p className="mr-auto text-xs uppercase tracking-[0.16em]">Apparence du site</p>
@@ -43,7 +44,7 @@ function SiteThemeOptions({ onError }: { onError: (m: string | null) => void }) 
 export default function BannerMediaManager() {
   const [state, setState] = useState(getBannerMediaState);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [note, setNote] = useState<SaveResult>({ message: null, localOnly: false });
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -58,9 +59,9 @@ export default function BannerMediaManager() {
     e.target.value = "";
     setBusy(true);
     for (const f of files) {
-      const err = await addBannerFile(f);
-      setError(err);
-      if (err) break;
+      const result = await addBannerFile(f);
+      setNote(result);
+      if (result.message && !result.localOnly) break;
     }
     setBusy(false);
   };
@@ -70,20 +71,20 @@ export default function BannerMediaManager() {
     const j = i + d;
     if (j < 0 || j >= items.length) return;
     [items[i], items[j]] = [items[j], items[i]];
-    setError(await setBannerMediaShared({ items }));
+    setNote(await setBannerMediaShared({ items }));
   };
 
   const hasDefault = state.items.some((m) => m.id === DEFAULT_BANNER_MEDIA.id);
 
   return (
     <>
-      <SiteThemeOptions onError={setError} />
+      <SiteThemeOptions onNote={(m) => setNote({ message: m, localOnly: false })} />
       <div className="mb-4 rounded-2xl border border-white/15 p-3" data-testid="banner-media-manager">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <p className="mr-auto text-xs uppercase tracking-[0.16em]">Vidéos et images de la bannière ({state.items.length})</p>
           <button type="button" className={chip} onClick={() => stepBannerMedia(-1)} aria-label="Précédent"><ChevronLeft className="h-3.5 w-3.5" /></button>
           <button type="button" className={chip} onClick={() => stepBannerMedia(1)} aria-label="Suivant"><ChevronRight className="h-3.5 w-3.5" /></button>
-          <button type="button" className={cn(chip, state.auto && "ring-1 ring-emerald-400")} onClick={async () => setError(await setBannerMediaShared({ auto: !state.auto }))} aria-pressed={state.auto}>
+          <button type="button" className={cn(chip, state.auto && "ring-1 ring-emerald-400")} onClick={async () => setNote(await setBannerMediaShared({ auto: !state.auto }))} aria-pressed={state.auto}>
             {state.auto ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             {state.auto ? "Défilement auto" : "Manuel"}
           </button>
@@ -91,14 +92,18 @@ export default function BannerMediaManager() {
             <Plus className="h-3.5 w-3.5" /> {busy ? "Envoi…" : "Ajouter"}
           </button>
           {!hasDefault && (
-            <button type="button" className={chip} onClick={async () => setError(await setBannerMediaShared({ items: [DEFAULT_BANNER_MEDIA, ...state.items] }))}>
+            <button type="button" className={chip} onClick={async () => setNote(await setBannerMediaShared({ items: [DEFAULT_BANNER_MEDIA, ...state.items] }))}>
               <RotateCcw className="h-3.5 w-3.5" /> Vidéo d'origine
             </button>
           )}
           <input ref={inputRef} type="file" accept="image/*,video/*" multiple className="hidden" onChange={onFiles} data-testid="banner-media-input" />
         </div>
-        <p className="mb-2 text-[0.65rem] opacity-80">Enregistré sur le serveur : tous les visiteurs voient les mêmes médias (modification réservée aux administrateurs).</p>
-        {error && <p className="mb-2 text-xs text-red-300" role="alert">{error}</p>}
+        <p className="mb-2 text-[0.65rem] opacity-80">Les médias publiés sont les mêmes pour tous les visiteurs. Sans droit administrateur, vos changements restent sur votre appareil.</p>
+        {note.message && (
+          <p className={cn("mb-2 text-xs", note.localOnly ? "opacity-90" : "text-red-300")} role={note.localOnly ? "status" : "alert"}>
+            {note.message}
+          </p>
+        )}
         {state.items.length === 0 && <p className="text-xs opacity-80">Aucun média : la bannière affiche son image de fond.</p>}
         <ul className="space-y-1.5">
           {state.items.map((m, i) => (
@@ -108,7 +113,7 @@ export default function BannerMediaManager() {
               <button type="button" className="min-w-0 flex-1 truncate text-left text-xs" onClick={() => setBannerMediaIndex(i)} title="Afficher maintenant">{m.name}</button>
               <button type="button" className={chip} onClick={() => move(i, -1)} aria-label="Monter"><ArrowUp className="h-3 w-3" /></button>
               <button type="button" className={chip} onClick={() => move(i, 1)} aria-label="Descendre"><ArrowDown className="h-3 w-3" /></button>
-              <button type="button" className={chip} onClick={async () => setError(await removeBannerMedia(m.id))} aria-label="Retirer"><Trash2 className="h-3 w-3" /></button>
+              <button type="button" className={chip} onClick={async () => setNote(await removeBannerMedia(m.id))} aria-label="Retirer"><Trash2 className="h-3 w-3" /></button>
             </li>
           ))}
         </ul>

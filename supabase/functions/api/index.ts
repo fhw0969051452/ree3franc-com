@@ -656,6 +656,64 @@ async function writeDbNews(items: NewsItem[]) {
   }
 }
 
+/* ---------------------- banner media signed URLs ------------------------- */
+// Files of the floating banner live in the private "banner-media" bucket.
+// Visitors never read the bucket directly: this route hands out a short-lived
+// link, and only for a file the administrator has actually published.
+const BANNER_BUCKET = "banner-media";
+const BANNER_ROW = "banner_media";
+const BANNER_URL_TTL_S = 6 * 60 * 60;
+const bannerUrlCache = new Map<string, { at: number; url: string }>();
+
+async function publishedBannerPaths(): Promise<string[]> {
+  if (!DB_URL || !DB_KEY) return [];
+  try {
+    const res = await fetch(`${DB_URL}/rest/v1/site_appearance?id=eq.${BANNER_ROW}&select=value`, {
+      headers: { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}` },
+    });
+    if (!res.ok) return [];
+    const rows = await res.json();
+    const items = rows?.[0]?.value?.items;
+    if (!Array.isArray(items)) return [];
+    return items.map((i: any) => String(i?.path ?? "")).filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+async function handleBannerMediaUrl(req: Request): Promise<Response> {
+  const body = (await req.json().catch(() => null)) as { path?: unknown } | null;
+  const path = typeof body?.path === "string" ? body.path : "";
+  if (!path || path.includes("..") || path.includes("/")) return json({ error: "invalid-path" }, 400);
+  const published = await publishedBannerPaths();
+  if (!published.includes(path)) return json({ error: "not-published" }, 404);
+  const hit = bannerUrlCache.get(path);
+  if (hit && Date.now() - hit.at < (BANNER_URL_TTL_S - 600) * 1000) return json({ url: hit.url });
+  if (!DB_URL || !DB_KEY) return json({ error: "unavailable" }, 503);
+  const res = await fetch(
+    `${DB_URL}/storage/v1/object/sign/${BANNER_BUCKET}/${encodeURIComponent(path)}`,
+    {
+      method: "POST",
+      headers: {
+        apikey: DB_KEY,
+        Authorization: `Bearer ${DB_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ expiresIn: BANNER_URL_TTL_S }),
+    },
+  );
+  if (!res.ok) return json({ error: "signing-failed" }, 502);
+  const data = await res.json();
+  const signed = typeof data?.signedURL === "string" ? data.signedURL : "";
+  if (!signed) return json({ error: "signing-failed" }, 502);
+  // Le service de stockage renvoie un chemin relatif : on le rend complet.
+  const absolute = signed.startsWith("http")
+    ? signed
+    : `${DB_URL}/storage/v1${signed.startsWith("/") ? "" : "/"}${signed}`;
+  bannerUrlCache.set(path, { at: Date.now(), url: absolute });
+  return json({ url: absolute });
+}
+
 async function buildNews(): Promise<NewsItem[]> {
   const lists = await Promise.all(NEWS_SOURCES.map(fetchFeed));
   const items = lists.flat().sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
@@ -1559,6 +1617,12 @@ Deno.serve(async (req) => {
         return json({ error: "unauthorized" }, 401);
       }
       return await handleMultilingualTrailers(url);
+    }
+    if (route === "banner-media/url" && req.method === "POST") {
+      // Lecture publique : la clé du site suffit, mais seuls les fichiers
+      // publiés par un administrateur reçoivent un lien.
+      if (!requirePublicClientKey(req)) return json({ error: "unauthorized" }, 401);
+      return await handleBannerMediaUrl(req);
     }
     if (route === "prime/catalog") return await handlePrimeCatalog(url);
     if (route === "movies/catalog") return await handleMoviesCatalog(url);
