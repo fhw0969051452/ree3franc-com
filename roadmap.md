@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] Rendre le panneau des rubriques déplaçable et redimensionnable, avec molette bidirectionnelle, réduction/agrandissement et espacement adaptatif du carrousel.
+- [ ] Agrandir la scène personnage de Centralc20158, placer le personnage au sol et relier ses animations au lecteur musical.
+- [ ] Enrichir la scène Centralc20158 avec chorégraphies variées selon le style musical, public, néons, spots, décors et environnements 3D animés.
 - [x] Ajouter un blanc nacré lumineux aux boutons et un réglage près de Gauche, avec choix indépendants mémorisés pour le menu et le carrousel.
 - [x] Actus et menu smartphone : pastilles bombées RGB fixes, relief interactif et barre translucide selon les deux captures.
 - [x] Restaurer les deux jardins défilants derrière les images centrales, avec cadres doux et marges fines, comme sur la capture.
