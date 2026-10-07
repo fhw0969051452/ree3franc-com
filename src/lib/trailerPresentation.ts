@@ -31,16 +31,28 @@ export function titleImages(item: TrailerTitle, anime: boolean): Promise<string[
     const images: string[] = [];
     try {
       if (anime) {
-        const id = item.idMal || (await json(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(titleName(item))}&limit=1`)).data?.[0]?.mal_id;
-        if (id) {
-          const result = await json(`https://api.jikan.moe/v4/anime/${id}/pictures`);
-          images.push(...(result.data || []).map((p: any) => p.jpg?.large_image_url || p.jpg?.image_url).filter(Boolean));
+        const normalize = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+        try {
+          const results = await json(`https://kitsu.io/api/edge/anime?filter[text]=${encodeURIComponent(titleName(item))}&page[limit]=5`);
+          const match = results.data?.find((entry: any) => [entry.attributes?.canonicalTitle, ...Object.values(entry.attributes?.titles || {}), ...(entry.attributes?.abbreviatedTitles || [])].some(t => typeof t === 'string' && normalize(t) === normalize(titleName(item))));
+          if (match) {
+            const episodes = await json(`https://kitsu.io/api/edge/anime/${match.id}/episodes?page[limit]=20`);
+            const stills = (episodes.data || []).map((entry: any) => entry.attributes?.thumbnail?.original).filter(Boolean);
+            for (let i = 0; i < Math.min(8, stills.length); i++) images.push(stills[Math.floor(i * stills.length / Math.min(8, stills.length))]);
+          }
+        } catch { /* Try the secondary public archive. */ }
+        if (!images.length) {
+          const id = item.idMal || (await json(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(titleName(item))}&limit=1`)).data?.[0]?.mal_id;
+          if (id) {
+            const result = await json(`https://api.jikan.moe/v4/anime/${id}/pictures`);
+            images.push(...(result.data || []).map((p: any) => p.jpg?.large_image_url || p.jpg?.image_url).filter(Boolean));
+          }
         }
       } else {
         const match = await json(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(titleName(item))}`);
         // Exact matching avoids assigning another show's scenes to a movie.
         const normalized = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-        if (normalized(match.name || '') === normalized(titleName(item))) {
+        if (normalized(match.name || '') === normalized(titleName(item)) && !String(item.format || '').toLowerCase().includes('movie') && !String(item.format || '').toLowerCase().includes('film')) {
           const episodes = await json(`https://api.tvmaze.com/shows/${match.id}/episodes`);
           const stills = episodes.map((e: any) => e.image?.original || e.image?.medium).filter(Boolean);
           if (stills.length) for (let i = 0; i < Math.min(8, stills.length); i++) images.push(stills[Math.floor(i * stills.length / Math.min(8, stills.length))]);
