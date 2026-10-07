@@ -137,3 +137,5 @@
 - [x] Panneaux Fond/Défilement et Catégories : verre translucide neutre lumineux, sans filtre, plus petits
 - [x] Orientation de la barre menu (haut / bas / gauche) sur smartphone
 - [x] Panneaux en menu 3D type carrousel (comme Monde), glissement libre dans les deux sens, forte interactivité 3D
+- [x] Rehausser le panneau « Disposition du menu » (hauteur réelle + marge au-dessus de la barre).
+- [x] Magasin : passer Photo/Cinéma et les ambiances en icônes seules, rangées sous les boutons Navigation libre / Quai Littoral ; changer l icône 3D du thème (baguette).
