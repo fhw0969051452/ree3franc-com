@@ -7,3 +7,4 @@
 - Scope custom background images and slideshow selections by locale so changing one language never changes another language's visual rotation.
 - Render image and video media through the shared 3D carousel so rotating reels behave consistently across catalog pages.
 - Keep the unified Hub on a continuous render loop while visible, with bounded automatic recovery from stalls, because camera controls and animated announcements must remain responsive.
+- Keep upcoming-card text preferences browser-local and apply semantic CSS palette tokens through a scoped wrapper so visitor choices require no service and do not recolor other pages.
