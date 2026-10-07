@@ -7,13 +7,13 @@ export type BorderImage = { id: string; url: string; label: string };
 export const BORDER_EVENT = 'central:border-background-change';
 const defaults: BorderImage[] = [border1, border2, border3, border4].map((asset, i) => ({ id: `border-${i + 1}`, url: asset.url, label: `Jardin ${i + 1}` }));
 const key = (locale: string) => `central:border-backgrounds:v1:${locale}`;
-type Settings = { images: BorderImage[]; removed: string[]; playing: boolean };
+type Settings = { images: BorderImage[]; removed: string[]; playing: boolean; mode: 'edges' | 'front' | 'minimized' | 'hidden'; pinned: boolean };
 export function getBorderSettings(locale: string): Settings {
   try {
     const stored = localStorage.getItem(key(locale));
-    if (stored) return { images: [], removed: [], playing: true, ...JSON.parse(stored) };
+    if (stored) return { images: [], removed: [], playing: true, mode: 'edges', pinned: false, ...JSON.parse(stored) };
   } catch { /* use defaults */ }
-  return { images: [], removed: [], playing: true };
+  return { images: [], removed: [], playing: true, mode: 'edges', pinned: false };
 }
 export const getBorderImages = (locale: string) => [...defaults, ...getBorderSettings(locale).images];
 export function saveBorderSettings(locale: string, changes: Partial<Settings>): boolean {

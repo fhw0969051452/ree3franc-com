@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { PanelLeftOpen, Maximize2, Minimize2, EyeOff, Pin, Pause, Play } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { useLocale } from '@/contexts/LocaleContext';
-import { BORDER_EVENT, getBorderImages, getBorderSettings } from '@/lib/borderBackgrounds';
+import { BORDER_EVENT, getBorderImages, getBorderSettings, saveBorderSettings } from '@/lib/borderBackgrounds';
 import './BorderBackground.css';
 
 export function BorderBackground() {
@@ -16,13 +19,30 @@ export function BorderBackground() {
   }, []);
   useEffect(() => { setIndex(0); }, [locale]);
   useEffect(() => {
-    if (!settings.playing || images.length < 2) return;
+    if (!settings.playing || settings.pinned || settings.mode === 'hidden' || images.length < 2) return;
     const timer = window.setInterval(() => setIndex(value => (value + 1) % images.length), 20000);
     return () => window.clearInterval(timer);
-  }, [locale, settings.playing, images.length, revision]);
+  }, [locale, settings.playing, settings.pinned, settings.mode, images.length, revision]);
   const image = images[index % images.length];
   if (!image) return null;
-  return <div className="border-background-layer" data-testid="border-background-layer" aria-hidden="true">
-    <img key={image.id} src={image.url} alt="" className="border-background-image" data-direction={index % 2 ? 'down' : 'up'} data-playing={settings.playing} data-testid="border-background-image" />
-  </div>;
+  const french = locale === 'fr';
+  const moving = settings.playing && !settings.pinned;
+  return createPortal(<>
+    <div className="border-background-layer" data-mode={settings.mode} data-testid="border-background-layer" aria-hidden="true">
+      {settings.mode !== 'hidden' && ['left', 'right'].map((side, sideIndex) => <div key={side} className="border-background-panel" data-side={side} data-playing={moving}>
+        {[0, 1].map(slot => {
+          const current = images[(index + sideIndex * 2 + slot) % images.length];
+          return <img key={slot} src={current.url} alt="" className="border-background-image" data-playing={moving} data-testid="border-background-image" />;
+        })}
+      </div>)}
+    </div>
+    <div className="border-background-toolbar" role="toolbar" aria-label={french ? 'Panneaux de bordure' : 'Border panels'} data-testid="border-background-toolbar">
+      <Button variant="ghost" size="icon" title={french ? 'Ouvrir aux bords' : 'Open at edges'} aria-label={french ? 'Ouvrir aux bords' : 'Open at edges'} aria-pressed={settings.mode === 'edges'} onClick={() => saveBorderSettings(locale, { mode: 'edges' })}><PanelLeftOpen className="h-4 w-4" /></Button>
+      <Button variant="ghost" size="icon" title={french ? 'Afficher devant' : 'Show in front'} aria-label={french ? 'Afficher devant' : 'Show in front'} aria-pressed={settings.mode === 'front'} onClick={() => saveBorderSettings(locale, { mode: 'front' })}><Maximize2 className="h-4 w-4" /></Button>
+      <Button variant="ghost" size="icon" title={french ? 'Réduire' : 'Minimize'} aria-label={french ? 'Réduire' : 'Minimize'} aria-pressed={settings.mode === 'minimized'} onClick={() => saveBorderSettings(locale, { mode: 'minimized' })}><Minimize2 className="h-4 w-4" /></Button>
+      <Button variant="ghost" size="icon" title={french ? 'Masquer' : 'Hide'} aria-label={french ? 'Masquer' : 'Hide'} onClick={() => saveBorderSettings(locale, { mode: 'hidden' })}><EyeOff className="h-4 w-4" /></Button>
+      <Button variant="ghost" size="icon" title={french ? 'Garder cette vue' : 'Keep this view'} aria-label={french ? 'Garder cette vue' : 'Keep this view'} aria-pressed={settings.pinned} onClick={() => saveBorderSettings(locale, { pinned: !settings.pinned })}><Pin className="h-4 w-4" /></Button>
+      <Button variant="ghost" size="icon" title={settings.playing ? 'Pause' : (french ? 'Lecture' : 'Play')} aria-label={settings.playing ? 'Pause' : (french ? 'Lecture' : 'Play')} aria-pressed={!settings.playing} onClick={() => saveBorderSettings(locale, { playing: !settings.playing })}>{settings.playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}</Button>
+    </div>
+  </>, document.body);
 }
