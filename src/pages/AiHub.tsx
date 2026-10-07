@@ -13,6 +13,8 @@ import { PageShell } from "@/components/PageShell";
 import GlassMusicPlayer from "@/components/GlassMusicPlayer";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
 import { readStudioPalette, type StudioPalette, type StudioWorld } from "@/components/bots/studioPalette";
+import { useLocale } from "@/contexts/LocaleContext";
+import { studioSceneText } from "@/lib/studioSceneI18n";
 
 const PERSONAS: Array<{
   id: StudioPersona;
@@ -27,6 +29,8 @@ const PERSONAS: Array<{
 ];
 
 export const AiHub = () => {
+  const { locale } = useLocale();
+  const sceneText = (key: Parameters<typeof studioSceneText>[1]) => studioSceneText(locale, key);
   const [activeTab, setActiveTab] = useState<StudioPersona>("scout");
   const [audioLinked, setAudioLinked] = useState(true);
   const [world, setWorld] = useState<StudioWorld>("atrium");
@@ -70,11 +74,11 @@ export const AiHub = () => {
 
         <div className="ai-studio-stage">
           <div className="ai-studio-canvas" data-testid="studio-3d-canvas">
-            <div className="ai-studio-world-controls" role="group" aria-label="Décors">
-              {([{ id: "atrium", icon: Building2 }, { id: "terrace", icon: Waves }, { id: "garden", icon: TreePine }] as const).map(place => <Button key={place.id} variant="ghost" size="icon" className={`ai-studio-portal ${world === place.id ? "is-active" : ""}`} title={place.id === "atrium" ? "Atrium" : place.id === "terrace" ? "Terrasse" : "Jardin"} aria-label={place.id === "atrium" ? "Atrium" : place.id === "terrace" ? "Terrasse" : "Jardin"} aria-pressed={world === place.id} data-testid={`studio-world-${place.id}`} onClick={() => { setWorld(place.id); setAutoWorld(false); }}><place.icon className="h-5 w-5" /></Button>)}
-              <Button variant="ghost" size="icon" className={`ai-studio-portal ${autoWorld ? "is-active" : ""}`} title="Rotation des décors" aria-label="Rotation des décors" aria-pressed={autoWorld} onClick={() => setAutoWorld(value => !value)} data-testid="studio-world-auto"><RotateCw className="h-5 w-5" /></Button>
+            <div className="ai-studio-world-controls" role="group" aria-label={sceneText("decors")}>
+              {([{ id: "atrium", icon: Building2 }, { id: "terrace", icon: Waves }, { id: "garden", icon: TreePine }] as const).map(place => <Button key={place.id} variant="ghost" size="icon" className={`ai-studio-portal ${world === place.id ? "is-active" : ""}`} title={sceneText(place.id)} aria-label={sceneText(place.id)} aria-pressed={world === place.id} data-testid={`studio-world-${place.id}`} onClick={() => { setWorld(place.id); setAutoWorld(false); }}><place.icon className="h-5 w-5" /></Button>)}
+              <Button variant="ghost" size="icon" className={`ai-studio-portal ${autoWorld ? "is-active" : ""}`} title={sceneText("rotate")} aria-label={sceneText("rotate")} aria-pressed={autoWorld} onClick={() => setAutoWorld(value => !value)} data-testid="studio-world-auto"><RotateCw className="h-5 w-5" /></Button>
             </div>
-            <Button type="button" variant="ghost" size="icon" className="ai-studio-audio-link" aria-label={audioLinked ? "Désactiver la scène musicale" : "Relier le lecteur à la scène"} title={audioLinked ? "Scène reliée au lecteur" : "Relier le lecteur à la scène"} aria-pressed={audioLinked} onClick={() => setAudioLinked((value) => !value)} data-testid="studio-audio-link">
+            <Button type="button" variant="ghost" size="icon" className="ai-studio-audio-link" aria-label={sceneText(audioLinked ? "unlink" : "link")} title={sceneText(audioLinked ? "unlink" : "link")} aria-pressed={audioLinked} onClick={() => setAudioLinked((value) => !value)} data-testid="studio-audio-link">
               {audioLinked ? <AudioLines className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
             </Button>
             {palette && <Canvas
