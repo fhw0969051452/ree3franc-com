@@ -6832,9 +6832,9 @@ html[data-nav-carousel] .quicknav-floating a:hover {
 [data-testid="global-image-background"].square-edge-right {
   object-position: right center !important;
   /* Image carrée : agrandie et décalée du bord droit, centrée verticalement. */
-  inset: auto 4vw 50% auto !important;
-  width: 44vh !important;
-  height: 44vh !important;
+  inset: auto 3vw 50% auto !important;
+  width: 66vh !important;
+  height: 66vh !important;
   left: auto !important;
   bottom: 50% !important;
   transform: translateY(50%);
