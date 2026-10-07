@@ -6,7 +6,7 @@ import { useLocale } from '@/contexts/LocaleContext';
 import PosterCoverflow from '@/components/PosterCoverflow';
 import { translateFree } from '@/lib/freeTranslate';
 import YouTubeEmbed from '@/components/YouTubeEmbed';
-import { cleanSynopsis, DUB_TERMS, PRESENTATION_LABELS, preloadImages, titleImages, titleName, titleTrailerId, type TrailerTitle } from '@/lib/trailerPresentation';
+import { cleanSynopsis, importedVersion, PRESENTATION_LABELS, preloadImages, titleImages, titleName, titleTrailerId, type TrailerTitle } from '@/lib/trailerPresentation';
 import './TrailerPresentation.css';
 
 const PLAYER_LABELS: Record<string, [string, string, string]> = {
@@ -28,8 +28,8 @@ function PresentationPlayer({ item, locale }: { item: TrailerTitle; locale: stri
  const [failed, setFailed] = useState(false);
  const [size, setSize] = useState<{ w: number | null; h: number }>(() => { try { return JSON.parse(localStorage.getItem('central20158.presentation.player') || '') ; } catch { return { w: null, h: 320 }; } });
  const box = useRef<HTMLDivElement>(null);
- useEffect(() => { setFailed(false); setDub(false); }, [item.id]);
  const lang = locale.split('-')[0];
+ useEffect(() => { setFailed(false); setDub(Boolean(importedVersion(item, lang)) && lang !== 'en'); }, [item.id, lang]);
  const start = (edge: 'e'|'s'|'se') => (e: RPointerEvent<HTMLDivElement>) => {
   e.preventDefault(); e.stopPropagation(); 
   const r = box.current!.getBoundingClientRect(); const x0 = e.clientX, y0 = e.clientY; let next = { w: r.width as number | null, h: r.height };
@@ -37,15 +37,18 @@ function PresentationPlayer({ item, locale }: { item: TrailerTitle; locale: stri
   const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); try { localStorage.setItem('central20158.presentation.player', JSON.stringify(next)); } catch { /* optional */ } };
   window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
  };
- const active = Boolean(dub || (trailerId && !failed));
+ const dubId = importedVersion(item, lang);
+ const videoId = dub ? dubId : trailerId;
+ const active = Boolean(videoId && !failed);
+ if (!trailerId && !dubId) return null;
  return <div className="space-y-2" data-testid="presentation-player">
   <div className="raised-pill-rail flex gap-2 p-1" role="group">
-   <Button variant="glass" size="sm" className="capture-pill flex-1" aria-pressed={!dub} disabled={!trailerId} onClick={() => setDub(false)} data-testid="presentation-player-vo">{pl[0]}</Button>
-   <Button variant="glass" size="sm" className="capture-pill flex-1" aria-pressed={dub} onClick={() => setDub(true)} data-testid="presentation-player-dub">{pl[1]}</Button>
+   <Button variant="glass" size="sm" className="capture-pill flex-1" aria-pressed={!dub} disabled={!trailerId} onClick={() => { setFailed(false); setDub(false); }} data-testid="presentation-player-vo">{pl[0]}</Button>
+   <Button variant="glass" size="sm" className="capture-pill flex-1" aria-pressed={dub} disabled={!dubId} onClick={() => { setFailed(false); setDub(true); }} data-testid="presentation-player-dub">{pl[1]}</Button>
   </div>
   <div ref={box} className="trailer-inline-player" style={{ width: size.w ?? undefined, height: size.h }}>
-   {active ? <YouTubeEmbed key={`${item.id}-${dub}-${lang}`} videoId={dub ? undefined : trailerId} searchQuery={dub ? `${titleName(item)} ${DUB_TERMS[lang] || DUB_TERMS.fr}` : undefined} captionLang={dub ? undefined : lang} autoplay={false} muted={false} hideControls={false} onUnavailable={() => !dub && setFailed(true)} onExhausted={() => setFailed(true)} title={titleName(item)} />
-    : <div className="flex h-full items-center justify-center text-sm opacity-70" data-testid="presentation-player-inactive"><Play className="mr-2 h-5 w-5" />{pl[2]}</div>}
+   {active ? <YouTubeEmbed key={`${item.id}-${dub}-${lang}`} videoId={videoId} captionLang={dub ? undefined : lang} autoplay={false} muted={false} hideControls={false} onUnavailable={() => setFailed(true)} title={titleName(item)} />
+    : <div className="flex h-full items-center justify-center text-sm opacity-70" data-testid="presentation-player-inactive"><Play className="h-6 w-6" /></div>}
    <div className="trailer-resize trailer-resize-e" onPointerDown={start('e')} aria-hidden />
    <div className="trailer-resize trailer-resize-s" onPointerDown={start('s')} aria-hidden />
    <div className="trailer-resize trailer-resize-se" onPointerDown={start('se')} aria-hidden />
