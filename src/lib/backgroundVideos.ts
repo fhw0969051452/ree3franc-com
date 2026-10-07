@@ -6,12 +6,7 @@ import video2 from "@/assets/9cb5061620_1.mp4.asset.json";
 import video3 from "@/assets/9cb5063160_1.mp4.asset.json";
 import video4 from "@/assets/9cb5061260_1.mp4.asset.json";
 import video5 from "@/assets/9cb5206160_1.mp4.asset.json";
-import bg08 from "@/assets/background-anime-08.webp.asset.json";
-import bg09 from "@/assets/background-anime-09.webp.asset.json";
-import bg10 from "@/assets/background-anime-10.webp.asset.json";
 import bg11 from "@/assets/background-anime-11.webp.asset.json";
-import bg12 from "@/assets/background-anime-12.webp.asset.json";
-import bg13 from "@/assets/background-anime-13.webp.asset.json";
 import bg14 from "@/assets/background-anime-14.webp.asset.json";
 import bg15 from "@/assets/background-anime-15.webp.asset.json";
 import bg16 from "@/assets/background-anime-16.webp.asset.json";
@@ -23,7 +18,6 @@ import bg21 from "@/assets/background-anime-21.webp.asset.json";
 import bg22 from "@/assets/background-anime-22.webp.asset.json";
 import bg23 from "@/assets/background-anime-23.webp.asset.json";
 import bg24 from "@/assets/background-anime-24.png.asset.json";
-import bg25 from "@/assets/background-anime-25.webp.asset.json";
 import bg26 from "@/assets/background-anime-26.webp.asset.json";
 import bg27 from "@/assets/background-anime-27.webp.asset.json";
 import gardenStairs from "@/assets/garden-stairs-current.png.asset.json";
@@ -39,12 +33,7 @@ export type BackgroundVideoOption = {
 };
 
 export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
-  { id: "bg-pix-08", label: "Fond anime 1", url: bg08.url, mediaType: "image" },
-  { id: "bg-pix-09", label: "Fond anime 2", url: bg09.url, mediaType: "image" },
-  { id: "bg-pix-10", label: "Fond anime 3", url: bg10.url, mediaType: "image" },
   { id: "bg-pix-11", label: "Fond anime 4", url: bg11.url, mediaType: "image" },
-  { id: "bg-pix-12", label: "Fond anime 5", url: bg12.url, mediaType: "image" },
-  { id: "bg-pix-13", label: "Fond anime 6", url: bg13.url, mediaType: "image" },
   { id: "bg-pix-14", label: "Fond anime 7", url: bg14.url, mediaType: "image" },
   { id: "bg-pix-15", label: "Fond anime 8", url: bg15.url, mediaType: "image" },
   { id: "bg-pix-16", label: "Fond anime 9", url: bg16.url, mediaType: "image" },
@@ -56,7 +45,6 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
   { id: "bg-pix-22", label: "Fond anime 15", url: bg22.url, mediaType: "image" },
   { id: "bg-pix-23", label: "Fond anime 16", url: bg23.url, mediaType: "image" },
   { id: "bg-pix-24", label: "Fond anime 17", url: bg24.url, mediaType: "image" },
-  { id: "bg-pix-25", label: "Fond anime 18", url: bg25.url, mediaType: "image" },
   { id: "bg-pix-26", label: "Fond anime 19", url: bg26.url, mediaType: "image" },
   { id: "bg-pix-27", label: "Fond anime 20", url: bg27.url, mediaType: "image" },
   { id: "bg-garden-01", label: "Jardin 1", url: gardenStairs.url, mediaType: "image" },
@@ -184,7 +172,7 @@ export const getAllBackgrounds = (locale?: string): BackgroundVideoOption[] => [
 export const getSlideshowIds = (locale?: string): string[] => {
   const normalized = normalizeBackgroundLocale(locale);
   const all = getAllBackgrounds(normalized);
-  const restartKey = localizedStorageKey('central:foreground-slides-with-gardens-v1', normalized);
+  const restartKey = localizedStorageKey('central:foreground-slides-after-removal-v2', normalized);
   if (readJson<boolean>(restartKey, false) !== true) {
     try {
       const ids = [...DEFAULT_BACKGROUND_VIDEO_SEQUENCE, ...getCustomBackgrounds(normalized).map(item => item.id)];

@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Retirer du défilement de devant les images numérotées 01, 02, 03, 05, 06 et 18, puis réinitialiser la sélection sans doublon.
 - [x] Déplacer les deux jardins du fond dans la liste numérotée des images de devant, supprimer les doublons et garantir un cycle complet sans répétition.
 - [x] Remplacer les trois jardins par les deux images fournies, ajuster le fond sans recadrage et ajouter des cadres intérieurs doux et translucides aux deux plans ; vérifier la rotation.
  - [x] Remplacer les panneaux latéraux par un ruban pleine page de gauche à droite, sans débordement et avec un cadre fin ; vérifier lecture, pause et masquage.
