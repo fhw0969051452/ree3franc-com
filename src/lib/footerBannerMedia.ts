@@ -9,15 +9,16 @@ import { API_BASE, API_HEADERS } from "@/lib/apiBase";
 import bannerGroup from "@/assets/7856586868.webp.asset.json";
 import bannerTerrace from "@/assets/455555223.webp.asset.json";
 import bannerClip from "@/assets/banner-5865856868638.webm.asset.json";
+import bannerStation from "@/assets/pixverse_i2i_ori_896829f9-68e4-46d2-b580-0ac8966daf5e.png.asset.json";
 
 export type BannerMediaKind = "video" | "image";
 export type BannerMedia = { id: string; kind: BannerMediaKind; name: string; url?: string; path?: string };
 export type BannerMediaState = { items: BannerMedia[]; index: number; auto: boolean };
 
 export const BANNER_MEDIA_EVENT = "central20158:banner-media";
-const CACHE_KEY = "central20158.banner-media.shared.v6";
+const CACHE_KEY = "central20158.banner-media.shared.v7";
 /** Médias retirés de la bannière : ils disparaissent aussi des appareils qui les avaient en mémoire. */
-const RETIRED_BANNER_IDS = ["banner-ca272126", "banner-896829f9", "banner-c5e05e70"];
+const RETIRED_BANNER_IDS = ["banner-ca272126", "banner-c5e05e70"];
 const INDEX_KEY = "central20158.banner-media.index.v2";
 const BUCKET = "banner-media";
 const ROW = "banner_media";
@@ -34,19 +35,29 @@ const ADDED_BANNER_MEDIA: BannerMedia[] = [
   { id: "banner-5865856868638", kind: "video", name: "5865856868638.mp4", url: bannerClip.url },
   { id: "banner-7856586868", kind: "image", name: "7856586868.webp", url: bannerGroup.url },
   { id: "banner-455555223", kind: "image", name: "455555223.webp", url: bannerTerrace.url },
+  { id: "banner-896829f9", kind: "image", name: "pixverse_i2i_ori_896829f9-68e4-46d2-b580-0ac8966daf5e.png", url: bannerStation.url },
 ];
 const fallback: Shared = { items: [DEFAULT_BANNER_MEDIA, ...ADDED_BANNER_MEDIA], auto: true };
+
+const reconcileBuiltIns = (state: Shared): Shared => {
+  const withoutRetired = state.items.filter((item) => !RETIRED_BANNER_IDS.includes(item.id));
+  const stationIndex = withoutRetired.findIndex((item) => item.id === "banner-896829f9");
+  if (stationIndex >= 0) withoutRetired.splice(stationIndex, 1);
+  const fourthMediaIndex = Math.min(3, withoutRetired.length - 1);
+  withoutRetired.splice(fourthMediaIndex + 1, 0, ADDED_BANNER_MEDIA[3]);
+  return { ...state, items: withoutRetired };
+};
 
 let shared: Shared = (() => {
   try {
     const raw = localStorage.getItem(CACHE_KEY);
-    if (raw) return JSON.parse(raw) as Shared;
-    const previous = localStorage.getItem("central20158.banner-media.shared.v5") || localStorage.getItem("central20158.banner-media.shared.v4");
+    if (raw) return reconcileBuiltIns(JSON.parse(raw) as Shared);
+    const previous = localStorage.getItem("central20158.banner-media.shared.v6") || localStorage.getItem("central20158.banner-media.shared.v5") || localStorage.getItem("central20158.banner-media.shared.v4");
     if (previous) {
       const saved = JSON.parse(previous) as Shared;
       if (Array.isArray(saved.items)) {
         const kept = saved.items.filter((item) => !RETIRED_BANNER_IDS.includes(item.id));
-        const migrated = { ...saved, items: [...kept, ...ADDED_BANNER_MEDIA.filter((item) => !kept.some((existing) => existing.id === item.id || existing.url === item.url))] };
+        const migrated = reconcileBuiltIns({ ...saved, items: [...kept, ...ADDED_BANNER_MEDIA.slice(0, 3).filter((item) => !kept.some((existing) => existing.id === item.id || existing.url === item.url))] });
         localStorage.setItem(CACHE_KEY, JSON.stringify(migrated));
         return migrated;
       }
@@ -72,7 +83,7 @@ export const loadBannerMedia = async () => {
   if (loaded) return;
   loaded = true;
   const { data } = await supabase.from("site_appearance").select("value").eq("id", ROW).maybeSingle();
-  if (data?.value && Array.isArray((data.value as Shared).items)) applyShared(data.value as Shared);
+  if (data?.value && Array.isArray((data.value as Shared).items)) applyShared(reconcileBuiltIns(data.value as Shared));
 };
 
 /** Résultat d'une modification : soit elle est partagée, soit elle reste locale. */
