@@ -187,7 +187,7 @@ export const Footer = () => {
       video.removeEventListener("pause", keepPlaying);
       document.removeEventListener("visibilitychange", keepPlaying);
     };
-  }, []);
+  }, [mediaUrl, currentMedia?.kind]);
 
   useEffect(() => {
     const keepPanelVisible = () => {
