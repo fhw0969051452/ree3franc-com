@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Arrondir et agrandir le menu des rubriques, simplifier les gestes tactiles, déplacer ses commandes sous le bord droit et vérifier la localisation.
+- [x] Arrondir et agrandir le menu des rubriques, simplifier les gestes tactiles, déplacer ses commandes sous le bord droit et vérifier la localisation.
 - [x] Ajouter les modes Sélection et Synopsis illustré sur Nouveautés, Cinéma et Sélection, avec une icône et jusqu’à huit images réelles par titre ; vérifier les trois pages.
 - [x] Corriger le clignotement / artefact visuel du lecteur sur Studio.
 - [x] Distinguer les 50 modes par des compositions et accessoires 3D propres, vérifier chaque catégorie et version, et proposer une playlist adaptée à chaque ambiance sans lecture forcée.
