@@ -29,7 +29,7 @@ export function BorderBackground() {
   const moving = settings.playing && !settings.pinned;
   const layer = (
     <div className="border-background-layer" data-mode={settings.mode} data-testid="border-background-layer" aria-hidden="true">
-      {settings.mode !== 'hidden' && <div className="border-background-frame">
+      {settings.mode !== 'hidden' && <div className="border-background-frame soft-interior-frame">
         <div className="border-background-ribbon" data-playing={moving}>
           <div className="border-background-tile">
             <img src={image.url} alt="" className="border-background-image" data-testid="border-background-image" />
