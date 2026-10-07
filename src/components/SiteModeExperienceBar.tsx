@@ -1,11 +1,12 @@
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { ErrorBoundary } from "react-error-boundary";
 import { Link } from "react-router-dom";
 import { Pause, Play, RotateCcw, SlidersHorizontal, Sparkles } from "lucide-react";
 import { getSiteModeProfile } from "@/components/SiteModePicker";
-import { PresetSculpture, type ActiveMode } from "@/components/SiteModeAtmosphere";
+import { type ActiveMode } from "@/components/SiteModeAtmosphere";
+import { SiteModeScene } from "@/components/bots/SiteModeScene";
 import { cn } from "@/lib/utils";
 
 const readMode = (): ActiveMode | null => {
@@ -43,34 +44,6 @@ export const SiteModeExperienceBar = () => {
 
   return (
     <section className="site-mode-experience" aria-label={`Pré-site ${profile.title}, version ${profile.version}`} data-testid="site-mode-experience">
-      <div className="site-mode-object" role="img" aria-label={`Objet 3D interactif du pré-site ${profile.title}`}>
-        <ErrorBoundary fallback={<div className="site-mode-object-fallback"><Icon className="h-8 w-8" /></div>}>
-          <Canvas
-            key={`${mode.id}-${resetKey}`}
-            camera={{ position: [0, 0, 4.2], fov: 42 }}
-            dpr={[0.55, 0.9]}
-            frameloop={isAnimating ? "always" : "demand"}
-            gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}
-          >
-            <ambientLight intensity={0.8} />
-            <pointLight position={[2, 3, 4]} color={mode.accent} intensity={7} distance={8} />
-            <pointLight position={[-3, -2, 1]} color={mode.secondary} intensity={5} distance={7} />
-            <Suspense fallback={null}>
-              <PresetSculpture mode={mode} animate={isAnimating} intensity={intensity} />
-            </Suspense>
-            <OrbitControls
-              enablePan={false}
-              enableZoom={false}
-              autoRotate={isAnimating}
-              autoRotateSpeed={0.7 + intensity / 100}
-              minPolarAngle={Math.PI / 3}
-              maxPolarAngle={(Math.PI * 2) / 3}
-            />
-          </Canvas>
-        </ErrorBoundary>
-        <span className="site-mode-object-hint">glisser pour tourner</span>
-      </div>
-
       <div className="site-mode-identity">
         <p className="site-mode-eyebrow"><Icon className="h-3.5 w-3.5" /> Pré-site actif</p>
         <h2>{profile.category.label}</h2>
@@ -104,6 +77,14 @@ export const SiteModeExperienceBar = () => {
           <span><SlidersHorizontal className="h-3.5 w-3.5" /> Intensité <output>{intensity}%</output></span>
           <input type="range" min="15" max="100" value={intensity} onChange={(event) => setIntensity(Number(event.currentTarget.value))} aria-label="Intensité des effets et de la scène 3D" />
         </label>
+      </div>
+      <div className="site-mode-stage" data-testid="site-mode-3d-stage" data-category={profile.category.id} data-version={profile.version}>
+        <ErrorBoundary fallback={<div className="site-mode-object-fallback"><Icon className="h-8 w-8" /></div>}>
+          <Canvas key={`${mode.id}-${resetKey}`} camera={{ position: [0, 4.2, 15], fov: 48 }} dpr={[.7, 1.25]} frameloop={isAnimating ? "always" : "demand"} gl={{ antialias: true, powerPreference: "low-power" }}>
+            <SiteModeScene category={profile.category.id} version={profile.version} accent={mode.accent} secondary={mode.secondary} animate={isAnimating} />
+            <OrbitControls target={[0, 1.4, -1]} minDistance={6} maxDistance={25} maxPolarAngle={Math.PI / 2.05} enablePan />
+          </Canvas>
+        </ErrorBoundary>
       </div>
     </section>
   );

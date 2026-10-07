@@ -20,3 +20,5 @@
 - Generate the static, JavaScript-free directory pages (public/repertoire*.html) and their image sitemap at build time from catalogue sources, so crawlers index every title, poster and trailer without rendering the app.
 - Bridge player energy and genre to the Studio through a mutable audio snapshot read inside the 3D frame loop, preventing audio visualization from triggering React renders.
 - Build Studio people from a shared hierarchical articulated rig rendered with per-part instancing, and keep environment changes independent of the rig, so complete bodies animate consistently without remounting on scenery changes.
+
+- Render the shared Studio rig and environment in every active site-mode category, selecting category props and versioned scenery; source animal GLBs as hosted CC0 assets to avoid geometry placeholders and external runtime dependencies.
