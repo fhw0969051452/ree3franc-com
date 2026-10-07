@@ -2,7 +2,8 @@ import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDownToLine, Bot, Compass, Film, Home, Mail, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
-import { BANNER_MEDIA_EVENT, getBannerMediaState, resolveBannerMediaUrl, stepBannerMedia } from "@/lib/footerBannerMedia";
+import { BANNER_MEDIA_EVENT, getBannerMediaState, loadBannerMedia, resolveBannerMediaUrl, stepBannerMedia } from "@/lib/footerBannerMedia";
+import { loadSiteTheme } from "@/lib/siteAppearance";
 import { useLocale } from "@/contexts/LocaleContext";
 import type { UiKey } from "@/lib/uiI18n";
 import {
@@ -125,6 +126,8 @@ export const Footer = () => {
   useEffect(() => {
     const sync = () => setMediaState(getBannerMediaState());
     window.addEventListener(BANNER_MEDIA_EVENT, sync);
+    void loadBannerMedia();
+    void loadSiteTheme();
     return () => window.removeEventListener(BANNER_MEDIA_EVENT, sync);
   }, []);
   useEffect(() => {
@@ -469,7 +472,7 @@ export const Footer = () => {
           <button
             type="button"
             onClick={dismissVideo}
-            className="absolute -right-11 top-0 z-[6] flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-white/25 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-white/40"
+            className="absolute -right-11 bottom-0 z-[6] flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-white/25 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-white/40"
             aria-label={t("closeBanner")}
             title={t("closeBanner")}
             data-testid="footer-video-dismiss"
