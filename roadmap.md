@@ -115,3 +115,5 @@
 - [x] Bannière flottante : icône d'agrandissement retirée, taille et options reprises dans le panneau des fonds
 - [x] Bannière flottante : mode « retirer en tirant » vers le bas, avec repère visuel et préférence locale
 - [x] Bannière flottante : réglable par tous ses bords, le menu des rubriques n'apparaît qu'une fois assez étirée
+- [x] Bouton fermer de la bannière à l'extérieur, blanc translucide
+- [x] Menu images : ajouter/retirer/réordonner/faire défiler manuellement vidéos et images de la bannière

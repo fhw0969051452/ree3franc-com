@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus, Trash2, GripVertical, ArrowLeft, ArrowRight, ArrowDownToLine } from "lucide-react";
 import { cn } from "@/lib/utils";
+import BannerMediaManager from "@/components/BannerMediaManager";
 import { BorderModeButtons } from "@/components/BorderBackground";
 import { useLocale } from "@/contexts/LocaleContext";
 import { UI_LANGUAGES } from "@/lib/uiI18n";
@@ -278,6 +279,8 @@ export const BackgroundVideoPicker = () => {
                   Retirer en tirant
                 </button>
               </div>
+
+              <BannerMediaManager />
 
               <div className="mb-4 rounded-2xl border border-white/15 p-3" data-testid="background-slideshow-manager">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">

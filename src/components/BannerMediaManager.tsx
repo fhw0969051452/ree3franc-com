@@ -1,0 +1,81 @@
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Film, ImageIcon, Pause, Play, Plus, RotateCcw, Trash2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+import {
+  BANNER_MEDIA_EVENT,
+  DEFAULT_BANNER_MEDIA,
+  addBannerFile,
+  getBannerMediaState,
+  removeBannerMedia,
+  setBannerMediaState,
+  stepBannerMedia,
+} from "@/lib/footerBannerMedia";
+
+const chip = "nav-theme-chip inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.65rem] uppercase tracking-[0.12em]";
+
+export default function BannerMediaManager() {
+  const [state, setState] = useState(getBannerMediaState);
+  const [busy, setBusy] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const sync = () => setState(getBannerMediaState());
+    window.addEventListener(BANNER_MEDIA_EVENT, sync);
+    return () => window.removeEventListener(BANNER_MEDIA_EVENT, sync);
+  }, []);
+
+  const onFiles = async (e: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []).filter((f) => /^(image|video)\//.test(f.type));
+    e.target.value = "";
+    setBusy(true);
+    for (const f of files) await addBannerFile(f).catch(() => undefined);
+    setBusy(false);
+  };
+
+  const move = (i: number, d: number) => {
+    const items = [...state.items];
+    const j = i + d;
+    if (j < 0 || j >= items.length) return;
+    [items[i], items[j]] = [items[j], items[i]];
+    const index = state.index === i ? j : state.index === j ? i : state.index;
+    setBannerMediaState({ ...state, items, index });
+  };
+
+  const hasDefault = state.items.some((m) => m.id === DEFAULT_BANNER_MEDIA.id);
+
+  return (
+    <div className="mb-4 rounded-2xl border border-white/15 p-3" data-testid="banner-media-manager">
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <p className="mr-auto text-xs uppercase tracking-[0.16em]">Vidéos et images de la bannière ({state.items.length})</p>
+        <button type="button" className={chip} onClick={() => stepBannerMedia(-1)} aria-label="Précédent"><ChevronLeft className="h-3.5 w-3.5" /></button>
+        <button type="button" className={chip} onClick={() => stepBannerMedia(1)} aria-label="Suivant"><ChevronRight className="h-3.5 w-3.5" /></button>
+        <button type="button" className={cn(chip, state.auto && "ring-1 ring-emerald-400")} onClick={() => setBannerMediaState({ ...state, auto: !state.auto })} aria-pressed={state.auto}>
+          {state.auto ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+          {state.auto ? "Défilement auto" : "Manuel"}
+        </button>
+        <button type="button" className={chip} onClick={() => inputRef.current?.click()} disabled={busy} data-testid="banner-media-add">
+          <Plus className="h-3.5 w-3.5" /> {busy ? "Import…" : "Ajouter"}
+        </button>
+        {!hasDefault && (
+          <button type="button" className={chip} onClick={() => setBannerMediaState({ ...state, items: [DEFAULT_BANNER_MEDIA, ...state.items] })}>
+            <RotateCcw className="h-3.5 w-3.5" /> Vidéo d'origine
+          </button>
+        )}
+        <input ref={inputRef} type="file" accept="image/*,video/*" multiple className="hidden" onChange={onFiles} data-testid="banner-media-input" />
+      </div>
+      {state.items.length === 0 && <p className="text-xs opacity-80">Aucun média : la bannière affiche son image de fond.</p>}
+      <ul className="space-y-1.5">
+        {state.items.map((m, i) => (
+          <li key={m.id} className={cn("flex items-center gap-2 rounded-xl border border-white/10 px-2 py-1.5", i === state.index && "ring-1 ring-emerald-400")}>
+            <span className="w-5 text-center text-[0.65rem] tabular-nums">{i + 1}</span>
+            {m.kind === "video" ? <Film className="h-4 w-4 shrink-0" /> : <ImageIcon className="h-4 w-4 shrink-0" />}
+            <button type="button" className="min-w-0 flex-1 truncate text-left text-xs" onClick={() => setBannerMediaState({ ...state, index: i })} title="Afficher maintenant">{m.name}</button>
+            <button type="button" className={chip} onClick={() => move(i, -1)} aria-label="Monter"><ArrowUp className="h-3 w-3" /></button>
+            <button type="button" className={chip} onClick={() => move(i, 1)} aria-label="Descendre"><ArrowDown className="h-3 w-3" /></button>
+            <button type="button" className={chip} onClick={() => removeBannerMedia(m.id)} aria-label="Retirer"><Trash2 className="h-3 w-3" /></button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
