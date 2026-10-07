@@ -7,7 +7,6 @@ import {
   isBackgroundVideoPlaying,
 } from '@/lib/backgroundVideos';
 import { useLocale } from '@/contexts/LocaleContext';
-import { BorderBackground } from '@/components/BorderBackground';
 
 const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
 const BACKGROUND_IMAGE_DISPLAY_MS = 20000;
@@ -121,7 +120,6 @@ export const PremiumBorders = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background">
-      {!isHubBandwidthRoute && <BorderBackground />}
       {isBackgroundImage ? (
         <div className="central-slideshow-image soft-interior-frame"
           style={{ opacity: resting || isHubBandwidthRoute ? 0 : 1 }}>

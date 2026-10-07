@@ -26,6 +26,8 @@ import bg24 from "@/assets/background-anime-24.png.asset.json";
 import bg25 from "@/assets/background-anime-25.webp.asset.json";
 import bg26 from "@/assets/background-anime-26.webp.asset.json";
 import bg27 from "@/assets/background-anime-27.webp.asset.json";
+import gardenStairs from "@/assets/garden-stairs-current.png.asset.json";
+import gardenSky from "@/assets/garden-sky-current.webp.asset.json";
 
 const defaultBackgroundImage = "/footer-banner-background.jpg";
 
@@ -57,6 +59,8 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
   { id: "bg-pix-25", label: "Fond anime 18", url: bg25.url, mediaType: "image" },
   { id: "bg-pix-26", label: "Fond anime 19", url: bg26.url, mediaType: "image" },
   { id: "bg-pix-27", label: "Fond anime 20", url: bg27.url, mediaType: "image" },
+  { id: "bg-garden-01", label: "Jardin 1", url: gardenStairs.url, mediaType: "image" },
+  { id: "bg-garden-02", label: "Jardin 2", url: gardenSky.url, mediaType: "image" },
   { id: "bg-contact", label: "Fond image", url: defaultBackgroundImage, mediaType: "image" },
   { id: "bg-latest", label: "Fond 1", url: latestVideo.url },
   { id: "bg-new-default", label: "Fond 2", url: newDefaultVideo.url },
@@ -70,7 +74,10 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
 
 export const DEFAULT_BACKGROUND_VIDEO_ID = BACKGROUND_VIDEOS[0].id;
 // La dernière image reçue ouvre le diaporama, puis les autres défilent dans l'ordre.
-export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = BACKGROUND_VIDEOS.filter((v) => v.id.startsWith("bg-pix-")).map((v) => v.id);
+export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = BACKGROUND_VIDEOS
+  .filter((item) => item.id.startsWith("bg-pix-") || item.id.startsWith("bg-garden-"))
+  .filter((item, index, items) => items.findIndex((candidate) => candidate.url === item.url) === index)
+  .map((item) => item.id);
 const BACKGROUND_LOCALES = ["fr", "en", "es", "de", "it", "pt", "ja", "zh", "ko", "ar", "hi", "ru", "tr", "nl", "pl", "id", "th", "vi"] as const;
 export const BACKGROUND_VIDEO_STORAGE_KEY = "lovanet:background-video";
 const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "lovanet:background-video-default:v8";
@@ -177,7 +184,7 @@ export const getAllBackgrounds = (locale?: string): BackgroundVideoOption[] => [
 export const getSlideshowIds = (locale?: string): string[] => {
   const normalized = normalizeBackgroundLocale(locale);
   const all = getAllBackgrounds(normalized);
-  const restartKey = localizedStorageKey('central:twenty-slides-restart', normalized);
+  const restartKey = localizedStorageKey('central:foreground-slides-with-gardens-v1', normalized);
   if (readJson<boolean>(restartKey, false) !== true) {
     try {
       const ids = [...DEFAULT_BACKGROUND_VIDEO_SEQUENCE, ...getCustomBackgrounds(normalized).map(item => item.id)];
@@ -189,13 +196,23 @@ export const getSlideshowIds = (locale?: string): string[] => {
   const localized = readJson<string[] | null>(localizedStorageKey(SLIDESHOW_KEY, normalized), null);
   const legacyFrench = normalized === "fr" ? readJson<string[] | null>(SLIDESHOW_KEY, null) : null;
   const ids = localized ?? legacyFrench ?? defaultSequenceForLocale(normalized);
-  return ids.filter((id) => all.some((item) => item.id === id));
+  return ids
+    .filter((id) => all.some((item) => item.id === id))
+    .filter((id, index, sequence) => {
+      const item = all.find((candidate) => candidate.id === id);
+      return item ? sequence.findIndex((candidateId) => all.find((candidate) => candidate.id === candidateId)?.url === item.url) === index : false;
+    });
 };
 
 const notify = () => window.dispatchEvent(new CustomEvent(BACKGROUND_VIDEO_EVENT));
 
 export const setSlideshowIds = (ids: string[], locale?: string) => {
-  localStorage.setItem(localizedStorageKey(SLIDESHOW_KEY, locale), JSON.stringify(ids));
+  const all = getAllBackgrounds(locale);
+  const uniqueIds = ids.filter((id, index, sequence) => {
+    const item = all.find((candidate) => candidate.id === id);
+    return item ? sequence.findIndex((candidateId) => all.find((candidate) => candidate.id === candidateId)?.url === item.url) === index : false;
+  });
+  localStorage.setItem(localizedStorageKey(SLIDESHOW_KEY, locale), JSON.stringify(uniqueIds));
   notify();
 };
 
