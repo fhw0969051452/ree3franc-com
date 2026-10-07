@@ -49,26 +49,48 @@ async function series() {
   save("series", out);
 }
 
-async function films() {
-  const f = resolve(DIR, "repertoire-films.json");
-  const out: Item[] = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : [];
-  const seen = new Set(out.map((x) => x.title.toLowerCase()));
-  const words = ["action","comedy","drama","thriller","horror","science fiction","romance","adventure","family","documentary","crime","fantasy","war","western","musical","mystery","history","sport","love","night","man","woman","city","day","life","dead","last","king","star","world","dark","black","blue","red","house","girl","boy","war of","return","story","secret","game","lost","time","dream","fire","blood","money","road","home","kill","heart","ghost","death","power","space","hero","legend","rise","fall","murder","island","ocean","christmas","summer","winter","school","police","agent","spy","zombie","vampire","monster","alien","robot","dragon","princess","prince","queen","mission","escape","revenge","friends","family","brother","sister","father","mother","paris","new york","london","america","france","angel","devil","evil","holy","wild","big","little","good","bad","great","perfect","first","final","beyond","inside","under","after","before","the","a","le","la","les","un","mon"];
-  const countries = ["us", "fr", "gb", "ca"];
-  for (const c of countries) for (const w of words) {
-    try {
-      const r = await fetch(`https://itunes.apple.com/search?media=movie&entity=movie&limit=200&country=${c}&term=${encodeURIComponent(w)}`);
-      const j = await r.json();
-      for (const m of j.results ?? []) {
-        const k = m.trackName?.toLowerCase(); if (!k || seen.has(k) || !m.artworkUrl100) continue; seen.add(k);
-        out.push({ title: m.trackName, year: m.releaseDate?.slice(0, 4), summary: strip(m.longDescription || m.shortDescription), image: m.artworkUrl100.replace("100x100", "300x450"), genre: m.primaryGenreName || "Cinéma", trailer: m.previewUrl, kind: "film" });
+async function cinemeta(type: "movie" | "series", name: string, kind: string) {
+  const out: Item[] = []; const seen = new Set<string>();
+  const genres = ["Action","Adventure","Biography","Comedy","Crime","Documentary","Drama","Family","Fantasy","History","Horror","Mystery","Romance","Sci-Fi","Sport","Thriller","War","Western"];
+  for (const g of genres) {
+    for (let skip = 0; skip < 3000; skip += 50) {
+      let metas: any[] = [];
+      try { const r = await fetch(`https://cinemeta-catalogs.strem.io/top/catalog/${type}/top/genre=${g}&skip=${skip}.json`, { headers: { "User-Agent": "Mozilla/5.0" } }); metas = (await r.json()).metas ?? []; } catch { break; }
+      if (!metas.length) break;
+      for (const m of metas) {
+        if (!m.poster || !m.name || seen.has(m.imdb_id || m.id)) continue; seen.add(m.imdb_id || m.id);
+        if ((m.genres || []).includes("Animation") && type === "series") continue;
+        const yt = m.trailers?.[0]?.source;
+        out.push({ title: m.name, year: String(m.releaseInfo || "").slice(0, 4) || undefined, summary: strip(m.description), image: m.poster, genre: g, trailer: yt ? `https://www.youtube.com/watch?v=${yt}` : undefined, kind });
       }
-    } catch {}
-    await sleep(3200);
-    if (out.length % 50 < 5) save("films", out);
+      await sleep(250);
+    }
+    save(name, out); console.log(name, g, out.length);
   }
-  save("films", out); console.log("films", out.length);
+  save(name, out);
+}
+const films = () => cinemeta("movie", "films", "film");
+const seriesTrailers = () => cinemeta("series", "series-trailers", "serie");
+
+async function animeByYear() {
+  const out: Item[] = []; const seen = new Set<number>();
+  const q = `query($p:Int,$y:Int){Page(page:$p,perPage:50){pageInfo{hasNextPage} media(sort:POPULARITY_DESC,type:ANIME,isAdult:false,seasonYear:$y){id title{english romaji} description(asHtml:false) coverImage{large} seasonYear format genres trailer{id site}}}}`;
+  for (let y = 2027; y >= 1960; y--) for (let p = 1; p <= 100; p++) {
+    let j: any;
+    for (let t = 0; t < 5; t++) {
+      const r = await fetch("https://graphql.anilist.co", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ query: q, variables: { p, y } }) });
+      if (r.status === 429) { await sleep(65000); continue; }
+      j = await r.json(); break;
+    }
+    for (const m of j?.data?.Page?.media ?? []) {
+      if (seen.has(m.id) || !m.coverImage?.large) continue; seen.add(m.id);
+      out.push({ title: m.title.english || m.title.romaji, year: String(m.seasonYear), summary: strip(m.description), image: m.coverImage.large, genre: m.genres?.[0] || "Anime", trailer: m.trailer?.site === "youtube" ? `https://www.youtube.com/watch?v=${m.trailer.id}` : undefined, kind: m.format === "MOVIE" ? "film-anime" : "serie-anime" });
+    }
+    await sleep(2100);
+    if (!j?.data?.Page?.pageInfo?.hasNextPage) { save("anime", out); console.log("anime", y, out.length); break; }
+  }
+  save("anime", out);
 }
 
 const which = process.argv[2];
-({ anime, series, films } as Record<string, () => Promise<void>>)[which]?.().then(() => console.log("done", which));
+({ anime: animeByYear, series, films, seriesTrailers } as Record<string, () => Promise<void>>)[which]?.().then(() => console.log("done", which));
