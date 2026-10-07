@@ -27,7 +27,6 @@ import {
   LayoutGrid,
   Maximize2,
   Minimize2,
-  Move,
   RotateCcw,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
@@ -93,22 +92,22 @@ const NAV_POSITION_DEFAULT_VERSION = "bottom-v1";
 
 type NavPosition = "top" | "bottom" | "left" | "right";
 const NAV_PINNED_KEY = "ree3franc.nav.pinned";
-const RUBRICS_PANEL_KEY = "central20158.rubrics-panel.v1";
+const RUBRICS_PANEL_KEY = "central20158.rubrics-panel.v2";
 
 type PanelRect = { x: number; y: number; width: number; height: number };
 const defaultPanelRect = (): PanelRect => {
-  const width = Math.min(760, Math.max(340, window.innerWidth - 32));
-  const height = Math.min(720, Math.max(480, window.innerHeight - 64));
-  return { x: Math.max(16, (window.innerWidth - width) / 2), y: Math.max(16, (window.innerHeight - height) / 2), width, height };
+  const width = Math.min(940, window.innerWidth - 32);
+  const height = Math.min(820, window.innerHeight - 128);
+  return clampPanelRect({ x: (window.innerWidth - width) / 2, y: (window.innerHeight - height - 60) / 2, width, height });
 };
 const clampPanelRect = (rect: PanelRect): PanelRect => {
-  const width = Math.min(Math.max(320, rect.width), Math.max(320, window.innerWidth - 16));
-  const height = Math.min(Math.max(180, rect.height), Math.max(180, window.innerHeight - 16));
+  const width = Math.min(Math.max(280, rect.width), window.innerWidth - 32);
+  const height = Math.min(Math.max(220, rect.height), window.innerHeight - 104);
   return {
     width,
     height,
-    x: Math.min(Math.max(8, rect.x), Math.max(8, window.innerWidth - width - 8)),
-    y: Math.min(Math.max(8, rect.y), Math.max(8, window.innerHeight - height - 8)),
+    x: Math.min(Math.max(16, rect.x), Math.max(16, window.innerWidth - width - 16)),
+    y: Math.min(Math.max(16, rect.y), Math.max(16, window.innerHeight - height - 88)),
   };
 };
 
@@ -408,6 +407,8 @@ export const Navbar = () => {
 
   const startPanelGesture = (event: ReactPointerEvent, mode: "move" | "resize", edge?: string) => {
     event.preventDefault();
+    event.stopPropagation();
+    event.currentTarget.setPointerCapture(event.pointerId);
     panelGestureRef.current = { mode, edge, startX: event.clientX, startY: event.clientY, start: rubricsPanel };
     document.body.classList.add("is-resizing-rubrics");
   };
@@ -672,18 +673,20 @@ export const Navbar = () => {
           style={{ left: rubricsPanel.x, top: rubricsPanel.y, width: rubricsPanel.width, height: rubricsMinimized ? 72 : rubricsPanel.height, maxWidth: "none", transform: "none" }}
           data-testid="rubrics-movable-panel"
         >
-          <div className="rubrics-panel-toolbar" onPointerDown={(event) => startPanelGesture(event, "move")}>
-            <Move className="h-5 w-5" aria-hidden="true" />
-            <DialogTitle className="min-w-0 flex-1 truncate">{t("categories")}</DialogTitle>
-            <Button type="button" variant="ghost" size="icon" className="capture-pill" aria-label={rubricsMinimized ? menuText(locale, "maximizePanel") : menuText(locale, "minimizePanel")} title={rubricsMinimized ? menuText(locale, "maximizePanel") : menuText(locale, "minimizePanel")} onPointerDown={(event) => event.stopPropagation()} onClick={() => setRubricsMinimized((value) => !value)}>
+          <div className="rubrics-panel-toolbar" title={menuText(locale, "movePanel")} data-testid="rubrics-panel-drag" onPointerDown={(event) => startPanelGesture(event, "move")}>
+            <DialogTitle className="sr-only">{menuText(locale, "menu")}</DialogTitle>
+            <span className="rubrics-panel-grip" aria-hidden="true" />
+          </div>
+          <div className="rubrics-panel-external-controls">
+            <Button type="button" variant="ghost" size="icon" className="capture-pill" data-testid="rubrics-panel-minimize" aria-label={rubricsMinimized ? menuText(locale, "maximizePanel") : menuText(locale, "minimizePanel")} title={rubricsMinimized ? menuText(locale, "maximizePanel") : menuText(locale, "minimizePanel")} onPointerDown={(event) => event.stopPropagation()} onClick={() => setRubricsMinimized((value) => !value)}>
               {rubricsMinimized ? <Maximize2 className="h-4 w-4" /> : <Minimize2 className="h-4 w-4" />}
             </Button>
-            <Button type="button" variant="ghost" size="icon" className="capture-pill" aria-label={menuText(locale, "restorePanel")} title={menuText(locale, "restorePanel")} onPointerDown={(event) => event.stopPropagation()} onClick={() => { setRubricsMinimized(false); setRubricsPanel(defaultPanelRect()); }}>
+            <Button type="button" variant="ghost" size="icon" className="capture-pill" data-testid="rubrics-panel-default" aria-label={menuText(locale, "restorePanel")} title={menuText(locale, "restorePanel")} onPointerDown={(event) => event.stopPropagation()} onClick={() => { setRubricsMinimized(false); setRubricsPanel(defaultPanelRect()); }}>
               <RotateCcw className="h-4 w-4" />
             </Button>
           </div>
           <div className="rubrics-panel-body">
-          <div><Rubrics3DCarousel items={[...rotatingDestinations, ...REPERTOIRE_LINKS.map((l) => ({ ...l, label: menuText(locale, l.label as "films") }))]} onPick={() => setRubricsOpen(false)} isActive={isActivePath} /></div>
+          <Rubrics3DCarousel items={[...rotatingDestinations, ...REPERTOIRE_LINKS.map((l) => ({ ...l, label: menuText(locale, l.label as "films") }))]} onPick={() => setRubricsOpen(false)} isActive={isActivePath} />
           <nav className="rubrics-grid hidden" aria-label={t("categories")}>
             {rotatingDestinations.map((item) => {
               const Icon = item.icon;
@@ -707,7 +710,7 @@ export const Navbar = () => {
             </select>
           </label>
           </div>
-          {["n", "ne", "e", "se", "s", "sw", "w", "nw"].map((edge) => <span key={edge} className={`rubrics-resize-handle rubrics-resize-${edge}`} aria-hidden="true" onPointerDown={(event) => startPanelGesture(event, "resize", edge)} />)}
+          {["ne", "e", "se", "s", "sw", "w", "nw"].map((edge) => <span key={edge} className={`rubrics-resize-handle rubrics-resize-${edge}`} data-testid={`rubrics-resize-${edge}`} aria-hidden="true" onPointerDown={(event) => startPanelGesture(event, "resize", edge)} />)}
         </DialogContent>
       </Dialog>
       <MobileNavFloater isOpen={floatingMenuOpen} onToggle={() => setFloatingMenuOpen((open) => !open)} />
