@@ -6,13 +6,19 @@
  */
 import { supabase } from "@/integrations/supabase/client";
 import { API_BASE, API_HEADERS } from "@/lib/apiBase";
+import bannerGroup from "@/assets/7856586868.webp.asset.json";
+import bannerCouple from "@/assets/pixverse_i2i_ori_ca272126-3134-4940-a58d-0708b639d72e.webp.asset.json";
+import bannerDepartures from "@/assets/pixverse_i2i_ori_896829f9-68e4-46d2-b580-0ac8966daf5e.webp.asset.json";
+import bannerStation from "@/assets/pixverse_i2i_ori_c5e05e70-b197-4cc2-bda0-a46df390fc74.webp.asset.json";
+import bannerTerrace from "@/assets/455555223.webp.asset.json";
+import bannerClip from "@/assets/banner-5865856868638.webm.asset.json";
 
 export type BannerMediaKind = "video" | "image";
 export type BannerMedia = { id: string; kind: BannerMediaKind; name: string; url?: string; path?: string };
 export type BannerMediaState = { items: BannerMedia[]; index: number; auto: boolean };
 
 export const BANNER_MEDIA_EVENT = "central20158:banner-media";
-const CACHE_KEY = "central20158.banner-media.shared.v4";
+const CACHE_KEY = "central20158.banner-media.shared.v5";
 const INDEX_KEY = "central20158.banner-media.index.v2";
 const BUCKET = "banner-media";
 const ROW = "banner_media";
@@ -25,12 +31,29 @@ export const DEFAULT_BANNER_MEDIA: BannerMedia = {
 };
 
 type Shared = { items: BannerMedia[]; auto: boolean };
-const fallback: Shared = { items: [DEFAULT_BANNER_MEDIA], auto: true };
+const ADDED_BANNER_MEDIA: BannerMedia[] = [
+  { id: "banner-5865856868638", kind: "video", name: "5865856868638.mp4", url: bannerClip.url },
+  { id: "banner-7856586868", kind: "image", name: "7856586868.webp", url: bannerGroup.url },
+  { id: "banner-ca272126", kind: "image", name: "pixverse_i2i_ori_ca272126-3134-4940-a58d-0708b639d72e.webp", url: bannerCouple.url },
+  { id: "banner-896829f9", kind: "image", name: "pixverse_i2i_ori_896829f9-68e4-46d2-b580-0ac8966daf5e.webp", url: bannerDepartures.url },
+  { id: "banner-c5e05e70", kind: "image", name: "pixverse_i2i_ori_c5e05e70-b197-4cc2-bda0-a46df390fc74.webp", url: bannerStation.url },
+  { id: "banner-455555223", kind: "image", name: "455555223.webp", url: bannerTerrace.url },
+];
+const fallback: Shared = { items: [DEFAULT_BANNER_MEDIA, ...ADDED_BANNER_MEDIA], auto: true };
 
 let shared: Shared = (() => {
   try {
     const raw = localStorage.getItem(CACHE_KEY);
     if (raw) return JSON.parse(raw) as Shared;
+    const previous = localStorage.getItem("central20158.banner-media.shared.v4");
+    if (previous) {
+      const saved = JSON.parse(previous) as Shared;
+      if (Array.isArray(saved.items)) {
+        const migrated = { ...saved, items: [...saved.items, ...ADDED_BANNER_MEDIA.filter((item) => !saved.items.some((existing) => existing.id === item.id || existing.url === item.url))] };
+        localStorage.setItem(CACHE_KEY, JSON.stringify(migrated));
+        return migrated;
+      }
+    }
   } catch { /* ignore */ }
   return fallback;
 })();
