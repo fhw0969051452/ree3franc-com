@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Compléter tous les personnages de Centralc20158, blanchir le fond de scène et ajouter des décors pleine section changeants avec sols, lampes et spots ; vérifier les gestes et les changements à l’écran.
 - [x] Rendre le panneau des rubriques déplaçable et redimensionnable, avec molette bidirectionnelle, réduction/agrandissement et espacement adaptatif du carrousel.
 - [x] Agrandir la scène personnage de Centralc20158, placer le personnage au sol et relier ses animations au lecteur musical.
 - [x] Enrichir la scène Centralc20158 avec chorégraphies variées selon le style musical, public, néons, spots, décors et environnements 3D animés.
