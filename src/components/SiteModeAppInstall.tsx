@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Download, ExternalLink, Smartphone } from "lucide-react";
+import { Download, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
@@ -23,9 +23,7 @@ export function SiteModeAppInstall() {
       return;
     }
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-    setNotice(window.self !== window.top
-      ? "Ouvrez le site publié avec le bouton ci-dessous, puis installez-le depuis votre navigateur."
-      : ios ? "Dans Safari : Partager → Sur l’écran d’accueil → Ajouter."
+    setNotice(ios ? "Dans Safari : Partager → Sur l’écran d’accueil → Ajouter."
       : "Dans Chrome ou Edge : menu ⋮ → Installer l’application ou Ajouter à l’écran d’accueil.");
   };
   return <div className="site-mode-app flex flex-wrap items-center gap-4 px-4 py-3 sm:px-6" data-testid="site-mode-app">
@@ -33,7 +31,6 @@ export function SiteModeAppInstall() {
     <div className="min-w-0 flex-1"><h3 className="flex items-center gap-2 text-base font-bold"><Smartphone className="h-4 w-4" />Application Central 20158</h3><p className="mt-1 text-sm">Android · iPhone · iPad</p></div>
     <div className="flex flex-wrap gap-2">
       <Button variant="outline" className="gap-2" onClick={install} disabled={busy} data-testid="site-mode-install"><Download className="h-4 w-4" />Installer l’application</Button>
-      <Button asChild variant="outline" className="gap-2"><a href="https://ree-3.com" target="_blank" rel="noopener noreferrer"><ExternalLink className="h-4 w-4" />Ouvrir le site publié</a></Button>
     </div>
     {notice && <p role="status" className="w-full text-sm font-semibold">{notice}</p>}
   </div>;
