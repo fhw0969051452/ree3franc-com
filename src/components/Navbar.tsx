@@ -36,6 +36,7 @@ import { useCart } from "@/context/CartContext";
 import { motion } from "framer-motion";
 import { useLocale } from "@/contexts/LocaleContext";
 import { menuText } from "@/lib/menuI18n";
+import { catalogText } from "@/lib/catalogI18n";
 
 import BackgroundVideoPicker from "@/components/BackgroundVideoPicker";
 import SiteModePicker from "@/components/SiteModePicker";
@@ -670,6 +671,7 @@ export const Navbar = () => {
         <DialogContent
           className={cn("rubrics-dialog glass-clear-panel", rubricsMinimized && "is-minimized")}
           aria-describedby={undefined}
+          closeLabel={catalogText(locale, "close")}
           style={{ left: rubricsPanel.x, top: rubricsPanel.y, width: rubricsPanel.width, height: rubricsMinimized ? 72 : rubricsPanel.height, maxWidth: "none", transform: "none" }}
           data-testid="rubrics-movable-panel"
         >
