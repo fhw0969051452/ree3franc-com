@@ -1,19 +1,19 @@
-import border2 from '@/assets/border-5635358.webp.asset.json';
-import border3 from '@/assets/border-55553252.webp.asset.json';
-import border4 from '@/assets/border-56857857.webp.asset.json';
+import gardenStairs from '@/assets/garden-stairs-current.png.asset.json';
+import gardenSky from '@/assets/garden-sky-current.webp.asset.json';
 
 export type BorderImage = { id: string; url: string; label: string };
 export const BORDER_EVENT = 'central:border-background-change';
-const defaults: BorderImage[] = [border2, border3, border4].map((asset, i) => ({ id: `border-${i + 2}`, url: asset.url, label: `Jardin ${i + 2}` }));
+const defaults: BorderImage[] = [gardenStairs, gardenSky].map((asset, i) => ({ id: `garden-current-${i + 1}`, url: asset.url, label: `Jardin ${i + 1}` }));
 const key = (locale: string) => `central:border-backgrounds:v1:${locale}`;
 type Settings = { images: BorderImage[]; removed: string[]; playing: boolean; mode: 'edges' | 'front' | 'minimized' | 'hidden'; pinned: boolean };
 export function getBorderSettings(locale: string): Settings {
   try {
     const stored = localStorage.getItem(key(locale));
-    const migrationKey = `${key(locale)}:three-images-restart`;
+    const migrationKey = `${key(locale)}:two-new-gardens`;
     if (localStorage.getItem(migrationKey) !== 'done') {
       const previous = stored ? JSON.parse(stored) : {};
       const restarted = { images: [], removed: [], ...previous, playing: true, mode: 'edges' as const, pinned: false };
+      restarted.removed = restarted.removed.filter((id: string) => !id.startsWith('border-') && !id.startsWith('garden-current-'));
       localStorage.setItem(key(locale), JSON.stringify(restarted));
       localStorage.setItem(migrationKey, 'done');
       return restarted;

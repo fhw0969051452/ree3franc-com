@@ -123,15 +123,17 @@ export const PremiumBorders = () => {
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background">
       {!isHubBandwidthRoute && <BorderBackground />}
       {isBackgroundImage ? (
+        <div className="central-slideshow-image soft-interior-frame"
+          style={{ opacity: resting || isHubBandwidthRoute ? 0 : 1 }}>
         <img
           key={backgroundVideoUrl}
           src={backgroundVideoUrl}
-          className="central-slideshow-image object-contain object-center transition-opacity duration-700"
-          style={{ opacity: resting || isHubBandwidthRoute ? 0 : 1 }}
+          className="central-slideshow-media object-contain object-center transition-opacity duration-700"
           alt=""
           aria-hidden="true"
           data-testid="global-image-background"
         />
+        </div>
       ) : (
         <video
           ref={backgroundVideoRef}
