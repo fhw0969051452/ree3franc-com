@@ -217,42 +217,44 @@ export const Footer = () => {
       )}
       {typeof document !== "undefined" && createPortal(
         <div
-          className={`glass3d-panel fixed z-[100] aspect-video overflow-hidden rounded-2xl border border-white/30 bg-white/10 shadow-2xl transition-[opacity,transform] duration-150 ${isVideoDismissed ? "pointer-events-none scale-95 opacity-0" : "opacity-100"}`}
+          className={`glass3d-panel fixed z-[100] aspect-video rounded-2xl border border-white/30 bg-white/10 shadow-2xl transition-[opacity,transform] duration-150 ${isVideoDismissed ? "pointer-events-none scale-95 opacity-0" : "opacity-100"}`}
           style={{
             width: `min(${isVideoCompact ? "72vw" : "94vw"}, ${videoWidthPx}px)`,
             ...(floatingVideoPosition ? { left: floatingVideoPosition.left, top: floatingVideoPosition.top } : {}),
           }}
           data-testid="footer-draggable-video"
         >
-           <video
+          <div className="absolute inset-0 overflow-hidden rounded-2xl">
+            <video
               ref={videoRef}
-             className="absolute inset-0 h-full w-full object-cover object-center"
-             src={FOOTER_BACKGROUND_VIDEO}
-             poster={FOOTER_BACKGROUND_IMAGE}
-             autoPlay
-             muted
-             loop
-             playsInline
+              className="absolute inset-0 h-full w-full object-cover object-center"
+              src={FOOTER_BACKGROUND_VIDEO}
+              poster={FOOTER_BACKGROUND_IMAGE}
+              autoPlay
+              muted
+              loop
+              playsInline
               preload="auto"
-             data-bg-video
-             aria-label={t("bannerTitle")}
-             data-testid="footer-menu-video"
-           />
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,12,18,0.52),rgba(3,12,18,0.08)_50%,rgba(3,12,18,0.36))]" />
-          <div className="absolute inset-x-0 top-0 z-[2] p-3 sm:p-5">
-            <div className="mb-2 flex justify-end pr-24 sm:pr-28">
-              <span className="text-[10px] font-bold sm:text-xs" style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }} data-testid="footer-copyright">{t("bannerTitle")}</span>
+              data-bg-video
+              aria-label={t("bannerTitle")}
+              data-testid="footer-menu-video"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,12,18,0.52),rgba(3,12,18,0.08)_50%,rgba(3,12,18,0.36))]" />
+            <div className="absolute inset-x-0 top-0 z-[2] p-3 sm:p-5">
+              <div className="mb-2 flex justify-end pr-24 sm:pr-28">
+                <span className="text-[10px] font-bold sm:text-xs" style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }} data-testid="footer-copyright">{t("bannerTitle")}</span>
+              </div>
+              {!isVideoCompact && (
+                <nav className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 lg:grid-cols-6" aria-label={t("bannerTitle")}>
+                  {destinations.map((item) => (
+                    <Link key={item.to} to={item.to} className="glass3d-btn flex min-h-9 items-center gap-2 rounded-xl px-2 py-1.5 text-[10px] font-bold sm:min-h-10 sm:px-3">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white"><item.icon className="h-3.5 w-3.5" /></span>
+                      <span className="truncate" style={{ color: RUBRIC_TEXT_COLORS[item.to] ?? "#e2e8f0", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>{item.label}</span>
+                    </Link>
+                  ))}
+                </nav>
+              )}
             </div>
-            {!isVideoCompact && (
-              <nav className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 lg:grid-cols-6" aria-label={t("bannerTitle")}>
-                {destinations.map((item) => (
-                  <Link key={item.to} to={item.to} className="glass3d-btn flex min-h-9 items-center gap-2 rounded-xl px-2 py-1.5 text-[10px] font-bold sm:min-h-10 sm:px-3">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white"><item.icon className="h-3.5 w-3.5" /></span>
-                    <span className="truncate" style={{ color: RUBRIC_TEXT_COLORS[item.to] ?? "#e2e8f0", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>{item.label}</span>
-                  </Link>
-                ))}
-              </nav>
-            )}
           </div>
           <button
             type="button"
