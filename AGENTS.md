@@ -22,3 +22,4 @@
 - Build Studio people from a shared hierarchical articulated rig rendered with per-part instancing, and keep environment changes independent of the rig, so complete bodies animate consistently without remounting on scenery changes.
 
 - Render the shared Studio rig and environment in every active site-mode category, selecting category props and versioned scenery; source animal GLBs as hosted CC0 assets to avoid geometry placeholders and external runtime dependencies.
+- Keep day/night appearance in data-site-theme independently of category selection in data-site-mode, so delayed appearance loading cannot erase the chosen scene.

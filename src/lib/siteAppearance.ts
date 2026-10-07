@@ -34,7 +34,7 @@ export const applySiteTheme = (t: SiteTheme = theme) => {
   const day = t.mode === "day";
   const bg = t.background ?? (day ? "#eef2f0" : null);
   const fg = t.text ?? (day ? "#0f1a14" : null);
-  root.dataset.siteMode = t.mode;
+  root.dataset.siteTheme = t.mode;
   if (bg) { root.style.setProperty("--background", hexToHsl(bg)); document.body.style.backgroundColor = bg; }
   else { root.style.removeProperty("--background"); document.body.style.backgroundColor = ""; }
   if (fg) { root.style.setProperty("--foreground", hexToHsl(fg)); document.body.style.color = fg; }
