@@ -619,7 +619,7 @@ body[data-hide-decors] [data-animated-bg] {
     --sidebar-ring: 156 100% 50%;
 
     --theme-bg: #06120d;
-    --page-fallback-bg: #06120d;
+    --page-fallback-bg: hsl(var(--page-surround));
     --theme-card: #0a1f15;
     --theme-card-2: #0f2a1d;
     --theme-border: rgba(0, 255, 157, 0.4);
@@ -6951,3 +6951,25 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   .site-navbar[data-nav-position="right"] { width: min(6.4rem, calc(100vw - 0.75rem)); }
 }
 .nav-pin-toggle[aria-pressed="true"] { box-shadow: 0 0 0 2px hsl(160 100% 50% / 0.7), 0 0 14px hsl(160 100% 50% / 0.45); }
+
+/* Media hit targets must never inherit the tinted control surfaces. */
+body [data-testid="catalog-player-activate-sound-overlay"] {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+}
+body [data-testid="catalog-player-activate-sound-overlay"]::before,
+body [data-testid="catalog-player-activate-sound-overlay"]::after {
+  content: none !important;
+}
+body[data-video-resizing="true"] iframe { pointer-events: none !important; }
+body [data-testid="catalog-floating-player-resize"] {
+  position: absolute !important;
+  right: 8px;
+  bottom: 8px;
+  z-index: 40;
+}

@@ -39,6 +39,8 @@ import {
   
   VolumeX,
   Maximize,
+  Plus,
+  Minus,
   Move,
   X,
 } from "lucide-react";
@@ -996,6 +998,18 @@ export default function AnimeCatalog() {
     startFloatingVideoResize(event, floatingPlayer, setFloatingPlayer);
   };
 
+  const adjustFloatingSize = (factor: number) => {
+    setFloatingPlayer((frame) => {
+      if (!frame) return null;
+      const maxWidth = Math.min(window.innerWidth - 24, (window.innerHeight - 88) * 16 / 9);
+      const w = Math.min(maxWidth, Math.max(Math.min(320, maxWidth), frame.w * factor));
+      return { w,
+        x: Math.max(12, Math.min(frame.x + (frame.w - w) / 2, window.innerWidth - w - 12)),
+        y: Math.max(64, Math.min(frame.y, window.innerHeight - w * 9 / 16 - 12)),
+      };
+    });
+  };
+
   const toggleFloatingPlayer = () => {
     if (floatingPlayer) {
       setFloatingPlayer(null);
@@ -1453,6 +1467,12 @@ export default function AnimeCatalog() {
                   </Button>
                   <Button type="button" size="icon" variant="glass" className="h-8 w-8 rounded-full text-white" onClick={() => setFloatingPlayer(null)} data-testid="catalog-floating-player-close">
                      <X className="h-4 w-4" /><span className="sr-only">{ct("closePlayer")}</span>
+                  </Button>
+                  <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-8 w-8 shrink-0 rounded-full" onClick={() => adjustFloatingSize(0.8)} aria-label={`${ct("resize")} −`} title={`${ct("resize")} −`} data-testid="catalog-floating-player-shrink">
+                    <Minus className="h-4 w-4" />
+                  </Button>
+                  <Button type="button" size="icon" variant="glass" className="chrome-rgb-pill h-8 w-8 shrink-0 rounded-full" onClick={() => adjustFloatingSize(1.25)} aria-label={`${ct("resize")} +`} title={`${ct("resize")} +`} data-testid="catalog-floating-player-enlarge">
+                    <Plus className="h-4 w-4" />
                   </Button>
                 </div>
               )}

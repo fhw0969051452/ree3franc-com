@@ -21,6 +21,10 @@ export function startFloatingVideoResize(
   const startY = event.clientY;
   const origin = frame;
   const minWidth = Math.min(320, Math.max(220, window.innerWidth - EDGE_GAP * 2));
+  const handle = event.currentTarget;
+  const pointerId = event.pointerId;
+  handle.setPointerCapture(pointerId);
+  document.body.dataset.videoResizing = "true";
 
   const move = (pointer: PointerEvent) => {
     const horizontalDelta = pointer.clientX - startX;
@@ -29,14 +33,20 @@ export function startFloatingVideoResize(
     const maxWidth = Math.max(
       minWidth,
       Math.min(
-        window.innerWidth - origin.x - EDGE_GAP,
-        (window.innerHeight - origin.y - EDGE_GAP) * RATIO,
+        window.innerWidth - EDGE_GAP * 2,
+        (window.innerHeight - 64 - EDGE_GAP) * RATIO,
       ),
     );
-    setFrame({ ...origin, w: clamp(origin.w + delta, minWidth, maxWidth) });
+    const w = clamp(origin.w + delta, minWidth, maxWidth);
+    setFrame({ w,
+      x: clamp(origin.x, EDGE_GAP, window.innerWidth - w - EDGE_GAP),
+      y: clamp(origin.y, 64, window.innerHeight - w / RATIO - EDGE_GAP),
+    });
   };
 
   const finish = () => {
+    if (handle.hasPointerCapture(pointerId)) handle.releasePointerCapture(pointerId);
+    delete document.body.dataset.videoResizing;
     window.removeEventListener("pointermove", move);
     window.removeEventListener("pointerup", finish);
     window.removeEventListener("pointercancel", finish);
