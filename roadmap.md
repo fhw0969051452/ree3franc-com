@@ -1,5 +1,5 @@
 # Roadmap
- - [ ] Remplacer les panneaux latéraux par un ruban pleine page de gauche à droite, sans débordement et avec un cadre fin ; vérifier lecture, pause et masquage.
+ - [x] Remplacer les panneaux latéraux par un ruban pleine page de gauche à droite, sans débordement et avec un cadre fin ; vérifier lecture, pause et masquage.
  
 - [x] Ajouter les quatre images de bordure en superposition transparente animée, avec lecture automatique, pause et ajout/retrait manuel.
 
