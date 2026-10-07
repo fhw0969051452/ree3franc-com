@@ -122,9 +122,13 @@ export const Footer = () => {
     return () => window.removeEventListener("resize", keepPanelVisible);
   }, [videoWidthPx]);
 
-  const handleVideoPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
+  const handleVideoPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    // Le panneau se déplace en le saisissant par ses bords ou son fond :
+    // les liens et boutons gardent leur comportement normal.
+    const target = event.target as Element | null;
+    if (target?.closest("a, button, input, select, textarea")) return;
     event.preventDefault();
-    const rect = (floatingVideoPosition ? event.currentTarget.parentElement : inlineVideoRef.current)?.getBoundingClientRect();
+    const rect = event.currentTarget.getBoundingClientRect();
     if (!rect) return;
     const pointerX = Number.isFinite(event.clientX) ? event.clientX : rect.left;
     const pointerY = Number.isFinite(event.clientY) ? event.clientY : rect.top;
