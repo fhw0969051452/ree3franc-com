@@ -13,6 +13,7 @@ import { PageShell } from "@/components/PageShell";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import UpcomingTextColors from "@/components/UpcomingTextColors";
+import { Carousel3DSection } from "@/components/Carousel3DSection";
 
 type Media = {
   id: number;
@@ -299,6 +300,7 @@ export default function AnimeCountdown() {
           </div>
         )}
         <UpcomingTextColors>
+        {items.length > 0 && <UpcomingAutoReader items={items.slice(0, 20)} />}
         {items.length > 0 && (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="upcoming-article-grid">
             {items.slice(0, 30).map((m) => {
@@ -384,5 +386,54 @@ export default function AnimeCountdown() {
 
       <NeonFooterBar />
     </PageShell>
+  );
+}
+
+function UpcomingAutoReader({ items }: { items: any[] }) {
+  const [index, setIndex] = useState(0);
+  const [hold, setHold] = useState(false);
+  useEffect(() => {
+    if (hold || items.length < 2) return;
+    const id = window.setInterval(() => setIndex((i) => (i + 1) % items.length), 8000);
+    return () => window.clearInterval(id);
+  }, [hold, items.length]);
+  const current = items[index % items.length];
+  if (!current) return null;
+  const title = current.title?.english || current.title?.romaji || "";
+  const text = String(current.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  return (
+    <div className="mb-8" data-testid="upcoming-auto-reader">
+      <Carousel3DSection
+        items={items}
+        activeId={current.id}
+        spacing={0.75}
+        paused={hold}
+        hint="Les fiches défilent toutes seules — survolez pour lire"
+        onSelect={(item) => setIndex(Math.max(0, items.findIndex((x) => x.id === item.id)))}
+      />
+      <article
+        key={current.id}
+        onMouseEnter={() => setHold(true)}
+        onMouseLeave={() => setHold(false)}
+        className="upcoming-glass-card mx-auto mt-4 flex max-w-4xl flex-col gap-4 rounded-2xl p-4 backdrop-blur-xl sm:flex-row"
+        data-testid="upcoming-auto-reader-banner"
+        aria-live="polite"
+      >
+        <img src={current.coverImage?.extraLarge || current.coverImage?.large} alt={title} className="h-56 w-40 shrink-0 self-center rounded-xl object-cover" />
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <h2 className="upcoming-static-text text-xl font-bold">{title}</h2>
+          {current.nextAiringEpisode && (
+            <p className="upcoming-static-text text-sm">Ép. {current.nextAiringEpisode.episode} · {new Date(current.nextAiringEpisode.airingAt * 1000).toLocaleDateString()}</p>
+          )}
+          {text && <p className="upcoming-static-text max-h-40 overflow-y-auto text-sm leading-relaxed">{text}</p>}
+          <div className="mt-auto flex items-center gap-3">
+            <Button asChild variant="glass" size="sm" className="chrome-rgb-pill rgb-color-exclusion w-fit">
+              <Link to={`/prochainement/${current.id}`}><span className="upcoming-static-text">Lire la fiche</span></Link>
+            </Button>
+            <span className="upcoming-static-text text-xs">{index + 1} / {items.length}</span>
+          </div>
+        </div>
+      </article>
+    </div>
   );
 }
