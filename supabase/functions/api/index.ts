@@ -1660,6 +1660,10 @@ Deno.serve(async (req) => {
       if (!requirePublicClientKey(req)) return json({ error: "unauthorized" }, 401);
       return await handleBannerMediaUrl(req);
     }
+    if (route === "banner-media/cleanup" && req.method === "POST") {
+      if (!requirePublicClientKey(req)) return json({ error: "unauthorized" }, 401);
+      return await handleBannerMediaCleanup();
+    }
     if (route === "prime/catalog") return await handlePrimeCatalog(url);
     if (route === "movies/catalog") return await handleMoviesCatalog(url);
     if (route === "news/home") return await handleNewsHome();
