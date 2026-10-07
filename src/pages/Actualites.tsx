@@ -438,37 +438,32 @@ function NewsCarouselSwitcher({
     image: displayImage(item.image),
   }));
 
-  const modes: Array<{ id: NewsCarouselMode; label: string; icon: typeof Globe; color: string }> = [
-    { id: "world", label: "Monde", icon: Globe, color: "var(--theme-neon-a)" },
-    { id: "selection", label: "Sélection", icon: Sparkles, color: "var(--theme-neon-b)" },
-    { id: "news", label: "Actus", icon: Newspaper, color: "var(--theme-link)" },
+  const modes: Array<{ id: NewsCarouselMode; label: string; icon: typeof Globe }> = [
+    { id: "world", label: "Monde", icon: Globe },
+    { id: "selection", label: "Sélection", icon: Sparkles },
+    { id: "news", label: "Actus", icon: Newspaper },
   ];
 
   return (
     <section className="space-y-4" data-testid="actualites-carousel-switcher">
       <div
-        className="mx-auto flex w-fit max-w-full gap-2 overflow-x-auto rounded-2xl border border-[var(--theme-border-soft)] bg-[rgba(5,10,18,0.78)] p-2 backdrop-blur-xl"
+        className="raised-pill-rail mx-auto flex w-fit max-w-full gap-2 p-2"
         role="group"
         aria-label="Présentation des articles"
         data-testid="actualites-carousel-mode-selector"
       >
-        {modes.map(({ id, label, icon: Icon, color }) => (
+        {modes.map(({ id, label, icon: Icon }) => (
           <Button
             key={id}
             type="button"
             variant="glass"
             aria-pressed={mode === id}
             onClick={() => onModeChange(id)}
-            className={`min-w-[112px] rounded-xl border px-4 text-sm ${
-              mode === id
-                ? "border-[var(--theme-border-strong)] bg-[rgba(255,255,255,0.12)] shadow-[var(--theme-glow-2)]"
-                : "border-transparent bg-transparent"
-            }`}
-            style={{ color }}
+            className="capture-pill min-w-0 flex-1 gap-1.5 px-3 text-sm sm:min-w-[112px] sm:px-4"
             data-testid={`actualites-carousel-mode-${id}`}
           >
             <Icon className="h-4 w-4" />
-            {label}
+            <span className="capture-pill-text">{label}</span>
           </Button>
         ))}
       </div>
