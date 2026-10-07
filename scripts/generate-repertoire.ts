@@ -46,7 +46,7 @@ function main() {
   const anime = load("anime");
   RUBRICS = [
     { slug: "films", name: "Films", schema: "Movie", intro: "Films du Cinéma Central 20158 : affiches, résumés et bandes-annonces classés par catégorie.", items: load("films") },
-    { slug: "series", name: "Séries TV", schema: "TVSeries", intro: "Séries TV suivies sur Central 20158, classées par genre avec affiche, année et résumé.", items: load("series") },
+    { slug: "series", name: "Séries TV", schema: "TVSeries", intro: "Séries TV suivies sur Central 20158, classées par genre avec affiche, année et résumé.", items: [...load("series-trailers"), ...load("series")] },
     { slug: "series-anime", name: "Séries anime et manga", schema: "TVSeries", intro: "Séries anime adaptées de manga avec bandes-annonces, classées par genre.", items: anime.filter((a) => a.kind !== "film-anime") },
     { slug: "films-anime", name: "Films anime", schema: "Movie", intro: "Films d'animation japonaise avec affiches et bandes-annonces, classés par genre.", items: anime.filter((a) => a.kind === "film-anime") },
   ].map((r) => ({ ...r, items: dedupe(r.items) })).filter((r) => r.items.length);
