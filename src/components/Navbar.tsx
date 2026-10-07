@@ -22,6 +22,7 @@ import {
   PinOff,
   Languages,
   BookOpen,
+  LayoutGrid,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -40,6 +41,9 @@ import { NavSuggestionsBar } from "@/components/NavSuggestionsBar";
 import siteLogoAsset from "@/assets/ree3franc-logo-anime.webp.asset.json";
 import { UI_LANGUAGES, type UiKey } from "@/lib/uiI18n";
 import { pageCopy } from "@/lib/pageCopy";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import "./MobileNavigation.css";
 
 const navTestIds: Record<string, string> = {
   "/": "navbar-home-link",
@@ -107,6 +111,7 @@ export const Navbar = () => {
 
   const [menuRotationIndex, setMenuRotationIndex] = useState(0);
   const [floatingMenuOpen, setFloatingMenuOpen] = useState(false);
+  const [rubricsOpen, setRubricsOpen] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
   const [navPosition, setNavPosition] = useState<NavPosition>(getStoredNavPosition);
   const [navPinned, setNavPinned] = useState<boolean>(() => typeof window !== "undefined" && localStorage.getItem(NAV_PINNED_KEY) === "1");
@@ -340,8 +345,9 @@ export const Navbar = () => {
   const rotatingNavItems = Array.from({ length: desktopSlotCount }, (_, index) => getRotatingDestination(index, menuRotationIndex));
   const rotatingCta = getRotatingDestination(desktopSlotCount, menuRotationIndex);
   useEffect(() => {
+    if (window.matchMedia("(max-width: 767px)").matches || document.hidden) return;
     const id = window.setInterval(() => {
-      setMenuRotationIndex((value) => (value + 1) % rotatingDestinations.length);
+      if (!document.hidden) setMenuRotationIndex((value) => (value + 1) % rotatingDestinations.length);
     }, menuRotationIntervalMs);
     return () => window.clearInterval(id);
   }, [rotatingDestinations.length]);
@@ -416,6 +422,9 @@ export const Navbar = () => {
               <div className="flex items-center gap-2">
                 {renderLogo()}
               </div>
+              <Button variant="ghost" size="icon" className="nav-theme-chip nav-rubrics-trigger" aria-label={t("categories")} title={t("categories")} data-testid="nav-all-rubrics" onClick={() => setRubricsOpen(true)}>
+                <LayoutGrid className="h-6 w-6" />
+              </Button>
               <div className="nav-top-only nav-suggestions-zone flex min-w-0 flex-1 items-center gap-2">
                 <NavSuggestionsBar />
               </div>
@@ -509,7 +518,7 @@ export const Navbar = () => {
                     </span>
                   )}
                 </Link>
-                <div className="relative">
+                <div className="relative nav-position-control">
                   <button
                     ref={positionToggleRef}
                     type="button"
@@ -568,6 +577,24 @@ export const Navbar = () => {
           </div>
         </div>
       </header>
+      <Dialog open={rubricsOpen} onOpenChange={setRubricsOpen}>
+        <DialogContent className="rubrics-dialog bg-background/95 text-foreground" aria-describedby={undefined}>
+          <DialogTitle className="pr-10">{t("categories")}</DialogTitle>
+          <nav className="rubrics-grid" aria-label={t("categories")}>
+            {rotatingDestinations.map((item) => {
+              const Icon = item.icon;
+              return <Button key={item.to} asChild variant="outline" className="gap-3" onClick={() => setRubricsOpen(false)}>
+                <Link to={item.to} aria-current={isActivePath(item.to) ? "page" : undefined}><Icon aria-hidden="true" /><span>{item.label}</span></Link>
+              </Button>;
+            })}
+          </nav>
+          <label className="flex items-center gap-3 text-sm"><Languages className="h-5 w-5" />{t("language")}
+            <select value={locale} onChange={(event) => setLocale(event.target.value as typeof locale)} aria-label={t("language")} className="min-h-12 min-w-0 flex-1 rounded-md border border-input bg-background px-2 text-foreground">
+              {UI_LANGUAGES.map((language) => <option key={language.code} value={language.code}>{language.label}</option>)}
+            </select>
+          </label>
+        </DialogContent>
+      </Dialog>
       <MobileNavFloater isOpen={floatingMenuOpen} onToggle={() => setFloatingMenuOpen((open) => !open)} />
     </>
   );

@@ -127,6 +127,12 @@ export const PremiumBorders = () => {
         <img
           key={backgroundVideoUrl}
           src={backgroundVideoUrl}
+          onLoad={(event) => {
+            const image = event.currentTarget;
+            if (image.naturalWidth === image.naturalHeight && image.naturalWidth > 0 && backgroundVideoSequence.length > 1) {
+              setSequenceIndex((current) => (current + 1) % backgroundVideoSequence.length);
+            }
+          }}
           className="central-slideshow-media object-contain object-center transition-opacity duration-700"
           alt=""
           aria-hidden="true"
