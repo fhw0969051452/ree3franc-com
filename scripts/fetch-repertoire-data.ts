@@ -7,7 +7,7 @@ import { resolve } from "node:path";
 type Item = { title: string; year?: string; summary?: string; image: string; genre: string; trailer?: string; kind: string };
 const DIR = resolve("scripts/data"); mkdirSync(DIR, { recursive: true });
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const strip = (s = "") => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().slice(0, 300);
+const strip = (s: string | null = "") => (s ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().slice(0, 300);
 const save = (name: string, items: Item[]) => writeFileSync(resolve(DIR, `repertoire-${name}.json`), JSON.stringify(items));
 
 async function anime() {
