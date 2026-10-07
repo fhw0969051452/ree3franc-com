@@ -121,6 +121,7 @@
 - [x] Médias bannière sur serveur (visibles par tous)
 - [x] Menu images : fond du site, couleur des textes, thème jour/nuit
 - [ ] Remonter les images centrales derrière la bannière.
+- [ ] Retirer les images carrées du défilement central.
 - [ ] Remplacer les deux fonds par les deux nouvelles images fournies.
 - [ ] Refaire l’installation Android/iOS avec l’icône fournie et nettoyer les anciens caches de l’application.
 - [ ] Agrandir les commandes mobiles et proposer toutes les rubriques sans barre bloquée.
