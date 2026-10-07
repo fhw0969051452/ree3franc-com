@@ -25,7 +25,7 @@ export default function UpcomingTextColors({ children }: { children: ReactNode }
   const [colour, setColour] = useState(() => {
     try {
       const stored = Number(localStorage.getItem(STORAGE_KEY));
-      return Number.isInteger(stored) && stored >= 0 && stored < 20 ? stored : 0;
+      return Number.isInteger(stored) && stored >= 0 && stored < 80 ? stored : 0;
     } catch { return 0; }
   });
   const [open, setOpen] = useState(false);
@@ -59,11 +59,11 @@ export default function UpcomingTextColors({ children }: { children: ReactNode }
               <Palette className="h-5 w-5" />
             </Button>
           </PopoverTrigger>
-          <PopoverContent align="end" className="upcoming-colour-picker z-[100] w-64" aria-label={title}>
+          <PopoverContent align="end" className="upcoming-colour-picker z-[100] w-80" aria-label={title}>
             <h2 className="mb-3 text-sm font-semibold">{title}</h2>
-            <div className="grid grid-cols-5 gap-2">
-              {Array.from({ length: 20 }, (_, index) => (
-                <Button key={index} variant="ghost" size="icon" className="upcoming-colour-swatch rgb-color-exclusion h-8 w-8 rounded-full" data-text-colour={index} aria-label={index === 0 ? defaultLabel : `${title} ${index + 1}`} title={index === 0 ? defaultLabel : `${title} ${index + 1}`} aria-pressed={colour === index} onClick={() => select(index)}>
+            <div className="grid max-h-72 grid-cols-8 gap-2 overflow-y-auto pr-1">
+              {Array.from({ length: 80 }, (_, index) => (
+                <Button key={index} variant="ghost" size="icon" className="upcoming-colour-swatch rgb-color-exclusion h-7 w-7 rounded-full" data-text-colour={index} aria-label={index === 0 ? defaultLabel : `${title} ${index + 1}`} title={index === 0 ? defaultLabel : `${title} ${index + 1}`} aria-pressed={colour === index} onClick={() => select(index)}>
                   {colour === index && <Check className="h-4 w-4" />}
                 </Button>
               ))}
