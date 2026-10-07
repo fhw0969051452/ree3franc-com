@@ -15,3 +15,4 @@
 - Use manifest-based home-screen installation with stable identity/start URL and versioned app icons; retire old app-shell workers using scoped kill switches and register the dedicated notification-only worker without fetch caching, preserving user content and push capability while avoiding stale installed pages.
 - Offer the same localized all-rubrics dialog on phones and desktop, with a compact touch navbar on phones, so navigation does not depend on rotating horizontal slots.
 - Keep app installation inside the site-mode chooser using the browser's captured install event and platform-specific fallback instructions; publishing remains an editor action, never a visitor-controlled deployment.
+- Generate the static, JavaScript-free directory pages (public/repertoire*.html) and their image sitemap at build time from catalogue sources, so crawlers index every title, poster and trailer without rendering the app.

@@ -42,10 +42,10 @@ Allow: /
 User-agent: Twitterbot
 Allow: /
 
-Host: ree3franc.com
 
 # XML sitemaps
 Sitemap: https://ree-3.com/sitemap.xml
+Sitemap: https://ree-3.com/sitemap-repertoire.xml
 Sitemap: https://ree-3.com/sitemap-pages.xml
 Sitemap: https://ree-3.com/sitemap-locales.xml
 Sitemap: https://ree-3.com/sitemap-index.xml
