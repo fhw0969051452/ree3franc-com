@@ -1,3 +1,4 @@
+import { Rubrics3DCarousel } from "./Rubrics3DCarousel";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ChevronDown,
@@ -582,16 +583,25 @@ export const Navbar = () => {
         </div>
       </header>
       <Dialog open={rubricsOpen} onOpenChange={setRubricsOpen}>
-        <DialogContent className="rubrics-dialog bg-background/95 text-foreground" aria-describedby={undefined}>
+        <DialogContent className="rubrics-dialog glass-clear-panel" aria-describedby={undefined}>
           <DialogTitle className="pr-10">{t("categories")}</DialogTitle>
-          <nav className="rubrics-grid" aria-label={t("categories")}>
+          <div className="md:hidden"><Rubrics3DCarousel items={rotatingDestinations} onPick={() => setRubricsOpen(false)} isActive={isActivePath} /></div>
+          <nav className="rubrics-grid hidden md:grid" aria-label={t("categories")}>
             {rotatingDestinations.map((item) => {
               const Icon = item.icon;
-              return <Button key={item.to} asChild variant="outline" className="gap-3" onClick={() => setRubricsOpen(false)}>
+              return <Button key={item.to} asChild variant="outline" className="capture-pill gap-3" onClick={() => setRubricsOpen(false)}>
                 <Link to={item.to} aria-current={isActivePath(item.to) ? "page" : undefined}><Icon aria-hidden="true" /><span>{item.label}</span></Link>
               </Button>;
             })}
           </nav>
+          <div className="rubrics-orient md:hidden" role="group" aria-label="Position du menu">
+            <span className="text-xs uppercase tracking-[0.14em]">Menu</span>
+            {(["top", "bottom", "left"] as NavPosition[]).map((pos) => (
+              <button key={pos} type="button" className="capture-pill" aria-current={navPosition === pos ? "page" : undefined} onClick={() => selectNavPosition(pos)}>
+                <span className="capture-pill-text">{pos === "top" ? "Haut" : pos === "bottom" ? "Bas" : "Gauche"}</span>
+              </button>
+            ))}
+          </div>
           <label className="flex items-center gap-3 text-sm"><Languages className="h-5 w-5" />{t("language")}
             <select value={locale} onChange={(event) => setLocale(event.target.value as typeof locale)} aria-label={t("language")} className="min-h-12 min-w-0 flex-1 rounded-md border border-input bg-background px-2 text-foreground">
               {UI_LANGUAGES.map((language) => <option key={language.code} value={language.code}>{language.label}</option>)}

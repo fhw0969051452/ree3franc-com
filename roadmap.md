@@ -130,3 +130,10 @@
 - [ ] Sécuriser la lecture des médias de bannière : choix utilisateur requis, les fichiers publics sont bloqués par la politique de l’espace de travail.
 - [x] Rendre le panneau des modes blanc translucide avec textes blancs forts.
 - [x] Ajouter l’installation Android/iOS et l’accès au site publié dans ce panneau ; vérifier le panneau à 390 px, les instructions et l’application du mode.
+
+## Mobile (demande 13:14)
+- [x] Deux images de fond au format vertical sur smartphone, dans les bords arrondis du cadre (plus de fond noir autour)
+- [x] Textes verts et boutons du panneau Fond/Défilement mobile au style de la capture (pastilles sombres, texte dégradé RGB, compteur)
+- [x] Panneaux Fond/Défilement et Catégories : verre translucide neutre lumineux, sans filtre, plus petits
+- [x] Orientation de la barre menu (haut / bas / gauche) sur smartphone
+- [x] Panneaux en menu 3D type carrousel (comme Monde), glissement libre dans les deux sens, forte interactivité 3D
