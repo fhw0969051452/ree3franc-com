@@ -31,10 +31,10 @@ const FOOTER_VIDEO_DISMISSED_KEY = "ree3franc.footer-video.dismissed.v1";
 const FOOTER_BANNER_DEFAULT_KEY = "ree3franc.footer-banner.floating-v2";
 
 type FooterVideoPosition = { left: number; top: number };
-const FOOTER_VIDEO_WIDTH: { normal: number; compact: number } = { normal: 1200, compact: 340 };
+const FOOTER_VIDEO_WIDTH: { normal: number; compact: number } = { normal: 1200, compact: 440 };
 
 const clampFooterVideoPosition = (position: FooterVideoPosition, widthPx = FOOTER_VIDEO_WIDTH.normal): FooterVideoPosition => {
-  const width = Math.min(window.innerWidth * (widthPx === FOOTER_VIDEO_WIDTH.compact ? 0.72 : 0.94), widthPx);
+  const width = Math.min(window.innerWidth * (widthPx === FOOTER_VIDEO_WIDTH.compact ? 0.8 : 0.94), widthPx);
   const height = width * 9 / 16;
   return {
     left: Math.min(Math.max(8, position.left), Math.max(8, window.innerWidth - width - 8)),
@@ -83,7 +83,7 @@ export const Footer = () => {
   useLayoutEffect(() => {
     if (floatingVideoPosition) return;
     // Position par défaut : centrée horizontalement, en bas de l'écran.
-    const width = Math.min(window.innerWidth * (isVideoCompact ? 0.72 : 0.94), videoWidthPx);
+    const width = Math.min(window.innerWidth * (isVideoCompact ? 0.8 : 0.94), videoWidthPx);
     const height = width * 9 / 16;
     setFloatingVideoPosition({
       left: Math.max(8, (window.innerWidth - width) / 2),
@@ -223,7 +223,7 @@ export const Footer = () => {
         <div
           className={`glass3d-panel fixed z-[100] aspect-video rounded-2xl border border-white/30 bg-white/10 shadow-2xl transition-[opacity,transform] duration-150 ${isDraggingVideo ? "cursor-grabbing" : "cursor-grab"} ${isVideoDismissed ? "pointer-events-none scale-95 opacity-0" : "opacity-100"}`}
           style={{
-            width: `min(${isVideoCompact ? "72vw" : "94vw"}, ${videoWidthPx}px)`,
+            width: `min(${isVideoCompact ? "80vw" : "94vw"}, ${videoWidthPx}px)`,
             touchAction: "none",
             ...(floatingVideoPosition ? { left: floatingVideoPosition.left, top: floatingVideoPosition.top } : {}),
           }}
