@@ -7,6 +7,7 @@ import BannerMediaManager from "@/components/BannerMediaManager";
 import { BorderModeButtons } from "@/components/BorderBackground";
 import { useLocale } from "@/contexts/LocaleContext";
 import { UI_LANGUAGES } from "@/lib/uiI18n";
+import { SlideshowVisibilityToggles } from "@/components/SlideshowVisibilityToggles";
 import {
   BACKGROUND_VIDEOS,
   BACKGROUND_VIDEO_EVENT,
@@ -258,6 +259,8 @@ export const BackgroundVideoPicker = () => {
                   Tout le site
                 </button>
               </div>
+
+              <SlideshowVisibilityToggles />
 
               <div className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-white/15 p-3" data-testid="background-border-section">
                 <p className="mr-auto text-xs uppercase tracking-[0.16em]">Affichage du fond</p>
