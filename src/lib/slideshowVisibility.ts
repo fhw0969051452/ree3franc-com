@@ -28,3 +28,15 @@ export const setCenterSlideshowHidden = (hidden: boolean) => write(CENTER_KEY, h
 
 export const isBorderSlideshowHidden = (): boolean => read(BORDER_KEY);
 export const setBorderSlideshowHidden = (hidden: boolean) => write(BORDER_KEY, hidden);
+
+import { useEffect, useState } from "react";
+export function useSlideshowVisibility() {
+  const [state, setState] = useState(() => ({ center: isCenterSlideshowHidden(), border: isBorderSlideshowHidden() }));
+  useEffect(() => {
+    const sync = () => setState({ center: isCenterSlideshowHidden(), border: isBorderSlideshowHidden() });
+    window.addEventListener(SLIDESHOW_VISIBILITY_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => { window.removeEventListener(SLIDESHOW_VISIBILITY_EVENT, sync); window.removeEventListener("storage", sync); };
+  }, []);
+  return state;
+}

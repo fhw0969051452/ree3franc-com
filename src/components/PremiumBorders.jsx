@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useSlideshowVisibility } from '@/lib/slideshowVisibility';
 import { useLocation } from 'react-router-dom';
 import {
   BACKGROUND_VIDEO_EVENT,
@@ -14,6 +15,7 @@ const BACKGROUND_IMAGE_DISPLAY_MS = 20000;
 
 // Arrière-plan : uniquement la vidéo de fond, choisie (et mise en pause) par page.
 export const PremiumBorders = () => {
+  const { center: centerHidden } = useSlideshowVisibility();
   const backgroundVideoRef = useRef(null);
   const { locale } = useLocale();
   const location = useLocation();
@@ -120,7 +122,7 @@ export const PremiumBorders = () => {
   }, [backgroundVideoId, locale]);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background">
+    <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background" data-hidden={centerHidden ? "true" : "false"} style={{ visibility: centerHidden ? "hidden" : "visible" }}>
       {isBackgroundImage ? (
         <div className="central-slideshow-image soft-interior-frame"
           style={{ opacity: resting || isHubBandwidthRoute ? 0 : 1 }}>

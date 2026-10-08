@@ -1,3 +1,4 @@
+import { useSlideshowVisibility } from '@/lib/slideshowVisibility';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { PanelLeftOpen, Maximize2, Minimize2, EyeOff, Pin, Pause, Play } from 'lucide-react';
@@ -7,6 +8,7 @@ import { BORDER_EVENT, getBorderImages, getBorderSettings, saveBorderSettings } 
 import './BorderBackground.css';
 
 export function BorderBackground() {
+  const { border: borderHidden } = useSlideshowVisibility();
   const { locale } = useLocale();
   const [revision, setRevision] = useState(0);
   const [index, setIndex] = useState(0);
@@ -24,7 +26,7 @@ export function BorderBackground() {
     return () => window.clearInterval(timer);
   }, [locale, settings.playing, settings.pinned, settings.mode, images.length, revision]);
   const image = images[index % images.length];
-  if (!image) return null;
+  if (!image || borderHidden) return null;
   const french = locale === 'fr';
   const moving = settings.playing && !settings.pinned;
   const layer = (
