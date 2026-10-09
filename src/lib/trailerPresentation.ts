@@ -35,7 +35,7 @@ const normKey = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}_]/gu, '');
 export const importedVersion = (item: TrailerTitle, lang: string): string | undefined => (DUB_INDEX as Record<string, Record<string, string>>)[normKey(titleName(item))]?.[lang];
 export function titleImages(item: TrailerTitle, anime: boolean): Promise<string[]> {
   const stored = (GALLERY_INDEX as Record<string, string[]>)[normKey(titleName(item))];
-  if (stored && stored.length >= 8) return Promise.resolve(stored.slice(0, 8));
+  if (stored && (stored.length >= 8 || !anime)) return Promise.resolve(stored.slice(0, 8));
   const key = `central20158.gallery.v2.${anime ? 'anime' : 'screen'}.${item.id}`;
   try { const cached = JSON.parse(localStorage.getItem(key) || 'null'); if (Array.isArray(cached) && cached.length) return Promise.resolve(cached); } catch { /* Storage is optional. */ }
   const existing = pending.get(key);

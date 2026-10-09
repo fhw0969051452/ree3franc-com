@@ -159,3 +159,6 @@
 - [ ] Importer les films de Cinéma (bandes-annonces + images) dans les données statiques.
 - [ ] Finir la scène Studio : sols, décors animés, danse selon la musique de la section.
 - [ ] Traduire tout le contenu de Bientôt, Sélection et Cinéma dans les 18 langues.
+- [x] Importer les films/séries de Cinéma (1 011 galeries, 983 bandes-annonces).
+- [ ] Traduire tout le contenu de Bientôt, Sélection et Cinéma dans les 18 langues.
+- [ ] Finir la scène Studio : sols, décors animés, danse selon la musique de la section.
