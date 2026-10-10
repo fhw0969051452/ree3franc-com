@@ -1,4 +1,5 @@
 # Project architecture rules
+- Apply banner relief through shared semantic CSS tokens and delegated pointer events with individual CSS rotation, preserving carousel transforms, media controls and floating-banner resize/drag gestures.
 - Keep rubric panel movement on its top border, captured pointer gestures on generous resize edges, and external controls within viewport-safe bounds so touch and desktop interactions share one implementation.
 - Share trailer presentation modes across catalogue pages; serve localized trailer versions and eight-image galleries from offline-imported static JSON (scripts/fetch-trailer-dubs.py), never runtime searches, so visitors trigger no paid or rate-limited lookups; fall back to cached public galleries when a title is not imported.
 - Share raised capsule styling between article modes and phone navigation using global semantic surface tokens, preserving carousel positioning transforms.

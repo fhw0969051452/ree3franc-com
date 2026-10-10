@@ -13,7 +13,7 @@ const Contact = () => {
   return (
     <PageShell>
       <section className="container mx-auto px-4 lg:px-8 py-16">
-        <div className="relative mx-auto mb-10 aspect-video max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-transparent shadow-[0_24px_80px_-28px_rgba(0,0,0,0.75)]" data-testid="contact-hero-image">
+        <div data-banner-depth className="relative mx-auto mb-10 aspect-video max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-transparent shadow-[0_24px_80px_-28px_rgba(0,0,0,0.75)]" data-testid="contact-hero-image">
           <img
             src={contactHero.url}
             alt="Illustration de la page Nous écrire"

@@ -47,7 +47,8 @@ export const clampFooterBannerBox = (box: FooterBannerBox): FooterBannerBox => {
 };
 
 export const footerBannerPreset = (size: FooterBannerSize): FooterBannerBox => {
-  const width = Math.min(window.innerWidth * (size === "compact" ? 0.86 : 0.94), PRESET_WIDTH[size]);
+  const ratio = window.innerWidth < 768 ? (size === "compact" ? 0.76 : 0.82) : (size === "compact" ? 0.86 : 0.94);
+  const width = Math.min(window.innerWidth * ratio, PRESET_WIDTH[size]);
   return clampFooterBannerBox({ width, height: bannerRatioHeight(width) });
 };
 

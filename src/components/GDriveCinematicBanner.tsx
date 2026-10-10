@@ -36,6 +36,7 @@ export const GDriveCinematicBanner = ({
   return (
     <section className={`container mx-auto px-4 lg:px-8 ${className}`}>
       <div
+        data-banner-depth
         className={`relative overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_28px_90px_-42px_rgba(56,189,248,0.6)] ${heightClassName}`}
         style={heightClassName ? undefined : { height }}
       >

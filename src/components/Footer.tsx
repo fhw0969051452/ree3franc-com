@@ -418,7 +418,7 @@ export const Footer = () => {
           onPointerDown={handleVideoPointerDown}
           data-testid="footer-draggable-video"
         >
-          <div className="absolute inset-0 overflow-hidden rounded-2xl">
+          <div className="absolute inset-0 overflow-hidden rounded-2xl" data-banner-depth>
             {currentMedia?.kind === "image" ? (
               <img src={mediaUrl} alt={t("bannerTitle")} className="absolute inset-0 h-full w-full object-cover object-center" data-testid="footer-menu-image" />
             ) : (
