@@ -23,24 +23,6 @@ html body :is(
 
 /* Only replace painted surface controls, never the invisible video activation
    sheet, colour samples, resize handles, checkboxes or sliders. */
-html body :is(
-  button, .btn-interactive, .glass3d-btn, .capture-pill, .nav-theme-chip,
-  .cinema-chrome-pill, .site-rgb-control, a[role="button"],
-  .floating-dock-panel a, .rubrics-grid a, .site-mode-panel a,
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]),
-  textarea, select
-):not([data-testid="catalog-player-activate-sound-overlay"])
- :not(.unused-selector) { /* intentionally no descendant styling */ }
-
-html body :is(
-  button, .btn-interactive, .glass3d-btn, .capture-pill, .nav-theme-chip,
-  .cinema-chrome-pill, a[role="button"], .floating-dock-panel a,
-  .rubrics-grid a, .site-mode-panel a,
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]),
-  textarea, select
-):not([data-testid="catalog-player-activate-sound-overlay"])
- :not(.unused-selector) { }
-
 html body :is(button, .btn-interactive, .glass3d-btn, .capture-pill,
   .nav-theme-chip, .cinema-chrome-pill, a[role="button"],
   .floating-dock-panel a, .rubrics-grid a, .site-mode-panel a,
