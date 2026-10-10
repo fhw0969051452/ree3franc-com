@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useCardTranslator } from "@/hooks/useCardTranslator";
+import { useLocale } from "@/contexts/LocaleContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { API_HEADERS } from "@/lib/apiBase";
 import { mergeCatalogStore, readCatalogStore } from "@/lib/catalogStore";
@@ -211,7 +212,10 @@ const PrimeVideo = () => {
   const [cardLangById, setCardLangById] = useState<Record<number, string>>({});
   const cardTranslator = useCardTranslator("fr");
   const globalTranslator = useCardTranslator("fr");
-  const [globalLang, setGlobalLang] = useState<string | null>(null);
+  const { locale: siteLocale } = useLocale();
+  const [globalLang, setGlobalLang] = useState<string | null>(siteLocale === "en" ? null : siteLocale);
+  // Follow the menu language automatically so titles and summaries read in every locale.
+  useEffect(() => { setGlobalLang(siteLocale === "en" ? null : siteLocale); }, [siteLocale]);
   
   const [selectedPrimeId, setSelectedPrimeId] = useState<number | null>(null);
     const { favorites: watchTonightIds, toggleFavorite: toggleWatchTonight } = useAuth();
