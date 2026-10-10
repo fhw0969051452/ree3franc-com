@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Examiner le rapport Search Console : vidéos secondaires distinctes de l’indexation des pages ; ne pas retirer les médias.
+- [ ] SEO vidéo : créer de véritables pages de lecture dédiées ; diagnostic Google fourni daté du 08/10, nouvelle exploration Google nécessaire pour confirmer l’état actuel.
+- [x] Menu et médias : radial optionnel, clavier, inertie, lecture tranquille, transitions et cadrage personnel local.
 - [ ] Programme premium sélectionné : menu radial/clavier/inertie/RTL, lecture tranquille, transitions et recadrage personnel des médias, audit 18 langues et résumés, vérification des galeries et trailers, démarrage léger, textures compressées, batterie et mises à jour PWA.
 - [ ] Studio premium : personnages articulés, pieds ancrés, pulsation audio, transitions de danse, animations humaines autorisées, public expressif, scène de concert, grands décors, tenues et caméras.
 - [ ] Hub premium : quais à plusieurs niveaux avec escaliers/passerelles/ascenseurs, collisions précises et ferry visitable avec pont/cabines/salon.

@@ -8,6 +8,9 @@ import { translateFree } from '@/lib/freeTranslate';
 import YouTubeEmbed from '@/components/YouTubeEmbed';
 import { cleanSynopsis, importedVersion, PRESENTATION_LABELS, preloadImages, titleImages, titleName, titleTrailerId, type TrailerTitle } from '@/lib/trailerPresentation';
 import './TrailerPresentation.css';
+import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
+import { CrossfadeMedia } from '@/components/CrossfadeMedia';
+import { MediaPreferenceControls } from '@/components/MediaPreferenceControls';
 
 const PLAYER_LABELS: Record<string, [string, string, string]> = {
  fr:['VO sous-titrée','Version doublée','Bande-annonce indisponible'], en:['Original + subtitles','Dubbed version','Trailer unavailable'],
@@ -60,6 +63,7 @@ export default function TrailerPresentation({ items, scope, anime = true, onSele
  items: TrailerTitle[]; scope: string; anime?: boolean; onSelect?: (item: any) => void; children?: ReactNode;
 }) {
  const { locale } = useLocale();
+ const mediaPreferences = useMediaPreferences();
  const labels = PRESENTATION_LABELS[locale] || PRESENTATION_LABELS.fr;
  const [mode, setMode] = useState<'selection'|'synopsis'>(() => { try { return localStorage.getItem(`central20158.presentation.${scope}`) === 'synopsis' ? 'synopsis' : 'selection'; } catch { return 'selection'; } });
  const [index, setIndex] = useState(0);
@@ -85,13 +89,13 @@ export default function TrailerPresentation({ items, scope, anime = true, onSele
    return () => { live = false; };
  }, [synopsis, locale, mode]);
  useEffect(() => {
-   if (mode !== 'synopsis' || paused || hovered || loading || !items.length) return;
+   if (mediaPreferences.tranquil || mode !== 'synopsis' || paused || hovered || loading || !items.length) return;
    const timer = setInterval(() => {
      if (imageIndex + 1 < images.length) setImageIndex(i => i + 1);
      else { setImageIndex(0); setIndex(i => (i + 1) % items.length); }
    }, images.length > 1 ? 4500 : 14000);
    return () => clearInterval(timer);
- }, [mode, paused, hovered, loading, imageIndex, images.length, items.length]);
+ }, [mode, paused, hovered, loading, imageIndex, images.length, items.length, mediaPreferences.tranquil]);
  const changeMode = (next: 'selection'|'synopsis') => { setMode(next); try { localStorage.setItem(`central20158.presentation.${scope}`,next); } catch { /* Optional persistence. */ } };
  const navigate = (step: number) => { setIndex(i => (i + step + items.length) % items.length); setImageIndex(0); };
  return <div className="trailer-presentation mb-6" data-testid={`trailer-presentation-${scope}`}>
@@ -113,7 +117,7 @@ export default function TrailerPresentation({ items, scope, anime = true, onSele
     </div>
     <div className="grid items-start gap-6 lg:grid-cols-2">
      <div className="min-w-0 space-y-3" aria-label={labels[10]}>
-      {loading?<div className="flex aspect-video items-center justify-center"><Loader2 className="h-6 w-6 animate-spin" aria-label={labels[10]}/></div>:images.length?<><img className="trailer-gallery-main" src={images[imageIndex%images.length]} alt={`${titleName(current)} · ${imageIndex+1}`} draggable={false}/><div className="trailer-gallery-strip">{images.map((url,i)=><Button key={url} variant="ghost" aria-label={`${labels[10]} ${i+1}`} aria-pressed={imageIndex===i} onClick={()=>{setImageIndex(i);setPaused(true);}}><img className="trailer-gallery-thumb" src={url} alt={`${titleName(current)} · ${i+1}`} loading="lazy" draggable={false}/></Button>)}</div><p className="text-xs">{imageIndex+1} / {images.length}</p></>:<p>{labels[8]}</p>}
+      {loading?<div className="flex aspect-video items-center justify-center"><Loader2 className="h-6 w-6 animate-spin" aria-label={labels[10]}/></div>:images.length?<><div className="relative aspect-video"><CrossfadeMedia id={images[imageIndex%images.length]} kind="image" src={images[imageIndex%images.length]} className="trailer-gallery-main" alt={`${titleName(current)} · ${imageIndex+1}`} /></div><div className="trailer-gallery-strip">{images.map((url,i)=><Button key={url} variant="ghost" aria-label={`${labels[10]} ${i+1}`} aria-pressed={imageIndex===i} onClick={()=>{setImageIndex(i);setPaused(true);}}><img className="trailer-gallery-thumb" src={url} alt={`${titleName(current)} · ${i+1}`} loading="lazy" draggable={false}/></Button>)}</div><p className="text-xs">{imageIndex+1} / {images.length}</p><MediaPreferenceControls mediaId={images[imageIndex%images.length]} image /></>:<p>{labels[8]}</p>}
      </div>
      <div className="min-w-0"><PresentationPlayer item={current} locale={locale}/><div className="mt-4"/><p className="upcoming-static-text whitespace-pre-line text-sm leading-relaxed sm:text-base" data-testid="trailer-full-synopsis">{description}</p>{onSelect && <Button variant="glass" className="chrome-rgb-pill mt-5 gap-2" onClick={()=>onSelect(current)}><Play className="h-4 w-4"/>{labels[7]}</Button>}</div>
     </div>

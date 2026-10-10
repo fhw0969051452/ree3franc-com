@@ -1,13 +1,13 @@
 # Project architecture rules
 - Apply banner relief through shared semantic CSS tokens and delegated pointer events with individual CSS rotation, preserving carousel transforms, media controls and floating-banner resize/drag gestures.
-- Keep rubric panel movement on its top border, captured pointer gestures on generous resize edges, and external controls within viewport-safe bounds so touch and desktop interactions share one implementation.
+- Keep rubric gestures on safe edges; device-local radial/ring layouts use keyboard/RTL navigation, non-passive wheel events and time-based damping.
 - Share trailer presentation modes across catalogue pages; serve localized trailer versions and eight-image galleries from offline-imported static JSON (scripts/fetch-trailer-dubs.py), never runtime searches, so visitors trigger no paid or rate-limited lookups; fall back to cached public galleries when a title is not imported.
 - Share raised capsule styling between article modes and phone navigation using global semantic surface tokens, preserving carousel positioning transforms.
 - Persist button and rubric-carousel finishes independently in browser storage and apply scoped semantic token overrides so changing one never changes the other.
 
 - Store uploaded brand artwork through Lovable Assets and import its pointer in the interface, so large media stays outside the repository.
 - Version browser and installed-app icon URLs whenever brand imagery changes, so cached devices receive the new identity.
-- Keep the shared Footer mounted outside routed pages so its floating banner video continues playing across navigation.
+- Keep Footer outside routes; retain decoded media during local crossfades and gate timers/recovery on device-local quiet-reading and focal preferences.
 - Use LocaleContext and static UI dictionaries for instant interface localization without paid translation services or reloads.
 - Scope custom background images and slideshow selections by locale so changing one language never changes another language's visual rotation.
 - Render image and video media through the shared 3D carousel so rotating reels behave consistently across catalog pages.

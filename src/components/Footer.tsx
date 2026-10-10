@@ -3,6 +3,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 
 import { Link } from "react-router-dom";
 import { ArrowDownToLine, Bot, Compass, Film, Home, Mail, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
 import { BANNER_MEDIA_EVENT, getBannerMediaState, loadBannerMedia, resolveBannerMediaUrl, stepBannerMedia } from "@/lib/footerBannerMedia";
+import { CrossfadeMedia } from '@/components/CrossfadeMedia';
+import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
 import { loadSiteTheme } from "@/lib/siteAppearance";
 import { useLocale } from "@/contexts/LocaleContext";
 import type { UiKey } from "@/lib/uiI18n";
@@ -67,6 +69,7 @@ const DRAG_DISMISS_RATIO = 0.45;
 const DRAG_DISMISS_ARM = 0.5;
 
 export const Footer = () => {
+  const mediaPreferences = useMediaPreferences();
   const { t, locale } = useLocale();
   const destinations = ALL_DESTINATIONS.map(d => ({ ...d, label: t(d.key) }));
 
@@ -109,7 +112,6 @@ export const Footer = () => {
   const navHeightRef = useRef(0);
   const navRef = useRef<HTMLElement>(null);
   const inlineVideoRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   const extra = Math.max(0, box.height - bannerRatioHeight(box.width));
   const menuOpen = navHeight > 0 && extra >= navHeight;
@@ -137,10 +139,10 @@ export const Footer = () => {
     return () => { alive = false; };
   }, [currentMedia?.id]);
   useEffect(() => {
-    if (!mediaState.auto || mediaState.items.length < 2 || currentMedia?.kind !== "image") return;
+    if (mediaPreferences.tranquil || !mediaState.auto || mediaState.items.length < 2 || currentMedia?.kind !== "image") return;
     const timer = window.setTimeout(() => stepBannerMedia(1), 8000);
     return () => window.clearTimeout(timer);
-  }, [mediaState, currentMedia?.kind]);
+  }, [mediaState, currentMedia?.kind, mediaPreferences.tranquil]);
 
   // Le panneau « Fonds et défilement » peut changer la taille ou le mode de retrait.
   useEffect(() => {
@@ -178,29 +180,6 @@ export const Footer = () => {
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
   }, []);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const safePlay = () => {
-      if (navigator.userAgent.toLowerCase().includes("jsdom")) return;
-      const attempt = video.play();
-      if (attempt && typeof attempt.catch === "function") void attempt.catch(() => undefined);
-    };
-    video.muted = true;
-    safePlay();
-    const keepPlaying = () => {
-      if (!document.hidden) safePlay();
-    };
-    video.addEventListener("canplay", keepPlaying);
-    video.addEventListener("pause", keepPlaying);
-    document.addEventListener("visibilitychange", keepPlaying);
-    return () => {
-      video.removeEventListener("canplay", keepPlaying);
-      video.removeEventListener("pause", keepPlaying);
-      document.removeEventListener("visibilitychange", keepPlaying);
-    };
-  }, [mediaUrl, currentMedia?.kind]);
 
   useEffect(() => {
     const keepPanelVisible = () => {
@@ -419,26 +398,7 @@ export const Footer = () => {
           data-testid="footer-draggable-video"
         >
           <div className="absolute inset-0 overflow-hidden rounded-2xl" data-banner-depth>
-            {currentMedia?.kind === "image" ? (
-              <img src={mediaUrl} alt={t("bannerTitle")} className="absolute inset-0 h-full w-full object-cover object-center" data-testid="footer-menu-image" />
-            ) : (
-              <video
-                ref={videoRef}
-                key={mediaUrl ?? "none"}
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src={mediaUrl}
-                poster={FOOTER_BACKGROUND_IMAGE}
-                autoPlay
-                muted
-                loop={!mediaState.auto || mediaState.items.length < 2}
-                onEnded={() => stepBannerMedia(1)}
-                playsInline
-                preload="auto"
-                data-bg-video
-                aria-label={t("bannerTitle")}
-                data-testid="footer-menu-video"
-              />
-            )}
+            <CrossfadeMedia id={currentMedia?.id || 'fallback'} src={mediaUrl || FOOTER_BACKGROUND_VIDEO} kind={currentMedia?.kind || 'video'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed} loop={!mediaState.auto || mediaState.items.length < 2} onEnded={() => { if (mediaState.auto) stepBannerMedia(1); }} testId={currentMedia?.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
             <div className="absolute inset-x-0 top-0 z-[2] p-3 sm:p-5">
               <div className="mb-2 flex justify-end pr-12 sm:pr-14">
                 <span className="text-[10px] font-bold sm:text-xs" style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }} data-testid="footer-copyright">{t("bannerTitle")}</span>
