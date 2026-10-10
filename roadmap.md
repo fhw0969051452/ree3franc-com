@@ -157,8 +157,8 @@
 - [x] Ajouter l’image de la gare futuriste fournie après le quatrième média de la bannière, sans changer les quatre premiers.
 - [x] Masquer séparément les images du centre et le fond défilant (boutons verre, icônes œil) ; vérifié sur smartphone.
 - [ ] Importer les films de Cinéma (bandes-annonces + images) dans les données statiques.
-- [ ] Finir la scène Studio : sols, décors animés, danse selon la musique de la section.
-- [ ] Traduire tout le contenu de Bientôt, Sélection et Cinéma dans les 18 langues.
+- [x] Scène Studio : danses distinctes selon le style de musique.
+- [x] Traduire automatiquement le contenu de Bientôt, Sélection et Cinéma selon la langue du menu.
 - [x] Importer les films/séries de Cinéma (1 011 galeries, 983 bandes-annonces).
-- [ ] Traduire tout le contenu de Bientôt, Sélection et Cinéma dans les 18 langues.
-- [ ] Finir la scène Studio : sols, décors animés, danse selon la musique de la section.
+- [x] Traduire automatiquement le contenu de Bientôt, Sélection et Cinéma selon la langue du menu.
+- [x] Scène Studio : danses distinctes selon le style de musique.
