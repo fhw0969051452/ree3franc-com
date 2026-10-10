@@ -6,7 +6,7 @@ html:root body :is(
   .detached-bubble-panel, .raised-pill-rail, .rubrics-dialog,
   .site-mode-panel, .premium-media-controls, .border-background-toolbar,
   .audio-shell, .audio-orb, .rgb-card, .holo-card, .upcoming-glass-card,
-  .cinema-glass-panel, .trailer-synopsis, .trailer-inline-player,
+  .cinema-glass-panel, .cinema-description-panel, .trailer-synopsis, .trailer-inline-player,
   .hero-capture-banner, .root-hero-banner, .hero-banner-3d,
   [data-banner-depth], [data-testid="footer-draggable-video"],
   [data-testid="presentation-player"], [data-testid="catalog-floating-player"],
