@@ -237,7 +237,9 @@ export default function AnimeCatalog() {
   const [sortBy, setSortBy] = useState<"default" | "newest" | "score" | "alpha">("default");
   const [search, setSearch] = useState<string>("");
   const [debouncedSearch, setDebouncedSearch] = useState<string>("");
-  const [translationLang, setTranslationLang] = useState<string>("fr");
+  const [translationLang, setTranslationLang] = useState<string>(locale);
+  // Follow the menu language so Sélection content reads in every locale.
+  useEffect(() => { setTranslationLang(locale); }, [locale]);
   const [filterStatus, setFilterStatus] = useState<string>("all");
   const [topCardCount, setTopCardCount] = useState(8);
   useEffect(() => {
