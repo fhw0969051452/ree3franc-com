@@ -3,40 +3,47 @@
 .border-background-ribbon { width: 100%; height: 100%; animation: border-ribbon-roll 30s linear infinite alternate; }
 .border-background-tile { position: relative; width: 100%; height: 100%; overflow: hidden; }
 .border-background-image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-position: center; object-fit: cover; opacity: 1; filter: none; }
-.central-slideshow-image { position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 78%; z-index: 1; filter: none; overflow: hidden; border-radius: 24px; }
+.central-slideshow-image { position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 78%; z-index: 1; filter: none; overflow: visible; border-radius: 24px; }
 .central-slideshow-media { display: block; width: auto; height: auto; max-width: 78vw; max-height: 80vh; border-radius: inherit; }
 
-/* Plateau translucide en verre 3D, posé par-dessus l'image qui défile :
-   épaisseur bombée sur les bords, reflet statique, sans filtre sombre. */
+/* Clear inverted tray: raised crown and descending skirt outside the image.
+   The entire optical centre remains unpainted and unfiltered. */
 .central-slideshow-glass {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  inset: -14px -18px -18px;
+  z-index: 3;
+  border-radius: 42px / 38px;
   pointer-events: none;
-  background: linear-gradient(155deg, rgba(255,255,255,0.20), rgba(255,255,255,0.05) 45%, rgba(255,255,255,0.14) 100%);
-  backdrop-filter: blur(7px) saturate(1.15) brightness(1.12);
-  -webkit-backdrop-filter: blur(7px) saturate(1.15) brightness(1.12);
-  border: 1.5px solid rgba(255,255,255,0.40);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255,255,255,0.65),
-    inset 0 -16px 26px rgba(255,255,255,0.14),
-    inset 14px 0 20px rgba(255,255,255,0.12),
-    inset -14px 0 20px rgba(255,255,255,0.12),
-    0 22px 46px rgba(0,0,0,0.30),
-    0 4px 12px rgba(0,0,0,0.18);
-  transform: perspective(1200px) rotateX(2.5deg) rotateY(-2.5deg);
-  transform-origin: center;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1.5px solid var(--slideshow-glass-rim);
+  box-shadow: var(--slideshow-glass-drop-shadow);
 }
 .central-slideshow-glass::before {
   content: '';
   position: absolute;
-  inset: 6%;
-  border-radius: inherit;
-  background: linear-gradient(115deg, rgba(255,255,255,0.28), rgba(255,255,255,0) 38%, rgba(255,255,255,0) 68%, rgba(255,255,255,0.10));
-  mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.4) 55%, #000 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.4) 55%, #000 100%);
+  inset: 8px 10px 19px;
+  border-radius: 34px / 30px;
+  background: transparent;
+  border: 1px solid var(--slideshow-glass-rim);
+  box-shadow: var(--slideshow-glass-crown-shadow);
 }
-@media (max-width: 600px) { .central-slideshow-glass { transform: perspective(1000px) rotateX(1.5deg) rotateY(-1.5deg); } }
+.central-slideshow-glass::after {
+  content: '';
+  position: absolute;
+  inset: 5px 3px -9px;
+  border-radius: 42px / 38px;
+  background: transparent;
+  border: 1px solid var(--slideshow-glass-rim);
+  box-shadow: var(--slideshow-glass-skirt-shadow);
+}
+.central-slideshow-image.soft-interior-frame::after { border: 0; box-shadow: none; }
+@media (max-width: 600px) {
+  .central-slideshow-glass { inset: -10px -12px -14px; border-radius: 34px / 30px; }
+  .central-slideshow-glass::before { inset: 5px 7px 14px; border-radius: 28px / 25px; }
+  .central-slideshow-glass::after { inset: 4px 2px -7px; border-radius: 34px / 30px; }
+}
 .soft-interior-frame::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; border: 2px solid var(--slideshow-frame-border); box-shadow: var(--slideshow-frame-shadow); }
 [data-testid="global-video-background"] { background: transparent; }
 @media (max-width: 600px) { .central-slideshow-image { max-width: 90%; } .central-slideshow-media { max-width: 90vw; max-height: 80vh; } }
