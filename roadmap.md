@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] Programme premium sélectionné : menu radial/clavier/inertie/RTL, lecture tranquille, transitions et recadrage personnel des médias, audit 18 langues et résumés, vérification des galeries et trailers, démarrage léger, textures compressées, batterie et mises à jour PWA.
+- [ ] Studio premium : personnages articulés, pieds ancrés, pulsation audio, transitions de danse, animations humaines autorisées, public expressif, scène de concert, grands décors, tenues et caméras.
+- [ ] Hub premium : quais à plusieurs niveaux avec escaliers/passerelles/ascenseurs, collisions précises et ferry visitable avec pont/cabines/salon.
 - [ ] Renforcer l’épaisseur et la flexion des bannières image/vidéo, réduire la bannière mobile et vérifier les gestes.
 - [ ] Livrer 100 suggestions premium adaptées à Central 20158, en distinguant ressources et coûts éventuels.
 - [x] Arrondir et agrandir le menu des rubriques, simplifier les gestes tactiles, déplacer ses commandes sous le bord droit et vérifier la localisation.
