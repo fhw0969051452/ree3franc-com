@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo, useCallback } from "react";
 import { createPortal } from "react-dom";
+import { useAutoTranslate } from "@/hooks/useAutoTranslate";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
 import { ChevronDown, Zap, Heart, Play, Loader2, X, Languages, Move, VolumeX, AudioLines } from "lucide-react";
@@ -401,9 +402,9 @@ function UpcomingAutoReader({ items }: { items: any[] }) {
     return () => window.clearInterval(id);
   }, [hold, items.length]);
   const current = items[index % items.length];
+  const text = useAutoTranslate(String(current?.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
   if (!current) return null;
   const title = current.title?.english || current.title?.romaji || "";
-  const text = String(current.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   return (
     <div className="mb-8" data-testid="upcoming-auto-reader">
       <Carousel3DSection
