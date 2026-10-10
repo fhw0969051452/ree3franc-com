@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Renforcer l’épaisseur et la flexion des bannières image/vidéo, réduire la bannière mobile et vérifier les gestes.
+- [ ] Livrer 100 suggestions premium adaptées à Central 20158, en distinguant ressources et coûts éventuels.
 - [x] Arrondir et agrandir le menu des rubriques, simplifier les gestes tactiles, déplacer ses commandes sous le bord droit et vérifier la localisation.
 - [x] Ajouter les modes Sélection et Synopsis illustré sur Nouveautés, Cinéma et Sélection, avec une icône et jusqu’à huit images réelles par titre ; vérifier les trois pages.
 - [x] Corriger le clignotement / artefact visuel du lecteur sur Studio.
