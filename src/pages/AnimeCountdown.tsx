@@ -401,9 +401,9 @@ function UpcomingAutoReader({ items }: { items: any[] }) {
     return () => window.clearInterval(id);
   }, [hold, items.length]);
   const current = items[index % items.length];
+  const text = useAutoTranslate(String(current?.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
   if (!current) return null;
   const title = current.title?.english || current.title?.romaji || "";
-  const text = String(current.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   return (
     <div className="mb-8" data-testid="upcoming-auto-reader">
       <Carousel3DSection
