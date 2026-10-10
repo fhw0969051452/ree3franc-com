@@ -34,7 +34,7 @@ export function initBannerDepth() {
     active.dataset.bannerFlexing = 'true';
   };
   const move = (event: PointerEvent) => {
-    if (motion.matches || event.buttons || (event.pointerType === 'touch' && event.type !== 'pointerdown')) return;
+    if (motion.matches || (event.buttons && event.type !== 'pointerdown') || (event.pointerType === 'touch' && event.type !== 'pointerdown')) return;
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest('button, a, input, select, textarea, [data-resize-handle], .trailer-resize')) { reset(); return; }
     const banner = find(target);
@@ -51,7 +51,7 @@ export function initBannerDepth() {
     else reset();
   }, { passive: true });
   document.addEventListener('pointerout', event => {
-    if (active && (!(event.relatedTarget instanceof Node) || !active.contains(event.relatedTarget))) reset();
+    if (active && event.target instanceof Node && active.contains(event.target) && (!(event.relatedTarget instanceof Node) || !active.contains(event.relatedTarget))) reset();
   }, { passive: true });
   document.addEventListener('pointerup', reset, { passive: true });
   document.addEventListener('pointercancel', reset, { passive: true });
