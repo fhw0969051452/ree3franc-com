@@ -1,0 +1,5 @@
+Studio district: race, sedan-sports, suv (Kenney Car Kit 3.1), bench (Kenney Coaster Kit 1.0).
+Created/distributed by Kenney, https://kenney.nl.
+License: Creative Commons Zero (CC0), https://creativecommons.org/publicdomain/zero/1.0/.
+Verified from official pack pages and included licenses on 2026-10-10.
+Original texture maps embedded. Stylized game models, not photorealistic scans.

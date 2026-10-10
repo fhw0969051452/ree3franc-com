@@ -86,7 +86,7 @@ export const AiHub = () => {
               dpr={threeDSettings.dpr}
               frameloop="always"
               gl={{ antialias: Boolean(threeDSettings.antialias), powerPreference: "high-performance" }}
-              camera={{ position: [0, 3.4, 13.5], fov: 48 }}
+              camera={{ position: [0, 7.5, 23], fov: 52 }}
             >
               <color attach="background" args={[palette.white]} />
               <fog attach="fog" args={[palette.white, 22, 65]} />
@@ -95,7 +95,7 @@ export const AiHub = () => {
               <pointLight position={[-4, 2, 4]} color={palette.mint} intensity={3} distance={12} />
               <pointLight position={[4, 3, 3]} color={palette.rose} intensity={3} distance={12} />
               <Suspense fallback={null}>
-                <StudioPersonaScene persona={activeTab} audioLinked={audioLinked} palette={palette} world={world} crowdCount={shouldDisableHeavyEffects ? 16 : 40} />
+                <StudioPersonaScene persona={activeTab} audioLinked={audioLinked} palette={palette} world={world} crowdCount={shouldDisableHeavyEffects ? 16 : 28} />
                 {!shouldDisableHeavyEffects && (
                   <Environment resolution={64}>
                     <Lightformer intensity={2.2} position={[0, 5, 2]} scale={[8, 2, 1]} />
@@ -104,7 +104,7 @@ export const AiHub = () => {
                   </Environment>
                 )}
               </Suspense>
-              <OrbitControls enablePan={false} enableZoom minDistance={5.5} maxDistance={19} minPolarAngle={Math.PI / 3.2} maxPolarAngle={Math.PI / 2.05} minAzimuthAngle={-1.3} maxAzimuthAngle={1.3} target={[0, 1.5, 0]} />
+              <OrbitControls enablePan={false} enableZoom minDistance={7} maxDistance={29} minPolarAngle={Math.PI / 4} maxPolarAngle={Math.PI / 2.05} minAzimuthAngle={-1.3} maxAzimuthAngle={1.3} target={[0, 1.1, -2.5]} />
             </Canvas>}
           </div>
 

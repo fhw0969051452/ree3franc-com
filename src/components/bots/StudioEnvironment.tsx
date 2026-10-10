@@ -92,11 +92,11 @@ export function StudioEnvironment({ world, palette, audioLinked }: { world: Stud
     {world === "garden" && <group>
       <Repeated items={trees} color={palette.grass} shape="sphere" />
       <Repeated items={trees.map(t => ({ position: [t.position[0], 1.4, t.position[2]] as [number, number, number], scale: [.18, 2.8, .18] as [number, number, number] }))} color={palette.metal} shape="cylinder" />
-      <mesh position={[0, .25, -8]}><cylinderGeometry args={[2.4, 2.6, .5, 48]} /><meshStandardMaterial color={palette.stone} roughness={.45} /></mesh>
-      <mesh position={[0, .51, -8]} rotation-x={-Math.PI / 2}><circleGeometry args={[2.25, 48]} /><meshStandardMaterial color={palette.cyan} metalness={.5} roughness={.13} /></mesh>
-      <mesh position={[0, 1.3, -8]}><torusKnotGeometry args={[.6, .11, 64, 8]} /><meshStandardMaterial color={palette.gold} metalness={.85} roughness={.2} /></mesh>
       <Repeated items={ribs.slice(0, 4)} color={palette.white} />
     </group>}
+    <mesh position={[0, .25, -8]}><cylinderGeometry args={[2.4, 2.6, .5, 48]} /><meshStandardMaterial color={palette.stone} roughness={.45} /></mesh>
+    <mesh position={[0, .51, -8]} rotation-x={-Math.PI / 2}><circleGeometry args={[2.25, 48]} /><meshStandardMaterial color={palette.cyan} metalness={.5} roughness={.13} /></mesh>
+    <mesh position={[0, 1.05, -8]}><cylinderGeometry args={[.15, .24, 1.1, 16]} /><meshStandardMaterial color={palette.metal} metalness={.85} roughness={.2} /></mesh>
     {[-1, 1].map(side => <group key={side} position={[side * 5.6, 0, -6.3]}>
       <mesh position-y={.28}><cylinderGeometry args={[.65, .48, .56, 18]} /><meshStandardMaterial color={palette.white} roughness={.55} /></mesh>
       <mesh position-y={1.0}><sphereGeometry args={[.72, 16, 12]} /><meshStandardMaterial color={palette.grass} roughness={.8} /></mesh>
