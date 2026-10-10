@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Étendre le verre transparent bombé aux menus, barres, bannières, trailers, boutons et surfaces du site ; vérifier les interactions ordinateur et smartphone.
 - [x] Examiner le rapport Search Console : vidéos secondaires distinctes de l’indexation des pages ; ne pas retirer les médias.
 - [ ] SEO vidéo : créer de véritables pages de lecture dédiées ; diagnostic Google fourni daté du 08/10, nouvelle exploration Google nécessaire pour confirmer l’état actuel.
 - [x] Menu et médias : radial optionnel, clavier, inertie, lecture tranquille, transitions et cadrage personnel local.

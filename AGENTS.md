@@ -1,4 +1,5 @@
 # Project architecture rules
+- Apply site-wide clear glass through shared semantic rim/depth tokens and surface selectors, never extra overlays or replacement transforms, so carousel placement, media clarity and resize/drag hit targets remain intact.
 - Apply banner relief through shared semantic CSS tokens and delegated pointer events with individual CSS rotation, preserving carousel transforms, media controls and floating-banner resize/drag gestures.
 - Keep rubric gestures on safe edges; device-local radial/ring layouts use keyboard/RTL navigation, non-passive wheel events and time-based damping.
 - Share trailer presentation modes across catalogue pages; serve localized trailer versions and eight-image galleries from offline-imported static JSON (scripts/fetch-trailer-dubs.py), never runtime searches, so visitors trigger no paid or rate-limited lookups; fall back to cached public galleries when a title is not imported.
