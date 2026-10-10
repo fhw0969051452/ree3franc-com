@@ -170,3 +170,9 @@
 - [x] Importer les films/séries de Cinéma (1 011 galeries, 983 bandes-annonces).
 - [x] Traduire automatiquement le contenu de Bientôt, Sélection et Cinéma selon la langue du menu.
 - [x] Scène Studio : danses distinctes selon le style de musique.
+
+## Plateau de verre (demande 09:23)
+- [x] Plateau translucide de verre 3D, bombé sur les bords, posé au premier plan sur les images qui défilent au centre.
+
+## Demandes à intégrer (09:31)
+- [ ] Intégrer les nouvelles demandes au périmètre et les traiter.
