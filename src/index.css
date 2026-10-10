@@ -679,6 +679,12 @@ body[data-hide-decors] [data-animated-bg] {
     --background: 150 45% 4%;
     --slideshow-letterbox: 0 0% 4%;
     --page-surround: 0 0% 0%;
+    --slideshow-glass-light: 0 0% 100%;
+    --slideshow-glass-shadow: 0 0% 0%;
+    --slideshow-glass-rim: hsl(var(--slideshow-glass-light) / 0.72);
+    --slideshow-glass-crown-shadow: inset 0 2px 2px hsl(var(--slideshow-glass-light) / 0.85), inset 2px 0 3px hsl(var(--slideshow-glass-light) / 0.48), inset -2px 0 3px hsl(var(--slideshow-glass-light) / 0.48);
+    --slideshow-glass-drop-shadow: 0 3px 1px hsl(var(--slideshow-glass-light) / 0.52), 0 7px 0 -2px hsl(var(--slideshow-glass-shadow) / 0.22), 0 18px 16px -12px hsl(var(--slideshow-glass-shadow) / 0.42);
+    --slideshow-glass-skirt-shadow: inset 0 -3px 2px hsl(var(--slideshow-glass-light) / 0.88), inset 3px 0 2px hsl(var(--slideshow-glass-light) / 0.5), inset -3px 0 2px hsl(var(--slideshow-glass-light) / 0.5), 0 2px 3px hsl(var(--slideshow-glass-shadow) / 0.24);
     --slideshow-frame-border: hsl(0 0% 100% / 0.48);
     --slideshow-frame-shadow: inset 0 0 18px 5px hsl(var(--page-surround) / 0.48), inset 0 0 6px 2px hsl(0 0% 100% / 0.22);
     --upcoming-text-default: 0 0% 100%;
