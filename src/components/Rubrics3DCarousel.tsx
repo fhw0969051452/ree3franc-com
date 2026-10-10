@@ -1,94 +1,121 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import type { LucideIcon } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Link } from 'react-router-dom';
+import { CircleDot, Orbit, type LucideIcon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useLocale } from '@/contexts/LocaleContext';
+import { premiumText } from '@/lib/premiumUiI18n';
+import { decayVelocity, normalizedWheel } from '@/lib/carouselMotion';
 
 type Item = { to: string; label: string; icon: LucideIcon };
-
-/** Free two-way draggable 3D ring of rubrics (like the Monde video carousel). */
+const LAYOUT_KEY = 'central20158.rubrics-layout.v1';
 export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; onPick: () => void; isActive: (to: string) => boolean }) {
+  const { locale } = useLocale();
+  const rtl = locale === 'ar';
+  const [layout, setLayout] = useState<'ring' | 'radial'>(() => { try { return localStorage.getItem(LAYOUT_KEY) === 'radial' ? 'radial' : 'ring'; } catch { return 'ring'; } });
   const [angle, setAngle] = useState(0);
+  const angleRef = useRef(0);
   const [tilt, setTilt] = useState(-22);
   const [stageWidth, setStageWidth] = useState(420);
+  const [focused, setFocused] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
+  const links = useRef<Array<HTMLAnchorElement | null>>([]);
   const suppressClick = useRef(false);
-  const drag = useRef<{ x: number; y: number; a: number; t: number; moved: boolean; v: number; last: number } | null>(null);
+  const drag = useRef<{ x: number; y: number; a: number; t: number; moved: boolean; velocity: number; last: number; time: number } | null>(null);
   const raf = useRef(0);
+  const velocity = useRef(0);
   const step = 360 / Math.max(items.length, 1);
-  const baseRadius = Math.max(220, Math.round((items.length * 190) / (2 * Math.PI)));
-  const radius = Math.max(baseRadius, stageWidth * 0.44);
-  const scale = Math.min(1.2, Math.max(0.86, stageWidth / 780));
-
+  const baseRadius = Math.max(220, Math.round(items.length * 210 / (2 * Math.PI)));
+  const radius = Math.max(baseRadius, stageWidth * .44);
+  const scale = Math.min(1.2, Math.max(.86, stageWidth / 780));
+  const updateAngle = (value: number) => { angleRef.current = value; setAngle(value); };
+  const stop = () => { cancelAnimationFrame(raf.current); raf.current = 0; velocity.current = 0; };
+  const glide = (speed: number) => {
+    stop();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    velocity.current = speed;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min((now - last) / 1000, .05); last = now;
+      updateAngle(angleRef.current + velocity.current * dt);
+      velocity.current = decayVelocity(velocity.current, dt);
+      if (Math.abs(velocity.current) < 2) { raf.current = 0; updateAngle(Math.round(angleRef.current / step) * step); return; }
+      raf.current = requestAnimationFrame(tick);
+    };
+    raf.current = requestAnimationFrame(tick);
+  };
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
     const observer = new ResizeObserver(([entry]) => setStageWidth(entry.contentRect.width));
     observer.observe(stage);
-    return () => { observer.disconnect(); cancelAnimationFrame(raf.current); };
-  }, []);
-
-  const glide = (v: number) => {
-    cancelAnimationFrame(raf.current);
-    const tick = () => {
-      v *= 0.94;
-      if (Math.abs(v) < 0.05) { setAngle((a) => Math.round(a / step) * step); return; }
-      setAngle((a) => a + v);
-      raf.current = requestAnimationFrame(tick);
+    const wheel = (event: WheelEvent) => {
+      event.preventDefault(); event.stopPropagation();
+      if (layout === 'radial') { stage.scrollTop += normalizedWheel(event.deltaY, event.deltaMode, stage.clientHeight); return; }
+      const raw = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+      const delta = normalizedWheel(raw, event.deltaMode, stage.clientHeight) * (rtl ? -1 : 1);
+      if (!delta) return;
+      const change = -delta * .13;
+      updateAngle(angleRef.current + change);
+      glide(change * 14);
     };
-    raf.current = requestAnimationFrame(tick);
+    stage.addEventListener('wheel', wheel, { passive: false });
+    return () => { observer.disconnect(); stop(); stage.removeEventListener('wheel', wheel); };
+  }, [layout, rtl, step]);
+  const chooseLayout = (next: 'ring' | 'radial') => { stop(); setLayout(next); try { localStorage.setItem(LAYOUT_KEY, next); } catch { /* optional */ } };
+  const focusItem = (index: number) => {
+    if (!items.length) return;
+    stop();
+    const next = (index + items.length) % items.length;
+    setFocused(next);
+    updateAngle(-(rtl ? -1 : 1) * next * step);
+    links.current[next]?.focus({ preventScroll: true });
+    if (layout === 'radial') links.current[next]?.scrollIntoView({ block: 'nearest' });
   };
-
-  return (
-    <div
-      ref={stageRef}
-      className="rubrics-3d-stage"
-      onWheel={(event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
-        setAngle((current) => current - Math.sign(delta) * step * Math.min(2.2, Math.max(0.3, Math.abs(delta) / 80)));
+  const finishDrag = () => { const d = drag.current; drag.current = null; if (d?.moved) { suppressClick.current = true; glide(d.velocity); window.setTimeout(() => { suppressClick.current = false; }, 300); } };
+  return <>
+    <div className="rubrics-layout-options" role="group">
+      {(['ring','radial'] as const).map(value => <Button key={value} variant="ghost" size="icon" className="capture-pill" title={premiumText(locale, value)} aria-label={premiumText(locale, value)} aria-pressed={layout === value} onClick={() => chooseLayout(value)} data-testid={`rubrics-layout-${value}`}>{value === 'ring' ? <Orbit className="h-5 w-5" /> : <CircleDot className="h-5 w-5" />}</Button>)}
+    </div>
+    <div ref={stageRef} className={`rubrics-3d-stage ${layout === 'radial' ? 'rubrics-radial-stage' : ''}`} data-testid="rubrics-3d-carousel" data-layout={layout} dir={rtl ? 'rtl' : 'ltr'}
+      onKeyDown={event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End'].includes(event.key)) {
+          event.preventDefault();
+          focusItem(event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : focused + (event.key === 'ArrowLeft' ? (rtl ? 1 : -1) : event.key === 'ArrowRight' ? (rtl ? -1 : 1) : event.key === 'ArrowUp' ? -1 : 1));
+        }
       }}
-      onPointerDown={(e) => { cancelAnimationFrame(raf.current); drag.current = { x: e.clientX, y: e.clientY, a: angle, t: tilt, moved: false, v: 0, last: e.clientX }; }}
-      onPointerMove={(e) => {
+      onPointerDown={event => {
+        if (layout === 'radial' || event.button !== 0) return;
+        stop(); suppressClick.current = false;
+        drag.current = { x: event.clientX, y: event.clientY, a: angleRef.current, t: tilt, moved: false, velocity: 0, last: event.clientX, time: performance.now() };
+      }}
+      onPointerMove={event => {
         const d = drag.current; if (!d) return;
-        const dx = e.clientX - d.x, dy = e.clientY - d.y;
+        const dx = event.clientX - d.x, dy = event.clientY - d.y;
         if (Math.abs(dx) + Math.abs(dy) > 6) d.moved = true;
-        if (d.moved && !e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId);
-        d.v = (e.clientX - d.last) * 0.5; d.last = e.clientX;
-        setAngle(d.a + dx * 0.5);
-        setTilt(Math.max(-35, Math.min(25, d.t - dy * 0.25)));
+        if (!d.moved) return;
+        if (!event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.setPointerCapture(event.pointerId);
+        const now = performance.now();
+        d.velocity = Math.max(-600, Math.min(600, (event.clientX - d.last) * .5 / Math.max(.008, (now - d.time) / 1000)));
+        d.last = event.clientX; d.time = now;
+        updateAngle(d.a + dx * .5);
+        setTilt(Math.max(-35, Math.min(25, d.t - dy * .25)));
       }}
-      onPointerUp={() => { const d = drag.current; drag.current = null; suppressClick.current = Boolean(d?.moved); if (d?.moved) glide(d.v); }}
-      onPointerCancel={() => { drag.current = null; suppressClick.current = true; }}
-      onPointerLeave={() => { const d = drag.current; drag.current = null; suppressClick.current = Boolean(d?.moved); if (d?.moved) glide(d.v); }}
-      onClickCapture={(e) => { if (suppressClick.current) { e.preventDefault(); e.stopPropagation(); suppressClick.current = false; } }}
-      data-testid="rubrics-3d-carousel"
-    >
-      <div className="rubrics-3d-ring" style={{ transform: `scale(${scale}) translateZ(-${radius}px) rotateX(${tilt}deg) rotateY(${angle}deg)` }}>
+      onPointerUp={finishDrag}
+      onPointerCancel={() => { drag.current = null; stop(); suppressClick.current = true; }}
+      onPointerLeave={event => { if (!event.currentTarget.hasPointerCapture(event.pointerId)) finishDrag(); }}
+      onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
+      <nav aria-label={premiumText(locale, layout)} className={layout === 'radial' ? 'rubrics-radial-list' : 'rubrics-3d-ring'} style={layout === 'ring' ? { transform: `scale(${scale}) translateZ(-${radius}px) rotateX(${tilt}deg) rotateY(${angle}deg)` } : { height: Math.ceil(items.length / 8) * 350 }}>
         {items.map((item, i) => {
           const Icon = item.icon;
-          return (
-            item.to.endsWith(".html") ? (
-              <a key={item.to} href={item.to} draggable={false} onClick={onPick} className="rubrics-3d-card capture-pill" style={{ transform: `rotateY(${i * step}deg) translateZ(${radius}px)` }}>
-                <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
-                <span className="capture-pill-text">{item.label}</span>
-              </a>
-            ) : (
-            <Link
-              key={item.to}
-              to={item.to}
-              draggable={false}
-              onClick={onPick}
-              aria-current={isActive(item.to) ? "page" : undefined}
-              className="rubrics-3d-card capture-pill"
-              style={{ transform: `rotateY(${i * step}deg) translateZ(${radius}px)` }}
-            >
-              <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
-              <span className="capture-pill-text">{item.label}</span>
-            </Link>
-            )
-          );
+          const radialAngle = (i % 8 * 45 - 90) * Math.PI / 180;
+          const radialRadius = Math.min(132, Math.max(92, stageWidth / 2 - 56));
+          const style: CSSProperties = layout === 'ring' ? { transform: `rotateY(${i * step * (rtl ? -1 : 1)}deg) translateZ(${radius}px)` } : { top: Math.floor(i / 8) * 350 + 170, transform: `translate(-50%, -50%) translate(${Math.cos(radialAngle) * radialRadius * (rtl ? -1 : 1)}px, ${Math.sin(radialAngle) * radialRadius}px)` };
+          const props = { ref: (el: HTMLAnchorElement | null) => { links.current[i] = el; }, draggable: false, onClick: onPick, onFocus: () => { setFocused(i); if (!drag.current) { stop(); updateAngle(-i * step * (rtl ? -1 : 1)); } }, 'aria-current': isActive(item.to) ? 'page' as const : undefined, className: `capture-pill ${layout === 'ring' ? 'rubrics-3d-card' : 'rubrics-radial-card'}`, style };
+          const content = <><Icon aria-hidden="true" className="h-5 w-5 shrink-0" /><span className="capture-pill-text">{item.label}</span></>;
+          return item.to.endsWith('.html') ? <a key={item.to} href={item.to} {...props}>{content}</a> : <Link key={item.to} to={item.to} {...props}>{content}</Link>;
         })}
-      </div>
+      </nav>
     </div>
-  );
+  </>;
 }

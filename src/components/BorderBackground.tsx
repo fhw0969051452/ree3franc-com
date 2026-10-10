@@ -6,8 +6,10 @@ import { Button } from '@/components/ui/button';
 import { useLocale } from '@/contexts/LocaleContext';
 import { BORDER_EVENT, getBorderImages, getBorderSettings, saveBorderSettings } from '@/lib/borderBackgrounds';
 import './BorderBackground.css';
+import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
 
 export function BorderBackground() {
+  const preferences = useMediaPreferences();
   const { border: borderHidden } = useSlideshowVisibility();
   const { locale } = useLocale();
   const [revision, setRevision] = useState(0);
@@ -21,14 +23,14 @@ export function BorderBackground() {
   }, []);
   useEffect(() => { setIndex(0); }, [locale]);
   useEffect(() => {
-    if (!settings.playing || settings.pinned || settings.mode === 'hidden' || images.length < 2) return;
+    if (preferences.tranquil || !settings.playing || settings.pinned || settings.mode === 'hidden' || images.length < 2) return;
     const timer = window.setInterval(() => setIndex(value => (value + 1) % images.length), 20000);
     return () => window.clearInterval(timer);
-  }, [locale, settings.playing, settings.pinned, settings.mode, images.length, revision]);
+  }, [locale, settings.playing, settings.pinned, settings.mode, images.length, revision, preferences.tranquil]);
   const image = images[index % images.length];
   if (!image || borderHidden) return null;
   const french = locale === 'fr';
-  const moving = settings.playing && !settings.pinned;
+  const moving = settings.playing && !settings.pinned && !preferences.tranquil;
   const layer = (
     <div className="border-background-layer" data-mode={settings.mode} data-testid="border-background-layer" aria-hidden="true">
       {settings.mode !== 'hidden' && <div className="border-background-frame soft-interior-frame">

@@ -9,12 +9,14 @@ import {
 } from '@/lib/backgroundVideos';
 import { useLocale } from '@/contexts/LocaleContext';
 import './BorderBackground.css';
+import { useMediaPreferences, getMediaPreferences } from '@/lib/premiumMediaPrefs';
 
 const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
 const BACKGROUND_IMAGE_DISPLAY_MS = 20000;
 
 // Arrière-plan : uniquement la vidéo de fond, choisie (et mise en pause) par page.
 export const PremiumBorders = () => {
+  const mediaPreferences = useMediaPreferences();
   const { center: centerHidden } = useSlideshowVisibility();
   const backgroundVideoRef = useRef(null);
   const { locale } = useLocale();
@@ -31,7 +33,7 @@ export const PremiumBorders = () => {
   const activeBackgroundVideo = backgroundVideoSequence[sequenceIndex] ?? backgroundVideoSequence[0];
   const backgroundVideoUrl = activeBackgroundVideo.url;
   const isBackgroundImage = activeBackgroundVideo.mediaType === 'image';
-  const effectivePlaying = playing && !isHubBandwidthRoute;
+  const effectivePlaying = playing && !isHubBandwidthRoute && !mediaPreferences.tranquil;
 
 
   useEffect(() => {
@@ -58,6 +60,7 @@ export const PremiumBorders = () => {
     else video.pause();
 
     const resumeIfStuck = () => {
+      if (getMediaPreferences().tranquil || document.hidden) return;
       if (isHubBandwidthRoute) return;
       if (!isBackgroundVideoPlaying(pathname)) return;
       if (video.ended) return; // la vraie fin est gérée par le délai de boucle
@@ -67,6 +70,7 @@ export const PremiumBorders = () => {
     video.addEventListener('stalled', resumeIfStuck);
     video.addEventListener('suspend', resumeIfStuck);
     const watchdog = window.setInterval(() => {
+      if (getMediaPreferences().tranquil || document.hidden) return;
       if (isHubBandwidthRoute) return;
       if (!isBackgroundVideoPlaying(pathname)) return;
       if (video.paused && !video.ended) video.play().catch(() => {});
@@ -102,7 +106,7 @@ export const PremiumBorders = () => {
         }
         video.currentTime = 0;
         setResting(false);
-        if (isBackgroundVideoPlaying(pathname)) video.play().catch(() => {});
+        if (!getMediaPreferences().tranquil && isBackgroundVideoPlaying(pathname)) video.play().catch(() => {});
       }, BACKGROUND_VIDEO_LOOP_DELAY_MS);
     };
     video.addEventListener('ended', handleEnded);

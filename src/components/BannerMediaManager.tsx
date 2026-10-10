@@ -15,6 +15,8 @@ import {
 } from "@/lib/footerBannerMedia";
 import { SITE_THEME_EVENT, getSiteTheme, saveSiteTheme } from "@/lib/siteAppearance";
 
+import { MediaPreferenceControls } from '@/components/MediaPreferenceControls';
+
 const chip = "nav-theme-chip inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.65rem] uppercase tracking-[0.12em]";
 
 function SiteThemeOptions({ onNote }: { onNote: (m: string | null) => void }) {
@@ -79,6 +81,7 @@ export default function BannerMediaManager() {
   return (
     <>
       <SiteThemeOptions onNote={(m) => setNote({ message: m, localOnly: false })} />
+      <MediaPreferenceControls mediaId={state.items[state.index]?.id} image={state.items[state.index]?.kind === "image"} />
       <div className="mb-4 rounded-2xl border border-white/15 p-3" data-testid="banner-media-manager">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <p className="mr-auto text-xs uppercase tracking-[0.16em]">Vidéos et images de la bannière ({state.items.length})</p>
