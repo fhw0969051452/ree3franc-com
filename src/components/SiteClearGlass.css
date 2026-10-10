@@ -1,6 +1,6 @@
 /* Optical centres are unpainted; depth lives on the rim. No extra DOM,
    pseudo-elements or transforms: media and gesture hit targets stay intact. */
-html body :is(
+html:root body :is(
   .site-glass-card, .glass3d-panel, .glass-clear-panel, .glass-panel,
   .nav-bar-shell, .nav-theme-shell, .floating-dock-panel,
   .detached-bubble-panel, .raised-pill-rail, .rubrics-dialog,
@@ -23,7 +23,7 @@ html body :is(
 
 /* Only replace painted surface controls, never the invisible video activation
    sheet, colour samples, resize handles, checkboxes or sliders. */
-html body :is(button, .btn-interactive, .glass3d-btn, .capture-pill,
+html:root body :is(button, .btn-interactive, .glass3d-btn, .capture-pill,
   .nav-theme-chip, .cinema-chrome-pill, a[role="button"],
   .floating-dock-panel a, .rubrics-grid a, .site-mode-panel a,
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]), textarea, select
@@ -39,17 +39,17 @@ html body :is(button, .btn-interactive, .glass3d-btn, .capture-pill,
   text-shadow: var(--site-glass-text-shadow);
 }
 
-html body :is(button, .btn-interactive, .glass3d-btn, .capture-pill, .nav-theme-chip):not([data-testid="catalog-player-activate-sound-overlay"]):not([class*="swatch"]):not([data-rgb-exclude="true"]):is(:hover, :focus-visible) {
+html:root body :is(button, .btn-interactive, .glass3d-btn, .capture-pill, .nav-theme-chip):not([data-testid="catalog-player-activate-sound-overlay"]):not([class*="swatch"]):not([data-rgb-exclude="true"]):is(:hover, :focus-visible) {
   border-color: var(--site-glass-rim-active) !important;
   box-shadow: var(--site-glass-control-depth), 0 0 0 2px var(--site-glass-selection) !important;
 }
-html body :is(button, .capture-pill, .nav-theme-chip):not([class*="swatch"]):not([data-rgb-exclude="true"]):is([aria-pressed="true"], [aria-current="page"], :active) {
+html:root body :is(button, .capture-pill, .nav-theme-chip):not([class*="swatch"]):not([data-rgb-exclude="true"]):is([aria-pressed="true"], [aria-current="page"], :active) {
   border-color: var(--site-glass-rim-active) !important;
   box-shadow: var(--site-glass-control-pressed) !important;
 }
 
 /* Retain fixed RGB lettering; the new clear surface requires light tones. */
-html body :is(.capture-pill-text, .nav-theme-chip span:not(:has(svg))) {
+html:root body :is(.capture-pill-text, .nav-theme-chip span:not(:has(svg))) {
   background: var(--pill-dark-spectrum) !important;
   background-clip: text !important;
   -webkit-background-clip: text !important;
@@ -59,19 +59,19 @@ html body :is(.capture-pill-text, .nav-theme-chip span:not(:has(svg))) {
 }
 /* Remove old centre washes, shimmer sheets and blurred card halos only.
    Resizer indicators, media layers and carousel transforms are untouched. */
-html body :is(.audio-shell, .rgb-card, .holo-card, .btn-interactive, .glass3d-btn)::before,
-html body :is(.glass3d-btn, .nav-theme-shell)::after {
+html:root body :is(.audio-shell, .rgb-card, .holo-card, .btn-interactive, .glass3d-btn)::before,
+html:root body :is(.glass3d-btn, .nav-theme-shell)::after {
   content: none !important;
 }
-html body .trailer-gallery-main { background: transparent; }
-html body select option { background: hsl(var(--background)); color: hsl(var(--foreground)); }
+html:root body .trailer-gallery-main { background: transparent; }
+html:root body select option { background: hsl(var(--background)); color: hsl(var(--foreground)); }
 
 /* Independent finish settings now alter rim brightness, not the optical centre. */
 :root[data-button-finish="pearl"] { --site-glass-control-depth: var(--site-glass-pearl-depth); }
 :root[data-carousel-finish="pearl"] .rubrics-3d-stage { --site-glass-control-depth: var(--site-glass-pearl-depth); }
 :root[data-carousel-finish="dark"] .rubrics-3d-stage { --site-glass-control-depth: var(--site-glass-neutral-depth); }
 @media (max-width: 767px) {
-  html body :is(.nav-bar-shell, .floating-dock-panel, .rubrics-dialog) {
+  html:root body :is(.nav-bar-shell, .floating-dock-panel, .rubrics-dialog) {
     box-shadow: var(--site-glass-mobile-depth) !important;
   }
 }
