@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { StudioPeople } from "./StudioPeople";
 import { StudioEnvironment } from "./StudioEnvironment";
+import { StudioDistrict } from "./StudioDistrict";
 import { readStudioPalette, type StudioWorld, type StudioPalette } from "./studioPalette";
 
 export type StudioPersona = "scout" | "architect" | "sentinel";
@@ -12,7 +13,8 @@ export function StudioPersonaScene({ persona, audioLinked = true, crowdCount = 4
   const environment = world ?? (persona === "architect" ? "terrace" : persona === "sentinel" ? "garden" : "atrium");
   return <group>
     <StudioEnvironment world={environment} palette={palette} audioLinked={audioLinked} />
-    <StudioPeople count={crowdCount} palette={palette} audioLinked={audioLinked} />
+    <StudioDistrict palette={palette} />
+    <StudioPeople count={crowdCount} palette={palette} audioLinked={audioLinked} living />
   </group>;
 }
 

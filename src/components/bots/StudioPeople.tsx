@@ -3,8 +3,9 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { getStudioAudio } from "@/lib/studioAudioBus";
 import type { StudioPalette } from "./studioPalette";
+import { actionPose, blendPose, dancePose, neutralPose, solveLeg, steerVisitor, visitorRoute, type HumanAction } from "./studioMotion";
 
-type Part = { joint: string; at: [number, number, number]; size: [number, number, number]; shape: "round" | "capsule" | "shoe"; material: "suit" | "skin" | "trim" | "dark" | "accent" | "hair" | "trousers"; feature?: "hair" | "skirt" | "jacket" | "glasses" | "beard" };
+type Part = { joint: string; at: [number, number, number]; size: [number, number, number]; shape: "round" | "capsule" | "shoe"; material: "suit" | "skin" | "trim" | "dark" | "accent" | "hair" | "trousers"; feature?: "hair" | "skirt" | "jacket" | "glasses" | "beard" | "cup" | "phone" };
 const parts: Part[] = [
   { joint: "torso", at: [0, .015, 0], size: [.255, .30, .15], shape: "round", material: "suit" },
   { joint: "hips", at: [0, 0, 0], size: [.23, .14, .16], shape: "round", material: "suit" },
@@ -42,6 +43,12 @@ parts.push(
 );
 for (const side of [-1, 1]) parts.push({ joint: "head", at: [side * .067, .18, .163], size: [.047, .03, .009], shape: "round", material: "trim", feature: "glasses" });
 
+parts.push(
+  { joint: "handR", at: [0, -.13, .035], size: [.09, .13, .09], shape: "capsule", material: "accent", feature: "cup" },
+  { joint: "handR", at: [0, -.115, .065], size: [.08, .15, .018], shape: "shoe", material: "dark", feature: "phone" },
+  { joint: "handR", at: [0, -.115, .077], size: [.067, .125, .005], shape: "shoe", material: "accent", feature: "phone" },
+);
+
 function makeRig() {
   const root = new THREE.Object3D();
   const joints: Record<string, THREE.Object3D> = {};
@@ -64,8 +71,11 @@ function makeRig() {
   return { root, joints };
 }
 
-export function StudioPeople({ count, audioLinked, palette, variant = 0, animate = true }: { count: number; audioLinked: boolean; palette: StudioPalette; variant?: number; animate?: boolean }) {
+export function StudioPeople({ count, audioLinked, palette, variant = 0, animate = true, living = false }: { count: number; audioLinked: boolean; palette: StudioPalette; variant?: number; animate?: boolean; living?: boolean }) {
   const meshes = useRef<Array<THREE.InstancedMesh | null>>([]);
+  const elapsed = useRef(0);
+  const musicTime = useRef(0);
+  const diagnostics = useRef(0);
   const local = useMemo(() => new THREE.Object3D(), []);
   const matrix = useMemo(() => new THREE.Matrix4(), []);
   const people = useMemo(() => Array.from({ length: count + 1 }, (_, i) => {
@@ -81,8 +91,20 @@ export function StudioPeople({ count, audioLinked, palette, variant = 0, animate
     const lane = (i - 1) % 10;
     rig.root.position.set(i === 0 ? 0 : side * (3.3 + row * .8 + (lane % 3) * .55), 0, i === 0 ? .5 : -3.8 + Math.floor(lane / 3) * 1.65);
     rig.root.scale.set(i === 0 ? 1.45 : .83 + (seed % 5) * .05, i === 0 ? 1.45 : .83 + (seed % 7) * .045, i === 0 ? 1.45 : .83 + (seed % 5) * .05);
-    return { ...rig, seed, feminine, outfit: seed % 5, phase: i * 1.17, yaw: i === 0 ? 0 : side * -.6 };
-  }), [count, variant]);
+    const route = visitorRoute(i);
+    if (living && i > 0) {
+      const first = route[i % route.length];
+      rig.root.position.set(first.x, 0, first.z);
+    }
+    // Reserved seats: approach, sit down, rest and stand up without competing for one anchor.
+    const seated = living && i > 0 && i % 9 === 0;
+    if (seated) {
+      const seat = { x: side * 6.5 + (i % 3 - 1) * .55, z: -3, action: "sit" as const, duration: 12, facing: 0 };
+      route.unshift(seat);
+      rig.root.position.set(seat.x, 0, seat.z);
+    }
+    return { ...rig, seed, feminine, outfit: seed % 5, phase: i * 1.17, yaw: i === 0 ? 0 : side * -.6, route, stop: seated ? 0 : i % route.length, hold: seated ? 12 : i % 7, actionTime: 0, action: (seated ? "sit" : "idle") as HumanAction, pose: neutralPose(), vx: 0, vz: 0, gait: i * .6 };
+  }), [count, variant, living]);
   useEffect(() => {
     const colors = [palette.white, palette.cyan, palette.rose, palette.metal, palette.gold, palette.ink];
     meshes.current.forEach((mesh, index) => {
@@ -102,45 +124,82 @@ export function StudioPeople({ count, audioLinked, palette, variant = 0, animate
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     });
   }, [palette, people]);
-  useFrame(({ clock }, rawDelta) => {
+  useFrame(({ gl }, rawDelta) => {
     if (!animate && meshes.current[0]?.userData.initialized) return;
-    const dt = Math.min(rawDelta, .05);
+    const dt = animate ? Math.min(rawDelta, .05) : 0;
+    elapsed.current += dt;
     const audio = getStudioAudio();
+    // One persistent choreography clock; genre changes blend poses rather than restart the dance.
+    if (audioLinked && animate) musicTime.current += dt;
     const dance = audioLinked && animate;
-    const speed = /rock|metal|dubstep|electro/i.test(audio.genre) ? 5.6 : /jazz|class|ambiance/i.test(audio.genre) ? 2.6 : 4;
-    const energy = dance ? (audio.playing ? .35 + audio.energy * .65 : .35) : .06;
+    const positions = people.map(person => ({ x: person.root.position.x, z: person.root.position.z }));
     people.forEach((person, i) => {
       const j = person.joints;
-      const t = clock.elapsedTime * speed + person.phase;
-      const phrase = Math.floor(clock.elapsedTime / 6 + i * .3) % 4;
-      const beat = Math.sin(t);
-      // Genre-specific choreography: rock jumps/headbang, electro pumps, hip-hop bounce, soft sway.
-      const style = !dance ? 0 : /rock|metal|punk/i.test(audio.genre) ? 1 : /electro|dubstep|house|techno|edm/i.test(audio.genre) ? 2 : /hip|rap|funk|urban/i.test(audio.genre) ? 3 : /jazz|class|ambiance|lofi|chill/i.test(audio.genre) ? 4 : 0;
-      const jump = style === 1 ? Math.max(0, beat) * energy * .22 : style === 3 ? -Math.abs(beat) * energy * .08 : 0;
-      j.hips.position.y = .99 - Math.abs(beat) * energy * .06 + jump;
-      j.hips.rotation.y = Math.sin(t * (style === 4 ? .3 : .5)) * energy * (style === 4 ? .45 : .25);
-      j.torso.rotation.z = THREE.MathUtils.damp(j.torso.rotation.z, beat * energy * (style === 4 ? .2 : .1), 7, dt);
-      j.head.rotation.y = Math.sin(t * .25) * .2;
-      j.head.rotation.x = dance ? beat * (style === 1 ? .3 : style === 3 ? .15 : .06) : Math.sin(clock.elapsedTime) * .02;
-      person.root.rotation.y = person.yaw + Math.sin(t * .25) * energy * (style === 2 ? .5 : .18);
+      let action: HumanAction = i === 0 && dance ? "dance" : "idle";
+      if (living && i > 0) {
+        {
+          const target = person.route[person.stop];
+          const steering = steerVisitor(person.root.position.x, person.root.position.z, target.x, target.z, positions.filter((_, n) => n !== i));
+          if (steering.distance < .24 || person.hold > 0) {
+            if (person.hold <= 0) person.hold = target.duration;
+            person.hold -= dt;
+            action = target.action;
+            person.vx *= Math.exp(-8 * dt); person.vz *= Math.exp(-8 * dt);
+            const facing = target.facing ?? (Math.atan2(-person.root.position.x, 2 - person.root.position.z));
+            const angle = Math.atan2(Math.sin(facing - person.root.rotation.y), Math.cos(facing - person.root.rotation.y));
+            person.root.rotation.y += angle * (1 - Math.exp(-4 * dt));
+            if (person.hold <= 0) person.stop = (person.stop + 1) % person.route.length;
+          } else {
+            action = person.seed % 5 === 0 ? "run" : "walk";
+            const speed = action === "run" ? 1.8 : .9;
+            person.vx = THREE.MathUtils.damp(person.vx, steering.dx * speed, 4, dt);
+            person.vz = THREE.MathUtils.damp(person.vz, steering.dz * speed, 4, dt);
+            person.root.position.x += person.vx * dt;
+            person.root.position.z += person.vz * dt;
+            const facing = Math.atan2(person.vx, person.vz);
+            const angle = Math.atan2(Math.sin(facing - person.root.rotation.y), Math.cos(facing - person.root.rotation.y));
+            person.root.rotation.y += Math.max(-dt * 2.8, Math.min(dt * 2.8, angle));
+            person.gait += dt * Math.hypot(person.vx, person.vz);
+          }
+        }
+      } else if (i > 0) action = dance ? "dance" : "idle";
+      if (person.action !== action) person.actionTime = 0;
+      person.action = action;
+      person.actionTime += dt;
+      const speed = Math.hypot(person.vx, person.vz);
+      const targetPose = action === "dance"
+        ? dancePose(musicTime.current + (i === 0 ? 0 : person.phase * 3), audio.genre, audio.playing ? .45 + audio.energy * .55 : .6)
+        : actionPose(action, action === "walk" || action === "run" ? person.gait : action === "drink" ? person.actionTime % 7 : person.actionTime, speed);
+      if (action === "sit") targetPose.hips = .61 / person.root.scale.y;
+      person.pose = blendPose(person.pose, targetPose, 1 - Math.exp(-10 * (dt || .05)));
+      const p = person.pose;
+      j.hips.position.y = p.hips;
+      j.hips.rotation.set(0, p.twist * .35, 0);
+      j.torso.rotation.set(p.lean, p.twist, action === "dance" ? p.offsetX * .1 : 0);
+      j.head.rotation.set(p.head, action === "phone" ? -.12 : Math.sin(elapsed.current * .5 + person.phase) * .12, 0);
+      if (i === 0 || !living) {
+        person.root.position.x = p.offsetX;
+        person.root.position.z = (i === 0 ? .5 : -3.8 + Math.floor(((i - 1) % 10) / 3) * 1.65) + p.offsetZ;
+        if (i > 0) person.root.position.x += (i % 2 ? -1 : 1) * (3.3 + Math.floor((i - 1) / 10) * .8 + ((i - 1) % 3) * .55);
+        person.root.rotation.y = person.yaw + p.yaw;
+      }
       for (const side of [-1, 1]) {
-        const s = side < 0 ? "L" : "R";
-        const wave = Math.sin(t + side * 1.4);
-        const raised = dance && (phrase === 1 || (style === 2 && Math.sin(t * .5) > 0));
-        j[`arm${s}`].rotation.z = side * (raised ? 1.7 + wave * .25 : .12 + energy * (.25 + wave * .3));
-        j[`arm${s}`].rotation.x = THREE.MathUtils.damp(j[`arm${s}`].rotation.x, dance ? -.25 + wave * energy * .6 : -.08, 8, dt);
-        j[`elbow${s}`].rotation.x = dance ? -.5 - (.5 + Math.sin(t + side)) * energy * .65 : -.14;
-        j[`hand${s}`].rotation.z = wave * energy * .2;
-        j[`leg${s}`].rotation.x = dance ? wave * energy * .13 : 0;
-        j[`knee${s}`].rotation.x = dance ? Math.max(0, -wave) * energy * .25 : .025;
-        j[`foot${s}`].rotation.x = -j[`leg${s}`].rotation.x - j[`knee${s}`].rotation.x;
+        const sideName = side < 0 ? "L" : "R";
+        j[`arm${sideName}`].rotation.set(side < 0 ? p.armL : p.armR, 0, side < 0 ? p.spreadL : p.spreadR);
+        j[`elbow${sideName}`].rotation.set(side < 0 ? p.elbowL : p.elbowR, 0, 0);
+        j[`hand${sideName}`].rotation.set(0, p.wrist, side * p.wrist);
+        const leg = solveLeg(p.hips, side < 0 ? p.footLZ : p.footRZ, side < 0 ? p.liftL : p.liftR);
+        const spread = (side < 0 ? p.footLX + .115 : p.footRX - .115);
+        j[`leg${sideName}`].rotation.set(leg.hip, 0, -spread);
+        j[`knee${sideName}`].rotation.set(leg.knee, 0, 0);
+        j[`foot${sideName}`].rotation.set(leg.foot, 0, spread);
       }
       person.root.updateMatrixWorld(true);
       parts.forEach((part, p) => {
         const mesh = meshes.current[p];
         if (!mesh) return;
         local.position.set(...part.at); local.scale.set(...part.size); local.rotation.set(0, 0, 0);
-        const visible = !part.feature || (part.feature === "hair" && person.feminine && person.seed % 2 === 0) || (part.feature === "skirt" && person.feminine && person.outfit === 2) || (part.feature === "jacket" && person.outfit === 1) || (part.feature === "glasses" && person.seed % 4 === 0) || (part.feature === "beard" && !person.feminine && person.seed % 2 === 0);
+        const visible = !part.feature || (part.feature === "cup" && person.action === "drink") || (part.feature === "phone" && person.action === "phone") || (part.feature === "hair" && person.feminine && person.seed % 2 === 0) || (part.feature === "skirt" && person.feminine && person.outfit === 2) || (part.feature === "jacket" && person.outfit === 1) || (part.feature === "glasses" && person.seed % 4 === 0) || (part.feature === "beard" && !person.feminine && person.seed % 2 === 0);
         if (!visible) local.scale.setScalar(0);
         if (part.joint.startsWith("elbow") && person.outfit === 3 && part.material === "suit") local.scale.y *= .6;
         if (part.joint === "head" && part.material === "skin" && part.at[2] > .16) local.scale.z *= .8 + person.seed % 4 * .16;
@@ -150,6 +209,13 @@ export function StudioPeople({ count, audioLinked, palette, variant = 0, animate
       });
     });
     meshes.current.forEach(mesh => { if (mesh) { mesh.instanceMatrix.needsUpdate = true; mesh.userData.initialized = true; } });
+    if (living && elapsed.current - diagnostics.current > 1) {
+      diagnostics.current = elapsed.current;
+      gl.domElement.dataset.studioActions = Array.from(new Set(people.map(p => p.action))).join(",");
+      gl.domElement.dataset.studioTime = elapsed.current.toFixed(1);
+      gl.domElement.dataset.studioVisitor = people[1]?.root.position.toArray().map(v => v.toFixed(2)).join(",");
+      gl.domElement.dataset.studioMusic = audio.playing ? audio.genre : "paused";
+    }
   });
   
   return <group>{parts.map((part, index) => <instancedMesh key={index} ref={mesh => { meshes.current[index] = mesh; }} args={[undefined, undefined, people.length]} frustumCulled={false} castShadow={index < 8}>
