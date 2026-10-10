@@ -1,7 +1,7 @@
 // Builds the crawlable, JavaScript-free directory (public/repertoire*.html) from the
 // cached catalogue (scripts/data/repertoire-*.json, refreshed by fetch-repertoire-data.ts).
 // Rubrics stacked in order → categories → A-Z cards (poster + title + trailer), paginated.
-import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 const BASE = "https://ree-3.com";
@@ -9,7 +9,7 @@ const PUB = resolve("public");
 const PER_PAGE = 400;
 const VERIFY = ["nRA_Yjav-lJh3q9ecwEhKlnszV76VzD1mlrFUX8fXak"];
 
-type Item = { title: string; year?: string; summary?: string; image: string; genre: string; trailer?: string; kind: string };
+type Item = { title: string; year?: string; summary?: string; image: string; genre: string; trailer?: string; kind: string; _play?: string };
 type Rubric = { slug: string; name: string; intro: string; items: Item[]; schema: string };
 
 const esc = (s: unknown) => String(s ?? "").replace(/[<>&"']/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;" }[c]!));
@@ -18,6 +18,10 @@ const slug = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").t
 const load = (n: string): Item[] => { const dir = resolve("scripts/data"); if (!existsSync(dir)) return []; return readdirSync(dir).filter((f) => new RegExp(`^repertoire-${n}(-\\d+)?\\.json$`).test(f)).flatMap((f) => JSON.parse(readFileSync(resolve(dir, f), "utf8"))); };
 const dedupe = (l: Item[]) => { const s = new Set<string>(); return l.filter((i) => { const k = `${i.title}|${i.year}`.toLowerCase(); if (!i.title || s.has(k)) return false; s.add(k); return true; }); };
 const pageUrl = (r: string, n: number) => `/repertoire-${r}${n > 1 ? `-${n}` : ""}.html`;
+// Dedicated trailer play pages: static .html for the top YouTube trailers (capped
+// well below the 50,000-file publish limit), dynamic /lecture/… routes for the rest.
+const MAX_TRAILER_PAGES = Math.max(0, Number(process.env.MAX_TRAILER_PAGES ?? 12000));
+const ytId = (u = "") => { const m = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/); return m ? m[1] : ""; };
 
 const GENRE_FR: Record<string, string> = { Action: "Action", Adventure: "Aventure", Comedy: "Comédie", Drama: "Drame", Fantasy: "Fantastique", Horror: "Horreur", Mystery: "Mystère", Romance: "Romance", "Sci-Fi": "Science-fiction", "Science-Fiction": "Science-fiction", "Slice of Life": "Tranche de vie", Sports: "Sport", Supernatural: "Surnaturel", Thriller: "Thriller", Crime: "Policier", Family: "Famille", Documentary: "Documentaire", History: "Histoire", Music: "Musique", Musical: "Comédie musicale", War: "Guerre", Western: "Western", Children: "Jeunesse", Kids: "Jeunesse", "Kids & Family": "Famille", Ecchi: "Ecchi", Mecha: "Mecha", "Mahou Shoujo": "Magical girl", Psychological: "Psychologique", Legal: "Judiciaire", Medical: "Médical", Espionage: "Espionnage", Food: "Cuisine", Travel: "Voyage", Nature: "Nature", Scripted: "Fiction", Reality: "Téléréalité", "Talk Show": "Talk-show", "Game Show": "Jeu télévisé", News: "Information", Variety: "Divertissement", Sport: "Sport" };
 const fr = (g: string) => GENRE_FR[g] ?? g;
@@ -25,7 +29,7 @@ const fr = (g: string) => GENRE_FR[g] ?? g;
 function card(i: Item, r: Rubric) {
   const label = r.slug.includes("film") ? "film" : "série";
   const alt = `${i.title}${i.year ? ` (${i.year})` : ""} — affiche ${label}${i.trailer ? " et bande-annonce" : ""}`;
-  return `<li><img src="${esc(i.image)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="180" height="270"><h4>${esc(i.title)}</h4><p class="y">${i.year ? esc(i.year) + " · " : ""}${esc(fr(i.genre))}</p>${i.summary ? `<p>${esc(clip(i.summary))}</p>` : ""}${i.trailer ? `<a href="${esc(i.trailer)}" rel="nofollow noopener" target="_blank">▶ Bande-annonce ${esc(i.title)}</a>` : ""}</li>`;
+  return `<li><img src="${esc(i.image)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="180" height="270"><h4>${esc(i.title)}</h4><p class="y">${i.year ? esc(i.year) + " · " : ""}${esc(fr(i.genre))}</p>${i.summary ? `<p>${esc(clip(i.summary))}</p>` : ""}${i.trailer ? `<a href="${esc(i._play || i.trailer)}">▶ Bande-annonce ${esc(i.title)}</a>` : ""}</li>`;
 }
 
 function shell(title: string, desc: string, path: string, body: string, ld: object[], extraHead = "") {
@@ -35,7 +39,7 @@ ${VERIFY.map((v) => `<meta name="google-site-verification" content="${v}">`).joi
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${path}"><meta property="og:type" content="website"><meta property="og:site_name" content="Central 20158"><meta name="twitter:card" content="summary_large_image">${extraHead}
 <link rel="icon" href="/central-app-32-v26.png">
-<style>body{margin:0;background:#06100c;color:#e8fff6;font:16px/1.5 system-ui,sans-serif}header,main,footer{max-width:1240px;margin:auto;padding:16px}a{color:#00ff9d}h1{font-size:2rem;margin:.4em 0}h2{border-bottom:2px solid #10b981;padding-bottom:6px;margin-top:40px}h3{color:#22d3ee;margin-top:28px}main ul.g{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}ul.g li{background:#0c1d16;border-radius:10px;padding:8px;font-size:.82rem}ul.g img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:#122}ul.g h4{margin:6px 0 2px;font-size:.95rem;color:#fff}.y{color:#9fe;margin:0}nav a{margin-right:14px;display:inline-block}.pg a,.pg b{margin:0 4px}.toc a{white-space:nowrap}</style>
+<style>body{margin:0;background:#06100c;color:#e8fff6;font:16px/1.5 system-ui,sans-serif}header,main,footer{max-width:1240px;margin:auto;padding:16px}a{color:#00ff9d}h1{font-size:2rem;margin:.4em 0}h2{border-bottom:2px solid #10b981;padding-bottom:6px;margin-top:40px}h3{color:#22d3ee;margin-top:28px}main ul.g{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}ul.g li{background:#0c1d16;border-radius:10px;padding:8px;font-size:.82rem}ul.g img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:#122}ul.g h4{margin:6px 0 2px;font-size:.95rem;color:#fff}.y{color:#9fe;margin:0}nav a{margin-right:14px;display:inline-block}.pg a,.pg b{margin:0 4px}.toc a{white-space:nowrap}.player{position:relative;aspect-ratio:16/9;max-width:840px;margin:14px auto}.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}.cta a{color:#22d3ee}</style>
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("")}
 </head><body><header><nav aria-label="Rubriques"><a href="/">Central 20158</a><a href="/repertoire.html">Répertoire</a>${RUBRICS.map((r) => `<a href="${pageUrl(r.slug, 1)}">${esc(r.name)}</a>`).join("")}<a href="/selection">Sélection</a><a href="/actus">Actus</a><a href="/magasin">Magasin</a></nav></header><main>${body}</main><footer><p>© Central 20158 — <a href="/">Ouvrir le site</a> · <a href="/repertoire.html">Plan du répertoire</a></p></footer></body></html>`;
 }
@@ -57,6 +61,84 @@ function main() {
   const total = RUBRICS.reduce((n, r) => n + r.items.length, 0);
   const trailers = RUBRICS.reduce((n, r) => n + r.items.filter((i) => i.trailer).length, 0);
 
+  // Dedicated playback pages: static /trailer/<rubric>/<slug>.html for the top
+  // YouTube trailers, dynamic /lecture/<rubric>/<slug> for the long tail; every
+  // trailer is reachable from a real play page and listed in the sitemaps.
+  const slugOf = new Map<Item, string>();
+  const staticPlay = new Set<string>();
+  const chosen = new Set<Item>();
+  const trailerGroups: { rub: Rubric; items: Item[]; pageOf: Map<Item, number> }[] = [];
+  for (const r of RUBRICS) {
+    const sorted = [...r.items].sort((a, b) => fr(a.genre).localeCompare(fr(b.genre), "fr") || a.title.localeCompare(b.title, "fr"));
+    const pageOf = new Map<Item, number>();
+    sorted.forEach((i, n) => pageOf.set(i, Math.floor(n / PER_PAGE) + 1));
+    const used = new Map<string, number>();
+    const items = r.items.filter((i) => i.trailer);
+    for (const i of items) {
+      let s = slug(i.title); const n = (used.get(s) ?? 0) + 1; used.set(s, n);
+      if (n > 1) s = `${s}-${n}`;
+      slugOf.set(i, s);
+    }
+    trailerGroups.push({ rub: r, items, pageOf });
+  }
+  // Round-robin across rubrics so each rubric gets a fair share of static pages.
+  let qi = 0;
+  while (chosen.size < MAX_TRAILER_PAGES) {
+    let added = false;
+    for (const g of trailerGroups) {
+      if (qi < g.items.length && ytId(g.items[qi].trailer) && chosen.size < MAX_TRAILER_PAGES) { chosen.add(g.items[qi]); added = true; }
+    }
+    if (!added) break;
+    qi++;
+  }
+  for (const g of trailerGroups) {
+    for (const i of g.items) {
+      const s = slugOf.get(i)!;
+      i._play = chosen.has(i) ? `/trailer/${g.rub.slug}/${s}.html` : `/lecture/${g.rub.slug}/${s}`;
+    }
+  }
+  // Keep the directories alive (never rm -rf them: the dev server caches
+  // negative directory entries); only refresh their files.
+  mkdirSync(resolve(PUB, "trailer-catalog"), { recursive: true });
+  for (const f of readdirSync(resolve(PUB, "trailer-catalog"))) if (f.endsWith(".json")) rmSync(resolve(PUB, `trailer-catalog/${f}`));
+  for (const g of trailerGroups) {
+    writeFileSync(resolve(PUB, `trailer-catalog/${g.rub.slug}.json`), JSON.stringify(g.items.map((i) => ({ s: slugOf.get(i), t: i.title, y: i.year || undefined, i: i.image, g: fr(i.genre), tr: i.trailer, d: i.summary ? clip(i.summary, 160) : undefined }))));
+  }
+  mkdirSync(resolve(PUB, "trailer"), { recursive: true });
+  for (const g of trailerGroups) {
+    mkdirSync(resolve(PUB, `trailer/${g.rub.slug}`), { recursive: true });
+    for (const f of readdirSync(resolve(PUB, `trailer/${g.rub.slug}`))) if (f.endsWith(".html")) rmSync(resolve(PUB, `trailer/${g.rub.slug}/${f}`));
+  }
+  for (const d of readdirSync(resolve(PUB, "trailer"))) if (!RUBRICS.some((r) => r.slug === d)) rmSync(resolve(PUB, `trailer/${d}`), { recursive: true, force: true });
+  const backUrl = (rub: Rubric, page: number) => pageUrl(rub.slug, page);
+  for (const g of trailerGroups) {
+    for (const i of g.items) {
+      if (!chosen.has(i)) continue;
+      const s = slugOf.get(i)!;
+      const path = `/trailer/${g.rub.slug}/${s}.html`;
+      const embed = `https://www.youtube.com/embed/${ytId(i.trailer!)}?rel=0&modestbranding=1`;
+      const page = g.pageOf.get(i) ?? 1;
+      const ld = [
+        { "@context": "https://schema.org", "@type": "VideoObject", name: `${i.title} — bande-annonce`, description: clip(i.summary || `Bande-annonce officielle de ${i.title} sur Central 20158.`, 160), thumbnailUrl: i.image, uploadDate: `${i.year || "2024"}-01-01`, embedUrl: embed, contentUrl: i.trailer },
+        { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Central 20158", item: BASE + "/" },
+          { "@type": "ListItem", position: 2, name: "Répertoire", item: `${BASE}/repertoire.html` },
+          { "@type": "ListItem", position: 3, name: g.rub.name, item: `${BASE}${pageUrl(g.rub.slug, 1)}` },
+          { "@type": "ListItem", position: 4, name: `Bande-annonce ${i.title}`, item: `${BASE}${path}` },
+        ] },
+      ];
+      const body = `<h1>Bande-annonce ${esc(i.title)}${i.year ? ` (${esc(i.year)})` : ""} — Central 20158</h1>` +
+        `<figure class="player"><iframe src="${embed}" title="${esc(`${i.title} — bande-annonce`)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></figure>` +
+        `<p class="y">${i.year ? esc(i.year) + " · " : ""}${esc(fr(i.genre))} — lecture de la bande-annonce sur Central 20158.</p>` +
+        (i.summary ? `<p>${esc(clip(i.summary))}</p>` : "") +
+        `<p><a href="${esc(backUrl(g.rub, page))}">← Retour à ${esc(g.rub.name)}</a> · <a href="${esc(g.rub.slug.includes("film") && !g.rub.slug.includes("anime") ? "/cinema" : "/selection")}">Ouvrir la rubrique du site</a></p>`;
+      writeFileSync(resolve(PUB, path.replace(/^\//, "")), shell(`Bande-annonce ${i.title}${i.year ? ` (${i.year})` : ""} | Central 20158`, `Regardez la bande-annonce de ${i.title}${i.year ? ` (${i.year})` : ""} directement sur Central 20158 — ${fr(i.genre)}${i.year ? `, ${i.year}` : ""}.`, path, body, ld));
+      staticPlay.add(`${g.rub.slug}|${s}`);
+    }
+  }
+  const staticCount = chosen.size;
+
+
   for (const r of RUBRICS) {
     // order: category (A-Z), then title (A-Z) — sections stacked
     const sorted = [...r.items].sort((a, b) => fr(a.genre).localeCompare(fr(b.genre), "fr") || a.title.localeCompare(b.title, "fr"));
@@ -75,7 +157,7 @@ function main() {
         groups.map(([g, l]) => `<section><h2 id="${slug(g)}">${esc(r.name)} · ${esc(g)}</h2><ul class="g">${l.map((i) => card(i, r)).join("")}</ul></section>`).join("") + pg;
       const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: `${r.name} ${range}`, url: `${BASE}${path}`, isPartOf: { "@type": "WebSite", name: "Central 20158", url: BASE },
         breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Central 20158", item: BASE + "/" }, { "@type": "ListItem", position: 2, name: "Répertoire", item: `${BASE}/repertoire.html` }, { "@type": "ListItem", position: 3, name: r.name, item: `${BASE}${pageUrl(r.slug, 1)}` }] },
-        mainEntity: { "@type": "ItemList", numberOfItems: chunk.length, itemListElement: chunk.map((i, n) => ({ "@type": "ListItem", position: (p - 1) * PER_PAGE + n + 1, item: { "@type": r.schema, name: i.title, image: i.image, genre: fr(i.genre), ...(i.year ? { dateCreated: i.year } : {}), ...(i.trailer && /youtube|apple/.test(i.trailer) ? { trailer: { "@type": "VideoObject", name: `${i.title} — bande-annonce`, description: clip(i.summary || `Bande-annonce de ${i.title}`, 140), thumbnailUrl: i.image, contentUrl: i.trailer, uploadDate: `${i.year || "2024"}-01-01` } } : {}) } })) } };
+        mainEntity: { "@type": "ItemList", numberOfItems: chunk.length, itemListElement: chunk.map((i, n) => ({ "@type": "ListItem", position: (p - 1) * PER_PAGE + n + 1, item: { "@type": r.schema, name: i.title, image: i.image, genre: fr(i.genre), ...(i.year ? { dateCreated: i.year } : {}), ...(i.trailer && /youtube|apple/.test(i.trailer) ? { trailer: { "@type": "VideoObject", name: `${i.title} — bande-annonce`, description: clip(i.summary || `Bande-annonce de ${i.title}`, 140), thumbnailUrl: i.image, contentUrl: i.trailer, ...(ytId(i.trailer) ? { embedUrl: `https://www.youtube.com/embed/${ytId(i.trailer)}` } : {}), uploadDate: `${i.year || "2024"}-01-01` } } : {}) } })) } };
       const head = (p > 1 ? `<link rel="prev" href="${BASE}${pageUrl(r.slug, p - 1)}">` : "") + (p < pages ? `<link rel="next" href="${BASE}${pageUrl(r.slug, p + 1)}">` : "");
       writeFileSync(resolve(PUB, path.slice(1)), shell(`${r.name} ${range}${p > 1 ? ` (page ${p})` : ""} : affiches et bandes-annonces | Central 20158`, `${r.name} ${range} : ${chunk.length} titres avec affiche, résumé et bande-annonce sur Central 20158.`, path, body, [ld], head));
       (perRubric[r.slug] ??= []).push(`<url><loc>${BASE}${path}</loc>${chunk.slice(0, 400).map((i) => `<image:image><image:loc>${esc(i.image)}</image:loc><image:title>${esc(i.title)}</image:title></image:image>`).join("")}</url>`);
@@ -96,8 +178,29 @@ function main() {
       sitemapUrls.push(name);
     }
   }
-  writeFileSync(resolve(PUB, "sitemap-repertoire.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${BASE}/sitemap-repertoire-index.xml</loc></sitemap>${files.map((f) => `<sitemap><loc>${BASE}/${f}</loc></sitemap>`).join("")}</sitemapindex>`);
+  // Trailer play-page sitemaps: one URL per trailer, static when prerendered else /lecture/…
+  const trailerUrls: string[] = [`<url><loc>${BASE}/medias.html</loc></url>`];
+  for (const g of trailerGroups) {
+    for (const i of g.items) {
+      const s = slugOf.get(i)!;
+      const loc = staticPlay.has(`${g.rub.slug}|${s}`) ? `${BASE}/trailer/${g.rub.slug}/${s}.html` : `${BASE}/lecture/${g.rub.slug}/${s}`;
+      trailerUrls.push(`<url><loc>${loc}</loc><image:image><image:loc>${esc(i.image)}</image:loc><image:title>${esc(i.title)} — bande-annonce</image:title></image:image></url>`);
+    }
+  }
+  const tFiles: string[] = [];
+  for (let k = 0; k * 5000 < trailerUrls.length; k++) {
+    const name = `sitemap-trailer-${k + 1}.xml`; tFiles.push(name);
+    writeFileSync(resolve(PUB, name), `${head}${trailerUrls.slice(k * 5000, (k + 1) * 5000).join("")}</urlset>`);
+  }
+  writeFileSync(resolve(PUB, "sitemap-repertoire.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${BASE}/sitemap-repertoire-index.xml</loc></sitemap>${files.map((f) => `<sitemap><loc>${BASE}/${f}</loc></sitemap>`).join("")}${tFiles.map((f) => `<sitemap><loc>${BASE}/${f}</loc></sitemap>`).join("")}</sitemapindex>`);
   writeFileSync(resolve(PUB, "sitemap-repertoire-index.xml"), `${head}<url><loc>${BASE}/repertoire.html</loc></url></urlset>`);
-  console.log(`[repertoire] ${total} titles (${trailers} trailers), ${sitemapUrls.length + 1} pages`);
+  // Dedicated playback page for the site's own banner videos, so decorative
+  // media is also reachable on a real play page (Google video report).
+  const bannerVideos = readdirSync(PUB).filter((f) => /banner|background/.test(f) && /\.(mp4|webm)$/i.test(f)).sort();
+  const mediasBody = `<h1>Médias en lecture — Central 20158</h1><p>Les vidéos d'ambiance du site, lisibles ici avec contrôle de lecture.</p>` +
+    bannerVideos.map((f) => `<section><h2>${esc(f.replace(/\.(mp4|webm)$/i, "").replace(/[-_]/g, " "))}</h2><figure class="player"><video controls preload="metadata"><source src="${BASE}/${f}" type="video/${/\.webm$/i.test(f) ? "webm" : "mp4"}"></video></figure></section>`).join("");
+  writeFileSync(resolve(PUB, "medias.html"), shell("Médias en lecture | Central 20158", "Vidéos d'ambiance de Central 20158, lisibles directement sur cette page de lecture.", "/medias.html", mediasBody,
+    bannerVideos.map((f) => ({ "@context": "https://schema.org", "@type": "VideoObject", name: f.replace(/\.(mp4|webm)$/i, ""), contentUrl: `${BASE}/${f}`, uploadDate: "2026-01-01", description: `Vidéo d'ambiance ${f} de Central 20158, lisible sur cette page.` }))));
+  console.log(`[repertoire] ${total} titles (${trailers} trailers), ${staticCount} static play pages, ${trailerUrls.length} trailer URLs, ${sitemapUrls.length + 1 + tFiles.length} sitemap files`);
 }
 main();

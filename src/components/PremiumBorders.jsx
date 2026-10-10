@@ -144,6 +144,7 @@ export const PremiumBorders = () => {
           aria-hidden="true"
           data-testid="global-image-background"
         />
+        <div className="central-slideshow-glass" aria-hidden="true" />
         </div>
       ) : (
         <video
