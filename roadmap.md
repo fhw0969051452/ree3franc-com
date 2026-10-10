@@ -1,5 +1,6 @@
 # Roadmap
-- [ ] Studio vivant : déplacements orientés et évitement, actions quotidiennes avec objets, danse composée sur 180 secondes, parc/fontaine/bancs et véhicules importés ; vérifier la scène animée.
+- [x] Studio vivant : parcours orientés avec évitement local, marche/course, gestes boisson/téléphone, baisse/relève, assise avec transitions, danse procédurale composée sur 180 secondes, fontaine animée/bancs et trois véhicules CC0 ; déplacements et musique importée vérifiés.
+- [ ] Studio réalisme avancé : remplacer la chorégraphie procédurale par des captures humaines et les véhicules stylisés par des supercars/quads hyperréalistes ; nécessite des ressources autorisées adaptées, non fournies ni trouvées dans les packs CC0 vérifiés.
 - [x] Étendre le verre transparent bombé aux menus, barres, bannières, trailers, boutons et surfaces du site ; vérifier les interactions ordinateur et smartphone.
 - [x] Examiner le rapport Search Console : vidéos secondaires distinctes de l’indexation des pages ; ne pas retirer les médias.
 - [ ] SEO vidéo : créer de véritables pages de lecture dédiées ; diagnostic Google fourni daté du 08/10, nouvelle exploration Google nécessaire pour confirmer l’état actuel.
