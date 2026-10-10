@@ -114,16 +114,19 @@ export function StudioPeople({ count, audioLinked, palette, variant = 0, animate
       const t = clock.elapsedTime * speed + person.phase;
       const phrase = Math.floor(clock.elapsedTime / 6 + i * .3) % 4;
       const beat = Math.sin(t);
-      j.hips.position.y = .99 - Math.abs(beat) * energy * .06;
-      j.hips.rotation.y = Math.sin(t * .5) * energy * .25;
-      j.torso.rotation.z = THREE.MathUtils.damp(j.torso.rotation.z, beat * energy * .1, 7, dt);
+      // Genre-specific choreography: rock jumps/headbang, electro pumps, hip-hop bounce, soft sway.
+      const style = !dance ? 0 : /rock|metal|punk/i.test(audio.genre) ? 1 : /electro|dubstep|house|techno|edm/i.test(audio.genre) ? 2 : /hip|rap|funk|urban/i.test(audio.genre) ? 3 : /jazz|class|ambiance|lofi|chill/i.test(audio.genre) ? 4 : 0;
+      const jump = style === 1 ? Math.max(0, beat) * energy * .22 : style === 3 ? -Math.abs(beat) * energy * .08 : 0;
+      j.hips.position.y = .99 - Math.abs(beat) * energy * .06 + jump;
+      j.hips.rotation.y = Math.sin(t * (style === 4 ? .3 : .5)) * energy * (style === 4 ? .45 : .25);
+      j.torso.rotation.z = THREE.MathUtils.damp(j.torso.rotation.z, beat * energy * (style === 4 ? .2 : .1), 7, dt);
       j.head.rotation.y = Math.sin(t * .25) * .2;
-      j.head.rotation.x = dance ? beat * .06 : Math.sin(clock.elapsedTime) * .02;
-      person.root.rotation.y = person.yaw + Math.sin(t * .25) * energy * .18;
+      j.head.rotation.x = dance ? beat * (style === 1 ? .3 : style === 3 ? .15 : .06) : Math.sin(clock.elapsedTime) * .02;
+      person.root.rotation.y = person.yaw + Math.sin(t * .25) * energy * (style === 2 ? .5 : .18);
       for (const side of [-1, 1]) {
         const s = side < 0 ? "L" : "R";
         const wave = Math.sin(t + side * 1.4);
-        const raised = dance && phrase === 1;
+        const raised = dance && (phrase === 1 || (style === 2 && Math.sin(t * .5) > 0));
         j[`arm${s}`].rotation.z = side * (raised ? 1.7 + wave * .25 : .12 + energy * (.25 + wave * .3));
         j[`arm${s}`].rotation.x = THREE.MathUtils.damp(j[`arm${s}`].rotation.x, dance ? -.25 + wave * energy * .6 : -.08, 8, dt);
         j[`elbow${s}`].rotation.x = dance ? -.5 - (.5 + Math.sin(t + side)) * energy * .65 : -.14;
