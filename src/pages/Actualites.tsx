@@ -311,7 +311,7 @@ function AutoArticleViewer({ items }: { items: NewsItem[] }) {
 
   return (
     <section className="grid gap-6 xl:grid-cols-[0.45fr_0.55fr]" data-testid="actualites-auto-reader">
-      <div className="theme-panel-surface rounded-[2rem] border border-[var(--theme-border-soft)] overflow-hidden bg-black/25 shadow-[0_24px_90px_rgba(0,0,0,0.3)]">
+      <div data-banner-depth className="theme-panel-surface rounded-[2rem] border border-[var(--theme-border-soft)] overflow-hidden bg-black/25 shadow-[0_24px_90px_rgba(0,0,0,0.3)]">
         <AnimatePresence mode="wait">
           <motion.div
             key={`${item.slug}-visual`}
@@ -1186,7 +1186,7 @@ function Actualites() {
                   ))}
                 </div>
               </div>
-              <div className="relative overflow-hidden rounded-[1.8rem] border border-white/10 bg-white/[0.04]">
+              <div data-banner-depth className="relative overflow-hidden rounded-[1.8rem] border border-white/10 bg-white/[0.04]">
                 <img src={displayImage(item.image)} alt={item.title} className="h-full min-h-[320px] w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,10,22,0.9)] via-transparent to-transparent" />
               </div>

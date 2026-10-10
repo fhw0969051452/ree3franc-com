@@ -1,0 +1,41 @@
+/* Solid extruded rims, without overlays, flashing text or replaced transforms. */
+:root {
+  --banner-depth-rim: 0 0% 16%;
+  --banner-depth-edge: 0 0% 100%;
+}
+:is([data-banner-depth], .hero-capture-banner, .root-hero-banner, .hero-banner-3d, .trailer-inline-player) {
+  --banner-flex-angle: 0deg;
+  --banner-flex-axis-x: 0;
+  --banner-flex-axis-y: 1;
+  rotate: var(--banner-flex-axis-x) var(--banner-flex-axis-y) 0 var(--banner-flex-angle);
+  transform-origin: center;
+  transition: rotate 240ms cubic-bezier(.22,.8,.25,1);
+  box-shadow: inset 0 2px 2px hsl(var(--banner-depth-edge) / .55),
+    inset 0 -3px 4px hsl(0 0% 0% / .45),
+    0 2px 0 hsl(0 0% 70% / .65), 0 5px 0 hsl(0 0% 35%),
+    0 9px 0 hsl(var(--banner-depth-rim)), 0 13px 0 hsl(0 0% 8%),
+    0 22px 24px -7px hsl(0 0% 0% / .65),
+    0 0 20px -8px hsl(290 80% 70% / .35);
+}
+:is([data-banner-depth], .hero-capture-banner, .root-hero-banner, .hero-banner-3d, .trailer-inline-player)[data-banner-flexing] {
+  transition-duration: 85ms;
+}
+/* Extrusion belongs outside the floating shell; its gestures retain a flat hit area. */
+[data-testid="footer-draggable-video"] {
+  box-shadow: inset 0 2px 2px hsl(0 0% 100% / .45), 0 4px 0 hsl(0 0% 40%),
+    0 8px 0 hsl(var(--banner-depth-rim)), 0 13px 0 hsl(0 0% 8%),
+    0 22px 32px -8px hsl(0 0% 0% / .65);
+}
+@media (max-width: 767px) {
+  :is([data-banner-depth], .hero-capture-banner, .root-hero-banner, .hero-banner-3d, .trailer-inline-player) {
+    /* Lower angle on touch keeps content readable and edges easy to reach. */
+    transition-duration: 180ms;
+  }
+  .hero-capture-banner { width: 84%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is([data-banner-depth], .hero-capture-banner, .root-hero-banner, .hero-banner-3d, .trailer-inline-player) {
+    rotate: none;
+    transition: none;
+  }
+}

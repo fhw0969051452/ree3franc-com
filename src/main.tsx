@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
 import App from "./App";
 import "./index.css";
+import "./components/BannerDepth.css";
 import { initTilt3D } from "./lib/tilt3d";
 import { initNavSkin } from "./lib/navSkins";
 import { initInteractivity } from "./lib/interactivity";

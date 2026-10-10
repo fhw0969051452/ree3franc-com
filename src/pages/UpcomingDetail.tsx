@@ -68,7 +68,7 @@ export default function UpcomingDetail() {
           </article>
         )}
         {media?.trailer?.site === "youtube" && media.trailer.id && (
-          <div className="aspect-video overflow-hidden rounded-[1.5rem] border border-border">
+          <div data-banner-depth className="aspect-video overflow-hidden rounded-[1.5rem] border border-border">
             <iframe src={buildYouTubeEmbedUrl(media.trailer.id, { autoplay: false, muted: false, controls: true, playsInline: true })} title={title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen className="h-full w-full border-0" />
           </div>
         )}
