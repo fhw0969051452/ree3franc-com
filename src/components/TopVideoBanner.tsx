@@ -18,6 +18,7 @@ export default function TopVideoBanner({ videos }: { videos: Video[] }) {
       }}
     >
       <div
+        data-banner-depth
         className="mx-4 rounded-xl overflow-hidden"
         style={{
           background: "rgba(0,0,0,0.18)",

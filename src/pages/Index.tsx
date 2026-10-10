@@ -20,7 +20,7 @@ const Index = () => {
       </section>
 
       <section className="container mx-auto px-4 lg:px-8 pt-8 md:pt-12 max-w-6xl">
-        <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-2xl">
+        <div data-banner-depth className="overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-2xl">
           <video
             src={momentsTopVideo.url}
             className="block w-full object-contain"

@@ -1202,7 +1202,7 @@ body[data-hide-decors] [data-animated-bg] {
     animation: float-up 6s ease-in-out infinite;
   }
 
-  /* Interactive tilt card: 3D tilt + neon gradient border on hover */
+/* Interactive tilt card: 3D tilt + neon gradient border on hover */
   .tilt-card {
     position: relative;
     transform-style: preserve-3d;

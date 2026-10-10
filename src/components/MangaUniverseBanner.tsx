@@ -42,6 +42,7 @@ export const MangaUniverseBanner = ({ videoIds }: { videoIds?: string[] } = {}) 
   return (
     <section className="container mx-auto px-4 lg:px-8 pb-16">
       <div
+        data-banner-depth
         className="rgb-neon group relative block overflow-hidden rounded-3xl shadow-[0_40px_120px_-40px_hsl(var(--neon-magenta)/0.5)]"
         style={{ background: bgMode === "color" ? bgColor : undefined }}
       >

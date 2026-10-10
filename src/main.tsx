@@ -7,6 +7,7 @@ import "./index.css";
 import { initTilt3D } from "./lib/tilt3d";
 import { initNavSkin } from "./lib/navSkins";
 import { initInteractivity } from "./lib/interactivity";
+import { initBannerDepth } from "./lib/bannerDepth";
 import { registerServiceWorker } from "./lib/registerServiceWorker";
 import { installSiteMirror } from "./lib/siteMirror";
 
@@ -14,6 +15,7 @@ installSiteMirror();
 initNavSkin();
 initTilt3D();
 initInteractivity();
+initBannerDepth();
 
 const rootElement = document.getElementById("root");
 if (!rootElement) throw new Error("Missing application root");
