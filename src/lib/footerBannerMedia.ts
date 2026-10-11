@@ -10,6 +10,8 @@ import bannerGroup from "@/assets/7856586868.webp.asset.json";
 import bannerTerrace from "@/assets/455555223.webp.asset.json";
 import bannerClip from "@/assets/banner-5865856868638.webm.asset.json";
 import bannerStation from "@/assets/pixverse_i2i_ori_896829f9-68e4-46d2-b580-0ac8966daf5e.png.asset.json";
+import { importedBackgroundVideos } from "@/lib/importedBackgroundVideos";
+import { additionalFloatingVideos } from "@/lib/additionalFloatingVideos";
 
 export type BannerMediaKind = "video" | "image";
 export type BannerMedia = { id: string; kind: BannerMediaKind; name: string; url?: string; path?: string };
@@ -37,6 +39,9 @@ const ADDED_BANNER_MEDIA: BannerMedia[] = [
   { id: "banner-455555223", kind: "image", name: "455555223.webp", url: bannerTerrace.url },
   { id: "banner-896829f9", kind: "image", name: "pixverse_i2i_ori_896829f9-68e4-46d2-b580-0ac8966daf5e.png", url: bannerStation.url },
 ];
+export const IMPORTED_FLOATING_MEDIA: BannerMedia[] = [...importedBackgroundVideos, ...additionalFloatingVideos].map(clip => ({
+  id: clip.id, kind: "video", name: clip.url.split("/").pop() ?? clip.label, url: clip.url,
+}));
 const fallback: Shared = { items: [DEFAULT_BANNER_MEDIA, ...ADDED_BANNER_MEDIA], auto: true };
 
 const reconcileBuiltIns = (state: Shared): Shared => {
@@ -45,7 +50,7 @@ const reconcileBuiltIns = (state: Shared): Shared => {
   if (stationIndex >= 0) withoutRetired.splice(stationIndex, 1);
   const fourthMediaIndex = Math.min(3, withoutRetired.length - 1);
   withoutRetired.splice(fourthMediaIndex + 1, 0, ADDED_BANNER_MEDIA[3]);
-  return { ...state, items: withoutRetired };
+  return { ...state, items: [...withoutRetired, ...IMPORTED_FLOATING_MEDIA.filter(clip => !withoutRetired.some(item => item.id === clip.id || item.url === clip.url))] };
 };
 
 let shared: Shared = (() => {
@@ -63,7 +68,7 @@ let shared: Shared = (() => {
       }
     }
   } catch { /* ignore */ }
-  return fallback;
+  return reconcileBuiltIns(fallback);
 })();
 let index = (() => { try { return Number(localStorage.getItem(INDEX_KEY)) || 0; } catch { return 0; } })();
 

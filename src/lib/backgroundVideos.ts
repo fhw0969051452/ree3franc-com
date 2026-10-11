@@ -20,7 +20,6 @@ import bg24 from "@/assets/background-anime-24.png.asset.json";
 import bg27 from "@/assets/background-anime-27.webp.asset.json";
 import gardenStairs from "@/assets/space-background-1.webp.asset.json";
 import gardenSky from "@/assets/space-background-2.webp.asset.json";
-import { importedBackgroundVideos } from "@/lib/importedBackgroundVideos";
 
 const defaultBackgroundImage = "/footer-banner-background.jpg";
 
@@ -32,7 +31,6 @@ export type BackgroundVideoOption = {
 };
 
 export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
-  ...importedBackgroundVideos,
   { id: "bg-pix-11", label: "Fond anime 4", url: bg11.url, mediaType: "image" },
   { id: "bg-pix-15", label: "Fond anime 8", url: bg15.url, mediaType: "image" },
   { id: "bg-pix-16", label: "Fond anime 9", url: bg16.url, mediaType: "image" },
@@ -59,7 +57,7 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
 ];
 
 export const DEFAULT_BACKGROUND_VIDEO_ID = BACKGROUND_VIDEOS[0].id;
-// Les vidéos reçues ouvrent le fond animé ; le diaporama image reste disponible.
+// Le diaporama image reprend au fond ; les clips importés sont dans la bannière flottante.
 export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = BACKGROUND_VIDEOS
   .filter((item) => item.id.startsWith("bg-pix-") || item.id.startsWith("bg-garden-"))
   .filter((item, index, items) => items.findIndex((candidate) => candidate.url === item.url) === index)
@@ -238,8 +236,7 @@ export const getBackgroundVideoById = (id: string, locale?: string): BackgroundV
 
 /** Le fond par défaut lance le diaporama choisi par le visiteur. */
 export const getBackgroundVideoSequence = (id: string, locale?: string): BackgroundVideoOption[] => {
-  if (id === DEFAULT_BACKGROUND_VIDEO_ID) return importedBackgroundVideos;
-  if (id !== "bg-pix-11") return [getBackgroundVideoById(id, locale)];
+  if (id !== DEFAULT_BACKGROUND_VIDEO_ID) return [getBackgroundVideoById(id, locale)];
   const ids = getSlideshowIds(locale);
   return (ids.length ? ids : defaultSequenceForLocale(locale)).map((itemId) => getBackgroundVideoById(itemId, locale));
 };
