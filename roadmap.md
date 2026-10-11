@@ -187,6 +187,9 @@
 - [ ] Intégrer les nouvelles demandes au périmètre et les traiter.
 
 ## Nouvelles tâches (11 oct 2026)
+- [ ] Restaurer les médias récents de la bannière et vérifier le défilement des deux plans, sans perdre les préférences de pause.
+- [ ] Réduire la loupe et ne l’afficher que brièvement pendant le zoom ; raccourcir les délais de carrousel.
+- [ ] Livrer 200 idées premium : attrait visiteurs, recherche, visuels, 3D et services autonomes sans crédits IA.
 - [x] Vérifier tous les panneaux/options du menu et du site (en cours)
 - [x] Optimiser les images des pages Films, Séries, Séries anime et manga pour les résultats vidéo Google (nettes)
 - [x] Loupe ronde agrandissante sur cartes trailers + carrousel trailers + texte, zoom à la roulette souris
