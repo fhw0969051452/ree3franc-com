@@ -93,7 +93,7 @@ export default function TrailerPresentation({ items, scope, anime = true, onSele
    const timer = setInterval(() => {
      if (imageIndex + 1 < images.length) setImageIndex(i => i + 1);
      else { setImageIndex(0); setIndex(i => (i + 1) % items.length); }
-   }, images.length > 1 ? 4500 : 14000);
+   }, images.length > 1 ? 3000 : 8000);
    return () => clearInterval(timer);
  }, [mode, paused, hovered, loading, imageIndex, images.length, items.length, mediaPreferences.tranquil]);
  const changeMode = (next: 'selection'|'synopsis') => { setMode(next); try { localStorage.setItem(`central20158.presentation.${scope}`,next); } catch { /* Optional persistence. */ } };

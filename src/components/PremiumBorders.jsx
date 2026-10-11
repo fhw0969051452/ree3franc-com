@@ -12,7 +12,7 @@ import './BorderBackground.css';
 import { useMediaPreferences, getMediaPreferences } from '@/lib/premiumMediaPrefs';
 
 const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
-const BACKGROUND_IMAGE_DISPLAY_MS = 20000;
+const BACKGROUND_IMAGE_DISPLAY_MS = 8000;
 
 // Arrière-plan : uniquement la vidéo de fond, choisie (et mise en pause) par page.
 export const PremiumBorders = () => {

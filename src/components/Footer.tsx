@@ -1,5 +1,5 @@
 import { createPortal } from "react-dom";
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDownToLine, Bot, Compass, Film, Home, Mail, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
 import { BANNER_MEDIA_EVENT, getBannerMediaState, loadBannerMedia, resolveBannerMediaUrl, stepBannerMedia } from "@/lib/footerBannerMedia";
@@ -125,6 +125,13 @@ export const Footer = () => {
   const [mediaState, setMediaState] = useState(getBannerMediaState);
   const [mediaUrl, setMediaUrl] = useState<string | undefined>(FOOTER_BACKGROUND_VIDEO);
   const currentMedia = mediaState.items[mediaState.index % Math.max(1, mediaState.items.length)];
+  const failedMedia = useRef(new Set<string>());
+  const skipUnavailable = useCallback(() => {
+    if (mediaPreferences.tranquil || !mediaState.auto || isVideoDismissed || !currentMedia) return;
+    failedMedia.current.add(currentMedia.id);
+    // Stop after one failed pass, never remove files or spin forever.
+    if (failedMedia.current.size < mediaState.items.length) stepBannerMedia(1);
+  }, [currentMedia?.id, mediaState.auto, mediaState.items.length, mediaPreferences.tranquil, isVideoDismissed]);
   useEffect(() => {
     const sync = () => setMediaState(getBannerMediaState());
     window.addEventListener(BANNER_MEDIA_EVENT, sync);
@@ -135,12 +142,12 @@ export const Footer = () => {
   useEffect(() => {
     let alive = true;
     if (!currentMedia) { setMediaUrl(undefined); return; }
-    resolveBannerMediaUrl(currentMedia).then((u) => { if (alive) setMediaUrl(u); });
+    resolveBannerMediaUrl(currentMedia).then((u) => { if (alive) { setMediaUrl(u); if (!u) skipUnavailable(); } });
     return () => { alive = false; };
   }, [currentMedia?.id]);
   useEffect(() => {
     if (mediaPreferences.tranquil || !mediaState.auto || mediaState.items.length < 2 || currentMedia?.kind !== "image") return;
-    const timer = window.setTimeout(() => stepBannerMedia(1), 8000);
+    const timer = window.setTimeout(() => stepBannerMedia(1), 5000);
     return () => window.clearTimeout(timer);
   }, [mediaState, currentMedia?.kind, mediaPreferences.tranquil]);
 
@@ -398,7 +405,7 @@ export const Footer = () => {
           data-testid="footer-draggable-video"
         >
           <div className="absolute inset-0 overflow-hidden rounded-2xl" data-banner-depth>
-            <CrossfadeMedia id={currentMedia?.id || 'fallback'} src={mediaUrl || FOOTER_BACKGROUND_VIDEO} kind={currentMedia?.kind || 'video'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed} loop={!mediaState.auto || mediaState.items.length < 2} onEnded={() => { if (mediaState.auto) stepBannerMedia(1); }} testId={currentMedia?.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
+            <CrossfadeMedia id={currentMedia?.id || 'fallback'} src={mediaUrl || FOOTER_BACKGROUND_VIDEO} kind={currentMedia?.kind || 'video'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed} loop={!mediaState.auto || mediaState.items.length < 2} onUnavailable={skipUnavailable} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto) stepBannerMedia(1); }} testId={currentMedia?.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
             <div className="absolute inset-x-0 top-0 z-[2] p-3 sm:p-5">
               <div className="mb-2 flex justify-end pr-12 sm:pr-14">
                 <span className="text-[10px] font-bold sm:text-xs" style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }} data-testid="footer-copyright">{t("bannerTitle")}</span>

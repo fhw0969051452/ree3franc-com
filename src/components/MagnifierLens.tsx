@@ -73,31 +73,36 @@ const MagnifierLens = () => {
 
     const lens = lensRef.current;
     if (!lens) return;
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+    let original: { scale: string; origin: string; zIndex: string } | null = null;
+    const hideLens = () => {
+      clearTimeout(hideTimer);
+      lens.style.opacity = "0";
+    };
 
     const applyZoom = () => {
       const el = targetRef.current;
       if (!el) return;
       el.style.transformOrigin = `${zoomRef.current === 1 ? "50% 50%" : el.dataset.magOrigin || "50% 50%"}`;
-      el.style.transform = zoomRef.current === 1 ? "" : `scale(${zoomRef.current})`;
-      el.style.zIndex = zoomRef.current === 1 ? "" : "30";
-      el.style.transition = "transform 120ms ease-out";
+      el.style.scale = zoomRef.current === 1 ? original?.scale || "" : `${zoomRef.current}`;
+      el.style.zIndex = zoomRef.current === 1 ? original?.zIndex || "" : "30";
     };
 
     const resetTarget = () => {
       const el = targetRef.current;
       if (el) {
-        el.style.transform = "";
-        el.style.transformOrigin = "";
-        el.style.zIndex = "";
-        el.style.transition = "";
+        el.style.scale = original?.scale || "";
+        el.style.transformOrigin = original?.origin || "";
+        el.style.zIndex = original?.zIndex || "";
         delete el.dataset.magOrigin;
       }
       targetRef.current = null;
       zoomRef.current = 1;
+      original = null;
+      hideLens();
     };
 
     const onMove = (e: MouseEvent) => {
-      lens.style.opacity = "1";
       lens.style.left = `${e.clientX}px`;
       lens.style.top = `${e.clientY}px`;
 
@@ -108,6 +113,7 @@ const MagnifierLens = () => {
       if (next !== targetRef.current) {
         resetTarget();
         targetRef.current = next;
+        if (next) original = { scale: next.style.scale, origin: next.style.transformOrigin, zIndex: next.style.zIndex };
         lens.classList.toggle("magnifier-lens--active", Boolean(next));
       }
     };
@@ -116,6 +122,7 @@ const MagnifierLens = () => {
       const el = targetRef.current;
       if (!el) return;
       e.preventDefault();
+      e.stopPropagation(); // Zoom must not also scroll the carousel underneath.
       const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 100 : 1);
       const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoomRef.current * Math.exp(-dy * 0.0015)));
       zoomRef.current = next;
@@ -124,7 +131,10 @@ const MagnifierLens = () => {
       const py = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
       el.dataset.magOrigin = `${px}% ${py}%`;
       applyZoom();
-      lens.style.setProperty("--magnifier-zoom", next.toFixed(2));
+      lens.style.setProperty("--magnifier-zoom", `"${next.toFixed(2)}"`);
+      lens.style.opacity = "1";
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(hideLens, 650);
     };
 
     const onDblClick = () => {
@@ -138,15 +148,17 @@ const MagnifierLens = () => {
     };
 
     window.addEventListener("mousemove", onMove, { passive: true });
-    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("wheel", onWheel, { passive: false, capture: true });
     window.addEventListener("dblclick", onDblClick);
     document.documentElement.addEventListener("mouseleave", onLeave);
+    window.addEventListener("blur", onLeave);
 
     return () => {
       window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("wheel", onWheel, true);
       window.removeEventListener("dblclick", onDblClick);
       document.documentElement.removeEventListener("mouseleave", onLeave);
+      window.removeEventListener("blur", onLeave);
       resetTarget();
     };
   }, [enabled]);
