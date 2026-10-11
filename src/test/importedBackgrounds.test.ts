@@ -6,8 +6,8 @@ describe("imported animated background", () => {
   it("plays all nineteen hosted clips in upload order without duplicates", () => {
     expect(importedBackgroundVideos).toHaveLength(19);
     expect(new Set(importedBackgroundVideos.map(item => item.url)).size).toBe(19);
-    expect(importedBackgroundVideos[0].url).toContain("53275752678554756.mp4");
-    expect(importedBackgroundVideos[18].url).toContain("54445326534535.mp4");
+    expect(importedBackgroundVideos[0].url).toContain("53275752678554756.webm");
+    expect(importedBackgroundVideos[18].url).toContain("54445326534535.webm");
     expect(getBackgroundVideoSequence(DEFAULT_BACKGROUND_VIDEO_ID, "ja")).toEqual(importedBackgroundVideos);
   });
   it("retains the previous background choices", () => {
