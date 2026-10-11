@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 
 const BASE = "https://ree-3.com";
 const PUB = resolve("public");
-const PER_PAGE = 400;
+const PER_PAGE = 100;
 const VERIFY = ["nRA_Yjav-lJh3q9ecwEhKlnszV76VzD1mlrFUX8fXak"];
 
 type Item = { title: string; year?: string; summary?: string; image: string; genre: string; trailer?: string; kind: string; _play?: string };
@@ -36,7 +36,7 @@ function shell(title: string, desc: string, path: string, body: string, ld: obje
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${BASE}${path}">
 ${VERIFY.map((v) => `<meta name="google-site-verification" content="${v}">`).join("")}
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${path}"><meta property="og:type" content="website"><meta property="og:site_name" content="Central 20158"><meta name="twitter:card" content="summary_large_image">${extraHead}
 <link rel="icon" href="/central-app-32-v26.png">
 <style>body{margin:0;background:#06100c;color:#e8fff6;font:16px/1.5 system-ui,sans-serif}header,main,footer{max-width:1240px;margin:auto;padding:16px}a{color:#00ff9d}h1{font-size:2rem;margin:.4em 0}h2{border-bottom:2px solid #10b981;padding-bottom:6px;margin-top:40px}h3{color:#22d3ee;margin-top:28px}main ul.g{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}ul.g li{background:#0c1d16;border-radius:10px;padding:8px;font-size:.82rem}ul.g img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:#122}ul.g h4{margin:6px 0 2px;font-size:.95rem;color:#fff}.y{color:#9fe;margin:0}nav a{margin-right:14px;display:inline-block}.pg a,.pg b{margin:0 4px}.toc a{white-space:nowrap}.player{position:relative;aspect-ratio:16/9;max-width:840px;margin:14px auto}.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}.cta a{color:#22d3ee}</style>
@@ -153,13 +153,16 @@ function main() {
       const pg = `<p class="pg">Pages : ${Array.from({ length: pages }, (_, k) => k + 1 === p ? `<b>${k + 1}</b>` : `<a href="${pageUrl(r.slug, k + 1)}">${k + 1}</a>`).join("")}</p>`;
       const range = groups[0][0] === groups[groups.length - 1][0] ? groups[0][0] : `${groups[0][0]} – ${groups[groups.length - 1][0]}`;
       const path = pageUrl(r.slug, p);
-      const body = `<h1>${esc(r.name)}${p > 1 ? ` — page ${p}` : ""} sur Central 20158</h1><p>${esc(r.intro)} ${r.items.length} titres au total. Cette page : ${esc(range)}.</p>${toc}${pg}` +
+      const hero = chunk.find((i) => ytId(i.trailer));
+      const heroHtml = hero ? `<figure class="player"><iframe src="https://www.youtube.com/embed/${ytId(hero.trailer)}" title="${esc(hero.title)} — bande-annonce" loading="lazy" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe><figcaption>${esc(hero.title)} — bande-annonce</figcaption></figure>` : "";
+      const heroLd = hero ? [{ "@context": "https://schema.org", "@type": "VideoObject", name: `${hero.title} — bande-annonce | Central 20158`, description: clip(hero.summary || `Bande-annonce de ${hero.title} sur Central 20158 (ree-3.com).`, 200), thumbnailUrl: [hero.image, `https://i.ytimg.com/vi/${ytId(hero.trailer)}/hqdefault.jpg`], embedUrl: `https://www.youtube.com/embed/${ytId(hero.trailer)}`, contentUrl: hero.trailer, uploadDate: `${hero.year || "2024"}-01-01` }] : [];
+      const body = heroHtml + `<h1>${esc(r.name)}${p > 1 ? ` — page ${p}` : ""} sur Central 20158</h1><p>${esc(r.intro)} ${r.items.length} titres au total. Cette page : ${esc(range)}.</p>${toc}${pg}` +
         groups.map(([g, l]) => `<section><h2 id="${slug(g)}">${esc(r.name)} · ${esc(g)}</h2><ul class="g">${l.map((i) => card(i, r)).join("")}</ul></section>`).join("") + pg;
       const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: `${r.name} ${range}`, url: `${BASE}${path}`, isPartOf: { "@type": "WebSite", name: "Central 20158", url: BASE },
         breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Central 20158", item: BASE + "/" }, { "@type": "ListItem", position: 2, name: "Répertoire", item: `${BASE}/repertoire.html` }, { "@type": "ListItem", position: 3, name: r.name, item: `${BASE}${pageUrl(r.slug, 1)}` }] },
         mainEntity: { "@type": "ItemList", numberOfItems: chunk.length, itemListElement: chunk.map((i, n) => ({ "@type": "ListItem", position: (p - 1) * PER_PAGE + n + 1, item: { "@type": r.schema, name: i.title, image: i.image, genre: fr(i.genre), ...(i.year ? { dateCreated: i.year } : {}), ...(i.trailer && /youtube|apple/.test(i.trailer) ? { trailer: { "@type": "VideoObject", name: `${i.title} — bande-annonce`, description: clip(i.summary || `Bande-annonce de ${i.title}`, 140), thumbnailUrl: i.image, contentUrl: i.trailer, ...(ytId(i.trailer) ? { embedUrl: `https://www.youtube.com/embed/${ytId(i.trailer)}` } : {}), uploadDate: `${i.year || "2024"}-01-01` } } : {}) } })) } };
       const head = (p > 1 ? `<link rel="prev" href="${BASE}${pageUrl(r.slug, p - 1)}">` : "") + (p < pages ? `<link rel="next" href="${BASE}${pageUrl(r.slug, p + 1)}">` : "");
-      writeFileSync(resolve(PUB, path.slice(1)), shell(`${r.name} ${range}${p > 1 ? ` (page ${p})` : ""} : affiches et bandes-annonces | Central 20158`, `${r.name} ${range} : ${chunk.length} titres avec affiche, résumé et bande-annonce sur Central 20158.`, path, body, [ld], head));
+      writeFileSync(resolve(PUB, path.slice(1)), shell(`${r.name} ${range}${p > 1 ? ` (page ${p})` : ""} : affiches et bandes-annonces | Central 20158`, `${r.name} ${range} : ${chunk.length} titres avec affiche, résumé et bande-annonce sur Central 20158.`, path, body, [ld, ...heroLd], head));
       (perRubric[r.slug] ??= []).push(`<url><loc>${BASE}${path}</loc>${chunk.slice(0, 400).map((i) => `<image:image><image:loc>${esc(i.image)}</image:loc><image:title>${esc(i.title)}</image:title></image:image>`).join("")}</url>`);
     }
   }
