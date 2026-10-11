@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 
 // Dedicated playback page for the trailer long tail: reads the per-rubric
 // manifest generated at build time (public/trailer-catalog/<rubric>.json) and
@@ -36,7 +37,6 @@ export default function TrailerPlay() {
 
   useEffect(() => {
     if (!entry) return;
-    document.title = `Bande-annonce ${entry.t}${entry.y ? ` (${entry.y})` : ""} | Central 20158`;
     const ld = {
       "@context": "https://schema.org",
       "@type": "VideoObject",
@@ -58,6 +58,14 @@ export default function TrailerPlay() {
 
   return (
     <main className="min-h-screen bg-[#06100c] text-[#e8fff6] px-4 py-8 max-w-3xl mx-auto">
+      <Helmet>
+        <title>{`Bande-annonce ${entry?.t ?? ""} | Central20158 — ree-3`}</title>
+        <meta name="description" content={`${entry?.d?.slice(0, 140) || `Bande-annonce ${entry?.t ?? ""}`} — Central20158, ree-3.com.`} />
+        <meta property="og:title" content={`Bande-annonce ${entry?.t ?? ""} | Central20158 — ree-3`} />
+        <meta property="og:description" content={`${entry?.d?.slice(0, 140) || `Bande-annonce ${entry?.t ?? ""}`} — Central20158, ree-3.com.`} />
+        <meta property="og:url" content={`https://ree-3.com/lecture/${rubricSlug}/${itemSlug}`} />
+        <link rel="canonical" href={`https://ree-3.com/lecture/${rubricSlug}/${itemSlug}`} />
+      </Helmet>
       {entry === undefined && <p className="text-sm opacity-70">Chargement de la bande-annonce…</p>}
       {entry === null && (
         <div className="space-y-4">

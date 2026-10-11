@@ -6,6 +6,7 @@ import App from "./App";
 import "./index.css";
 import "./components/BannerDepth.css";
 import "./components/PremiumMedia.css";
+import "./components/SiteClearGlass.css";
 import { initTilt3D } from "./lib/tilt3d";
 import { initNavSkin } from "./lib/navSkins";
 import { initInteractivity } from "./lib/interactivity";

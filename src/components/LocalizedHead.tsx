@@ -27,7 +27,7 @@ const NAVER_SITE_VERIFICATION = (import.meta.env.VITE_NAVER_SITE_VERIFICATION ??
 
 const KEYWORDS = [
   "anime",
-  "Central 20158",
+  "Central 20158", "Central20158", "ree-3.com", "ree-3", "ree3franc",
   "ree3franc.com",
   "manga animé",
   "sélection anime",
@@ -106,7 +106,7 @@ export function LocalizedHead() {
   const deepSeoQuery = deepSeoParam && deepSeoKey ? `?${deepSeoKey}=${encodeURIComponent(deepSeoParam)}` : "";
   const { title, description } = metaFor(locale, route);
   const socialImage = route === "/" ? HOME_SOCIAL_IMAGE : DEFAULT_SOCIAL_IMAGE;
-  const canonicalPath = localizedPath(route, locale);
+  const canonicalPath = location.pathname;
   const canonical = `${PRIMARY_SITE}${canonicalPath}${deepSeoQuery}`;
   const alternateCanonicals = ALTERNATE_SITES.map((site) => `${site}${canonicalPath}${deepSeoQuery}`);
   const serviceRoutes = ["/", "/monde", "/magasin", "/cinema", "/actus", "/podium", "/thematiques", "/nous-ecrire", "/legals"] as const;
@@ -126,6 +126,7 @@ export function LocalizedHead() {
         "@type": "Organization",
         "@id": `${PRIMARY_SITE}/#organization`,
         name: "Central 20158",
+        alternateName: ["Central20158", "Centralc20158", "ree-3", "ree-3.com", "ree3franc"],
         url: PRIMARY_SITE,
         logo: LOGO,
         image: socialImage,

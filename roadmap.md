@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Compléter les titres, descriptions et Open Graph par page avec Central20158 / ree-3 ; vérifier puis demander la publication.
+- [ ] Maintenir le carrousel au centre et renforcer les teintes, contours blancs et textes des panneaux sur ordinateur et smartphone.
 - [x] Quatre vidéos supplémentaires ajoutées ; 4656766896 remplace la vidéo haute gauche de Connexion, lecture vérifiée.
 - [x] 19 vidéos déplacées du fond vers la bannière, 9 nouvelles puis 4 supplémentaires ajoutées : 32 clips importés et 5 médias antérieurs conservés ; enchaînement vérifié.
 - [x] Dix-neuf vidéos hébergées en arrière-plan automatique silencieux dans l’ordre d’import ; fonds existants conservés ; lecture et enchaînement vérifiés avec les fichiers locaux dans le navigateur de test.

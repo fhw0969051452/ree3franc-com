@@ -76,7 +76,7 @@ function rewriteHead(html: string, locale: Locale, route: string, meta: Meta): s
   out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(meta.title)}</title>`);
   // Replace the sitewide description
   out = out.replace(
-    /<meta name="description"[^>]*>/,
+    /<meta\b[^>]*\bname="description"[^>]*>/,
     `<meta name="description" content="${esc(meta.description)}" />`,
   );
   // Swap html lang
@@ -84,9 +84,10 @@ function rewriteHead(html: string, locale: Locale, route: string, meta: Meta): s
   // Replace canonical
   const canonical = `${SITE}${localizedPath(route, locale)}`;
   out = out.replace(
-    /<link rel="canonical"[^>]*>/,
+    /<link\b[^>]*\brel="canonical"[^>]*>/,
     `<link rel="canonical" href="${canonical}" />`,
   );
+  if (!/<link\b[^>]*\brel="canonical"/.test(out)) out = out.replace("</head>", `<link rel="canonical" href="${canonical}" /></head>`);
   // Drop the existing hreflang alternates block — we'll inject a fresh one.
   out = out.replace(/(\s*<link rel="alternate" hreflang="[^"]+"[^>]*>)+/g, "");
   // Replace og:title / og:description / og:url / twitter:title / twitter:description

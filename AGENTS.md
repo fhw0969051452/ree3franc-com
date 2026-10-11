@@ -1,5 +1,5 @@
 # Project architecture rules
-- Apply site-wide clear glass through shared semantic rim/depth tokens and surface selectors, never extra overlays or replacement transforms, so carousel placement, media clarity and resize/drag hit targets remain intact.
+- Use shared glass rim/depth and control tint tokens without overlays or replacement transforms, preserving media and gestures.
 - Apply banner relief through shared semantic CSS tokens and delegated pointer events with individual CSS rotation, preserving carousel transforms, media controls and floating-banner resize/drag gestures.
 - Keep rubric gestures on safe edges; device-local radial/ring layouts use keyboard/RTL navigation, non-passive wheel events and time-based damping.
 - Share trailer presentation modes across catalogue pages; serve localized trailer versions and eight-image galleries from offline-imported static JSON (scripts/fetch-trailer-dubs.py), never runtime searches, so visitors trigger no paid or rate-limited lookups; fall back to cached public galleries when a title is not imported.
@@ -29,4 +29,7 @@
 - Render the shared Studio rig and environment in every active site-mode category, selecting category props and versioned scenery; source animal GLBs as hosted CC0 assets to avoid geometry placeholders and external runtime dependencies.
 - Keep day/night appearance in data-site-theme independently of category selection in data-site-mode, so delayed appearance loading cannot erase the chosen scene.
 
-- Keep all fifty scene layouts deterministic in a category/version catalog with batched modular scenery; scoped category playlists reuse the existing audio library without autoplay or AI music generation.
+- Keep deterministic category/version scenery and scoped existing-audio playlists without autoplay or AI generation.
+
+- Keep the carousel above independently scrolling settings so it is always visible.
+- Share branded route metadata between browser and static generators, preserving per-title overrides and self-referencing URLs.

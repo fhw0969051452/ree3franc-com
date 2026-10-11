@@ -14,7 +14,7 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
   const [layout, setLayout] = useState<'ring' | 'radial'>(() => { try { return localStorage.getItem(LAYOUT_KEY) === 'radial' ? 'radial' : 'ring'; } catch { return 'ring'; } });
   const [angle, setAngle] = useState(0);
   const angleRef = useRef(0);
-  const [tilt, setTilt] = useState(-22);
+  const [tilt, setTilt] = useState(0);
   const [stageWidth, setStageWidth] = useState(420);
   const [focused, setFocused] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -99,7 +99,7 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
         d.velocity = Math.max(-600, Math.min(600, (event.clientX - d.last) * .5 / Math.max(.008, (now - d.time) / 1000)));
         d.last = event.clientX; d.time = now;
         updateAngle(d.a + dx * .5);
-        setTilt(Math.max(-35, Math.min(25, d.t - dy * .25)));
+        setTilt(Math.max(-8, Math.min(8, d.t - dy * .1)));
       }}
       onPointerUp={finishDrag}
       onPointerCancel={() => { drag.current = null; stop(); suppressClick.current = true; }}
