@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Quatre vidéos supplémentaires ajoutées ; 4656766896 remplace la vidéo haute gauche de Connexion, lecture vérifiée.
+- [x] 19 vidéos déplacées du fond vers la bannière, 9 nouvelles puis 4 supplémentaires ajoutées : 32 clips importés et 5 médias antérieurs conservés ; enchaînement vérifié.
 - [x] Dix-neuf vidéos hébergées en arrière-plan automatique silencieux dans l’ordre d’import ; fonds existants conservés ; lecture et enchaînement vérifiés avec les fichiers locaux dans le navigateur de test.
 - [x] Studio vivant : parcours orientés avec évitement local, marche/course, gestes boisson/téléphone, baisse/relève, assise avec transitions, danse procédurale composée sur 180 secondes, fontaine animée/bancs et trois véhicules CC0 ; déplacements et musique importée vérifiés.
 - [ ] Studio réalisme avancé : remplacer la chorégraphie procédurale par des captures humaines et les véhicules stylisés par des supercars/quads hyperréalistes ; nécessite des ressources autorisées adaptées, non fournies ni trouvées dans les packs CC0 vérifiés.

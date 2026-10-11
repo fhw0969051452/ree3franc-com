@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, X } from "lucide-react";
 import { LoginForm } from "@/pages/Login";
-import loginSideVideo from "@/assets/connexion-panneau-gauche.mp4.asset.json";
+import loginSideVideo from "@/assets/background-imports/4656766896.webm.asset.json";
 import "@/pages/Login.css";
 
 /** Panneau fin de connexion au bord gauche, ouvert/fermé par un chevron. */
