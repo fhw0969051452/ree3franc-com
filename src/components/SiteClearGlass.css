@@ -109,7 +109,7 @@ html:root body :is(.glass-clear-panel, .rubrics-dialog, .site-mode-panel) :is(p,
 }
 html:root body :is(.capture-pill, .nav-theme-chip, .cinema-chrome-pill, .nav-primary-links a,
   .floating-dock-panel button, .floating-dock-panel a, .glass-clear-panel button,
-  .glass-clear-panel select, .rubrics-dialog button, .rubrics-dialog a):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]):not([data-rgb-exclude="true"]) {
+  .glass-clear-panel select, .rubrics-dialog button, .rubrics-dialog a) {
   background: hsl(var(--control-tint) / var(--control-tint-opacity)) !important;
   background-image: none !important;
   border: 2px solid hsl(var(--control-rim) / .9) !important;

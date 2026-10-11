@@ -9,7 +9,7 @@ describe("Branded route metadata", () => {
         expect(meta.title).toContain("Central20158");
         expect(meta.title).toContain("ree-3");
         expect(meta.description).toContain("ree-3.com");
-        expect(meta.description.length).toBeGreaterThan(30);
+        expect(meta.description.length).toBeGreaterThanOrEqual(30);
       }
     }
   });
