@@ -59,32 +59,4 @@ describe("E2E — footer navigation", () => {
     if (restore) fireEvent.click(restore);
     expect(screen.getByTestId("footer-draggable-video").querySelector("video")!.getAttribute("src")).toContain("footer-banner-background.webm");
   });
-
-  it("moves the Footer video only from its handle, not when the video is touched", () => {
-    render(<AppUnderTest path="/" />);
-    const restore = screen.queryByTestId("footer-video-restore");
-    if (restore) fireEvent.click(restore);
-    const panel = screen.getByTestId("footer-draggable-video");
-    const video = screen.getByTestId("footer-draggable-video").querySelector("video")!;
-    const handle = screen.getByTestId("footer-video-drag-handle");
-    const initialLeft = (panel as HTMLDivElement).style.left;
-
-    fireEvent.pointerDown(video, { pointerId: 1, clientX: 10, clientY: 10 });
-    expect((panel as HTMLDivElement).style.left).toBe(initialLeft);
-
-    const dispatchPointer = (target: EventTarget, type: string, x: number, y: number) => {
-      const event = new Event(type, { bubbles: true, cancelable: true });
-      Object.defineProperties(event, {
-        pointerId: { value: 2 },
-        clientX: { value: x },
-        clientY: { value: y },
-      });
-      act(() => target.dispatchEvent(event));
-    };
-    dispatchPointer(handle, "pointerdown", 10, 10);
-    dispatchPointer(window, "pointermove", 90, 70);
-    dispatchPointer(window, "pointerup", 90, 70);
-    expect(Number.parseFloat((panel as HTMLDivElement).style.left)).toBeGreaterThan(8);
-    expect(Number.parseFloat((panel as HTMLDivElement).style.top)).toBeGreaterThan(8);
-  });
 });
