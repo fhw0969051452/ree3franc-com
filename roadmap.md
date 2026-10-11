@@ -185,3 +185,8 @@
 
 ## Demandes à intégrer (09:31)
 - [ ] Intégrer les nouvelles demandes au périmètre et les traiter.
+
+## Nouvelles tâches (11 oct 2026)
+- [ ] Vérifier tous les panneaux/options du menu et du site (en cours)
+- [ ] Optimiser les images des pages Films, Séries, Séries anime et manga pour les résultats vidéo Google (nettes)
+- [ ] Loupe ronde agrandissante sur cartes trailers + carrousel trailers + texte, zoom à la roulette souris
