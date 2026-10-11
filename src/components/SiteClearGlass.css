@@ -186,7 +186,9 @@ html:root body :is(
   .nav-primary-links a > span, .shop-rgb-text, .chrome-rgb-text,
   .neon-rgb-text, .neon-rgb-text-soft, .neon-rgb-text-mini,
   .neon-rainbow-text, .help-bubble-label, .help-bubble-hint,
-  [class*="rgb-text"], [class*="rainbow-text"]
+  [class*="rgb-text"], [class*="rainbow-text"],
+  .shop-rgb-button span:not(:has(svg)), .cinema-chrome-pill span:not(:has(svg)),
+  [data-testid="home-platforms-pill-row"] a p
 ):not(#unpainted-media-control):not([data-rgb-exclude="true"]):not(.rgb-color-exclusion) {
   background-image: var(--control-spectrum) !important;
   background-size: 100% 100% !important;
