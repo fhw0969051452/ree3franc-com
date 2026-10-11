@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ArrowLeft, Calendar, Star, Clapperboard } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
@@ -13,6 +13,7 @@ const clean = (s?: string) => (s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g,
 
 export default function UpcomingDetail() {
   const { id } = useParams();
+  const location = useLocation();
   const [media, setMedia] = useState<any>(null);
   const [missing, setMissing] = useState(false);
 
@@ -40,8 +41,12 @@ export default function UpcomingDetail() {
     <PageShell className="min-h-screen pb-20 nav-theme-shell">
       {title && (
         <Helmet>
-          <title>{`${title} | Central 20158`}</title>
-          <meta name="description" content={clean(media.description).slice(0, 155)} />
+          <title>{`${title} | Central20158 — ree-3`}</title>
+          <meta name="description" content={`${clean(media.description).slice(0, 140)} — Central20158, ree-3.com.`} />
+          <meta property="og:title" content={`${title} | Central20158 — ree-3`} />
+          <meta property="og:description" content={`${clean(media.description).slice(0, 140)} — Central20158, ree-3.com.`} />
+          <meta property="og:url" content={`https://ree-3.com${location.pathname}`} />
+          <link rel="canonical" href={`https://ree-3.com${location.pathname}`} />
         </Helmet>
       )}
       <div className="mx-auto max-w-5xl space-y-6 px-4 pt-8">

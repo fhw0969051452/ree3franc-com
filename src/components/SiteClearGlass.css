@@ -66,7 +66,88 @@ html:root body :is(.glass3d-btn, .nav-theme-shell)::after {
 html:root body .trailer-gallery-main { background: transparent; }
 html:root body select option { background: hsl(var(--background)); color: hsl(var(--foreground)); }
 
-/* Independent finish settings now alter rim brightness, not the optical centre. */
+/* Readable controls keep depth at the rim and a deliberate neutral tint. */
+:root {
+  --control-ink: 0 0% 100%;
+  --control-tint: 210 12% 9%;
+  --control-tint-opacity: .92;
+  --control-rim: 0 0% 100%;
+  --control-spectrum: linear-gradient(90deg, hsl(155 100% 80%), hsl(185 100% 83%), hsl(285 100% 87%), hsl(330 100% 85%), hsl(55 100% 82%));
+  --control-legibility: 0 2px 2px hsl(0 0% 0%), 0 0 4px hsl(0 0% 0%);
+}
+:root[data-site-theme="day"], :root[data-button-finish="pearl"] {
+  --control-tint: 0 0% 96%; --control-tint-opacity: .98;
+  --control-ink: 0 0% 8%; --control-legibility: none;
+  --control-spectrum: linear-gradient(90deg, #075b3a, #732174, #872743, #655500);
+}
+:root[data-site-theme="night"][data-button-finish="dark"] {
+  --control-tint: 0 0% 9%; --control-ink: 0 0% 100%;
+}
+/* The panel can be truly light while its labels and buttons remain white,
+   backed by a neutral dark inset rather than relying on a blurred image. */
+html:root body :is(.glass-clear-panel, .rubrics-dialog, .site-mode-panel) {
+  --control-ink: 0 0% 100%; --control-tint: 0 0% 10%;
+  --control-legibility: 0 1px 2px #000, 0 0 3px #000;
+  background: hsl(0 0% 7% / .92) !important;
+}
+html:root[data-site-theme="day"] body :is(.glass-clear-panel, .rubrics-dialog, .site-mode-panel),
+html:root body .glass-clear-panel[data-panel-mode="light"] {
+  background: hsl(0 0% 96% / .94) !important;
+}
+html:root body .glass-clear-panel[data-panel-mode="dark"] { background: hsl(0 0% 7% / .92) !important; }
+html:root body :is(.glass-clear-panel, .rubrics-dialog, .site-mode-panel) {
+  color: hsl(var(--control-ink)) !important;
+  text-shadow: var(--control-legibility) !important;
+}
+html:root body :is(.glass-clear-panel, .rubrics-dialog, .site-mode-panel) :is(p, label, span, button, a, select) {
+  opacity: 1;
+  font-weight: 700;
+}
+html:root body :is(.glass-clear-panel, .rubrics-dialog, .site-mode-panel) :is(p, label) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html:root body :is(.capture-pill, .nav-theme-chip, .cinema-chrome-pill, .nav-primary-links a,
+  .floating-dock-panel button, .floating-dock-panel a, .glass-clear-panel button,
+  .glass-clear-panel select, .rubrics-dialog button, .rubrics-dialog a):not(#unpainted-media-control):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]):not([data-rgb-exclude="true"]) {
+  background: hsl(var(--control-tint) / var(--control-tint-opacity)) !important;
+  background-image: none !important;
+  border: 2px solid hsl(var(--control-rim) / .9) !important;
+  color: hsl(var(--control-ink)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: var(--control-legibility) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: var(--site-glass-control-depth), inset 0 2px 2px hsl(var(--control-rim) / .75), 0 0 5px hsl(var(--control-rim) / .45) !important;
+}
+html:root body :is(.capture-pill-text, .nav-primary-links a > span):not(#unpainted-media-control) {
+  background: var(--control-spectrum) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  font-weight: 800;
+  animation: none !important;
+}
+html:root body .glass-clear-panel :is(.nav-theme-chip, button, label) :is(span, svg):not(#unpainted-media-control),
+html:root body .glass-clear-panel .nav-theme-chip,
+html:root body .rubrics-dialog :is(.rubrics-orient, .rubrics-panel-settings) span:not(#unpainted-media-control) {
+  background-image: none !important;
+  color: hsl(var(--control-ink)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: var(--control-legibility) !important;
+}
+html:root body :is(.capture-pill, .nav-theme-chip, .nav-primary-links a) svg { color: hsl(var(--control-ink)) !important; }
+:root[data-carousel-finish="pearl"] .rubrics-3d-stage {
+  --control-tint: 0 0% 96%; --control-ink: 0 0% 8%; --control-legibility: none;
+  --control-spectrum: linear-gradient(90deg, #075b3a, #732174, #872743, #655500);
+}
+:root[data-carousel-finish="dark"] .rubrics-3d-stage {
+  --control-tint: 0 0% 9%; --control-ink: 0 0% 100%;
+  --control-spectrum: linear-gradient(90deg, #99ffcf, #eac0ff, #ffb8d4, #fff4a3);
+}
+/* Independent finish settings preserve separate depth choices. */
 :root[data-button-finish="pearl"] { --site-glass-control-depth: var(--site-glass-pearl-depth); }
 :root[data-carousel-finish="pearl"] .rubrics-3d-stage { --site-glass-control-depth: var(--site-glass-pearl-depth); }
 :root[data-carousel-finish="dark"] .rubrics-3d-stage { --site-glass-control-depth: var(--site-glass-neutral-depth); }

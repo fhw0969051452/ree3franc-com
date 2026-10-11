@@ -1296,10 +1296,10 @@ export default function AnimeCatalog() {
     };
   }, []);
 
-  const seoTitle = selectedSeoMedia ? `${mediaTitle(selectedSeoMedia)} | Sélection Central 20158` : "Sélection anime : séries et films | Central 20158";
+  const seoTitle = selectedSeoMedia ? `${mediaTitle(selectedSeoMedia)} | Sélection Central20158 — ree-3` : "Sélection anime : séries et films | Central20158 — ree-3";
   const seoDescription = selectedSeoMedia
-    ? mediaDescription(selectedSeoMedia)
-    : "Parcourez la Sélection Central 20158 : fiches, bandes-annonces et recherche de séries et films anime à découvrir.";
+    ? `${mediaDescription(selectedSeoMedia)} — Central20158, ree-3.com.`
+    : "Sélection Central20158 sur ree-3.com : fiches, images et bandes-annonces de séries, films anime et manga.";
   const seoCanonical = selectedSeoMedia ? `${PRIMARY_SITE}/selection?anime=${selectedSeoMedia.id}` : `${PRIMARY_SITE}/selection`;
 
   return (

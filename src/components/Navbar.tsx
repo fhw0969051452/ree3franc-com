@@ -690,6 +690,7 @@ export const Navbar = () => {
           </div>
           <div className="rubrics-panel-body">
           <Rubrics3DCarousel items={[...rotatingDestinations, ...REPERTOIRE_LINKS.map((l) => ({ ...l, label: menuText(locale, l.label as "films") }))]} onPick={() => setRubricsOpen(false)} isActive={isActivePath} />
+          <div className="rubrics-panel-settings">
           <nav className="rubrics-grid hidden" aria-label={t("categories")}>
             {rotatingDestinations.map((item) => {
               const Icon = item.icon;
@@ -713,6 +714,7 @@ export const Navbar = () => {
               {UI_LANGUAGES.map((language) => <option key={language.code} value={language.code}>{language.label}</option>)}
             </select>
           </label>
+          </div>
           </div>
           {["ne", "e", "se", "s", "sw", "w", "nw"].map((edge) => <span key={edge} className={`rubrics-resize-handle rubrics-resize-${edge}`} data-testid={`rubrics-resize-${edge}`} aria-hidden="true" onPointerDown={(event) => startPanelGesture(event, "resize", edge)} />)}
         </DialogContent>
