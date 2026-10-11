@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
 
 type Media = { src: string; kind: 'image' | 'video'; id: string };
-type Props = Media & { className?: string; alt?: string; poster?: string; playing?: boolean; loop?: boolean; onEnded?: () => void; focal?: { x: number; y: number }; testId?: string };
+type Props = Media & { className?: string; alt?: string; poster?: string; playing?: boolean; loop?: boolean; onEnded?: () => void; onUnavailable?: () => void; focal?: { x: number; y: number }; testId?: string };
 /** Retain the displayed media until its replacement has decoded successfully. */
 export function CrossfadeMedia(props: Props) {
   const prefs = useMediaPreferences();
@@ -16,6 +16,11 @@ export function CrossfadeMedia(props: Props) {
     if (props.src !== shown?.src) setPending({ src: props.src, kind: props.kind, id: props.id });
   }, [props.src, props.kind, props.id, shown?.src]);
   useEffect(() => () => { clearTimeout(timer.current); }, []);
+  useEffect(() => {
+    if (!props.playing || prefs.tranquil || props.src === shown?.src) return;
+    const timeout = setTimeout(() => props.onUnavailable?.(), 12000);
+    return () => clearTimeout(timeout);
+  }, [props.src, shown?.src, props.playing, prefs.tranquil, props.onUnavailable]);
   const ready = (media: Media) => {
     if (wanted.current !== media.src || shown?.src === media.src) return;
     clearTimeout(timer.current);
@@ -26,7 +31,7 @@ export function CrossfadeMedia(props: Props) {
   const point = props.focal || prefs.focal[props.id] || { x: 50, y: 50 };
   const renderMedia = (media: Media, state: 'pending' | 'current' | 'outgoing') => {
     const style: CSSProperties = { objectPosition: `${point.x}% ${point.y}%` };
-    const common = { className: `${props.className || ''} premium-crossfade-media premium-media-${state}`, style, 'data-testid': state === 'current' ? props.testId : undefined };
+    const common = { className: `${props.className || ''} premium-crossfade-media premium-media-${state}`, style, 'data-testid': state === 'current' ? props.testId : undefined, onError: () => { if (state !== 'outgoing' && wanted.current === media.src) props.onUnavailable?.(); } };
     return media.kind === 'image' ? <img key={media.src} src={media.src} alt={state === 'current' ? props.alt || '' : ''} aria-hidden={state !== 'current'} draggable={false} onLoad={() => ready(media)} {...common} /> :
       <CrossfadeVideo key={media.src} media={media} state={state} playing={props.playing !== false && !prefs.tranquil} loop={props.loop} poster={props.poster} onReady={() => ready(media)} onEnded={props.onEnded} {...common} />;
   };
@@ -37,7 +42,7 @@ export function CrossfadeMedia(props: Props) {
   </div>;
 }
 function CrossfadeVideo({ media, state, playing, loop, poster, onReady, onEnded, ...rest }: {
-  media: Media; state: string; playing: boolean; loop?: boolean; poster?: string; onReady: () => void; onEnded?: () => void; className: string; style: CSSProperties; 'data-testid'?: string;
+  media: Media; state: string; playing: boolean; loop?: boolean; poster?: string; onReady: () => void; onEnded?: () => void; onError?: () => void; className: string; style: CSSProperties; 'data-testid'?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {

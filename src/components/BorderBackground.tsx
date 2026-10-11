@@ -24,7 +24,7 @@ export function BorderBackground() {
   useEffect(() => { setIndex(0); }, [locale]);
   useEffect(() => {
     if (preferences.tranquil || !settings.playing || settings.pinned || settings.mode === 'hidden' || images.length < 2) return;
-    const timer = window.setInterval(() => setIndex(value => (value + 1) % images.length), 20000);
+    const timer = window.setInterval(() => setIndex(value => (value + 1) % images.length), 10000);
     return () => window.clearInterval(timer);
   }, [locale, settings.playing, settings.pinned, settings.mode, images.length, revision, preferences.tranquil]);
   const image = images[index % images.length];
