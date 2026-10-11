@@ -122,6 +122,7 @@ const MagnifierLens = () => {
       const el = targetRef.current;
       if (!el) return;
       e.preventDefault();
+      e.stopPropagation(); // Zoom must not also scroll the carousel underneath.
       const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 100 : 1);
       const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoomRef.current * Math.exp(-dy * 0.0015)));
       zoomRef.current = next;
@@ -147,14 +148,14 @@ const MagnifierLens = () => {
     };
 
     window.addEventListener("mousemove", onMove, { passive: true });
-    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("wheel", onWheel, { passive: false, capture: true });
     window.addEventListener("dblclick", onDblClick);
     document.documentElement.addEventListener("mouseleave", onLeave);
     window.addEventListener("blur", onLeave);
 
     return () => {
       window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("wheel", onWheel, true);
       window.removeEventListener("dblclick", onDblClick);
       document.documentElement.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("blur", onLeave);
