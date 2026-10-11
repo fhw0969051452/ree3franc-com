@@ -58,6 +58,8 @@ import { SuggestionsBubble } from "./components/SuggestionsBubble";
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from "@/lib/seoI18n";
 import { usePushNotifications } from "./hooks/usePushNotifications";
 import { ForceReloadBubble } from "./components/ForceReloadBubble";
+import MagnifierLens from "./components/MagnifierLens";
+import { MagnifierBubble } from "./components/MagnifierBubble";
 import { Footer } from "./components/Footer";
 import IndustryTopics from "./pages/IndustryTopics";
 
@@ -213,12 +215,14 @@ const AppShell = () => {
          <FloatingDockSlot><MagasinQuickBubble /></FloatingDockSlot>
           <FloatingDockSlot><CatalogCardColorBubble /></FloatingDockSlot>
           <FloatingDockSlot><ForceReloadBubble /></FloatingDockSlot>
+          <FloatingDockSlot><MagnifierBubble /></FloatingDockSlot>
           <FloatingDockSlot><Onboarding3D /></FloatingDockSlot>
         </FloatingDock>
       )}
       {!isHubPreviewRoute && <LoginSidePanel />}
       {!isHubPreviewRoute && <CartDrawer />}
       {!isHubPreviewRoute && <Footer />}
+      {!isHubPreviewRoute && <MagnifierLens />}
           
           {!isHubPreviewRoute && <LaunchFormatPicker />}
         </CartProvider>
