@@ -258,3 +258,25 @@ html:root body :is(
   line-height: 1.25 !important;
   letter-spacing: 0 !important;
 }
+/* Text-node labels inside site RGB controls (provider chips, counters, small
+   filters) show the full static vivid spectrum. The legacy 300% animated
+   gradient exposed only one dim hue, and black text shadows dulled glyphs. */
+html:root body .site-rgb-controls :is(
+  button[class*="bg-"], [role="button"][class*="bg-"],
+  a[class*="rounded-full"][class*="bg-"], span[class*="rounded-full"][class*="bg-"]
+):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]):not(#unpainted-media-control) :is(span, strong, em):not(:has(svg)),
+html:root body .site-rgb-controls .site-rgb-control:not(.rgb-color-exclusion):not([data-rgb-exclude="true"]):not(#unpainted-media-control) {
+  background-image: var(--text-spectrum-vivid) !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  filter: var(--text-spectrum-glow) !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+  animation: none !important;
+}
