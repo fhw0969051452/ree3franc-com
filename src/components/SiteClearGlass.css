@@ -74,6 +74,8 @@ html:root body select option { background: hsl(var(--background)); color: hsl(va
   --control-rim: 0 0% 100%;
   --control-spectrum: linear-gradient(90deg, hsl(155 100% 80%), hsl(185 100% 83%), hsl(285 100% 87%), hsl(330 100% 85%), hsl(55 100% 82%));
   --control-legibility: 0 2px 2px hsl(0 0% 0%), 0 0 4px hsl(0 0% 0%);
+  --login-menu-ink: 188 86% 53%;
+  --login-menu-depth: inset 0 3px 2px hsl(var(--control-rim) / .85), inset 0 -5px 5px hsl(0 0% 0% / .65), 0 5px 0 hsl(var(--control-tint)), 0 7px 0 hsl(var(--control-rim) / .5), 0 12px 18px hsl(0 0% 0% / .6), 0 0 7px hsl(var(--control-rim) / .5);
 }
 :root[data-site-theme="day"], :root[data-button-finish="pearl"] {
   --control-tint: 0 0% 96%; --control-tint-opacity: .98;
@@ -155,4 +157,21 @@ html:root body :is(.capture-pill, .nav-theme-chip, .nav-primary-links a) svg { c
   html:root body :is(.nav-bar-shell, .floating-dock-panel, .rubrics-dialog) {
     box-shadow: var(--site-glass-mobile-depth) !important;
   }
+}
+
+/* Fixed login controls retain their media and hit targets. */
+html:root body :is(.login-orb-btn, [data-testid="submit-auth-btn"]):not(#unpainted-media-control) {
+  border: 2px solid hsl(var(--control-rim) / .9) !important;
+  box-shadow: var(--login-menu-depth) !important;
+  color: hsl(var(--login-menu-ink)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: var(--control-legibility) !important;
+  animation: none !important;
+  transform: none !important;
+  rotate: none !important;
+  transition-property: border-color, box-shadow !important;
+}
+html:root body :is(.login-orb-btn, [data-testid="submit-auth-btn"]) svg {
+  color: hsl(var(--login-menu-ink)) !important;
+  filter: none !important;
 }
