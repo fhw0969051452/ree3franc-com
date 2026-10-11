@@ -175,3 +175,36 @@ html:root body :is(.login-orb-btn, [data-testid="submit-auth-btn"]) svg {
   color: hsl(var(--login-menu-ink)) !important;
   filter: none !important;
 }
+
+/* Paint bright letter faces, not their surfaces. Black text shadows and
+   strokes otherwise paint over transparent gradient glyphs and dull them. */
+html:root body :is(
+  .capture-pill-text, .nav-theme-chip span:not(:has(svg)),
+  .nav-primary-links a > span, .shop-rgb-text, .chrome-rgb-text,
+  .neon-rgb-text, .neon-rgb-text-soft, .neon-rgb-text-mini,
+  .neon-rainbow-text, .help-bubble-label, .help-bubble-hint,
+  [class*="rgb-text"], [class*="rainbow-text"]
+):not(#unpainted-media-control):not([data-rgb-exclude="true"]):not(.rgb-color-exclusion) {
+  background-image: var(--control-spectrum) !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+  animation: none !important;
+}
+/* White panel labels remain white rather than becoming rainbow text. */
+html:root body .glass-clear-panel :is(button, label) span:not(#unpainted-media-control),
+html:root body .rubrics-panel-settings span:not(#unpainted-media-control) {
+  background-image: none !important;
+  color: hsl(var(--control-ink)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: var(--control-legibility) !important;
+}
