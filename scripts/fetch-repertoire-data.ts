@@ -27,7 +27,7 @@ async function anime() {
     const media = j?.data?.Page?.media ?? [];
     for (const m of media) {
       if (seen.has(m.id) || !m.coverImage?.large) continue; seen.add(m.id);
-      out.push({ title: m.title.english || m.title.romaji, year: m.seasonYear ? String(m.seasonYear) : undefined, summary: strip(m.description), image: m.coverImage.large, genre: m.genres?.[0] || "Anime", trailer: m.trailer?.site === "youtube" ? `https://www.youtube.com/watch?v=${m.trailer.id}` : undefined, kind: m.format === "MOVIE" ? "film-anime" : "serie-anime" });
+      out.push({ title: m.title.english || m.title.romaji, year: m.seasonYear ? String(m.seasonYear) : undefined, summary: strip(m.description), image: m.coverImage.extraLarge, genre: m.genres?.[0] || "Anime", trailer: m.trailer?.site === "youtube" ? `https://www.youtube.com/watch?v=${m.trailer.id}` : undefined, kind: m.format === "MOVIE" ? "film-anime" : "serie-anime" });
     }
     if (p % 10 === 0) { save("anime", out); console.log("anime page", p, out.length); }
     if (!j?.data?.Page?.pageInfo?.hasNextPage) break;
@@ -45,7 +45,7 @@ async function series() {
     const j = await r.json();
     for (const s of j) {
       if (!s.image?.medium || s.type === "Animation" || (s.genres || []).includes("Anime")) continue;
-      out.push({ title: s.name, year: s.premiered?.slice(0, 4), summary: strip(s.summary), image: s.image.medium, genre: s.genres?.[0] || s.type || "Série", trailer: s.officialSite || undefined, kind: "serie" });
+      out.push({ title: s.name, year: s.premiered?.slice(0, 4), summary: strip(s.summary), image: s.image.original, genre: s.genres?.[0] || s.type || "Série", trailer: s.officialSite || undefined, kind: "serie" });
     }
     if (p % 20 === 0) { save("series", out); console.log("series page", p, out.length); }
     await sleep(600);
@@ -88,7 +88,7 @@ async function animeByYear() {
     }
     for (const m of j?.data?.Page?.media ?? []) {
       if (seen.has(m.id) || !m.coverImage?.large) continue; seen.add(m.id);
-      out.push({ title: m.title.english || m.title.romaji, year: String(m.seasonYear), summary: strip(m.description), image: m.coverImage.large, genre: m.genres?.[0] || "Anime", trailer: m.trailer?.site === "youtube" ? `https://www.youtube.com/watch?v=${m.trailer.id}` : undefined, kind: m.format === "MOVIE" ? "film-anime" : "serie-anime" });
+      out.push({ title: m.title.english || m.title.romaji, year: String(m.seasonYear), summary: strip(m.description), image: m.coverImage.extraLarge, genre: m.genres?.[0] || "Anime", trailer: m.trailer?.site === "youtube" ? `https://www.youtube.com/watch?v=${m.trailer.id}` : undefined, kind: m.format === "MOVIE" ? "film-anime" : "serie-anime" });
     }
     await sleep(2100);
     if (!j?.data?.Page?.pageInfo?.hasNextPage) { save("anime", out); console.log("anime", y, out.length); break; }
