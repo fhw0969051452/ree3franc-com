@@ -57,7 +57,7 @@ describe("E2E — footer navigation", () => {
     render(<AppUnderTest path="/" />);
     const restore = screen.queryByTestId("footer-video-restore");
     if (restore) fireEvent.click(restore);
-    expect(screen.getByTestId("footer-menu-video").getAttribute("src")).toContain("footer-banner-background.webm");
+    expect(screen.getByTestId("footer-draggable-video").querySelector("video")!.getAttribute("src")).toContain("footer-banner-background.webm");
   });
 
   it("moves the Footer video only from its handle, not when the video is touched", () => {
@@ -65,7 +65,7 @@ describe("E2E — footer navigation", () => {
     const restore = screen.queryByTestId("footer-video-restore");
     if (restore) fireEvent.click(restore);
     const panel = screen.getByTestId("footer-draggable-video");
-    const video = screen.getByTestId("footer-menu-video");
+    const video = screen.getByTestId("footer-draggable-video").querySelector("video")!;
     const handle = screen.getByTestId("footer-video-drag-handle");
     const initialLeft = (panel as HTMLDivElement).style.left;
 
