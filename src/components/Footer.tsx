@@ -127,11 +127,14 @@ export const Footer = () => {
   const currentMedia = mediaState.items[mediaState.index % Math.max(1, mediaState.items.length)];
   const failedMedia = useRef(new Set<string>());
   const skipUnavailable = useCallback(() => {
-    if (mediaPreferences.tranquil || !mediaState.auto || isVideoDismissed || !currentMedia) return;
+    if (mediaPreferences.tranquil || isVideoDismissed || !currentMedia || mediaState.items.length < 2) return;
+    if (typeof document !== "undefined" && document.hidden) return;
     failedMedia.current.add(currentMedia.id);
     // Stop after one failed pass, never remove files or spin forever.
     if (failedMedia.current.size < mediaState.items.length) stepBannerMedia(1);
-  }, [currentMedia?.id, mediaState.auto, mediaState.items.length, mediaPreferences.tranquil, isVideoDismissed]);
+  }, [currentMedia?.id, mediaState.items.length, mediaPreferences.tranquil, isVideoDismissed]);
+  // Any media that displays proves the connection works again: retry the others later.
+  const mediaReady = useCallback(() => failedMedia.current.clear(), []);
   useEffect(() => {
     const sync = () => setMediaState(getBannerMediaState());
     window.addEventListener(BANNER_MEDIA_EVENT, sync);

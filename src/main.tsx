@@ -1,3 +1,4 @@
+import "./lib/resumeMediaPlayback";
 import { installMediaProtection } from "./lib/mediaProtection";
 installMediaProtection();
 import { createRoot } from "react-dom/client";
