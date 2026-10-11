@@ -340,7 +340,7 @@ function buildLocale(locale: Locale): Record<RouteKey, Meta> {
     const topic = meta.title.replace(/Central\s*20158/g, "").replace(/\s*[|:—]\s*$/, "").trim();
     out[route] = {
       title: `${topic || "Films, séries, anime et bandes-annonces"} | Central20158 — ree-3`,
-      description: `${(route === "/" ? "Films, séries, anime, manga, affiches et bandes-annonces sur Central20158." : meta.description).replace(/Central\s*20158/g, "Central20158")} — ree-3.com.`,
+      description: `${(route === "/" ? out["/selection"].description : meta.description).replace(/Central\s*20158/g, "Central20158")} — ree-3.com.`,
     };
   }
   return out;
