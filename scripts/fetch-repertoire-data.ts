@@ -16,7 +16,7 @@ const save = (name: string, items: Item[]) => {
 
 async function anime() {
   const out: Item[] = []; const seen = new Set<number>();
-  const q = `query($p:Int){Page(page:$p,perPage:50){pageInfo{hasNextPage} media(sort:POPULARITY_DESC,type:ANIME,isAdult:false){id title{english romaji} description(asHtml:false) coverImage{large} seasonYear format genres trailer{id site}}}}`;
+  const q = `query($p:Int){Page(page:$p,perPage:50){pageInfo{hasNextPage} media(sort:POPULARITY_DESC,type:ANIME,isAdult:false){id title{english romaji} description(asHtml:false) coverImage{extraLarge large} seasonYear format genres trailer{id site}}}}`;
   for (let p = 1; p <= 420; p++) {
     let j: any;
     for (let t = 0; t < 5; t++) {
@@ -26,7 +26,7 @@ async function anime() {
     }
     const media = j?.data?.Page?.media ?? [];
     for (const m of media) {
-      if (seen.has(m.id) || !m.coverImage?.large) continue; seen.add(m.id);
+      if (seen.has(m.id) || !m.coverImage?.extraLarge) continue; seen.add(m.id);
       out.push({ title: m.title.english || m.title.romaji, year: m.seasonYear ? String(m.seasonYear) : undefined, summary: strip(m.description), image: m.coverImage.extraLarge, genre: m.genres?.[0] || "Anime", trailer: m.trailer?.site === "youtube" ? `https://www.youtube.com/watch?v=${m.trailer.id}` : undefined, kind: m.format === "MOVIE" ? "film-anime" : "serie-anime" });
     }
     if (p % 10 === 0) { save("anime", out); console.log("anime page", p, out.length); }
@@ -78,7 +78,7 @@ const seriesTrailers = () => cinemeta("series", "series-trailers", "serie");
 
 async function animeByYear() {
   const out: Item[] = []; const seen = new Set<number>();
-  const q = `query($p:Int,$y:Int){Page(page:$p,perPage:50){pageInfo{hasNextPage} media(sort:POPULARITY_DESC,type:ANIME,isAdult:false,seasonYear:$y){id title{english romaji} description(asHtml:false) coverImage{large} seasonYear format genres trailer{id site}}}}`;
+  const q = `query($p:Int,$y:Int){Page(page:$p,perPage:50){pageInfo{hasNextPage} media(sort:POPULARITY_DESC,type:ANIME,isAdult:false,seasonYear:$y){id title{english romaji} description(asHtml:false) coverImage{extraLarge large} seasonYear format genres trailer{id site}}}}`;
   for (let y = 2027; y >= 1960; y--) for (let p = 1; p <= 100; p++) {
     let j: any;
     for (let t = 0; t < 5; t++) {
@@ -87,7 +87,7 @@ async function animeByYear() {
       j = await r.json(); break;
     }
     for (const m of j?.data?.Page?.media ?? []) {
-      if (seen.has(m.id) || !m.coverImage?.large) continue; seen.add(m.id);
+      if (seen.has(m.id) || !m.coverImage?.extraLarge) continue; seen.add(m.id);
       out.push({ title: m.title.english || m.title.romaji, year: String(m.seasonYear), summary: strip(m.description), image: m.coverImage.extraLarge, genre: m.genres?.[0] || "Anime", trailer: m.trailer?.site === "youtube" ? `https://www.youtube.com/watch?v=${m.trailer.id}` : undefined, kind: m.format === "MOVIE" ? "film-anime" : "serie-anime" });
     }
     await sleep(2100);
