@@ -33,3 +33,5 @@
 
 - Keep the carousel above independently scrolling settings so it is always visible.
 - Share branded route metadata between browser and static generators, preserving per-title overrides and self-referencing URLs.
+- Loupe de zoom globale : MagnifierLens (monté dans AppShell) suit le curseur sur cartes/carrousels/textes, zoom exponentiel borné 1–3 à la roulette avec origine sous le curseur, préférence locale `magnifier-enabled`, bascule via MagnifierBubble dans le FloatingDock ; ne jamais intercepter les champs de saisie ni le fond `border-background-image`.
+- Images du répertoire statique : toujours grande taille (TVMaze original_untouched, Metahub poster/large, AniList cover/large→extraLarge, YouTube maxresdefault) pour les résultats vidéo Google ; les caches scripts/data/repertoire-*.json sont la source, régénérer via scripts/generate-repertoire.ts.
