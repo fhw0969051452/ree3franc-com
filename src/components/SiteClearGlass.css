@@ -73,6 +73,9 @@ html:root body select option { background: hsl(var(--background)); color: hsl(va
   --control-tint-opacity: .92;
   --control-rim: 0 0% 100%;
   --control-spectrum: linear-gradient(90deg, hsl(155 100% 72%), hsl(185 100% 74%), hsl(285 100% 82%), hsl(330 100% 78%), hsl(55 100% 75%));
+  /* Theme-independent vivid ink for coloured labels over media/dark glass. */
+  --text-spectrum-vivid: linear-gradient(90deg, hsl(145 100% 62%), hsl(185 100% 60%), hsl(275 100% 74%), hsl(320 100% 68%), hsl(48 100% 60%));
+  --text-spectrum-glow: drop-shadow(0 1px 0 hsl(0 0% 0% / .95)) drop-shadow(0 0 2px hsl(0 0% 0% / .9)) brightness(1.15) saturate(1.35);
   --control-legibility: 0 2px 2px hsl(0 0% 0%), 0 0 4px hsl(0 0% 0%);
   --login-menu-ink: 188 86% 53%;
   --reading-font: Arial, Helvetica, sans-serif;
@@ -190,7 +193,7 @@ html:root body :is(
   .shop-rgb-button span:not(:has(svg)), .cinema-chrome-pill span:not(:has(svg)),
   [data-testid="home-platforms-pill-row"] a p
 ):not(#unpainted-media-control):not([data-rgb-exclude="true"]):not(.rgb-color-exclusion) {
-  background-image: var(--control-spectrum) !important;
+  background-image: var(--text-spectrum-vivid) !important;
   background-size: 100% 100% !important;
   background-position: center !important;
   background-clip: text !important;
@@ -199,10 +202,18 @@ html:root body :is(
   -webkit-text-fill-color: transparent !important;
   -webkit-text-stroke: 0 !important;
   text-shadow: none !important;
-  filter: none !important;
+  /* Drop shadows follow glyph edges, so letters stay luminous and separated
+     from busy media without painting dark over the gradient faces. */
+  filter: var(--text-spectrum-glow) !important;
   opacity: 1 !important;
   font-weight: 800 !important;
   animation: none !important;
+}
+/* Only text sitting on a genuinely light pearl surface uses deep inks. */
+:root[data-button-finish="pearl"] body :is(.capture-pill, .nav-primary-links a) :is(.capture-pill-text, span):not(#unpainted-media-control),
+:root[data-carousel-finish="pearl"] .rubrics-3d-stage .capture-pill-text {
+  background-image: var(--control-spectrum) !important;
+  filter: none !important;
 }
 /* White panel labels remain white rather than becoming rainbow text. */
 html:root body .glass-clear-panel :is(button, label) span:not(#unpainted-media-control),
