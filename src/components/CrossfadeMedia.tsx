@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
 
 type Media = { src: string; kind: 'image' | 'video'; id: string };
-type Props = Media & { className?: string; alt?: string; poster?: string; playing?: boolean; loop?: boolean; onEnded?: () => void; onUnavailable?: () => void; focal?: { x: number; y: number }; testId?: string };
+type Props = Media & { className?: string; alt?: string; poster?: string; playing?: boolean; loop?: boolean; onEnded?: () => void; onUnavailable?: () => void; onReady?: () => void; focal?: { x: number; y: number }; testId?: string };
 /** Retain the displayed media until its replacement has decoded successfully. */
 export function CrossfadeMedia(props: Props) {
   const prefs = useMediaPreferences();
@@ -18,7 +18,8 @@ export function CrossfadeMedia(props: Props) {
   useEffect(() => () => { clearTimeout(timer.current); }, []);
   useEffect(() => {
     if (!props.playing || prefs.tranquil || props.src === shown?.src) return;
-    const timeout = setTimeout(() => props.onUnavailable?.(), 12000);
+    // Slow networks and hidden tabs delay decoding: never treat that as a broken file.
+    const timeout = setTimeout(() => { if (!document.hidden && navigator.onLine !== false) props.onUnavailable?.(); }, 25000);
     return () => clearTimeout(timeout);
   }, [props.src, shown?.src, props.playing, prefs.tranquil, props.onUnavailable]);
   const ready = (media: Media) => {
@@ -26,6 +27,7 @@ export function CrossfadeMedia(props: Props) {
     clearTimeout(timer.current);
     setOutgoing(shown);
     setShown(media);
+    props.onReady?.();
     timer.current = setTimeout(() => setOutgoing(null), 550);
   };
   const point = props.focal || prefs.focal[props.id] || { x: 50, y: 50 };
