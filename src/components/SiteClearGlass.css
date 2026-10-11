@@ -109,7 +109,7 @@ html:root body :is(.glass-clear-panel, .rubrics-dialog, .site-mode-panel) :is(p,
 }
 html:root body :is(.capture-pill, .nav-theme-chip, .cinema-chrome-pill, .nav-primary-links a,
   .floating-dock-panel button, .floating-dock-panel a, .glass-clear-panel button,
-  .glass-clear-panel select, .rubrics-dialog button, .rubrics-dialog a) {
+  .glass-clear-panel select, .rubrics-dialog button, .rubrics-dialog a):not(#unpainted-media-control):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]):not([data-rgb-exclude="true"]) {
   background: hsl(var(--control-tint) / var(--control-tint-opacity)) !important;
   background-image: none !important;
   border: 2px solid hsl(var(--control-rim) / .9) !important;
@@ -120,7 +120,7 @@ html:root body :is(.capture-pill, .nav-theme-chip, .cinema-chrome-pill, .nav-pri
   -webkit-backdrop-filter: none !important;
   box-shadow: var(--site-glass-control-depth), inset 0 2px 2px hsl(var(--control-rim) / .75), 0 0 5px hsl(var(--control-rim) / .45) !important;
 }
-html:root body :is(.capture-pill-text, .nav-primary-links a > span) {
+html:root body :is(.capture-pill-text, .nav-primary-links a > span):not(#unpainted-media-control) {
   background: var(--control-spectrum) !important;
   background-clip: text !important;
   -webkit-background-clip: text !important;
@@ -130,9 +130,9 @@ html:root body :is(.capture-pill-text, .nav-primary-links a > span) {
   font-weight: 800;
   animation: none !important;
 }
-html:root body .glass-clear-panel :is(.nav-theme-chip, button, label) :is(span, svg),
+html:root body .glass-clear-panel :is(.nav-theme-chip, button, label) :is(span, svg):not(#unpainted-media-control),
 html:root body .glass-clear-panel .nav-theme-chip,
-html:root body .rubrics-dialog :is(.rubrics-orient, .rubrics-panel-settings) span {
+html:root body .rubrics-dialog :is(.rubrics-orient, .rubrics-panel-settings) span:not(#unpainted-media-control) {
   background-image: none !important;
   color: hsl(var(--control-ink)) !important;
   -webkit-text-fill-color: currentColor !important;
