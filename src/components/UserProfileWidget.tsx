@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { User, Coins } from "lucide-react";
-import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useGamification } from "@/contexts/GamificationContext";
 import connexionOrbVideo from "@/assets/menu-connexion-orb.mp4.asset.json";
@@ -12,16 +12,15 @@ export function UserProfileWidget() {
 
   if (!user) {
     return (
-      <motion.button
+      <Button
+        variant="ghost"
+        size="icon"
         type="button"
         onClick={() => window.dispatchEvent(new CustomEvent("open-login-panel"))}
         title="Ton espace"
         aria-label="Ton espace"
         data-testid="navbar-login-orb-button"
-        whileHover={{ rotateY: 180, rotateX: 8, scale: 1.12 }}
-        transition={{ type: "spring", stiffness: 160, damping: 12 }}
         className="login-orb-btn glass3d-btn relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full"
-        style={{ perspective: "600px", transformStyle: "preserve-3d" }}
       >
         <video
           src={connexionOrbVideo.url}
@@ -34,10 +33,10 @@ export function UserProfileWidget() {
         />
         <span className="login-orb-glow absolute inset-0 rounded-full" aria-hidden="true" />
         <User
-          className="relative h-5 w-5 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.9)]"
+          className="relative h-5 w-5"
           strokeWidth={2.4}
         />
-      </motion.button>
+      </Button>
     );
   }
 
