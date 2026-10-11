@@ -98,6 +98,10 @@ export const PremiumBorders = () => {
     if (!video) return;
     let delayTimer = null;
     const handleEnded = () => {
+      if (activeBackgroundVideo.id.startsWith('bg-import-') && backgroundVideoSequence.length > 1) {
+        setSequenceIndex((current) => (current + 1) % backgroundVideoSequence.length);
+        return;
+      }
       setResting(true);
       delayTimer = window.setTimeout(() => {
         if (backgroundVideoSequence.length > 1) {

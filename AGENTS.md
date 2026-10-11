@@ -15,6 +15,7 @@
 - Keep the unified Hub on a continuous render loop while visible, with bounded automatic recovery from stalls, because camera controls and animated announcements must remain responsive.
 - Keep upcoming-card text preferences browser-local and apply semantic CSS palette tokens through a scoped wrapper so visitor choices require no service and do not recolor other pages.
 - Keep every built-in background image in one numbered foreground slideshow, deduplicated by asset URL, so each image appears once per complete cycle before repetition.
+- Autoplay imported background clips in upload order via CDN; retain previous choices and local pause, avoiding runtime lookups.
 - Keep the garden ribbon mounted behind a transparent PremiumBorders layer in PageShell, and import framing styles directly from PremiumBorders, so both slideshow planes and frames survive navigation and refreshes.
 - Store site-wide appearance and banner media lists in the `site_appearance` table (admin-write, public-read) with files in the private `banner-media` bucket served via signed URLs, so every visitor sees the same choices while only admins edit.
 

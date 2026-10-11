@@ -20,6 +20,7 @@ import bg24 from "@/assets/background-anime-24.png.asset.json";
 import bg27 from "@/assets/background-anime-27.webp.asset.json";
 import gardenStairs from "@/assets/space-background-1.webp.asset.json";
 import gardenSky from "@/assets/space-background-2.webp.asset.json";
+import { importedBackgroundVideos } from "@/lib/importedBackgroundVideos";
 
 const defaultBackgroundImage = "/footer-banner-background.jpg";
 
@@ -31,6 +32,7 @@ export type BackgroundVideoOption = {
 };
 
 export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
+  ...importedBackgroundVideos,
   { id: "bg-pix-11", label: "Fond anime 4", url: bg11.url, mediaType: "image" },
   { id: "bg-pix-15", label: "Fond anime 8", url: bg15.url, mediaType: "image" },
   { id: "bg-pix-16", label: "Fond anime 9", url: bg16.url, mediaType: "image" },
@@ -57,14 +59,14 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
 ];
 
 export const DEFAULT_BACKGROUND_VIDEO_ID = BACKGROUND_VIDEOS[0].id;
-// La dernière image reçue ouvre le diaporama, puis les autres défilent dans l'ordre.
+// Les vidéos reçues ouvrent le fond animé ; le diaporama image reste disponible.
 export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = BACKGROUND_VIDEOS
   .filter((item) => item.id.startsWith("bg-pix-") || item.id.startsWith("bg-garden-"))
   .filter((item, index, items) => items.findIndex((candidate) => candidate.url === item.url) === index)
   .map((item) => item.id);
 const BACKGROUND_LOCALES = ["fr", "en", "es", "de", "it", "pt", "ja", "zh", "ko", "ar", "hi", "ru", "tr", "nl", "pl", "id", "th", "vi"] as const;
 export const BACKGROUND_VIDEO_STORAGE_KEY = "lovanet:background-video";
-const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "lovanet:background-video-default:v8";
+const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "lovanet:background-video-default:v9";
 export const BACKGROUND_VIDEO_PAGES_KEY = "lovanet:background-video-pages";
 export const BACKGROUND_VIDEO_PLAYBACK_KEY = "central:background-playback:v3";
 export const BACKGROUND_VIDEO_EVENT = "lovanet:background-video-change";
@@ -105,10 +107,12 @@ export const getGlobalBackgroundVideoId = (): string => {
     const stored = localStorage.getItem(BACKGROUND_VIDEO_STORAGE_KEY);
     const migrated = localStorage.getItem(BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY) === "done";
     if (!migrated) {
-      // Nouveau diaporama anime par défaut : on réinitialise une seule fois.
+      // Activer le nouveau fond sans écraser un choix individuel de vidéo.
       localStorage.setItem(BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY, "done");
-      localStorage.setItem(BACKGROUND_VIDEO_STORAGE_KEY, DEFAULT_BACKGROUND_VIDEO_ID);
-      return DEFAULT_BACKGROUND_VIDEO_ID;
+      if (!stored || stored === "bg-pix-11") {
+        localStorage.setItem(BACKGROUND_VIDEO_STORAGE_KEY, DEFAULT_BACKGROUND_VIDEO_ID);
+        return DEFAULT_BACKGROUND_VIDEO_ID;
+      }
     }
     if (stored && BACKGROUND_VIDEOS.some((video) => video.id === stored)) return stored;
   } catch {
@@ -234,7 +238,8 @@ export const getBackgroundVideoById = (id: string, locale?: string): BackgroundV
 
 /** Le fond par défaut lance le diaporama choisi par le visiteur. */
 export const getBackgroundVideoSequence = (id: string, locale?: string): BackgroundVideoOption[] => {
-  if (id !== DEFAULT_BACKGROUND_VIDEO_ID) return [getBackgroundVideoById(id, locale)];
+  if (id === DEFAULT_BACKGROUND_VIDEO_ID) return importedBackgroundVideos;
+  if (id !== "bg-pix-11") return [getBackgroundVideoById(id, locale)];
   const ids = getSlideshowIds(locale);
   return (ids.length ? ids : defaultSequenceForLocale(locale)).map((itemId) => getBackgroundVideoById(itemId, locale));
 };
