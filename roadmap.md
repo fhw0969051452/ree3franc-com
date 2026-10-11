@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Éclaircir les textes RGB sur toutes les pages et rendre descriptions/articles lisibles avec une police de lecture adaptée.
 - [ ] Compléter les titres, descriptions et Open Graph par page avec Central20158 / ree-3 ; vérifier puis demander la publication.
 - [ ] Maintenir le carrousel au centre et renforcer les teintes, contours blancs et textes des panneaux sur ordinateur et smartphone.
 - [x] Quatre vidéos supplémentaires ajoutées ; 4656766896 remplace la vidéo haute gauche de Connexion, lecture vérifiée.

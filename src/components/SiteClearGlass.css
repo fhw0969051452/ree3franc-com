@@ -75,6 +75,9 @@ html:root body select option { background: hsl(var(--background)); color: hsl(va
   --control-spectrum: linear-gradient(90deg, hsl(155 100% 72%), hsl(185 100% 74%), hsl(285 100% 82%), hsl(330 100% 78%), hsl(55 100% 75%));
   --control-legibility: 0 2px 2px hsl(0 0% 0%), 0 0 4px hsl(0 0% 0%);
   --login-menu-ink: 188 86% 53%;
+  --reading-font: Arial, Helvetica, sans-serif;
+  --reading-surface: 0 0% 6%;
+  --reading-ink: 0 0% 100%;
   --login-menu-depth: inset 0 3px 2px hsl(var(--control-rim) / .85), inset 0 -5px 5px hsl(0 0% 0% / .65), 0 5px 0 hsl(var(--control-tint)), 0 7px 0 hsl(var(--control-rim) / .5), 0 12px 18px hsl(0 0% 0% / .6), 0 0 7px hsl(var(--control-rim) / .5);
 }
 :root[data-site-theme="day"], :root[data-button-finish="pearl"] {
@@ -174,4 +177,73 @@ html:root body :is(.login-orb-btn, [data-testid="submit-auth-btn"]):not(#unpaint
 html:root body :is(.login-orb-btn, [data-testid="submit-auth-btn"]) svg {
   color: hsl(var(--login-menu-ink)) !important;
   filter: none !important;
+}
+
+/* Paint bright letter faces, not their surfaces. Black text shadows and
+   strokes otherwise paint over transparent gradient glyphs and dull them. */
+html:root body :is(
+  .capture-pill-text, .nav-theme-chip span:not(:has(svg)),
+  .nav-primary-links a > span, .shop-rgb-text, .chrome-rgb-text,
+  .neon-rgb-text, .neon-rgb-text-soft, .neon-rgb-text-mini,
+  .neon-rainbow-text, .help-bubble-label, .help-bubble-hint,
+  [class*="rgb-text"], [class*="rainbow-text"],
+  .shop-rgb-button span:not(:has(svg)), .cinema-chrome-pill span:not(:has(svg)),
+  [data-testid="home-platforms-pill-row"] a p
+):not(#unpainted-media-control):not([data-rgb-exclude="true"]):not(.rgb-color-exclusion) {
+  background-image: var(--control-spectrum) !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+  animation: none !important;
+}
+/* White panel labels remain white rather than becoming rainbow text. */
+html:root body .glass-clear-panel :is(button, label) span:not(#unpainted-media-control),
+html:root body .rubrics-panel-settings span:not(#unpainted-media-control) {
+  background-image: none !important;
+  color: hsl(var(--control-ink)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: var(--control-legibility) !important;
+}
+
+/* Solid letter faces and local reading surfaces, never a media filter. */
+html:root body :is(
+  [data-testid="prime-hero-anime-description"],
+  [data-testid="catalog-player-description"],
+  [data-testid="catalog-player-fallback-description"],
+  [data-testid="catalog-detail-description"],
+  [data-testid="trailer-full-synopsis"],
+  [data-testid="actualites-detail-description"],
+  [data-testid="actualites-detail-article"] p
+) {
+  font-family: var(--reading-font) !important;
+  font-size: 1rem !important;
+  line-height: 1.8 !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  color: hsl(var(--reading-ink)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  background: hsl(var(--reading-surface) / .94) !important;
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+html:root body :is(
+  [data-testid="prime-hero-anime-title"], [data-testid="catalog-player-title"],
+  [data-testid="catalog-player-fallback-title"], [data-testid="catalog-detail-title"],
+  .trailer-synopsis h2, [data-testid="actualites-detail-article"] h2
+) {
+  font-family: var(--reading-font) !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0 !important;
 }
