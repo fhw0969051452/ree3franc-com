@@ -31,12 +31,10 @@ const EXCLUDE_SELECTOR = [
   "#unpainted-media-control",
   "[data-rgb-exclude='true']",
   ".magnifier-lens",
-  "button",
-  "a",
+  ".border-background-image",
   "input",
   "select",
   "textarea",
-  "[role='dialog']",
 ].join(",");
 
 export const isMagnifierEnabled = () => {
