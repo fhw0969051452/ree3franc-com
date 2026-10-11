@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Ajouter les dix-neuf vidéos reçues en arrière-plan automatique dans l’ordre d’import, sans retirer les fonds existants ; vérifier lecture et enchaînement.
 - [x] Studio vivant : parcours orientés avec évitement local, marche/course, gestes boisson/téléphone, baisse/relève, assise avec transitions, danse procédurale composée sur 180 secondes, fontaine animée/bancs et trois véhicules CC0 ; déplacements et musique importée vérifiés.
 - [ ] Studio réalisme avancé : remplacer la chorégraphie procédurale par des captures humaines et les véhicules stylisés par des supercars/quads hyperréalistes ; nécessite des ressources autorisées adaptées, non fournies ni trouvées dans les packs CC0 vérifiés.
 - [x] Étendre le verre transparent bombé aux menus, barres, bannières, trailers, boutons et surfaces du site ; vérifier les interactions ordinateur et smartphone.
