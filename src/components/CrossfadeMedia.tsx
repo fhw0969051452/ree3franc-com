@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
+import { useSiteVideoRef } from '@/lib/siteSound';
 
 type Media = { src: string; kind: 'image' | 'video'; id: string };
-type Props = Media & { className?: string; alt?: string; poster?: string; playing?: boolean; loop?: boolean; onEnded?: () => void; onUnavailable?: () => void; onReady?: () => void; focal?: { x: number; y: number }; testId?: string };
+type Props = Media & { className?: string; alt?: string; poster?: string; playing?: boolean; loop?: boolean; onEnded?: () => void; onUnavailable?: () => void; onReady?: () => void; focal?: { x: number; y: number }; testId?: string; soundPriority?: number };
 /** Retain the displayed media until its replacement has decoded successfully. */
 export function CrossfadeMedia(props: Props) {
   const prefs = useMediaPreferences();
@@ -35,7 +36,7 @@ export function CrossfadeMedia(props: Props) {
     const style: CSSProperties = { objectPosition: `${point.x}% ${point.y}%` };
     const common = { className: `${props.className || ''} premium-crossfade-media premium-media-${state}`, style, 'data-testid': state === 'current' ? props.testId : undefined, onError: () => { if (state !== 'outgoing' && wanted.current === media.src) props.onUnavailable?.(); } };
     return media.kind === 'image' ? <img key={media.src} src={media.src} alt={state === 'current' ? props.alt || '' : ''} aria-hidden={state !== 'current'} draggable={false} onLoad={() => ready(media)} {...common} /> :
-      <CrossfadeVideo key={media.src} media={media} state={state} playing={props.playing !== false && !prefs.tranquil} loop={props.loop} poster={props.poster} onReady={() => ready(media)} onEnded={props.onEnded} {...common} />;
+      <CrossfadeVideo key={media.src} media={media} state={state} playing={props.playing !== false && !prefs.tranquil} loop={props.loop} poster={props.poster} onReady={() => ready(media)} onEnded={props.onEnded} soundPriority={props.soundPriority} {...common} />;
   };
   return <div className="premium-crossfade-stack" data-transition={prefs.transition} data-testid="crossfade-media" data-media-id={shown?.id}>
     {outgoing && renderMedia(outgoing, 'outgoing')}
@@ -43,10 +44,12 @@ export function CrossfadeMedia(props: Props) {
     {pending.src !== shown?.src && renderMedia(pending, 'pending')}
   </div>;
 }
-function CrossfadeVideo({ media, state, playing, loop, poster, onReady, onEnded, ...rest }: {
-  media: Media; state: string; playing: boolean; loop?: boolean; poster?: string; onReady: () => void; onEnded?: () => void; onError?: () => void; className: string; style: CSSProperties; 'data-testid'?: string;
+function CrossfadeVideo({ media, state, playing, loop, poster, onReady, onEnded, soundPriority, ...rest }: {
+  media: Media; state: string; playing: boolean; loop?: boolean; poster?: string; soundPriority?: number; onReady: () => void; onEnded?: () => void; onError?: () => void; className: string; style: CSSProperties; 'data-testid'?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const soundRef = useSiteVideoRef(soundPriority);
+  const setRef = useCallback((el: HTMLVideoElement | null) => { (ref as { current: HTMLVideoElement | null }).current = el; soundRef(el); }, [soundRef]);
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
@@ -59,5 +62,5 @@ function CrossfadeVideo({ media, state, playing, loop, poster, onReady, onEnded,
     document.addEventListener('visibilitychange', sync);
     return () => { video.removeEventListener('canplay', sync); document.removeEventListener('visibilitychange', sync); };
   }, [state, playing]);
-  return <video ref={ref} src={media.src} poster={poster} muted playsInline preload={state === 'outgoing' ? 'none' : 'auto'} loop={loop} controlsList="nodownload noremoteplayback" disablePictureInPicture onLoadedData={onReady} onEnded={() => { if (state === 'current' && playing) onEnded?.(); }} aria-hidden={state !== 'current'} {...rest} />;
+  return <video ref={setRef} src={media.src} poster={poster} muted playsInline preload={state === 'outgoing' ? 'none' : 'auto'} loop={loop} controlsList="nodownload noremoteplayback" disablePictureInPicture onLoadedData={onReady} onEnded={() => { if (state === 'current' && playing) onEnded?.(); }} aria-hidden={state !== 'current'} {...rest} />;
 }

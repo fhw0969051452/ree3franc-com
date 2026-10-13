@@ -1,0 +1,125 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+
+// Son des vidéos de fond et des bannières : actif par défaut, coupable d'un clic.
+// Une seule vidéo est audible à la fois (la plus prioritaire). Si le navigateur refuse le son
+// avant toute interaction, la vidéo reste muette puis le son démarre au premier geste.
+export const SITE_SOUND_EVENT = "central:site-sound";
+export const SOUND_PRIORITY = { ribbon: 1, floatingBanner: 2, foregroundBanner: 3 } as const;
+
+const KEY = "central:site-sound:v1";
+
+type Entry = { video: HTMLVideoElement; priority: number };
+const entries = new Set<Entry>();
+let blocked = false;
+let gesture = typeof navigator !== "undefined" && (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive === true;
+
+const emit = () => window.dispatchEvent(new Event(SITE_SOUND_EVENT));
+
+export const getSiteSoundEnabled = (): boolean => {
+  try {
+    return localStorage.getItem(KEY) !== "0";
+  } catch {
+    return true;
+  }
+};
+
+export const isSiteSoundBlocked = () => blocked;
+
+const activated = () => gesture || (typeof navigator !== "undefined" && (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive === true);
+
+const refresh = () => {
+  const enabled = getSiteSoundEnabled();
+  const live = [...entries].filter((e) => e.video.isConnected && !e.video.paused && !e.video.ended);
+  const winner = live.reduce<Entry | null>((best, e) => (!best || e.priority > best.priority ? e : best), null);
+  const allowed = activated();
+  entries.forEach((entry) => {
+    const { video } = entry;
+    if (!enabled || entry !== winner) {
+      if (!video.muted) video.muted = true;
+      return;
+    }
+    // Sans geste préalable le navigateur refuse le son : la vidéo reste muette jusqu'au premier geste.
+    if (!video.muted || !allowed) return;
+    video.volume = 1;
+    video.muted = false;
+    void video.play().catch(() => {
+      video.muted = true;
+      void video.play().catch(() => undefined);
+    });
+  });
+  const nextBlocked = enabled && !!winner && !allowed;
+  if (nextBlocked !== blocked) {
+    blocked = nextBlocked;
+    emit();
+  }
+};
+
+export const setSiteSoundEnabled = (enabled: boolean) => {
+  try {
+    localStorage.setItem(KEY, enabled ? "1" : "0");
+  } catch {
+    /* stockage optionnel : le réglage vaut pour la session */
+  }
+  refresh();
+  emit();
+};
+
+/** Le geste de l'utilisateur lève le blocage du navigateur et déclenche le son en attente. */
+export const unlockSiteSound = () => {
+  gesture = true;
+  refresh();
+  emit();
+};
+
+export const registerSiteVideo = (video: HTMLVideoElement, priority: number) => {
+  const entry: Entry = { video, priority };
+  entries.add(entry);
+  const onChange = () => refresh();
+  const events = ["playing", "pause", "ended", "emptied"] as const;
+  events.forEach((name) => video.addEventListener(name, onChange));
+  refresh();
+  emit();
+  return () => {
+    events.forEach((name) => video.removeEventListener(name, onChange));
+    entries.delete(entry);
+    refresh();
+    emit();
+  };
+};
+
+if (typeof window !== "undefined") {
+  const onFirstGesture = (event: Event) => {
+    // Le bouton de son gère lui-même son premier appui.
+    if ((event.target as Element | null)?.closest?.("[data-site-sound-toggle]")) return;
+    ["pointerdown", "keydown", "touchstart"].forEach((name) => window.removeEventListener(name, onFirstGesture));
+    unlockSiteSound();
+  };
+  if (!gesture) ["pointerdown", "keydown", "touchstart"].forEach((name) => window.addEventListener(name, onFirstGesture));
+}
+
+/** Branche une balise <video> sur le réglage de son du site. */
+export function useSiteVideoRef(priority?: number, onElement?: (el: HTMLVideoElement | null) => void) {
+  const cleanup = useRef<(() => void) | undefined>();
+  const handler = useRef(onElement);
+  handler.current = onElement;
+  return useCallback((el: HTMLVideoElement | null) => {
+    cleanup.current?.();
+    cleanup.current = el && priority ? registerSiteVideo(el, priority) : undefined;
+    handler.current?.(el);
+  }, [priority]);
+}
+
+export function useSiteSound() {
+  const read = () => ({ enabled: getSiteSoundEnabled(), blocked: isSiteSoundBlocked(), available: entries.size > 0 });
+  const [state, setState] = useState(read);
+  useEffect(() => {
+    const sync = () => setState(read());
+    window.addEventListener(SITE_SOUND_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(SITE_SOUND_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+  return state;
+}

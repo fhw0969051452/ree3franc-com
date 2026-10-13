@@ -4,11 +4,13 @@ import { PremiumBorders } from "./PremiumBorders";
 import { BorderBackground } from "./BorderBackground";
 import { SiteModeAtmosphere } from "./SiteModeAtmosphere";
 import { SiteModeExperienceBar } from "./SiteModeExperienceBar";
+import { SiteSoundButton } from "./SiteSoundButton";
 
 export const PageShell = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
   <>
     <BorderBackground />
     <PremiumBorders />
+    <SiteSoundButton />
     <Navbar />
     <SiteModeExperienceBar />
     <div className="theme-shell min-h-screen flex flex-col relative z-0" style={{ background: "transparent" }} data-testid="page-shell">

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Images, Minus, Plus, X } from 'lucide-react';
+import { SOUND_PRIORITY, useSiteVideoRef } from '@/lib/siteSound';
 import { useSlideshowVisibility } from '@/lib/slideshowVisibility';
 import { useLocation } from 'react-router-dom';
 import {
@@ -35,6 +36,7 @@ export const PremiumBorders = () => {
   const mediaPreferences = useMediaPreferences();
   const { center: centerHidden } = useSlideshowVisibility();
   const backgroundVideoRef = useRef(null);
+  const soundRef = useSiteVideoRef(SOUND_PRIORITY.foregroundBanner, (el) => { backgroundVideoRef.current = el; });
   const { locale } = useLocale();
   const location = useLocation();
   const pathname = location?.pathname;
@@ -251,7 +253,7 @@ export const PremiumBorders = () => {
         <div ref={frameRef} className="central-slideshow-image soft-interior-frame"
           style={{ ...frameStyle, width: `${frameWidth ?? FOREGROUND_WIDTH_AUTO_VALUE}vw`, maxWidth: `${frameWidth ?? FOREGROUND_WIDTH_AUTO_VALUE}vw` }}>
         <video
-          ref={backgroundVideoRef}
+          ref={soundRef}
           key={backgroundVideoUrl}
           src={backgroundVideoUrl}
           className="central-slideshow-media"
@@ -269,7 +271,7 @@ export const PremiumBorders = () => {
         </div>
       ) : (
         <video
-          ref={backgroundVideoRef}
+          ref={soundRef}
           key={backgroundVideoUrl}
           src={backgroundVideoUrl}
           className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
@@ -287,7 +289,7 @@ export const PremiumBorders = () => {
         <button
           type="button"
           onClick={showForegroundBanner}
-          className="glass3d-panel fixed bottom-4 right-[4.25rem] z-[100] flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white shadow-xl"
+          className="glass3d-panel fixed bottom-4 right-[7.5rem] z-[100] flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white shadow-xl"
           aria-label={fr ? 'Afficher la bannière' : 'Show banner'}
           title={fr ? 'Afficher la bannière' : 'Show banner'}
           data-testid="foreground-banner-restore"

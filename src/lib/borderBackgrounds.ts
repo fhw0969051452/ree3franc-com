@@ -1,17 +1,9 @@
-import gardenStairs from '@/assets/space-background-1.webp.asset.json';
-import gardenSky from '@/assets/space-background-2.webp.asset.json';
-
 import { MIX_BACKGROUND } from '@/lib/mixedVideos';
 
 export type BorderImage = { id: string; url: string; label: string; mediaType?: 'image' | 'video' };
 export const BORDER_EVENT = 'central:border-background-change';
-const images: BorderImage[] = [gardenStairs, gardenSky].map((asset, i) => ({ id: `garden-current-${i + 1}`, url: asset.url, label: `Univers ${i + 1}` }));
-// Alterne images et vidéos pour un équilibre visuel.
-const defaults: BorderImage[] = MIX_BACKGROUND.reduce<BorderImage[]>((list, clip, i) => {
-  list.push(clip);
-  if (i % 4 === 3) list.push(images[(i >> 2) % images.length]);
-  return list;
-}, [...images]).filter((item, i, list) => list.findIndex(o => o.id === item.id) === i);
+// Le ruban de fond ne montre que des vidéos ; seules les images ajoutées à la main restent possibles.
+const defaults: BorderImage[] = MIX_BACKGROUND.filter((item, i, list) => list.findIndex(o => o.id === item.id) === i);
 const key = (locale: string) => `central:border-backgrounds:v1:${locale}`;
 type Settings = { images: BorderImage[]; removed: string[]; playing: boolean; mode: 'edges' | 'front' | 'minimized' | 'hidden'; pinned: boolean };
 export function getBorderSettings(locale: string): Settings {

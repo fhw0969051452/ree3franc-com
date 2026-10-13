@@ -8,10 +8,12 @@ import { useLocale } from '@/contexts/LocaleContext';
 import { BORDER_EVENT, getBorderImages, getBorderSettings, saveBorderSettings, type BorderImage } from '@/lib/borderBackgrounds';
 import { DEFAULT_BACKGROUND_VIDEO_ID, getBackgroundVideoSequence, getStoredBackgroundVideoId } from '@/lib/backgroundVideos';
 import { getForegroundCursor, setForegroundCursor, useForegroundBanner } from '@/lib/foregroundBanner';
+import { SOUND_PRIORITY, useSiteVideoRef } from '@/lib/siteSound';
 import './BorderBackground.css';
 import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
 
 export function BorderBackground() {
+  const videoRef = useSiteVideoRef(SOUND_PRIORITY.ribbon);
   const preferences = useMediaPreferences();
   const { border: borderHidden } = useSlideshowVisibility();
   const { locale } = useLocale();
@@ -23,7 +25,7 @@ export function BorderBackground() {
   // Bannière d'avant-plan masquée : le ruban reprend sa séquence d'images et de vidéos.
   const takeOver = bannerHidden && getStoredBackgroundVideoId(pathname) === DEFAULT_BACKGROUND_VIDEO_ID;
   const foreground: BorderImage[] = takeOver
-    ? getBackgroundVideoSequence(DEFAULT_BACKGROUND_VIDEO_ID, locale).map(item => ({ id: `fg-${item.id}`, url: item.url, label: item.label, mediaType: item.mediaType === 'image' ? 'image' : 'video' }))
+    ? getBackgroundVideoSequence(DEFAULT_BACKGROUND_VIDEO_ID, locale).filter(item => item.mediaType !== 'image').map(item => ({ id: `fg-${item.id}`, url: item.url, label: item.label, mediaType: 'video' as const }))
     : [];
   const images = foreground.length ? foreground : getBorderImages(locale).filter(image => !settings.removed.includes(image.id));
   useEffect(() => {
@@ -53,7 +55,7 @@ export function BorderBackground() {
         <div className="border-background-ribbon" data-playing={moving}>
           <div className="border-background-tile">
             {image.mediaType === 'video'
-              ? <div className="border-background-video-frame" data-testid="border-background-video-frame"><video key={image.url} src={image.url} className="border-background-image" data-testid="border-background-image" autoPlay muted loop={!canAdvance} onEnded={() => { if (canAdvance) advance(); }} onError={() => { if (images.length > 1) advance(); }} playsInline preload="auto" /></div>
+              ? <div className="border-background-video-frame soft-interior-frame" data-testid="border-background-video-frame"><video key={image.url} ref={videoRef} src={image.url} className="border-background-image" data-testid="border-background-image" autoPlay muted loop={!canAdvance} onEnded={() => { if (canAdvance) advance(); }} onError={() => { if (images.length > 1) advance(); }} playsInline preload="auto" /><div className="central-slideshow-glass" aria-hidden="true" /></div>
               : <img src={image.url} alt="" className="border-background-image" data-testid="border-background-image" />}
           </div>
         </div>
