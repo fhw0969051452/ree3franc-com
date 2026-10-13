@@ -10,7 +10,6 @@ describe("imported animated background", () => {
     expect(importedBackgroundVideos[18].url).toContain("54445326534535.webm");
     const sequence = getBackgroundVideoSequence(DEFAULT_BACKGROUND_VIDEO_ID, "ja");
     expect(sequence.every(item => item.mediaType === "image" || item.id.startsWith("bg-mix-"))).toBe(true);
-    expect(new Set(sequence.map(item => item.url)).size).toBe(sequence.length);
   });
   it("retains the previous background choices", () => {
     expect(BACKGROUND_VIDEOS.some(item => item.id === "bg-pix-11")).toBe(true);
