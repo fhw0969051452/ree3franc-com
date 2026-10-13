@@ -16,47 +16,9 @@ import { Button } from "@/components/ui/button";
 import UpcomingTextColors from "@/components/UpcomingTextColors";
 import TrailerPresentation from "@/components/TrailerPresentation";
 import { Carousel3DSection } from "@/components/Carousel3DSection";
+import { useUpcomingFeed, type UpcomingMedia } from "@/lib/upcomingFeed";
 
-type Media = {
-  id: number;
-  title: { romaji?: string; english?: string };
-  coverImage: { extraLarge?: string; large?: string; color?: string };
-  bannerImage?: string;
-  nextAiringEpisode?: { airingAt: number; episode: number; timeUntilAiring: number };
-  genres?: string[];
-  format?: string;
-  episodes?: number;
-  averageScore?: number;
-  description?: string;
-  studios?: { nodes?: { name?: string }[] };
-  duration?: number;
-  season?: string;
-  seasonYear?: number;
-  trailer?: { id?: string; site?: string } | null;
-};
-
-const QUERY = `
-query ($page: Int, $perPage: Int) {
-  Page(page: $page, perPage: $perPage) {
-    media(type: ANIME, status: RELEASING, sort: POPULARITY_DESC, isAdult: false) {
-      id
-      title { romaji english }
-      coverImage { extraLarge large color }
-      bannerImage
-      nextAiringEpisode { airingAt episode timeUntilAiring }
-      genres
-      format
-      episodes
-      duration
-      season
-      seasonYear
-      averageScore
-      description(asHtml: false)
-      studios(isMain: true) { nodes { name } }
-      trailer { id site }
-    }
-  }
-}`;
+type Media = UpcomingMedia;
 
 const TRAILER_VERSION_LABEL = {
   vostfr: "VOSTFR",
@@ -80,8 +42,7 @@ function formatCountdown(seconds: number) {
  * Premium Upcoming Anime Page — with AI interactions, reward system, and futuristic banner
  */
 export default function AnimeCountdown() {
-  const [items, setItems] = useState<Media[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { items, status: feedStatus, attempt: feedAttempt, loading, retryNow } = useUpcomingFeed();
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   
   const [expanded, setExpanded] = useState<Record<number, boolean>>({});
@@ -170,84 +131,15 @@ export default function AnimeCountdown() {
     });
   }, []);
 
-  const fetchData = async () => {
-    try {
-      const pageNums = Array.from({ length: 20 }, (_, i) => i + 1);
-      const dedup = new Map<number, Media>();
-      for (let i = 0; i < pageNums.length; i += 4) {
-        const batch = pageNums.slice(i, i + 4);
-        const results = await Promise.all(
-          batch.map((p) =>
-            fetch("https://graphql.anilist.co", {
-              method: "POST",
-              headers: { "Content-Type": "application/json", Accept: "application/json" },
-              body: JSON.stringify({ query: QUERY, variables: { page: p, perPage: 50 } }),
-            }).then((r) => r.json()).catch(() => null)
-          )
-        );
-        let stop = false;
-        for (const j of results) {
-          const list = j?.data?.Page?.media ?? [];
-          if (!list.length) stop = true;
-          for (const m of list) {
-            if (m.nextAiringEpisode?.airingAt && !dedup.has(m.id)) dedup.set(m.id, m);
-          }
-        }
-        const snapshot = Array.from(dedup.values()).sort(
-          (a, b) => (a.nextAiringEpisode?.airingAt ?? 0) - (b.nextAiringEpisode?.airingAt ?? 0)
-        );
-        setItems(snapshot);
-        setLoading(false);
-        if (stop) break;
-        await new Promise((r) => setTimeout(r, 120));
-      }
-      const list = Array.from(dedup.values());
-      list.sort(
-        (a, b) =>
-          (a.nextAiringEpisode?.airingAt ?? 0) - (b.nextAiringEpisode?.airingAt ?? 0)
-      );
-      if (list.length) {
-        setItems(list);
-        try {
-          localStorage.setItem("lovanet.cache.countdown.v2", JSON.stringify(list));
-          localStorage.removeItem("lovanet.cache.countdown");
-        } catch {
-          // ignore cache write failure
-        }
-      }
-    } catch (e) {
-      console.error("AniList fetch error", e);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    try {
-      const c = localStorage.getItem("lovanet.cache.countdown.v2");
-      if (c) { setItems(JSON.parse(c)); setLoading(false); }
-    } catch {
-      // ignore cache read failure
-    }
     try {
       const e = localStorage.getItem("lovanet.cache.countdown.expanded");
       if (e) setExpanded(JSON.parse(e));
     } catch {
       // ignore cache read failure
     }
-    fetchData();
-    const sync = setInterval(fetchData, 1000 * 60 * 3);
     const tick = setInterval(() => setNow(Math.floor(Date.now() / 1000)), 1000);
-    const onFocus = () => fetchData();
-    const onVisibility = () => { if (document.visibilityState === "visible") fetchData(); };
-    window.addEventListener("focus", onFocus);
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      clearInterval(sync);
-      clearInterval(tick);
-      window.removeEventListener("focus", onFocus);
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
+    return () => clearInterval(tick);
   }, []);
 
   useEffect(() => {
@@ -291,7 +183,17 @@ export default function AnimeCountdown() {
       </header>
 
       <section className="relative px-4 md:px-10 nav-bar-shell nav-theme-shell glass3d-panel p-6">
-        {loading && <p className="text-center" style={{ color: "rgba(255,255,255,0.85)" }}>Chargement…</p>}
+        {loading && <p className="text-center" style={{ color: "rgba(255,255,255,0.85)" }} role="status" data-testid="countdown-loading">Chargement…</p>}
+        {(feedStatus === "retrying" || feedStatus === "offline") && items.length === 0 && (
+          <div className="flex flex-col items-center gap-3 py-6 text-center" role="status" data-testid="countdown-feed-retry">
+            <p style={{ color: "rgba(255,255,255,0.9)" }}>
+              {feedStatus === "offline"
+                ? "Hors connexion : le chargement reprendra dès le retour du réseau."
+                : `Chargement difficile, nouvelle tentative automatique${feedAttempt > 1 ? ` (essai ${feedAttempt})` : ""}…`}
+            </p>
+            <Button type="button" variant="glass" size="sm" onClick={retryNow} data-testid="countdown-feed-retry-now">Réessayer maintenant</Button>
+          </div>
+        )}
         {items.length > 0 && (
           <div className="mb-6" data-testid="countdown-carousel-3d">
             <PosterCoverflow
