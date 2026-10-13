@@ -4,12 +4,17 @@ import {
   FOREGROUND_WIDTH_MAX,
   FOREGROUND_WIDTH_MIN,
   cancelForegroundAutoHide,
+  getForegroundBannerOffset,
   getForegroundBannerWidth,
   getForegroundCursor,
+  getForegroundResumeIndex,
+  getForegroundTakeoverStart,
   hideForegroundBanner,
   isForegroundBannerHidden,
+  keepForegroundBanner,
   resetForegroundBannerSession,
   scheduleForegroundAutoHide,
+  setForegroundBannerLayout,
   setForegroundBannerWidth,
   setForegroundCursor,
   showForegroundBanner,
@@ -78,5 +83,47 @@ describe("bannière d'avant-plan", () => {
     expect(getForegroundCursor()).toBe(7);
     setForegroundCursor(-3);
     expect(getForegroundCursor()).toBe(0);
+  });
+
+  it("le ruban démarre après la vidéo que la bannière affichait", () => {
+    setForegroundCursor(4, "banner");
+    expect(getForegroundTakeoverStart()).toBe(5);
+  });
+
+  it("la bannière reprend après la vidéo lue en fond, sinon là où elle s'était arrêtée", () => {
+    setForegroundCursor(4, "banner");
+    expect(getForegroundResumeIndex()).toBe(4);
+    setForegroundCursor(9, "ribbon");
+    expect(getForegroundResumeIndex()).toBe(10);
+  });
+
+  it("ne mémorise la taille et la place qu'au relâchement", () => {
+    setForegroundBannerLayout({ width: 60, offset: { x: 40, y: -20 } }, false);
+    expect(getForegroundBannerWidth()).toBe(60);
+    expect(getForegroundBannerOffset()).toEqual({ x: 40, y: -20 });
+    expect(localStorage.getItem("central:foreground-banner:width:v1")).toBeNull();
+    setForegroundBannerLayout({ width: 60, offset: { x: 40, y: -20 } }, true);
+    expect(localStorage.getItem("central:foreground-banner:width:v1")).toBe("60");
+    expect(JSON.parse(localStorage.getItem("central:foreground-banner:offset:v1") || "null")).toEqual({ x: 40, y: -20 });
+  });
+
+  it("borne la largeur pendant le glissement", () => {
+    setForegroundBannerLayout({ width: 500 }, false);
+    expect(getForegroundBannerWidth()).toBe(FOREGROUND_WIDTH_MAX);
+    setForegroundBannerLayout({ width: 1 }, false);
+    expect(getForegroundBannerWidth()).toBe(FOREGROUND_WIDTH_MIN);
+  });
+
+  it("revient au centre quand la place enregistrée est illisible", () => {
+    localStorage.setItem("central:foreground-banner:offset:v1", "pas du json");
+    expect(getForegroundBannerOffset()).toEqual({ x: 0, y: 0 });
+  });
+
+  it("n'efface pas la bannière en plein geste", () => {
+    scheduleForegroundAutoHide();
+    vi.advanceTimersByTime(4000);
+    keepForegroundBanner();
+    vi.advanceTimersByTime(FOREGROUND_AUTO_HIDE_MS * 2);
+    expect(isForegroundBannerHidden()).toBe(false);
   });
 });

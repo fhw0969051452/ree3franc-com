@@ -1,5 +1,5 @@
 import { useSlideshowVisibility } from '@/lib/slideshowVisibility';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
 import { PanelLeftOpen, Maximize2, Minimize2, EyeOff, Pin, Pause, Play } from 'lucide-react';
@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { useLocale } from '@/contexts/LocaleContext';
 import { BORDER_EVENT, getBorderImages, getBorderSettings, saveBorderSettings, type BorderImage } from '@/lib/borderBackgrounds';
 import { DEFAULT_BACKGROUND_VIDEO_ID, getBackgroundVideoSequence, getStoredBackgroundVideoId } from '@/lib/backgroundVideos';
-import { getForegroundCursor, setForegroundCursor, useForegroundBanner } from '@/lib/foregroundBanner';
+import { getForegroundTakeoverStart, setForegroundCursor, useForegroundBanner } from '@/lib/foregroundBanner';
 import { SOUND_PRIORITY, useSiteVideoRef } from '@/lib/siteSound';
 import './BorderBackground.css';
 import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
@@ -22,30 +22,51 @@ export function BorderBackground() {
   const [revision, setRevision] = useState(0);
   const [index, setIndex] = useState(0);
   const settings = getBorderSettings(locale);
-  // Bannière d'avant-plan masquée : le ruban reprend sa séquence d'images et de vidéos.
+  // Bannière d'avant-plan masquée : le ruban finit la vidéo qu'il lit déjà, puis enchaîne les vidéos
+  // de la bannière à partir de la suivante (celle affichée au premier plan a déjà été vue).
   const takeOver = bannerHidden && getStoredBackgroundVideoId(pathname) === DEFAULT_BACKGROUND_VIDEO_ID;
-  const foreground: BorderImage[] = takeOver
-    ? getBackgroundVideoSequence(DEFAULT_BACKGROUND_VIDEO_ID, locale).filter(item => item.mediaType !== 'image').map(item => ({ id: `fg-${item.id}`, url: item.url, label: item.label, mediaType: 'video' as const }))
-    : [];
-  const images = foreground.length ? foreground : getBorderImages(locale).filter(image => !settings.removed.includes(image.id));
+  const [handedOver, setHandedOver] = useState(false);
+  const takeoverStart = useRef<number | null>(null);
+  if (!takeOver) takeoverStart.current = null;
+  else if (takeoverStart.current === null) takeoverStart.current = getForegroundTakeoverStart();
+  const foreground: Array<BorderImage & { seq: number }> = (() => {
+    if (!takeOver) return [];
+    const sequence = getBackgroundVideoSequence(DEFAULT_BACKGROUND_VIDEO_ID, locale);
+    if (!sequence.length) return [];
+    const start = (takeoverStart.current ?? 0) % sequence.length;
+    return [...sequence.slice(start), ...sequence.slice(0, start)]
+      .map((item) => ({ item, seq: sequence.indexOf(item) }))
+      .filter(({ item }) => item.mediaType !== 'image')
+      .map(({ item, seq }) => ({ id: `fg-${item.id}`, url: item.url, label: item.label, mediaType: 'video' as const, seq }));
+  })();
+  const useForeground = takeOver && handedOver && foreground.length > 0;
+  const images: BorderImage[] = useForeground ? foreground : getBorderImages(locale).filter(image => !settings.removed.includes(image.id));
   useEffect(() => {
     const sync = () => setRevision(value => value + 1);
     window.addEventListener(BORDER_EVENT, sync);
     return () => window.removeEventListener(BORDER_EVENT, sync);
   }, []);
   useEffect(() => { setIndex(0); }, [locale]);
-  // Entrée ou sortie de la reprise : partir de la position de la bannière, sinon du début.
-  useEffect(() => { setIndex(foreground.length ? getForegroundCursor() % foreground.length : 0); }, [foreground.length > 0]);
-  useEffect(() => { if (foreground.length) setForegroundCursor(index); }, [index, foreground.length > 0]);
+  useEffect(() => { if (!takeOver) setHandedOver(false); }, [takeOver]);
+  useEffect(() => { setIndex(0); }, [useForeground]);
   const image = images[index % images.length];
-  const canAdvance = !preferences.tranquil && settings.playing && !settings.pinned && settings.mode !== 'hidden' && images.length > 1;
-  const advance = () => setIndex(value => (value + 1) % images.length);
+  // La position réelle dans la séquence permet à la bannière de reprendre après la vidéo lue ici.
+  useEffect(() => {
+    const current = useForeground ? foreground[index % foreground.length] : undefined;
+    if (current) setForegroundCursor(current.seq, 'ribbon');
+  }, [useForeground, image?.id]);
+  const handoverPending = takeOver && !handedOver && foreground.length > 0;
+  const canAdvance = !preferences.tranquil && settings.playing && !settings.pinned && settings.mode !== 'hidden' && (images.length > 1 || handoverPending);
+  const advance = () => {
+    if (handoverPending) { setHandedOver(true); setIndex(0); return; }
+    setIndex(value => (value + 1) % images.length);
+  };
   // Les images changent au bout de 10 s ; une vidéo est lue en entier avant la suivante.
   useEffect(() => {
     if (!canAdvance || image?.mediaType === 'video') return;
     const timer = window.setTimeout(advance, 10000);
     return () => window.clearTimeout(timer);
-  }, [canAdvance, image?.id, index, images.length, revision]);
+  }, [canAdvance, image?.id, index, images.length, revision, handoverPending]);
   if (!image || borderHidden) return null;
   const french = locale === 'fr';
   const moving = settings.playing && !settings.pinned && !preferences.tranquil;

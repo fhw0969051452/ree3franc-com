@@ -72,3 +72,6 @@
 button.site-sound-button { position: fixed !important; bottom: 1rem; right: 1rem; z-index: 100; }
 body:has([data-nav-position="bottom"]) button.site-sound-button { bottom: 6rem; }
 body:has([data-nav-position="right"]) button.site-sound-button { right: 6rem; }
+
+/* Croix de la banniere d'avant-plan : .btn-interactive impose position: relative a tous les boutons. */
+[data-testid="foreground-banner-overlay"] > button { position: absolute !important; }
