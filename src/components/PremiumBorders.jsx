@@ -1,12 +1,28 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Images, Minus, Plus, X } from 'lucide-react';
 import { useSlideshowVisibility } from '@/lib/slideshowVisibility';
 import { useLocation } from 'react-router-dom';
 import {
   BACKGROUND_VIDEO_EVENT,
+  DEFAULT_BACKGROUND_VIDEO_ID,
   getBackgroundVideoSequence,
   getStoredBackgroundVideoId,
   isBackgroundVideoPlaying,
 } from '@/lib/backgroundVideos';
+import {
+  FOREGROUND_WIDTH_AUTO_VALUE,
+  FOREGROUND_WIDTH_STEP,
+  cancelForegroundAutoHide,
+  clampForegroundWidth,
+  getForegroundCursor,
+  hideForegroundBanner,
+  scheduleForegroundAutoHide,
+  setForegroundBannerWidth,
+  setForegroundCursor,
+  showForegroundBanner,
+  useForegroundBanner,
+} from '@/lib/foregroundBanner';
 import { useLocale } from '@/contexts/LocaleContext';
 import './BorderBackground.css';
 import { useMediaPreferences, getMediaPreferences } from '@/lib/premiumMediaPrefs';
@@ -33,7 +49,80 @@ export const PremiumBorders = () => {
   const activeBackgroundVideo = backgroundVideoSequence[sequenceIndex] ?? backgroundVideoSequence[0];
   const backgroundVideoUrl = activeBackgroundVideo.url;
   const isBackgroundImage = activeBackgroundVideo.mediaType === 'image';
-  const effectivePlaying = playing && !isHubBandwidthRoute && !mediaPreferences.tranquil;
+  // Bannière encadrée : seulement pour le diaporama par défaut, pas pour un fond choisi à la main.
+  const isBanner = backgroundVideoId === DEFAULT_BACKGROUND_VIDEO_ID;
+  const { hidden: bannerHiddenState, width: savedWidth } = useForegroundBanner();
+  const bannerHidden = isBanner && bannerHiddenState;
+  const isHome = /^\/(?:[a-z]{2})?\/?$/.test(pathname || '/');
+  const fr = locale === 'fr';
+  const frameRef = useRef(null);
+  const [dragWidth, setDragWidth] = useState(null);
+  const frameWidth = dragWidth ?? savedWidth;
+  const effectivePlaying = playing && !isHubBandwidthRoute && !mediaPreferences.tranquil && !bannerHidden;
+
+  // Masquage automatique 10 s après l'arrivée sur l'accueil, une seule fois par visite.
+  useEffect(() => {
+    if (!isBanner || !isHome || bannerHiddenState) return undefined;
+    scheduleForegroundAutoHide();
+    return cancelForegroundAutoHide;
+  }, [isBanner, isHome, bannerHiddenState]);
+
+  // Au retour de la bannière, reprendre là où le ruban d'arrière-plan s'est arrêté.
+  const wasHidden = useRef(bannerHidden);
+  useEffect(() => {
+    if (wasHidden.current && !bannerHidden) {
+      setSequenceIndex(getForegroundCursor() % Math.max(1, backgroundVideoSequence.length));
+    }
+    wasHidden.current = bannerHidden;
+  }, [bannerHidden]);
+
+  // Le ruban d'arrière-plan lit la même séquence à partir de cette position.
+  useEffect(() => {
+    if (isBanner && !bannerHiddenState) setForegroundCursor(sequenceIndex);
+  }, [sequenceIndex, isBanner, bannerHiddenState]);
+
+  const frameStyle = {
+    opacity: resting || isHubBandwidthRoute ? 0 : 1,
+    ...(frameWidth ? { width: `${frameWidth}vw`, maxWidth: `${frameWidth}vw` } : null),
+  };
+  const currentWidth = savedWidth ?? FOREGROUND_WIDTH_AUTO_VALUE;
+  const resizeBy = (delta) => setForegroundBannerWidth(currentWidth + delta);
+  const startResize = (event) => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const handle = event.currentTarget;
+    const startX = event.clientX;
+    const viewport = window.innerWidth;
+    const startWidth = (frame.getBoundingClientRect().width / viewport) * 100;
+    let last = clampForegroundWidth(startWidth);
+    handle.setPointerCapture?.(event.pointerId);
+    const move = (moveEvent) => {
+      last = clampForegroundWidth(startWidth + (((moveEvent.clientX - startX) * 2) / viewport) * 100);
+      setDragWidth(last);
+    };
+    const stop = () => {
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', stop);
+      handle.removeEventListener('pointercancel', stop);
+      setDragWidth(null);
+      setForegroundBannerWidth(last);
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', stop);
+    handle.addEventListener('pointercancel', stop);
+  };
+  const bannerControls = isBanner && (
+    <>
+      <div className="central-banner-controls" data-testid="foreground-banner-controls">
+        <button type="button" onClick={() => resizeBy(-FOREGROUND_WIDTH_STEP)} aria-label={fr ? 'Réduire la bannière' : 'Shrink banner'} title={fr ? 'Réduire la bannière' : 'Shrink banner'} data-testid="foreground-banner-smaller"><Minus className="h-4 w-4" /></button>
+        <button type="button" onClick={() => resizeBy(FOREGROUND_WIDTH_STEP)} aria-label={fr ? 'Agrandir la bannière' : 'Enlarge banner'} title={fr ? 'Agrandir la bannière' : 'Enlarge banner'} data-testid="foreground-banner-larger"><Plus className="h-4 w-4" /></button>
+        <button type="button" onClick={hideForegroundBanner} aria-label={fr ? 'Fermer la bannière' : 'Close banner'} title={fr ? 'Fermer la bannière' : 'Close banner'} data-testid="foreground-banner-close"><X className="h-4 w-4" /></button>
+      </div>
+      <span className="central-banner-handle" onPointerDown={startResize} title={fr ? 'Redimensionner' : 'Resize'} data-testid="foreground-banner-handle" />
+    </>
+  );
 
 
   useEffect(() => {
@@ -137,9 +226,9 @@ export const PremiumBorders = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background" data-hidden={centerHidden ? "true" : "false"} style={{ visibility: centerHidden ? "hidden" : "visible" }}>
-      {isBackgroundImage ? (
-        <div className="central-slideshow-image soft-interior-frame"
-          style={{ opacity: resting || isHubBandwidthRoute ? 0 : 1 }}>
+      {bannerHidden ? null : isBackgroundImage ? (
+        <div ref={frameRef} className="central-slideshow-image soft-interior-frame"
+          style={frameStyle}>
         <img
           key={backgroundVideoUrl}
           src={backgroundVideoUrl}
@@ -150,11 +239,33 @@ export const PremiumBorders = () => {
             }
           }}
           className="central-slideshow-media object-contain object-center transition-opacity duration-700"
+          style={frameWidth ? { width: '100%', maxWidth: 'none' } : undefined}
           alt=""
           aria-hidden="true"
           data-testid="global-image-background"
         />
         <div className="central-slideshow-glass" aria-hidden="true" />
+        {bannerControls}
+        </div>
+      ) : isBanner ? (
+        <div ref={frameRef} className="central-slideshow-image soft-interior-frame"
+          style={{ ...frameStyle, width: `${frameWidth ?? FOREGROUND_WIDTH_AUTO_VALUE}vw`, maxWidth: `${frameWidth ?? FOREGROUND_WIDTH_AUTO_VALUE}vw` }}>
+        <video
+          ref={backgroundVideoRef}
+          key={backgroundVideoUrl}
+          src={backgroundVideoUrl}
+          className="central-slideshow-media"
+          style={{ width: '100%', maxWidth: 'none', aspectRatio: '16 / 9', objectFit: 'contain', background: '#000' }}
+          autoPlay={effectivePlaying}
+          muted
+          playsInline
+          preload="auto"
+          data-bg-video
+          data-bg-resting={resting ? 'true' : 'false'}
+          aria-hidden="true"
+        />
+        <div className="central-slideshow-glass" aria-hidden="true" />
+        {bannerControls}
         </div>
       ) : (
         <video
@@ -171,6 +282,19 @@ export const PremiumBorders = () => {
           data-bg-resting={resting ? 'true' : 'false'}
           aria-hidden="true"
         />
+      )}
+      {bannerHidden && typeof document !== 'undefined' && createPortal(
+        <button
+          type="button"
+          onClick={showForegroundBanner}
+          className="glass3d-panel fixed bottom-4 right-[4.25rem] z-[100] flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white shadow-xl"
+          aria-label={fr ? 'Afficher la bannière' : 'Show banner'}
+          title={fr ? 'Afficher la bannière' : 'Show banner'}
+          data-testid="foreground-banner-restore"
+        >
+          <Images className="h-4 w-4" />
+        </button>,
+        document.body,
       )}
     </div>
   );

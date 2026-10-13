@@ -56,3 +56,12 @@
 @keyframes border-ribbon-roll { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
 @media (max-width: 600px) { .border-background-toolbar button { width: 36px; height: 36px; } }
 @media (prefers-reduced-motion: reduce) { .border-background-ribbon { animation: none; transform: none; } }
+/* Bannière d'avant-plan : fermeture et réglage de taille, cliquables malgré la couche inerte. */
+.central-banner-controls { position: absolute; top: 10px; right: 10px; z-index: 4; display: flex; gap: 6px; pointer-events: auto; }
+.central-banner-controls button { display: inline-flex; height: 32px; width: 32px; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(0, 0, 0, 0.55); color: #fff; backdrop-filter: blur(6px); cursor: pointer; transition: background 150ms ease; }
+.central-banner-controls button:hover, .central-banner-controls button:focus-visible { background: rgba(0, 0, 0, 0.8); outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+.central-banner-handle { position: absolute; right: -6px; bottom: -6px; z-index: 4; height: 24px; width: 24px; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(0, 0, 0, 0.55); pointer-events: auto; cursor: nwse-resize; touch-action: none; }
+.central-banner-handle::before { content: ''; position: absolute; right: 6px; bottom: 6px; height: 8px; width: 8px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; }
+
+/* Vidéos du ruban : 40 % plus petites et centrées ; le cadre du ruban garde sa taille. */
+.border-background-image.border-background-video { inset: 20%; width: 60%; height: 60%; border-radius: 18px; }

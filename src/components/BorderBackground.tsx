@@ -1,10 +1,13 @@
 import { useSlideshowVisibility } from '@/lib/slideshowVisibility';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useLocation } from 'react-router-dom';
 import { PanelLeftOpen, Maximize2, Minimize2, EyeOff, Pin, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLocale } from '@/contexts/LocaleContext';
-import { BORDER_EVENT, getBorderImages, getBorderSettings, saveBorderSettings } from '@/lib/borderBackgrounds';
+import { BORDER_EVENT, getBorderImages, getBorderSettings, saveBorderSettings, type BorderImage } from '@/lib/borderBackgrounds';
+import { DEFAULT_BACKGROUND_VIDEO_ID, getBackgroundVideoSequence, getStoredBackgroundVideoId } from '@/lib/backgroundVideos';
+import { getForegroundCursor, setForegroundCursor, useForegroundBanner } from '@/lib/foregroundBanner';
 import './BorderBackground.css';
 import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
 
@@ -12,16 +15,26 @@ export function BorderBackground() {
   const preferences = useMediaPreferences();
   const { border: borderHidden } = useSlideshowVisibility();
   const { locale } = useLocale();
+  const { pathname } = useLocation();
+  const { hidden: bannerHidden } = useForegroundBanner();
   const [revision, setRevision] = useState(0);
   const [index, setIndex] = useState(0);
   const settings = getBorderSettings(locale);
-  const images = getBorderImages(locale).filter(image => !settings.removed.includes(image.id));
+  // Bannière d'avant-plan masquée : le ruban reprend sa séquence d'images et de vidéos.
+  const takeOver = bannerHidden && getStoredBackgroundVideoId(pathname) === DEFAULT_BACKGROUND_VIDEO_ID;
+  const foreground: BorderImage[] = takeOver
+    ? getBackgroundVideoSequence(DEFAULT_BACKGROUND_VIDEO_ID, locale).map(item => ({ id: `fg-${item.id}`, url: item.url, label: item.label, mediaType: item.mediaType === 'image' ? 'image' : 'video' }))
+    : [];
+  const images = foreground.length ? foreground : getBorderImages(locale).filter(image => !settings.removed.includes(image.id));
   useEffect(() => {
     const sync = () => setRevision(value => value + 1);
     window.addEventListener(BORDER_EVENT, sync);
     return () => window.removeEventListener(BORDER_EVENT, sync);
   }, []);
   useEffect(() => { setIndex(0); }, [locale]);
+  // Entrée ou sortie de la reprise : partir de la position de la bannière, sinon du début.
+  useEffect(() => { setIndex(foreground.length ? getForegroundCursor() % foreground.length : 0); }, [foreground.length > 0]);
+  useEffect(() => { if (foreground.length) setForegroundCursor(index); }, [index, foreground.length > 0]);
   const image = images[index % images.length];
   const canAdvance = !preferences.tranquil && settings.playing && !settings.pinned && settings.mode !== 'hidden' && images.length > 1;
   const advance = () => setIndex(value => (value + 1) % images.length);
@@ -40,7 +53,7 @@ export function BorderBackground() {
         <div className="border-background-ribbon" data-playing={moving}>
           <div className="border-background-tile">
             {image.mediaType === 'video'
-              ? <video key={image.url} src={image.url} className="border-background-image" data-testid="border-background-image" autoPlay muted loop={!canAdvance} onEnded={() => { if (canAdvance) advance(); }} onError={() => { if (images.length > 1) advance(); }} playsInline preload="auto" />
+              ? <video key={image.url} src={image.url} className="border-background-image border-background-video" data-testid="border-background-image" autoPlay muted loop={!canAdvance} onEnded={() => { if (canAdvance) advance(); }} onError={() => { if (images.length > 1) advance(); }} playsInline preload="auto" />
               : <img src={image.url} alt="" className="border-background-image" data-testid="border-background-image" />}
           </div>
         </div>
