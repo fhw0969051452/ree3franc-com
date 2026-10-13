@@ -23,6 +23,7 @@ import gardenSky from "@/assets/space-background-2.webp.asset.json";
 
 const defaultBackgroundImage = "/footer-banner-background.jpg";
 
+import { MIX_FOREGROUND } from "@/lib/mixedVideos";
 export type BackgroundVideoOption = {
   id: string;
   label: string;
@@ -54,12 +55,13 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
   { id: "bg-3", label: "Fond 5", url: video3.url },
   { id: "bg-4", label: "Fond 6", url: video4.url },
   { id: "bg-5", label: "Fond 7", url: video5.url },
+  ...MIX_FOREGROUND,
 ];
 
 export const DEFAULT_BACKGROUND_VIDEO_ID = BACKGROUND_VIDEOS[0].id;
 // Le diaporama image reprend au fond ; les clips importés sont dans la bannière flottante.
 export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = BACKGROUND_VIDEOS
-  .filter((item) => item.id.startsWith("bg-pix-") || item.id.startsWith("bg-garden-"))
+  .filter((item) => item.id.startsWith("bg-pix-") || item.id.startsWith("bg-garden-") || item.id.startsWith("bg-mix-"))
   .filter((item, index, items) => items.findIndex((candidate) => candidate.url === item.url) === index)
   .map((item) => item.id);
 const BACKGROUND_LOCALES = ["fr", "en", "es", "de", "it", "pt", "ja", "zh", "ko", "ar", "hi", "ru", "tr", "nl", "pl", "id", "th", "vi"] as const;

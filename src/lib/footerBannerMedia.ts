@@ -12,6 +12,7 @@ import bannerClip from "@/assets/banner-5865856868638.webm.asset.json";
 import bannerStation from "@/assets/pixverse_i2i_ori_896829f9-68e4-46d2-b580-0ac8966daf5e.png.asset.json";
 import { importedBackgroundVideos } from "@/lib/importedBackgroundVideos";
 import { additionalFloatingVideos } from "@/lib/additionalFloatingVideos";
+import { MIX_BANNER } from "@/lib/mixedVideos";
 
 export type BannerMediaKind = "video" | "image";
 export type BannerMedia = { id: string; kind: BannerMediaKind; name: string; url?: string; path?: string };
@@ -39,7 +40,7 @@ const ADDED_BANNER_MEDIA: BannerMedia[] = [
   { id: "banner-455555223", kind: "image", name: "455555223.webp", url: bannerTerrace.url },
   { id: "banner-896829f9", kind: "image", name: "pixverse_i2i_ori_896829f9-68e4-46d2-b580-0ac8966daf5e.png", url: bannerStation.url },
 ];
-export const IMPORTED_FLOATING_MEDIA: BannerMedia[] = [...importedBackgroundVideos, ...additionalFloatingVideos].map(clip => ({
+export const IMPORTED_FLOATING_MEDIA: BannerMedia[] = [...importedBackgroundVideos, ...additionalFloatingVideos, ...MIX_BANNER].map(clip => ({
   id: clip.id, kind: "video", name: clip.url.split("/").pop() ?? clip.label, url: clip.url,
 }));
 const fallback: Shared = { items: [DEFAULT_BANNER_MEDIA, ...ADDED_BANNER_MEDIA], auto: true };
