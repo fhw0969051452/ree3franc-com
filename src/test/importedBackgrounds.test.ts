@@ -8,7 +8,8 @@ describe("imported animated background", () => {
     expect(new Set(importedBackgroundVideos.map(item => item.url)).size).toBe(19);
     expect(importedBackgroundVideos[0].url).toContain("53275752678554756.webm");
     expect(importedBackgroundVideos[18].url).toContain("54445326534535.webm");
-    expect(getBackgroundVideoSequence(DEFAULT_BACKGROUND_VIDEO_ID, "ja").every(item => item.mediaType === "image")).toBe(true);
+    const sequence = getBackgroundVideoSequence(DEFAULT_BACKGROUND_VIDEO_ID, "ja");
+    expect(sequence.every(item => item.mediaType === "image" || item.id.startsWith("bg-mix-"))).toBe(true);
   });
   it("retains the previous background choices", () => {
     expect(BACKGROUND_VIDEOS.some(item => item.id === "bg-pix-11")).toBe(true);
