@@ -63,5 +63,6 @@
 .central-banner-handle { position: absolute; right: -6px; bottom: -6px; z-index: 4; height: 24px; width: 24px; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(0, 0, 0, 0.55); pointer-events: auto; cursor: nwse-resize; touch-action: none; }
 .central-banner-handle::before { content: ''; position: absolute; right: 6px; bottom: 6px; height: 8px; width: 8px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; }
 
-/* Vidéos du ruban : 40 % plus petites et centrées ; le cadre du ruban garde sa taille. */
-.border-background-image.border-background-video { inset: 20%; width: 60%; height: 60%; border-radius: 18px; }
+/* Vidéo du ruban : 69 % du cadre (60 % + 15 %), centrée, dans un cadre arrondi au rebord de la bannière flottante. */
+.border-background-video-frame { position: absolute; inset: 15.5%; width: 69%; height: 69%; overflow: hidden; border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.42); box-shadow: 0 26px 60px -18px rgba(0, 0, 0, 0.85); background: #000; }
+.border-background-video-frame::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -14px 26px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
