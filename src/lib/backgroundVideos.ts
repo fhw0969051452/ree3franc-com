@@ -60,10 +60,23 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
 
 export const DEFAULT_BACKGROUND_VIDEO_ID = BACKGROUND_VIDEOS[0].id;
 // Le diaporama image reprend au fond ; les clips importés sont dans la bannière flottante.
-export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = BACKGROUND_VIDEOS
-  .filter((item) => item.id.startsWith("bg-pix-") || item.id.startsWith("bg-garden-") || item.id.startsWith("bg-mix-"))
-  .filter((item, index, items) => items.findIndex((candidate) => candidate.url === item.url) === index)
-  .map((item) => item.id);
+const uniqueByUrl = (items: BackgroundVideoOption[]) =>
+  items.filter((item, index) => items.findIndex((candidate) => candidate.url === item.url) === index);
+const SLIDESHOW_IMAGES = uniqueByUrl(BACKGROUND_VIDEOS.filter((item) => item.id.startsWith("bg-pix-") || item.id.startsWith("bg-garden-")));
+const SLIDESHOW_CLIPS = uniqueByUrl(BACKGROUND_VIDEOS.filter((item) => item.id.startsWith("bg-mix-")));
+// M\u00e9lange : une image ouvre la s\u00e9quence, les autres sont r\u00e9parties r\u00e9guli\u00e8rement entre les vid\u00e9os.
+export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = (() => {
+  const mixed: BackgroundVideoOption[] = [];
+  let placed = 0;
+  if (SLIDESHOW_IMAGES.length) mixed.push(SLIDESHOW_IMAGES[placed++]);
+  SLIDESHOW_CLIPS.forEach((clip, i) => {
+    mixed.push(clip);
+    const target = Math.floor(((i + 1) * (SLIDESHOW_IMAGES.length - 1)) / SLIDESHOW_CLIPS.length) + 1;
+    while (placed < target) mixed.push(SLIDESHOW_IMAGES[placed++]);
+  });
+  mixed.push(...SLIDESHOW_IMAGES.slice(placed));
+  return mixed.map((item) => item.id);
+})();
 const BACKGROUND_LOCALES = ["fr", "en", "es", "de", "it", "pt", "ja", "zh", "ko", "ar", "hi", "ru", "tr", "nl", "pl", "id", "th", "vi"] as const;
 export const BACKGROUND_VIDEO_STORAGE_KEY = "lovanet:background-video";
 const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "lovanet:background-video-default:v9";
@@ -172,7 +185,7 @@ export const getAllBackgrounds = (locale?: string): BackgroundVideoOption[] => [
 export const getSlideshowIds = (locale?: string): string[] => {
   const normalized = normalizeBackgroundLocale(locale);
   const all = getAllBackgrounds(normalized);
-  const restartKey = localizedStorageKey('central:foreground-slides-after-removal-v2', normalized);
+  const restartKey = localizedStorageKey('central:foreground-slides-after-removal-v3', normalized);
   if (readJson<boolean>(restartKey, false) !== true) {
     try {
       const ids = [...DEFAULT_BACKGROUND_VIDEO_SEQUENCE, ...getCustomBackgrounds(normalized).map(item => item.id)];

@@ -98,7 +98,7 @@ export const PremiumBorders = () => {
     if (!video) return;
     let delayTimer = null;
     const handleEnded = () => {
-      if (activeBackgroundVideo.id.startsWith('bg-import-') && backgroundVideoSequence.length > 1) {
+      if ((activeBackgroundVideo.id.startsWith('bg-import-') || activeBackgroundVideo.id.startsWith('bg-mix-')) && backgroundVideoSequence.length > 1) {
         setSequenceIndex((current) => (current + 1) % backgroundVideoSequence.length);
         return;
       }
@@ -113,9 +113,15 @@ export const PremiumBorders = () => {
         if (!getMediaPreferences().tranquil && isBackgroundVideoPlaying(pathname)) video.play().catch(() => {});
       }, BACKGROUND_VIDEO_LOOP_DELAY_MS);
     };
+    // Une vidéo illisible ne doit pas bloquer la séquence.
+    const handleError = () => {
+      if (backgroundVideoSequence.length > 1) setSequenceIndex((current) => (current + 1) % backgroundVideoSequence.length);
+    };
     video.addEventListener('ended', handleEnded);
+    video.addEventListener('error', handleError);
     return () => {
       video.removeEventListener('ended', handleEnded);
+      video.removeEventListener('error', handleError);
       if (delayTimer !== null) window.clearTimeout(delayTimer);
       setResting(false);
     };
