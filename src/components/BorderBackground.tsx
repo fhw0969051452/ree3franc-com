@@ -36,7 +36,9 @@ export function BorderBackground() {
       {settings.mode !== 'hidden' && <div className="border-background-frame soft-interior-frame">
         <div className="border-background-ribbon" data-playing={moving}>
           <div className="border-background-tile">
-            <img src={image.url} alt="" className="border-background-image" data-testid="border-background-image" />
+            {image.mediaType === 'video'
+              ? <video key={image.url} src={image.url} className="border-background-image" data-testid="border-background-image" autoPlay muted loop playsInline preload="metadata" />
+              : <img src={image.url} alt="" className="border-background-image" data-testid="border-background-image" />}
           </div>
         </div>
       </div>}
