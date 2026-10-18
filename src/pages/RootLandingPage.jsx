@@ -7,7 +7,7 @@ export default function RootLandingPage() {
   const { locale } = useLocale();
   const copy = pageCopy(locale);
   return (
-    <PageShell>
+    <PageShell hideSoundButton>
       <Helmet>
         <title>{copy.homeTitle}</title>
         <meta name="description" content={copy.homeIntro} />
