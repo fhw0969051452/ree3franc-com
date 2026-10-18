@@ -17,7 +17,6 @@ import UpcomingTextColors from "@/components/UpcomingTextColors";
 import TrailerPresentation from "@/components/TrailerPresentation";
 import { Carousel3DSection } from "@/components/Carousel3DSection";
 import { useUpcomingFeed, type UpcomingMedia } from "@/lib/upcomingFeed";
-import { loadStaticTrailers } from "@/lib/infiniteTrailers";
 
 type Media = UpcomingMedia;
 
@@ -44,13 +43,6 @@ function formatCountdown(seconds: number) {
  */
 export default function AnimeCountdown() {
   const { items, status: feedStatus, attempt: feedAttempt, loading, retryNow } = useUpcomingFeed();
-  const [catalogTrailers, setCatalogTrailers] = useState<Media[]>([]);
-  useEffect(() => {
-    const controller = new AbortController();
-    void loadStaticTrailers(controller.signal).then(setCatalogTrailers).catch(() => { /* Keep the current feed available. */ });
-    return () => controller.abort();
-  }, []);
-  const allTrailers = catalogTrailers.length ? catalogTrailers : items.filter(item => item.trailer?.id);
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   
   const [expanded, setExpanded] = useState<Record<number, boolean>>({});
