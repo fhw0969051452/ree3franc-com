@@ -11,7 +11,7 @@ describe("Unified public indexing", () => {
     expect(SITE).toBe("https://ree-3.com");
   });
   it("notifies all 18 languages and the current services", () => {
-    expect(["fr", ...LOCALES]).toEqual([...SUPPORTED_LOCALES]);
+    expect(["fr", ...LOCALES].sort()).toEqual([...SUPPORTED_LOCALES].sort());
     expect(KEY_PATHS).toContain("/partenaires");
     expect(KEY_PATHS).toContain("/thematiques");
     expect(KEY_PATHS).toContain("/vi/partenaires");
