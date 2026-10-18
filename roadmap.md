@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Ajouter /connexion/ public et léger avec le panneau existant ; actualiser métadonnées, navigation indexable et sitemap en conservant les alias Lovanet et les enrichissements.
 - [x] Référencement unifié : canonique ree-3.com, anciens noms conservés comme alias, navigation statique enrichie, doublons sociaux supprimés, notifications des 18 langues et services dans postbuild ; tests et envois Google/IndexNow vérifiés.
 - [ ] Mettre ces dernières corrections SEO en ligne : prochaine publication nécessaire ; renouvellement des résultats et liens empilés soumis à la prochaine exploration des moteurs.
 - [x] Ajouter les espaces promotionnels Films/Séries/Anime et la page Partenaires avec les services existants et le logo Central 20158.
