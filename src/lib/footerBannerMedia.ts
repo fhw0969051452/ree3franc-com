@@ -179,6 +179,44 @@ export const stepBannerMedia = (delta: number) => {
   if (target >= 0) setBannerMediaIndex(target);
 };
 
+/** Vidéos utilisables pour le mode multi-lecteurs (les images restent dans la bannière seule). */
+export const countBannerVideos = () => shared.items.filter(m => m.kind === "video").length;
+
+/**
+ * Mode multi-lecteurs : tire les prochaines vidéos de l'ordre aléatoire sans
+ * répétition, puis place la bannière sur la dernière tirée pour qu'elle la
+ * reprenne ensuite — les vidéos projetées « reviennent » dans la bannière.
+ */
+export const pickMultiVideos = (count: number): BannerMedia[] => {
+  const ids = loadPlayOrder();
+  const currentId = shared.items[norm(index)]?.id;
+  let pos = ids.indexOf(currentId);
+  if (pos < 0) pos = 0;
+  const picked: BannerMedia[] = [];
+  let guard = ids.length * 2 + count + 4;
+  while (picked.length < count && guard-- > 0) {
+    pos += 1;
+    if (pos >= ids.length) {
+      // Cycle terminé : nouveau tirage mélangé, sans remettre le média courant en tête.
+      const next = shuffleIds(ids);
+      if (next.length > 1 && next[0] === currentId) {
+        const swap = 1 + Math.floor(Math.random() * (next.length - 1));
+        [next[0], next[swap]] = [next[swap], next[0]];
+      }
+      playOrder = next;
+      savePlayOrder();
+      pos = 0;
+    }
+    const id = ids[pos];
+    if (picked.some(m => m.id === id)) continue;
+    const media = shared.items.find(m => m.id === id);
+    if (media && media.kind === "video") picked.push(media);
+  }
+  const target = shared.items.findIndex(m => m.id === ids[pos]);
+  if (target >= 0) setBannerMediaIndex(target);
+  return picked;
+};
+
 export const addBannerFile = async (file: File): Promise<SaveResult> => {
   const ext = file.name.split(".").pop() || "bin";
   const path = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;

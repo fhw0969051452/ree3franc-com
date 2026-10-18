@@ -590,12 +590,11 @@ body[data-hide-decors] [data-animated-bg] {
   .neon-rgb-text {
     color: #fff;
     -webkit-text-stroke: 0.5px rgba(0,0,0,0.55);
-    animation: neon-rgb-cycle 6s ease-in-out infinite;
+    text-shadow: 0 0 4px hsl(var(--neon-cyan) / 0.5), 0 0 12px hsl(var(--neon-cyan) / 0.35);
   }
   .neon-rgb-text-soft {
     color: #fff;
-    animation: neon-rgb-cycle 6s ease-in-out infinite;
-    animation-delay: -1.5s;
+    text-shadow: 0 0 4px hsl(var(--neon-cyan) / 0.4), 0 0 12px hsl(var(--neon-cyan) / 0.28);
   }
   .neon-rgb-icon {
     color: #fff;
@@ -1632,8 +1631,6 @@ body[data-hide-decors] [data-animated-bg] {
       0 1px 0 hsl(0 0% 100% / 0.05),
       0 2px 0 hsl(0 0% 0% / 0.35),
       0 6px 18px hsl(280 100% 65% / 0.35);
-    animation: neon-rainbow-shift 14s ease-in-out infinite;
-    will-change: background-position;
     filter: drop-shadow(0 0 12px hsl(280 100% 65% / 0.45));
   }
 
@@ -1657,8 +1654,6 @@ body[data-hide-decors] [data-animated-bg] {
       0 1px 0 hsl(0 0% 100% / 0.06),
       0 2px 0 hsl(0 0% 0% / 0.4),
       0 4px 12px hsl(180 100% 60% / 0.35);
-    animation: neon-rainbow-shift 12s ease-in-out infinite;
-    will-change: background-position;
     filter: drop-shadow(0 0 10px hsl(180 100% 60% / 0.4));
   }
 
@@ -6214,7 +6209,6 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   -webkit-background-clip: padding-box !important;
   -webkit-text-fill-color: rgba(255,255,255,0.96) !important;
   color: rgba(255,255,255,0.96) !important;
-  animation: neon-rgb-cycle 6s ease-in-out infinite;
 }
 
 .site-rgb-controls :where(
@@ -6272,7 +6266,6 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   font-family: var(--font-display) !important;
   letter-spacing: 0 !important;
   -webkit-text-fill-color: currentColor !important;
-  animation: neon-rgb-cycle 6s ease-in-out infinite;
   backdrop-filter: blur(14px) saturate(0.8);
   -webkit-backdrop-filter: blur(14px) saturate(0.8);
 }
@@ -6299,7 +6292,6 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   color: hsl(var(--nav-theme-accent)) !important;
   font-family: var(--font-display) !important;
   -webkit-text-fill-color: currentColor !important;
-  animation: neon-rgb-cycle 6s ease-in-out infinite;
   backdrop-filter: blur(14px) saturate(0.8);
   -webkit-backdrop-filter: blur(14px) saturate(0.8);
 }
@@ -6320,7 +6312,6 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   color: hsl(0 0% 100% / 0.96) !important;
   font-family: var(--font-display) !important;
   -webkit-text-fill-color: currentColor !important;
-  animation: neon-rgb-cycle 6s ease-in-out infinite;
 }
 
 /* Bouton son global — même rendu que celui de la page Moments (verre 3D rond). */

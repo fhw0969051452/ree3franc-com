@@ -216,3 +216,11 @@
 - [x] Optimiser les images des pages Films, Séries, Séries anime et manga pour les résultats vidéo Google (nettes)
 - [x] Loupe ronde agrandissante sur cartes trailers + carrousel trailers + texte, zoom à la roulette souris
 - [x] Retirer le texte « Central 20158 » de la bannière flottante
+
+## Demandes du 18 oct 2026
+- [ ] Retirer le cercle bleu (bouton lecture) sur les cartes trailer des carrousels 3D.
+- [ ] Corriger les scintillements blancs sur la page Actus.
+- [ ] Bannière vidéo flottante : mode multi-lecteurs (2 à 4 lecteurs simultanés déployés sur la page), fermeture simultanée à la fin, retour à la bannière simple, sélection aléatoire sans répétition, alternance automatique après un délai.
+- [ ] Identifier la cause exacte des scintillements blancs page Actus (zone top y≈202-678, pics 40k→12k px blancs).
+- [ ] Player Studio : adaptation mobile (écran compact, boutons mixeur/égaliseur accessibles au doigt, enregistrement ouvert directement).
+- [ ] Studio IA : retirer les musiques préchargées du lecteur et celles de la poubelle.

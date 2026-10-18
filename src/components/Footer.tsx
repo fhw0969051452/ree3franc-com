@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDownToLine, Bot, Compass, Film, Home, Mail, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
-import { BANNER_MEDIA_EVENT, getBannerMediaState, loadBannerMedia, resolveBannerMediaUrl, stepBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
+import { BANNER_MEDIA_EVENT, countBannerVideos, getBannerMediaState, loadBannerMedia, pickMultiVideos, resolveBannerMediaUrl, stepBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
 import { CrossfadeMedia } from '@/components/CrossfadeMedia';
 import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
 import { loadSiteTheme } from "@/lib/siteAppearance";
@@ -373,6 +373,70 @@ export const Footer = () => {
     }
   };
 
+  // ---- Mode multi-lecteurs de la bannière ----
+  // La bannière alterne automatiquement : après un délai, elle déploie 2 à 4
+  // lecteurs simultanés sur la page, chacun avec sa propre vidéo de l'ordre
+  // aléatoire. Quand les lectures sont terminées, les lecteurs se ferment
+  // ensemble et les vidéos reviennent dans la bannière, sans répétition.
+  const MULTI_FIRST_DELAY_MS = 90000;
+  const MULTI_INTERVAL_MS = 150000;
+  const MULTI_SAFETY_MS = 90000;
+  const [multiPlayers, setMultiPlayers] = useState<Array<{ media: BannerMedia; url: string }>>([]);
+  const [multiActive, setMultiActive] = useState(false);
+  const [multiDue, setMultiDue] = useState<number>(() => Date.now() + MULTI_FIRST_DELAY_MS);
+  const multiEndedCount = useRef(0);
+  const multiPlayersRef = useRef<Array<{ media: BannerMedia; url: string }>>([]);
+  multiPlayersRef.current = multiPlayers;
+
+  const closeMultiPlayers = useCallback(() => {
+    setMultiPlayers([]);
+    setMultiActive(false);
+    setMultiDue(Date.now() + MULTI_INTERVAL_MS);
+  }, []);
+
+  const handleMultiEnded = useCallback(() => {
+    multiEndedCount.current += 1;
+    if (multiEndedCount.current >= (multiPlayersRef.current.length || 1)) closeMultiPlayers();
+  }, [closeMultiPlayers]);
+
+  const startMultiPlayers = useCallback(async () => {
+    if (typeof document !== "undefined" && document.hidden) {
+      setMultiDue(Date.now() + MULTI_INTERVAL_MS);
+      return;
+    }
+    const isSmall = typeof window !== "undefined" && window.innerWidth < 768;
+    const maxPlayers = Math.min(isSmall ? 2 : 4, Math.max(0, countBannerVideos() - 1));
+    const count = Math.min(2 + Math.floor(Math.random() * 3), maxPlayers);
+    if (count < 2) {
+      setMultiDue(Date.now() + MULTI_INTERVAL_MS);
+      return;
+    }
+    const picked = pickMultiVideos(count);
+    const resolved = await Promise.all(picked.map(async media => ({ media, url: await resolveBannerMediaUrl(media) })));
+    const ok = resolved.filter((r): r is { media: BannerMedia; url: string } => Boolean(r.url));
+    if (ok.length < 2) {
+      setMultiDue(Date.now() + MULTI_INTERVAL_MS);
+      return;
+    }
+    multiEndedCount.current = 0;
+    setMultiPlayers(ok);
+    setMultiActive(true);
+  }, []);
+
+  useEffect(() => {
+    if (multiActive || isVideoDismissed || mediaPreferences.tranquil || !mediaState.auto || mediaState.items.length < 4) return;
+    const wait = Math.max(5000, multiDue - Date.now());
+    const timer = window.setTimeout(() => { void startMultiPlayers(); }, wait);
+    return () => window.clearTimeout(timer);
+  }, [multiDue, multiActive, isVideoDismissed, mediaPreferences.tranquil, mediaState.auto, mediaState.items.length, startMultiPlayers]);
+
+  // Filet de sécurité : si une vidéo bloque, les lecteurs se ferment quand même.
+  useEffect(() => {
+    if (!multiActive) return;
+    const timer = window.setTimeout(closeMultiPlayers, MULTI_SAFETY_MS);
+    return () => window.clearTimeout(timer);
+  }, [multiActive, closeMultiPlayers]);
+
   const showDismissHint = dragDismiss && !isVideoDismissed && dismissProgress > 0.05;
 
   return (
@@ -466,6 +530,51 @@ export const Footer = () => {
             <X className="h-4 w-4" />
           </button>
         </div>,
+        document.body,
+      )}
+      {typeof document !== "undefined" && createPortal(
+        multiPlayers.map((player, i) => {
+          const total = multiPlayers.length;
+          const vw = window.innerWidth;
+          const w = Math.max(200, Math.min(340, Math.floor((vw - (total + 1) * 12) / total)));
+          const h = Math.round((w * 9) / 16);
+          const gap = 12;
+          const totalW = total * w + (total - 1) * gap;
+          const bottom = vw < 768 ? 112 : 24;
+          const left = Math.max(8, Math.min(vw - w - 8, Math.round((vw - totalW) / 2) + i * (w + gap)));
+          return (
+            <div
+              key={player.media.id}
+              className="glass3d-panel fixed z-[98] overflow-hidden rounded-2xl border border-white/30 bg-white/10 shadow-2xl"
+              style={{ width: w, height: h, left, bottom, top: "auto" }}
+              data-testid={`banner-multi-player-${i}`}
+            >
+              <video
+                src={player.url}
+                autoPlay
+                muted
+                playsInline
+                preload="auto"
+                onEnded={handleMultiEnded}
+                onError={handleMultiEnded}
+                controlsList="nodownload noremoteplayback"
+                disablePictureInPicture
+                className="absolute inset-0 h-full w-full object-cover"
+                data-testid={`banner-multi-video-${i}`}
+              />
+              <button
+                type="button"
+                onClick={closeMultiPlayers}
+                className="absolute right-1.5 top-1.5 z-[2] flex h-7 w-7 items-center justify-center rounded-full border border-white/60 bg-white/25 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-white/40"
+                aria-label={t("closeBanner")}
+                title={t("closeBanner")}
+                data-testid={`banner-multi-dismiss-${i}`}
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          );
+        }),
         document.body,
       )}
     </footer>
