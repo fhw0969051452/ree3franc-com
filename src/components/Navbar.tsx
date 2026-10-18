@@ -46,7 +46,7 @@ import { UserProfileWidget } from "@/components/UserProfileWidget";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { MobileNavFloater } from "@/components/MobileNavFloater";
 import { NavSuggestionsBar } from "@/components/NavSuggestionsBar";
-import siteLogoAsset from "@/assets/ree3franc-logo-anime.webp.asset.json";
+import siteLogoAsset from "@/assets/search/central-search-default.png.asset.json";
 import { UI_LANGUAGES, type UiKey } from "@/lib/uiI18n";
 import { pageCopy } from "@/lib/pageCopy";
 import { Button } from "@/components/ui/button";
@@ -456,7 +456,7 @@ export const Navbar = () => {
     >
       <span className="nav-logo-pin relative inline-flex h-11 w-24 items-center justify-center overflow-hidden rounded-full p-[3px] sm:h-12 sm:w-28">
         <img
-          src={siteLogoAsset.url}
+          src={`https://ree-3.com${siteLogoAsset.url}`}
           alt="Central 20158"
           onError={(event) => {
             event.currentTarget.onerror = null;
