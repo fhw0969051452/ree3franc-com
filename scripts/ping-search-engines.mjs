@@ -4,7 +4,7 @@
 // Naver, Yep...). Ne fait jamais échouer le déploiement : toute erreur est
 // simplement journalisée.
 
-const SITE = "https://ree-3.com";
+export const SITE = "https://ree-3.com";
 const HOST = new URL(SITE).host;
 const INDEXNOW_KEY = "b7f3c1d94e2a4f5aa1c6d80e39b27c4f";
 const SITEMAPS = [
@@ -29,12 +29,14 @@ const BASE_PATHS = [
   "/monde",
   "/actus",
   "/magasin",
+  "/partenaires",
+  "/thematiques",
   "/nous-ecrire",
   "/podium",
 ];
 // Locales publiées (le français est servi à la racine).
-const LOCALES = ["en", "es", "de", "it", "pt", "ja", "zh"];
-const KEY_PATHS = [
+export const LOCALES = ["en", "es", "de", "it", "pt", "ja", "zh", "ko", "ar", "hi", "ru", "tr", "nl", "pl", "id", "vi", "th"];
+export const KEY_PATHS = [
   ...BASE_PATHS,
   ...REPERTOIRE,
   ...LOCALES.flatMap((l) => BASE_PATHS.map((p) => (p === "/" ? `/${l}` : `/${l}${p}`))),
@@ -51,15 +53,13 @@ async function indexNow() {
   const urlList = [...KEY_PATHS.map((p) => `${SITE}${p}`), ...SITEMAPS];
   const endpoints = [
     "https://api.indexnow.org/indexnow",
-    "https://www.bing.com/indexnow",
-    "https://yandex.com/indexnow",
-    "https://search.seznam.cz/indexnow",
   ];
   for (const endpoint of endpoints) {
-    for (const batch of chunk(urlList, 100)) {
+    for (const batch of chunk([...new Set(urlList)], 10000)) {
       try {
         const r = await fetch(endpoint, {
           method: "POST",
+          signal: AbortSignal.timeout(15000),
           headers: { "Content-Type": "application/json; charset=utf-8" },
           body: JSON.stringify({
             host: HOST,
@@ -88,13 +88,12 @@ async function gscSubmit() {
 
   let siteUrl = null;
   try {
-    const r = await fetch(`${base}/webmasters/v3/sites`, { headers });
+    const r = await fetch(`${base}/webmasters/v3/sites`, { headers, signal: AbortSignal.timeout(15000) });
     const j = await r.json();
     const entries = (j?.siteEntry ?? []).filter((e) => e.permissionLevel !== "siteUnverifiedUser");
     siteUrl =
       entries.find((e) => e.siteUrl === `${SITE}/`)?.siteUrl ||
       entries.find((e) => e.siteUrl === `sc-domain:${HOST}`)?.siteUrl ||
-      entries.find((e) => e.siteUrl.includes("ree3franc"))?.siteUrl ||
       null;
     console.log(`[gsc] propriété: ${siteUrl ?? "aucune"}`);
   } catch (e) {
@@ -107,7 +106,7 @@ async function gscSubmit() {
     try {
       const r = await fetch(
         `${base}/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/sitemaps/${encodeURIComponent(sm)}`,
-        { method: "PUT", headers },
+         { method: "PUT", headers, signal: AbortSignal.timeout(15000) },
       );
       console.log(`[gsc] sitemap ${sm} → ${r.status}`);
     } catch (e) {
@@ -115,28 +114,10 @@ async function gscSubmit() {
     }
   }
 
-  for (const path of BASE_PATHS) {
-    try {
-      const r = await fetch(`${base}/v1/urlInspection/index:inspect`, {
-        method: "POST",
-        headers: { ...headers, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          inspectionUrl: `${SITE}${path}`,
-          siteUrl,
-        }),
-      });
-      const body = await r.text();
-      let verdict = "?";
-      try {
-        verdict = JSON.parse(body)?.inspectionResult?.indexStatusResult?.verdict ?? "?";
-      } catch {}
-      console.log(`[gsc] inspect ${path} → ${r.status} ${verdict}`);
-    } catch (e) {
-      console.warn(`[gsc] inspect ${path} échec:`, e.message);
-    }
-  }
+  // Inspection only reads Google's stored state; it is not an indexing request.
 }
 
-await indexNow();
-await gscSubmit();
-console.log("[ping] terminé");
+if (process.argv[1]?.endsWith("ping-search-engines.mjs")) {
+  await Promise.allSettled([indexNow(), gscSubmit()]);
+  console.log("[ping] terminé — notifications, pas de garantie d'indexation");
+}

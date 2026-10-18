@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Référencement unifié : canonique ree-3.com, anciens noms conservés comme alias, navigation statique enrichie, doublons sociaux supprimés, notifications des 18 langues et services dans postbuild ; tests et envois Google/IndexNow vérifiés.
+- [ ] Mettre ces dernières corrections SEO en ligne : prochaine publication nécessaire ; renouvellement des résultats et liens empilés soumis à la prochaine exploration des moteurs.
 - [x] Ajouter les espaces promotionnels Films/Séries/Anime et la page Partenaires avec les services existants et le logo Central 20158.
 - [ ] Ajouter les partenaires externes et le référencement local : liens/logos et zone locale non fournis. Métadonnées Partenaires et canonique vérifiées.
 - [ ] Publier : contrôle de sécurité incomplet et Cloud en pause. Aucun sitemap restant ne contient ree3franc.com ; domaine principal ree-3.com conservé, Partenaires ajouté.

@@ -126,7 +126,7 @@ export function LocalizedHead() {
         "@type": "Organization",
         "@id": `${PRIMARY_SITE}/#organization`,
         name: "Central 20158",
-        alternateName: ["Central20158", "Centralc20158", "ree-3", "ree-3.com", "ree3franc", "ree3franc.com", "ree3 franc", "ree3 franc.com"],
+         alternateName: ["Central20158", "Centralc20158", "ree-3", "ree-3.com", "ree3", "ree3franc", "ree3franc.com", "ree3 franc", "ree3 franc.com", "Lovanet", "lovanet.fr"],
         url: PRIMARY_SITE,
         logo: LOGO,
         image: socialImage,
