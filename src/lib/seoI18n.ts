@@ -4,6 +4,7 @@
 
 import { EXTRA_LOCALES, EXTRA_SEO, type ExtraLocale } from "./seoI18nExtra";
 import { pageCopy } from "./pageCopy";
+import { PARTNER_LABELS } from "./serviceLinks";
 import {
   BASE_LOCALES,
   DEFAULT_LOCALE,
@@ -32,6 +33,7 @@ export type RouteKey =
   | "/login"
   | "/nous-ecrire"
   | "/thematiques"
+  | "/partenaires"
   | "/legals";
 
 export const ROUTES: RouteKey[] = [
@@ -49,13 +51,14 @@ export const ROUTES: RouteKey[] = [
   "/login",
   "/nous-ecrire",
   "/thematiques",
+  "/partenaires",
   "/legals",
 ];
 
 type Meta = { title: string; description: string };
 
 // Route-level snippets used by search engines for each service page.
-const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques">, string>> = {
+const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/partenaires">, string>> = {
   fr: {
     "/": "Central 20158",
     "/moments": "Retrouvez les Moments Anime de Central 20158 : sélections, scènes marquantes, nouveautés et découvertes autour de vos univers préférés.",
@@ -188,7 +191,7 @@ const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiq
 
 // Titles use " : " as separator (never em-dash). Homepage title matches the
 // exact wording requested by the brand.
-const TITLES: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques">, string>> = {
+const TITLES: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/partenaires">, string>> = {
   fr: {
 "/": "Central 20158 | Central 20158",
     "/moments": "Moments Anime : sélections et nouveautés | Central 20158",
@@ -322,16 +325,20 @@ const TITLES: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques">, strin
 function buildLocale(locale: Locale): Record<RouteKey, Meta> {
   const out = {} as Record<RouteKey, Meta>;
   for (const r of ROUTES) {
+    if (r === "/partenaires") {
+      out[r] = { title: `${PARTNER_LABELS[locale]} | Central 20158`, description: `${PARTNER_LABELS[locale]} : Central 20158 — ${pageCopy(locale).homeIntro}` };
+      continue;
+    }
     if (r === "/thematiques") {
       const copy = pageCopy(locale);
       out[r] = { title: `${copy.industryTitle} | Central 20158`, description: copy.industryIntro };
       continue;
     }
     if ((BASE_LOCALES as readonly string[]).includes(locale)) {
-      const baseRoute = r as Exclude<RouteKey, "/thematiques">;
+      const baseRoute = r as Exclude<RouteKey, "/thematiques" | "/partenaires">;
       out[r] = { title: TITLES[locale as BaseLocale][baseRoute], description: ROUTE_DESCRIPTIONS[locale as BaseLocale][baseRoute] };
     } else {
-      const [title, description] = EXTRA_SEO[locale as ExtraLocale][r as Exclude<RouteKey, "/thematiques">];
+      const [title, description] = EXTRA_SEO[locale as ExtraLocale][r as Exclude<RouteKey, "/thematiques" | "/partenaires">];
       out[r] = { title, description };
     }
   }

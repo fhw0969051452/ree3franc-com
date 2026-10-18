@@ -1,5 +1,6 @@
 import { createPortal } from "react-dom";
 import { PageShell } from "@/components/PageShell";
+import { ServicePromotions } from "@/components/ServicePromotions";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -2129,6 +2130,7 @@ export default function AnimeCatalog() {
         </Dialog>
 
         <NeonFooterBar />
+        <ServicePromotions />
       </PageShell>
     </>
   );

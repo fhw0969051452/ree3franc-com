@@ -7,7 +7,6 @@ import { resolve } from "path";
 
 const BASE_URL = "https://ree-3.com";
 const DEFAULT_LOCALE = "fr";
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
 import { SUPPORTED_LOCALES as LOCALES } from "../src/lib/seoI18n";
 
 // Keep in sync with APP_ROUTES in src/App.tsx (public, indexable routes only).
@@ -17,6 +16,7 @@ const ROUTES: Array<{ path: string; changefreq: string; priority: string }> = [
   { path: "/cinema", changefreq: "daily", priority: "0.9" },
   { path: "/monde", changefreq: "weekly", priority: "0.9" },
   { path: "/magasin", changefreq: "weekly", priority: "0.9" },
+  { path: "/partenaires", changefreq: "monthly", priority: "0.5" },
   { path: "/selection", changefreq: "weekly", priority: "0.8" },
   { path: "/prochainement", changefreq: "weekly", priority: "0.7" },
   { path: "/actus", changefreq: "daily", priority: "0.8" },
@@ -43,7 +43,6 @@ function buildEntry(locale: string, route: (typeof ROUTES)[number]) {
   return [
     `  <url>`,
     `    <loc>${localizedUrl(locale, route.path)}</loc>`,
-    `    <lastmod>${BUILD_DATE}</lastmod>`,
     `    <changefreq>${route.changefreq}</changefreq>`,
     `    <priority>${route.priority}</priority>`,
     alternates,
