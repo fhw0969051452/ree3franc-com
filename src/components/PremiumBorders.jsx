@@ -8,6 +8,7 @@ import {
   BACKGROUND_VIDEO_EVENT,
   DEFAULT_BACKGROUND_VIDEO_ID,
   getBackgroundVideoSequence,
+  getPausedStillBackground,
   getStoredBackgroundVideoId,
   isBackgroundVideoPlaying,
 } from '@/lib/backgroundVideos';
