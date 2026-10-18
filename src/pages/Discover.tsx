@@ -56,6 +56,7 @@ const Discover = () => {
             items={MONDE_VIDEOS}
             className="h-[440px] sm:h-[560px]"
             hint="Faites glisser pour tourner"
+            showLabels={false}
           />
         </section>
       </main>

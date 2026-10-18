@@ -12,10 +12,11 @@ type Props = {
   hint?: string;
   spacing?: number;
   paused?: boolean;
+  showLabels?: boolean;
 };
 
 /** Reusable 3D carousel block (canvas + controls + frame). */
-export const Carousel3DSection = ({ items, onSelect, activeId, className = "", hint = "Faites glisser pour tourner", spacing, paused }: Props) => {
+export const Carousel3DSection = ({ items, onSelect, activeId, className = "", hint = "Faites glisser pour tourner", spacing, paused, showLabels = true }: Props) => {
   if (!items?.length) return null;
   return (
     <div className={`relative w-full h-[520px] sm:h-[600px] rounded-[2rem] overflow-hidden border border-white/10 bg-black/40 ${className}`} data-testid="carousel-3d-section">
@@ -25,7 +26,7 @@ export const Carousel3DSection = ({ items, onSelect, activeId, className = "", h
           <ambientLight intensity={0.6} />
           <pointLight position={[10, 10, 10]} intensity={1} />
           <Suspense fallback={null}>
-            <Carousel3D items={items} onSelect={onSelect} activeId={activeId} spacing={spacing} paused={paused} />
+            <Carousel3D items={items} onSelect={onSelect} activeId={activeId} spacing={spacing} paused={paused} showLabels={showLabels} />
           </Suspense>
           <OrbitControls enableZoom={false} maxPolarAngle={Math.PI / 2} minPolarAngle={Math.PI / 2.5} />
         </Canvas>
