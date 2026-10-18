@@ -6267,7 +6267,6 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   font-family: var(--font-display) !important;
   letter-spacing: 0 !important;
   -webkit-text-fill-color: currentColor !important;
-  animation: neon-rgb-cycle 6s ease-in-out infinite;
   backdrop-filter: blur(14px) saturate(0.8);
   -webkit-backdrop-filter: blur(14px) saturate(0.8);
 }
