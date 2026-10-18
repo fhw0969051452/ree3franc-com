@@ -124,6 +124,7 @@ async function main() {
     `  <sitemap><loc>${BASE_URL}/sitemap-videos.xml</loc></sitemap>`,
     `  <sitemap><loc>${BASE_URL}/sitemap-actualites.xml</loc></sitemap>`,
     `  <sitemap><loc>${BASE_URL}/news-sitemap.xml</loc></sitemap>`,
+    `  <sitemap><loc>${BASE_URL}/sitemap-repertoire.xml</loc></sitemap>`,
     `</sitemapindex>`,
   ].join("\n");
   writeFileSync(resolve("public/sitemap-index.xml"), idx);
