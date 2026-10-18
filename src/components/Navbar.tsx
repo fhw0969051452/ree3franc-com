@@ -47,6 +47,8 @@ import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { MobileNavFloater } from "@/components/MobileNavFloater";
 import { NavSuggestionsBar } from "@/components/NavSuggestionsBar";
 import siteLogoAsset from "@/assets/search/central-search-default.png.asset.json";
+import menuVideoAsset from "@/assets/menu/central-menu-logo-light.mp4.asset.json";
+import menuWebmAsset from "@/assets/menu/central-menu-logo.webm.asset.json";
 import { UI_LANGUAGES, type UiKey } from "@/lib/uiI18n";
 import { pageCopy } from "@/lib/pageCopy";
 import { Button } from "@/components/ui/button";
@@ -455,15 +457,27 @@ export const Navbar = () => {
       data-testid="header-home-logo-link"
     >
       <span className="nav-logo-pin relative inline-flex h-11 w-24 items-center justify-center overflow-hidden rounded-full p-[3px] sm:h-12 sm:w-28">
-        <img
-          src={`https://ree-3.com${siteLogoAsset.url}`}
-          alt="Central 20158"
+        <video
+          poster={`https://ree-3.com${siteLogoAsset.url}`}
+          aria-label="Central 20158"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          controlsList="nodownload noremoteplayback"
+          disablePictureInPicture
+          data-protected-media
+          data-testid="menu-logo-video"
           onError={(event) => {
             event.currentTarget.onerror = null;
-            event.currentTarget.src = "/ree3franc-social-home.jpg";
+            event.currentTarget.poster = `https://ree-3.com${siteLogoAsset.url}`;
           }}
           className="relative z-10 h-full w-full rounded-full object-cover object-center"
-        />
+        >
+          <source src={`https://ree-3.com${menuWebmAsset.url}`} type="video/webm" />
+          <source src={`https://ree-3.com${menuVideoAsset.url}`} type="video/mp4" />
+        </video>
         <span className="nav-logo-pin-gloss" aria-hidden="true" />
       </span>
     </Link>
