@@ -4,10 +4,10 @@
  * pouvaient bloquer la bannière flottante et les images du premier plan.
  * Ce module s'exécute une seule fois par appareil, avant le chargement du site ;
  * le visiteur peut ensuite remettre ses pauses comme il le souhaite.
- * Version v2 : la lecture des fonds (arrière-plan et avant-plan) est désormais
- * en pause par défaut ; l'ancien reset forçait la lecture au démarrage.
+ * Version v3 : le ruban d'avant-plan est masqué par défaut et le grand fond
+ * reste figé ; la bannière flottante n'est pas touchée.
  */
-const DONE_KEY = "central20158.media-resume.v2";
+const DONE_KEY = "central20158.media-resume.v3";
 
 try {
   if (typeof window !== "undefined" && localStorage.getItem(DONE_KEY) !== "done") {
@@ -24,7 +24,7 @@ try {
       if (!key || !/^central:border-backgrounds:v1:[^:]+$/.test(key)) continue;
       const settings = JSON.parse(localStorage.getItem(key) || "null");
       if (settings && typeof settings === "object") {
-        localStorage.setItem(key, JSON.stringify({ ...settings, playing: false, mode: settings.mode === "hidden" ? "edges" : settings.mode }));
+        localStorage.setItem(key, JSON.stringify({ ...settings, playing: false, mode: "hidden" }));
       }
     }
 

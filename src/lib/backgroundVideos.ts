@@ -58,7 +58,8 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
   ...MIX_FOREGROUND,
 ];
 
-export const DEFAULT_BACKGROUND_VIDEO_ID = BACKGROUND_VIDEOS[0].id;
+// Fond figé par défaut sur une vidéo (lecture en pause : la première image du clip reste affichée).
+export const DEFAULT_BACKGROUND_VIDEO_ID = "bg-latest";
 // Le diaporama image reprend au fond ; les clips importés sont dans la bannière flottante.
 const uniqueByUrl = (items: BackgroundVideoOption[]) =>
   items.filter((item, index) => items.findIndex((candidate) => candidate.url === item.url) === index);
