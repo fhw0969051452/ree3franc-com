@@ -3,7 +3,7 @@ import { User, Coins } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useGamification } from "@/contexts/GamificationContext";
-import connexionOrbVideo from "@/assets/menu-connexion-orb.mp4.asset.json";
+import connexionOrbVideo from "@/assets/search/central-connection-icon.mp4.asset.json";
 
 export function UserProfileWidget() {
   const { user } = useAuth();

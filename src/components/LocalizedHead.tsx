@@ -12,12 +12,13 @@ import {
 import { EXTRA_OG_LOCALE } from "@/lib/seoI18nExtra";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import { useLocale } from "@/contexts/LocaleContext";
+import { DEFAULT_SEARCH_IMAGE, SEARCH_IMAGE_WIDTH, SEARCH_IMAGE_HEIGHT } from "@/lib/searchMedia";
 
 const PRIMARY_SITE = getSiteOrigin();
 const ALTERNATE_SITES: string[] = [];
 const SOCIAL_PROFILES = ["https://www.youtube.com/channel/UC0T9pcWA9_lpdB6-ZucZYmw"];
-const HOME_SOCIAL_IMAGE = `${PRIMARY_SITE}/ree3franc-social-home.jpg`;
-const DEFAULT_SOCIAL_IMAGE = `${PRIMARY_SITE}/favicon.png`;
+const HOME_SOCIAL_IMAGE = DEFAULT_SEARCH_IMAGE;
+const DEFAULT_SOCIAL_IMAGE = DEFAULT_SEARCH_IMAGE;
 const LOGO = `${PRIMARY_SITE}/favicon.png`;
 const GOOGLE_SITE_VERIFICATION = (import.meta.env.VITE_GOOGLE_SITE_VERIFICATION || "nRA_Yjav-lJh3q9ecwEhKlnszV76VzD1mlrFUX8fXak");
 const BING_SITE_VERIFICATION = (import.meta.env.VITE_BING_SITE_VERIFICATION ?? "");
@@ -251,9 +252,9 @@ export function LocalizedHead() {
       <meta property="og:url" content={canonical} />
       <meta property="og:image" content={socialImage} />
       <meta property="og:image:secure_url" content={socialImage} />
-      <meta property="og:image:type" content={route === "/" ? "image/jpeg" : "image/png"} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
+      <meta property="og:image:type" content="image/png" />
+      <meta property="og:image:width" content={String(SEARCH_IMAGE_WIDTH)} />
+      <meta property="og:image:height" content={String(SEARCH_IMAGE_HEIGHT)} />
       <meta property="og:locale" content={ogLocale(locale)} />
       {SUPPORTED_LOCALES.filter((l) => l !== locale).map((l) => (
         <meta key={`ogalt-${l}`} property="og:locale:alternate" content={ogLocale(l)} />

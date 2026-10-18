@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { trailerSearchImage } from "@/lib/searchMedia";
 
 // Dedicated playback page for the trailer long tail: reads the per-rubric
 // manifest generated at build time (public/trailer-catalog/<rubric>.json) and
@@ -42,7 +43,7 @@ export default function TrailerPlay() {
       "@type": "VideoObject",
       name: `${entry.t} — bande-annonce`,
       description: entry.d || `Bande-annonce de ${entry.t} sur Central 20158.`,
-      thumbnailUrl: entry.i,
+      thumbnailUrl: trailerSearchImage(entry.i),
       uploadDate: `${entry.y || "2024"}-01-01`,
       ...(embed ? { embedUrl: embed, contentUrl: entry.tr } : {}),
     };
@@ -64,6 +65,8 @@ export default function TrailerPlay() {
         <meta property="og:title" content={`Bande-annonce ${entry?.t ?? ""} | Central20158 — ree-3`} />
         <meta property="og:description" content={`${entry?.d?.slice(0, 140) || `Bande-annonce ${entry?.t ?? ""}`} — Central20158, ree-3.com.`} />
         <meta property="og:url" content={`https://ree-3.com/lecture/${rubricSlug}/${itemSlug}`} />
+        <meta property="og:image" content={trailerSearchImage(entry?.i)} />
+        <meta name="twitter:image" content={trailerSearchImage(entry?.i)} />
         <link rel="canonical" href={`https://ree-3.com/lecture/${rubricSlug}/${itemSlug}`} />
       </Helmet>
       {entry === undefined && <p className="text-sm opacity-70">Chargement de la bande-annonce…</p>}
