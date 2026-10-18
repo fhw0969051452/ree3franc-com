@@ -1,4 +1,5 @@
 import { EXTRA_OG_LOCALE, RTL_LOCALES } from "../src/lib/seoI18nExtra";
+import searchImage from "../src/assets/search/central-search-default.png.asset.json";
 // Vite plugin: after `vite build` writes dist/index.html, we clone it into
 // dist/{lang}/{route}/index.html for every non-default locale × indexable
 // route, swapping <title>, <meta description>, <html lang>, canonical,
@@ -72,6 +73,11 @@ function renderHead(locale: Locale, route: string, meta: Meta): string {
 
 export function rewriteHead(html: string, locale: Locale, route: string, meta: Meta): string {
   let out = html;
+  const imageUrl = `${SITE}${searchImage.url}`;
+  out = out.replace(/(<meta\b[^>]*(?:property="og:image(?:\:secure_?url)?"|name="twitter:image")[^>]*content=")[^"]*(")/g, `$1${imageUrl}$2`);
+  out = out.replace(/(<meta\b[^>]*property="og:image:type"[^>]*content=")[^"]*(")/g, '$1image/png$2');
+  out = out.replace(/(<meta\b[^>]*property="og:image:width"[^>]*content=")[^"]*(")/g, '$11792$2');
+  out = out.replace(/(<meta\b[^>]*property="og:image:height"[^>]*content=")[^"]*(")/g, '$1768$2');
   // Replace the static <title>
   out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(meta.title)}</title>`);
   // Replace the sitewide description
