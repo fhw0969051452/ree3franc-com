@@ -26,6 +26,8 @@ import {
 import { SITE_AMBIENCE } from "@/lib/siteModeAmbience";
 import { updateStudioAudio } from "@/lib/studioAudioBus";
 import { Button } from "@/components/ui/button";
+import StudioMixerPanel from "@/components/StudioMixerPanel";
+import { createMixer, type MixerEngine } from "@/lib/studioMixer";
 
 
 
@@ -78,6 +80,7 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
   const ctxRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
   const rafRef = useRef<number | null>(null);
+  const mixerRef = useRef<MixerEngine | null>(null);
 
   const ambientGenres = ambienceCategory ? SITE_AMBIENCE[ambienceCategory] ?? ["ambiance"] : null;
   const tracks = useMemo(() => {
@@ -157,8 +160,8 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 512;
       analyser.smoothingTimeConstant = 0.82;
-      src.connect(analyser);
       analyser.connect(ctx.destination);
+      mixerRef.current = createMixer(ctx, src, analyser);
       ctxRef.current = ctx;
       analyserRef.current = analyser;
     } catch {
@@ -526,6 +529,8 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
           />
         </div>
       </div>
+
+      <StudioMixerPanel getEngine={() => { ensureGraph(); return mixerRef.current; }} audio={audioRef.current} />
 
       <div className="relative mt-5 flex items-center gap-2">
         <div className="chrome-rgb-pill flex flex-1 items-center gap-2 rounded-full px-4 py-2">

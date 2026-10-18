@@ -69,7 +69,6 @@ export function StudioEnvironment({ world, palette, audioLinked }: { world: Stud
   return <group>
     <mesh rotation-x={-Math.PI / 2} position-y={-.065} receiveShadow><planeGeometry args={[120, 120]} /><meshStandardMaterial map={texture} color={palette.white} roughness={world === "garden" ? .85 : .28} metalness={world === "garden" ? 0 : .2} /></mesh>
     <mesh position={[0, -.08, .5]} receiveShadow><cylinderGeometry args={[2.5, 2.65, .16, 64]} /><meshStandardMaterial color={palette.white} metalness={.3} roughness={.27} /></mesh>
-    <mesh ref={pulse} rotation-x={Math.PI / 2} position={[0, .018, .5]}><torusGeometry args={[2.49, .025, 8, 64]} /><meshStandardMaterial color={palette.cyan} emissive={palette.cyan} emissiveIntensity={.4} /></mesh>
     <Repeated items={columns} color={palette.metal} shape="cylinder" />
     <Repeated items={lamps} color={palette.metal} shape="cylinder" />
     <Repeated items={lights} color={palette.gold} glow />
