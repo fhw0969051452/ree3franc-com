@@ -1,8 +1,8 @@
 # Roadmap
-- [ ] Ajouter les espaces promotionnels Films/Séries/Anime et la page Partenaires avec les services existants ; liens/logos externes non fournis.
-- [ ] Harmoniser les métadonnées et canoniques des pages concernées ; zone locale non fournie.
-- [ ] Remplacer les anciennes adresses dans les sitemaps restants, vérifier et publier.
-- [ ] Demander la plus petite taille Cloud et vérifier le résultat sans promettre un coût total fixe.
+- [x] Ajouter les espaces promotionnels Films/Séries/Anime et la page Partenaires avec les services existants et le logo Central 20158.
+- [ ] Ajouter les partenaires externes et le référencement local : liens/logos et zone locale non fournis. Métadonnées Partenaires et canonique vérifiées.
+- [ ] Publier : contrôle de sécurité incomplet et Cloud en pause. Aucun sitemap restant ne contient ree3franc.com ; domaine principal ree-3.com conservé, Partenaires ajouté.
+- [ ] Réduire Cloud : demande de réduction refusée car Cloud est en pause ; reprise nécessaire avant sélection de la plus petite taille.
 - [x] Éclaircir les textes RGB sur toutes les pages et rendre descriptions/articles lisibles avec une police de lecture adaptée.
 - [ ] Compléter les titres, descriptions et Open Graph par page avec Central20158 / ree-3 ; vérifier puis demander la publication.
 - [ ] Maintenir le carrousel au centre et renforcer les teintes, contours blancs et textes des panneaux sur ordinateur et smartphone.
