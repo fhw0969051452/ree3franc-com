@@ -1,11 +1,32 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import { metaFor, normalizeRoute, SUPPORTED_LOCALES } from "@/lib/seoI18n";
 import { rewriteHead } from "../../scripts/vite-plugin-prerender-locales";
 import { LOCALES, KEY_PATHS, SITE } from "../../scripts/ping-search-engines.mjs";
 
 describe("Unified public indexing", () => {
+  it("preserves animeofficiel.com as an alias in all localized static pages", () => {
+    const source = readFileSync("index.html", "utf8");
+    for (const locale of SUPPORTED_LOCALES) {
+      const html = rewriteHead(source, locale, "/cinema", metaFor(locale, "/cinema"));
+      const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]));
+      expect(graphs.find((graph) => graph["@type"] === "Organization").alternateName).toContain("animeofficiel.com");
+      expect(graphs.find((graph) => graph["@type"] === "WebSite").alternateName).toContain("animeofficiel.com");
+    }
+  });
+  it("keeps sitemap page locations and robots directives on ree-3.com only", () => {
+    for (const file of readdirSync("public").filter((name) => name.includes("sitemap") && name.endsWith(".xml"))) {
+      const xml = readFileSync(`public/${file}`, "utf8");
+      for (const match of xml.matchAll(/<(?:loc|video:player_loc|video:content_loc)\b[^>]*>([^<]+)<\//g)) {
+        if (match[0].startsWith("<loc>")) expect(new URL(match[1]).hostname).toBe("ree-3.com");
+      }
+    }
+    const directives = readFileSync("public/robots.txt", "utf8").match(/^Sitemap: .+$/gm) ?? [];
+    expect(directives.length).toBeGreaterThan(0);
+    for (const directive of directives) expect(new URL(directive.slice(9)).hostname).toBe("ree-3.com");
+  });
   it("makes /connexion/ discoverable while preserving Lovanet aliases and existing rich data", () => {
     expect(normalizeRoute("/connexion/")).toBe("/connexion");
     expect(normalizeRoute("/en/connexion/")).toBe("/connexion");
