@@ -73,6 +73,44 @@ let shared: Shared = (() => {
 })();
 let index = (() => { try { return Number(localStorage.getItem(INDEX_KEY)) || 0; } catch { return 0; } })();
 
+/**
+ * Ordre de lecture aléatoire non répétitif : chaque média passe une fois avant
+ * qu'un nouveau tirage mélangé reprenne, sans remettre le média courant en tête.
+ * L'ordre est gardé par appareil pour continuer le cycle au fil des visites.
+ */
+const ORDER_KEY = "central20158.banner-media.playorder.v1";
+let playOrder: string[] | null = null;
+let playOrderLoaded = false;
+
+const shuffleIds = (ids: string[]) => {
+  const out = [...ids];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+};
+
+const loadPlayOrder = (): string[] => {
+  const ids = shared.items.map(m => m.id);
+  if (!playOrderLoaded) {
+    playOrderLoaded = true;
+    try {
+      const raw = localStorage.getItem(ORDER_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (Array.isArray(parsed)) playOrder = parsed.filter((x: unknown): x is string => typeof x === "string" && ids.includes(x));
+    } catch { /* ignore */ }
+  }
+  const kept = (playOrder ?? []).filter(id => ids.includes(id));
+  const missing = shuffleIds(ids.filter(id => !kept.includes(id)));
+  playOrder = [...kept, ...missing];
+  return playOrder;
+};
+
+const savePlayOrder = () => {
+  try { localStorage.setItem(ORDER_KEY, JSON.stringify(playOrder)); } catch { /* ignore */ }
+};
+
 const emit = () => window.dispatchEvent(new Event(BANNER_MEDIA_EVENT));
 const norm = (i: number) => (shared.items.length ? ((i % shared.items.length) + shared.items.length) % shared.items.length : 0);
 
