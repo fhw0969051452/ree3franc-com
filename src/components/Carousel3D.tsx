@@ -78,7 +78,7 @@ export const Carousel3D = ({ items = [], onSelect, activeId, spacing = 0.42, pau
                   isActive
                     ? "border-amber-300/80 ring-2 ring-amber-300/60 scale-[1.04]"
                     : isHovered
-                      ? "border-sky-300/70 ring-2 ring-sky-300/50 scale-[1.03]"
+                      ? "border-white/60 ring-2 ring-white/40 scale-[1.03]"
                       : "border-white/15",
                 ].join(" ")}
               >
