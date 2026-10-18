@@ -307,6 +307,8 @@ export const PremiumBorders = () => {
     };
     // Une vidéo illisible ne doit pas bloquer la séquence.
     const handleError = () => {
+      // En pause, rien ne défile : une vidéo illisible reste à l'écran.
+      if (!effectivePlaying) return;
       if (backgroundVideoSequence.length > 1) setSequenceIndex((current) => (current + 1) % backgroundVideoSequence.length);
     };
     video.addEventListener('ended', handleEnded);

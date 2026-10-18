@@ -83,7 +83,7 @@ export function BorderBackground() {
         <div className="border-background-ribbon" data-playing={moving}>
           <div className="border-background-tile">
             {image.mediaType === 'video'
-              ? <div className="border-background-video-frame soft-interior-frame" data-testid="border-background-video-frame"><video key={image.url} ref={videoRef} src={image.url} className="border-background-image" data-testid="border-background-image" autoPlay={moving} muted loop={!canAdvance} onEnded={() => { if (canAdvance) advance(); }} onError={() => { if (images.length > 1) advance(); }} playsInline preload="auto" /><div className="central-slideshow-glass" aria-hidden="true" /></div>
+              ? <div className="border-background-video-frame soft-interior-frame" data-testid="border-background-video-frame"><video key={image.url} ref={videoRef} src={image.url} className="border-background-image" data-testid="border-background-image" autoPlay={moving} muted loop={!canAdvance} onEnded={() => { if (canAdvance) advance(); }} onError={() => { if (canAdvance && images.length > 1) advance(); }} playsInline preload="auto" /><div className="central-slideshow-glass" aria-hidden="true" /></div>
               : <img src={image.url} alt="" className="border-background-image" data-testid="border-background-image" />}
           </div>
         </div>
