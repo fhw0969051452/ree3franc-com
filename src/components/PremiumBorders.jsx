@@ -84,7 +84,7 @@ export const PremiumBorders = () => {
     if (!video) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => {
-      if (!isHubBandwidthRoute && !mediaPreferences.tranquil && !document.hidden && !reduced.matches) {
+      if (!isHubBandwidthRoute && !mediaPreferences.tranquil && !document.hidden) {
         video.play().catch(() => {});
       } else video.pause();
     };
@@ -370,7 +370,7 @@ export const PremiumBorders = () => {
           controlsList="nodownload noremoteplayback" disablePictureInPicture disableRemotePlayback
           data-protected-media data-testid="animated-full-background"
           onLoadedData={() => {
-            if (!isHubBandwidthRoute && !mediaPreferences.tranquil && !document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            if (!isHubBandwidthRoute && !mediaPreferences.tranquil && !document.hidden) {
               animatedBackdropRef.current?.play().catch(() => {});
             }
           }} />

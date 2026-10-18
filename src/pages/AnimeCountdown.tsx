@@ -220,8 +220,8 @@ export default function AnimeCountdown() {
                     {m.nextAiringEpisode && (
                       <p className="upcoming-static-text text-xs">Ép. {m.nextAiringEpisode.episode} · {new Date(m.nextAiringEpisode.airingAt * 1000).toLocaleDateString()}</p>
                     )}
-                    <Button asChild variant="glass" size="sm" className="chrome-rgb-pill rgb-color-exclusion mt-auto w-fit">
-                      <Link to={`/prochainement/${m.id}`} data-testid="upcoming-article-open"><span className="upcoming-static-text">Lire la fiche</span></Link>
+                    <Button asChild variant="glass" size="sm" className="capture-pill mt-auto w-fit">
+                      <Link to={`/prochainement/${m.id}`} data-testid="upcoming-article-open"><span className="capture-pill-text">Découvrir</span></Link>
                     </Button>
                   </div>
                 </article>
@@ -332,8 +332,8 @@ function UpcomingAutoReader({ items }: { items: any[] }) {
           )}
           {text && <p className="upcoming-static-text max-h-40 overflow-y-auto text-sm leading-relaxed">{text}</p>}
           <div className="mt-auto flex items-center gap-3">
-            <Button asChild variant="glass" size="sm" className="chrome-rgb-pill rgb-color-exclusion w-fit">
-              <Link to={`/prochainement/${current.id}`}><span className="upcoming-static-text">Lire la fiche</span></Link>
+            <Button asChild variant="glass" size="sm" className="capture-pill w-fit">
+              <Link to={`/prochainement/${current.id}`}><span className="capture-pill-text">Découvrir</span></Link>
             </Button>
             <span className="upcoming-static-text text-xs">{index + 1} / {items.length}</span>
           </div>

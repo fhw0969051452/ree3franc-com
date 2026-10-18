@@ -645,7 +645,7 @@ function NewsCard({ item, priority = false, testId }: { item: NewsItem; priority
           </p>
           <div className="flex items-center justify-between gap-3 text-xs text-white/60">
             <span className="inline-flex items-center gap-1.5 ml-auto">
-              Lire la fiche <ChevronRight className="h-3.5 w-3.5" />
+              Découvrir <ChevronRight className="h-3.5 w-3.5" />
             </span>
           </div>
         </CardContent>
