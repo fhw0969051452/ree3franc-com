@@ -7193,5 +7193,5 @@ body .site-mode-panel .site-mode-card-art { text-shadow: var(--mode-panel-text-s
   opacity: 0;
   transition: opacity 0.15s ease;
 }
-.magnifier-lens--active { border-color: hsl(var(--primary) / 0.95); }
+.magnifier-lens--active { border-color: hsl(var(--control-rim, 0 0% 100%) / 1); }
 .magnifier-lens--active::after { opacity: 1; }
