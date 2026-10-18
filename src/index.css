@@ -6209,7 +6209,6 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   -webkit-background-clip: padding-box !important;
   -webkit-text-fill-color: rgba(255,255,255,0.96) !important;
   color: rgba(255,255,255,0.96) !important;
-  animation: neon-rgb-cycle 6s ease-in-out infinite;
 }
 
 .site-rgb-controls :where(
@@ -6293,7 +6292,6 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   color: hsl(var(--nav-theme-accent)) !important;
   font-family: var(--font-display) !important;
   -webkit-text-fill-color: currentColor !important;
-  animation: neon-rgb-cycle 6s ease-in-out infinite;
   backdrop-filter: blur(14px) saturate(0.8);
   -webkit-backdrop-filter: blur(14px) saturate(0.8);
 }
@@ -6314,7 +6312,6 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   color: hsl(0 0% 100% / 0.96) !important;
   font-family: var(--font-display) !important;
   -webkit-text-fill-color: currentColor !important;
-  animation: neon-rgb-cycle 6s ease-in-out infinite;
 }
 
 /* Bouton son global — même rendu que celui de la page Moments (verre 3D rond). */
