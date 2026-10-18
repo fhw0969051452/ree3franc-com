@@ -84,7 +84,7 @@ export const PremiumBorders = () => {
     if (!video) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => {
-      if (playing && !isHubBandwidthRoute && !mediaPreferences.tranquil && !document.hidden && !reduced.matches) {
+      if (!isHubBandwidthRoute && !mediaPreferences.tranquil && !document.hidden && !reduced.matches) {
         video.play().catch(() => {});
       } else video.pause();
     };
@@ -363,14 +363,14 @@ export const PremiumBorders = () => {
           aria-hidden="true"
           data-testid="paused-still-background"
         />
-        <video ref={animatedBackdropRef} src={playing ? animatedBackdrop.url : undefined}
+        <video ref={animatedBackdropRef} src={animatedBackdrop.url} autoPlay
           poster={getPausedStillBackground().url} muted loop playsInline
-          preload={playing ? 'auto' : 'none'}
+          preload="auto"
           className="absolute inset-0 h-full w-full object-cover object-center"
           controlsList="nodownload noremoteplayback" disablePictureInPicture disableRemotePlayback
           data-protected-media data-testid="animated-full-background"
           onLoadedData={() => {
-            if (playing && !isHubBandwidthRoute && !mediaPreferences.tranquil && !document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            if (!isHubBandwidthRoute && !mediaPreferences.tranquil && !document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
               animatedBackdropRef.current?.play().catch(() => {});
             }
           }} />
