@@ -118,11 +118,6 @@ export const Carousel3D = ({ items = [], onSelect, activeId, spacing = 0.42, pau
                 </div>
                 )}
 
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/20 backdrop-blur-md border border-white/40">
-                    <Play className="h-5 w-5 text-white" />
-                  </span>
-                </div>
               </div>
             </Html>
           </group>
