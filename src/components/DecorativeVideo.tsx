@@ -35,7 +35,7 @@ export function DecorativeVideo({ src, poster, label, className, testId }: {
   }, []);
   if (failed) return <img src={poster} alt={label} className={className} data-testid={`${testId}-poster`} />;
   return <video ref={videoRef} src={load ? src : undefined} poster={poster}
-    muted loop playsInline preload="none" aria-label={label} className={className}
+    muted loop playsInline preload={load ? "auto" : "none"} aria-label={label} className={className}
     controlsList="nodownload noremoteplayback" disablePictureInPicture disableRemotePlayback
     data-protected-media data-testid={testId} onError={() => setFailed(true)} />;
 }
