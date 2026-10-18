@@ -13,7 +13,7 @@ import { EXTRA_OG_LOCALE, RTL_LOCALES } from "../src/lib/seoI18nExtra";
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import type { Plugin } from "vite";
-import { SEO_I18N, SUPPORTED_LOCALES, DEFAULT_LOCALE, ROUTES, type Locale, type RouteKey } from "../src/lib/seoI18n";
+import { metaFor, SUPPORTED_LOCALES, DEFAULT_LOCALE, ROUTES, type Locale } from "../src/lib/seoI18n";
 
 const OG_LOCALE: Record<Locale, string> = {
   fr: "fr_FR", en: "en_US", es: "es_ES", de: "de_DE",
@@ -70,7 +70,7 @@ function renderHead(locale: Locale, route: string, meta: Meta): string {
   ].join("\n    ");
 }
 
-function rewriteHead(html: string, locale: Locale, route: string, meta: Meta): string {
+export function rewriteHead(html: string, locale: Locale, route: string, meta: Meta): string {
   let out = html;
   // Replace the static <title>
   out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(meta.title)}</title>`);
@@ -92,14 +92,18 @@ function rewriteHead(html: string, locale: Locale, route: string, meta: Meta): s
   out = out.replace(/(\s*<link rel="alternate" hreflang="[^"]+"[^>]*>)+/g, "");
   // Replace og:title / og:description / og:url / twitter:title / twitter:description
   const replacements: Array<[RegExp, string]> = [
-    [/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(meta.title)}" />`],
-    [/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(meta.description)}" />`],
-    [/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${canonical}" />`],
-    [/<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${esc(meta.title)}" />`],
-    [/<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${esc(meta.description)}" />`],
+    [/<meta\b[^>]*\bproperty="og:title"[^>]*>/g, `<meta property="og:title" content="${esc(meta.title)}" />`],
+    [/<meta\b[^>]*\bproperty="og:description"[^>]*>/g, `<meta property="og:description" content="${esc(meta.description)}" />`],
+    [/<meta\b[^>]*\bproperty="og:url"[^>]*>/g, `<meta property="og:url" content="${canonical}" />`],
+    [/<meta\b[^>]*\bname="twitter:title"[^>]*>/g, `<meta name="twitter:title" content="${esc(meta.title)}" />`],
+    [/<meta\b[^>]*\bname="twitter:description"[^>]*>/g, `<meta name="twitter:description" content="${esc(meta.description)}" />`],
   ];
   for (const [re, val] of replacements) {
-    if (re.test(out)) out = out.replace(re, val);
+    if (re.test(out)) {
+      re.lastIndex = 0;
+      let inserted = false;
+      out = out.replace(re, () => { if (inserted) return ""; inserted = true; return val; });
+    }
     else out = out.replace("</head>", `    ${val}\n  </head>`);
   }
   // Inject fresh hreflang alternates + WebPage JSON-LD + og:locale
@@ -142,8 +146,7 @@ export default function prerenderLocalesPlugin(): Plugin {
       for (const locale of SUPPORTED_LOCALES) {
         for (const route of ROUTES) {
           if (locale === DEFAULT_LOCALE && route === "/") continue;
-          const meta = SEO_I18N?.[locale]?.[route as RouteKey];
-          if (!meta) continue;
+          const meta = metaFor(locale, route);
           const rel = locale === DEFAULT_LOCALE
             ? route
             : route === "/" ? `/${locale}` : `/${locale}${route}`;
