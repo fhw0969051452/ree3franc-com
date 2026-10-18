@@ -84,11 +84,12 @@ export const PremiumBorders = () => {
   const dragRef = useRef(null);
 
   // Masquage automatique 10 s après l'arrivée sur l'accueil, une seule fois par visite.
+  // En pause par défaut, l'image du fond reste affichée : rien ne disparaît ni ne bouge.
   useEffect(() => {
-    if (!isBanner || !isHome || bannerHiddenState) return undefined;
+    if (!isBanner || !isHome || bannerHiddenState || !playing) return undefined;
     scheduleForegroundAutoHide();
     return cancelForegroundAutoHide;
-  }, [isBanner, isHome, bannerHiddenState]);
+  }, [isBanner, isHome, bannerHiddenState, playing]);
 
   // Au retour de la bannière, elle reprend après la vidéo que le ruban lisait déjà.
   const wasHidden = useRef(bannerHidden);
