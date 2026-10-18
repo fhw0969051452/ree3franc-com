@@ -67,6 +67,13 @@ export function BorderBackground() {
     const timer = window.setTimeout(advance, 10000);
     return () => window.clearTimeout(timer);
   }, [canAdvance, image?.id, index, images.length, revision, handoverPending]);
+  // Lecture en pause par défaut : la vidéo du ruban suit l'état lecture/pause.
+  useEffect(() => {
+    const video = document.querySelector<HTMLVideoElement>('[data-testid="border-background-video-frame"] video');
+    if (!video) return;
+    if (settings.playing && !settings.pinned && !preferences.tranquil) video.play().catch(() => {});
+    else video.pause();
+  }, [settings.playing, settings.pinned, preferences.tranquil, image?.url]);
   if (!image || borderHidden) return null;
   const french = locale === 'fr';
   const moving = settings.playing && !settings.pinned && !preferences.tranquil;
@@ -76,7 +83,7 @@ export function BorderBackground() {
         <div className="border-background-ribbon" data-playing={moving}>
           <div className="border-background-tile">
             {image.mediaType === 'video'
-              ? <div className="border-background-video-frame soft-interior-frame" data-testid="border-background-video-frame"><video key={image.url} ref={videoRef} src={image.url} className="border-background-image" data-testid="border-background-image" autoPlay muted loop={!canAdvance} onEnded={() => { if (canAdvance) advance(); }} onError={() => { if (images.length > 1) advance(); }} playsInline preload="auto" /><div className="central-slideshow-glass" aria-hidden="true" /></div>
+              ? <div className="border-background-video-frame soft-interior-frame" data-testid="border-background-video-frame"><video key={image.url} ref={videoRef} src={image.url} className="border-background-image" data-testid="border-background-image" autoPlay={moving} muted loop={!canAdvance} onEnded={() => { if (canAdvance) advance(); }} onError={() => { if (images.length > 1) advance(); }} playsInline preload="auto" /><div className="central-slideshow-glass" aria-hidden="true" /></div>
               : <img src={image.url} alt="" className="border-background-image" data-testid="border-background-image" />}
           </div>
         </div>

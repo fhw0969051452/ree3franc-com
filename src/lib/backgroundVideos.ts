@@ -288,7 +288,8 @@ export const hasPageBackgroundVideo = (pathname?: string): boolean =>
 /** Lecture / pause, mémorisée par page. */
 export const isBackgroundVideoPlaying = (pathname?: string): boolean => {
   const value = readMap(BACKGROUND_VIDEO_PLAYBACK_KEY)[getPageKey(pathname)];
-  return value !== "paused";
+  // Pause par défaut : la lecture ne démarre que si l'utilisateur la demande.
+  return value === "playing";
 };
 
 export const setBackgroundVideoPlaying = (playing: boolean, pathname?: string) => {

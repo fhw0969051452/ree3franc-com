@@ -411,9 +411,6 @@ export const Footer = () => {
           <div className="absolute inset-0 overflow-hidden rounded-2xl" data-banner-depth>
             <CrossfadeMedia soundPriority={SOUND_PRIORITY.floatingBanner} id={currentMedia?.id || 'fallback'} src={mediaUrl || FOOTER_BACKGROUND_VIDEO} kind={currentMedia?.kind || 'video'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed} loop={!mediaState.auto || mediaState.items.length < 2} onUnavailable={skipUnavailable} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto) stepBannerMedia(1); }} testId={currentMedia?.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
             <div className="absolute inset-x-0 top-0 z-[2] p-3 sm:p-5">
-              <div className="mb-2 flex justify-end pr-12 sm:pr-14">
-                <span className="text-[10px] font-bold sm:text-xs" style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }} data-testid="footer-copyright">{t("bannerTitle")}</span>
-              </div>
               <div
                 className="overflow-hidden"
                 style={{

@@ -197,3 +197,4 @@
 - [x] Vérifier l’ouverture des panneaux/options du menu et du site (contrôles ciblés, pas un audit exhaustif de chaque fonction).
 - [x] Optimiser les images des pages Films, Séries, Séries anime et manga pour les résultats vidéo Google (nettes)
 - [x] Loupe ronde agrandissante sur cartes trailers + carrousel trailers + texte, zoom à la roulette souris
+- [x] Retirer le texte « Central 20158 » de la bannière flottante
