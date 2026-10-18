@@ -21,7 +21,7 @@ export type BannerMediaState = { items: BannerMedia[]; index: number; auto: bool
 export const BANNER_MEDIA_EVENT = "central20158:banner-media";
 const CACHE_KEY = "central20158.banner-media.shared.v7";
 /** Médias retirés de la bannière : ils disparaissent aussi des appareils qui les avaient en mémoire. */
-const RETIRED_BANNER_IDS = ["banner-ca272126", "banner-c5e05e70"];
+const RETIRED_BANNER_IDS = ["banner-ca272126", "banner-c5e05e70", "banner-import-32"];
 const INDEX_KEY = "central20158.banner-media.index.v2";
 const BUCKET = "banner-media";
 const ROW = "banner_media";
