@@ -216,3 +216,7 @@
 - [x] Optimiser les images des pages Films, Séries, Séries anime et manga pour les résultats vidéo Google (nettes)
 - [x] Loupe ronde agrandissante sur cartes trailers + carrousel trailers + texte, zoom à la roulette souris
 - [x] Retirer le texte « Central 20158 » de la bannière flottante
+
+## Demandes du 18 oct 2026
+- [ ] Retirer le cercle bleu (bouton lecture) sur les cartes trailer des carrousels 3D.
+- [ ] Corriger les scintillements blancs sur la page Actus.
