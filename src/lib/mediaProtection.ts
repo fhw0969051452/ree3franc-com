@@ -4,12 +4,17 @@ const isMedia = (t: EventTarget | null) =>
 
 export function installMediaProtection() {
   if (typeof document === "undefined") return;
-  document.addEventListener("contextmenu", (e) => { if (isMedia(e.target)) e.preventDefault(); }, true);
-  document.addEventListener("dragstart", (e) => { if (isMedia(e.target)) e.preventDefault(); }, true);
+  if (document.querySelector("style[data-media-protection]")) return;
+  const blockMediaCopy = (e: Event) => { if (isMedia(e.target)) e.preventDefault(); };
+  document.addEventListener("contextmenu", blockMediaCopy, true);
+  document.addEventListener("dragstart", blockMediaCopy, true);
+  document.addEventListener("copy", blockMediaCopy, true);
+  // OS screenshots cannot be blocked by website JavaScript; preserve keyboard navigation.
   const harden = (root: ParentNode) => {
     root.querySelectorAll?.("video").forEach((v) => {
       v.setAttribute("controlsList", "nodownload noremoteplayback");
       v.setAttribute("disablePictureInPicture", "");
+      v.setAttribute("disableRemotePlayback", "");
     });
     root.querySelectorAll?.("img").forEach((i) => i.setAttribute("draggable", "false"));
   };
@@ -18,6 +23,7 @@ export function installMediaProtection() {
     if (n instanceof HTMLElement) { harden(n); if (n.matches("video,img")) harden(n.parentElement ?? n); }
   }))).observe(document.documentElement, { childList: true, subtree: true });
   const style = document.createElement("style");
-  style.textContent = "img,video{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}";
+  style.dataset.mediaProtection = "true";
+  style.textContent = "img,video,canvas,[data-protected-media]{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}@media print{img,video,canvas,picture,[data-protected-media]{visibility:hidden!important}}";
   document.head.appendChild(style);
 }

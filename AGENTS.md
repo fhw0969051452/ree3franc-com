@@ -5,7 +5,7 @@
 - Keep rubric gestures on safe edges; device-local radial/ring layouts use keyboard/RTL navigation, non-passive wheel events and time-based damping.
 - Share trailer presentation modes across catalogue pages; serve localized trailer versions and eight-image galleries from offline-imported static JSON, never runtime searches, so visitors trigger no paid or rate-limited lookups; fall back to cached public galleries when a title is not imported.
 - Share raised capsule styling between article modes and phone navigation using global semantic surface tokens, preserving carousel positioning transforms; persist button and rubric-carousel finishes independently in browser storage via scoped token overrides.
-- Store uploaded brand artwork through Lovable Assets and import its pointer; version browser and installed-app icon URLs whenever brand imagery changes so cached devices receive the new identity.
+- Use Lovable Assets pointers for brand media and version changed icons to bypass caches; menu logo uses a lightweight silent looping video with an image poster.
 - Keep Footer outside routes; resolve banner URL/identity together, advance on ended and retain decoded frames through fades to prevent flashes; respect local quiet-reading/focal settings.
 - Use LocaleContext and static UI dictionaries for instant interface localization without paid translation services or reloads; scope custom background images and slideshow selections by locale.
 - Render image and video media through the shared 3D carousel so rotating reels behave consistently across catalog pages; keep the carousel above independently scrolling settings.
@@ -23,4 +23,5 @@
 - Share route metadata and generic search artwork across browser/static generators; retain self-canonicals and title-specific trailer images to avoid misleading previews.
 - Reuse the account panel outside the media-heavy shell on /connexion for lightweight direct signup.
 - Consolidate SEO canonicals on the primary domain and regenerate static pages/sitemaps in prebuild with best-effort postbuild notifications; do not create runtime SEO jobs or treat URL Inspection as an indexing request.
-- Global magnifier: MagnifierLens in AppShell shows briefly during wheel zoom over cards/carousels/text, bounded 1–3; preserve existing transforms with individual CSS scale and restore inline styles on exit. Toggle via MagnifierBubble with local preference `magnifier-enabled`; exclude forms and backdrop.
+- MagnifierLens in AppShell briefly shows wheel zoom (1–3) on cards/carousels/text; use individual CSS scale, restore styles on exit, exclude forms/backdrop; MagnifierBubble stores `magnifier-enabled` locally.
+- Scope copy deterrents to media to preserve forms/navigation; OS screenshots cannot be blocked by website code.
