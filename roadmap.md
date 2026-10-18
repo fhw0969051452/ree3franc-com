@@ -225,4 +225,4 @@
 - [ ] Player Studio : adaptation mobile (écran compact, boutons mixeur/égaliseur accessibles au doigt, enregistrement ouvert directement).
 - [ ] Studio IA : retirer les musiques préchargées du lecteur et celles de la poubelle.
 
-- [ ] Déplacer le Hub du Magasin vers /hub-gare et ajouter une rubrique dédiée au menu.
+- [x] Déplacer le Hub du Magasin vers /hub-gare et ajouter la rubrique Hub 3D au menu ; métadonnées et sitemap 18 langues ajoutés, 7 tests réussis. Scène noire dans le navigateur de test (ressources 3D existantes non chargées).
