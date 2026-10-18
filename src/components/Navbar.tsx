@@ -48,6 +48,7 @@ import { MobileNavFloater } from "@/components/MobileNavFloater";
 import { NavSuggestionsBar } from "@/components/NavSuggestionsBar";
 import siteLogoAsset from "@/assets/search/central-search-default.png.asset.json";
 import menuVideoAsset from "@/assets/menu/central-menu-logo-light.mp4.asset.json";
+import menuWebmAsset from "@/assets/menu/central-menu-logo.webm.asset.json";
 import { UI_LANGUAGES, type UiKey } from "@/lib/uiI18n";
 import { pageCopy } from "@/lib/pageCopy";
 import { Button } from "@/components/ui/button";
@@ -457,7 +458,6 @@ export const Navbar = () => {
     >
       <span className="nav-logo-pin relative inline-flex h-11 w-24 items-center justify-center overflow-hidden rounded-full p-[3px] sm:h-12 sm:w-28">
         <video
-          src={`https://ree-3.com${menuVideoAsset.url}`}
           poster={`https://ree-3.com${siteLogoAsset.url}`}
           aria-label="Central 20158"
           autoPlay
@@ -474,7 +474,10 @@ export const Navbar = () => {
             event.currentTarget.poster = `https://ree-3.com${siteLogoAsset.url}`;
           }}
           className="relative z-10 h-full w-full rounded-full object-cover object-center"
-        />
+        >
+          <source src={`https://ree-3.com${menuWebmAsset.url}`} type="video/webm" />
+          <source src={`https://ree-3.com${menuVideoAsset.url}`} type="video/mp4" />
+        </video>
         <span className="nav-logo-pin-gloss" aria-hidden="true" />
       </span>
     </Link>
