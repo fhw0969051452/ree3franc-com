@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Vérifier la lecture intégrale des vidéos de la bannière flottante et adoucir les fondus en conservant la dernière image, sans toucher aux fonds en pause.
+- [x] Bannière : fin réelle des vidéos (15,042 s vérifiées), fondu doux de 800 ms avec dernière image conservée et résolution URL/identité synchronisée ; 5 tests réussis et passage au clip suivant vérifié, fonds inchangés.
 - [x] Ajouter animeofficiel.com aux alias SEO statiques et localisés ; plans de site ree-3.com, données enrichies et 7 tests vérifiés.
 - [ ] Activer la redirection animeofficiel.com vers ree-3.com : adresse DNS actuelle chez le fournisseur incorrecte, connexion à terminer ; publication nécessaire pour les nouvelles balises.
 - [x] Remplacer le logo du menu par l’image cyberpunk reçue, selon confirmation ; vidéo de connexion et icône installable inchangées.
