@@ -107,6 +107,7 @@ export const Carousel3D = ({ items = [], onSelect, activeId, spacing = 0.42, pau
                   </div>
                 )}
 
+                {showLabels && (
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-3">
                   <p className="truncate text-[13px] font-bold text-white drop-shadow">{title}</p>
                   {isActive && (
@@ -115,6 +116,7 @@ export const Carousel3D = ({ items = [], onSelect, activeId, spacing = 0.42, pau
                     </span>
                   )}
                 </div>
+                )}
 
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/20 backdrop-blur-md border border-white/40">
