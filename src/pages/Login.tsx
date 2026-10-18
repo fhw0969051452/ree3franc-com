@@ -43,6 +43,14 @@ export function LoginForm() {
     if (error) toast.error(error.message);
   };
 
+  const appleLogin = async () => {
+    const result = await lovable.auth.signInWithOAuth("apple", {
+      redirect_uri: window.location.origin,
+    });
+    if (result.redirected) return;
+    if (result.error) toast.error(result.error.message || "Connexion Apple impossible");
+  };
+
   const handleForgotPassword = async () => {
     if (!email) {
       toast.error("Saisis d'abord ton adresse mail, puis reclique ici.");
