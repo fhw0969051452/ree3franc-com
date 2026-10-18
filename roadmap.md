@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Actualiser les anciens noms Lovanet, les rubriques indexables et les notifications de référencement après publication, en conservant ree-3.com comme destination unique.
 - [x] Ajouter les espaces promotionnels Films/Séries/Anime et la page Partenaires avec les services existants et le logo Central 20158.
 - [ ] Ajouter les partenaires externes et le référencement local : liens/logos et zone locale non fournis. Métadonnées Partenaires et canonique vérifiées.
 - [ ] Publier : contrôle de sécurité incomplet et Cloud en pause. Aucun sitemap restant ne contient ree3franc.com ; domaine principal ree-3.com conservé, Partenaires ajouté.
