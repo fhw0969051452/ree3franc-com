@@ -69,7 +69,7 @@ export function BorderBackground() {
   }, [canAdvance, image?.id, index, images.length, revision, handoverPending]);
   // Lecture en pause par défaut : la vidéo du ruban suit l'état lecture/pause.
   useEffect(() => {
-    const video = videoRef.current;
+    const video = document.querySelector<HTMLVideoElement>('[data-testid="border-background-video-frame"] video');
     if (!video) return;
     if (settings.playing && !settings.pinned && !preferences.tranquil) video.play().catch(() => {});
     else video.pause();
