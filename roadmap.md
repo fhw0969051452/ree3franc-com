@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Section supérieure Nouveautés sous le titre ; 29 154 trailers importés dédupliqués, carrousel circulaire sans cadre, 15 cartes montées au maximum ; clavier, ouverture lecteur et tests vérifiés.
+- [x] Quatre animations de 10 s intégrées : rubriques, logo, Nous écrire et grand fond ; fichiers allégés, lecture vérifiée avec relais CDN local, images inspectées ; grand fond en pause par défaut, avant-plan masqué et bannière flottante inchangée.
+- [x] Grand fond généré avec mouvement atmosphérique différent après le refus initial ; lecture en boucle confirmée.
 - [x] Illustration des rubriques et image Nous écrire animées en deux clips de 10 s ; lecture silencieuse, pause hors écran et mouvement réduit, affiches/fonds inchangés ; 13 tests et lecture navigateur vérifiés avec médias CDN relayés localement.
 - [x] Logo du menu remplacé par une vidéo générée silencieuse de 10 s en boucle, formats WebM/MP4 allégés ; 3 tests réussis, lecture vérifiée avec fichier CDN relayé localement (accès média direct limité dans le navigateur de test), image vidéo inspectée ; copies faciles et impression des médias limitées, captures système non bloquables.
 - [x] Loupe de zoom : anneau blanc au lieu de la couleur d'accent, avec le halo et l'étiquette de grossissement conservés ; verified en navigateur (rgb(255, 255, 255), ×1.82) et build OK.

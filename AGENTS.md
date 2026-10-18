@@ -8,7 +8,7 @@
 - Use CDN pointers and versioned icons; logo/decorative videos retain posters. Share viewport-aware decorative playback with reduced-motion support to avoid offscreen decoding and runtime AI.
 - Keep Footer outside routes; resolve banner URL/identity together, advance on ended and retain decoded frames through fades to prevent flashes; respect local quiet-reading/focal settings.
 - Use LocaleContext and static UI dictionaries for instant interface localization without paid translation services or reloads; scope custom background images and slideshow selections by locale.
-- Render image and video media through the shared 3D carousel so rotating reels behave consistently across catalog pages; keep the carousel above independently scrolling settings.
+- Share virtualized 3D carousels for catalogue media; circular indices avoid endpoints, offline trailer manifests avoid runtime searches; keep settings independently scrolling.
 - Keep the unified Hub on a continuous render loop while visible, with bounded automatic recovery from stalls, because camera controls and animated announcements must remain responsive.
 - Keep upcoming-card text preferences browser-local and apply semantic CSS palette tokens through a scoped wrapper so visitor choices require no service and do not recolor other pages.
 - Keep every built-in background image in one numbered foreground slideshow, deduplicated by asset URL, so each image appears once per complete cycle before repetition.
