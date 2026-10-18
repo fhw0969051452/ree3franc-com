@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Ajouter animeofficiel.com aux alias SEO et vérifier plans de site ; terminer sa redirection vers ree-3.com après correction DNS chez le fournisseur.
 - [x] Remplacer le logo du menu par l’image cyberpunk reçue, selon confirmation ; vidéo de connexion et icône installable inchangées.
 - [x] Image fournie appliquée aux aperçus de recherche génériques et pages statiques ; affiches des trailers conservées ; vidéo fournie remplace l’animation de l’icône connexion ; 9 tests réussis et panneau vérifié.
 - [x] Ajouter /connexion/ public et léger avec le panneau existant ; métadonnées, navigation indexable et sitemap actualisés, alias Lovanet et enrichissements conservés ; accès à l’inscription vérifié, 7 tests réussis.
