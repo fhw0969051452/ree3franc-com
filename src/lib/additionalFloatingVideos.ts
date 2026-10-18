@@ -10,7 +10,6 @@ import clip8 from "@/assets/background-imports/4524325435354.3.webm.asset.json";
 import clip9 from "@/assets/background-imports/42424.5435635.3.webm.asset.json";
 import clip10 from "@/assets/background-imports/452424242243254..webm.asset.json";
 import clip11 from "@/assets/background-imports/424553535.webm.asset.json";
-import clip12 from "@/assets/background-imports/4656766896.webm.asset.json";
 export const additionalFloatingVideos = [
   { id: "banner-import-20", label: "20", url: clip0.url },
   { id: "banner-import-21", label: "21", url: clip1.url },
@@ -24,5 +23,4 @@ export const additionalFloatingVideos = [
   { id: "banner-import-29", label: "29", url: clip9.url },
   { id: "banner-import-30", label: "30", url: clip10.url },
   { id: "banner-import-31", label: "31", url: clip11.url },
-  { id: "banner-import-32", label: "32", url: clip12.url },
 ];
