@@ -319,7 +319,7 @@ export const PremiumBorders = () => {
       if (delayTimer !== null) window.clearTimeout(delayTimer);
       setResting(false);
     };
-  }, [backgroundVideoUrl, backgroundVideoSequence.length, pathname]);
+  }, [backgroundVideoUrl, backgroundVideoSequence.length, pathname, effectivePlaying]);
 
   useEffect(() => {
     setResting(false);
@@ -339,7 +339,7 @@ export const PremiumBorders = () => {
           src={backgroundVideoUrl}
           onLoad={(event) => {
             const image = event.currentTarget;
-            if (image.naturalWidth === image.naturalHeight && image.naturalWidth > 0 && backgroundVideoSequence.length > 1) {
+            if (effectivePlaying && image.naturalWidth === image.naturalHeight && image.naturalWidth > 0 && backgroundVideoSequence.length > 1) {
               setSequenceIndex((current) => (current + 1) % backgroundVideoSequence.length);
             }
           }}
