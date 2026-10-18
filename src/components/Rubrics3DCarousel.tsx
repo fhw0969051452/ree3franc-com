@@ -8,6 +8,7 @@ import { decayVelocity, normalizedWheel } from '@/lib/carouselMotion';
 
 type Item = { to: string; label: string; icon: LucideIcon };
 import { MENU_LAYOUT_KEY, readMenuLayout } from '@/lib/menuDefaults';
+import { ICON_ONLY_RUBRIC_NAMES } from '@/lib/rubricNames';
 const LAYOUT_KEY = MENU_LAYOUT_KEY;
 export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; onPick: () => void; isActive: (to: string) => boolean }) {
   const { locale } = useLocale();
@@ -112,8 +113,8 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
           const radialAngle = (i % 8 * 45 - 90) * Math.PI / 180;
           const radialRadius = Math.min(132, Math.max(98, stageWidth / 2 - 52));
           const style: CSSProperties = layout === 'ring' ? { transform: `rotateY(${i * step * (rtl ? -1 : 1)}deg) translateZ(${radius}px)` } : { top: Math.floor(i / 8) * 350 + 170, transform: `translate(-50%, -50%) translate(${Math.cos(radialAngle) * radialRadius * (rtl ? -1 : 1)}px, ${Math.sin(radialAngle) * radialRadius}px)` };
-          const props = { ref: (el: HTMLAnchorElement | null) => { links.current[i] = el; }, draggable: false, onClick: onPick, onFocus: () => { setFocused(i); if (!drag.current) { stop(); updateAngle(-i * step * (rtl ? -1 : 1)); } }, 'aria-current': isActive(item.to) ? 'page' as const : undefined, className: `capture-pill ${layout === 'ring' ? 'rubrics-3d-card' : 'rubrics-radial-card'}`, style };
-          const content = <><Icon aria-hidden="true" className="h-5 w-5 shrink-0" /><span className="capture-pill-text">{item.label}</span></>;
+          const props = { ref: (el: HTMLAnchorElement | null) => { links.current[i] = el; }, draggable: false, onClick: onPick, onFocus: () => { setFocused(i); if (!drag.current) { stop(); updateAngle(-i * step * (rtl ? -1 : 1)); } }, 'aria-current': isActive(item.to) ? 'page' as const : undefined, 'aria-label': item.label || ICON_ONLY_RUBRIC_NAMES[item.to], className: `capture-pill ${layout === 'ring' ? 'rubrics-3d-card' : 'rubrics-radial-card'}`, style };
+          const content = <><Icon aria-hidden="true" className="h-5 w-5 shrink-0" />{item.label ? <span className="capture-pill-text">{item.label}</span> : null}</>;
           return item.to.endsWith('.html') ? <a key={item.to} href={item.to} {...props}>{content}</a> : <Link key={item.to} to={item.to} {...props}>{content}</Link>;
         })}
       </nav>

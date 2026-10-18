@@ -331,10 +331,10 @@ function buildLocale(locale: Locale): Record<RouteKey, Meta> {
   for (const r of ROUTES) {
     if (r === "/hub-gare") {
       out[r] = {
-        title: "Hub 3D | Central 20158",
+        title: "Gare Centrale | Central 20158",
         description: locale === "fr"
-          ? "Explorez le Hub 3D Central 20158 : gare, ville et quai littoral réunis dans un monde interactif à navigation libre."
-          : `Hub 3D Central 20158 — ${pageCopy(locale).homeIntro}`,
+          ? "Explorez la Gare Centrale Central 20158 : gare, ville et quai littoral réunis dans un monde interactif à navigation libre."
+          : `Gare Centrale Central 20158 — ${pageCopy(locale).homeIntro}`,
       };
       continue;
     }
