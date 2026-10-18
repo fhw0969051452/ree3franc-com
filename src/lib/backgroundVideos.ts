@@ -13,6 +13,7 @@ import bg17 from "@/assets/background-anime-17.webp.asset.json";
 import bg18 from "@/assets/background-anime-18.webp.asset.json";
 import bg19 from "@/assets/background-anime-19.webp.asset.json";
 import bg20 from "@/assets/background-anime-20.webp.asset.json";
+import pausedStill from "@/assets/paused-still-background.png.asset.json";
 import bg21 from "@/assets/background-anime-21.webp.asset.json";
 import bg22 from "@/assets/background-anime-22.webp.asset.json";
 import bg23 from "@/assets/background-anime-23.webp.asset.json";
