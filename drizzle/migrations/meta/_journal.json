@@ -50,6 +50,13 @@
       "when": 1791772912064,
       "tag": "0006_restore_background_cron_jobs",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1792300155004,
+      "tag": "0007_create_partners",
+      "breakpoints": true
     }
   ]
 }

@@ -406,6 +406,48 @@ export type Database = {
         }
         Relationships: []
       }
+      partners: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          image_url: string | null
+          is_affiliate: boolean
+          is_hidden: boolean
+          logo_url: string | null
+          name: string
+          position: number
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_affiliate?: boolean
+          is_hidden?: boolean
+          logo_url?: string | null
+          name: string
+          position?: number
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_affiliate?: boolean
+          is_hidden?: boolean
+          logo_url?: string | null
+          name?: string
+          position?: number
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
