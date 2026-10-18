@@ -85,7 +85,7 @@ export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = (() => {
 })();
 const BACKGROUND_LOCALES = ["fr", "en", "es", "de", "it", "pt", "ja", "zh", "ko", "ar", "hi", "ru", "tr", "nl", "pl", "id", "th", "vi"] as const;
 export const BACKGROUND_VIDEO_STORAGE_KEY = "lovanet:background-video";
-const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "lovanet:background-video-default:v9";
+const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "lovanet:background-video-default:v10";
 export const BACKGROUND_VIDEO_PAGES_KEY = "lovanet:background-video-pages";
 export const BACKGROUND_VIDEO_PLAYBACK_KEY = "central:background-playback:v3";
 export const BACKGROUND_VIDEO_EVENT = "lovanet:background-video-change";
@@ -128,8 +128,10 @@ export const getGlobalBackgroundVideoId = (): string => {
     if (!migrated) {
       // Activer le nouveau fond sans écraser un choix individuel de vidéo.
       localStorage.setItem(BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY, "done");
-      if (!stored || stored === "bg-pix-11") {
+      // Une fois par appareil : retour au grand fond vidéo animé par défaut.
+      {
         localStorage.setItem(BACKGROUND_VIDEO_STORAGE_KEY, DEFAULT_BACKGROUND_VIDEO_ID);
+        localStorage.removeItem(BACKGROUND_VIDEO_PAGES_KEY);
         return DEFAULT_BACKGROUND_VIDEO_ID;
       }
     }

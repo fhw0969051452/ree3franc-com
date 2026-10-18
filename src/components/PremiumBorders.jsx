@@ -31,6 +31,7 @@ import { useLocale } from '@/contexts/LocaleContext';
 import './BorderBackground.css';
 import { useMediaPreferences, getMediaPreferences } from '@/lib/premiumMediaPrefs';
 import animatedBackdrop from '@/assets/videos/ferry-city-bg.mp4.asset.json';
+import animatedBackdropWebm from '@/assets/videos/ferry-city-bg.webm.asset.json';
 
 const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
 const BACKGROUND_IMAGE_DISPLAY_MS = 8000;
@@ -363,7 +364,7 @@ export const PremiumBorders = () => {
           aria-hidden="true"
           data-testid="paused-still-background"
         />
-        <video ref={animatedBackdropRef} src={animatedBackdrop.url} autoPlay
+        <video ref={animatedBackdropRef} autoPlay
           poster={getPausedStillBackground().url} muted loop playsInline
           preload="auto"
           className="absolute inset-0 h-full w-full object-cover object-center"
@@ -373,7 +374,10 @@ export const PremiumBorders = () => {
             if (!isHubBandwidthRoute && !mediaPreferences.tranquil && !document.hidden) {
               animatedBackdropRef.current?.play().catch(() => {});
             }
-          }} />
+          }}>
+          <source src={animatedBackdropWebm.url} type="video/webm" />
+          <source src={animatedBackdrop.url} type="video/mp4" />
+        </video>
         </>
       ) : bannerHidden ? null : isBackgroundImage ? (
         <div ref={frameRef} className="central-slideshow-image soft-interior-frame"
