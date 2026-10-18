@@ -205,10 +205,14 @@ export function LoginForm() {
                 <span className="w-1/5 border-b border-border"></span>
               </div>
 
-              <div className="mt-6 flex items-center gap-3">
+              <div className="mt-6 flex flex-col items-center gap-3">
                 <button onClick={() => googleLogin()} className="flex items-center gap-3 w-full justify-center shop-rgb-button rounded-lg py-3 transition-all">
                   <GoogleLogo className="h-6 w-6" />
                   <span className="text-sm font-medium" style={{ color: "#60a5fa", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Continuer avec Google</span>
+                </button>
+                <button onClick={() => appleLogin()} className="flex items-center gap-3 w-full justify-center shop-rgb-button rounded-lg py-3 transition-all" data-testid="login-apple-button">
+                  <AppleLogo className="h-6 w-6" />
+                  <span className="text-sm font-medium" style={{ color: "#e5e7eb", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Continuer avec Apple</span>
                 </button>
               </div>
 
