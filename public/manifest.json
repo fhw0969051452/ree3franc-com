@@ -17,25 +17,25 @@
   "background_color": "#080808",
   "icons": [
     {
-      "src": "/central-app-192-v26.png",
+      "src": "/lovanet-icon-v27-192.png",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "any"
     },
     {
-      "src": "/central-app-maskable-192-v26.png",
+      "src": "/lovanet-icon-v27-maskable-192.png",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "maskable"
     },
     {
-      "src": "/central-app-512-v26.png",
+      "src": "/lovanet-icon-v27-512.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any"
     },
     {
-      "src": "/central-app-maskable-512-v26.png",
+      "src": "/lovanet-icon-v27-maskable-512.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "maskable"
