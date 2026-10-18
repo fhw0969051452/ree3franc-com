@@ -30,7 +30,7 @@ import { isDragDismissEnabled } from '@/lib/footerBannerPrefs';
 import { useLocale } from '@/contexts/LocaleContext';
 import './BorderBackground.css';
 import { useMediaPreferences, getMediaPreferences } from '@/lib/premiumMediaPrefs';
-import animatedBackdrop from '@/assets/videos/background-atmosphere-v3.webm.asset.json';
+import animatedBackdrop from '@/assets/videos/ferry-city-bg.mp4.asset.json';
 
 const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
 const BACKGROUND_IMAGE_DISPLAY_MS = 8000;

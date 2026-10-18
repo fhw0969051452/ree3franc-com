@@ -28,7 +28,7 @@ const NAVER_SITE_VERIFICATION = (import.meta.env.VITE_NAVER_SITE_VERIFICATION ??
 
 const KEYWORDS = [
   "anime",
-  "Central 20158", "Central20158", "ree-3.com", "ree-3", "ree3franc", "ree3franc.com", "ree3 franc", "ree3 franc.com", "Lovanet", "lovanet.fr", "animeofficiel.com", "animeofficiel",
+  "Central 20158", "Central20158", "ree-3.com", "ree-3", "ree3franc", "ree3franc.com", "ree3 franc", "ree3 franc.com", "Lovanet", "lovanet.fr", "animeofficiel.com", "animeofficiel", "animeofficiel bande annonce", "animeofficiel trailer", "animeofficiel film", "animeofficiel série", "lovanet trailer", "lovanet bande annonce", "lovanet film", "lovanet série",
   "manga animé",
   "sélection anime",
   "magasin manga",
