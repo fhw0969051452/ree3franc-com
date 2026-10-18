@@ -110,7 +110,7 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
         {items.map((item, i) => {
           const Icon = item.icon;
           const radialAngle = (i % 8 * 45 - 90) * Math.PI / 180;
-          const radialRadius = Math.min(132, Math.max(92, stageWidth / 2 - 56));
+          const radialRadius = Math.min(132, Math.max(108, stageWidth / 2 - 44));
           const style: CSSProperties = layout === 'ring' ? { transform: `rotateY(${i * step * (rtl ? -1 : 1)}deg) translateZ(${radius}px)` } : { top: Math.floor(i / 8) * 350 + 170, transform: `translate(-50%, -50%) translate(${Math.cos(radialAngle) * radialRadius * (rtl ? -1 : 1)}px, ${Math.sin(radialAngle) * radialRadius}px)` };
           const props = { ref: (el: HTMLAnchorElement | null) => { links.current[i] = el; }, draggable: false, onClick: onPick, onFocus: () => { setFocused(i); if (!drag.current) { stop(); updateAngle(-i * step * (rtl ? -1 : 1)); } }, 'aria-current': isActive(item.to) ? 'page' as const : undefined, className: `capture-pill ${layout === 'ring' ? 'rubrics-3d-card' : 'rubrics-radial-card'}`, style };
           const content = <><Icon aria-hidden="true" className="h-5 w-5 shrink-0" /><span className="capture-pill-text">{item.label}</span></>;

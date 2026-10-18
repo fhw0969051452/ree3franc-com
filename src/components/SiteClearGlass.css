@@ -294,7 +294,7 @@ html:root body .rubrics-dialog.glass-clear-panel {
   --control-tint: 0 0% 96%;
   --control-ink: var(--capture-pearl-ink);
 }
-html:root[data-button-finish="pearl"] body :is(button, .capture-pill, .nav-theme-chip, .cinema-chrome-pill, .chrome-rgb-pill, .shop-rgb-button, a[role="button"], .nav-primary-links a, .floating-dock-panel a, .site-rgb-control):not([data-testid="catalog-player-activate-sound-overlay"]):not([role="slider"]):not([role="checkbox"]):not([role="switch"]):not([data-no-glass]):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]),
+html:root:not([data-button-finish="dark"]) body :is(button, .capture-pill, .nav-theme-chip, .cinema-chrome-pill, .chrome-rgb-pill, .shop-rgb-button, a[role="button"], .nav-primary-links a, .floating-dock-panel a, .site-rgb-control):not([data-testid="catalog-player-activate-sound-overlay"]):not([role="slider"]):not([role="checkbox"]):not([role="switch"]):not([data-no-glass]):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]),
 html:root[data-carousel-finish="pearl"] body .rubrics-3d-stage .capture-pill {
   background: var(--capture-pearl-surface) !important;
   background-clip: border-box !important;
@@ -307,7 +307,7 @@ html:root[data-carousel-finish="pearl"] body .rubrics-3d-stage .capture-pill {
   text-shadow: none !important;
   filter: none !important;
 }
-html:root[data-button-finish="pearl"] body :is(.capture-pill-text, .nav-theme-chip span:not(:has(svg)), .nav-primary-links a > span, .shop-rgb-text, .chrome-rgb-text, .neon-rgb-text, .neon-rgb-text-mini, .shop-rgb-button span:not(:has(svg)), .cinema-chrome-pill span:not(:has(svg)), .chrome-rgb-pill span:not(:has(svg)), .site-rgb-control span:not(:has(svg))),
+html:root:not([data-button-finish="dark"]) body :is(.capture-pill-text, .nav-theme-chip span:not(:has(svg)), .nav-primary-links a > span, .shop-rgb-text, .chrome-rgb-text, .neon-rgb-text, .neon-rgb-text-mini, .shop-rgb-button span:not(:has(svg)), .cinema-chrome-pill span:not(:has(svg)), .chrome-rgb-pill span:not(:has(svg)), .site-rgb-control span:not(:has(svg))),
 html:root[data-carousel-finish="pearl"] body .rubrics-3d-stage .capture-pill-text {
   background-image: var(--capture-pearl-spectrum) !important;
   background-clip: text !important;
@@ -319,7 +319,7 @@ html:root[data-carousel-finish="pearl"] body .rubrics-3d-stage .capture-pill-tex
   opacity: 1 !important;
   animation: none !important;
 }
-html:root[data-button-finish="pearl"] body :is(button, .capture-pill, .nav-theme-chip, .cinema-chrome-pill) svg,
+html:root:not([data-button-finish="dark"]) body :is(button, .capture-pill, .nav-theme-chip, .cinema-chrome-pill) svg,
 html:root[data-carousel-finish="pearl"] body .rubrics-3d-stage .capture-pill svg {
   color: hsl(var(--capture-pearl-ink)) !important;
 }
