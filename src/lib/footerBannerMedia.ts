@@ -150,7 +150,30 @@ export const setBannerMediaIndex = (i: number) => {
   try { localStorage.setItem(INDEX_KEY, String(index)); } catch { /* ignore */ }
   emit();
 };
-export const stepBannerMedia = (delta: number) => setBannerMediaIndex(index + delta);
+export const stepBannerMedia = (delta: number) => {
+  const ids = loadPlayOrder();
+  const currentId = shared.items[norm(index)]?.id;
+  let pos = ids.indexOf(currentId);
+  if (pos < 0) pos = 0;
+  if (delta > 0) {
+    pos += 1;
+    if (pos >= ids.length && ids.length > 0) {
+      // Cycle terminé : nouveau tirage mélangé, sans remettre le média courant en tête.
+      const next = shuffleIds(ids);
+      if (next.length > 1 && next[0] === currentId) {
+        const swap = 1 + Math.floor(Math.random() * (next.length - 1));
+        [next[0], next[swap]] = [next[swap], next[0]];
+      }
+      playOrder = next;
+      savePlayOrder();
+      pos = 0;
+    }
+  } else {
+    pos = (pos - 1 + ids.length) % ids.length;
+  }
+  const target = shared.items.findIndex(m => m.id === ids[pos]);
+  if (target >= 0) setBannerMediaIndex(target);
+};
 
 export const addBannerFile = async (file: File): Promise<SaveResult> => {
   const ext = file.name.split(".").pop() || "bin";
