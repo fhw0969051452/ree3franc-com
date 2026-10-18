@@ -3,7 +3,7 @@ import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
 import { useSiteVideoRef } from '@/lib/siteSound';
 
 type Media = { src: string; kind: 'image' | 'video'; id: string };
-type Props = Media & { className?: string; alt?: string; poster?: string; playing?: boolean; loop?: boolean; onEnded?: () => void; onUnavailable?: () => void; onReady?: () => void; focal?: { x: number; y: number }; testId?: string; soundPriority?: number };
+type Props = Media & { className?: string; alt?: string; poster?: string; playing?: boolean; loop?: boolean; onEnded?: () => void; onUnavailable?: () => void; onReady?: () => void; focal?: { x: number; y: number }; testId?: string; soundPriority?: number; smoothFade?: boolean };
 /** Retain the displayed media until its replacement has decoded successfully. */
 export function CrossfadeMedia(props: Props) {
   const prefs = useMediaPreferences();
@@ -29,7 +29,7 @@ export function CrossfadeMedia(props: Props) {
     setOutgoing(shown);
     setShown(media);
     props.onReady?.();
-    timer.current = setTimeout(() => setOutgoing(null), 550);
+    timer.current = setTimeout(() => setOutgoing(null), props.smoothFade ? 900 : 550);
   };
   const point = props.focal || prefs.focal[props.id] || { x: 50, y: 50 };
   const renderMedia = (media: Media, state: 'pending' | 'current' | 'outgoing') => {
@@ -38,7 +38,7 @@ export function CrossfadeMedia(props: Props) {
     return media.kind === 'image' ? <img key={media.src} src={media.src} alt={state === 'current' ? props.alt || '' : ''} aria-hidden={state !== 'current'} draggable={false} onLoad={() => ready(media)} {...common} /> :
       <CrossfadeVideo key={media.src} media={media} state={state} playing={props.playing !== false && !prefs.tranquil} loop={props.loop} poster={props.poster} onReady={() => ready(media)} onEnded={props.onEnded} soundPriority={props.soundPriority} {...common} />;
   };
-  return <div className="premium-crossfade-stack" data-transition={prefs.transition} data-testid="crossfade-media" data-media-id={shown?.id}>
+  return <div className="premium-crossfade-stack" data-transition={props.smoothFade ? 'fade' : prefs.transition} data-smooth-fade={props.smoothFade || undefined} data-has-outgoing={Boolean(outgoing)} data-testid="crossfade-media" data-media-id={shown?.id}>
     {outgoing && renderMedia(outgoing, 'outgoing')}
     {shown && renderMedia(shown, 'current')}
     {pending.src !== shown?.src && renderMedia(pending, 'pending')}

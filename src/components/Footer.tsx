@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDownToLine, Bot, Compass, Film, Home, Mail, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
-import { BANNER_MEDIA_EVENT, getBannerMediaState, loadBannerMedia, resolveBannerMediaUrl, stepBannerMedia } from "@/lib/footerBannerMedia";
+import { BANNER_MEDIA_EVENT, getBannerMediaState, loadBannerMedia, resolveBannerMediaUrl, stepBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
 import { CrossfadeMedia } from '@/components/CrossfadeMedia';
 import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
 import { loadSiteTheme } from "@/lib/siteAppearance";
@@ -124,7 +124,8 @@ export const Footer = () => {
 
   // Médias de la bannière choisis à la main dans le menu des images.
   const [mediaState, setMediaState] = useState(getBannerMediaState);
-  const [mediaUrl, setMediaUrl] = useState<string | undefined>(FOOTER_BACKGROUND_VIDEO);
+  const [resolvedMedia, setResolvedMedia] = useState<{ media: BannerMedia; url: string }>();
+  const [readyMediaId, setReadyMediaId] = useState<string>();
   const currentMedia = mediaState.items[mediaState.index % Math.max(1, mediaState.items.length)];
   const failedMedia = useRef(new Set<string>());
   const skipUnavailable = useCallback(() => {
@@ -135,7 +136,10 @@ export const Footer = () => {
     if (failedMedia.current.size < mediaState.items.length) stepBannerMedia(1);
   }, [currentMedia?.id, mediaState.items.length, mediaPreferences.tranquil, isVideoDismissed]);
   // Any media that displays proves the connection works again: retry the others later.
-  const mediaReady = useCallback(() => failedMedia.current.clear(), []);
+  const mediaReady = useCallback(() => {
+    failedMedia.current.clear();
+    setReadyMediaId(resolvedMedia?.media.id);
+  }, [resolvedMedia?.media.id]);
   useEffect(() => {
     const sync = () => setMediaState(getBannerMediaState());
     window.addEventListener(BANNER_MEDIA_EVENT, sync);
@@ -145,15 +149,19 @@ export const Footer = () => {
   }, []);
   useEffect(() => {
     let alive = true;
-    if (!currentMedia) { setMediaUrl(undefined); return; }
-    resolveBannerMediaUrl(currentMedia).then((u) => { if (alive) { setMediaUrl(u); if (!u) skipUnavailable(); } });
+    if (!currentMedia) { setResolvedMedia(undefined); return; }
+    resolveBannerMediaUrl(currentMedia).then((u) => {
+      if (!alive) return;
+      if (u) setResolvedMedia({ media: currentMedia, url: u });
+      else skipUnavailable();
+    });
     return () => { alive = false; };
   }, [currentMedia?.id]);
   useEffect(() => {
-    if (mediaPreferences.tranquil || !mediaState.auto || mediaState.items.length < 2 || currentMedia?.kind !== "image") return;
+    if (isVideoDismissed || mediaPreferences.tranquil || !mediaState.auto || mediaState.items.length < 2 || currentMedia?.kind !== "image" || readyMediaId !== currentMedia.id) return;
     const timer = window.setTimeout(() => stepBannerMedia(1), 5000);
     return () => window.clearTimeout(timer);
-  }, [mediaState, currentMedia?.kind, mediaPreferences.tranquil]);
+  }, [mediaState, currentMedia?.kind, mediaPreferences.tranquil, isVideoDismissed, readyMediaId]);
 
   // Le panneau « Fonds et défilement » peut changer la taille ou le mode de retrait.
   useEffect(() => {
@@ -409,7 +417,7 @@ export const Footer = () => {
           data-testid="footer-draggable-video"
         >
           <div className="absolute inset-0 overflow-hidden rounded-2xl" data-banner-depth>
-            <CrossfadeMedia soundPriority={SOUND_PRIORITY.floatingBanner} id={currentMedia?.id || 'fallback'} src={mediaUrl || FOOTER_BACKGROUND_VIDEO} kind={currentMedia?.kind || 'video'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed} loop={!mediaState.auto || mediaState.items.length < 2} onUnavailable={skipUnavailable} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto) stepBannerMedia(1); }} testId={currentMedia?.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
+            <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} id={resolvedMedia?.media.id || 'fallback'} src={resolvedMedia?.url || FOOTER_BACKGROUND_VIDEO} kind={resolvedMedia?.media.kind || 'video'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={resolvedMedia?.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
             <div className="absolute inset-x-0 top-0 z-[2] p-3 sm:p-5">
               <div
                 className="overflow-hidden"
