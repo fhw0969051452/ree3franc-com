@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Descendre la section supérieure Nouveautés sous le titre ; carrousel sans fin et sans cadre avec tous les trailers importés.
+- [ ] Générer des animations renforcées de 10 s pour grand fond, rubriques, logo et Nous écrire ; intégrer en conservant la pause des fonds.
 - [x] Illustration des rubriques et image Nous écrire animées en deux clips de 10 s ; lecture silencieuse, pause hors écran et mouvement réduit, affiches/fonds inchangés ; 13 tests et lecture navigateur vérifiés avec médias CDN relayés localement.
 - [x] Logo du menu remplacé par une vidéo générée silencieuse de 10 s en boucle, formats WebM/MP4 allégés ; 3 tests réussis, lecture vérifiée avec fichier CDN relayé localement (accès média direct limité dans le navigateur de test), image vidéo inspectée ; copies faciles et impression des médias limitées, captures système non bloquables.
 - [x] Loupe de zoom : anneau blanc au lieu de la couleur d'accent, avec le halo et l'étiquette de grossissement conservés ; verified en navigateur (rgb(255, 255, 255), ×1.82) et build OK.
