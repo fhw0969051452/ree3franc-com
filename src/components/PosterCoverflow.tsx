@@ -212,7 +212,6 @@ export default function PosterCoverflow({
                 holding.current = false;
               }}
               onPointerDown={() => { pendingIndex.current = index; }}
-              variant="ghost"
               className={`pointer-events-auto absolute left-1/2 top-1/2 overflow-hidden rounded-lg bg-background p-0 text-left shadow-2xl ${borderless ? "border-0" : "border"}`}
               style={{
                 width: 220,
