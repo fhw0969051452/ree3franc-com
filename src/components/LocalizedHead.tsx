@@ -71,7 +71,7 @@ function breadcrumbFor(route: string, canonical: string) {
     "/profil": "Espace client",
     "/login": "Connexion",
     "/connexion": "Connexion et inscription",
-    "/nous-ecrire": "Nous écrire",
+    "/nous-ecrire": "Contact",
     "/thematiques": "Central 20158",
     "/legals": "Mentions légales",
     "/partenaires": "Partenaires et services",

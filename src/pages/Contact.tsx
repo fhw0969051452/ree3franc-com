@@ -19,7 +19,7 @@ const Contact = () => {
           <DecorativeVideo
             src={contactVideo.url}
             poster={contactHero.url}
-            label="Illustration de la page Nous écrire"
+            label="Illustration de la page Contact"
             className="block h-full w-full object-contain"
             testId="contact-hero-video"
           />
