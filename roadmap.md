@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Rubrique du hub : icône seule dans le menu (plus le mot « Hub 3D »), nom accessible « Gare Centrale », balises et page actualisées.
 - [ ] Retirer la mention PixVerse du grand fond — bloqué par le refus du service de retouche ; fond conservé.
 - [x] Panneau transparent radial et finitions blanc nacré/RGB appliqués par défaut sur le site, tests et navigateur vérifiés.
 - [x] Nous écrire remplacé par Contact ; quatre illustrations agrandies et quatre scènes distinctes de 10 s intégrées ; lecture CDN relayée localement et images vérifiées.
