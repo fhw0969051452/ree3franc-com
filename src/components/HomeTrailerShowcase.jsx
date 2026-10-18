@@ -26,7 +26,7 @@ const rotatingPortalDestinations = [
   { to: "/cinema", label: "Cinéma", icon: Play },
   { to: "/selection", label: "Sélection", icon: Star },
   { to: "/prochainement", label: "Bientôt -o- Nouveautés", icon: Play },
-  { to: "/podium", label: "Palmarès", icon: Star },
+  { to: "/podium", label: "Classement", icon: Star },
   { to: "/nous-ecrire", label: "Nous écrire", icon: Newspaper },
 ];
 

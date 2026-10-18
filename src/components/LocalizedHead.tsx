@@ -67,7 +67,7 @@ function breadcrumbFor(route: string, canonical: string) {
     "/cinema": "Cinéma",
     "/actus": "Actus",
     "/studio-ia": "Centralc20158",
-    "/podium": "Palmarès",
+    "/podium": "Classement",
     "/profil": "Espace client",
     "/login": "Connexion",
     "/connexion": "Connexion et inscription",

@@ -18,7 +18,7 @@ const InternalSitelinks: Array<[RegExp, string]> = [
   [/^Actus$/i, "/actus"],
   [/^Magasin$/i, "/magasin"],
   [/^Nous écrire$/i, "/nous-ecrire"],
-  [/^Palmarès$/i, "/podium"],
+  [/^Classement$/i, "/podium"],
 ];
 
 function AppUnderTest({ path }: { path: string }) {

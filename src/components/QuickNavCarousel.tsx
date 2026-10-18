@@ -27,7 +27,7 @@ const DEFAULT_ITEMS: QuickNavItem[] = [
   { id: "shop", title: "Magasin", to: "/magasin", color: "linear-gradient(45deg, #f472b6, #9333ea)" },
   { id: "prime", title: "Cinéma", to: "/cinema", color: "linear-gradient(45deg, #60a5fa, #1d4ed8)" },
   { id: "news", title: "Actus", to: "/actus", color: "linear-gradient(45deg, #a78bfa, #6d28d9)" },
-  { id: "leader", title: "Palmarès", to: "/podium", color: "linear-gradient(45deg, #e879f9, #e11d48)" },
+  { id: "leader", title: "Classement", to: "/podium", color: "linear-gradient(45deg, #e879f9, #e11d48)" },
 ];
 
 const LOGIN_ITEM: QuickNavItem = {

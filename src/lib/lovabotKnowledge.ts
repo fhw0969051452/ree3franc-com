@@ -83,7 +83,7 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     id: "leaderboard",
     keywords: ["podium", "leaderboard", "score", "points", "jeu", "jeux", "snake", "quiz", "memory"],
     answer:
-      "Les mini-jeux (Snake, Memory, Quiz) rapportent des points et le podium global se consulte sur la page Palmarès.",
+      "Les mini-jeux (Snake, Memory, Quiz) rapportent des points et le podium global se consulte sur la page Classement.",
     link: { label: "Voir le palmarès", to: "/podium" },
   },
   {
