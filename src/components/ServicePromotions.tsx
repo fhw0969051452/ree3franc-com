@@ -2,9 +2,9 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLocale } from "@/contexts/LocaleContext";
-import { SERVICE_LINKS, SERVICE_LOGO, PARTNER_LABELS } from "@/lib/serviceLinks";
+import { SERVICE_LINKS, PARTNER_LABELS } from "@/lib/serviceLinks";
 import { DecorativeVideo } from "@/components/DecorativeVideo";
-import serviceVideo from "@/assets/videos/services-effects-v2.webm.asset.json";
+import { SERVICE_MEDIA } from "@/lib/serviceMedia";
 
 export function ServicePromotions({ partners = false }: { partners?: boolean }) {
   const { locale, t } = useLocale();
@@ -15,7 +15,7 @@ export function ServicePromotions({ partners = false }: { partners?: boolean }) 
         {!partners && <h2 className="mb-6 text-xl font-bold text-foreground">Central 20158 · {PARTNER_LABELS[locale]}</h2>}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICE_LINKS.map(service => <article key={service.path} className="flex flex-col items-start gap-4 border-b border-border pb-6">
-            <DecorativeVideo src={serviceVideo.url} poster={SERVICE_LOGO} label="Central 20158" className="h-20 w-20 rounded-lg object-contain" testId={`service-video-${service.key}`} />
+            <DecorativeVideo src={SERVICE_MEDIA[service.key].video} poster={SERVICE_MEDIA[service.key].poster} label={t(service.key)} className="aspect-video w-full rounded-lg object-contain" testId={`service-video-${service.key}`} />
             <h3 className="text-lg font-semibold text-foreground">{t(service.key)}</h3>
             <Button asChild variant="outline" className="max-w-full whitespace-normal text-start"><Link to={`${prefix}${service.path}`}>{t(service.key)}<ArrowUpRight aria-hidden="true" /></Link></Button>
           </article>)}

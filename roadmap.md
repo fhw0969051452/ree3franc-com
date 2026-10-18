@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] Retirer la mention PixVerse du grand fond — bloqué par le refus du service de retouche ; fond conservé.
+- [x] Panneau transparent radial et finitions blanc nacré/RGB appliqués par défaut sur le site, tests et navigateur vérifiés.
+- [x] Nous écrire remplacé par Contact ; quatre illustrations agrandies et quatre scènes distinctes de 10 s intégrées ; lecture CDN relayée localement et images vérifiées.
 - [x] Section supérieure Nouveautés sous le titre ; 29 154 trailers importés dédupliqués, carrousel circulaire sans cadre, 15 cartes montées au maximum ; clavier, ouverture lecteur et tests vérifiés.
 - [x] Quatre animations de 10 s intégrées : rubriques, logo, Nous écrire et grand fond ; fichiers allégés, lecture vérifiée avec relais CDN local, images inspectées ; grand fond en pause par défaut, avant-plan masqué et bannière flottante inchangée.
 - [x] Grand fond généré avec mouvement atmosphérique différent après le refus initial ; lecture en boucle confirmée.
