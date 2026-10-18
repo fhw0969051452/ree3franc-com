@@ -1,4 +1,5 @@
 import { Rubrics3DCarousel } from "./Rubrics3DCarousel";
+import { rubricAriaName } from "@/lib/rubricNames";
 import { MediaPreferenceControls } from './MediaPreferenceControls';
 import { MenuFinishControl } from "./MenuFinishControl";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -139,7 +140,7 @@ export const Navbar = () => {
   const { locale, setLocale, t } = useLocale();
   const rotatingDestinations = [
     ...DESTINATIONS.map(d => ({ ...d, label: t(d.key) })),
-    { to: "/hub-gare", key: "hub", icon: Compass, label: "Hub 3D" },
+    { to: "/hub-gare", key: "hub", icon: Compass, label: "" },
     { to: "/thematiques", key: "industry", icon: BookOpen, label: pageCopy(locale).industryLabel },
   ];
   const getRotatingDestination = (slotIndex: number, rotationIndex: number) =>
@@ -438,6 +439,7 @@ export const Navbar = () => {
 
   const rotatingNavItems = Array.from({ length: desktopSlotCount }, (_, index) => getRotatingDestination(index, menuRotationIndex));
   const rotatingCta = getRotatingDestination(desktopSlotCount, menuRotationIndex);
+  const CtaIcon = rotatingCta.icon;
   useEffect(() => {
     if (window.matchMedia("(max-width: 767px)").matches || document.hidden) return;
     const id = window.setInterval(() => {
@@ -542,6 +544,7 @@ export const Navbar = () => {
                     <Link
                       key={`desktop-rotating-nav-${index}-${item.to}`}
                       to={item.to}
+                      title={item.label || rubricAriaName(item)}
                       className={cn(
                         "group nav-theme-chip nav-3d inline-flex shrink-0 min-h-[44px] items-center gap-2 rounded-full px-3 py-2 text-sm font-medium lg:px-3 xl:px-4",
                         active && "nav-theme-chip-active",
@@ -556,13 +559,17 @@ export const Navbar = () => {
                       >
                         <Icon className="h-4 w-4 text-white group-hover:text-fuchsia-300 transition-colors" />
                       </motion.div>
-                      <span
-                        key={`desktop-label-${index}-${item.to}-${menuRotationIndex}`}
-                        className="inline-block whitespace-nowrap text-xs font-semibold"
-                        style={{ color: DESTINATION_COLORS[item.to] ?? FALLBACK_RUBRIC_COLOR, textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
-                      >
-                        {item.label}
-                      </span>
+                      {item.label ? (
+                        <span
+                          key={`desktop-label-${index}-${item.to}-${menuRotationIndex}`}
+                          className="inline-block whitespace-nowrap text-xs font-semibold"
+                          style={{ color: DESTINATION_COLORS[item.to] ?? FALLBACK_RUBRIC_COLOR, textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
+                        >
+                          {item.label}
+                        </span>
+                      ) : (
+                        <span className="sr-only">{rubricAriaName(item)}</span>
+                      )}
                     </Link>
                   );
                 })}
@@ -571,6 +578,7 @@ export const Navbar = () => {
                 <button
                   type="button"
                   onClick={() => navigate(rotatingCta.to)}
+                  aria-label={rubricAriaName(rotatingCta)}
                   className="nav-theme-chip nav-theme-chip-active inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
                 >
                   <span
@@ -578,7 +586,7 @@ export const Navbar = () => {
                     className="inline-flex items-center gap-2 text-xs font-semibold"
                     style={{ color: DESTINATION_COLORS[rotatingCta.to] ?? FALLBACK_RUBRIC_COLOR, textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
                   >
-                    {rotatingCta.label}
+                    {rotatingCta.label || <CtaIcon className="h-4 w-4" aria-hidden="true" />}
                     <ChevronRight className="h-4 w-4" />
                   </span>
                 </button>
@@ -710,7 +718,7 @@ export const Navbar = () => {
             {rotatingDestinations.map((item) => {
               const Icon = item.icon;
               return <Button key={item.to} asChild variant="outline" className="capture-pill gap-3" onClick={() => setRubricsOpen(false)}>
-                <Link to={item.to} aria-current={isActivePath(item.to) ? "page" : undefined}><Icon aria-hidden="true" /><span>{item.label}</span></Link>
+                <Link to={item.to} aria-current={isActivePath(item.to) ? "page" : undefined}><Icon aria-hidden="true" />{item.label ? <span>{item.label}</span> : <span className="sr-only">{rubricAriaName(item)}</span>}</Link>
               </Button>;
             })}
           </nav>
