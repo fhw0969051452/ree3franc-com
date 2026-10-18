@@ -1,4 +1,4 @@
-import brand from "@/assets/ree3franc-logo-anime.webp.asset.json";
+import brand from "../assets/ree3franc-logo-anime.webp.asset.json";
 
 export const SERVICE_LOGO = brand.url;
 export const SERVICE_LINKS = [
