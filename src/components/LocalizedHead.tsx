@@ -27,7 +27,7 @@ const NAVER_SITE_VERIFICATION = (import.meta.env.VITE_NAVER_SITE_VERIFICATION ??
 
 const KEYWORDS = [
   "anime",
-  "Central 20158", "Central20158", "ree-3.com", "ree-3",
+  "Central 20158", "Central20158", "ree-3.com", "ree-3", "ree3franc", "ree3franc.com", "ree3 franc", "ree3 franc.com",
   "manga animé",
   "sélection anime",
   "magasin manga",
@@ -126,7 +126,7 @@ export function LocalizedHead() {
         "@type": "Organization",
         "@id": `${PRIMARY_SITE}/#organization`,
         name: "Central 20158",
-        alternateName: ["Central20158", "Centralc20158", "ree-3", "ree-3.com"],
+        alternateName: ["Central20158", "Centralc20158", "ree-3", "ree-3.com", "ree3franc", "ree3franc.com", "ree3 franc", "ree3 franc.com"],
         url: PRIMARY_SITE,
         logo: LOGO,
         image: socialImage,
