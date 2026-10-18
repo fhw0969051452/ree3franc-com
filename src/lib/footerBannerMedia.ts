@@ -104,6 +104,10 @@ const loadPlayOrder = (): string[] => {
   const kept = (playOrder ?? []).filter(id => ids.includes(id));
   const missing = shuffleIds(ids.filter(id => !kept.includes(id)));
   playOrder = [...kept, ...missing];
+  // Le cycle démarre sur le média courant : chaque média passe une fois avant le nouveau tirage.
+  const currentId = shared.items[norm(index)]?.id;
+  const at = playOrder.indexOf(currentId);
+  if (at > 0) playOrder = [...playOrder.slice(at), ...playOrder.slice(0, at)];
   return playOrder;
 };
 
