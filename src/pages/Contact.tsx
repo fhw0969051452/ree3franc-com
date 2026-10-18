@@ -6,6 +6,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Mail, MessageSquare, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import contactHero from "@/assets/contact-hero.webp.asset.json";
+import contactVideo from "@/assets/videos/contact-street-loop.webm.asset.json";
+import { DecorativeVideo } from "@/components/DecorativeVideo";
 
 
 const Contact = () => {
@@ -14,10 +16,12 @@ const Contact = () => {
     <PageShell>
       <section className="container mx-auto px-4 lg:px-8 py-16">
         <div data-banner-depth className="relative mx-auto mb-10 aspect-video max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-transparent shadow-[0_24px_80px_-28px_rgba(0,0,0,0.75)]" data-testid="contact-hero-image">
-          <img
-            src={contactHero.url}
-            alt="Illustration de la page Nous écrire"
+          <DecorativeVideo
+            src={contactVideo.url}
+            poster={contactHero.url}
+            label="Illustration de la page Nous écrire"
             className="block h-full w-full object-contain"
+            testId="contact-hero-video"
           />
           <div className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_0_10px_rgba(255,255,255,0.14),inset_0_0_26px_rgba(34,211,238,0.22)]" />
         </div>

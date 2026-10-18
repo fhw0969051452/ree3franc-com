@@ -1,0 +1,41 @@
+import { useEffect, useRef, useState } from "react";
+
+export function DecorativeVideo({ src, poster, label, className, testId }: {
+  src: string; poster: string; label: string; className: string; testId: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [load, setLoad] = useState(false);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let nearby = false;
+    const update = () => {
+      if (nearby && !document.hidden && !motion.matches) {
+        setLoad(true);
+        void video.play().catch(() => { /* Retain the original poster. */ });
+      } else video.pause();
+    };
+    const observer = new IntersectionObserver(entries => {
+      nearby = entries.some(entry => entry.isIntersecting);
+      update();
+    }, { rootMargin: "100px" });
+    observer.observe(video);
+    video.addEventListener("loadeddata", update);
+    document.addEventListener("visibilitychange", update);
+    motion.addEventListener("change", update);
+    return () => {
+      observer.disconnect();
+      video.pause();
+      video.removeEventListener("loadeddata", update);
+      document.removeEventListener("visibilitychange", update);
+      motion.removeEventListener("change", update);
+    };
+  }, []);
+  if (failed) return <img src={poster} alt={label} className={className} data-testid={`${testId}-poster`} />;
+  return <video ref={videoRef} src={load ? src : undefined} poster={poster}
+    muted loop playsInline preload="none" aria-label={label} className={className}
+    controlsList="nodownload noremoteplayback" disablePictureInPicture disableRemotePlayback
+    data-protected-media data-testid={testId} onError={() => setFailed(true)} />;
+}
