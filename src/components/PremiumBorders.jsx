@@ -84,11 +84,12 @@ export const PremiumBorders = () => {
   const dragRef = useRef(null);
 
   // Masquage automatique 10 s après l'arrivée sur l'accueil, une seule fois par visite.
+  // En pause par défaut, l'image du fond reste affichée : rien ne disparaît ni ne bouge.
   useEffect(() => {
-    if (!isBanner || !isHome || bannerHiddenState) return undefined;
+    if (!isBanner || !isHome || bannerHiddenState || !playing) return undefined;
     scheduleForegroundAutoHide();
     return cancelForegroundAutoHide;
-  }, [isBanner, isHome, bannerHiddenState]);
+  }, [isBanner, isHome, bannerHiddenState, playing]);
 
   // Au retour de la bannière, elle reprend après la vidéo que le ruban lisait déjà.
   const wasHidden = useRef(bannerHidden);
@@ -307,6 +308,8 @@ export const PremiumBorders = () => {
     };
     // Une vidéo illisible ne doit pas bloquer la séquence.
     const handleError = () => {
+      // En pause, rien ne défile : une vidéo illisible reste à l'écran.
+      if (!effectivePlaying) return;
       if (backgroundVideoSequence.length > 1) setSequenceIndex((current) => (current + 1) % backgroundVideoSequence.length);
     };
     video.addEventListener('ended', handleEnded);
@@ -317,7 +320,7 @@ export const PremiumBorders = () => {
       if (delayTimer !== null) window.clearTimeout(delayTimer);
       setResting(false);
     };
-  }, [backgroundVideoUrl, backgroundVideoSequence.length, pathname]);
+  }, [backgroundVideoUrl, backgroundVideoSequence.length, pathname, effectivePlaying]);
 
   useEffect(() => {
     setResting(false);
@@ -337,7 +340,7 @@ export const PremiumBorders = () => {
           src={backgroundVideoUrl}
           onLoad={(event) => {
             const image = event.currentTarget;
-            if (image.naturalWidth === image.naturalHeight && image.naturalWidth > 0 && backgroundVideoSequence.length > 1) {
+            if (effectivePlaying && image.naturalWidth === image.naturalHeight && image.naturalWidth > 0 && backgroundVideoSequence.length > 1) {
               setSequenceIndex((current) => (current + 1) % backgroundVideoSequence.length);
             }
           }}
