@@ -7,13 +7,15 @@
  * Version v3 : le ruban d'avant-plan est masqué par défaut et le grand fond
  * reste figé ; la bannière flottante n'est pas touchée.
  */
-const DONE_KEY = "central20158.media-resume.v3";
+const DONE_KEY = "central20158.media-resume.v4";
 
 try {
   if (typeof window !== "undefined" && localStorage.getItem(DONE_KEY) !== "done") {
     localStorage.removeItem("central:hide-center-slideshow");
     localStorage.removeItem("central:hide-border-slideshow");
     localStorage.removeItem("central:background-playback:v3");
+    localStorage.removeItem("lovanet:background-video");
+    localStorage.removeItem("lovanet:background-video-pages");
 
     const prefsKey = "central20158.media-preferences.v1";
     const prefs = JSON.parse(localStorage.getItem(prefsKey) || "null");
