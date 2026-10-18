@@ -17,6 +17,9 @@
 .premium-media-pending { opacity: 0; pointer-events: none; }
 .premium-media-outgoing { z-index: 1; pointer-events: none; }
 .premium-media-current { z-index: 2; animation: premium-media-fade 500ms ease both; }
+[data-smooth-fade="true"] { --banner-media-fade-duration: 800ms; }
+[data-smooth-fade="true"] .premium-media-current { animation-duration: var(--banner-media-fade-duration); animation-timing-function: ease-in-out; }
+[data-smooth-fade="true"][data-has-outgoing="false"] .premium-media-current { animation: none; }
 [data-transition="slide"] .premium-media-current { animation-name: premium-media-slide; }
 @keyframes premium-media-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes premium-media-slide { from { opacity: 0; transform: translateX(6%); } to { opacity: 1; transform: translateX(0); } }
