@@ -20,7 +20,7 @@
 - Bridge player energy and genre to the Studio through a mutable audio snapshot read inside the 3D frame loop, preventing audio visualization from triggering React renders.
 - Keep the instanced Studio rig mounted across scenery changes with persistent waypoint/action state, steering, blended poses, foot IK, local timed choreography and hosted CC0 models; render it in every active site-mode category with deterministic category/version scenery and scoped existing-audio playlists — no autoplay, no runtime AI, no geometry placeholders.
 - Keep day/night appearance in data-site-theme independent of category selection in data-site-mode, so delayed appearance loading cannot erase the chosen scene.
-- Share branded route metadata between browser and static generators, preserving per-title overrides and self-referencing URLs.
-- Render the public connection route with the existing account panel alone, outside the media-heavy app shell, so direct signup access stays lightweight without duplicating authentication logic.
+- Share route metadata and generic search artwork across browser/static generators; retain self-canonicals and title-specific trailer images to avoid misleading previews.
+- Reuse the account panel outside the media-heavy shell on /connexion for lightweight direct signup.
 - Consolidate SEO canonicals on the primary domain and regenerate static pages/sitemaps in prebuild with best-effort postbuild notifications; do not create runtime SEO jobs or treat URL Inspection as an indexing request.
 - Global magnifier: MagnifierLens in AppShell shows briefly during wheel zoom over cards/carousels/text, bounded 1–3; preserve existing transforms with individual CSS scale and restore inline styles on exit. Toggle via MagnifierBubble with local preference `magnifier-enabled`; exclude forms and backdrop.

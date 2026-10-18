@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Image fournie appliquée aux aperçus de recherche génériques et pages statiques ; affiches des trailers conservées ; vidéo fournie remplace l’animation de l’icône connexion ; 9 tests réussis et panneau vérifié.
 - [x] Ajouter /connexion/ public et léger avec le panneau existant ; métadonnées, navigation indexable et sitemap actualisés, alias Lovanet et enrichissements conservés ; accès à l’inscription vérifié, 7 tests réussis.
 - [x] Référencement unifié : canonique ree-3.com, anciens noms conservés comme alias, navigation statique enrichie, doublons sociaux supprimés, notifications des 18 langues et services dans postbuild ; tests et envois Google/IndexNow vérifiés.
 - [ ] Mettre ces dernières corrections SEO en ligne : prochaine publication nécessaire ; renouvellement des résultats et liens empilés soumis à la prochaine exploration des moteurs.
