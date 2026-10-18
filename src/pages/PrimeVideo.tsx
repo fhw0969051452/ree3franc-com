@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { PageShell } from "@/components/PageShell";
+import { ServicePromotions } from "@/components/ServicePromotions";
 import { AudioLines, Clapperboard, Play, PlayCircle, Info, SkipForward, Sparkles, Volume2, VolumeX, Maximize, PictureInPicture2, Pause, Star, Globe, Loader2, Captions, Move } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { HoverPreview } from "@/components/HoverPreview";
@@ -1163,6 +1164,7 @@ const PrimeVideo = () => {
       </section>
 
       <CinemaMoviesSection />
+      <ServicePromotions />
     </PageShell>
   );
 };

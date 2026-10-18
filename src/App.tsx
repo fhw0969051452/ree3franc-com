@@ -62,6 +62,7 @@ import MagnifierLens from "./components/MagnifierLens";
 import { MagnifierBubble } from "./components/MagnifierBubble";
 import { Footer } from "./components/Footer";
 import IndustryTopics from "./pages/IndustryTopics";
+import Partners from "./pages/Partners";
 
 
 const queryClient = new QueryClient();
@@ -72,6 +73,7 @@ const APP_ROUTES: Array<{ path: string; element: JSX.Element }> = [
   { path: "/moments", element: <Index /> },
   { path: "/cinema", element: <PrimeVideo /> },
   { path: "/magasin", element: <Shop /> },
+  { path: "/partenaires", element: <Partners /> },
   { path: "/nous-ecrire", element: <Contact /> },
   { path: "/profil", element: <Profile /> },
   { path: "/legals", element: <Legals /> },

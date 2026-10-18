@@ -1,4 +1,5 @@
 # Project architecture rules
+- Share static service links between promotional sections and the Partners page; use existing brand artwork and never invent partner endorsements or local business details.
 - Use shared glass rim/depth and control tint tokens without overlays or replacement transforms, preserving media and gestures.
 - Apply banner relief through shared semantic CSS tokens and delegated pointer events with individual CSS rotation, preserving carousel transforms, media controls and floating-banner resize/drag gestures.
 - Keep rubric gestures on safe edges; device-local radial/ring layouts use keyboard/RTL navigation, non-passive wheel events and time-based damping.

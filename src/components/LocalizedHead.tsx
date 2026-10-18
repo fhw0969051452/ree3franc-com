@@ -27,8 +27,7 @@ const NAVER_SITE_VERIFICATION = (import.meta.env.VITE_NAVER_SITE_VERIFICATION ??
 
 const KEYWORDS = [
   "anime",
-  "Central 20158", "Central20158", "ree-3.com", "ree-3", "ree3franc",
-  "ree3franc.com",
+  "Central 20158", "Central20158", "ree-3.com", "ree-3",
   "manga animé",
   "sélection anime",
   "magasin manga",
@@ -73,6 +72,7 @@ function breadcrumbFor(route: string, canonical: string) {
     "/nous-ecrire": "Nous écrire",
     "/thematiques": "Central 20158",
     "/legals": "Mentions légales",
+    "/partenaires": "Partenaires et services",
   };
   return {
     "@type": "BreadcrumbList",
@@ -106,10 +106,10 @@ export function LocalizedHead() {
   const deepSeoQuery = deepSeoParam && deepSeoKey ? `?${deepSeoKey}=${encodeURIComponent(deepSeoParam)}` : "";
   const { title, description } = metaFor(locale, route);
   const socialImage = route === "/" ? HOME_SOCIAL_IMAGE : DEFAULT_SOCIAL_IMAGE;
-  const canonicalPath = location.pathname;
+  const canonicalPath = location.pathname.replace(/\/+$/, "") || "/";
   const canonical = `${PRIMARY_SITE}${canonicalPath}${deepSeoQuery}`;
   const alternateCanonicals = ALTERNATE_SITES.map((site) => `${site}${canonicalPath}${deepSeoQuery}`);
-  const serviceRoutes = ["/", "/monde", "/magasin", "/cinema", "/actus", "/podium", "/thematiques", "/nous-ecrire", "/legals"] as const;
+  const serviceRoutes = ["/", "/monde", "/magasin", "/cinema", "/actus", "/podium", "/thematiques", "/partenaires", "/nous-ecrire", "/legals"] as const;
   const serviceLinks = serviceRoutes.map((serviceRoute) => {
     const serviceMeta = metaFor(locale, serviceRoute);
     return {
@@ -126,7 +126,7 @@ export function LocalizedHead() {
         "@type": "Organization",
         "@id": `${PRIMARY_SITE}/#organization`,
         name: "Central 20158",
-        alternateName: ["Central20158", "Centralc20158", "ree-3", "ree-3.com", "ree3franc"],
+        alternateName: ["Central20158", "Centralc20158", "ree-3", "ree-3.com"],
         url: PRIMARY_SITE,
         logo: LOGO,
         image: socialImage,
