@@ -13,6 +13,7 @@ import bg17 from "@/assets/background-anime-17.webp.asset.json";
 import bg18 from "@/assets/background-anime-18.webp.asset.json";
 import bg19 from "@/assets/background-anime-19.webp.asset.json";
 import bg20 from "@/assets/background-anime-20.webp.asset.json";
+import pausedStill from "@/assets/paused-still-background.png.asset.json";
 import bg21 from "@/assets/background-anime-21.webp.asset.json";
 import bg22 from "@/assets/background-anime-22.webp.asset.json";
 import bg23 from "@/assets/background-anime-23.webp.asset.json";
@@ -61,9 +62,9 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
 // Fond figé par défaut sur une image fixe (une vidéo en pause ne s'affiche pas toujours).
 export const DEFAULT_BACKGROUND_VIDEO_ID = "bg-pix-15";
 // En pause, la bannière encadrée disparaît et cette image fixe remplit tout l'écran.
-export const PAUSED_STILL_BACKGROUND_ID = "bg-pix-20";
+export const PAUSED_STILL_BACKGROUND_ID = "bg-paused-still";
 export const getPausedStillBackground = (): BackgroundVideoOption =>
-  BACKGROUND_VIDEOS.find((item) => item.id === PAUSED_STILL_BACKGROUND_ID) ?? BACKGROUND_VIDEOS[0];
+  ({ id: PAUSED_STILL_BACKGROUND_ID, label: "Fond figé", url: pausedStill.url, mediaType: "image" });
 // Le diaporama image reprend au fond ; les clips importés sont dans la bannière flottante.
 const uniqueByUrl = (items: BackgroundVideoOption[]) =>
   items.filter((item, index) => items.findIndex((candidate) => candidate.url === item.url) === index);
