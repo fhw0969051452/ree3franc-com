@@ -6,6 +6,17 @@ import loginClip from "@/assets/background-imports/4656766896.webm.asset.json";
 vi.mock("@/pages/Login", () => ({ LoginForm: () => <div data-testid="login-form-mock" /> }));
 
 describe("Login panel media and glass controls", () => {
+  it("provides direct public access without an automatically closing panel or background video", () => {
+    vi.useFakeTimers();
+    render(<LoginSidePanel standalone />);
+    const panel = screen.getByTestId("login-side-panel");
+    expect(panel).toHaveAttribute("aria-hidden", "false");
+    expect(screen.queryByTestId("login-side-panel-video")).not.toBeInTheDocument();
+    fireEvent.mouseLeave(panel.parentElement ?? panel);
+    vi.advanceTimersByTime(3000);
+    expect(panel).toHaveAttribute("aria-hidden", "false");
+    vi.useRealTimers();
+  });
   it("shows the replacement video on the left only when open and uses a translucent white glass chevron", () => {
     render(<LoginSidePanel />);
 

@@ -30,6 +30,7 @@ const BASE_PATHS = [
   "/actus",
   "/magasin",
   "/partenaires",
+  "/connexion",
   "/thematiques",
   "/nous-ecrire",
   "/podium",
