@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { wrapTrailerIndex } from "@/lib/infiniteTrailers";
-import { Button } from "@/components/ui/button";
 
 type AnyItem = Record<string, any>;
 
@@ -202,7 +201,8 @@ export default function PosterCoverflow({
           const isActive = activeId != null && activeId === item?.id;
 
           return (
-            <Button
+            <button
+              data-no-glass
               key={item?.id ?? index}
               type="button"
               onMouseEnter={() => {
@@ -212,7 +212,6 @@ export default function PosterCoverflow({
                 holding.current = false;
               }}
               onPointerDown={() => { pendingIndex.current = index; }}
-              variant="ghost"
               className={`pointer-events-auto absolute left-1/2 top-1/2 overflow-hidden rounded-lg bg-background p-0 text-left shadow-2xl ${borderless ? "border-0" : "border"}`}
               style={{
                 width: 220,
@@ -249,7 +248,7 @@ export default function PosterCoverflow({
                   <p className="truncate text-[13px] font-bold text-white drop-shadow">{itemTitle(item)}</p>
                 </div>
               )}
-            </Button>
+            </button>
           );
         })}
       </div>

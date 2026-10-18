@@ -33,8 +33,8 @@ export function BorderBackgroundControls({ shrinkImage }: { shrinkImage: (file: 
   return <section className="mb-4 border-t border-border pt-4" data-testid="border-background-controls">
     <div className="mb-3 flex flex-wrap items-center gap-2">
       <h2 className="mr-auto text-sm text-foreground">Bordures en transparence</h2>
-      <Button variant="outline" size="sm" aria-pressed={!settings.playing} onClick={() => saveBorderSettings(locale, { playing: !settings.playing })} data-testid="border-background-playback">
-        {settings.playing ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />}{settings.playing ? 'Pause' : 'Lecture'}
+      <Button variant="outline" size="sm" aria-pressed={!settings.playing} onClick={() => saveBorderSettings(locale, { playing: !settings.playing })} data-testid="border-background-playback" aria-label={settings.playing ? 'Pause' : 'Lecture'} title={settings.playing ? 'Pause' : 'Lecture'}>
+        {settings.playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
       </Button>
       <Button variant="outline" size="sm" onClick={() => input.current?.click()}><ImagePlus className="mr-2 h-4 w-4" />Ajouter des images</Button>
       <input ref={input} type="file" accept="image/*" multiple hidden onChange={upload} data-testid="border-background-upload" />

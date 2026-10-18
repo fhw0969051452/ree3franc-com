@@ -1,10 +1,26 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 
 type Video = { id: string; title?: string };
 
 export default function TopVideoBanner({ videos }: { videos: Video[] }) {
   const [active, setActive] = useState<string | null>(null);
+  const rail = useRef<HTMLDivElement>(null);
+  const hold = useRef(false);
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      const el = rail.current;
+      if (el && !hold.current && !document.hidden) {
+        el.scrollLeft += 0.6;
+        const half = el.scrollWidth / 2;
+        if (half > 0 && el.scrollLeft >= half) el.scrollLeft -= half;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   if (!videos || videos.length === 0) return null;
 
@@ -26,12 +42,16 @@ export default function TopVideoBanner({ videos }: { videos: Video[] }) {
           border: "1px solid rgba(255,255,255,0.06)",
         }}
       >
-        <div className="flex gap-3 items-center overflow-x-auto p-3">
-          {videos.map((v) => (
-            <button
-              key={v.id}
+        <div ref={rail} onMouseEnter={() => (hold.current = true)} onMouseLeave={() => (hold.current = false)} onTouchStart={() => (hold.current = true)} onTouchEnd={() => (hold.current = false)} className="flex gap-3 items-center overflow-x-auto p-3" style={{ scrollbarWidth: "none" }}>
+          {[...videos, ...videos].map((v, i) => (
+            <div
+              role="button"
+              tabIndex={0}
+              data-no-glass
+              onKeyDown={(e) => e.key === "Enter" && setActive(v.id)}
+              key={`${v.id}-${i}`}
               onClick={() => setActive(v.id)}
-              className="flex-none rounded-md overflow-hidden shadow-sm"
+              className="flex-none cursor-pointer rounded-md overflow-hidden shadow-sm bg-black"
               style={{ width: 200 }}
               aria-label={`Ouvrir la vidéo ${v.title || v.id}`}
             >
@@ -55,7 +75,7 @@ export default function TopVideoBanner({ videos }: { videos: Video[] }) {
               <div className="px-3 py-2 text-xs text-left" style={{ color: "#fff" }}>
                 <div className="font-bold truncate">{v.title}</div>
               </div>
-            </button>
+            </div>
           ))}
         </div>
       </div>

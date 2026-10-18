@@ -206,9 +206,7 @@ export const BackgroundVideoPicker = () => {
               onClick={(event) => event.stopPropagation()}
             >
               <div className="mb-4 flex items-center justify-between gap-3">
-                <p className="font-orbitron text-sm uppercase tracking-[0.2em] text-emerald-200">
-                  Fonds et défilement
-                </p>
+                <span className="sr-only">Fonds et défilement</span><span />
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
@@ -226,9 +224,10 @@ export const BackgroundVideoPicker = () => {
                   className="nav-theme-chip inline-flex items-center gap-2 rounded-full px-4 py-2 font-orbitron text-[0.65rem] uppercase tracking-[0.14em]"
                   data-testid="background-video-playback"
                   aria-pressed={!playing}
+                  aria-label={playing ? "Pause" : "Lecture"}
+                  title={playing ? "Pause" : "Lecture"}
                 >
                   {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                  {playing ? "Pause" : "Lecture"}
                 </button>
 
                 <button
