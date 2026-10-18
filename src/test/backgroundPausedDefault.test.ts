@@ -32,3 +32,12 @@ describe("background playback starts paused", () => {
     expect(getBorderSettings("en").playing).toBe(false);
   });
 });
+
+describe("paused still background", () => {
+  it("uses a fixed image different from the framed default", async () => {
+    const { getPausedStillBackground, DEFAULT_BACKGROUND_VIDEO_ID } = await import("@/lib/backgroundVideos");
+    const still = getPausedStillBackground();
+    expect(still.mediaType).toBe("image");
+    expect(still.id).not.toBe(DEFAULT_BACKGROUND_VIDEO_ID);
+  });
+});
