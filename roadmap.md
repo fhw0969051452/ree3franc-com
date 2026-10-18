@@ -224,3 +224,5 @@
 - [ ] Identifier la cause exacte des scintillements blancs page Actus (zone top y≈202-678, pics 40k→12k px blancs).
 - [ ] Player Studio : adaptation mobile (écran compact, boutons mixeur/égaliseur accessibles au doigt, enregistrement ouvert directement).
 - [ ] Studio IA : retirer les musiques préchargées du lecteur et celles de la poubelle.
+
+- [ ] Déplacer le Hub du Magasin vers /hub-gare et ajouter une rubrique dédiée au menu.
