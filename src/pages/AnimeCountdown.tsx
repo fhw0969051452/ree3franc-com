@@ -178,10 +178,18 @@ export default function AnimeCountdown() {
 
       </header>
 
-      <section className="relative py-8" data-testid="upcoming-all-trailers">
-        <PosterCoverflow items={allTrailers} infinite autoRotate borderless
-          activeId={floatingMedia?.id} onSelect={openFloatingFromCard} />
-      </section>
+      {/* Premium Animated Banner with Videos & Decorations — placée sous le titre */}
+      <div className="relative overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_0_60px_rgba(0,0,0,0.35)] nav-bar-shell glass3d-panel">
+        <div className="relative px-4 md:px-10 py-8">
+          <TopVideoBanner
+            videos={items
+              .filter((m) => m.trailer?.id && m.trailer?.site === "youtube")
+              .slice(0, 12)
+              .map((m) => ({ id: m.trailer!.id!, title: m.title.english || m.title.romaji }))
+            }
+          />
+        </div>
+      </div>
 
       <section className="relative px-4 md:px-10 nav-bar-shell nav-theme-shell glass3d-panel p-6">
         {loading && <p className="text-center" style={{ color: "rgba(255,255,255,0.85)" }} role="status" data-testid="countdown-loading">Chargement…</p>}
@@ -206,7 +214,7 @@ export default function AnimeCountdown() {
         )}
         <UpcomingTextColors>
         <TrailerPresentation items={items} scope="upcoming" onSelect={openFloatingFromCard}>
-          {items.length > 0 && <UpcomingAutoReader items={items} />}
+          {items.length > 0 && <UpcomingAutoReader items={items.slice(0, 20)} />}
         </TrailerPresentation>
         {items.length > 0 && (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="upcoming-article-grid">
@@ -310,10 +318,12 @@ function UpcomingAutoReader({ items }: { items: any[] }) {
   const title = current.title?.english || current.title?.romaji || "";
   return (
     <div className="mb-8" data-testid="upcoming-auto-reader">
-      <PosterCoverflow
+      <Carousel3DSection
         items={items}
         activeId={current.id}
-        infinite autoRotate={!hold} borderless
+        spacing={0.75}
+        paused={hold}
+        hint="Les fiches défilent toutes seules — survolez pour lire"
         onSelect={(item) => setIndex(Math.max(0, items.findIndex((x) => x.id === item.id)))}
       />
       <article
