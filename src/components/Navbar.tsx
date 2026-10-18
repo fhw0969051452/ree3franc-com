@@ -139,6 +139,7 @@ export const Navbar = () => {
   const { locale, setLocale, t } = useLocale();
   const rotatingDestinations = [
     ...DESTINATIONS.map(d => ({ ...d, label: t(d.key) })),
+    { to: "/hub-gare", key: "hub", icon: Compass, label: "Hub 3D" },
     { to: "/thematiques", key: "industry", icon: BookOpen, label: pageCopy(locale).industryLabel },
   ];
   const getRotatingDestination = (slotIndex: number, rotationIndex: number) =>

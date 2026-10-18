@@ -23,6 +23,7 @@ export type RouteKey =
   | "/moments"
   | "/monde"
   | "/magasin"
+  | "/hub-gare"
   | "/selection"
   | "/prochainement"
   | "/cinema"
@@ -42,6 +43,7 @@ export const ROUTES: RouteKey[] = [
   "/moments",
   "/monde",
   "/magasin",
+  "/hub-gare",
   "/selection",
   "/prochainement",
   "/cinema",
@@ -60,7 +62,7 @@ export const ROUTES: RouteKey[] = [
 type Meta = { title: string; description: string };
 
 // Route-level snippets used by search engines for each service page.
-const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion">, string>> = {
+const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare">, string>> = {
   fr: {
     "/": "Central 20158",
     "/moments": "Retrouvez les Moments Anime de Central 20158 : sélections, scènes marquantes, nouveautés et découvertes autour de vos univers préférés.",
@@ -193,7 +195,7 @@ const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiq
 
 // Titles use " : " as separator (never em-dash). Homepage title matches the
 // exact wording requested by the brand.
-const TITLES: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion">, string>> = {
+const TITLES: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare">, string>> = {
   fr: {
 "/": "Central 20158 | Central 20158",
     "/moments": "Moments Anime : sélections et nouveautés | Central 20158",
@@ -327,6 +329,15 @@ const TITLES: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/par
 function buildLocale(locale: Locale): Record<RouteKey, Meta> {
   const out = {} as Record<RouteKey, Meta>;
   for (const r of ROUTES) {
+    if (r === "/hub-gare") {
+      out[r] = {
+        title: "Hub 3D | Central 20158",
+        description: locale === "fr"
+          ? "Explorez le Hub 3D Central 20158 : gare, ville et quai littoral réunis dans un monde interactif à navigation libre."
+          : `Hub 3D Central 20158 — ${pageCopy(locale).homeIntro}`,
+      };
+      continue;
+    }
     if (r === "/connexion") {
       out[r] = locale === "fr"
         ? { title: "Connexion et inscription | Central 20158", description: "Connectez-vous ou créez votre compte Central 20158, anciennement Lovanet, pour retrouver votre profil, vos favoris et vos services." }
@@ -345,10 +356,10 @@ function buildLocale(locale: Locale): Record<RouteKey, Meta> {
       continue;
     }
     if ((BASE_LOCALES as readonly string[]).includes(locale)) {
-      const baseRoute = r as Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion">;
+      const baseRoute = r as Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare">;
       out[r] = { title: TITLES[locale as BaseLocale][baseRoute], description: ROUTE_DESCRIPTIONS[locale as BaseLocale][baseRoute] };
     } else {
-      const [title, description] = EXTRA_SEO[locale as ExtraLocale][r as Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion">];
+      const [title, description] = EXTRA_SEO[locale as ExtraLocale][r as Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare">];
       out[r] = { title, description };
     }
   }
