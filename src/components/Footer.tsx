@@ -532,6 +532,51 @@ export const Footer = () => {
         </div>,
         document.body,
       )}
+      {typeof document !== "undefined" && createPortal(
+        multiPlayers.map((player, i) => {
+          const total = multiPlayers.length;
+          const vw = window.innerWidth;
+          const w = Math.max(200, Math.min(340, Math.floor((vw - (total + 1) * 12) / total)));
+          const h = Math.round((w * 9) / 16);
+          const gap = 12;
+          const totalW = total * w + (total - 1) * gap;
+          const bottom = vw < 768 ? 112 : 24;
+          const left = Math.max(8, Math.min(vw - w - 8, Math.round((vw - totalW) / 2) + i * (w + gap)));
+          return (
+            <div
+              key={player.media.id}
+              className="glass3d-panel fixed z-[98] overflow-hidden rounded-2xl border border-white/30 bg-white/10 shadow-2xl"
+              style={{ width: w, height: h, left, bottom, top: "auto" }}
+              data-testid={`banner-multi-player-${i}`}
+            >
+              <video
+                src={player.url}
+                autoPlay
+                muted
+                playsInline
+                preload="auto"
+                onEnded={handleMultiEnded}
+                onError={handleMultiEnded}
+                controlsList="nodownload noremoteplayback"
+                disablePictureInPicture
+                className="absolute inset-0 h-full w-full object-cover"
+                data-testid={`banner-multi-video-${i}`}
+              />
+              <button
+                type="button"
+                onClick={closeMultiPlayers}
+                className="absolute right-1.5 top-1.5 z-[2] flex h-7 w-7 items-center justify-center rounded-full border border-white/60 bg-white/25 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-white/40"
+                aria-label={t("closeBanner")}
+                title={t("closeBanner")}
+                data-testid={`banner-multi-dismiss-${i}`}
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          );
+        }),
+        document.body,
+      )}
     </footer>
   );
 };
