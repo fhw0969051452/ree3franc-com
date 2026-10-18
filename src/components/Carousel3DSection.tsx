@@ -12,6 +12,7 @@ type Props = {
   hint?: string;
   spacing?: number;
   paused?: boolean;
+  showLabels?: boolean;
 };
 
 /** Reusable 3D carousel block (canvas + controls + frame). */
