@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Mail, MessageSquare, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import contactHero from "@/assets/contact-hero.webp.asset.json";
-import contactVideo from "@/assets/videos/contact-street-loop.webm.asset.json";
+import contactVideo from "@/assets/videos/contact-effects-v2.webm.asset.json";
 import { DecorativeVideo } from "@/components/DecorativeVideo";
 
 

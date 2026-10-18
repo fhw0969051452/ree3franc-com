@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useLocale } from "@/contexts/LocaleContext";
 import { SERVICE_LINKS, SERVICE_LOGO, PARTNER_LABELS } from "@/lib/serviceLinks";
 import { DecorativeVideo } from "@/components/DecorativeVideo";
-import serviceVideo from "@/assets/videos/services-cyberpunk-loop.webm.asset.json";
+import serviceVideo from "@/assets/videos/services-effects-v2.webm.asset.json";
 
 export function ServicePromotions({ partners = false }: { partners?: boolean }) {
   const { locale, t } = useLocale();
