@@ -3830,20 +3830,21 @@ body,
   .catalog-color-orb,
   .catalog-color-orb-shine { animation: none; }
 }
-/* ---- Version mobile / tactile : panneau et bulles plus gros ---- */
+/* ---- Version mobile / tactile : barre horizontale, boutons plus gros ---- */
 @media (max-width: 768px), (pointer: coarse) {
   .floating-dock {
-    left: 0;
-    top: 50dvh !important;
     gap: 0.25rem;
   }
 
   .floating-dock-panel {
-    gap: 0.34rem;
-    padding: 0.4rem 0.32rem;
-    border-radius: 0 1.25rem 1.25rem 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.35rem 0.4rem;
+    border-radius: 1.5rem;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
-    max-height: 70dvh;
+    max-width: calc(100vw - 12px);
+    max-height: 60dvh;
     overflow: visible;
   }
 
@@ -3867,9 +3868,9 @@ body,
   }
 
   .floating-dock-handle {
-    width: 26px;
-    height: 52px;
-    border-radius: 1rem 0 0 1rem;
+    width: 46px;
+    height: 26px;
+    border-radius: 999px;
   }
 
   .floating-dock-handle svg {
@@ -3878,9 +3879,8 @@ body,
   }
 
   .floating-dock-slot .dock-popup {
-    left: 150px !important;
-    width: min(290px, calc(100vw - 166px)) !important;
-    max-width: calc(100vw - 166px) !important;
+    width: min(300px, calc(100vw - 16px)) !important;
+    max-width: min(300px, calc(100vw - 16px)) !important;
     margin: 0 !important;
   }
 
@@ -3927,9 +3927,7 @@ body,
   }
 
   .floating-dock {
-    left: 0.15rem;
-    top: 50dvh !important;
-    z-index: 9997;
+    gap: 0.25rem;
   }
 
   .floating-dock-panel {
