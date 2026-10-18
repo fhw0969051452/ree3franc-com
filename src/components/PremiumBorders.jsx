@@ -75,6 +75,8 @@ export const PremiumBorders = () => {
   const isBanner = backgroundVideoId === DEFAULT_BACKGROUND_VIDEO_ID;
   const { hidden: bannerHiddenState, width: savedWidth, offset: bannerOffset } = useForegroundBanner();
   const bannerHidden = isBanner && bannerHiddenState;
+  // En pause : l'image encadrée d'avant-plan est masquée, une image fixe remplit le fond noir.
+  const stillBackdrop = isBanner && !playing;
   const isHome = /^\/(?:[a-z]{2})?\/?$/.test(pathname || '/');
   const fr = locale === 'fr';
   const frameRef = useRef(null);
@@ -333,7 +335,15 @@ export const PremiumBorders = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background" data-hidden={centerHidden ? "true" : "false"} style={{ visibility: centerHidden ? "hidden" : "visible" }}>
-      {bannerHidden ? null : isBackgroundImage ? (
+      {stillBackdrop ? (
+        <img
+          src={getPausedStillBackground().url}
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          alt=""
+          aria-hidden="true"
+          data-testid="paused-still-background"
+        />
+      ) : bannerHidden ? null : isBackgroundImage ? (
         <div ref={frameRef} className="central-slideshow-image soft-interior-frame"
           style={frameStyle}>
         <img
@@ -388,7 +398,7 @@ export const PremiumBorders = () => {
           aria-hidden="true"
         />
       )}
-      {isBanner && !bannerHidden && !centerHidden && rect && typeof document !== 'undefined' && createPortal(
+      {isBanner && !stillBackdrop && !bannerHidden && !centerHidden && rect && typeof document !== 'undefined' && createPortal(
         <div
           className="pointer-events-none fixed z-[100]"
           style={{ left: rect.left, top: rect.top, width: rect.width, height: rect.height }}
@@ -427,7 +437,7 @@ export const PremiumBorders = () => {
         </div>,
         document.body,
       )}
-      {bannerHidden && typeof document !== 'undefined' && createPortal(
+      {bannerHidden && !stillBackdrop && typeof document !== 'undefined' && createPortal(
         <button
           type="button"
           onClick={showForegroundBanner}
