@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Allow: /connexion
+Allow: /*/connexion
 
 # Block duplicate query-param variants (non-canonical)
 Disallow: /*?service=
