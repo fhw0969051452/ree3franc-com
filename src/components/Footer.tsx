@@ -385,6 +385,8 @@ export const Footer = () => {
   const [multiActive, setMultiActive] = useState(false);
   const [multiDue, setMultiDue] = useState<number>(() => Date.now() + MULTI_FIRST_DELAY_MS);
   const multiEndedCount = useRef(0);
+  const multiPlayersRef = useRef<Array<{ media: BannerMedia; url: string }>>([]);
+  multiPlayersRef.current = multiPlayers;
 
   const closeMultiPlayers = useCallback(() => {
     setMultiPlayers([]);
