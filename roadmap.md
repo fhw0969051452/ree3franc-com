@@ -224,3 +224,5 @@
 - [ ] Identifier la cause exacte des scintillements blancs page Actus (zone top y≈202-678, pics 40k→12k px blancs).
 - [ ] Player Studio : adaptation mobile (écran compact, boutons mixeur/égaliseur accessibles au doigt, enregistrement ouvert directement).
 - [ ] Studio IA : retirer les musiques préchargées du lecteur et celles de la poubelle.
+
+- [x] Déplacer le Hub du Magasin vers /hub-gare et ajouter la rubrique Hub 3D au menu ; métadonnées et sitemap 18 langues ajoutés, 7 tests réussis. Scène noire dans le navigateur de test (ressources 3D existantes non chargées).

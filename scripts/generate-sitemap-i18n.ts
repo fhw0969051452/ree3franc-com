@@ -16,6 +16,7 @@ const ROUTES: Array<{ path: string; changefreq: string; priority: string }> = [
   { path: "/cinema", changefreq: "daily", priority: "0.9" },
   { path: "/monde", changefreq: "weekly", priority: "0.9" },
   { path: "/magasin", changefreq: "weekly", priority: "0.9" },
+  { path: "/hub-gare", changefreq: "weekly", priority: "0.7" },
   { path: "/partenaires", changefreq: "monthly", priority: "0.5" },
   { path: "/connexion", changefreq: "monthly", priority: "0.6" },
   { path: "/selection", changefreq: "weekly", priority: "0.8" },
