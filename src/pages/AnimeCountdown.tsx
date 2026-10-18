@@ -17,6 +17,7 @@ import UpcomingTextColors from "@/components/UpcomingTextColors";
 import TrailerPresentation from "@/components/TrailerPresentation";
 import { Carousel3DSection } from "@/components/Carousel3DSection";
 import { useUpcomingFeed, type UpcomingMedia } from "@/lib/upcomingFeed";
+import { loadStaticTrailers } from "@/lib/infiniteTrailers";
 
 type Media = UpcomingMedia;
 
@@ -43,6 +44,13 @@ function formatCountdown(seconds: number) {
  */
 export default function AnimeCountdown() {
   const { items, status: feedStatus, attempt: feedAttempt, loading, retryNow } = useUpcomingFeed();
+  const [catalogTrailers, setCatalogTrailers] = useState<Media[]>([]);
+  useEffect(() => {
+    const controller = new AbortController();
+    void loadStaticTrailers(controller.signal).then(setCatalogTrailers).catch(() => { /* Keep the current feed available. */ });
+    return () => controller.abort();
+  }, []);
+  const allTrailers = catalogTrailers.length ? catalogTrailers : items.filter(item => item.trailer?.id);
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   
   const [expanded, setExpanded] = useState<Record<number, boolean>>({});
@@ -155,18 +163,6 @@ export default function AnimeCountdown() {
       <span className="nav-cloud nav-cloud-2" aria-hidden="true" />
       <span className="nav-cloud nav-cloud-3" aria-hidden="true" />
 
-      {/* Premium Animated Banner with Videos & Decorations */}
-      <div className="relative overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_0_60px_rgba(0,0,0,0.35)] nav-bar-shell glass3d-panel">
-        <div className="relative px-4 md:px-10 py-8">
-          <TopVideoBanner
-            videos={items
-              .filter((m) => m.trailer?.id && m.trailer?.site === "youtube")
-              .slice(0, 12)
-              .map((m) => ({ id: m.trailer!.id!, title: m.title.english || m.title.romaji }))
-            }
-          />
-        </div>
-      </div>
 
 
 
@@ -181,6 +177,11 @@ export default function AnimeCountdown() {
         </div>
 
       </header>
+
+      <section className="relative py-8" data-testid="upcoming-all-trailers">
+        <PosterCoverflow items={allTrailers} infinite autoRotate borderless
+          activeId={floatingMedia?.id} onSelect={openFloatingFromCard} />
+      </section>
 
       <section className="relative px-4 md:px-10 nav-bar-shell nav-theme-shell glass3d-panel p-6">
         {loading && <p className="text-center" style={{ color: "rgba(255,255,255,0.85)" }} role="status" data-testid="countdown-loading">Chargement…</p>}
@@ -205,7 +206,7 @@ export default function AnimeCountdown() {
         )}
         <UpcomingTextColors>
         <TrailerPresentation items={items} scope="upcoming" onSelect={openFloatingFromCard}>
-          {items.length > 0 && <UpcomingAutoReader items={items.slice(0, 20)} />}
+          {items.length > 0 && <UpcomingAutoReader items={items} />}
         </TrailerPresentation>
         {items.length > 0 && (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="upcoming-article-grid">
@@ -309,12 +310,10 @@ function UpcomingAutoReader({ items }: { items: any[] }) {
   const title = current.title?.english || current.title?.romaji || "";
   return (
     <div className="mb-8" data-testid="upcoming-auto-reader">
-      <Carousel3DSection
+      <PosterCoverflow
         items={items}
         activeId={current.id}
-        spacing={0.75}
-        paused={hold}
-        hint="Les fiches défilent toutes seules — survolez pour lire"
+        infinite autoRotate={!hold} borderless
         onSelect={(item) => setIndex(Math.max(0, items.findIndex((x) => x.id === item.id)))}
       />
       <article

@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { wrapTrailerIndex } from "@/lib/infiniteTrailers";
+import { Button } from "@/components/ui/button";
 
 type AnyItem = Record<string, any>;
 
@@ -26,11 +28,17 @@ export default function PosterCoverflow({
   onSelect,
   activeId,
   className = "",
+  infinite = false,
+  autoRotate = false,
+  borderless = false,
 }: {
   items: AnyItem[];
   onSelect?: (item: AnyItem) => void;
   activeId?: any;
   className?: string;
+  infinite?: boolean;
+  autoRotate?: boolean;
+  borderless?: boolean;
 }) {
   // Démarre décalé : plusieurs affiches visibles, aucune carte « en attente »
   // au centre avant le premier geste de défilement.
@@ -49,21 +57,27 @@ export default function PosterCoverflow({
 
   const setOffsetClamped = useCallback(
     (v: number) => {
-      const clamped = Math.min(Math.max(v, 0), maxIndex);
+      const clamped = infinite && count > 0 ? wrapTrailerIndex(v, count) : Math.min(Math.max(v, 0), maxIndex);
       offsetRef.current = clamped;
       setOffset(clamped);
       return clamped;
     },
-    [maxIndex],
+    [maxIndex, infinite, count],
   );
 
   // Inertie + magnétisme doux vers la carte centrale
   useEffect(() => {
-    const tick = () => {
+    let previous = performance.now();
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const tick = (time: number) => {
+      const elapsed = Math.min(64, time - previous) / 16.667;
+      previous = time;
       if (!dragging.current) {
         if (Math.abs(velocity.current) > 0.0008) {
           setOffsetClamped(offsetRef.current + velocity.current);
           velocity.current *= 0.92;
+        } else if (autoRotate && !holding.current && !document.hidden && !reduced.matches) {
+          setOffsetClamped(offsetRef.current + 0.0025 * elapsed);
         } else if (!holding.current && engaged.current) {
           velocity.current = 0;
           const target = Math.round(offsetRef.current);
@@ -77,7 +91,7 @@ export default function PosterCoverflow({
     return () => {
       if (raf.current) cancelAnimationFrame(raf.current);
     };
-  }, [setOffsetClamped]);
+  }, [setOffsetClamped, autoRotate]);
 
   const pendingIndex = useRef<number | null>(null);
   const pointerStartX = useRef(0);
@@ -112,10 +126,11 @@ export default function PosterCoverflow({
     // Tap sur une carte : la centrer et ouvrir son trailer.
     const idx = pendingIndex.current;
     pendingIndex.current = null;
-    if (idx != null && movedDistance.current < 8 && items[idx]) {
+    const itemIndex = idx == null ? null : infinite ? wrapTrailerIndex(idx, count) : idx;
+    if (itemIndex != null && movedDistance.current < 8 && items[itemIndex]) {
       velocity.current = 0;
-      setOffsetClamped(idx);
-      onSelect?.(items[idx]);
+      setOffsetClamped(itemIndex);
+      onSelect?.(items[itemIndex]);
     }
   };
 
@@ -136,21 +151,24 @@ export default function PosterCoverflow({
 
   const centerIndex = Math.round(offset);
   const visible = useMemo(() => {
-    const from = Math.max(0, centerIndex - WINDOW);
-    const to = Math.min(maxIndex, centerIndex + WINDOW);
+    const from = infinite ? centerIndex - Math.min(WINDOW, Math.floor((count - 1) / 2)) : Math.max(0, centerIndex - WINDOW);
+    const to = infinite ? from + Math.min(count, WINDOW * 2 + 1) - 1 : Math.min(maxIndex, centerIndex + WINDOW);
     const out: { item: AnyItem; index: number }[] = [];
-    for (let i = from; i <= to; i += 1) out.push({ item: items[i], index: i });
+    for (let i = from; i <= to; i += 1) out.push({ item: items[infinite ? wrapTrailerIndex(i, count) : i], index: i });
     return out;
-  }, [centerIndex, items, maxIndex]);
+  }, [centerIndex, items, maxIndex, infinite, count]);
 
   if (!count) return null;
 
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] bg-black/45 ${className}`}
+      className={`relative w-full overflow-hidden ${borderless ? "bg-transparent" : "rounded-[2rem] border border-[var(--theme-border-soft)] bg-background/60"} ${className}`}
       style={{ height: 460, perspective: 1400, touchAction: "pan-y" }}
       data-testid="poster-coverflow"
+      data-count={count}
+      data-infinite={infinite}
+      data-position={offset}
       tabIndex={0}
       role="listbox"
       aria-label="Défilement 3D du catalogue"
@@ -158,14 +176,14 @@ export default function PosterCoverflow({
         engaged.current = true;
         if (e.key === "ArrowRight") setOffsetClamped(Math.round(offsetRef.current) + 1);
         if (e.key === "ArrowLeft") setOffsetClamped(Math.round(offsetRef.current) - 1);
-        if (e.key === "Enter") onSelect?.(items[centerIndex]);
+        if (e.key === "Enter") onSelect?.(items[infinite ? wrapTrailerIndex(centerIndex, count) : centerIndex]);
       }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.12),transparent_65%)]" />
+      {!borderless && <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.12),transparent_65%)]" />}
       <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-black/80 to-transparent z-20" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-black/80 to-transparent z-20" />
 
@@ -184,7 +202,7 @@ export default function PosterCoverflow({
           const isActive = activeId != null && activeId === item?.id;
 
           return (
-            <button
+            <Button
               key={item?.id ?? index}
               type="button"
               onMouseEnter={() => {
@@ -194,7 +212,8 @@ export default function PosterCoverflow({
                 holding.current = false;
               }}
               onPointerDown={() => { pendingIndex.current = index; }}
-              className="pointer-events-auto absolute left-1/2 top-1/2 overflow-hidden rounded-2xl border bg-[#0b1020] text-left shadow-2xl"
+              variant="ghost"
+              className={`pointer-events-auto absolute left-1/2 top-1/2 overflow-hidden rounded-lg bg-background p-0 text-left shadow-2xl ${borderless ? "border-0" : "border"}`}
               style={{
                 width: 220,
                 height: 330,
@@ -204,7 +223,7 @@ export default function PosterCoverflow({
                 transformStyle: "preserve-3d",
                 zIndex: 100 - Math.round(abs * 10),
                 opacity,
-                borderColor: isActive ? "rgba(252,211,77,0.8)" : centered ? "rgba(125,211,252,0.6)" : "rgba(255,255,255,0.12)",
+                borderColor: isActive ? "hsl(var(--primary))" : "hsl(var(--border))",
                 transition: dragging.current ? "none" : "border-color 200ms ease",
                 willChange: "transform, opacity",
               }}
@@ -230,14 +249,14 @@ export default function PosterCoverflow({
                   <p className="truncate text-[13px] font-bold text-white drop-shadow">{itemTitle(item)}</p>
                 </div>
               )}
-            </button>
+            </Button>
           );
         })}
       </div>
 
-      <div className="pointer-events-none absolute bottom-3 left-1/2 z-30 -translate-x-1/2 rounded-full border border-white/10 bg-black/60 px-3 py-1 text-[11px] text-white/70 backdrop-blur-sm">
+      {!borderless && <div className="pointer-events-none absolute bottom-3 left-1/2 z-30 -translate-x-1/2 rounded-full border border-white/10 bg-black/60 px-3 py-1 text-[11px] text-white/70 backdrop-blur-sm">
         Glissez ou molette pour parcourir
-      </div>
+      </div>}
     </div>
   );
 }
