@@ -3521,40 +3521,52 @@ body,
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
-/* ---- Panneau flottant rétractable (bord gauche) ---- */
-/* ---- Panneau flottant rétractable (bord gauche) ---- */
+/* ---- Barre d'outils flottante horizontale, ancrée à la barre de menu ---- */
 .floating-dock {
   position: fixed;
-  left: 0.5rem;
   z-index: 9998;
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 0.3rem;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), top 0.12s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: top, transform;
+  transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.28s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.floating-dock[data-collapsed="true"] {
+  z-index: 10005;
 }
 
 .floating-dock-panel {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   gap: 0.28rem;
-  padding: 0.3rem 0.22rem;
-  border-radius: 0 1rem 1rem 0;
+  padding: 0.3rem 0.4rem;
+  border-radius: 1.25rem;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  border-left: none;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
   backdrop-filter: blur(16px) saturate(1.15);
   -webkit-backdrop-filter: blur(16px) saturate(1.15);
   box-shadow: 0 12px 40px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  max-width: calc(100vw - 16px);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease,
+    width 0.25s cubic-bezier(0.22, 1, 0.36, 1), padding 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .floating-dock[data-collapsed="true"] .floating-dock-panel {
-  transform: translateX(-101%);
   opacity: 0;
   pointer-events: none;
+  width: 0 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border-width: 0 !important;
+  gap: 0;
+  overflow: hidden;
 }
+.floating-dock[data-dock-nav="bottom"][data-collapsed="true"] .floating-dock-panel { transform: translateY(130%); }
+.floating-dock[data-dock-nav="top"][data-collapsed="true"] .floating-dock-panel { transform: translateY(-130%); }
+.floating-dock[data-dock-nav="left"][data-collapsed="true"] .floating-dock-panel { transform: translateX(-130%); }
+.floating-dock[data-dock-nav="right"][data-collapsed="true"] .floating-dock-panel { transform: translateX(130%); }
 
 .floating-dock-slot {
   position: relative;
@@ -3598,7 +3610,7 @@ body,
 
 .floating-dock-slot:hover,
 .floating-dock-slot:active {
-  transform: translateX(2px) scale(1.12);
+  transform: translateY(-2px) scale(1.12);
 }
 
 /* Neutralise le positionnement fixe des bulles déplacées dans le dock */
@@ -3620,24 +3632,30 @@ body,
   transform-origin: center !important;
 }
 
-/* Les menus des bulles s'ouvrent à DROITE du panneau + du curseur d'ouverture,
-   bien espacés pour rester entièrement visibles et ne rien chevaucher */
+/* Les menus des bulles s'ouvrent AU-DESSUS de la barre, centrés sur leur bulle */
 .floating-dock-slot .dock-popup {
-  position: fixed !important;
+  position: absolute !important;
   inset: auto !important;
-  top: 50% !important;
-  left: 170px !important;
+  bottom: calc(100% + 12px) !important;
+  left: 50% !important;
   right: auto !important;
-  bottom: auto !important;
-  transform: translateY(-50%) !important;
+  transform: translateX(-50%) !important;
   margin: 0 !important;
   width: 300px !important;
-  max-width: calc(100vw - 200px) !important;
-  max-height: 80vh !important;
+  max-width: min(320px, calc(100vw - 16px)) !important;
+  max-height: 70vh !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
-  z-index: 10000 !important;
+  z-index: 10010 !important;
   box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9) !important;
+}
+/* Première et dernière bulle : menus alignés pour rester dans l'écran */
+.floating-dock-panel [data-dock-slot]:nth-child(2) .dock-popup { left: 0 !important; transform: none !important; }
+.floating-dock-panel [data-dock-slot]:nth-last-child(2) .dock-popup { left: auto !important; right: 0 !important; transform: none !important; }
+/* Menu en haut : les menus s'ouvrent vers le bas */
+.floating-dock[data-dock-nav="top"] .floating-dock-slot .dock-popup {
+  bottom: auto !important;
+  top: calc(100% + 12px) !important;
 }
 
 
@@ -3649,11 +3667,11 @@ body,
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 40px;
-  border-radius: 0.75rem 0 0 0.75rem;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  border-right: none;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.05));
   backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
@@ -3665,12 +3683,12 @@ body,
 
 .floating-dock-handle:hover {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
-  transform: translateX(-2px) scaleY(1.06);
-  box-shadow: -6px 0 22px -10px rgba(255, 255, 255, 0.55);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px -10px rgba(255, 255, 255, 0.55);
 }
 
 .floating-dock-handle:active {
-  transform: translateX(-1px) scale(0.94);
+  transform: translateY(1px) scale(0.94);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.10));
 }
 
