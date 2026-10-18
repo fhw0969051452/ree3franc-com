@@ -7,11 +7,12 @@ import { premiumText } from '@/lib/premiumUiI18n';
 import { decayVelocity, normalizedWheel } from '@/lib/carouselMotion';
 
 type Item = { to: string; label: string; icon: LucideIcon };
-const LAYOUT_KEY = 'central20158.rubrics-layout.v1';
+import { MENU_LAYOUT_KEY, readMenuLayout } from '@/lib/menuDefaults';
+const LAYOUT_KEY = MENU_LAYOUT_KEY;
 export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; onPick: () => void; isActive: (to: string) => boolean }) {
   const { locale } = useLocale();
   const rtl = locale === 'ar';
-  const [layout, setLayout] = useState<'ring' | 'radial'>(() => { try { return localStorage.getItem(LAYOUT_KEY) === 'radial' ? 'radial' : 'ring'; } catch { return 'ring'; } });
+  const [layout, setLayout] = useState<'ring' | 'radial'>(() => { try { return readMenuLayout(localStorage.getItem(LAYOUT_KEY)); } catch { return 'radial'; } });
   const [angle, setAngle] = useState(0);
   const angleRef = useRef(0);
   const [tilt, setTilt] = useState(0);

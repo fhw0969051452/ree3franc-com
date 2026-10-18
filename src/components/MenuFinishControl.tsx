@@ -4,8 +4,9 @@ import { Button } from "@/components/ui/button";
 import { useLocale } from "@/contexts/LocaleContext";
 import { menuText } from "@/lib/menuI18n";
 
-type Finish = "pearl" | "dark";
-const KEY = "central20158.menu-finishes.v2";
+import { MENU_FINISH_KEY, readMenuFinishes, type MenuFinish } from "@/lib/menuDefaults";
+type Finish = MenuFinish;
+const KEY = MENU_FINISH_KEY;
 
 export function MenuFinishControl() {
   const { locale } = useLocale();
@@ -13,9 +14,8 @@ export function MenuFinishControl() {
   const [open, setOpen] = useState(false);
   const [finishes, setFinishes] = useState<{ buttons: Finish; carousel: Finish }>(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem(KEY) || "null");
-      return { buttons: saved?.buttons === "pearl" ? "pearl" : "dark", carousel: saved?.carousel === "pearl" ? "pearl" : "dark" };
-    } catch { return { buttons: "dark", carousel: "dark" }; }
+      return readMenuFinishes(localStorage.getItem(KEY));
+    } catch { return readMenuFinishes(null); }
   });
 
   useEffect(() => {
