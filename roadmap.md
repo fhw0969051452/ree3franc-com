@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Retirer la mention PixVerse du grand fond ; appliquer le panneau de menu montré en capture par défaut et harmoniser boutons/textes Actus, Cinéma, Sélection et Magasin.
 - [ ] Remplacer Nous écrire par Contact ; agrandir les illustrations de services et créer quatre scènes animées distinctes pour Magasin, Sélection, Actus et Contact.
 - [x] Section supérieure Nouveautés sous le titre ; 29 154 trailers importés dédupliqués, carrousel circulaire sans cadre, 15 cartes montées au maximum ; clavier, ouverture lecteur et tests vérifiés.
 - [x] Quatre animations de 10 s intégrées : rubriques, logo, Nous écrire et grand fond ; fichiers allégés, lecture vérifiée avec relais CDN local, images inspectées ; grand fond en pause par défaut, avant-plan masqué et bannière flottante inchangée.
