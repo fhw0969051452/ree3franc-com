@@ -98,8 +98,8 @@ export const FloatingDock = ({ children }: { children: ReactNode }) => {
     const r = hidden ? null : nav.getBoundingClientRect();
     const style: CSSProperties = {};
     if (navPos === "top") {
-      style.left = "50%";
-      style.transform = "translateX(-50%)";
+      style.left = 6;
+      style.right = 6;
       style.top = collapsed ? 2 : r ? r.bottom + 10 : 10;
     } else if (navPos === "left") {
       style.top = "50%";
@@ -110,8 +110,8 @@ export const FloatingDock = ({ children }: { children: ReactNode }) => {
       style.transform = "translateY(-50%)";
       style.right = collapsed ? 2 : r ? Math.max(2, window.innerWidth - r.left + 10) : 10;
     } else {
-      style.left = "50%";
-      style.transform = "translateX(-50%)";
+      style.left = 6;
+      style.right = 6;
       style.bottom = collapsed ? 2 : r ? Math.max(2, window.innerHeight - r.top + 10) : 10;
     }
     setAnchor((prev) => (sameStyle(prev, style) ? prev : style));
@@ -228,7 +228,7 @@ export const FloatingDock = ({ children }: { children: ReactNode }) => {
       className="floating-dock"
       data-collapsed={collapsed}
       data-dock-nav={navPos}
-      style={pos ? { top: `${pos.y}px`, left: `${pos.x}px`, transform: "none" } : anchor}
+      style={pos ? { top: `${pos.y}px`, left: `${pos.x}px`, transform: "none", right: "auto" } : anchor}
       data-testid="floating-dock"
     >
       <button

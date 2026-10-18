@@ -3528,9 +3528,15 @@ body,
   display: flex;
   flex-direction: row;
   align-items: center;
+  justify-content: center;
   gap: 0.3rem;
+  pointer-events: none;
   transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     right 0.28s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.floating-dock-handle,
+.floating-dock-panel {
+  pointer-events: auto;
 }
 .floating-dock[data-collapsed="true"] {
   z-index: 10005;
