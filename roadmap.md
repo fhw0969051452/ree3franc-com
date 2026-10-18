@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Animer l’image du logo du menu en vidéo générée en boucle et vérifier sa lecture ; renforcer les protections contre les copies faciles sans promettre de blocage des captures système.
 - [x] Loupe de zoom : anneau blanc au lieu de la couleur d'accent, avec le halo et l'étiquette de grossissement conservés ; verified en navigateur (rgb(255, 255, 255), ×1.82) et build OK.
 - [x] Retirer la vidéo du panneau de connexion (4656766896.webm) de la bannière flottante, y compris des appareils qui l'avaient en mémoire ; 8 tests réussis, 65 médias restants vérifiés et panneau de connexion inchangé.
 - [x] Bannière : fin réelle des vidéos (15,042 s vérifiées), fondu doux de 800 ms avec dernière image conservée et résolution URL/identité synchronisée ; 5 tests réussis et passage au clip suivant vérifié, fonds inchangés.
