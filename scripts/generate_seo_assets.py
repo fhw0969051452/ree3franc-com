@@ -242,7 +242,7 @@ def build_catalog_routes(catalog: list[dict], domain: str, today: str) -> list[d
             'title': title,
             'description': summary[:240],
             'image': anime.get('cover') or anime.get('banner') or f'{domain}/lovanet-og.svg',
-            'lastmod': today,
+            'lastmod': None,
         })
     return routes
 
@@ -271,14 +271,14 @@ def write_sitemaps(products: list[dict], videos: list[dict], catalog: list[dict]
 
         pages = sitemap_urlset()
         for page in PAGES:
-            add_url(pages, f"{domain}{page['path']}", today, page['changefreq'], page['priority'])
+            add_url(pages, f"{domain}{page['path']}", None, page['changefreq'], page['priority'])
         for item in news[:1000]:
             add_url(pages, domainize(item['url'], domain), item['dateModified'][:10], 'daily', '0.75')
         write_urlset_file(pages_name, pages)
 
         images = sitemap_urlset(image_ns)
         for product in products:
-            u = add_url(images, domainize(product['url'], domain), today)
+            u = add_url(images, domainize(product['url'], domain))
             im = ET.SubElement(u, 'image:image')
             ET.SubElement(im, 'image:loc').text = domainize(product['image'], domain) if str(product['image']).startswith('/') else product['image']
             ET.SubElement(im, 'image:title').text = str(product['name'] or 'Lovanet anime')[:120]
@@ -288,7 +288,7 @@ def write_sitemaps(products: list[dict], videos: list[dict], catalog: list[dict]
             image = anime.get('cover') or anime.get('banner')
             if not anime_id or not image:
                 continue
-            u = add_url(images, f"{domain}/selection?anime={anime_id}", today)
+            u = add_url(images, f"{domain}/selection?anime={anime_id}")
             im = ET.SubElement(u, 'image:image')
             ET.SubElement(im, 'image:loc').text = image
             ET.SubElement(im, 'image:title').text = str(anime.get('title') or f'Anime {anime_id}')[:120]
@@ -297,7 +297,7 @@ def write_sitemaps(products: list[dict], videos: list[dict], catalog: list[dict]
 
         video_sm = sitemap_urlset(video_ns)
         for video in videos:
-            u = add_url(video_sm, domainize(video['url'], domain), today)
+            u = add_url(video_sm, domainize(video['url'], domain))
             v = ET.SubElement(u, 'video:video')
             ET.SubElement(v, 'video:thumbnail_loc').text = video['thumbnail']
             ET.SubElement(v, 'video:title').text = str(video['title'])[:100]
@@ -310,7 +310,7 @@ def write_sitemaps(products: list[dict], videos: list[dict], catalog: list[dict]
 
         prod_sm = sitemap_urlset(image_ns)
         for product in products:
-            u = add_url(prod_sm, domainize(product['url'], domain), today, 'weekly', '0.7')
+            u = add_url(prod_sm, domainize(product['url'], domain), None, 'weekly', '0.7')
             im = ET.SubElement(u, 'image:image')
             ET.SubElement(im, 'image:loc').text = domainize(product['image'], domain) if str(product['image']).startswith('/') else product['image']
             ET.SubElement(im, 'image:title').text = str(product['name'])[:120]
@@ -335,7 +335,7 @@ def write_sitemaps(products: list[dict], videos: list[dict], catalog: list[dict]
 
         books = sitemap_urlset(image_ns)
         for product in [p for p in products if p.get('category') == 'manga']:
-            add_url(books, domainize(product['url'], domain), today, 'weekly', '0.55')
+            add_url(books, domainize(product['url'], domain), None, 'weekly', '0.55')
         write_urlset_file(books_name, books)
 
         catalog_routes = build_catalog_routes(catalog, domain, today)

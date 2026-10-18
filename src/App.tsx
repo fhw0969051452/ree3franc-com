@@ -63,6 +63,8 @@ import { MagnifierBubble } from "./components/MagnifierBubble";
 import { Footer } from "./components/Footer";
 import IndustryTopics from "./pages/IndustryTopics";
 import Partners from "./pages/Partners";
+import ConnectionPage from "./pages/ConnectionPage";
+import { normalizeRoute } from "@/lib/seoI18n";
 
 
 const queryClient = new QueryClient();
@@ -92,6 +94,7 @@ const APP_ROUTES: Array<{ path: string; element: JSX.Element }> = [
   { path: "/hub/train-station", element: <HubTrainStationStandalone /> },
   { path: "/hub/ferry", element: <HubFerryStandalone /> },
   { path: "/login", element: <Login /> },
+  { path: "/connexion", element: <ConnectionPage /> },
   { path: "/reset-password", element: <ResetPassword /> },
 ];
 
@@ -166,6 +169,9 @@ const AppShell = () => {
   }, [location.pathname]);
 
   if (location.hash?.includes('session_id=')) { return <AuthCallback />; }
+  if (normalizeRoute(location.pathname) === "/connexion") {
+    return <><LocalizedHead /><Toaster /><Sonner /><ConnectionPage /></>;
+  }
 
   const pathname = location.pathname;
   const isHubPreviewRoute = pathname.startsWith("/hub/") || LOCALE_PREFIXES.some((lang) => pathname.startsWith(`/${lang}/hub/`));

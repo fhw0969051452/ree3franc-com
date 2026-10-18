@@ -27,7 +27,7 @@ const NAVER_SITE_VERIFICATION = (import.meta.env.VITE_NAVER_SITE_VERIFICATION ??
 
 const KEYWORDS = [
   "anime",
-  "Central 20158", "Central20158", "ree-3.com", "ree-3", "ree3franc", "ree3franc.com", "ree3 franc", "ree3 franc.com",
+  "Central 20158", "Central20158", "ree-3.com", "ree-3", "ree3franc", "ree3franc.com", "ree3 franc", "ree3 franc.com", "Lovanet", "lovanet.fr",
   "manga animé",
   "sélection anime",
   "magasin manga",
@@ -69,6 +69,7 @@ function breadcrumbFor(route: string, canonical: string) {
     "/podium": "Palmarès",
     "/profil": "Espace client",
     "/login": "Connexion",
+    "/connexion": "Connexion et inscription",
     "/nous-ecrire": "Nous écrire",
     "/thematiques": "Central 20158",
     "/legals": "Mentions légales",
@@ -109,7 +110,7 @@ export function LocalizedHead() {
   const canonicalPath = location.pathname.replace(/\/+$/, "") || "/";
   const canonical = `${PRIMARY_SITE}${canonicalPath}${deepSeoQuery}`;
   const alternateCanonicals = ALTERNATE_SITES.map((site) => `${site}${canonicalPath}${deepSeoQuery}`);
-  const serviceRoutes = ["/", "/monde", "/magasin", "/cinema", "/actus", "/podium", "/thematiques", "/partenaires", "/nous-ecrire", "/legals"] as const;
+  const serviceRoutes = ["/", "/monde", "/magasin", "/cinema", "/actus", "/podium", "/thematiques", "/partenaires", "/connexion", "/nous-ecrire", "/legals"] as const;
   const serviceLinks = serviceRoutes.map((serviceRoute) => {
     const serviceMeta = metaFor(locale, serviceRoute);
     return {
