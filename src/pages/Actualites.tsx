@@ -1328,14 +1328,16 @@ function Actualites() {
 
       <section className="w-full max-w-none space-y-6 px-3 py-8 sm:space-y-8 sm:px-6 sm:py-10 lg:px-10 2xl:px-14" data-testid="actualites-page">
 
+        <div className="mx-auto w-full" style={{ zoom: 0.7 }} data-testid="actualites-carousel-scaled">
         <NewsCarouselSwitcher
           items={autoReaderItems}
           mode={carouselMode}
           onModeChange={changeCarouselMode}
           onSelect={(item) => navigate(`/actus/${item.slug}`)}
         />
+        </div>
 
-        <header className="theme-panel-surface relative overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] p-5 sm:p-7 lg:p-9" data-testid="actualites-premium-hero">
+        <header style={{ zoom: 0.7 }} className="theme-panel-surface relative overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] p-5 sm:p-7 lg:p-9" data-testid="actualites-premium-hero">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_18%,rgba(244,114,182,0.16),transparent_24%),radial-gradient(circle_at_82%_16%,rgba(56,189,248,0.16),transparent_22%),linear-gradient(135deg,rgba(255,255,255,0.03),transparent_42%)]" />
           <div className="relative grid xl:grid-cols-1">
             <h1 className="sr-only" data-testid="actualites-page-title">
