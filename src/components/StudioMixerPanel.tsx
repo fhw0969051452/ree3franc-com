@@ -68,22 +68,30 @@ export default function StudioMixerPanel({ getEngine, audio }: { getEngine: () =
   const stopRec = () => { recRef.current?.stop(); recRef.current = null; setRecording(false); };
   const reset = () => { setEq(EQ_PRESETS.Plat); setBass(0); setFamily(null); setMaster(1); setPan(0); setComp(0.2); setLimiter(true); setSpeed(1); setPitchLinked(false); };
 
-  const pill = (active: boolean) => `chrome-rgb-pill rounded-full px-3 py-1.5 text-xs font-bold ${active ? "is-active" : ""}`;
-  const slider = "audio-range h-1 w-full";
+  const pill = (active: boolean) => `chrome-rgb-pill min-h-11 rounded-full px-4 py-2 text-sm font-bold touch-manipulation sm:min-h-0 sm:px-3 sm:py-1.5 sm:text-xs ${active ? "is-active" : ""}`;
+  const slider = "audio-range h-8 w-full touch-manipulation sm:h-1";
 
   return (
     <div className="chrome-rgb-pill is-panel relative mt-4 p-3" data-testid="studio-mixer">
-      <div className="mb-3 flex flex-wrap items-center justify-center gap-2" role="tablist">
+      <div className="mb-3 flex justify-center">
+        <button type="button" onClick={recording ? stopRec : startRec} aria-pressed={recording} data-testid="studio-record"
+          className={`${pill(recording)} inline-flex w-full items-center justify-center gap-2 sm:w-auto`} title="Enregistrer le son sortant (musique, effets et synthé)">
+          {recording ? <Square className="h-3.5 w-3.5" /> : <Circle className="h-3.5 w-3.5 fill-current text-destructive" />}
+          <span className="chrome-rgb-text">{recording ? "Arrêter" : "Record"}</span>
+        </button>
+      </div>
+      {takes.length > 0 && <ul className="mb-3 space-y-2" data-testid="studio-takes">
+        {takes.map(t => <li key={t.url} className="flex items-center gap-2">
+          <audio src={t.url} controls className="h-8 flex-1" />
+          <a href={t.url} download={t.name} className={`${pill(false)} inline-flex items-center gap-1`}><Download className="h-3.5 w-3.5" /><span className="chrome-rgb-text">Télécharger</span></a>
+        </li>)}
+      </ul>}
+      <div className="mb-3 grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap sm:justify-center" role="tablist">
         {([["eq", "Égaliseur", SlidersHorizontal], ["voix", "Voix · 300 tons", Mic2], ["master", "Mixeur & master", Gauge], ["synth", "Synthé", Piano]] as const).map(([id, label, Icon]) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`${pill(tab === id)} inline-flex items-center gap-1.5`}>
             <Icon className="h-3.5 w-3.5" /><span className="chrome-rgb-text">{label}</span>
           </button>
         ))}
-        <button type="button" onClick={recording ? stopRec : startRec} aria-pressed={recording} data-testid="studio-record"
-          className={`${pill(recording)} inline-flex items-center gap-1.5`} title="Enregistrer le son sortant (musique, effets et synthé)">
-          {recording ? <Square className="h-3.5 w-3.5" /> : <Circle className="h-3.5 w-3.5 fill-current text-destructive" />}
-          <span className="chrome-rgb-text">{recording ? "Arrêter" : "Record"}</span>
-        </button>
         <button type="button" onClick={reset} className={pill(false)}><span className="chrome-rgb-text">Réinitialiser</span></button>
       </div>
 
@@ -91,12 +99,12 @@ export default function StudioMixerPanel({ getEngine, audio }: { getEngine: () =
         <div className="mb-3 flex flex-wrap justify-center gap-1.5">
           {Object.entries(EQ_PRESETS).map(([name, values]) => <button key={name} type="button" className={pill(eq.join() === values.join())} onClick={() => setEq(values)}><span className="chrome-rgb-text">{name}</span></button>)}
         </div>
-        <div className="grid grid-cols-10 gap-1">
-          {EQ_BANDS.map((f, i) => <label key={f} className="flex flex-col items-center gap-1 text-[10px] font-bold text-white">
+        <div className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-2 sm:mx-0 sm:grid sm:grid-cols-10 sm:gap-1 sm:overflow-visible">
+          {EQ_BANDS.map((f, i) => <label key={f} className="flex min-w-11 snap-start flex-col items-center gap-1 text-xs font-bold text-white sm:min-w-0 sm:text-[10px]">
             <span>{eq[i] > 0 ? "+" : ""}{eq[i]}</span>
             <input type="range" min={-12} max={12} step={1} value={eq[i]} aria-label={`Bande ${f} Hz`}
               onChange={e => setEq(v => v.map((x, j) => j === i ? Number(e.target.value) : x))}
-              className="audio-range h-24 w-4" style={{ writingMode: "vertical-lr", direction: "rtl" }} />
+              className="audio-range h-36 w-8 touch-none sm:h-24 sm:w-4" style={{ writingMode: "vertical-lr", direction: "rtl" }} />
             <span>{f >= 1000 ? `${f / 1000}k` : f}</span>
           </label>)}
         </div>
@@ -146,19 +154,13 @@ export default function StudioMixerPanel({ getEngine, audio }: { getEngine: () =
         </div>
         <label className="block text-xs font-bold text-white">Filtre : {cutoff} Hz
           <input type="range" min={200} max={8000} step={50} value={cutoff} onChange={e => setCutoff(Number(e.target.value))} className={slider} aria-label="Filtre du synthé" /></label>
-        <div className="mt-3 flex justify-center gap-1">
+        <div className="mt-3 flex justify-center gap-1 overflow-x-auto">
           {WHITE.map((s, i) => <button key={i} type="button" data-no-glass
             onPointerDown={() => withEngine(e => playSynthNote(e, noteFrequency(s + octave * 12), wave, cutoff))}
-            className="h-24 w-8 rounded-b-md border border-border bg-foreground text-[9px] font-bold text-background active:bg-muted-foreground">{LABELS[i]}</button>)}
+            className="h-28 min-w-9 flex-1 touch-manipulation rounded-b-md sm:h-24 sm:w-8 sm:flex-none border border-border bg-foreground text-[9px] font-bold text-background active:bg-muted-foreground">{LABELS[i]}</button>)}
         </div>
       </div>}
 
-      {takes.length > 0 && <ul className="mt-3 space-y-2" data-testid="studio-takes">
-        {takes.map(t => <li key={t.url} className="flex items-center gap-2">
-          <audio src={t.url} controls className="h-8 flex-1" />
-          <a href={t.url} download={t.name} className={`${pill(false)} inline-flex items-center gap-1`}><Download className="h-3.5 w-3.5" /><span className="chrome-rgb-text">Télécharger</span></a>
-        </li>)}
-      </ul>}
     </div>
   );
 }
