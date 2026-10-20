@@ -68,8 +68,6 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
   const [muted, setMuted] = useState(false);
   const [visualizerPaused, setVisualizerPaused] = useState(false);
   const [tone, setTone] = useState<MusicTone | null>(null);
-  const [preloadedIds, setPreloadedIds] = useState<string[]>([]);
-  const [preloadedRemoved, setPreloadedRemoved] = useState(true);
   const [mixedPlaylist, setMixedPlaylist] = useState(false);
   const [playlistOrder, setPlaylistOrder] = useState<string[]>([]);
   const [current, setCurrent] = useState(0);
@@ -92,21 +90,16 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
     audioRef.current?.pause(); setPlaying(false); setIndex(0); setTone(null); setPage(1); setQuery(""); setSearch("");
     setGenre(SITE_AMBIENCE[ambienceCategory]?.[0] ?? "ambiance");
   }, [ambienceCategory]);
-  useEffect(() => {
-    if (!remote.length) return;
-    const nextIds = remote.slice(0, 50).map((item) => item.id);
-    setPreloadedIds((previous) => previous.length >= nextIds.length ? previous : nextIds);
-  }, [remote]);
 
   const playlistTracks = useMemo(() => {
-    const hidden = !ambienceCategory && preloadedRemoved ? new Set(preloadedIds) : null;
+    const hidden = !ambienceCategory ? new Set(remote.map((item) => item.id)) : null;
     const available = hidden ? tracks.filter((item) => !hidden.has(item.id)) : tracks;
     if (!mixedPlaylist) return available;
     const byId = new Map(available.map((item) => [item.id, item]));
     const ordered = playlistOrder.map((id) => byId.get(id)).filter((item): item is MusicTrack => Boolean(item));
     const orderedIds = new Set(ordered.map((item) => item.id));
     return [...ordered, ...available.filter((item) => !orderedIds.has(item.id))];
-  }, [mixedPlaylist, playlistOrder, preloadedIds, preloadedRemoved, tracks, ambienceCategory]);
+  }, [mixedPlaylist, playlistOrder, remote, tracks, ambienceCategory]);
   const visibleTracks = useMemo(
     () => (tone ? playlistTracks.filter((t) => TONE_GENRES[tone].includes(t.genre)) : playlistTracks),
     [playlistTracks, tone],
@@ -585,17 +578,6 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
             className={`chrome-rgb-pill flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold ${mixedPlaylist ? "is-active" : ""}`}
           >
             <Shuffle className="h-4 w-4" /><span className="chrome-rgb-text">Mélanger</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setPreloadedRemoved((value) => !value)}
-            disabled={!preloadedIds.length}
-            aria-pressed={preloadedRemoved}
-            aria-label={preloadedRemoved ? "Rétablir les musiques préchargées" : "Retirer les musiques préchargées"}
-            title={preloadedRemoved ? "Rétablir les musiques préchargées" : "Retirer les musiques préchargées"}
-            className={`chrome-rgb-pill flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold disabled:cursor-not-allowed disabled:opacity-40 ${preloadedRemoved ? "is-active" : ""}`}
-          >
-            <Trash2 className="h-4 w-4" /><span className="chrome-rgb-text">{preloadedRemoved ? "Préchargées retirées" : "Retirer préchargées"}</span>
           </button>
         </div>
 
