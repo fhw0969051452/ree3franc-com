@@ -23,19 +23,21 @@ export function DecorativeVideo({ src, poster, label, className, testId }: {
     }, { rootMargin: "100px" });
     observer.observe(video);
     video.addEventListener("loadeddata", update);
+    video.addEventListener("canplay", update);
     document.addEventListener("visibilitychange", update);
     motion.addEventListener("change", update);
     return () => {
       observer.disconnect();
       video.pause();
       video.removeEventListener("loadeddata", update);
+      video.removeEventListener("canplay", update);
       document.removeEventListener("visibilitychange", update);
       motion.removeEventListener("change", update);
     };
   }, []);
   if (failed) return <img src={poster} alt={label} className={className} data-testid={`${testId}-poster`} />;
   return <video ref={videoRef} src={load ? src : undefined} poster={poster}
-    muted loop playsInline preload={load ? "auto" : "none"} aria-label={label} className={className}
+    muted loop playsInline autoPlay={load} preload={load ? "auto" : "none"} aria-label={label} className={className}
     controlsList="nodownload noremoteplayback" disablePictureInPicture disableRemotePlayback
     data-protected-media data-testid={testId} onError={() => setFailed(true)} />;
 }
