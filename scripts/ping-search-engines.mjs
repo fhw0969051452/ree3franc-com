@@ -18,7 +18,7 @@ const SITEMAPS = [
   `${SITE}/sitemap-repertoire.xml`,
 ];
 import { readdirSync } from "node:fs";
-import { loadState, saveState, pendingPaths, markNotified } from "./lib/trailer-state.mjs";
+import { loadState, saveState, pendingPaths, markNotified, nowSec } from "./lib/trailer-state.mjs";
 const REPERTOIRE = readdirSync("public").filter((f) => /^repertoire.*\.html$/.test(f)).map((f) => `/${f}`);
 const BASE_PATHS = [
   "/",
@@ -80,6 +80,16 @@ async function indexNowTrailers({ dryRun = false } = {}) {
   if (!state) {
     console.log("[indexnow] suivi des bandes-annonces absent (lancer npm run catalog:update) — rien à envoyer");
     return;
+  }
+  // --requeue[=préfixe] : remet en attente des pages déjà notifiées dont le gabarit a changé
+  // (ex. --requeue=/trailer/). Le suivi garantit ensuite un seul envoi par page (pas de doublon).
+  const rq = process.argv.find((x) => x.startsWith("--requeue"));
+  if (rq) {
+    const prefix = rq.split("=")[1] || "/trailer/";
+    let n = 0;
+    for (const [p, e] of Object.entries(state.urls)) if (p.startsWith(prefix) && e[2] >= e[1]) { e[1] = Math.max(e[1], nowSec()); e[2] = 0; n++; }
+    console.log(`[indexnow] ${n} pages « ${prefix} » remises en attente`);
+    if (!dryRun) saveState(state);
   }
   const pending = pendingPaths(state);
   console.log(`[indexnow] bandes-annonces à notifier : ${pending.length} sur ${Object.keys(state.urls).length}`);
