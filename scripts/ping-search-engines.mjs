@@ -18,6 +18,7 @@ const SITEMAPS = [
   `${SITE}/sitemap-repertoire.xml`,
 ];
 import { readdirSync } from "node:fs";
+import { loadState, saveState, pendingPaths, markNotified } from "./lib/trailer-state.mjs";
 const REPERTOIRE = readdirSync("public").filter((f) => /^repertoire.*\.html$/.test(f)).map((f) => `/${f}`);
 const BASE_PATHS = [
   "/",
@@ -49,32 +50,49 @@ function chunk(arr, size) {
   return out;
 }
 
-async function indexNow() {
-  // IndexNow couvre Bing/Microsoft, Yandex, Seznam, Naver et Yep (index partagé).
-  const urlList = [...KEY_PATHS.map((p) => `${SITE}${p}`), ...SITEMAPS];
-  const endpoints = [
-    "https://api.indexnow.org/indexnow",
-  ];
-  for (const endpoint of endpoints) {
-    for (const batch of chunk([...new Set(urlList)], 10000)) {
-      try {
-        const r = await fetch(endpoint, {
-          method: "POST",
-          signal: AbortSignal.timeout(15000),
-          headers: { "Content-Type": "application/json; charset=utf-8" },
-          body: JSON.stringify({
-            host: HOST,
-            key: INDEXNOW_KEY,
-            keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`,
-            urlList: batch,
-          }),
-        });
-        console.log(`[indexnow] ${endpoint} (${batch.length} urls) → ${r.status}`);
-      } catch (e) {
-        console.warn(`[indexnow] ${endpoint} échec:`, e.message);
-      }
+const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
+
+async function submitBatch(label, batch) {
+  try {
+    const r = await fetch(INDEXNOW_ENDPOINT, {
+      method: "POST",
+      signal: AbortSignal.timeout(15000),
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({ host: HOST, key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList: batch }),
+    });
+    console.log(`[indexnow] ${label} (${batch.length} urls) → ${r.status}`);
+    return r.ok;
+  } catch (e) {
+    console.warn(`[indexnow] ${label} échec:`, e.message);
+    return false;
+  }
+}
+
+// Pages de bande-annonce nouvelles ou modifiées uniquement (suivi par date de modification,
+// scripts/data/trailer-index-state.json). Une page n'est marquée notifiée que si IndexNow a
+// répondu 2xx ; en cas d'échec elle est renvoyée à la prochaine exécution.
+async function indexNowTrailers({ dryRun = false } = {}) {
+  const state = loadState();
+  if (!state) {
+    console.log("[indexnow] suivi des bandes-annonces absent (lancer npm run catalog:update) — rien à envoyer");
+    return;
+  }
+  const pending = pendingPaths(state);
+  console.log(`[indexnow] bandes-annonces à notifier : ${pending.length} sur ${Object.keys(state.urls).length}`);
+  if (dryRun || !pending.length) return;
+  for (const paths of chunk(pending, 10000)) {
+    if (await submitBatch("bandes-annonces", paths.map((p) => `${SITE}${p}`))) {
+      markNotified(state, paths);
+      saveState(state);
     }
   }
+}
+
+async function indexNow({ dryRun = false } = {}) {
+  // IndexNow couvre Bing/Microsoft, Yandex, Seznam, Naver et Yep (index partagé).
+  const urlList = [...KEY_PATHS.map((p) => `${SITE}${p}`), ...SITEMAPS];
+  if (!dryRun) for (const batch of chunk([...new Set(urlList)], 10000)) await submitBatch("pages et sitemaps", batch);
+  await indexNowTrailers({ dryRun });
 }
 
 async function gscSubmit() {
@@ -119,6 +137,7 @@ async function gscSubmit() {
 }
 
 if (process.argv[1]?.endsWith("ping-search-engines.mjs")) {
-  await Promise.allSettled([indexNow(), gscSubmit()]);
+  const dryRun = process.argv.includes("--dry-run");
+  await Promise.allSettled([indexNow({ dryRun }), dryRun ? Promise.resolve() : gscSubmit()]);
   console.log("[ping] terminé — notifications, pas de garantie d'indexation");
 }

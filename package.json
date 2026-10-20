@@ -11,6 +11,7 @@
     "prebuild": "node scripts/generate-feeds.mjs || true && node scripts/validate-jsonld.mjs && tsx scripts/generate-catalog-seo.ts && tsx scripts/generate-sitemap-i18n.ts && (tsx scripts/generate-repertoire.ts || true)",
     "postbuild": "node scripts/ping-search-engines.mjs || true",
     "seo:feeds": "node scripts/generate-feeds.mjs",
+    "catalog:update": "node scripts/catalog-update.mjs",
     "seo:ping": "node scripts/ping-search-engines.mjs",
     "seo:validate": "node scripts/validate-jsonld.mjs",
     "seo:monitor": "node scripts/seo-monitor-i18n.mjs",

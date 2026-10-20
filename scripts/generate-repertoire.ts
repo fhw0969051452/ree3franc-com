@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync, mkdirSync
 import { resolve } from "node:path";
 import searchImage from "../src/assets/search/central-search-default.png.asset.json";
 import { SITE_ALIAS_KEYWORDS } from "../src/lib/siteAliases";
+import { loadState, saveState, syncState, signature, lastmodDate } from "./lib/trailer-state.mjs";
 
 const BASE = "https://ree-3.com";
 const DEFAULT_SEARCH_IMAGE = `${BASE}${searchImage.url}`;
@@ -187,13 +188,27 @@ function main() {
     }
   }
   // Trailer play-page sitemaps: one URL per trailer, static when prerendered else /lecture/…
-  const trailerUrls: string[] = [`<url><loc>${BASE}/medias.html</loc></url>`];
+  // Suivi par date de modification : lastmod ne change que si la fiche change, et seules
+  // les pages nouvelles/modifiées sont ensuite notifiées (scripts/ping-search-engines.mjs).
+  const seenPaths = new Set<string>();
+  const trailerEntries: { path: string; sig: string; i: Item; loc: string }[] = [];
   for (const g of trailerGroups) {
     for (const i of g.items) {
       const s = slugOf.get(i)!;
-      const loc = staticPlay.has(`${g.rub.slug}|${s}`) ? `${BASE}/trailer/${g.rub.slug}/${s}.html` : `${BASE}/lecture/${g.rub.slug}/${s}`;
-      trailerUrls.push(`<url><loc>${loc}</loc><image:image><image:loc>${esc(i.image)}</image:loc><image:title>${esc(i.title)} — bande-annonce</image:title></image:image></url>`);
+      const path = staticPlay.has(`${g.rub.slug}|${s}`) ? `/trailer/${g.rub.slug}/${s}.html` : `/lecture/${g.rub.slug}/${s}`;
+      if (seenPaths.has(path)) continue;
+      seenPaths.add(path);
+      trailerEntries.push({ path, i, loc: `${BASE}${path}`, sig: signature([i.title, i.year, i.image, i.trailer, i.genre, clip(i.summary ?? "", 160)]) });
     }
+  }
+  const sync = syncState(loadState(), trailerEntries);
+  saveState(sync.state);
+  console.log(sync.baseline
+    ? `[repertoire] suivi des bandes-annonces initialisé (${trailerEntries.length} pages, déjà considérées notifiées)`
+    : `[repertoire] bandes-annonces : ${sync.added} nouvelles, ${sync.changed} modifiées, ${sync.removed} retirées`);
+  const trailerUrls: string[] = [`<url><loc>${BASE}/medias.html</loc></url>`];
+  for (const { path, i, loc } of trailerEntries) {
+    trailerUrls.push(`<url><loc>${loc}</loc><lastmod>${lastmodDate(sync.state.urls[path][1])}</lastmod><image:image><image:loc>${esc(i.image)}</image:loc><image:title>${esc(i.title)} — bande-annonce</image:title></image:image></url>`);
   }
   const tFiles: string[] = [];
   for (let k = 0; k * 5000 < trailerUrls.length; k++) {
