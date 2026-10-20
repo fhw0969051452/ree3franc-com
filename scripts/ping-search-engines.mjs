@@ -52,13 +52,17 @@ function chunk(arr, size) {
 
 const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 
-async function submitBatch(label, batch) {
+// Domaines alias qui redirigent (301) vers SITE : on les soumet aussi pour amorcer leur
+// exploration ; les moteurs suivent la redirection et consolident sur la page canonique.
+export const ALIAS_HOSTS = ["animeofficiel.com", "www.animeofficiel.com"];
+
+async function submitBatch(label, batch, host = HOST) {
   try {
     const r = await fetch(INDEXNOW_ENDPOINT, {
       method: "POST",
       signal: AbortSignal.timeout(15000),
       headers: { "Content-Type": "application/json; charset=utf-8" },
-      body: JSON.stringify({ host: HOST, key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList: batch }),
+      body: JSON.stringify({ host, key: INDEXNOW_KEY, keyLocation: `https://${host}/${INDEXNOW_KEY}.txt`, urlList: batch }),
     });
     console.log(`[indexnow] ${label} (${batch.length} urls) → ${r.status}`);
     return r.ok;
@@ -92,6 +96,10 @@ async function indexNow({ dryRun = false } = {}) {
   // IndexNow couvre Bing/Microsoft, Yandex, Seznam, Naver et Yep (index partagé).
   const urlList = [...KEY_PATHS.map((p) => `${SITE}${p}`), ...SITEMAPS];
   if (!dryRun) for (const batch of chunk([...new Set(urlList)], 10000)) await submitBatch("pages et sitemaps", batch);
+  if (!dryRun) {
+    const roots = ["/", "/repertoire.html", "/sitemap.xml", ...KEY_PATHS.slice(0, 40)];
+    for (const h of ALIAS_HOSTS) await submitBatch(`alias ${h}`, [...new Set(roots)].map((p) => `https://${h}${p}`), h);
+  }
   await indexNowTrailers({ dryRun });
 }
 
