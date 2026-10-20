@@ -2,14 +2,11 @@ import shopPoster from '@/assets/services/shop-distinct.jpg';
 import selectionPoster from '@/assets/services/selection-distinct.jpg';
 import newsPoster from '@/assets/services/news-distinct.jpg';
 import contactPoster from '@/assets/services/contact-distinct.jpg';
-import shopVideo from '@/assets/services/shop-distinct-loop.webm.asset.json';
-import selectionVideo from '@/assets/services/selection-distinct-loop.webm.asset.json';
-import newsVideo from '@/assets/services/news-distinct-loop.webm.asset.json';
-import contactVideo from '@/assets/services/contact-distinct-loop.webm.asset.json';
 
+// Boucles animées (parallaxe, lueurs, balayage lumineux, particules) générées depuis les affiches.
 export const SERVICE_MEDIA = {
-  shop: { poster: shopPoster, video: shopVideo.url },
-  selection: { poster: selectionPoster, video: selectionVideo.url },
-  news: { poster: newsPoster, video: newsVideo.url },
-  contact: { poster: contactPoster, video: contactVideo.url },
+  shop: { poster: shopPoster, video: '/service-videos/shop-animated.mp4' },
+  selection: { poster: selectionPoster, video: '/service-videos/selection-animated.mp4' },
+  news: { poster: newsPoster, video: '/service-videos/news-animated.mp4' },
+  contact: { poster: contactPoster, video: '/service-videos/contact-animated.mp4' },
 };
