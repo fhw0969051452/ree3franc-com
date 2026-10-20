@@ -13,6 +13,7 @@ import { EXTRA_OG_LOCALE } from "@/lib/seoI18nExtra";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import { useLocale } from "@/contexts/LocaleContext";
 import { DEFAULT_SEARCH_IMAGE, SEARCH_IMAGE_WIDTH, SEARCH_IMAGE_HEIGHT } from "@/lib/searchMedia";
+import { SITE_ALIASES } from "@/lib/siteAliases";
 
 const PRIMARY_SITE = getSiteOrigin();
 const ALTERNATE_SITES: string[] = [];
@@ -28,7 +29,9 @@ const NAVER_SITE_VERIFICATION = (import.meta.env.VITE_NAVER_SITE_VERIFICATION ??
 
 const KEYWORDS = [
   "anime",
-  "Central 20158", "Central20158", "ree-3.com", "ree-3", "ree3franc", "ree3franc.com", "ree3 franc", "ree3 franc.com", "Lovanet", "lovanet.fr", "animeofficiel.com", "animeofficiel", "animeofficiel bande annonce", "animeofficiel trailer", "animeofficiel film", "animeofficiel série", "lovanet trailer", "lovanet bande annonce", "lovanet film", "lovanet série",
+  ...SITE_ALIASES,
+  "animeofficiel bande annonce", "animeofficiel trailer", "animeofficiel film", "animeofficiel série", "lovanet trailer", "lovanet bande annonce", "lovanet film", "lovanet série",
+  "ree3franc trailer", "ree3franc bande annonce", "ree3franc film", "ree3franc série", "ree3franc anime",
   "manga animé",
   "sélection anime",
   "magasin manga",
@@ -36,7 +39,6 @@ const KEYWORDS = [
   "actus anime",
   "gaming anime",
   "Game Station",
-  "Centralc20158",
   "poster anime",
   "figurine anime",
   "manga",
@@ -128,7 +130,7 @@ export function LocalizedHead() {
         "@type": "Organization",
         "@id": `${PRIMARY_SITE}/#organization`,
         name: "Central 20158",
-         alternateName: ["Central20158", "Centralc20158", "ree-3", "ree-3.com", "ree3", "ree3franc", "ree3franc.com", "ree3 franc", "ree3 franc.com", "Lovanet", "lovanet.fr", "animeofficiel.com", "animeofficiel"],
+         alternateName: [...SITE_ALIASES],
         url: PRIMARY_SITE,
         logo: LOGO,
         image: socialImage,
@@ -174,6 +176,7 @@ export function LocalizedHead() {
         "@id": `${PRIMARY_SITE}/#website`,
         url: PRIMARY_SITE,
         name: "Central 20158",
+        alternateName: [...SITE_ALIASES],
         description,
         inLanguage: HREFLANG_MAP[locale],
         publisher: { "@id": `${PRIMARY_SITE}/#organization` },

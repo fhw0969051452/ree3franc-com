@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import searchImage from "../src/assets/search/central-search-default.png.asset.json";
+import { SITE_ALIAS_KEYWORDS } from "../src/lib/siteAliases";
 
 const BASE = "https://ree-3.com";
 const DEFAULT_SEARCH_IMAGE = `${BASE}${searchImage.url}`;
@@ -41,7 +42,7 @@ function shell(title: string, desc: string, path: string, body: string, ld: obje
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${BASE}${path}">
 ${VERIFY.map((v) => `<meta name="google-site-verification" content="${v}">`).join("")}
 <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
-<meta name="keywords" content="${esc(title)}, bande-annonce, trailer, Central20158, Centralc20158, ree-3.com, animeofficiel.com, animeofficiel, Lovanet, lovanet.fr"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${path}"><meta property="og:type" content="website"><meta property="og:site_name" content="Central20158 — ree-3"><meta property="og:image" content="${DEFAULT_SEARCH_IMAGE}"><meta name="twitter:image" content="${DEFAULT_SEARCH_IMAGE}"><meta name="twitter:card" content="summary_large_image">${extraHead}
+<meta name="keywords" content="${esc(title)}, bande-annonce, trailer, ${SITE_ALIAS_KEYWORDS}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${path}"><meta property="og:type" content="website"><meta property="og:site_name" content="Central20158 — ree-3"><meta property="og:image" content="${DEFAULT_SEARCH_IMAGE}"><meta name="twitter:image" content="${DEFAULT_SEARCH_IMAGE}"><meta name="twitter:card" content="summary_large_image">${extraHead}
 <link rel="icon" href="/central-app-32-v26.png">
 <style>body{margin:0;background:#06100c;color:#e8fff6;font:16px/1.5 system-ui,sans-serif}header,main,footer{max-width:1240px;margin:auto;padding:16px}a{color:#00ff9d}h1{font-size:2rem;margin:.4em 0}h2{border-bottom:2px solid #10b981;padding-bottom:6px;margin-top:40px}h3{color:#22d3ee;margin-top:28px}main ul.g{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}ul.g li{background:#0c1d16;border-radius:10px;padding:8px;font-size:.82rem}ul.g img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:#122}ul.g h4{margin:6px 0 2px;font-size:.95rem;color:#fff}.y{color:#9fe;margin:0}nav a{margin-right:14px;display:inline-block}.pg a,.pg b{margin:0 4px}.toc a{white-space:nowrap}.player{position:relative;aspect-ratio:16/9;max-width:840px;margin:14px auto}.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}.cta a{color:#22d3ee}</style>
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("")}
