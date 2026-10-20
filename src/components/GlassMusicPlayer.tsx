@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Play, Pause, SkipBack, SkipForward, Shuffle, Repeat, VolumeX, AudioLines,
-  Loader2, ListMusic, Disc3, ListPlus, Upload, Move, Waves, Zap, Trash2,
+  Loader2, ListMusic, Disc3, ListPlus, Upload, Move, Waves, Zap,
 } from "lucide-react";
 
 /** Tons d'ambiance : doux (calme) ou fort (énergique), appliqués aux genres du catalogue. */

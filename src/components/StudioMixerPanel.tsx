@@ -80,6 +80,12 @@ export default function StudioMixerPanel({ getEngine, audio }: { getEngine: () =
           <span className="chrome-rgb-text">{recording ? "Arrêter" : "Record"}</span>
         </button>
       </div>
+      {takes.length > 0 && <ul className="mb-3 space-y-2" data-testid="studio-takes">
+        {takes.map(t => <li key={t.url} className="flex items-center gap-2">
+          <audio src={t.url} controls className="h-8 flex-1" />
+          <a href={t.url} download={t.name} className={`${pill(false)} inline-flex items-center gap-1`}><Download className="h-3.5 w-3.5" /><span className="chrome-rgb-text">Télécharger</span></a>
+        </li>)}
+      </ul>}
       <div className="mb-3 grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap sm:justify-center" role="tablist">
         {([["eq", "Égaliseur", SlidersHorizontal], ["voix", "Voix · 300 tons", Mic2], ["master", "Mixeur & master", Gauge], ["synth", "Synthé", Piano]] as const).map(([id, label, Icon]) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`${pill(tab === id)} inline-flex items-center gap-1.5`}>
@@ -155,12 +161,6 @@ export default function StudioMixerPanel({ getEngine, audio }: { getEngine: () =
         </div>
       </div>}
 
-      {takes.length > 0 && <ul className="order-first mt-3 space-y-2" data-testid="studio-takes">
-        {takes.map(t => <li key={t.url} className="flex items-center gap-2">
-          <audio src={t.url} controls className="h-8 flex-1" />
-          <a href={t.url} download={t.name} className={`${pill(false)} inline-flex items-center gap-1`}><Download className="h-3.5 w-3.5" /><span className="chrome-rgb-text">Télécharger</span></a>
-        </li>)}
-      </ul>}
     </div>
   );
 }
