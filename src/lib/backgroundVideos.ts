@@ -32,6 +32,12 @@ export type BackgroundVideoOption = {
   mediaType?: "image" | "video";
 };
 
+// Variantes générées (ffmpeg) à partir de /footer-banner-background.mp4.
+const VARIANT_VIDEOS: BackgroundVideoOption[] = [
+  ["reverse", "Fond inversé"], ["miroir", "Fond miroir"], ["ralenti", "Fond ralenti"], ["teinte-cyan", "Fond cyan"],
+  ["teinte-violet", "Fond violet"], ["sunset", "Fond coucher de soleil"], ["zoom", "Fond zoom"],
+].map(([key, label]) => ({ id: `bg-var-${key}`, label, url: `/background-variants/fond-${key}.mp4`, mediaType: "video" as const }));
+
 export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
   { id: "bg-pix-11", label: "Fond anime 4", url: bg11.url, mediaType: "image" },
   { id: "bg-pix-15", label: "Fond anime 8", url: bg15.url, mediaType: "image" },
@@ -56,6 +62,7 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
   { id: "bg-3", label: "Fond 5", url: video3.url },
   { id: "bg-4", label: "Fond 6", url: video4.url },
   { id: "bg-5", label: "Fond 7", url: video5.url },
+  ...VARIANT_VIDEOS,
   ...MIX_FOREGROUND,
 ];
 
