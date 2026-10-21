@@ -6,6 +6,10 @@ describe("shop store", () => {
   it("detects marketplaces from affiliate links", () => {
     expect(detectMarketplace("https://s.click.aliexpress.com/e/_x")).toBe("aliexpress");
     expect(detectMarketplace("https://www.amazon.fr/dp/1")).toBe("amazon");
+    expect(detectMarketplace("https://www.eneba.com/x")).toBe("eneba");
+    expect(detectMarketplace("https://www.instant-gaming.com/fr/1")).toBe("instantgaming");
+    expect(detectMarketplace("https://www.ebay.fr/itm/1")).toBeUndefined();
+    expect(detectMarketplace("https://www.temu.com/x")).toBeUndefined();
     expect(detectMarketplace("https://example.com")).toBeUndefined();
   });
   it("persists orders newest first", () => {

@@ -1,4 +1,4 @@
-import { Star, ShoppingCart, Truck } from "lucide-react";
+import { ExternalLink, Star, ShoppingCart, Truck, Zap } from "lucide-react";
 import { ProductArtwork } from "@/components/ProductArtwork";
 import { marketplaceMeta } from "@/data/marketplaces";
 import type { ShopProduct } from "@/data/shopProducts";
@@ -11,6 +11,7 @@ export const ProductCard = ({ p, look, onOpen, onAdd, className = "" }: {
   p: ShopProduct; look: ShopAppearance; onOpen: (p: ShopProduct) => void; onAdd: (p: ShopProduct) => void; className?: string;
 }) => {
         const m = marketplaceMeta(p.marketplace);
+        const external = !!p.affiliateUrl && p.marketplace !== "own";
         const discount = p.compareAt && p.compareAt > p.price ? Math.round((1 - p.price / p.compareAt) * 100) : 0;
         return (
           <article className={`group flex flex-col overflow-hidden border border-black/10 bg-white text-neutral-900 transition hover:shadow-xl ${className}`} style={{ borderRadius: look.cardRadius }} data-testid={`shop-card-${p.id}`}>
@@ -32,10 +33,16 @@ export const ProductCard = ({ p, look, onOpen, onAdd, className = "" }: {
                 {p.sold ? <span>· {p.sold.toLocaleString("fr-FR")} vendus</span> : null}
               </div>
               <div className="mt-auto flex items-center justify-between pt-1">
-                <span className="inline-flex items-center gap-1 text-[11px] text-emerald-600"><Truck className="h-3.5 w-3.5" />{p.shippingDays ?? "3–7 j"}</span>
-                <button type="button" onClick={() => onAdd(p)} aria-label={`Ajouter ${p.name} au panier`} className="rounded-full p-2 text-white" style={{ background: look.accent }} data-no-glass>
-                  <ShoppingCart className="h-4 w-4" />
-                </button>
+                <span className="inline-flex items-center gap-1 text-[11px] text-emerald-600">{p.type === "digital" ? <><Zap className="h-3.5 w-3.5" />Instantané</> : <><Truck className="h-3.5 w-3.5" />{p.shippingDays ?? "3–7 j"}</>}</span>
+                {external ? (
+                  <a href={p.affiliateUrl} target="_blank" rel="noopener noreferrer sponsored" aria-label={`Acheter ${p.name} sur ${m.label}`} className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold text-white" style={{ background: m.color }} data-no-glass>
+                    Acheter<ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                ) : (
+                  <button type="button" onClick={() => onAdd(p)} aria-label={`Ajouter ${p.name} au panier`} className="rounded-full p-2 text-white" style={{ background: look.accent }} data-no-glass>
+                    <ShoppingCart className="h-4 w-4" />
+                  </button>
+                )}
               </div>
             </div>
           </article>

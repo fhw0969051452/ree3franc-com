@@ -6,7 +6,7 @@ import {
   Gamepad2, Brain, Sparkles, Timer, Coins, StickyNote, TrendingUp, Dice5,
   Trash2, RefreshCw,
 } from "lucide-react";
-import { ALL_PRODUCTS } from "@/data/generatedProducts";
+import { allProducts } from "@/data/generatedProducts";
 import type { ShopProduct } from "@/data/shopProducts";
 
 /* ============================================================
@@ -103,7 +103,7 @@ const WishlistWidget = ({ onOpen }: { onOpen?: (p: ShopProduct) => void }) => {
     return () => window.removeEventListener("shop:wishlist-changed", h);
   }, []);
   const items = useMemo(
-    () => ids.map((id) => ALL_PRODUCTS.find((p) => p.id === id)).filter(Boolean) as ShopProduct[],
+    () => ids.map((id) => allProducts().find((p) => p.id === id)).filter(Boolean) as ShopProduct[],
     [ids]
   );
   if (items.length === 0)
@@ -432,7 +432,7 @@ const NotesWidget = () => {
 /* -- Live Drops -- */
 const DropsWidget = ({ onOpen }: { onOpen?: (p: ShopProduct) => void }) => {
   const deals = useMemo(
-    () => ALL_PRODUCTS.filter((p) => p.compareAt && p.compareAt > p.price)
+    () => allProducts().filter((p) => p.compareAt && p.compareAt > p.price)
       .sort((a,b) => (b.compareAt!-b.price)/b.compareAt! - (a.compareAt!-a.price)/a.compareAt!)
       .slice(0, 8),
     []
@@ -479,7 +479,7 @@ const CountdownWidget = () => {
 const TrendingWidget = () => {
   const tags = useMemo(() => {
     const m = new Map<string, number>();
-    ALL_PRODUCTS.forEach((p) => m.set(p.tag, (m.get(p.tag) ?? 0) + (p.sold ?? 1)));
+    allProducts().forEach((p) => m.set(p.tag, (m.get(p.tag) ?? 0) + (p.sold ?? 1)));
     return [...m.entries()].sort((a,b) => b[1]-a[1]).slice(0, 12);
   }, []);
   return (
@@ -497,8 +497,9 @@ const TrendingWidget = () => {
 
 /* -- Roulette -- */
 const RouletteWidget = ({ onOpen }: { onOpen?: (p: ShopProduct) => void }) => {
-  const [p, setP] = useState<ShopProduct>(() => ALL_PRODUCTS[Math.floor(Math.random()*ALL_PRODUCTS.length)]);
-  const spin = () => setP(ALL_PRODUCTS[Math.floor(Math.random()*ALL_PRODUCTS.length)]);
+  const [p, setP] = useState<ShopProduct | undefined>(() => { const l = allProducts(); return l[Math.floor(Math.random()*l.length)]; });
+  const spin = () => { const l = allProducts(); setP(l[Math.floor(Math.random()*l.length)]); };
+  if (!p) return <p className="text-xs text-muted-foreground">Aucun produit pour le moment.</p>;
   return (
     <div className="space-y-2">
       <div className="rounded-lg border border-border/60 bg-background/50 p-2">
@@ -522,7 +523,7 @@ const RecentWidget = ({ onOpen }: { onOpen?: (p: ShopProduct) => void }) => {
     window.addEventListener("shop:recent-changed", h);
     return () => window.removeEventListener("shop:recent-changed", h);
   }, []);
-  const items = ids.map((id) => ALL_PRODUCTS.find((p) => p.id === id)).filter(Boolean) as ShopProduct[];
+  const items = ids.map((id) => allProducts().find((p) => p.id === id)).filter(Boolean) as ShopProduct[];
   if (items.length === 0) return <p className="text-xs text-muted-foreground">Aucun produit consulté.</p>;
   return (
     <ul className="space-y-1 max-h-56 overflow-auto pr-1">

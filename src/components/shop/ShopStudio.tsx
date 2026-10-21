@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { toast } from "@/hooks/use-toast";
 import { SHOP_CATEGORIES, type ShopCategory, type ShopProduct } from "@/data/shopProducts";
 import { saveManualProducts, loadManualProducts } from "@/data/generatedProducts";
-import { MARKETPLACES, detectMarketplace, type Marketplace } from "@/data/marketplaces";
+import { MARKETPLACES, detectMarketplace, marketplaceMeta, type Marketplace } from "@/data/marketplaces";
 import {
   fileToDataUrl, loadAppearance, loadBanners, saveAppearance, saveBanners,
   type Order, type ShopBanner,
@@ -28,16 +28,19 @@ const blank = (): ShopProduct => ({
 } as ShopProduct);
 const STATUS: Record<Order["status"], string> = { pending_payment: "En attente de paiement", paid: "Payée", shipped: "Expédiée", cancelled: "Annulée" };
 
-type Props = { open: boolean; onOpenChange: (v: boolean) => void; catalog: ShopProduct[]; onProductsChanged: () => void; };
+type Props = { presetMarketplace?: Marketplace; open: boolean; onOpenChange: (v: boolean) => void; catalog: ShopProduct[]; onProductsChanged: () => void; };
 
 /** Studio administrateur : produits, bannières, apparence et commandes — tout est modifiable à la main. */
-export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged }: Props) => {
+export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, presetMarketplace }: Props) => {
   const [draft, setDraft] = useState<ShopProduct | null>(null);
   const [search, setSearch] = useState("");
   const [banners, setBanners] = useState<ShopBanner[]>(() => loadBanners());
   const [look, setLook] = useState(() => loadAppearance());
   const [orders, setOrders] = useState<Order[]>([]);
   useEffect(() => { if (open) void remoteLoadOrders().then(setOrders); }, [open]);
+  useEffect(() => {
+    if (open && presetMarketplace) setDraft({ ...blank(), marketplace: presetMarketplace, type: marketplaceMeta(presetMarketplace).kind === "digital" ? "digital" : "physical" } as ShopProduct);
+  }, [open, presetMarketplace]);
   const fileRef = useRef<HTMLInputElement>(null);
   const bannerFileRef = useRef<HTMLInputElement>(null);
   const bannerTarget = useRef<string | null>(null);
@@ -48,7 +51,7 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged }: P
     if (!draft.name.trim() || !(draft.price >= 0)) { toast({ title: "Nom et prix requis", variant: "destructive" }); return; }
     const marketplace = draft.marketplace === "own" ? detectMarketplace(draft.affiliateUrl) ?? "own" : draft.marketplace;
     const clean: ShopProduct = {
-      ...draft, marketplace, slug: draft.slug || draft.name.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+      ...draft, marketplace, type: marketplaceMeta(marketplace).kind === "digital" ? "digital" : draft.type, slug: draft.slug || draft.name.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
       tag: draft.tag || "boutique", images: draft.images.filter(Boolean),
     };
     const list = loadManualProducts();
@@ -94,7 +97,7 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged }: P
           <DialogTitle>Studio boutique</DialogTitle>
           <DialogDescription>Produits, bannières, apparence et commandes (publiés en ligne, modifiables uniquement par un administrateur).</DialogDescription>
         </DialogHeader>
-        <Tabs defaultValue="products">
+        <Tabs defaultValue="products" key={presetMarketplace ?? "all"}>
           <TabsList>
             <TabsTrigger value="products">Produits</TabsTrigger>
             <TabsTrigger value="banners">Bannières</TabsTrigger>
@@ -112,6 +115,7 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged }: P
                     {SHOP_CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
                   </select>
                   <select className="h-10 rounded-md border bg-background px-2 text-sm" value={draft.marketplace ?? "own"} onChange={e => patch({ marketplace: e.target.value as Marketplace })}>
+                    <option value="own">Boutique Central 20158</option>
                     {MARKETPLACES.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
                   </select>
                   <Input type="number" step="0.01" min="0" placeholder="Prix" value={draft.price || ""} onChange={e => patch({ price: Number(e.target.value) })} />

@@ -51,3 +51,9 @@ export const fileToDataUrl = (file: File, maxSide = 1100, quality = 0.82) => new
 });
 
 export const updateOrder = (id: string, patch: Partial<Order>) => saveOrders(loadOrders().map(o => (o.id === id ? { ...o, ...patch } : o)));
+
+/** Réglages par marketplace : lien d'affiliation de la boutique, bannière personnalisée, accroche. */
+export type MarketplaceConfig = { url?: string; banner?: string; tagline?: string };
+const MKT_KEY = "lovanet:shop:marketplaces";
+export const loadMarketplaceConfigs = () => read<Record<string, MarketplaceConfig>>(MKT_KEY, {});
+export const saveMarketplaceConfigs = (v: Record<string, MarketplaceConfig>) => write(MKT_KEY, v);

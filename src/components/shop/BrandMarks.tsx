@@ -1,4 +1,5 @@
 import { MARKETPLACES } from "@/data/marketplaces";
+import { MarketplaceLogo } from "./MarketplaceStorefront";
 
 type Mark = { id: string; label: string; bg: string; fg: string; font?: string };
 
@@ -32,21 +33,15 @@ export const PaymentLogos = ({ size = "md" }: { size?: "sm" | "md" }) => (
   </ul>
 );
 
-const SITE: Record<string, string> = {
-  aliexpress: "https://www.aliexpress.com", amazon: "https://www.amazon.fr", ebay: "https://www.ebay.fr", temu: "https://www.temu.com",
-  etsy: "https://www.etsy.com", rakuten: "https://fr.shopping.rakuten.com", cdiscount: "https://www.cdiscount.com",
-};
-const FG: Record<string, string> = { amazon: "#111" };
-
-/** Succursales / marketplaces affiliées. */
+/** Enseignes affiliées, avec leur logo. */
 export const MarketplaceLogos = ({ onPick, active }: { onPick?: (id: string) => void; active?: string }) => (
-  <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7" data-testid="marketplace-logos">
-    {MARKETPLACES.filter(m => m.id !== "own").map(m => (
-      <li key={m.id} className="flex flex-col items-stretch gap-1.5 rounded-xl border border-border bg-card/70 p-3 text-center">
-        <button type="button" onClick={() => onPick?.(m.id)} aria-pressed={active === m.id} className="flex justify-center" data-no-glass>
-          <Pill m={{ id: m.id, label: m.label, bg: m.color, fg: FG[m.id] ?? "#fff" }} />
+  <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6" data-testid="marketplace-logos">
+    {MARKETPLACES.map(m => (
+      <li key={m.id}>
+        <button type="button" onClick={() => onPick?.(m.id)} aria-pressed={active === m.id} className="flex w-full flex-col items-center gap-1.5 rounded-xl border border-border bg-card/70 p-3 text-center" style={{ borderColor: m.color }} data-no-glass>
+          <MarketplaceLogo m={m} size={40} />
+          <span className="text-xs font-semibold">{m.label}</span>
         </button>
-        <a href={SITE[m.id]} target="_blank" rel="noreferrer noopener sponsored" className="text-[11px] text-muted-foreground underline" data-no-glass>Visiter la boutique</a>
       </li>
     ))}
   </ul>

@@ -1,7 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { ShopProduct } from "@/data/shopProducts";
 import { saveManualProducts } from "@/data/generatedProducts";
-import { saveBanners, saveAppearance, loadAppearance, SHOP_STORE_EVENT, type Order, type ShopBanner } from "@/lib/shopStore";
+import { saveBanners, saveAppearance, loadAppearance, saveMarketplaceConfigs, SHOP_STORE_EVENT, type Order, type ShopBanner } from "@/lib/shopStore";
 
 // Les tables boutique ne sont pas encore dans les types générés.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -18,6 +18,7 @@ export const syncShopFromRemote = async () => {
     if (!settings.error && settings.data) {
       const map = Object.fromEntries(settings.data.map((r: { key: string; value: unknown }) => [r.key, r.value]));
       if (Array.isArray(map.banners)) saveBanners(map.banners as ShopBanner[]);
+      if (map.marketplaces) saveMarketplaceConfigs(map.marketplaces as Record<string, never>);
       if (map.appearance) saveAppearance({ ...loadAppearance(), ...(map.appearance as object) });
     }
     window.dispatchEvent(new Event(SHOP_STORE_EVENT));
@@ -26,7 +27,7 @@ export const syncShopFromRemote = async () => {
 
 export const remoteSaveProduct = async (p: ShopProduct) => db.from("shop_products").upsert({ id: p.id, data: p });
 export const remoteDeleteProduct = async (id: string) => db.from("shop_products").delete().eq("id", id);
-export const remoteSaveSetting = async (key: "banners" | "appearance", value: unknown) => db.from("shop_settings").upsert({ key, value });
+export const remoteSaveSetting = async (key: "banners" | "appearance" | "marketplaces", value: unknown) => db.from("shop_settings").upsert({ key, value });
 
 export const remoteLoadOrders = async (): Promise<Order[]> => {
   const { data, error } = await db.from("shop_orders").select("*").order("created_at", { ascending: false }).limit(500);

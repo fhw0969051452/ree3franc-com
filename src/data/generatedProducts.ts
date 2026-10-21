@@ -146,3 +146,6 @@ export function loadManualProducts(): ShopProduct[] {
 export function saveManualProducts(list: ShopProduct[]) {
   try { localStorage.setItem("lovanet:manual-products", JSON.stringify(list)); } catch {}
 }
+
+/** Catalogue actuel de la boutique : uniquement les produits ajoutés à la main (les anciens produits générés sont retirés). */
+export const allProducts = (): ShopProduct[] => loadManualProducts();
