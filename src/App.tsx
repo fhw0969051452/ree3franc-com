@@ -173,7 +173,7 @@ const AppShell = () => {
 
   if (location.hash?.includes('session_id=')) { return <AuthCallback />; }
   if (normalizeRoute(location.pathname) === "/connexion") {
-    return <><LocalizedHead /><Toaster /><Sonner /><ConnectionPage /></>;
+    return <><LocalizedHead /><AutoTranslateScope /><Toaster /><Sonner /><ConnectionPage /></>;
   }
 
   const pathname = location.pathname;

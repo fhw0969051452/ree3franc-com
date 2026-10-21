@@ -60,6 +60,19 @@ async function myMemoryBrowser(text: string, target: string, source: string): Pr
   return out;
 }
 
+async function gtxBrowser(text: string, target: string, source: string): Promise<string> {
+  if (source === target) throw new Error("gtx-same");
+  const res = await fetch(
+    `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(source || "auto")}&tl=${encodeURIComponent(target)}&dt=t&q=${encodeURIComponent(text.slice(0, 1800))}`,
+    { signal: AbortSignal.timeout(6000) },
+  );
+  if (!res.ok) throw new Error(`gtx-${res.status}`);
+  const data = await res.json();
+  const out = (Array.isArray(data?.[0]) ? data[0] : []).map((c: unknown) => (Array.isArray(c) ? String(c[0] ?? "") : "")).join("");
+  if (!out.trim() || out.trim() === text.trim()) throw new Error("gtx-noop");
+  return out;
+}
+
 async function lingvaBrowser(text: string, target: string, source: string): Promise<string> {
   if (source === target) throw new Error("lingva-same");
   const bases = ["https://lingva.ml/api/v1", "https://lingva.garudalinux.org/api/v1"];
@@ -104,6 +117,7 @@ async function browserTranslate(text: string, target: string): Promise<string> {
   for (const chunk of chunks) {
     let done = "";
     for (const run of [
+      () => gtxBrowser(chunk, target, source),
       () => myMemoryBrowser(chunk, target, source),
       () => lingvaBrowser(chunk, target, source),
     ]) {
@@ -121,6 +135,7 @@ async function browserTranslate(text: string, target: string): Promise<string> {
     if (!done && target !== "en" && source !== "en") {
       let pivot = "";
       for (const run of [
+        () => gtxBrowser(chunk, "en", source),
         () => myMemoryBrowser(chunk, "en", source),
         () => lingvaBrowser(chunk, "en", source),
       ]) {

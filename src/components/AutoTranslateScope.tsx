@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useLocale } from "@/contexts/LocaleContext";
-import { normalizeRoute } from "@/lib/seoI18n";
+import { SUPPORTED_LOCALES } from "@/lib/seoI18n";
 import { translateFree } from "@/lib/freeTranslate";
 
 /**
@@ -9,7 +9,17 @@ import { translateFree } from "@/lib/freeTranslate";
  * of the pages that are not covered by the static dictionaries, following the
  * language selector. The French original is kept so switching back restores it.
  */
-const ROUTES = new Set(["/magasin", "/nous-ecrire"]);
+// Pages entièrement traduites (interface statique) ; ailleurs, seuls les blocs globaux marqués le sont.
+const ROUTES = new Set([
+  "/magasin", "/nous-ecrire", "/connexion", "/login", "/reset-password", "/profil", "/partenaires", "/legals",
+  "/podium", "/moments", "/monde", "/thematiques", "/studio-ia", "/hub-gare", "/hub/train-station", "/hub/ferry",
+]);
+const GLOBAL_BLOCKS = "[data-testid='site-footer-shell'],[data-testid='login-side-panel'],[data-testid='cart-drawer'],[data-tr-global],[role='dialog']";
+const routeOf = (pathname: string) => {
+  const parts = pathname.split("?")[0].split("/").filter(Boolean);
+  if (parts.length && (SUPPORTED_LOCALES as readonly string[]).includes(parts[0].toLowerCase())) parts.shift();
+  return "/" + parts.join("/");
+};
 const ATTRS = ["placeholder", "title", "aria-label", "alt"];
 const SKIP = "script,style,code,pre,svg,[data-no-translate],[contenteditable=true]";
 const SKIP_TEXT = "textarea";
@@ -20,8 +30,10 @@ const nodeRec = new WeakMap<Node, Rec>();
 const attrRec = new WeakMap<Element, Record<string, Rec>>();
 
 const translatable = (s: string) => /\p{L}{2,}/u.test(s);
+let fullPage = true;
 const skipped = (el: Element | null, forced = false, text = false) => {
   if (!el) return true;
+  if (!fullPage && !el.closest(GLOBAL_BLOCKS)) return true;
   if (el.closest(SKIP) || (text && el.closest(SKIP_TEXT))) return true;
   return !forced && !!el.closest("header") && !el.closest("[data-tr-force]");
 };
@@ -29,10 +41,11 @@ const skipped = (el: Element | null, forced = false, text = false) => {
 export function AutoTranslateScope() {
   const { pathname } = useLocation();
   const { locale } = useLocale();
-  const active = ROUTES.has(normalizeRoute(pathname));
+  const full = ROUTES.has(routeOf(pathname));
+  const active = true;
 
   useEffect(() => {
-    if (!active) return;
+    fullPage = full;
     const pending = new Set<string>();
     let timer: number | undefined;
     let alive = true;
@@ -129,7 +142,7 @@ export function AutoTranslateScope() {
     if (pending.size) schedule();
     observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
     return () => { alive = false; window.clearTimeout(timer); observer.disconnect(); };
-  }, [active, locale]);
+  }, [active, full, locale]);
 
   return null;
 }
