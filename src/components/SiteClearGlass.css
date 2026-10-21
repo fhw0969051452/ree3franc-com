@@ -323,3 +323,40 @@ html:root:not(#unpainted-media-control):not([data-button-finish="dark"]) body :i
 html:root[data-carousel-finish="pearl"] body .rubrics-3d-stage .capture-pill svg {
   color: hsl(var(--capture-pearl-ink)) !important;
 }
+
+/* Bannières des carrousels de cartes : fond blanc nacré (comme les boutons de menu) et
+   libellés des boutons de ces bannières en blanc nacré sur capsule sombre lisible. */
+:root {
+  --pearl-banner-surface:
+    radial-gradient(120% 90% at 18% 0%, hsl(190 60% 98% / .95), transparent 60%),
+    radial-gradient(120% 90% at 85% 100%, hsl(320 55% 97% / .9), transparent 60%),
+    linear-gradient(165deg, hsl(0 0% 100% / .98), hsl(215 25% 93% / .96));
+  --pearl-banner-edge: 0 0% 100%;
+  --pearl-white: 0 0% 99%;
+  --pearl-label-sheen: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 30% 90%));
+}
+html:root:not([data-carousel-finish="dark"]) body .coverflow-pearl-banner {
+  background: var(--pearl-banner-surface) !important;
+  border: 2px solid hsl(var(--pearl-banner-edge)) !important;
+  box-shadow: var(--site-glass-pearl-depth, 0 2px 8px hsl(0 0% 0% / .25)) !important;
+}
+html:root:not([data-carousel-finish="dark"]) body .coverflow-pearl-banner .coverflow-glow { display: none; }
+html:root:not([data-carousel-finish="dark"]) body .coverflow-pearl-banner .coverflow-fade-left { background-image: linear-gradient(to right, hsl(210 25% 96% / .95), transparent) !important; }
+html:root:not([data-carousel-finish="dark"]) body .coverflow-pearl-banner .coverflow-fade-right { background-image: linear-gradient(to left, hsl(210 25% 96% / .95), transparent) !important; }
+
+html:root:not([data-button-finish="dark"]) body :is(.trailer-presentation, [data-testid="cinema-movies-section"], .coverflow-pearl-banner) :is(.capture-pill, .chrome-rgb-pill, .cinema-chrome-pill, .shop-rgb-button):not([data-no-glass]):not(.rgb-color-exclusion) {
+  background: linear-gradient(180deg, hsl(220 14% 24% / .96), hsl(220 20% 9% / .97)) !important;
+  border: 2px solid hsl(var(--pearl-white) / .85) !important;
+  box-shadow: inset 0 1px 0 hsl(var(--pearl-white) / .45), 0 4px 12px hsl(0 0% 0% / .45) !important;
+}
+html:root:not([data-button-finish="dark"]) body :is(.trailer-presentation, [data-testid="cinema-movies-section"], .coverflow-pearl-banner) :is(.capture-pill-text, .chrome-rgb-text, .shop-rgb-text, .chrome-rgb-pill span:not(:has(svg)), .cinema-chrome-pill span:not(:has(svg)), .shop-rgb-button span:not(:has(svg))) {
+  background-image: var(--pearl-label-sheen) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 1px 1px hsl(0 0% 0% / .6)) !important;
+}
+html:root:not([data-button-finish="dark"]) body :is(.trailer-presentation, [data-testid="cinema-movies-section"], .coverflow-pearl-banner) :is(.capture-pill, .chrome-rgb-pill, .cinema-chrome-pill, .shop-rgb-button):not([data-no-glass]) svg {
+  color: hsl(var(--pearl-white)) !important;
+}

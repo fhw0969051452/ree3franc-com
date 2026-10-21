@@ -185,7 +185,7 @@ export default function PosterCoverflow({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-hidden ${borderless ? "bg-transparent" : "rounded-[2rem] border border-[var(--theme-border-soft)] bg-background/60"} ${className}`}
+      className={`relative w-full overflow-hidden ${borderless ? "bg-transparent" : "coverflow-pearl-banner rounded-[2rem] border border-[var(--theme-border-soft)] bg-background/60"} ${className}`}
       style={{ height: 460, perspective: 1400, touchAction: "pan-y" }}
       data-testid="poster-coverflow"
       data-count={count}
@@ -209,9 +209,9 @@ export default function PosterCoverflow({
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
     >
-      {!borderless && <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.12),transparent_65%)]" />}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-black/80 to-transparent z-20" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-black/80 to-transparent z-20" />
+      {!borderless && <div className="coverflow-glow pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.12),transparent_65%)]" />}
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-black/80 to-transparent z-20 coverflow-fade coverflow-fade-left" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-black/80 to-transparent z-20 coverflow-fade coverflow-fade-right" />
 
       <div className="pointer-events-none absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
         {visible.map(({ item, index }) => {
