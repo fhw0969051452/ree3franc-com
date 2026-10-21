@@ -1,3 +1,4 @@
+import { precacheManifestPlugin } from "./scripts/vite-plugin-precache-manifest";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
@@ -31,6 +32,7 @@ export default defineConfig(({ mode }) => ({
     shopSeoPlugin(),
     prerenderLocalesPlugin(),
     mcpPlugin(),
+    precacheManifestPlugin(),
     mode === "development" && componentTagger(),
   ].filter(Boolean),
   resolve: {

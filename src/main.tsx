@@ -100,3 +100,10 @@ applyLaunchFormatBodyClass();
 window.addEventListener("lovanet:launch-format", applyLaunchFormatBodyClass);
 if (window.self !== window.top || import.meta.env.DEV) forcePreviewVideoVisibility();
 registerServiceWorker();
+
+const splash = document.getElementById("launch-splash");
+if (splash) {
+  const hide = () => { splash.classList.add("done"); window.setTimeout(() => splash.remove(), 450); };
+  window.setTimeout(hide, 700);
+  window.setTimeout(hide, 3500);
+}

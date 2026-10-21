@@ -147,6 +147,18 @@ export const SiteModePicker = () => {
     setOpen(false);
   };
 
+  const openPreSite = (id: string) => {
+    const target = modeCopy[findPreset(id)?.category.id ?? ""]?.links[0].to;
+    setDraftMode(id);
+    setActiveMode(id);
+    setOpen(false);
+    if (target && window.location.pathname !== target) {
+      window.history.pushState({}, "", target);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+      window.scrollTo({ top: 0 });
+    }
+  };
+
   const restoreDefault = () => {
     setActiveMode("default");
     setDraftMode("default");
@@ -239,7 +251,7 @@ export const SiteModePicker = () => {
                       <button
                         key={id}
                         type="button"
-                        onClick={() => setDraftMode(id)}
+                        onClick={() => openPreSite(id)}
                         className={cn("group overflow-hidden rounded-xl border text-left transition duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white", selected ? "border-white/60 ring-1 ring-white/40" : "border-white/10 hover:border-white/30")}
                         aria-pressed={selected}
                         aria-label={`Pré-site ${category.label}, version ${version}`}

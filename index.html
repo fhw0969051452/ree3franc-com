@@ -205,6 +205,13 @@
 <script defer src="/~flock.js" data-proxy-url="/~api/analytics"></script></head>
 
   <body>
+    <div id="launch-splash" aria-hidden="true"><img src="/central-app-512-v28.png" alt="" width="132" height="132"></div>
+    <style>
+      #launch-splash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(246,243,238,.92));backdrop-filter:blur(14px);transition:opacity .35s ease,visibility .35s}
+      #launch-splash img{width:min(34vw,148px);height:auto;border-radius:22.5%;box-shadow:0 14px 40px rgba(0,0,0,.18),0 0 0 1.5px rgba(255,255,255,.9) inset;animation:ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+      #launch-splash.done{opacity:0;visibility:hidden}
+      @keyframes ls-pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+    </style>
     <div id="root"></div>
     <noscript>
       <nav aria-label="Central 20158 : Plan du site">

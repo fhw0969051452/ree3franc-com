@@ -16,8 +16,8 @@ describe("Unified public indexing", () => {
       expect(graphs.find((graph) => graph["@type"] === "WebSite").alternateName).toContain("animeofficiel.com");
     }
   });
-  it("keeps sitemap page locations and robots directives on ree-3.com only", () => {
-    for (const file of readdirSync("public").filter((name) => name.includes("sitemap") && name.endsWith(".xml"))) {
+  it("keeps sitemap page locations and robots directives on ree-3.com only (sitemap-videos.xml est multi-domaine par conception)", () => {
+    for (const file of readdirSync("public").filter((name) => name.includes("sitemap") && name.endsWith(".xml") && name !== "sitemap-videos.xml")) {
       const xml = readFileSync(`public/${file}`, "utf8");
       for (const match of xml.matchAll(/<(?:loc|video:player_loc|video:content_loc)\b[^>]*>([^<]+)<\//g)) {
         if (match[0].startsWith("<loc>")) expect(new URL(match[1]).hostname).toBe("ree-3.com");

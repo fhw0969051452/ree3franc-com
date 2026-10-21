@@ -38,7 +38,7 @@ import { AuthProvider } from "./contexts/AuthContext";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import AuthCallback from "./pages/AuthCallback";
 import { Onboarding3D } from "./components/Onboarding3D";
-import { LaunchFormatPicker, getLaunchFormat } from "./components/LaunchFormatPicker";
+import { getLaunchFormat } from "./components/LaunchFormatPicker";
 import { AiHub } from "./pages/AiHub";
 import { LoginSidePanel } from "./components/LoginSidePanel";
 import AnnouncementManager from "./pages/AnnouncementManager";
@@ -236,7 +236,6 @@ const AppShell = () => {
       {!isHubPreviewRoute && <Footer />}
       {!isHubPreviewRoute && <MagnifierLens />}
           
-          {!isHubPreviewRoute && <LaunchFormatPicker />}
         </CartProvider>
       </GamificationProvider>
     </PiPProvider>
