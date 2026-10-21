@@ -21,7 +21,8 @@ import { ShopBanners } from "@/components/shop/ShopBanners";
 import { ShopStudio } from "@/components/shop/ShopStudio";
 import { marketplacesOfKind, marketplaceMeta, type Marketplace } from "@/data/marketplaces";
 import { syncShopFromRemote } from "@/lib/shopRemote";
-import { MarketplaceStorefront } from "@/components/shop/MarketplaceStorefront";
+import { CentralStorefront } from "@/components/shop/CentralStorefront";
+import { MarketplaceStorefront, MarketplaceLogo } from "@/components/shop/MarketplaceStorefront";
 import { remoteDeleteProduct, remoteSaveSetting } from "@/lib/shopRemote";
 import { loadAppearance, loadMarketplaceConfigs, saveMarketplaceConfigs, SHOP_STORE_EVENT, type MarketplaceConfig } from "@/lib/shopStore";
 import { ShieldCheck, Truck as TruckIcon, RotateCcw, Headphones, Settings2, Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
@@ -51,6 +52,7 @@ const Shop = () => {
   const [studioPreset, setStudioPreset] = useState<Marketplace | undefined>();
   const [configs, setConfigs] = useState(() => loadMarketplaceConfigs());
   const [gallery, setGallery] = useState(0);
+  const [tab, setTab] = useState<string>("own");
   const [visible, setVisible] = useState(60);
   const goTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   useEffect(() => {
@@ -274,6 +276,10 @@ const Shop = () => {
         <title>{t("shop")} | Central20158 — ree-3</title>
         <script type="application/ld+json">{JSON.stringify(shopStructuredData)}</script>
       </Helmet>
+      <div className="relative isolate min-h-screen" style={{ background: look.bgColor }} data-testid="shop-page-bg">
+        {look.bgVideo && <video src={look.bgVideo} autoPlay muted loop playsInline className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover" />}
+        {look.bgImage && !look.bgVideo && <img src={look.bgImage} alt="" className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover" />}
+        <div className="mx-auto w-full overflow-hidden border-x-4 bg-white/95 shadow-2xl sm:my-4 sm:rounded-2xl sm:border-4" style={{ maxWidth: look.frameWidth, borderColor: look.accent }} data-testid="shop-frame">
       {/* HERO BANNER auto-slide (image + vidéo) */}
       <ShopHeroBanner
         products={heroProducts}
@@ -317,31 +323,29 @@ const Shop = () => {
         </div>
       </section>
 
-      {/* Deux univers : produits physiques et contenu numérique */}
-      {([["physical", "Marketplaces — Produits", "Achetez directement chez le marchand via nos liens affiliés."], ["digital", "Marketplaces — Contenu numérique", "Jeux, logiciels, cartes cadeaux et abonnements : clés livrées instantanément."]] as const).map(([kind, title, sub]) => (
-        <div key={kind} id={kind} className="scroll-mt-28">
-          <div className="container mx-auto px-3 pt-8 sm:px-4 lg:px-8">
-            <h2 className="font-display text-2xl font-extrabold">{title}</h2>
-            <p className="text-sm text-muted-foreground">{sub}</p>
-            <nav className="no-scrollbar mt-3 flex gap-2 overflow-x-auto" aria-label={title}>
-              {marketplacesOfKind(kind).map((m) => (
-                <button key={m.id} type="button" onClick={() => goTo(`mp-${m.id}`)} className="shrink-0 rounded-full border-2 bg-card/80 px-3 py-1 text-xs font-bold" style={{ borderColor: m.color }} data-no-glass>{m.label}</button>
-              ))}
-            </nav>
+      {/* Sélecteur de vitrines : Central 20158 puis les marketplaces */}
+      <div className="space-y-2 px-3 pt-4 sm:px-5" data-testid="shop-tabs">
+        {([["own", "Boutique principale"], ["physical", "Marketplaces — Produits"], ["digital", "Marketplaces — Contenu numérique"]] as const).map(([kind, title]) => (
+          <div key={kind} className="flex flex-wrap items-center gap-2">
+            <span className="w-full text-[11px] font-bold uppercase tracking-wide text-muted-foreground sm:w-auto sm:min-w-[210px]">{title}</span>
+            {kind === "own" ? (
+              <button type="button" onClick={() => setTab("own")} data-no-glass className="inline-flex items-center gap-2 rounded-full border-2 px-3 py-1.5 text-xs font-bold" style={{ borderColor: look.accent, background: tab === "own" ? look.accent : "transparent", color: tab === "own" ? "#fff" : undefined }}>Central 20158</button>
+            ) : marketplacesOfKind(kind).map((m) => (
+              <button key={m.id} type="button" onClick={() => setTab(m.id)} data-no-glass className="inline-flex items-center gap-2 rounded-full border-2 py-1 pl-1 pr-3 text-xs font-bold" style={{ borderColor: m.color, background: tab === m.id ? m.color : "transparent", color: tab === m.id ? "#fff" : undefined }}>
+                <MarketplaceLogo m={m} size={24} />{m.label}
+              </button>
+            ))}
           </div>
-          {marketplacesOfKind(kind).map((m) => (
-            <MarketplaceStorefront key={m.id} meta={m} config={configs[m.id] ?? {}} look={look} isAdmin={isAdmin}
-              products={filtered.filter((p) => p.marketplace === m.id)} onOpen={openProduct} onAdd={addToCart}
-              onAddProduct={() => openStudioFor(m.id)} onRemoveProduct={removeProduct} onSaveConfig={(c) => saveConfig(m.id, c)} />
-          ))}
-        </div>
-      ))}
+        ))}
+      </div>
 
-      {filtered.some((p) => !p.marketplace || p.marketplace === "own") && (
-        <section id="own" className="container mx-auto px-3 py-6 sm:px-4 lg:px-8">
-          <h2 className="mb-3 font-display text-xl font-extrabold">Boutique Central 20158</h2>
-          <ProductGrid products={filtered.filter((p) => !p.marketplace || p.marketplace === "own")} look={look} onOpen={openProduct} onAdd={addToCart} />
-        </section>
+      {tab === "own" ? (
+        <CentralStorefront products={filtered.filter((p) => !p.marketplace || p.marketplace === "own")} look={look} isAdmin={isAdmin}
+          onOpen={openProduct} onAdd={addToCart} onAddProduct={() => openStudioFor("own")} onOpenStudio={() => openStudioFor()} onRemoveProduct={removeProduct} />
+      ) : (
+        <MarketplaceStorefront key={tab} meta={marketplaceMeta(tab as Marketplace)} config={configs[tab] ?? {}} look={look} isAdmin={isAdmin}
+          products={filtered.filter((p) => p.marketplace === tab)} onOpen={openProduct} onAdd={addToCart}
+          onAddProduct={() => openStudioFor(tab as Marketplace)} onRemoveProduct={removeProduct} onSaveConfig={(c) => saveConfig(tab, c)} />
       )}
 
       {isAdmin && (
@@ -353,6 +357,8 @@ const Shop = () => {
         <PaymentLogos />
         <p className="text-xs text-muted-foreground">Les achats sont finalisés sur le site de chaque marchand. Nous pouvons percevoir une commission d'affiliation, sans surcoût pour vous. Les marques citées appartiennent à leurs propriétaires respectifs.</p>
       </footer>
+        </div>
+      </div>
 
       {/* DETAIL */}
       <Dialog open={!!active} onOpenChange={(o) => !o && setActive(null)}>

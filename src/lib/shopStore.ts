@@ -1,6 +1,6 @@
 /** Stockage local de la boutique : bannières, apparence et commandes. */
 export type ShopBanner = { id: string; image: string; title: string; subtitle: string; link?: string };
-export type ShopAppearance = { accent: string; heroHeight: number; cardRadius: number; dense: boolean };
+export type ShopAppearance = { accent: string; heroHeight: number; cardRadius: number; dense: boolean; bgColor: string; bgImage?: string; bgVideo?: string; frameWidth: number };
 export type OrderLine = { id: string; name: string; price: number; qty: number; marketplace?: string; affiliateUrl?: string };
 export type Order = {
   id: string; createdAt: string; total: number; status: "pending_payment" | "paid" | "shipped" | "cancelled";
@@ -22,7 +22,7 @@ const write = (key: string, value: unknown) => {
   try { localStorage.setItem(key, JSON.stringify(value)); window.dispatchEvent(new Event(SHOP_STORE_EVENT)); } catch { /* quota */ }
 };
 
-export const DEFAULT_APPEARANCE: ShopAppearance = { accent: "#e62e04", heroHeight: 280, cardRadius: 14, dense: false };
+export const DEFAULT_APPEARANCE: ShopAppearance = { accent: "#e62e04", heroHeight: 280, cardRadius: 14, dense: false, bgColor: "#1e293b", frameWidth: 1180 };
 export const loadBanners = () => read<ShopBanner[]>(BANNERS_KEY, []);
 export const saveBanners = (list: ShopBanner[]) => write(BANNERS_KEY, list);
 export const loadAppearance = () => ({ ...DEFAULT_APPEARANCE, ...read<Partial<ShopAppearance>>(LOOK_KEY, {}) });

@@ -191,6 +191,15 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
             <label className="flex items-center gap-3">Couleur d'accent <input type="color" value={look.accent} onChange={e => updateLook({ accent: e.target.value })} /></label>
             <label className="flex items-center gap-3">Hauteur des bannières ({look.heroHeight}px) <input type="range" min="140" max="480" value={look.heroHeight} onChange={e => updateLook({ heroHeight: Number(e.target.value) })} /></label>
             <label className="flex items-center gap-3">Arrondi des cartes ({look.cardRadius}px) <input type="range" min="0" max="28" value={look.cardRadius} onChange={e => updateLook({ cardRadius: Number(e.target.value) })} /></label>
+            <div className="space-y-2 rounded-lg border p-3">
+              <p className="font-semibold">Fond de la page et cadre de la vitrine</p>
+              <label className="flex items-center gap-3">Couleur de fond <input type="color" value={look.bgColor} onChange={e => updateLook({ bgColor: e.target.value })} /></label>
+              <label className="flex items-center gap-3">Largeur de la vitrine ({look.frameWidth}px) <input type="range" min="900" max="1400" step="20" value={look.frameWidth} onChange={e => updateLook({ frameWidth: Number(e.target.value) })} /></label>
+              <label className="block">Image de fond <input type="file" accept="image/*" onChange={async e => { const f = e.target.files?.[0]; if (f) updateLook({ bgImage: await uploadImage(f, 1920, 0.8) }); }} /></label>
+              <label className="block">Vidéo de fond (mp4/webm) <input type="file" accept="video/mp4,video/webm" onChange={async e => { const f = e.target.files?.[0]; if (f) { const url = await uploadShopMedia(f, f.name.split(".").pop() || "mp4"); if (url) updateLook({ bgVideo: url }); } }} /></label>
+              <Input placeholder="…ou URL d'une vidéo" value={look.bgVideo ?? ""} onChange={e => updateLook({ bgVideo: e.target.value || undefined })} />
+              {(look.bgImage || look.bgVideo) && <Button size="sm" variant="outline" onClick={() => updateLook({ bgImage: undefined, bgVideo: undefined })}>Retirer image / vidéo de fond</Button>}
+            </div>
             <label className="flex items-center gap-3"><input type="checkbox" checked={look.dense} onChange={e => updateLook({ dense: e.target.checked })} />Grille dense (plus de produits par ligne)</label>
           </TabsContent>
 
