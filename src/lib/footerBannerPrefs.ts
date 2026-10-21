@@ -15,7 +15,10 @@ export type FooterBannerBox = { width: number; height: number };
 
 export const FOOTER_BANNER_MIN_WIDTH = 320;
 export const FOOTER_BANNER_MAX_WIDTH = 1400;
-const PRESET_WIDTH: Record<FooterBannerSize, number> = { compact: 640, normal: 1200 };
+const PRESET_WIDTH: Record<FooterBannerSize, number> = { compact: 420, normal: 640 };
+
+// Format portrait par défaut (hauteur = 1,4 × largeur, limitée à l'écran) ; la vidéo remplit le cadre.
+const PORTRAIT_RATIO = 1.4;
 
 const read = (key: string): string | null => {
   try {
@@ -49,7 +52,7 @@ export const clampFooterBannerBox = (box: FooterBannerBox): FooterBannerBox => {
 export const footerBannerPreset = (size: FooterBannerSize): FooterBannerBox => {
   const ratio = window.innerWidth < 768 ? (size === "compact" ? 0.76 : 0.82) : (size === "compact" ? 0.86 : 0.94);
   const width = Math.min(window.innerWidth * ratio, PRESET_WIDTH[size]);
-  return clampFooterBannerBox({ width, height: bannerRatioHeight(width) });
+  return clampFooterBannerBox({ width, height: Math.round(width * PORTRAIT_RATIO) });
 };
 
 export const getFooterBannerSize = (): FooterBannerSize =>
