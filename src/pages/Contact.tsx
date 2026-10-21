@@ -3,12 +3,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, MessageSquare, Send } from "lucide-react";
+import { ExternalLink, Mail, MessageSquare, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import contactHero from "@/assets/contact-hero.webp.asset.json";
 import contactVideo from "@/assets/videos/contact-effects-v2.webm.asset.json";
 import { DecorativeVideo } from "@/components/DecorativeVideo";
 
+const ENGINES = [
+  { id: "unity", name: "Unity", url: "https://unity.com/fr", domain: "unity.com", color: "#222c37", text: "Un moteur polyvalent pour créer des jeux 2D, 3D, mobiles et immersifs, avec une grande communauté et de nombreuses ressources pour apprendre." },
+  { id: "unreal", name: "Unreal Engine", url: "https://www.unrealengine.com/", domain: "unrealengine.com", color: "#0e1128", text: "Un moteur de référence pour le rendu temps réel, les jeux ambitieux, le cinéma et les visualisations, accessible gratuitement au public." },
+] as const;
 
 const Contact = () => {
   const { toast } = useToast();
@@ -53,6 +57,44 @@ const Contact = () => {
               </div>
             </form>
           </div>
+
+          <aside className="shop-pearl mx-auto mt-10 max-w-3xl space-y-4 rounded-2xl p-6 text-neutral-900" data-testid="contact-welcome">
+            <h2 className="shop-pearl-text text-2xl">Central 20158 édite prochainement des jeux et des films</h2>
+            <p className="text-sm leading-relaxed">
+              Central 20158 prépare ses prochaines créations : des jeux vidéo et des films. Pour suivre l'aventure,
+              vous pouvez nous rejoindre dès maintenant et choisir la place qui vous convient.
+            </p>
+            <ul className="grid gap-2 text-sm sm:grid-cols-3">
+              <li className="rounded-xl border border-black/10 bg-white/60 p-3"><strong>Simple visiteur</strong><br />Découvrez nos univers, nos vidéos et nos actualités librement.</li>
+              <li className="rounded-xl border border-black/10 bg-white/60 p-3"><strong>Membre</strong><br />Rejoignez la communauté, participez et soutenez nos projets.</li>
+              <li className="rounded-xl border border-black/10 bg-white/60 p-3"><strong>Partenaire</strong><br />Collaborez avec nous sur la création, la diffusion et la promotion.</li>
+            </ul>
+            <p className="text-sm leading-relaxed">
+              Les marques commerciales qui ont une demande de prospection ou de mise en avant réservée peuvent se
+              proposer en nous écrivant avec le formulaire ci-dessus. Elles sont les bienvenues et peuvent participer
+              si elles le souhaitent. Chaque demande est étudiée avec soin.
+            </p>
+          </aside>
+
+          <section className="mx-auto mt-10 max-w-5xl space-y-4" data-testid="contact-engines">
+            <h2 className="shop-pearl-text text-center text-xl">Les outils pour créer et développer</h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {ENGINES.map((e) => (
+                <article key={e.id} className="shop-pearl flex flex-col gap-3 rounded-2xl p-5 text-neutral-900" data-testid={`contact-engine-${e.id}`}>
+                  <div className="flex items-center gap-3">
+                    <img src={`https://www.google.com/s2/favicons?domain=${e.domain}&sz=128`} alt={`Logo ${e.name}`} width={48} height={48} loading="lazy" referrerPolicy="no-referrer" className="h-12 w-12 rounded-xl bg-white object-contain p-1 shadow" />
+                    <div><h3 className="shop-pearl-text text-lg">{e.name}</h3><p className="text-xs text-neutral-600">{e.domain}</p></div>
+                  </div>
+                  <div className="rounded-xl p-4 text-sm leading-relaxed text-white" style={{ background: e.color }}>{e.text}</div>
+                  <a href={e.url} target="_blank" rel="noopener noreferrer" className="shop-rgb-button mt-auto inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold"><span>Visiter {e.domain}</span><ExternalLink className="h-4 w-4" /></a>
+                </article>
+              ))}
+            </div>
+            <p className="shop-pearl rounded-2xl p-4 text-center text-sm leading-relaxed text-neutral-900">
+              Merci à Unity et à Unreal Engine de proposer au public des outils pour créer et développer. Grâce à eux,
+              chacun peut imaginer, apprendre et donner vie à ses jeux et à ses films.
+            </p>
+          </section>
         </div>
       </section>
     </PageShell>
