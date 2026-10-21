@@ -159,11 +159,17 @@ async function writeDbCache(key: string, value: unknown) {
 
 /* -------------------------------- translate ------------------------------- */
 
+// Chaque fournisseur a un délai court : sans cela une miroir lent bloque la fonction jusqu'au 504 IDLE_TIMEOUT (150 s).
+const PROVIDER_TIMEOUT_MS = 3500;
+function tfetch(input: string, init: RequestInit = {}): Promise<Response> {
+  return fetch(input, { ...init, signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS) });
+}
+
 
 async function googleTranslateApi(texts: string[], target: string): Promise<string[]> {
   const key = Deno.env.get("GOOGLE_API_KEY");
   if (!key) throw new Error("missing-google-key");
-  const res = await fetch(`https://translation.googleapis.com/language/translate/v2?key=${key}`, {
+  const res = await tfetch(`https://translation.googleapis.com/language/translate/v2?key=${key}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ q: texts.map((t) => t.slice(0, 4500)), target, format: "text" }),
@@ -181,7 +187,7 @@ async function gtxTranslate(text: string, target: string): Promise<string> {
   const url =
     `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(target)}&dt=t&q=` +
     encodeURIComponent(text.slice(0, 4500));
-  const res = await fetch(url);
+  const res = await tfetch(url);
   if (!res.ok) throw new Error(`gtx-${res.status}`);
   const data = await res.json();
   const chunks = Array.isArray(data?.[0]) ? data[0] : [];
@@ -198,7 +204,7 @@ async function myMemoryTranslate(text: string, target: string, source: string): 
   const url =
     `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 480))}` +
     `&langpair=${encodeURIComponent(source)}|${encodeURIComponent(target)}`;
-  const res = await fetch(url);
+  const res = await tfetch(url);
   if (!res.ok) throw new Error(`mm-${res.status}`);
   const data = await res.json();
   const out = String(data?.responseData?.translatedText || "");
@@ -219,7 +225,7 @@ async function libreTranslate(text: string, target: string, source: string): Pro
   let lastError: unknown = null;
   for (const endpoint of LIBRE_ENDPOINTS) {
     try {
-      const res = await fetch(endpoint, {
+      const res = await tfetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -254,7 +260,7 @@ async function lingvaTranslate(text: string, target: string, source: string): Pr
   let lastError: unknown = null;
   for (const base of LINGVA_ENDPOINTS) {
     try {
-      const res = await fetch(`${base}/${from}/${target}/${encodeURIComponent(text.slice(0, 2000))}`);
+      const res = await tfetch(`${base}/${from}/${target}/${encodeURIComponent(text.slice(0, 2000))}`);
       if (!res.ok) throw new Error(`lingva-${res.status}`);
       const data = await res.json();
       const out = String(data?.translation || "");
@@ -278,7 +284,9 @@ async function translateOne(text: string, target: string, source = "auto"): Prom
     () => myMemoryTranslate(text, target, mmSource),
   ];
   let lastError: unknown = null;
+  const deadline = Date.now() + 9000;
   for (const run of providers) {
+    if (Date.now() > deadline) break;
     try {
       const out = await run();
       if (out && out.trim()) return out;
@@ -297,11 +305,12 @@ async function handleTranslate(req: Request) {
   const rawSource = String(body?.source_lang || body?.source || "auto").toLowerCase();
   // Never trust a declared source: content mixes FR/EN/JA. Auto-detection happens per provider.
   const source = "auto";
-  const clean = Array.from(new Set(texts.map((t) => String(t || "").trim()).filter(Boolean))).slice(0, 60);
+  const clean = Array.from(new Set(texts.map((t) => String(t || "").trim()).filter(Boolean))).slice(0, 40);
   if (!clean.length) return json({ translations: [] });
   void rawSource;
 
 
+  const requestDeadline = Date.now() + 25_000;
   const translations: Array<{ original_text: string; translated_text: string }> = [];
   for (let i = 0; i < clean.length; i += 20) {
     const slice = clean.slice(i, i + 20);
@@ -311,6 +320,7 @@ async function handleTranslate(req: Request) {
         const key = `tr:${target}:${text}`;
         const cached = getCache<string>(key, 86_400_000);
         if (cached) return { original_text: text, translated_text: cached };
+        if (Date.now() > requestDeadline) return { original_text: text, translated_text: text };
         try {
           const translated = await translateOne(text, target, source);
           setCache(key, translated);
