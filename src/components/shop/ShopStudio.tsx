@@ -8,11 +8,19 @@ import { SHOP_CATEGORIES, type ShopCategory, type ShopProduct } from "@/data/sho
 import { saveManualProducts, loadManualProducts } from "@/data/generatedProducts";
 import { MARKETPLACES, detectMarketplace, type Marketplace } from "@/data/marketplaces";
 import {
-  fileToDataUrl, loadAppearance, loadBanners, loadOrders, saveAppearance, saveBanners, saveOrders,
+  fileToDataUrl, loadAppearance, loadBanners, saveAppearance, saveBanners,
   type Order, type ShopBanner,
 } from "@/lib/shopStore";
+import { remoteDeleteProduct, remoteLoadOrders, remoteSaveProduct, remoteSaveSetting, remoteSetOrderStatus, uploadShopMedia } from "@/lib/shopRemote";
+import { useEffect } from "react";
 import { ImagePlus, Trash2, Plus } from "lucide-react";
 
+const dataUrlToBlob = async (url: string) => (await fetch(url)).blob();
+/** Photo réduite, envoyée dans le stockage ; repli en data URL si l'envoi échoue. */
+const uploadImage = async (file: File, maxSide: number, quality: number) => {
+  const dataUrl = await fileToDataUrl(file, maxSide, quality);
+  return (await uploadShopMedia(await dataUrlToBlob(dataUrl), "jpg")) ?? dataUrl;
+};
 const uid = () => Math.random().toString(36).slice(2, 9);
 const blank = (): ShopProduct => ({
   id: `man-${uid()}`, name: "", category: "daily" as ShopCategory, tag: "", price: 0, currency: "EUR",
@@ -28,7 +36,8 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged }: P
   const [search, setSearch] = useState("");
   const [banners, setBanners] = useState<ShopBanner[]>(() => loadBanners());
   const [look, setLook] = useState(() => loadAppearance());
-  const [orders, setOrders] = useState<Order[]>(() => loadOrders());
+  const [orders, setOrders] = useState<Order[]>([]);
+  useEffect(() => { if (open) void remoteLoadOrders().then(setOrders); }, [open]);
   const fileRef = useRef<HTMLInputElement>(null);
   const bannerFileRef = useRef<HTMLInputElement>(null);
   const bannerTarget = useRef<string | null>(null);
@@ -47,32 +56,33 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged }: P
     saveManualProducts(idx >= 0 ? list.map(p => (p.id === clean.id ? clean : p)) : [clean, ...list]);
     onProductsChanged();
     setDraft(null);
-    toast({ title: "Produit enregistré" });
+    void remoteSaveProduct(clean).then(r => toast(r.error ? { title: "Enregistré localement seulement", description: "Connectez-vous avec le compte administrateur.", variant: "destructive" } : { title: "Produit publié" }));
   };
   const removeManual = (id: string) => {
     saveManualProducts(loadManualProducts().filter(p => p.id !== id));
+    void remoteDeleteProduct(id);
     onProductsChanged();
     setDraft(null);
   };
   const addPhotos = async (files: FileList | null) => {
     if (!files?.length || !draft) return;
     try {
-      const urls = await Promise.all(Array.from(files).map(f => fileToDataUrl(f)));
+      const urls = await Promise.all(Array.from(files).map(f => uploadImage(f, 1100, 0.82)));
       setDraft(d => (d ? { ...d, images: [...d.images, ...urls] } : d));
     } catch { toast({ title: "Image illisible", variant: "destructive" }); }
   };
-  const updateBanners = (list: ShopBanner[]) => { setBanners(list); saveBanners(list); };
+  const updateBanners = (list: ShopBanner[]) => { setBanners(list); saveBanners(list); void remoteSaveSetting("banners", list); };
   const addBannerImage = async (files: FileList | null) => {
     const file = files?.[0];
     if (!file) return;
     try {
-      const image = await fileToDataUrl(file, 1800, 0.8);
+      const image = await uploadImage(file, 1800, 0.8);
       const id = bannerTarget.current;
       updateBanners(id ? banners.map(b => (b.id === id ? { ...b, image } : b)) : [...banners, { id: uid(), image, title: "", subtitle: "" }]);
     } catch { toast({ title: "Image illisible", variant: "destructive" }); }
   };
-  const updateLook = (p: Partial<typeof look>) => { const next = { ...look, ...p }; setLook(next); saveAppearance(next); };
-  const setStatus = (id: string, status: Order["status"]) => { const next = orders.map(o => (o.id === id ? { ...o, status } : o)); setOrders(next); saveOrders(next); };
+  const updateLook = (p: Partial<typeof look>) => { const next = { ...look, ...p }; setLook(next); saveAppearance(next); void remoteSaveSetting("appearance", next); };
+  const setStatus = (id: string, status: Order["status"]) => { const next = orders.map(o => (o.id === id ? { ...o, status } : o)); setOrders(next); void remoteSetOrderStatus(id, status); };
 
   const shown = catalog.filter(p => !search || p.name.toLowerCase().includes(search.toLowerCase())).slice(0, 60);
   const manualIds = new Set(loadManualProducts().map(p => p.id));
@@ -82,7 +92,7 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged }: P
       <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto" data-testid="shop-studio">
         <DialogHeader>
           <DialogTitle>Studio boutique</DialogTitle>
-          <DialogDescription>Produits, bannières, apparence et commandes (enregistrés dans ce navigateur).</DialogDescription>
+          <DialogDescription>Produits, bannières, apparence et commandes (publiés en ligne, modifiables uniquement par un administrateur).</DialogDescription>
         </DialogHeader>
         <Tabs defaultValue="products">
           <TabsList>

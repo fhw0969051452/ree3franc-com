@@ -14,9 +14,11 @@ import { ShopHeroBanner } from "@/components/ShopHeroBanner";
 import { useCart } from "@/context/CartContext";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { ProductGrid } from "@/components/shop/ProductGrid";
+import { PaymentReturnHandler } from "@/components/shop/PaymentReturnHandler";
 import { ShopBanners } from "@/components/shop/ShopBanners";
 import { ShopStudio } from "@/components/shop/ShopStudio";
 import { MARKETPLACES, marketplaceMeta, type Marketplace } from "@/data/marketplaces";
+import { syncShopFromRemote } from "@/lib/shopRemote";
 import { loadAppearance, SHOP_STORE_EVENT } from "@/lib/shopStore";
 import { Settings2, Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
 import { videos as VIDEO_LIST } from "@/data/videos";
@@ -45,7 +47,8 @@ const Shop = () => {
   const [market, setMarket] = useState<Marketplace | "all">("all");
   const [gallery, setGallery] = useState(0);
   useEffect(() => {
-    const sync = () => setLook(loadAppearance());
+    const sync = () => { setLook(loadAppearance()); setManual(loadManualProducts()); };
+    void syncShopFromRemote();
     window.addEventListener(SHOP_STORE_EVENT, sync);
     return () => window.removeEventListener(SHOP_STORE_EVENT, sync);
   }, []);
@@ -297,6 +300,7 @@ const Shop = () => {
         </div>
       </section>
 
+      <PaymentReturnHandler />
       <ShopBanners />
 
       <section className="container mx-auto px-3 py-4 sm:px-4 lg:px-8">

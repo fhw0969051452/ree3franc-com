@@ -6,6 +6,7 @@ export type Order = {
   id: string; createdAt: string; total: number; status: "pending_payment" | "paid" | "shipped" | "cancelled";
   customer: { name: string; email: string; phone: string; address: string; city: string; zip: string; country: string };
   payment: "card" | "paypal" | "transfer" | "cod";
+  paypalOrderId?: string;
   note?: string; lines: OrderLine[];
 };
 
@@ -48,3 +49,5 @@ export const fileToDataUrl = (file: File, maxSide = 1100, quality = 0.82) => new
   };
   reader.readAsDataURL(file);
 });
+
+export const updateOrder = (id: string, patch: Partial<Order>) => saveOrders(loadOrders().map(o => (o.id === id ? { ...o, ...patch } : o)));

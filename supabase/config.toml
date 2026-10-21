@@ -3,3 +3,9 @@ project_id = "pvgfxzzwuhjhfqsiylpr"
 [functions]
   [functions.auth-email-hook]
     verify_jwt = false
+
+  [functions.shop-checkout]
+    verify_jwt = false
+
+  [functions.stripe-webhook]
+    verify_jwt = false
