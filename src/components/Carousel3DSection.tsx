@@ -19,9 +19,8 @@ type Props = {
 export const Carousel3DSection = ({ items, onSelect, activeId, className = "", hint = "Faites glisser pour tourner", spacing, paused, showLabels = true }: Props) => {
   if (!items?.length) return null;
   return (
-    <div className={`relative w-full h-[520px] sm:h-[600px] rounded-[2rem] overflow-hidden border border-white/10 bg-black/40 ${className}`} data-testid="carousel-3d-section">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.1),transparent)]" />
-      <ErrorBoundary fallback={<div className="flex h-full items-center justify-center text-white/70">Impossible de charger la 3D.</div>}>
+    <div className={`relative w-full h-[520px] sm:h-[600px] rounded-[2rem] overflow-hidden pearl-edge-banner ${className}`} data-testid="carousel-3d-section">
+            <ErrorBoundary fallback={<div className="flex h-full items-center justify-center text-white/70">Impossible de charger la 3D.</div>}>
         <Canvas camera={{ position: [0, 2, 8], fov: 45 }}>
           <ambientLight intensity={0.6} />
           <pointLight position={[10, 10, 10]} intensity={1} />

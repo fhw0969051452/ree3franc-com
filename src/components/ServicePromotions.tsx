@@ -10,7 +10,7 @@ export function ServicePromotions({ partners = false }: { partners?: boolean }) 
   const { locale, t } = useLocale();
   const prefix = locale === "fr" ? "" : `/${locale}`;
   return (
-    <section className="border-y border-border bg-background/90 py-10" aria-label={PARTNER_LABELS[locale]}>
+    <section className="pearl-edge-banner py-10" aria-label={PARTNER_LABELS[locale]}>
       <div className="container mx-auto px-4">
         {!partners && <h2 className="mb-6 text-xl font-bold text-foreground">Central 20158 · {PARTNER_LABELS[locale]}</h2>}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
