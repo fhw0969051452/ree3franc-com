@@ -13,6 +13,7 @@ import bannerStation from "@/assets/pixverse_i2i_ori_896829f9-68e4-46d2-b580-0ac
 import { importedBackgroundVideos } from "@/lib/importedBackgroundVideos";
 import { additionalFloatingVideos } from "@/lib/additionalFloatingVideos";
 import { MIX_BANNER } from "@/lib/mixedVideos";
+import { DRIVE_MIX_VIDEOS } from "@/lib/driveMixVideos";
 
 export type BannerMediaKind = "video" | "image";
 export type BannerMedia = { id: string; kind: BannerMediaKind; name: string; url?: string; path?: string };
@@ -40,7 +41,7 @@ const ADDED_BANNER_MEDIA: BannerMedia[] = [
   { id: "banner-455555223", kind: "image", name: "455555223.webp", url: bannerTerrace.url },
   { id: "banner-896829f9", kind: "image", name: "pixverse_i2i_ori_896829f9-68e4-46d2-b580-0ac8966daf5e.png", url: bannerStation.url },
 ];
-export const IMPORTED_FLOATING_MEDIA: BannerMedia[] = [...importedBackgroundVideos, ...additionalFloatingVideos, ...MIX_BANNER].map(clip => ({
+export const IMPORTED_FLOATING_MEDIA: BannerMedia[] = [...importedBackgroundVideos, ...additionalFloatingVideos, ...MIX_BANNER, ...DRIVE_MIX_VIDEOS].map(clip => ({
   id: clip.id, kind: "video", name: clip.url.split("/").pop() ?? clip.label, url: clip.url,
 }));
 const fallback: Shared = { items: [DEFAULT_BANNER_MEDIA, ...ADDED_BANNER_MEDIA], auto: true };
@@ -78,17 +79,27 @@ let index = (() => { try { return Number(localStorage.getItem(INDEX_KEY)) || 0; 
  * qu'un nouveau tirage mélangé reprenne, sans remettre le média courant en tête.
  * L'ordre est gardé par appareil pour continuer le cycle au fil des visites.
  */
-const ORDER_KEY = "central20158.banner-media.playorder.v1";
+const ORDER_KEY = "central20158.banner-media.playorder.v2";
 let playOrder: string[] | null = null;
 let playOrderLoaded = false;
 
+/**
+ * Tirage « du plus récent au moins récent, avec variation » : les vidéos Drive
+ * (d001 = la plus récente) passent d'abord, puis les autres de la plus récemment
+ * ajoutée à la plus ancienne ; une part d'aléa mélange les voisins à chaque cycle.
+ */
+const recencyRank = (id: string, position: number, total: number) => {
+  const drive = DRIVE_MIX_VIDEOS.findIndex(v => v.id === id);
+  if (drive >= 0) return drive / total;
+  return (DRIVE_MIX_VIDEOS.length + (total - 1 - position)) / total;
+};
+
 const shuffleIds = (ids: string[]) => {
-  const out = [...ids];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
+  const total = ids.length;
+  return ids
+    .map((id, position) => ({ id, key: recencyRank(id, position, total) + Math.random() * 0.3 }))
+    .sort((a, b) => a.key - b.key)
+    .map(x => x.id);
 };
 
 const loadPlayOrder = (): string[] => {
