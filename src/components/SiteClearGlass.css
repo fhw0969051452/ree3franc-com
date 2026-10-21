@@ -382,3 +382,15 @@ html:root body .shop-pearl-text {
   filter: var(--capture-pearl-label-edge);
 }
 html:root body .shop-pearl-active { outline: 3px solid hsl(var(--control-rim)); outline-offset: 2px; filter: brightness(1.05); }
+
+/* Contact : la boîte de message reprend le blanc nacré transparent de la page Sélection. */
+html:root body form.contact-form-exclude.pearl-edge-banner { backdrop-filter: blur(3px); }
+html:root body form.contact-form-exclude .contact-pearl-field {
+  background: hsl(0 0% 100% / .55) !important;
+  border: 1.5px solid hsl(0 0% 100% / .95) !important;
+  color: hsl(0 0% 8%) !important;
+  backdrop-filter: blur(6px);
+}
+html:root body form.contact-form-exclude .contact-pearl-field::placeholder { color: hsl(0 0% 25% / .75) !important; }
+html:root body form.contact-form-exclude .field-icon { color: hsl(0 0% 20%) !important; }
+html:root body form.contact-form-exclude button[type="submit"] svg { color: hsl(0 0% 8%) !important; }

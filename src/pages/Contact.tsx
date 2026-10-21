@@ -39,19 +39,19 @@ const Contact = () => {
                 toast({ title: "Message transmis", description: "Central 20158 te répond rapidement." });
                 (e.target as HTMLFormElement).reset();
               }}
-              className="contact-form-exclude trailer-no-theme tilt-card space-y-5 p-6 rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 shadow-[0_24px_80px_-28px_rgba(0,0,0,0.75)]"
+              className="contact-form-exclude pearl-edge-banner trailer-no-theme tilt-card space-y-5 p-6 rounded-2xl"
               data-testid="contact-form"
             >
               <div className="relative space-y-2">
-                <Input id="email" type="email" required className="bg-white/[0.05] border-white/15 backdrop-blur-md pl-10" data-testid="contact-email-input" />
+                <Input id="email" type="email" required className="contact-pearl-field pl-10" data-testid="contact-email-input" />
                 <Mail className="field-icon pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4" aria-hidden="true" data-testid="contact-email-icon" />
               </div>
               <div className="space-y-2 relative">
-                <Textarea id="message" required rows={9} placeholder="Ton message, ta question ou ta demande..." className="min-h-[220px] bg-white/[0.05] border-white/15 backdrop-blur-md" data-testid="contact-message-input" />
+                <Textarea id="message" required rows={9} placeholder="Ton message, ta question ou ta demande..." className="contact-pearl-field min-h-[220px]" data-testid="contact-message-input" />
                 <MessageSquare className="field-icon pointer-events-none absolute right-3 bottom-7 h-4 w-4" aria-hidden="true" data-testid="contact-message-icon" />
               </div>
               <div className="pt-1">
-                <Button type="submit" size="icon" aria-label="Envoyer" className="inline-flex items-center justify-center h-9 w-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white [&_svg]:m-0" data-testid="contact-submit-button">
+                <Button type="submit" size="icon" aria-label="Envoyer" className="inline-flex items-center justify-center h-9 w-9 rounded-full [&_svg]:m-0" data-testid="contact-submit-button">
                   <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </Button>
               </div>
