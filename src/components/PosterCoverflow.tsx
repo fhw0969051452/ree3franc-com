@@ -27,7 +27,7 @@ export default function PosterCoverflow({
   onSelect,
   activeId,
   className = "",
-  infinite = false,
+  infinite: infiniteProp = false,
   autoRotate = false,
   borderless = false,
 }: {
@@ -52,6 +52,8 @@ export default function PosterCoverflow({
   const containerRef = useRef<HTMLDivElement>(null);
 
   const count = items.length;
+  // Le flux boucle toujours : plus de fin de liste qui bloque le défilement.
+  const infinite = infiniteProp || count > 1;
   const maxIndex = Math.max(count - 1, 0);
 
   const setOffsetClamped = useCallback(
@@ -148,6 +150,27 @@ export default function PosterCoverflow({
     return () => el.removeEventListener("wheel", onWheel);
   }, [setOffsetClamped]);
 
+  // Flèches du clavier utilisables sans focus tant que le carrousel est visible.
+  const inView = useRef(false);
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(entries => { inView.current = entries.some(entry => entry.isIntersecting); }, { threshold: 0.3 });
+    io.observe(el);
+    const onKey = (e: KeyboardEvent) => {
+      if (!inView.current || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable='true'], [role='slider'], [role='combobox'], [role='listbox'], iframe, video")) return;
+      e.preventDefault();
+      engaged.current = true;
+      velocity.current = 0;
+      setOffsetClamped(Math.round(offsetRef.current) + (e.key === "ArrowRight" ? 1 : -1));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => { io.disconnect(); window.removeEventListener("keydown", onKey); };
+  }, [setOffsetClamped]);
+
   const centerIndex = Math.round(offset);
   const visible = useMemo(() => {
     const from = infinite ? centerIndex - Math.min(WINDOW, Math.floor((count - 1) / 2)) : Math.max(0, centerIndex - WINDOW);
@@ -173,8 +196,12 @@ export default function PosterCoverflow({
       aria-label="Défilement 3D du catalogue"
       onKeyDown={(e) => {
         engaged.current = true;
-        if (e.key === "ArrowRight") setOffsetClamped(Math.round(offsetRef.current) + 1);
-        if (e.key === "ArrowLeft") setOffsetClamped(Math.round(offsetRef.current) - 1);
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          e.stopPropagation();
+          velocity.current = 0;
+          setOffsetClamped(Math.round(offsetRef.current) + (e.key === "ArrowRight" ? 1 : -1));
+        }
         if (e.key === "Enter") onSelect?.(items[infinite ? wrapTrailerIndex(centerIndex, count) : centerIndex]);
       }}
       onPointerDown={onPointerDown}
