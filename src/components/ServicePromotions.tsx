@@ -15,7 +15,7 @@ export function ServicePromotions({ partners = false }: { partners?: boolean }) 
         {!partners && <h2 className="mb-6 text-xl font-bold text-foreground">Central 20158 · {PARTNER_LABELS[locale]}</h2>}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICE_LINKS.map(service => <article key={service.path} className="flex flex-col items-start gap-4 border-b border-border pb-6">
-            <DecorativeVideo src={SERVICE_MEDIA[service.key].video} poster={SERVICE_MEDIA[service.key].poster} label={t(service.key)} className="aspect-video w-full rounded-lg object-contain" testId={`service-video-${service.key}`} />
+            <DecorativeVideo src={SERVICE_MEDIA[service.key].video} fallbackSrc={SERVICE_MEDIA[service.key].fallback} poster={SERVICE_MEDIA[service.key].poster} label={t(service.key)} className="aspect-video w-full rounded-lg object-contain" testId={`service-video-${service.key}`} />
             <h3 className="text-lg font-semibold text-foreground">{t(service.key)}</h3>
             <Button asChild variant="outline" className="capture-pill max-w-full whitespace-normal text-start"><Link to={`${prefix}${service.path}`}><span className="capture-pill-text">{t(service.key)}</span><ArrowUpRight aria-hidden="true" /></Link></Button>
           </article>)}

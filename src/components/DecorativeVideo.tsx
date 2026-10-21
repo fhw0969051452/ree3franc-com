@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
-export function DecorativeVideo({ src, poster, label, className, testId }: {
-  src: string; poster: string; label: string; className: string; testId: string;
+export function DecorativeVideo({ src, fallbackSrc, poster, label, className, testId }: {
+  src: string; fallbackSrc?: string; poster: string; label: string; className: string; testId: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [load, setLoad] = useState(false);
@@ -35,9 +35,18 @@ export function DecorativeVideo({ src, poster, label, className, testId }: {
       motion.removeEventListener("change", update);
     };
   }, []);
+  useEffect(() => {
+    if (load && fallbackSrc) videoRef.current?.load();
+  }, [load, fallbackSrc]);
   if (failed) return <img src={poster} alt={label} className={className} data-testid={`${testId}-poster`} />;
-  return <video ref={videoRef} src={load ? src : undefined} poster={poster}
+  const onSourceError = fallbackSrc ? undefined : () => setFailed(true);
+  return <video ref={videoRef} src={load && !fallbackSrc ? src : undefined} poster={poster}
     muted loop playsInline autoPlay={load} preload={load ? "auto" : "none"} aria-label={label} className={className}
     controlsList="nodownload noremoteplayback" disablePictureInPicture disableRemotePlayback
-    data-protected-media data-testid={testId} onError={() => setFailed(true)} />;
+    data-protected-media data-testid={testId} onError={onSourceError}>
+    {load && fallbackSrc && <>
+      <source src={src} type="video/webm" />
+      <source src={fallbackSrc} type="video/mp4" onError={() => setFailed(true)} />
+    </>}
+  </video>;
 }
