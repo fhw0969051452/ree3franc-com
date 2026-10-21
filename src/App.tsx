@@ -65,6 +65,7 @@ import { Footer } from "./components/Footer";
 import IndustryTopics from "./pages/IndustryTopics";
 import Partners from "./pages/Partners";
 import ConnectionPage from "./pages/ConnectionPage";
+import { AutoTranslateScope } from "@/components/AutoTranslateScope";
 import { normalizeRoute } from "@/lib/seoI18n";
 
 
@@ -186,6 +187,7 @@ const AppShell = () => {
       <GamificationProvider>
         <CartProvider>
           {!isHubPreviewRoute && <LocalizedHead />}
+          <AutoTranslateScope />
           <Toaster />
           <Sonner />
           {!isHubPreviewRoute && <GlobalPiPWidget />}

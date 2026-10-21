@@ -184,6 +184,7 @@ export async function translateFree(
   const pending: string[] = [];
   try {
     const res = await fetch(`${API_BASE}/translate`, {
+      signal: AbortSignal.timeout(8000),
       method: "POST",
       headers: { "Content-Type": "application/json", ...API_HEADERS },
       body: JSON.stringify({ texts: missing, target_lang: targetLang, source_lang: "auto" }),

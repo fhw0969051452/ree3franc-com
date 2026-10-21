@@ -563,7 +563,7 @@ export const Navbar = () => {
             <button
               type="button"
               className="nav-float-grip"
-              aria-label="Déplacer la barre de menu (double-clic : position d'origine)"
+              data-tr-force aria-label="Déplacer la barre de menu (double-clic : position d'origine)"
               title="Glisser pour déplacer la barre · double-clic pour la remettre en place"
               data-testid="nav-float-grip"
               data-no-glass
