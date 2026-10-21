@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useRef } from "react";
+import { TRAILER_CARD_IMAGE } from "@/lib/searchMedia";
 import { createPortal } from "react-dom";
 import { Helmet } from "react-helmet-async";
 import { getSiteOrigin } from "@/lib/siteOrigin";
@@ -687,7 +688,7 @@ const PrimeVideo = () => {
                         "@id": `${url}#trailer`,
                         name: `${anime.title} — Bande-annonce`,
                         description: (anime.description || anime.title).slice(0, 500),
-                        thumbnailUrl: image,
+                        thumbnailUrl: TRAILER_CARD_IMAGE,
                         uploadDate: anime.year ? `${anime.year}-01-01` : "2020-01-01",
                         embedUrl: `https://www.youtube.com/embed/${anime.trailerId}`,
                         contentUrl: `https://www.youtube.com/watch?v=${anime.trailerId}`,

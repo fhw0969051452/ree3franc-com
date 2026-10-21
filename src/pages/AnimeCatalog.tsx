@@ -1,4 +1,5 @@
 import { createPortal } from "react-dom";
+import { TRAILER_CARD_IMAGE } from "@/lib/searchMedia";
 import { PageShell } from "@/components/PageShell";
 import { ServicePromotions } from "@/components/ServicePromotions";
 
@@ -1369,7 +1370,7 @@ export default function AnimeCatalog() {
                         "@id": `${url}#trailer`,
                         name: `${title} — Bande-annonce`,
                         description: mediaDescription(media),
-                        thumbnailUrl: image,
+                        thumbnailUrl: TRAILER_CARD_IMAGE,
                         uploadDate: media.seasonYear ? `${media.seasonYear}-01-01` : "2020-01-01",
                         embedUrl: `https://www.youtube.com/embed/${media.trailer!.id}`,
                         contentUrl: `https://www.youtube.com/watch?v=${media.trailer!.id}`,

@@ -14,6 +14,8 @@ import searchImage from "../src/assets/search/central-search-default.png.asset.j
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import type { Plugin } from "vite";
+import { organizationNode, shopNodes } from "../src/lib/seoGraph";
+import { MARKETPLACES } from "../src/data/marketplaces";
 import { metaFor, SUPPORTED_LOCALES, DEFAULT_LOCALE, ROUTES, type Locale } from "../src/lib/seoI18n";
 
 const OG_LOCALE: Record<Locale, string> = {
@@ -71,6 +73,35 @@ function renderHead(locale: Locale, route: string, meta: Meta): string {
   ].join("\n    ");
 }
 
+
+/** Full static JSON-LD graph: organisation (all domains, payments), site, page, breadcrumb and, on /magasin, the stores. */
+function staticGraph(locale: Locale, route: string, meta: Meta, canonical: string, imageUrl: string) {
+  const home = `${SITE}${localizedPath("/", locale)}`;
+  const crumbs = [{ name: metaFor(locale, "/").title.split(/\s[|—-]\s/)[0], url: home }];
+  if (route !== "/") crumbs.push({ name: meta.title.split(/\s[|—-]\s/)[0], url: canonical });
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationNode(imageUrl),
+      { "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: "Central 20158", inLanguage: locale, publisher: { "@id": `${SITE}/#organization` },
+        potentialAction: { "@type": "SearchAction", target: `${SITE}/selection?q={search_term_string}`, "query-input": "required name=search_term_string" } },
+      { "@type": "WebPage", "@id": `${canonical}#webpage`, name: meta.title, headline: meta.title, description: meta.description, url: canonical, inLanguage: locale,
+        isPartOf: { "@id": `${SITE}/#website` }, primaryImageOfPage: { "@type": "ImageObject", url: imageUrl }, image: imageUrl, breadcrumb: { "@id": `${canonical}#breadcrumb` } },
+      { "@type": "BreadcrumbList", "@id": `${canonical}#breadcrumb`, itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })) },
+      ...(route === "/magasin" ? shopNodes(canonical) : []),
+    ],
+  };
+}
+
+/** Crawlable HTML for bots that do not run JS: page heading, description and links to every section. */
+function noscriptBlock(locale: Locale, route: string, meta: Meta): string {
+  const links = ROUTES.map((r) => `<li><a href="${SITE}${localizedPath(r, locale)}">${esc(metaFor(locale, r).title)}</a></li>`).join("");
+  const shop = route === "/magasin"
+    ? `<h2>${esc(meta.title)}</h2><ul>${MARKETPLACES.map((m) => `<li><a href="${SITE}${localizedPath("/magasin", locale)}#${m.id}">${esc(m.label)}</a> — ${esc(m.tagline)}</li>`).join("")}</ul>`
+    : "";
+  return `<noscript><main><h1>${esc(meta.title)}</h1><p>${esc(meta.description)}</p>${shop}<nav aria-label="Central 20158"><ul>${links}</ul></nav></main></noscript>`;
+}
+
 export function rewriteHead(html: string, locale: Locale, route: string, meta: Meta): string {
   let out = html;
   const imageUrl = `${SITE}${searchImage.url}`;
@@ -120,17 +151,10 @@ export function rewriteHead(html: string, locale: Locale, route: string, meta: M
     ...SUPPORTED_LOCALES.filter((l) => l !== locale).map(
       (l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}" />`,
     ),
-    `<script type="application/ld+json">${JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      name: meta.title,
-      description: meta.description,
-      url: canonical,
-      inLanguage: locale,
-      isPartOf: { "@type": "WebSite", "@id": "https://ree-3.com/#website" },
-    })}</script>`,
+    `<script type="application/ld+json">${JSON.stringify(staticGraph(locale, route, meta, canonical, imageUrl))}</script>`,
   ].join("\n    ");
   out = out.replace("</head>", `    ${injected}\n  </head>`);
+  out = out.replace("</body>", `${noscriptBlock(locale, route, meta)}</body>`);
   return out;
 }
 

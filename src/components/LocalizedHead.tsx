@@ -14,6 +14,7 @@ import { getSiteOrigin } from "@/lib/siteOrigin";
 import { useLocale } from "@/contexts/LocaleContext";
 import { DEFAULT_SEARCH_IMAGE, SEARCH_IMAGE_WIDTH, SEARCH_IMAGE_HEIGHT } from "@/lib/searchMedia";
 import { SITE_ALIASES } from "@/lib/siteAliases";
+import { organizationNode, shopNodes } from "@/lib/seoGraph";
 
 const PRIMARY_SITE = getSiteOrigin();
 const ALTERNATE_SITES: string[] = [];
@@ -127,47 +128,14 @@ export function LocalizedHead() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": `${PRIMARY_SITE}/#organization`,
-        name: "Central 20158",
-         alternateName: [...SITE_ALIASES],
-        url: PRIMARY_SITE,
-        logo: LOGO,
-        image: socialImage,
-        sameAs: [...ALTERNATE_SITES, ...SOCIAL_PROFILES],
-        contactPoint: [
-          {
-            "@type": "ContactPoint",
-            contactType: "customer support",
-            url: `${PRIMARY_SITE}/nous-ecrire`,
-            availableLanguage: ["fr", "en"],
-            areaServed: ["FR", "EU"],
-            serviceType: "Support plateforme et compte client",
-          },
-          {
-            "@type": "ContactPoint",
-            contactType: "sales",
-            url: `${PRIMARY_SITE}/magasin`,
-            availableLanguage: ["fr", "en"],
-            areaServed: ["FR", "EU"],
-            serviceType: "Magasin manga et produits collectors",
-          },
-          {
-            "@type": "ContactPoint",
-            contactType: "technical support",
-            url: `${PRIMARY_SITE}/login`,
-            availableLanguage: ["fr", "en"],
-            areaServed: ["FR", "EU"],
-            serviceType: "Authentification et acces espace client",
-          },
-        ],
+        ...organizationNode(socialImage),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Catalogue des services Central 20158",
           itemListElement: [
             { "@type": "Offer", name: "Magasin anime manga", url: `${PRIMARY_SITE}/magasin` },
             { "@type": "Offer", name: "Sélection anime", url: `${PRIMARY_SITE}/selection` },
-            { "@type": "Offer", name: "Espace client", url: `${PRIMARY_SITE}/profil` },
+            { "@type": "Offer", name: "Espace client", url: `${PRIMARY_SITE}/connexion` },
           ],
         },
       },
@@ -219,6 +187,7 @@ export function LocalizedHead() {
         primaryImageOfPage: { "@type": "ImageObject", url: socialImage },
       },
       breadcrumbFor(route, canonical),
+      ...(route === "/magasin" ? shopNodes(canonical) : []),
     ],
   };
 

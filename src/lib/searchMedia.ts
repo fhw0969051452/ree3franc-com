@@ -4,7 +4,10 @@ export const DEFAULT_SEARCH_IMAGE = `https://ree-3.com${searchImage.url}`;
 export const SEARCH_IMAGE_WIDTH = 1792;
 export const SEARCH_IMAGE_HEIGHT = 768;
 
-/** Keep title-specific trailer imagery authoritative; use the site image only as fallback. */
-export function trailerSearchImage(image?: string | null) {
-  return image?.trim() || DEFAULT_SEARCH_IMAGE;
+/** Visuel du logo du menu : carte de bande-annonce affichée dans les résultats des moteurs. */
+export const TRAILER_CARD_IMAGE = "https://ree-3.com/trailer-card-logo.jpg";
+
+/** Search engines always get the menu-logo card for trailers, whatever the title's own poster. */
+export function trailerSearchImage(_image?: string | null) {
+  return TRAILER_CARD_IMAGE;
 }

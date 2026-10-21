@@ -1,6 +1,7 @@
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { MARKETPLACES } from "../src/data/marketplaces";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -85,42 +86,37 @@ function buildSvg(p: { id: string; name: string; category: string }) {
 type Product = { id: string; name: string; category: string; description: string };
 type Video = { id: string; title: string; series: string };
 
-function generate(products: Product[], videos: Video[]) {
-  if (!existsSync(PROD_DIR)) mkdirSync(PROD_DIR, { recursive: true });
-
-  // 1. Per-product SVGs
-  for (const p of products) {
-    writeFileSync(resolve(PROD_DIR, `${p.id}.svg`), buildSvg(p));
-  }
+function generate(videos: Video[]) {
 
   // 2. Sitemap with image extension for products + videos
   const staticRoutes = [
-    { loc: "/",                  prio: "1.0", freq: "weekly" },
-    { loc: "/magasin",              prio: "0.9", freq: "weekly" },
-    { loc: "/decouvrir",         prio: "0.9", freq: "weekly" },
-    { loc: "/lecteurs-video",    prio: "0.8", freq: "weekly" },
-    { loc: "/chaine-youtube",    prio: "0.7", freq: "weekly" },
-    { loc: "/cinema",       prio: "0.7", freq: "weekly" },
-    { loc: "/tiktok",            prio: "0.7", freq: "weekly" },
-    { loc: "/prochainement",   prio: "0.6", freq: "daily"  },
-    { loc: "/selection",     prio: "0.6", freq: "weekly" },
-    { loc: "/moments",     prio: "0.7", freq: "weekly" },
-    { loc: "/chaine-youtube/manga", prio: "0.6", freq: "weekly" },
-    { loc: "/actus",        prio: "0.7", freq: "daily"  },
+    { loc: "/",             prio: "1.0", freq: "daily" },
+    { loc: "/magasin",      prio: "0.9", freq: "daily" },
+    { loc: "/moments",      prio: "0.9", freq: "daily" },
+    { loc: "/cinema",       prio: "0.9", freq: "daily" },
+    { loc: "/monde",        prio: "0.9", freq: "weekly" },
+    { loc: "/selection",    prio: "0.8", freq: "weekly" },
+    { loc: "/actus",        prio: "0.8", freq: "daily" },
+    { loc: "/thematiques",  prio: "0.8", freq: "weekly" },
+    { loc: "/prochainement", prio: "0.7", freq: "daily" },
+    { loc: "/studio-ia",    prio: "0.7", freq: "weekly" },
+    { loc: "/hub-gare",     prio: "0.7", freq: "weekly" },
+    { loc: "/connexion",    prio: "0.7", freq: "monthly" },
+    { loc: "/partenaires",  prio: "0.6", freq: "monthly" },
     { loc: "/podium",       prio: "0.5", freq: "weekly" },
-    { loc: "/studio-ia",            prio: "0.6", freq: "weekly" },
-    { loc: "/nous-ecrire",           prio: "0.5", freq: "monthly" },
-    { loc: "/legals",            prio: "0.2", freq: "yearly" },
+    { loc: "/nous-ecrire",  prio: "0.6", freq: "monthly" },
+    { loc: "/legals",       prio: "0.3", freq: "yearly" },
   ];
 
-  const shopImages = products
-    .map(
-      (p) => `    <image:image>
-      <image:loc>${BASE_URL}/products/${p.id}.svg</image:loc>
-      <image:title>${escapeXml(p.name)}</image:title>
-      <image:caption>${escapeXml(p.description)}</image:caption>
-    </image:image>`,
-    )
+  const shopImages = [
+    { loc: `${BASE_URL}/central-app-512-v26.png`, title: "Boutique Central 20158", caption: "Boutique principale Central 20158 et marketplaces partenaires" },
+    ...MARKETPLACES.map((m) => ({ loc: `https://www.google.com/s2/favicons?domain=${m.domain}&sz=128`, title: `${m.label} — marketplace partenaire`, caption: m.tagline })),
+  ]
+    .map((i) => `    <image:image>
+      <image:loc>${escapeXml(i.loc)}</image:loc>
+      <image:title>${escapeXml(i.title)}</image:title>
+      <image:caption>${escapeXml(i.caption)}</image:caption>
+    </image:image>`)
     .join("\n");
 
   const videoImages = videos
@@ -136,7 +132,7 @@ function generate(products: Product[], videos: Video[]) {
   const urls = staticRoutes.map((r) => {
     let extras = "";
     if (r.loc === "/magasin") extras = "\n" + shopImages;
-    if (r.loc === "/chaine-youtube" || r.loc === "/cinema" || r.loc === "/lecteurs-video")
+    if (r.loc === "/cinema")
       extras = "\n" + videoImages;
     return `  <url>
     <loc>${BASE_URL}${r.loc}</loc>
@@ -187,14 +183,8 @@ function parseVideos(): Video[] {
 }
 
 function run() {
-  const products = parseProducts();
-  const videos = parseVideos();
-  if (products.length === 0) {
-    console.warn("[shop-seo] no products parsed — skipping");
-    return;
-  }
-  generate(products, videos);
-  console.log(`[shop-seo] wrote ${products.length} product SVGs + sitemap.xml`);
+  generate(parseVideos());
+  console.log("[shop-seo] wrote sitemap.xml (pages, marketplaces, cinema videos)");
 }
 
 export default function shopSeoPlugin() {

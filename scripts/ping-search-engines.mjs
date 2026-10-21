@@ -54,7 +54,7 @@ const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 
 // Domaines alias qui redirigent (301) vers SITE : on les soumet aussi pour amorcer leur
 // exploration ; les moteurs suivent la redirection et consolident sur la page canonique.
-export const ALIAS_HOSTS = ["animeofficiel.com", "www.animeofficiel.com"];
+export const ALIAS_HOSTS = ["animeofficiel.com", "ree3.com", "ree3franc.com", "lovanet.fr"].flatMap((h) => [h, `www.${h}`]);
 
 async function submitBatch(label, batch, host = HOST) {
   try {

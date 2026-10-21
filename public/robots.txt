@@ -56,3 +56,4 @@ Sitemap: https://ree-3.com/sitemap-actualites.xml
 Sitemap: https://ree-3.com/sitemap-images.xml
 Sitemap: https://ree-3.com/sitemap-videos.xml
 Sitemap: https://ree-3.com/news-sitemap.xml
+Sitemap: https://ree-3.com/sitemap-repertoire-index.xml

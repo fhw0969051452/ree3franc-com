@@ -235,7 +235,7 @@ function writeVideoSitemap(catalog, prime) {
       .slice(0, limit)
       .map((x) => ({
         loc: `${SITE}${path}?anime=${x.id}`,
-        thumbnail: x.cover || x.banner,
+        thumbnail: `${SITE}/trailer-card-logo.jpg`,
         title: x.title,
         description: (x.summary || x.title || "").slice(0, 2048) || x.title,
         playerLoc: `https://www.youtube.com/embed/${x.trailerId}`,

@@ -8,6 +8,8 @@ import { SITE_ALIAS_KEYWORDS, SITE_ALIASES } from "../src/lib/siteAliases";
 import { loadState, saveState, syncState, signature, lastmodDate } from "./lib/trailer-state.mjs";
 
 const BASE = "https://ree-3.com";
+/** Visuel du logo du menu affiché sur chaque carte de bande-annonce dans les moteurs de recherche. */
+const BRAND_THUMB = `${BASE}/trailer-card-logo.jpg`;
 const DEFAULT_SEARCH_IMAGE = `${BASE}${searchImage.url}`;
 const PUB = resolve("public");
 const PER_PAGE = 100;
@@ -130,10 +132,9 @@ function main() {
       const gen = fr(i.genre);
       const blurb = clip(i.summary || `Bande-annonce officielle de ${i.title}.`, 160);
       const upload = /^\d{4}$/.test(i.year ?? "") ? `${i.year}-01-01` : "2024-01-01";
-      const ytThumb = `https://i.ytimg.com/vi/${ytId(i.trailer!)}/maxresdefault.jpg`;
       const workType = g.rub.schema;
       const ld = [
-        { "@context": "https://schema.org", "@type": "VideoObject", "@id": `${BASE}${path}#video`, name: `${i.title}${yr} — bande-annonce officielle VF`, description: blurb, thumbnailUrl: [i.image, ytThumb], uploadDate: upload, embedUrl: embed, contentUrl: i.trailer, inLanguage: "fr", isFamilyFriendly: true, genre: gen, keywords: `${i.title}, bande-annonce, trailer, ${gen}`, url: `${BASE}${path}`, mainEntityOfPage: `${BASE}${path}`, publisher: { "@type": "Organization", name: "Central 20158", url: BASE + "/" }, about: { "@type": workType, name: i.title, image: i.image, genre: gen, ...(i.year ? { datePublished: i.year } : {}), ...(i.summary ? { description: clip(i.summary, 300) } : {}) }, potentialAction: { "@type": "WatchAction", target: `${BASE}${path}` } },
+        { "@context": "https://schema.org", "@type": "VideoObject", "@id": `${BASE}${path}#video`, name: `${i.title}${yr} — bande-annonce officielle VF`, description: blurb, thumbnailUrl: BRAND_THUMB, uploadDate: upload, embedUrl: embed, contentUrl: i.trailer, inLanguage: "fr", isFamilyFriendly: true, genre: gen, keywords: `${i.title}, bande-annonce, trailer, ${gen}`, url: `${BASE}${path}`, mainEntityOfPage: `${BASE}${path}`, publisher: { "@type": "Organization", name: "Central 20158", url: BASE + "/" }, about: { "@type": workType, name: i.title, image: i.image, genre: gen, ...(i.year ? { datePublished: i.year } : {}), ...(i.summary ? { description: clip(i.summary, 300) } : {}) }, potentialAction: { "@type": "WatchAction", target: `${BASE}${path}` } },
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Central 20158", item: BASE + "/" },
           { "@type": "ListItem", position: 2, name: "Répertoire", item: `${BASE}/repertoire.html` },
@@ -171,7 +172,7 @@ function main() {
       const path = pageUrl(r.slug, p);
       const hero = chunk.find((i) => ytId(i.trailer));
       const heroHtml = hero ? `<figure class="player"><iframe src="https://www.youtube.com/embed/${ytId(hero.trailer)}" title="${esc(hero.title)} — bande-annonce" loading="lazy" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe><figcaption>${esc(hero.title)} — bande-annonce</figcaption></figure>` : "";
-      const heroLd = hero ? [{ "@context": "https://schema.org", "@type": "VideoObject", name: `${hero.title} — bande-annonce | Central 20158`, description: clip(hero.summary || `Bande-annonce de ${hero.title} sur Central 20158 (ree-3.com).`, 200), thumbnailUrl: [hero.image, `https://i.ytimg.com/vi/${ytId(hero.trailer)}/maxresdefault.jpg`], embedUrl: `https://www.youtube.com/embed/${ytId(hero.trailer)}`, contentUrl: hero.trailer, uploadDate: `${hero.year || "2024"}-01-01` }] : [];
+      const heroLd = hero ? [{ "@context": "https://schema.org", "@type": "VideoObject", name: `${hero.title} — bande-annonce | Central 20158`, description: clip(hero.summary || `Bande-annonce de ${hero.title} sur Central 20158 (ree-3.com).`, 200), thumbnailUrl: BRAND_THUMB, embedUrl: `https://www.youtube.com/embed/${ytId(hero.trailer)}`, contentUrl: hero.trailer, uploadDate: `${hero.year || "2024"}-01-01` }] : [];
       const body = heroHtml + `<h1>${esc(r.name)}${p > 1 ? ` — page ${p}` : ""} sur Central 20158</h1><p>${esc(r.intro)} ${r.items.length} titres au total. Cette page : ${esc(range)}.</p>${toc}${pg}` +
         groups.map(([g, l]) => `<section><h2 id="${slug(g)}">${esc(r.name)} · ${esc(g)}</h2><ul class="g">${l.map((i) => card(i, r)).join("")}</ul></section>`).join("") + pg;
       const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: `${r.name} ${range}`, url: `${BASE}${path}`, isPartOf: { "@type": "WebSite", name: "Central 20158", url: BASE },
@@ -218,7 +219,7 @@ function main() {
     : `[repertoire] bandes-annonces : ${sync.added} nouvelles, ${sync.changed} modifiées, ${sync.removed} retirées`);
   const trailerUrls: string[] = [`<url><loc>${BASE}/medias.html</loc></url>`];
   for (const { path, i, loc } of trailerEntries) {
-    trailerUrls.push(`<url><loc>${loc}</loc><lastmod>${lastmodDate(sync.state.urls[path][1])}</lastmod><image:image><image:loc>${esc(i.image)}</image:loc><image:title>${esc(i.title)} — bande-annonce</image:title></image:image>${i.trailer && ytId(i.trailer) ? `<video:video><video:thumbnail_loc>${esc(i.image)}</video:thumbnail_loc><video:title>${esc(`${i.title} — bande-annonce`)}</video:title><video:description>${esc(clip(i.summary || `Bande-annonce de ${i.title}`, 200))}</video:description><video:player_loc>https://www.youtube.com/embed/${ytId(i.trailer)}</video:player_loc><video:family_friendly>yes</video:family_friendly></video:video>` : ""}</url>`);
+    trailerUrls.push(`<url><loc>${loc}</loc><lastmod>${lastmodDate(sync.state.urls[path][1])}</lastmod><image:image><image:loc>${esc(i.image)}</image:loc><image:title>${esc(i.title)} — bande-annonce</image:title></image:image>${i.trailer && ytId(i.trailer) ? `<video:video><video:thumbnail_loc>${BRAND_THUMB}</video:thumbnail_loc><video:title>${esc(`${i.title} — bande-annonce`)}</video:title><video:description>${esc(clip(i.summary || `Bande-annonce de ${i.title}`, 200))}</video:description><video:player_loc>https://www.youtube.com/embed/${ytId(i.trailer)}</video:player_loc><video:family_friendly>yes</video:family_friendly></video:video>` : ""}</url>`);
   }
   const tFiles: string[] = [];
   for (let k = 0; k * 5000 < trailerUrls.length; k++) {
