@@ -38,8 +38,7 @@ const KEYWORDS = [
   "magasin manga",
   "Cinéma anime",
   "actus anime",
-  "gaming anime",
-  "Game Station",
+    "Game Station",
   "poster anime",
   "figurine anime",
   "manga",
@@ -218,7 +217,7 @@ export function LocalizedHead() {
       <meta name="googlebot" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1" />
       <meta name="author" content="Central 20158" />
       <meta name="publisher" content="Central 20158" />
-      <meta name="news_keywords" content="anime, manga, Central 20158, gaming, Game Station, Centralc20158, Cinéma anime" />
+      <meta name="news_keywords" content="anime, manga, Central 20158, Centralc20158, Cinéma anime" />
       {GOOGLE_SITE_VERIFICATION ? <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} /> : null}
       {BING_SITE_VERIFICATION ? <meta name="msvalidate.01" content={BING_SITE_VERIFICATION} /> : null}
       {YANDEX_SITE_VERIFICATION ? <meta name="yandex-verification" content={YANDEX_SITE_VERIFICATION} /> : null}

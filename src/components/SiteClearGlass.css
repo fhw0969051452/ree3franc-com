@@ -394,3 +394,34 @@ html:root body form.contact-form-exclude .contact-pearl-field {
 html:root body form.contact-form-exclude .contact-pearl-field::placeholder { color: hsl(0 0% 25% / .75) !important; }
 html:root body form.contact-form-exclude .field-icon { color: hsl(0 0% 20%) !important; }
 html:root body form.contact-form-exclude button[type="submit"] svg { color: hsl(0 0% 8%) !important; }
+
+/* Plus de bleu turquoise sous les pages (Actus, rubriques, boutons, sections) : blanc nacré transparent comme la page Sélection. */
+html:root body {
+  --theme-card: rgba(255, 255, 255, 0.14) !important;
+  --theme-card-2: rgba(246, 243, 238, 0.1) !important;
+  --theme-border: rgba(255, 255, 255, 0.7) !important;
+  --theme-border-soft: rgba(255, 255, 255, 0.45) !important;
+  --theme-border-strong: rgba(255, 255, 255, 0.9) !important;
+  --theme-overlay: rgba(20, 20, 24, 0.72) !important;
+  --theme-overlay-strong: rgba(20, 20, 24, 0.9) !important;
+  --theme-fg-on-card: #ffffff !important;
+  --theme-fg-on-overlay: #ffffff !important;
+  --theme-muted: rgba(255, 255, 255, 0.78) !important;
+  --theme-link: #f6f3ee !important;
+  --theme-link-hover: #ffffff !important;
+  --theme-ring: #ffffff !important;
+  --theme-neon-a: #ffffff !important;
+  --theme-neon-b: #f6f3ee !important;
+  --theme-neon-c: #e8e4dc !important;
+  --theme-glow: 0 0 18px rgba(255, 255, 255, 0.22) !important;
+  --theme-glow-2: 0 0 12px rgba(255, 255, 255, 0.14) !important;
+  --site-tint: linear-gradient(160deg, rgba(255,255,255,0.04), rgba(246,243,238,0.02)) !important;
+}
+html:root body .theme-panel-surface,
+html:root body .theme-subpanel,
+html:root body .theme-glass-chip,
+html:root body .theme-chip,
+html:root body .theme-tabs-list {
+  background: linear-gradient(180deg, rgba(255,255,255,0.2), rgba(246,243,238,0.08)) !important;
+  border-color: rgba(255,255,255,0.55) !important;
+}

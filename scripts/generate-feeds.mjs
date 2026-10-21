@@ -80,9 +80,9 @@ function writeRssAtom(articles) {
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>ree3franc — Actus anime, manga, cinéma et gaming</title>
+    <title>ree3franc — Actus anime, manga, cinéma</title>
     <link>${SITE}/actus</link>
-    <description>Toute la culture anime et manga sur ree3franc : cinéma, prochaines sorties, sélections et gaming.</description>
+    <description>Toute la culture anime et manga sur ree3franc : cinéma, prochaines sorties, sélections.</description>
     <language>fr</language>
     <lastBuildDate>${build}</lastBuildDate>
     <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
@@ -102,7 +102,7 @@ ${items
 `;
   const atom = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>ree3franc — Actus anime, manga, cinéma et gaming</title>
+  <title>ree3franc — Actus anime, manga, cinéma</title>
   <id>${SITE}/actus</id>
   <updated>${new Date().toISOString()}</updated>
   <link href="${SITE}/atom.xml" rel="self" />
@@ -126,7 +126,7 @@ ${items
 }
 
 const PAGE_IMAGES = [
-  { page: "/", files: ["/favicon.png", "/icons/favicon-512.png"], caption: "ree3franc — anime, manga, cinéma et gaming" },
+  { page: "/", files: ["/favicon.png", "/icons/favicon-512.png"], caption: "ree3franc — anime, manga, cinéma" },
   { page: "/studio-ia", files: ["/images/aihub-player-bg.jpg", "/images/aihub-player-bottom.png"], caption: "Studio IA et Game Station ree3franc" },
 ];
 
@@ -144,7 +144,7 @@ function writeImageSitemap(articles) {
     loc: `${SITE}/`,
     images: [...new Set([...PAGE_IMAGES[0].files, ...localImages])].map((f) => ({
       loc: `${SITE}${f}`,
-      title: "ree3franc — anime, manga, cinéma et gaming",
+      title: "ree3franc — anime, manga, cinéma",
     })),
   });
   rubricImages(entries, RUBRIC_DATA.catalog, "/selection", 300);

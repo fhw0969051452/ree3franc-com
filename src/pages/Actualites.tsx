@@ -533,7 +533,7 @@ function collectionJsonLd(items: NewsItem[]) {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Actus premium Central 20158",
-    description: "Flux premium anime, manga, gaming et culture pop japonaise alimentés par de vraies sources publiques.",
+    description: "Flux premium anime, manga et culture pop japonaise alimentés par de vraies sources publiques.",
     url: `${PRIMARY_SITE}/actus`,
     hasPart: items.slice(0, 18).map((item) => ({
       "@type": "NewsArticle",
@@ -568,7 +568,7 @@ function articleJsonLd(item: NewsItem) {
       logo: { "@type": "ImageObject", url: `${PRIMARY_SITE}/favicon.png` },
     },
     articleSection: item.categoryLabels?.join(", ") || item.categories?.join(", "),
-    keywords: item.tags?.join(", ") || "actus anime, manga, gaming, pop culture japonaise",
+    keywords: item.tags?.join(", ") || "actus anime, manga, pop culture japonaise",
     articleBody: item.description || item.excerpt || item.title,
     inLanguage: "fr-FR",
     isAccessibleForFree: true,
@@ -1315,7 +1315,7 @@ function Actualites() {
         <title>{pageTitle}</title>
         <meta name="description" key="actualites-description" content={pageDescription} />
         <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1" />
-        <meta name="news_keywords" content="anime, manga, gaming, pop culture japonaise, actus premium" />
+        <meta name="news_keywords" content="anime, manga, pop culture japonaise, actus premium" />
         <link rel="canonical" key="actualites-canonical" href={canonical} />
         <link rel="alternate" type="application/rss+xml" href={`${PRIMARY_SITE}/rss.xml`} />
         <link rel="alternate" type="application/rss+xml" href={`${PRIMARY_SITE}/rss-videos-courtes.xml`} />

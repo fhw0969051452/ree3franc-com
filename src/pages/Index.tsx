@@ -7,7 +7,7 @@ const Index = () => {
     <PageShell>
       <section className="relative overflow-hidden">
         <h1 className="sr-only">
-          Central 20158 — Central anime, manga, gaming et pop culture japonaise
+          Central 20158 — Central anime, manga et pop culture japonaise
         </h1>
         <div
           className="absolute inset-0 -z-10"
