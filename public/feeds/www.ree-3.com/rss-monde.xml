@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Monde — Central 20158</title>
+    <link>https://www.ree-3.com/monde</link>
+    <description>Le monde de Central 20158.</description>
+    <language>fr</language>
+    <lastBuildDate>Wed, 21 Oct 2026 12:52:07 GMT</lastBuildDate>
+    <ttl>720</ttl>
+    <atom:link href="https://www.ree-3.com/feeds/www.ree-3.com/rss-monde.xml" rel="self" type="application/rss+xml" />
+    <image><url>https://www.ree-3.com/central-app-512-v28.png</url><title>Monde — Central 20158</title><link>https://www.ree-3.com/monde</link></image>
+    <item>
+      <title>Monde</title>
+      <link>https://www.ree-3.com/monde</link>
+      <guid isPermaLink="false">monde</guid>
+      <pubDate>Wed, 21 Oct 2026 12:52:07 GMT</pubDate>
+      <description>Univers, actualités et découvertes du monde Central 20158.</description>
+      <media:thumbnail url="https://www.ree-3.com/central-app-512-v28.png" />
+    </item>
+  </channel>
+</rss>

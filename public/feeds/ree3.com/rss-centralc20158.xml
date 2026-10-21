@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Centralc20158</title>
+    <link>https://ree3.com/studio-ia</link>
+    <description>Studio et créations Centralc20158.</description>
+    <language>fr</language>
+    <lastBuildDate>Wed, 21 Oct 2026 12:52:07 GMT</lastBuildDate>
+    <ttl>720</ttl>
+    <atom:link href="https://ree3.com/feeds/ree3.com/rss-centralc20158.xml" rel="self" type="application/rss+xml" />
+    <image><url>https://ree3.com/central-app-512-v28.png</url><title>Centralc20158</title><link>https://ree3.com/studio-ia</link></image>
+    <item>
+      <title>Centralc20158</title>
+      <link>https://ree3.com/studio-ia</link>
+      <guid isPermaLink="false">studio</guid>
+      <pubDate>Wed, 21 Oct 2026 12:52:07 GMT</pubDate>
+      <description>Créations et outils du studio Central 20158.</description>
+      <media:thumbnail url="https://ree3.com/central-app-512-v28.png" />
+    </item>
+  </channel>
+</rss>

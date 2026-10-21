@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Magasin — jeux, logiciels et contenu numérique</title>
+    <link>https://lovanet.fr/magasin</link>
+    <description>Vitrines de jeux, logiciels et cartes cadeaux partenaires.</description>
+    <language>fr</language>
+    <lastBuildDate>Wed, 21 Oct 2026 12:52:07 GMT</lastBuildDate>
+    <ttl>720</ttl>
+    <atom:link href="https://lovanet.fr/feeds/lovanet.fr/rss-magasin-numerique.xml" rel="self" type="application/rss+xml" />
+    <image><url>https://lovanet.fr/central-app-512-v28.png</url><title>Magasin — jeux, logiciels et contenu numérique</title><link>https://lovanet.fr/magasin</link></image>
+    <item>
+      <title>Eneba — contenu numérique sur Central 20158</title>
+      <link>https://lovanet.fr/magasin#eneba</link>
+      <guid isPermaLink="false">magasin-eneba</guid>
+      <pubDate>Wed, 21 Oct 2026 12:52:07 GMT</pubDate>
+      <description>Clés de jeux, cartes cadeaux et logiciels au meilleur prix. Vitrine Eneba (eneba.com) accessible depuis la boutique Central 20158.</description>
+      <media:thumbnail url="https://lovanet.fr/central-app-512-v28.png" />
+    </item>
+    <item>
+      <title>G2A — contenu numérique sur Central 20158</title>
+      <link>https://lovanet.fr/magasin#g2a</link>
+      <guid isPermaLink="false">magasin-g2a</guid>
+      <pubDate>Wed, 21 Oct 2026 12:52:07 GMT</pubDate>
+      <description>Jeux PC et consoles, cartes prépayées, abonnements. Vitrine G2A (g2a.com) accessible depuis la boutique Central 20158.</description>
+      <media:thumbnail url="https://lovanet.fr/central-app-512-v28.png" />
+    </item>
+    <item>
+      <title>Kinguin — contenu numérique sur Central 20158</title>
+      <link>https://lovanet.fr/magasin#kinguin</link>
+      <guid isPermaLink="false">magasin-kinguin</guid>
+      <pubDate>Wed, 21 Oct 2026 12:52:07 GMT</pubDate>
+      <description>Clés de jeux numériques et logiciels. Vitrine Kinguin (kinguin.net) accessible depuis la boutique Central 20158.</description>
+      <media:thumbnail url="https://lovanet.fr/central-app-512-v28.png" />
+    </item>
+    <item>
+      <title>Instant Gaming — contenu numérique sur Central 20158</title>
+      <link>https://lovanet.fr/magasin#instantgaming</link>
+      <guid isPermaLink="false">magasin-instantgaming</guid>
+      <pubDate>Wed, 21 Oct 2026 12:52:07 GMT</pubDate>
+      <description>Jeux vidéo dématérialisés à prix réduits. Vitrine Instant Gaming (instant-gaming.com) accessible depuis la boutique Central 20158.</description>
+      <media:thumbnail url="https://lovanet.fr/central-app-512-v28.png" />
+    </item>
+    <item>
+      <title>GAMIVO — contenu numérique sur Central 20158</title>
+      <link>https://lovanet.fr/magasin#gamivo</link>
+      <guid isPermaLink="false">magasin-gamivo</guid>
+      <pubDate>Wed, 21 Oct 2026 12:52:07 GMT</pubDate>
+      <description>Clés de jeux, logiciels et cartes cadeaux. Vitrine GAMIVO (gamivo.com) accessible depuis la boutique Central 20158.</description>
+      <media:thumbnail url="https://lovanet.fr/central-app-512-v28.png" />
+    </item>
+    <item>
+      <title>Fanatical — contenu numérique sur Central 20158</title>
+      <link>https://lovanet.fr/magasin#fanatical</link>
+      <guid isPermaLink="false">magasin-fanatical</guid>
+      <pubDate>Wed, 21 Oct 2026 12:52:07 GMT</pubDate>
+      <description>Bundles de jeux Steam et offres exclusives. Vitrine Fanatical (fanatical.com) accessible depuis la boutique Central 20158.</description>
+      <media:thumbnail url="https://lovanet.fr/central-app-512-v28.png" />
+    </item>
+    <item>
+      <title>Humble Bundle — contenu numérique sur Central 20158</title>
+      <link>https://lovanet.fr/magasin#humble</link>
+      <guid isPermaLink="false">magasin-humble</guid>
+      <pubDate>Wed, 21 Oct 2026 12:52:07 GMT</pubDate>
+      <description>Jeux, livres et logiciels, au profit d'associations. Vitrine Humble Bundle (humblebundle.com) accessible depuis la boutique Central 20158.</description>
+      <media:thumbnail url="https://lovanet.fr/central-app-512-v28.png" />
+    </item>
+  </channel>
+</rss>

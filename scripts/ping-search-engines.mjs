@@ -7,12 +7,22 @@
 export const SITE = "https://ree-3.com";
 const HOST = new URL(SITE).host;
 const INDEXNOW_KEY = "b7f3c1d94e2a4f5aa1c6d80e39b27c4f";
+import { ALL_HOSTS, FEED_FILE } from "./lib/domains.mjs";
 const SITEMAPS = [
   `${SITE}/sitemap-index.xml`,
   `${SITE}/sitemap.xml`,
   `${SITE}/sitemap-i18n.xml`,
   `${SITE}/sitemap-images.xml`,
   `${SITE}/sitemap-videos.xml`,
+  `${SITE}/rss.xml`,
+  `${SITE}/rss-selection.xml`,
+  `${SITE}/rss-cinema.xml`,
+  `${SITE}/rss-prochainement.xml`,
+  `${SITE}/rss-magasin.xml`,
+  `${SITE}/rss-magasin-produits.xml`,
+  `${SITE}/rss-magasin-numerique.xml`,
+  `${SITE}/rss-videos-courtes.xml`,
+  `${SITE}/feeds.opml`,
   `${SITE}/news-sitemap.xml`,
   `${SITE}/sitemap-actualites.xml`,
   `${SITE}/sitemap-repertoire.xml`,
@@ -52,9 +62,7 @@ function chunk(arr, size) {
 
 const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 
-// Domaines alias qui redirigent (301) vers SITE : on les soumet aussi pour amorcer leur
-// exploration ; les moteurs suivent la redirection et consolident sur la page canonique.
-export const ALIAS_HOSTS = ["animeofficiel.com", "ree3.com", "ree3franc.com", "lovanet.fr"].flatMap((h) => [h, `www.${h}`]);
+export const ALIAS_HOSTS = ALL_HOSTS.filter((h) => h !== HOST);
 
 async function submitBatch(label, batch, host = HOST) {
   try {
@@ -109,6 +117,11 @@ async function indexNow({ dryRun = false } = {}) {
   if (!dryRun) {
     const roots = ["/", "/repertoire.html", "/sitemap.xml", ...KEY_PATHS.slice(0, 40)];
     for (const h of ALIAS_HOSTS) await submitBatch(`alias ${h}`, [...new Set(roots)].map((p) => `https://${h}${p}`), h);
+    // Chaque flux est notifié sur son propre domaine, même en présence de redirections.
+    const feedFiles = readdirSync("public/feeds/" + HOST).filter((f) => FEED_FILE.test(f));
+    for (const h of [HOST, ...ALIAS_HOSTS]) {
+      await submitBatch(`flux ${h}`, feedFiles.map((f) => `https://${h}/feeds/${h}/${f}`), h);
+    }
   }
   await indexNowTrailers({ dryRun });
 }

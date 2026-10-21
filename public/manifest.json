@@ -3,7 +3,7 @@
   "short_name": "Central 20158",
   "description": "Central 20158 — anime, manga, cinéma et gaming",
   "id": "/",
-  "start_url": "/?pwa=25",
+  "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
   "display_override": [
@@ -13,32 +13,60 @@
   "orientation": "any",
   "lang": "fr",
   "dir": "ltr",
-  "theme_color": "#080808",
-  "background_color": "#080808",
+  "theme_color": "#f6f3ee",
+  "background_color": "#f6f3ee",
   "icons": [
     {
-      "src": "/central-app-192-v26.png",
+      "src": "/central-app-192-v28.png",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "any"
     },
     {
-      "src": "/central-app-maskable-192-v26.png",
+      "src": "/central-app-maskable-192-v28.png",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "maskable"
     },
     {
-      "src": "/central-app-512-v26.png",
+      "src": "/central-app-512-v28.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any"
     },
     {
-      "src": "/central-app-maskable-512-v26.png",
+      "src": "/central-app-maskable-512-v28.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "maskable"
+    },
+    {
+      "src": "/central-app-1024-v28.png",
+      "type": "image/png",
+      "sizes": "1024x1024",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Magasin",
+      "url": "/magasin",
+      "icons": [
+        {
+          "src": "/central-app-192-v28.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Nous écrire",
+      "url": "/nous-ecrire",
+      "icons": [
+        {
+          "src": "/central-app-192-v28.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

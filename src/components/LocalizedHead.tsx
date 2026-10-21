@@ -44,6 +44,21 @@ const KEYWORDS = [
   "figurine anime",
   "manga",
 ].join(", ");
+const FEED_LINKS = [
+  { file: "rss.xml", title: "Central 20158 Actus RSS" },
+  { file: "rss-selection.xml", title: "Central 20158 Sélection RSS" },
+  { file: "rss-cinema.xml", title: "Central 20158 Cinéma RSS" },
+  { file: "rss-prochainement.xml", title: "Central 20158 Prochaines sorties RSS" },
+  { file: "rss-magasin.xml", title: "Central 20158 Magasin RSS" },
+  { file: "rss-magasin-produits.xml", title: "Central 20158 Magasin produits RSS" },
+  { file: "rss-magasin-numerique.xml", title: "Central 20158 Magasin numérique RSS" },
+  { file: "rss-videos-courtes.xml", title: "Central 20158 Shorts et bandes-annonces RSS" },
+  { file: "rss-moments.xml", title: "Central 20158 Moments RSS" },
+  { file: "rss-monde.xml", title: "Central 20158 Monde RSS" },
+  { file: "rss-partenaires.xml", title: "Central 20158 Partenaires RSS" },
+  { file: "rss-contact.xml", title: "Central 20158 Contact RSS" },
+  { file: "rss-centralc20158.xml", title: "Central 20158 Centralc20158 RSS" },
+];
 
 const BASE_OG_LOCALE: Record<string, string> = {
   fr: "fr_FR", en: "en_US", es: "es_ES", de: "de_DE",
@@ -214,9 +229,13 @@ export function LocalizedHead() {
       {alternateCanonicals.map((href) => (
         <link key={`domain-alt-${href}`} rel="alternate" href={href} />
       ))}
-      <link rel="alternate" type="application/rss+xml" title="Central 20158 Actus RSS" href={`${PRIMARY_SITE}/rss.xml`} />
+      {FEED_LINKS.map((feed) => (
+        <link key={feed.file} rel="alternate" type="application/rss+xml" title={feed.title} href={`${PRIMARY_SITE}/${feed.file}`} />
+      ))}
       <link rel="alternate" type="application/atom+xml" title="Central 20158 Actus Atom" href={`${PRIMARY_SITE}/atom.xml`} />
+      <link rel="alternate" type="text/x-opml" title="Central 20158 Tous les flux" href={`${PRIMARY_SITE}/feeds.opml`} />
       <link rel="sitemap" type="application/xml" href={`${PRIMARY_SITE}/sitemap.xml`} />
+      <link rel="sitemap" type="application/xml" href={`${PRIMARY_SITE}/sitemap-videos.xml`} />
       <meta property="og:site_name" content="Central 20158" />
       <meta property="og:type" content={route === "/actus" ? "article" : "website"} />
       <meta property="og:title" content={title} />

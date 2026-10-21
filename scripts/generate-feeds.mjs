@@ -9,6 +9,8 @@
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { writeRubricFeeds, mirrorFeedsPerDomain } from "./rubric-feeds.mjs";
+import { ALL_HOSTS } from "./lib/domains.mjs";
 
 const SITE = "https://ree-3.com";
 const PUBLIC_DIR = resolve(process.cwd(), "public");
@@ -247,9 +249,28 @@ function writeVideoSitemap(catalog, prime) {
     ...videoUrl("/cinema", prime, 500),
   ].filter((v) => v.thumbnail && v.title);
 
+  const hostedEntries = ALL_HOSTS.flatMap((host) =>
+    entries.map((entry) => ({
+      ...entry,
+      loc: entry.loc.replace(SITE, `https://${host}`),
+      keywords: [
+        "ree-3",
+        "ree3",
+        "ree3franc",
+        "lovanet",
+        "animeofficiel",
+        "animemomentsofficiel",
+        "bande-annonce",
+        "trailer",
+        "short vidéo",
+        host,
+      ],
+    })),
+  );
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-${entries
+${hostedEntries
   .map(
     (v) => `  <url>
     <loc>${esc(v.loc)}</loc>
@@ -259,6 +280,7 @@ ${entries
       <video:description>${esc(v.description)}</video:description>
       <video:player_loc allow_embed="yes">${esc(v.playerLoc)}</video:player_loc>${v.publicationDate ? `\n      <video:publication_date>${v.publicationDate}</video:publication_date>` : ""}
       <video:family_friendly>yes</video:family_friendly>
+      ${v.keywords.map((k) => `<video:tag>${esc(k)}</video:tag>`).join("\n      ")}
     </video:video>
   </url>`,
   )
@@ -266,7 +288,8 @@ ${entries
 </urlset>
 `;
   writeFileSync(resolve(PUBLIC_DIR, "sitemap-videos.xml"), xml);
-  console.log(`[feeds] sitemap-videos.xml — ${entries.length} trailers`);
+  console.log(`[feeds] sitemap-videos.xml — ${hostedEntries.length} URLs vidéo (tous domaines)`);
+  return hostedEntries;
 }
 
 const articles = await fetchArticles();
@@ -304,6 +327,22 @@ const soonItems = RUBRIC_DATA.prime
 rubricRss("rss-selection.xml", "Sélection anime ree3franc", "/selection", catItems);
 rubricRss("rss-cinema.xml", "Cinéma anime ree3franc", "/cinema", primeItems);
 rubricRss("rss-prochainement.xml", "Prochaines sorties anime ree3franc", "/prochainement", soonItems);
+const shortVideoItems = [
+  ...RUBRIC_DATA.catalog.filter((x) => x.trailerId).slice(0, 140).map((x) => ({
+    id: `trailer-cat-${x.id}`,
+    title: `${x.title} — bande-annonce`,
+    link: `${SITE}/selection?anime=${x.id}`,
+    summary: (x.summary || `Trailer officiel de ${x.title}`).slice(0, 280),
+  })),
+  ...RUBRIC_DATA.prime.filter((x) => x.trailerId).slice(0, 80).map((x) => ({
+    id: `trailer-prime-${x.id}`,
+    title: `${x.title} — trailer court`,
+    link: `${SITE}/cinema?anime=${x.id}`,
+    summary: (x.summary || `Bande-annonce courte de ${x.title}`).slice(0, 280),
+  })),
+];
+writeRubricFeeds([], shortVideoItems);
+mirrorFeedsPerDomain();
 
 writeImageSitemap(articles);
 writeVideoSitemap(RUBRIC_DATA.catalog, RUBRIC_DATA.prime);

@@ -1318,6 +1318,9 @@ function Actualites() {
         <meta name="news_keywords" content="anime, manga, gaming, pop culture japonaise, actus premium" />
         <link rel="canonical" key="actualites-canonical" href={canonical} />
         <link rel="alternate" type="application/rss+xml" href={`${PRIMARY_SITE}/rss.xml`} />
+        <link rel="alternate" type="application/rss+xml" href={`${PRIMARY_SITE}/rss-videos-courtes.xml`} />
+        <link rel="alternate" type="application/atom+xml" href={`${PRIMARY_SITE}/atom.xml`} />
+        <link rel="sitemap" type="application/xml" href={`${PRIMARY_SITE}/sitemap-videos.xml`} />
         <meta property="og:type" content="website" />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
