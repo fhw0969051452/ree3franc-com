@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, ReactNode } from "react";
 
-export type CartItem = { id: string; name: string; price: number; qty: number; category: string; };
+export type CartItem = { id: string; name: string; price: number; qty: number; category: string; image?: string; marketplace?: string; affiliateUrl?: string; };
 
 type CartCtx = {
   items: CartItem[];

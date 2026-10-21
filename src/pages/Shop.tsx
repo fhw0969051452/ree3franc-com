@@ -13,7 +13,12 @@ import { ALL_PRODUCTS, loadManualProducts, loadHiddenIds, saveHiddenIds } from "
 import { ShopHeroBanner } from "@/components/ShopHeroBanner";
 import { useCart } from "@/context/CartContext";
 import { useIsAdmin } from "@/hooks/use-is-admin";
-import { Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
+import { ProductGrid } from "@/components/shop/ProductGrid";
+import { ShopBanners } from "@/components/shop/ShopBanners";
+import { ShopStudio } from "@/components/shop/ShopStudio";
+import { MARKETPLACES, marketplaceMeta, type Marketplace } from "@/data/marketplaces";
+import { loadAppearance, SHOP_STORE_EVENT } from "@/lib/shopStore";
+import { Settings2, Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
 import { videos as VIDEO_LIST } from "@/data/videos";
 import { wishlistApi, recentApi } from "@/components/shop/WidgetDock";
 
@@ -34,7 +39,16 @@ const Shop = () => {
   const { incrementEpic } = useGamification();
   const isAdmin = useIsAdmin();
   const { add, setOpen: openCart, count } = useCart();
-  const [manual] = useState<ShopProduct[]>(() => loadManualProducts());
+  const [manual, setManual] = useState<ShopProduct[]>(() => loadManualProducts());
+  const [studioOpen, setStudioOpen] = useState(false);
+  const [look, setLook] = useState(() => loadAppearance());
+  const [market, setMarket] = useState<Marketplace | "all">("all");
+  const [gallery, setGallery] = useState(0);
+  useEffect(() => {
+    const sync = () => setLook(loadAppearance());
+    window.addEventListener(SHOP_STORE_EVENT, sync);
+    return () => window.removeEventListener(SHOP_STORE_EVENT, sync);
+  }, []);
   const [hidden, setHidden] = useState<string[]>(() => loadHiddenIds());
   const [filter, setFilter] = useState<ShopCategory | "all">("all");
   const [query, setQuery] = useState("");
@@ -47,6 +61,7 @@ const Shop = () => {
     return () => window.removeEventListener("shop:wishlist-changed", h);
   }, []);
   const openProduct = (p: ShopProduct) => { 
+    setGallery(0);
 
     recentApi.push(p.id); 
     setActive(p); 
@@ -70,11 +85,12 @@ const Shop = () => {
     const q = query.trim().toLowerCase();
     let list = uniqueProducts;
     if (filter !== "all") list = list.filter((p) => p.category === filter);
+    if (market !== "all") list = list.filter((p) => (p.marketplace ?? "own") === market);
     if (q) list = list.filter((p) => p.name.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q));
     if (sort === "asc") list = [...list].sort((a, b) => a.price - b.price);
     else list = [...list].sort((a, b) => b.price - a.price);
     return list;
-  }, [uniqueProducts, filter, query, sort]);
+  }, [uniqueProducts, filter, market, query, sort]);
 
   const bestSellers = useMemo(
     () => [...uniqueProducts].sort((a, b) => (b.sold ?? 0) - (a.sold ?? 0)).slice(0, 16),
@@ -222,7 +238,7 @@ const Shop = () => {
   }, [uniqueProducts]);
 
   const addToCart = (p: ShopProduct) => {
-    add({ id: p.id, name: p.name, price: p.price, category: localizedCategoryLabel(p.category, locale) });
+    add({ id: p.id, name: p.name, price: p.price, category: localizedCategoryLabel(p.category, locale), image: p.images?.[0], marketplace: p.marketplace, affiliateUrl: p.affiliateUrl });
     incrementEpic("shop_add_cart", 1);
     openCart(true);
   };
@@ -264,8 +280,32 @@ const Shop = () => {
              <option value="desc">{t("priceDesc")}</option>
           </select>
         </div>
+        <div className="mt-3 flex flex-wrap gap-2" data-testid="shop-filters">
+          {[{ id: "all", label: "Toutes les marketplaces" }, ...MARKETPLACES].map((m) => (
+            <button key={m.id} type="button" onClick={() => setMarket(m.id as Marketplace | "all")} aria-pressed={market === m.id}
+              className={`rounded-full border px-3 py-1 text-xs ${market === m.id ? "bg-foreground text-background" : "bg-card/70"}`} data-no-glass>{m.label}</button>
+          ))}
+          {isAdmin && (
+            <Button size="sm" variant="outline" className="ml-auto rounded-full" onClick={() => setStudioOpen(true)}><Settings2 className="mr-1 h-4 w-4" />Studio boutique</Button>
+          )}
+        </div>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {[{ id: "all", label: "Tout" }, ...SHOP_CATEGORIES.filter((c) => !HIDDEN_SHOP_CATEGORIES.has(c.id))].map((c) => (
+            <button key={c.id} type="button" onClick={() => setFilter(c.id as ShopCategory | "all")} aria-pressed={filter === c.id}
+              className={`rounded-full border px-3 py-1 text-xs ${filter === c.id ? "bg-primary text-primary-foreground" : "bg-card/70"}`} data-no-glass>{c.id === "all" ? c.label : localizedCategoryLabel(c.id as ShopCategory, locale)}</button>
+          ))}
+        </div>
       </section>
 
+      <ShopBanners />
+
+      <section className="container mx-auto px-3 py-4 sm:px-4 lg:px-8">
+        <ProductGrid products={filtered} look={look} onOpen={openProduct} onAdd={addToCart} />
+      </section>
+
+      {isAdmin && (
+        <ShopStudio open={studioOpen} onOpenChange={setStudioOpen} catalog={uniqueProducts} onProductsChanged={() => setManual(loadManualProducts())} />
+      )}
 
       {/* DETAIL */}
       <Dialog open={!!active} onOpenChange={(o) => !o && setActive(null)}>
@@ -276,7 +316,7 @@ const Shop = () => {
                 <DialogTitle className="font-display text-2xl">{active.name}</DialogTitle>
                 <DialogDescription className="flex flex-wrap gap-2 items-center pt-1">
                    <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/15 text-primary">{localizedCategoryLabel(active.category, locale)}</span>
-                  <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-secondary text-foreground/80">{SOURCE_LABEL[active.source]}</span>
+                  <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-secondary text-foreground/80">{active.marketplace && active.marketplace !== "own" ? marketplaceMeta(active.marketplace).label : SOURCE_LABEL[active.source]}</span>
                   {active.type === "digital" && (
                      <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/40">{t("digital")}</span>
                   )}
@@ -284,9 +324,25 @@ const Shop = () => {
               </DialogHeader>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-3">
-                  <Product360Viewer>
-                    <ProductArtwork seed={active.id} category={active.category} label={active.name} />
-                  </Product360Viewer>
+                  {active.images?.length ? (
+                    <div className="space-y-2">
+                      <img src={active.images[Math.min(gallery, active.images.length - 1)]} alt={active.name} className="aspect-square w-full rounded-xl border border-border object-cover" />
+                      {active.images.length > 1 && (
+                        <div className="flex gap-2 overflow-x-auto">
+                          {active.images.map((src, i) => (
+                            <button key={i} type="button" onClick={() => setGallery(i)} aria-label={`Photo ${i + 1}`} className={`h-14 w-14 shrink-0 overflow-hidden rounded-md border-2 ${i === gallery ? "border-primary" : "border-transparent"}`} data-no-glass>
+                              <img src={src} alt="" className="h-full w-full object-cover" />
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <Product360Viewer>
+                      <ProductArtwork seed={active.id} category={active.category} label={active.name} />
+                    </Product360Viewer>
+                  )}
+                  {active.videoUrl && <video src={active.videoUrl} controls playsInline className="aspect-video w-full rounded-xl border border-border" />}
                   {active.video && (
                     <div className="aspect-video rounded-xl overflow-hidden border border-border">
                       <iframe

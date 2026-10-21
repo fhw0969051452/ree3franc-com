@@ -1,8 +1,9 @@
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { useState } from "react";
+import { CheckoutDialog } from "@/components/shop/CheckoutDialog";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/context/CartContext";
 import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
-import { toast } from "@/hooks/use-toast";
 import { useGamification } from "@/contexts/GamificationContext";
 import { useLocale } from "@/contexts/LocaleContext";
 
@@ -10,18 +11,19 @@ export const CartDrawer = () => {
   const { items, open, setOpen, remove, setQty, clear, total, count } = useCart();
   const { incrementEpic } = useGamification();
   const { t } = useLocale();
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
   
   const handleCheckout = () => {
     if (!items.length) return;
     incrementEpic("epic_shop_purchase", 1);
     incrementEpic("epic_shop_vip", 1);
     incrementEpic("epic_shop_whale", Math.round(total));
-    clear();
-    toast({ title: t("orderDone"), description: t("orderPreparing") });
     setOpen(false);
+    setCheckoutOpen(true);
   };
   
   return (
+    <>
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetContent
         side="right"
@@ -66,5 +68,7 @@ export const CartDrawer = () => {
         </div>
       </SheetContent>
     </Sheet>
+    <CheckoutDialog open={checkoutOpen} onOpenChange={setCheckoutOpen} />
+    </>
   );
 };

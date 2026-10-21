@@ -30,6 +30,9 @@ export type ShopProduct = {
   bullets?: string[];
   specs?: Record<string, string>;
   affiliateUrl?: string;
+  marketplace?: import("./marketplaces").Marketplace;
+  /** Vidéo directe (mp4/webm) en plus de l'identifiant YouTube. */
+  videoUrl?: string;
   shippingDays?: string;
 };
 
