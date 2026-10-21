@@ -56,7 +56,23 @@ export default function YouTubeEmbed({
   const playerRef = useRef<any>(null);
   const modeRef = useRef<"video" | "search">(videoId ? "video" : "search");
   const readyRef = useRef<boolean>(false);
+  const mutedRef = useRef(muted);
+  const autoplayRef = useRef(autoplay);
   const callbacksRef = useRef({ onUnavailable, onExhausted, onPlayerReady, onPlayerStateChange });
+
+  // Le son se règle à chaud : changer muted ne recrée plus le lecteur (ce qui coupait la lecture).
+  useEffect(() => {
+    mutedRef.current = muted;
+    autoplayRef.current = autoplay;
+    const player = playerRef.current;
+    if (!readyRef.current || !player) return;
+    try {
+      if (muted) player.mute?.();
+      else player.unMute?.();
+    } catch {
+      // ignore
+    }
+  }, [muted, autoplay]);
 
   useEffect(() => {
     callbacksRef.current = { onUnavailable, onExhausted, onPlayerReady, onPlayerStateChange };
@@ -77,7 +93,7 @@ export default function YouTubeEmbed({
       holderRef.current.appendChild(mount);
 
       const commonVars: Record<string, any> = {
-        autoplay: autoplay ? 1 : 0,
+        autoplay: autoplayRef.current ? 1 : 0,
         rel: 0,
         modestbranding: 1,
         playsinline: 1,
@@ -102,9 +118,9 @@ export default function YouTubeEmbed({
             readyRef.current = true;
             clearTimeout(watchdog);
             try {
-              if (muted) playerRef.current?.mute?.();
+              if (mutedRef.current) playerRef.current?.mute?.();
               else playerRef.current?.unMute?.();
-              if (autoplay) playerRef.current?.playVideo?.();
+              if (autoplayRef.current) playerRef.current?.playVideo?.();
               requestBestYouTubeQuality(playerRef.current);
               if (captionLang) {
                 try {
@@ -131,9 +147,9 @@ export default function YouTubeEmbed({
               if (searchQuery && playerRef.current?.cuePlaylist) {
                 try {
                   playerRef.current.cuePlaylist({ listType: "search", list: searchQuery, index: 0, startSeconds: 0 });
-                  if (muted) playerRef.current?.mute?.();
+                  if (mutedRef.current) playerRef.current?.mute?.();
                   else playerRef.current?.unMute?.();
-                  if (autoplay) playerRef.current?.playVideo?.();
+                  if (autoplayRef.current) playerRef.current?.playVideo?.();
                   callbacksRef.current.onPlayerReady?.(playerRef.current);
                   return;
                 } catch {
@@ -165,9 +181,9 @@ export default function YouTubeEmbed({
             if (searchQuery) {
               try {
                 playerRef.current?.cuePlaylist?.({ listType: "search", list: searchQuery, index: 0, startSeconds: 0 });
-                if (muted) playerRef.current?.mute?.();
+                if (mutedRef.current) playerRef.current?.mute?.();
                 else playerRef.current?.unMute?.();
-                if (autoplay) playerRef.current?.playVideo?.();
+                if (autoplayRef.current) playerRef.current?.playVideo?.();
                 requestBestYouTubeQuality(playerRef.current);
                 requestBestYouTubeQuality(playerRef.current);
                 callbacksRef.current.onPlayerReady?.(playerRef.current);
@@ -182,8 +198,27 @@ export default function YouTubeEmbed({
       }
     });
 
+    // Garde-fou : relance une lecture restée bloquée (non démarrée ou mise en file) sans toucher aux pauses voulues.
+    let lastState: number | null = null;
+    let stuckTicks = 0;
+    const keepAlive = setInterval(() => {
+      const player = playerRef.current;
+      if (disposed || !readyRef.current || !player || !autoplayRef.current || document.hidden) return;
+      try {
+        const state = player.getPlayerState?.();
+        if (state === -1 || state === 5) {
+          stuckTicks = state === lastState ? stuckTicks + 1 : 1;
+          if (stuckTicks >= 2) { player.playVideo?.(); stuckTicks = 0; }
+        } else stuckTicks = 0;
+        lastState = state;
+      } catch {
+        // ignore
+      }
+    }, 3000);
+
     return () => {
       disposed = true;
+      clearInterval(keepAlive);
       clearTimeout(watchdog);
       try {
         playerRef.current?.destroy?.();
@@ -193,7 +228,7 @@ export default function YouTubeEmbed({
       playerRef.current = null;
       callbacksRef.current.onPlayerReady?.(null);
     };
-  }, [autoplay, hideControls, muted, searchQuery, title, videoId, captionLang]);
+  }, [hideControls, searchQuery, title, videoId, captionLang]);
 
   return <div ref={holderRef} className={className ?? "absolute inset-0 h-full w-full"} aria-label={title} />;
 }

@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import PosterCoverflow from "@/components/PosterCoverflow";
+import { PlayerOverlayControls } from "@/components/PlayerOverlayControls";
 import TrailerPresentation from "@/components/TrailerPresentation";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { AudioLanguageSwitcher } from "@/components/AudioLanguageSwitcher";
@@ -424,6 +425,16 @@ export const CinemaMoviesSection = () => {
                 className="pointer-events-none absolute inset-0 h-full w-full"
               />
               <div className="absolute inset-0 z-10 cursor-pointer" onClick={togglePlay} />
+              <PlayerOverlayControls
+                isPlaying={isPlaying}
+                isMuted={muted}
+                onTogglePlay={togglePlay}
+                onToggleMute={() => {
+                  if (muted) playerRef.current?.unMute?.();
+                  else playerRef.current?.mute?.();
+                  setMuted((value) => !value);
+                }}
+              />
             </>
           ) : (
             <div className="relative flex h-full w-full items-end overflow-hidden bg-black" data-testid="movies-player-fallback">

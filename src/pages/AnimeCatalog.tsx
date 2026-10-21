@@ -204,6 +204,7 @@ query ($id: Int) {
 import { Canvas } from "@react-three/fiber";
 import { Carousel3D } from "@/components/Carousel3D";
 import PosterCoverflow from "@/components/PosterCoverflow";
+import { PlayerOverlayControls } from "@/components/PlayerOverlayControls";
 import TrailerPresentation from "@/components/TrailerPresentation";
 import { OrbitControls } from "@react-three/drei";
 
@@ -1552,6 +1553,7 @@ export default function AnimeCatalog() {
                               data-testid="catalog-player-activate-sound-overlay"
                             />
                           )}
+                          <PlayerOverlayControls isPlaying={isPlaying} isMuted={isMuted || !soundUnlocked} onTogglePlay={togglePlayback} onToggleMute={toggleMute} />
                         </div>
                       ) : (
                         <div className="relative flex h-full w-full items-end overflow-hidden">
