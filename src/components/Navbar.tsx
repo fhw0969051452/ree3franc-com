@@ -429,7 +429,7 @@ export const Navbar = () => {
     };
   }, [revealNav, clearNavCollapseTimer]);
 
-  const { count, setOpen: setCartOpen } = useCart();
+  const { count } = useCart();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const isActivePath = (to: string) => (to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`));
@@ -622,6 +622,8 @@ export const Navbar = () => {
               <div className="flex items-center gap-2">
                 <Link
                   to="/magasin"
+                  onClick={() => { if (pathname.replace(/\/$/, "").endsWith("/magasin")) window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                  data-testid="menu-cart-link"
                   className="group relative flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 shadow-inner transition-all hover:bg-white/10 hover:shadow-white/20"
                   aria-label={t("cart")}
                 >
