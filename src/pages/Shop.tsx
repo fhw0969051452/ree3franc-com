@@ -15,12 +15,14 @@ import { useCart } from "@/context/CartContext";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { ProductGrid } from "@/components/shop/ProductGrid";
 import { PaymentReturnHandler } from "@/components/shop/PaymentReturnHandler";
+import { AutoScrollRow } from "@/components/shop/AutoScrollRow";
+import { MarketplaceLogos, PaymentLogos } from "@/components/shop/BrandMarks";
 import { ShopBanners } from "@/components/shop/ShopBanners";
 import { ShopStudio } from "@/components/shop/ShopStudio";
 import { MARKETPLACES, marketplaceMeta, type Marketplace } from "@/data/marketplaces";
 import { syncShopFromRemote } from "@/lib/shopRemote";
 import { loadAppearance, SHOP_STORE_EVENT } from "@/lib/shopStore";
-import { Settings2, Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
+import { ShieldCheck, Truck as TruckIcon, RotateCcw, Headphones, Settings2, Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
 import { videos as VIDEO_LIST } from "@/data/videos";
 import { wishlistApi, recentApi } from "@/components/shop/WidgetDock";
 
@@ -46,6 +48,8 @@ const Shop = () => {
   const [look, setLook] = useState(() => loadAppearance());
   const [market, setMarket] = useState<Marketplace | "all">("all");
   const [gallery, setGallery] = useState(0);
+  const [visible, setVisible] = useState(60);
+  const goTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   useEffect(() => {
     const sync = () => { setLook(loadAppearance()); setManual(loadManualProducts()); };
     void syncShopFromRemote();
@@ -99,6 +103,11 @@ const Shop = () => {
     () => [...uniqueProducts].sort((a, b) => (b.sold ?? 0) - (a.sold ?? 0)).slice(0, 16),
     [uniqueProducts]
   );
+  const promos = useMemo(() => uniqueProducts.filter((p) => p.compareAt && p.compareAt > p.price)
+    .sort((a, b) => (1 - b.price / b.compareAt!) - (1 - a.price / a.compareAt!)).slice(0, 24), [uniqueProducts]);
+  const fresh = useMemo(() => [...manual, ...uniqueProducts.filter((p) => !manual.includes(p))].slice(0, 24), [manual, uniqueProducts]);
+  const byMarket = useMemo(() => MARKETPLACES.filter((m) => m.id !== "own")
+    .map((m) => ({ m, list: uniqueProducts.filter((p) => p.marketplace === m.id).slice(0, 24) })).filter((x) => x.list.length), [uniqueProducts]);
   const heroProducts = useMemo(() => bestSellers.slice(0, 5), [bestSellers]);
   const heroVideoIds = useMemo(() => VIDEO_LIST.slice(0, 4).map((v) => v.id), []);
 
@@ -303,9 +312,73 @@ const Shop = () => {
       <PaymentReturnHandler />
       <ShopBanners />
 
-      <section className="container mx-auto px-3 py-4 sm:px-4 lg:px-8">
-        <ProductGrid products={filtered} look={look} onOpen={openProduct} onAdd={addToCart} />
+      {/* BARRE DE CONFIANCE */}
+      <section className="container mx-auto grid grid-cols-2 gap-2 px-3 pt-4 text-xs sm:px-4 md:grid-cols-4 lg:px-8" data-testid="shop-trust">
+        {[[TruckIcon, "Livraison suivie", "Partout dans le monde"], [ShieldCheck, "Paiement sécurisé", "Carte, PayPal, Apple/Google Pay"], [RotateCcw, "Retours 14 jours", "Remboursement garanti"], [Headphones, "Support client", "Réponse sous 24 h"]].map(([Icon, title, sub]) => {
+          const I = Icon as typeof TruckIcon;
+          return <div key={title as string} className="flex items-center gap-2 rounded-xl border border-border bg-card/70 p-3"><I className="h-6 w-6 shrink-0 text-primary" /><div><p className="font-bold">{title as string}</p><p className="text-muted-foreground">{sub as string}</p></div></div>;
+        })}
       </section>
+
+      {/* NAVIGATION PAR SOUS-PAGES */}
+      <nav className="container mx-auto sticky top-24 z-20 mt-4 flex gap-2 overflow-x-auto px-3 py-2 no-scrollbar sm:px-4 lg:px-8" aria-label="Rubriques de la boutique" data-testid="shop-sections-nav">
+        {[["rayons", "Rayons"], ["best", "Meilleures ventes"], ["promos", "Promotions"], ["new", "Nouveautés"], ["marketplaces", "Marketplaces"], ["catalogue", "Catalogue complet"]].map(([id, label]) => (
+          <button key={id} type="button" onClick={() => goTo(id)} className="shrink-0 rounded-full border bg-card/80 px-4 py-1.5 text-xs font-semibold backdrop-blur" data-no-glass>{label}</button>
+        ))}
+      </nav>
+
+      <section id="rayons" className="container mx-auto scroll-mt-32 px-3 py-4 sm:px-4 lg:px-8">
+        <h2 className="mb-3 font-display text-xl font-extrabold">Nos rayons</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {SHOP_CATEGORIES.filter((c) => !HIDDEN_SHOP_CATEGORIES.has(c.id)).map((c) => {
+            const sample = uniqueProducts.find((p) => p.category === c.id);
+            return (
+              <button key={c.id} type="button" onClick={() => { setFilter(c.id); setVisible(60); goTo("catalogue"); }} className="group overflow-hidden rounded-xl border border-border bg-card/70 text-left" data-no-glass>
+                <div className="aspect-[4/3] w-full overflow-hidden">
+                  {sample?.images?.[0] ? <img src={sample.images[0]} alt="" loading="lazy" className="h-full w-full object-cover" /> : sample ? <ProductArtwork seed={sample.id} category={c.id} label={c.label} /> : null}
+                </div>
+                <p className="p-2 text-sm font-bold">{localizedCategoryLabel(c.id, locale)}</p>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {[["best", "Meilleures ventes", bestSellers], ["promos", "Promotions du moment", promos], ["new", "Nouveautés", fresh]].map(([id, title, list]) => (
+        (list as ShopProduct[]).length > 0 && (
+          <section key={id as string} id={id as string} className="container mx-auto scroll-mt-32 px-3 py-5 sm:px-4 lg:px-8">
+            <h2 className="mb-3 font-display text-xl font-extrabold">{title as string}</h2>
+            <AutoScrollRow products={list as ShopProduct[]} look={look} onOpen={openProduct} onAdd={addToCart} />
+          </section>
+        )
+      ))}
+
+      <section id="marketplaces" className="container mx-auto scroll-mt-32 px-3 py-5 sm:px-4 lg:px-8">
+        <h2 className="mb-1 font-display text-xl font-extrabold">Nos marketplaces affiliées</h2>
+        <p className="mb-3 text-sm text-muted-foreground">Sélectionnez une enseigne pour filtrer le catalogue, ou visitez sa boutique.</p>
+        <MarketplaceLogos active={market} onPick={(id) => { setMarket(id as Marketplace); setVisible(60); goTo("catalogue"); }} />
+      </section>
+
+      {byMarket.map(({ m, list }) => (
+        <section key={m.id} className="container mx-auto px-3 py-4 sm:px-4 lg:px-8">
+          <h3 className="mb-2 font-display text-lg font-bold" style={{ color: m.color }}>{m.label}</h3>
+          <AutoScrollRow products={list} look={look} onOpen={openProduct} onAdd={addToCart} />
+        </section>
+      ))}
+
+      <section id="catalogue" className="container mx-auto scroll-mt-32 px-3 py-5 sm:px-4 lg:px-8">
+        <h2 className="mb-3 font-display text-xl font-extrabold">Catalogue complet <span className="text-sm font-normal text-muted-foreground">({filtered.length.toLocaleString(locale)})</span></h2>
+        <ProductGrid products={filtered.slice(0, visible)} look={look} onOpen={openProduct} onAdd={addToCart} />
+        {visible < filtered.length && (
+          <div className="mt-4 text-center"><Button variant="outline" className="rounded-full" onClick={() => setVisible((v) => v + 60)}>Voir plus de produits</Button></div>
+        )}
+      </section>
+
+      <footer className="container mx-auto space-y-3 px-3 py-8 sm:px-4 lg:px-8" data-testid="shop-footer">
+        <h2 className="font-display text-lg font-bold">Paiements acceptés</h2>
+        <PaymentLogos />
+        <p className="text-xs text-muted-foreground">Paiements traités de façon sécurisée par Stripe et PayPal, cartes bancaires internationales acceptées. Les marques citées appartiennent à leurs propriétaires respectifs.</p>
+      </footer>
 
       {isAdmin && (
         <ShopStudio open={studioOpen} onOpenChange={setStudioOpen} catalog={uniqueProducts} onProductsChanged={() => setManual(loadManualProducts())} />
