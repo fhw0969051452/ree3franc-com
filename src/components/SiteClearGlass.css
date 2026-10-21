@@ -365,3 +365,20 @@ html:root:not([data-button-finish="dark"]) body :is(.trailer-presentation, [data
 html:root:not([data-button-finish="dark"]) body :is(.trailer-presentation, [data-testid="cinema-movies-section"], .coverflow-pearl-banner, .pearl-edge-banner) :is(.capture-pill, .chrome-rgb-pill, .cinema-chrome-pill, .shop-rgb-button):not([data-no-glass]) svg {
   color: hsl(var(--pearl-white)) !important;
 }
+
+/* Magasin : surfaces et textes en blanc nacré comme les boutons du menu, sans fond turquoise. */
+html:root body .shop-frame-clear { background: transparent !important; backdrop-filter: none !important; }
+html:root body .shop-pearl {
+  background: var(--capture-pearl-surface) !important;
+  border: 2px solid hsl(var(--control-rim)) !important;
+  box-shadow: var(--site-glass-pearl-depth) !important;
+  color: hsl(var(--capture-pearl-ink)) !important;
+}
+html:root body .shop-pearl-text {
+  background-image: var(--capture-pearl-spectrum) !important;
+  background-clip: text !important; -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important; color: transparent !important;
+  font-family: var(--font-display); font-weight: 800;
+  filter: var(--capture-pearl-label-edge);
+}
+html:root body .shop-pearl-active { outline: 3px solid hsl(var(--control-rim)); outline-offset: 2px; filter: brightness(1.05); }

@@ -279,7 +279,7 @@ const Shop = () => {
       <div className="relative isolate min-h-screen" style={{ background: look.bgColor }} data-testid="shop-page-bg">
         {look.bgVideo && <video src={look.bgVideo} autoPlay muted loop playsInline className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover" />}
         {look.bgImage && !look.bgVideo && <img src={look.bgImage} alt="" className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover" />}
-        <div className="mx-auto w-full overflow-hidden border-x-4 bg-white/95 shadow-2xl sm:my-4 sm:rounded-2xl sm:border-4" style={{ maxWidth: look.frameWidth, borderColor: look.accent }} data-testid="shop-frame">
+        <div className="shop-frame-clear mx-auto w-full overflow-hidden border-x-4 sm:my-4 sm:rounded-2xl sm:border-4" style={{ maxWidth: look.frameWidth, borderColor: look.accent }} data-testid="shop-frame">
       {/* HERO BANNER auto-slide (image + vidéo) */}
       <ShopHeroBanner
         products={heroProducts}
@@ -327,12 +327,12 @@ const Shop = () => {
       <div className="space-y-2 px-3 pt-4 sm:px-5" data-testid="shop-tabs">
         {([["own", "Boutique principale"], ["physical", "Marketplaces — Produits"], ["digital", "Marketplaces — Contenu numérique"]] as const).map(([kind, title]) => (
           <div key={kind} className="flex flex-wrap items-center gap-2">
-            <span className="w-full text-[11px] font-bold uppercase tracking-wide text-muted-foreground sm:w-auto sm:min-w-[210px]">{title}</span>
+            <span className="w-full shop-pearl-text text-[11px] uppercase tracking-wide sm:w-auto sm:min-w-[210px]">{title}</span>
             {kind === "own" ? (
-              <button type="button" onClick={() => setTab("own")} data-no-glass className="inline-flex items-center gap-2 rounded-full border-2 px-3 py-1.5 text-xs font-bold" style={{ borderColor: look.accent, background: tab === "own" ? look.accent : "transparent", color: tab === "own" ? "#fff" : undefined }}>Central 20158</button>
+              <button type="button" onClick={() => setTab("own")} className={`shop-rgb-button inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold ${tab === "own" ? "shop-pearl-active" : ""}`}><span>Central 20158</span></button>
             ) : marketplacesOfKind(kind).map((m) => (
-              <button key={m.id} type="button" onClick={() => setTab(m.id)} data-no-glass className="inline-flex items-center gap-2 rounded-full border-2 py-1 pl-1 pr-3 text-xs font-bold" style={{ borderColor: m.color, background: tab === m.id ? m.color : "transparent", color: tab === m.id ? "#fff" : undefined }}>
-                <MarketplaceLogo m={m} size={24} />{m.label}
+              <button key={m.id} type="button" onClick={() => setTab(m.id)} className={`shop-rgb-button inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-xs font-bold ${tab === m.id ? "shop-pearl-active" : ""}`}>
+                <MarketplaceLogo m={m} size={24} /><span>{m.label}</span>
               </button>
             ))}
           </div>

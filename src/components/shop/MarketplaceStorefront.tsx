@@ -41,7 +41,7 @@ export const MarketplaceStorefront = ({ meta, products, config, look, isAdmin, o
 
   return (
     <section id={`mp-${meta.id}`} className="container mx-auto scroll-mt-32 px-3 py-4 sm:px-4 lg:px-8" data-testid={`storefront-${meta.id}`}>
-      <div className="overflow-hidden rounded-2xl bg-card/60 backdrop-blur" style={{ border: `3px solid ${meta.color}`, boxShadow: `0 0 0 1px ${meta.color}33, 0 10px 30px -12px ${meta.color}88` }}>
+      <div className="overflow-hidden rounded-2xl" style={{ border: `3px solid ${meta.color}`, boxShadow: `0 0 0 1px ${meta.color}33, 0 10px 30px -12px ${meta.color}88` }}>
         <header className="relative overflow-hidden text-white" style={{ background: meta.gradient }}>
           {config.banner && <img src={config.banner} alt="" className="absolute inset-0 h-full w-full object-cover" />}
           <div className="absolute inset-0 bg-gradient-to-r from-black/55 to-transparent" />
@@ -54,25 +54,25 @@ export const MarketplaceStorefront = ({ meta, products, config, look, isAdmin, o
                 {digital && <Zap className="h-3 w-3" />}{digital ? "Clés & contenus numériques · livraison instantanée" : "Produits livrés par le marchand"}
               </p>
             </div>
-            <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-neutral-900 shadow" data-no-glass>
-              Acheter sur {meta.label}<ExternalLink className="h-4 w-4" />
+            <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="shop-rgb-button inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold">
+              <span>Acheter sur {meta.label}</span><ExternalLink className="h-4 w-4" />
             </a>
           </div>
         </header>
 
         {isAdmin && (
-          <div className="flex flex-wrap items-center gap-2 border-b border-border bg-background/60 p-2">
-            <Button size="sm" onClick={onAddProduct}><Plus className="mr-1 h-4 w-4" />Ajouter un produit</Button>
-            <Button size="sm" variant="outline" onClick={() => { setDraft(config); setEditing(v => !v); }}><Pencil className="mr-1 h-4 w-4" />Personnaliser la vitrine</Button>
-            <span className="text-xs text-muted-foreground">Visible uniquement pour vous (administrateur)</span>
+          <div className="flex flex-wrap items-center gap-2 shop-pearl p-2">
+            <Button size="sm" className="shop-rgb-button" onClick={onAddProduct}><Plus className="mr-1 h-4 w-4" />Ajouter un produit</Button>
+            <Button size="sm" variant="outline" className="shop-rgb-button" onClick={() => { setDraft(config); setEditing(v => !v); }}><Pencil className="mr-1 h-4 w-4" />Personnaliser la vitrine</Button>
+            <span className="text-xs text-neutral-700">Visible uniquement pour vous (administrateur)</span>
           </div>
         )}
         {isAdmin && editing && (
-          <div className="grid gap-2 border-b border-border bg-background/60 p-3 sm:grid-cols-2">
+          <div className="grid gap-2 shop-pearl p-3 sm:grid-cols-2">
             <Input placeholder={`Lien d'affiliation de la boutique (${meta.domain})`} value={draft.url ?? ""} onChange={e => setDraft(d => ({ ...d, url: e.target.value || undefined }))} />
             <Input placeholder="Accroche de la vitrine" value={draft.tagline ?? ""} onChange={e => setDraft(d => ({ ...d, tagline: e.target.value || undefined }))} />
             <div className="flex flex-wrap items-center gap-2 sm:col-span-2">
-              <Button type="button" size="sm" variant="outline" onClick={() => fileRef.current?.click()}><ImagePlus className="mr-1 h-4 w-4" />Image de bannière</Button>
+              <Button type="button" size="sm" variant="outline" className="shop-rgb-button" onClick={() => fileRef.current?.click()}><ImagePlus className="mr-1 h-4 w-4" />Image de bannière</Button>
               {draft.banner && <Button type="button" size="sm" variant="ghost" onClick={() => setDraft(d => ({ ...d, banner: undefined }))}>Retirer l'image</Button>}
               <input ref={fileRef} type="file" accept="image/*" hidden onChange={e => { void pickBanner(e.target.files?.[0]); e.target.value = ""; }} />
               <Button type="button" size="sm" className="ml-auto" onClick={() => { onSaveConfig(draft); setEditing(false); }}>Enregistrer</Button>
@@ -93,7 +93,7 @@ export const MarketplaceStorefront = ({ meta, products, config, look, isAdmin, o
               ))}
             </div>
           ) : (
-            <p className="py-8 text-center text-sm text-muted-foreground" data-testid={`storefront-empty-${meta.id}`}>
+            <p className="shop-pearl rounded-xl py-8 text-center text-sm text-neutral-800" data-testid={`storefront-empty-${meta.id}`}>
               Sélection {meta.label} bientôt disponible.{" "}
               <a className="underline" href={storeUrl} target="_blank" rel="noopener noreferrer sponsored">Parcourir la boutique {meta.label}</a>
             </p>
