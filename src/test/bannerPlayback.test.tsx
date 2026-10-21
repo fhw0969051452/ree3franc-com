@@ -43,4 +43,20 @@ describe('Floating banner full video playback', () => {
     act(() => vi.advanceTimersByTime(100));
     expect(container.querySelector('.premium-media-outgoing')).toBeNull();
   });
+  it('starts the transition 0.6 s before the end, once, and ignores the later ended event', async () => {
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+    vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => undefined);
+    const near = vi.fn(); const ended = vi.fn();
+    const { container } = render(<CrossfadeMedia smoothFade id="c" src="/c.mp4" kind="video" playing onNearEnd={near} onEnded={ended} />);
+    const video = container.querySelector('video');
+    if (!video) throw new Error('Missing video');
+    Object.defineProperty(video, 'duration', { value: 10 });
+    Object.defineProperty(video, 'paused', { value: false });
+    Object.defineProperty(video, 'currentTime', { value: 9.5, writable: true });
+    fireEvent.loadedData(video);
+    await act(async () => { await new Promise(r => setTimeout(r, 80)); });
+    expect(near).toHaveBeenCalledTimes(1);
+    fireEvent.ended(video);
+    expect(ended).not.toHaveBeenCalled();
+  });
 });

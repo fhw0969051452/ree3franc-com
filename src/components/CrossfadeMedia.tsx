@@ -3,7 +3,7 @@ import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
 import { useSiteVideoRef } from '@/lib/siteSound';
 
 type Media = { src: string; kind: 'image' | 'video'; id: string };
-type Props = Media & { className?: string; alt?: string; poster?: string; playing?: boolean; loop?: boolean; onEnded?: () => void; onUnavailable?: () => void; onReady?: () => void; focal?: { x: number; y: number }; testId?: string; soundPriority?: number; smoothFade?: boolean };
+type Props = Media & { className?: string; alt?: string; poster?: string; playing?: boolean; loop?: boolean; onEnded?: () => void; onNearEnd?: () => void; preloadSrc?: string; onUnavailable?: () => void; onReady?: () => void; focal?: { x: number; y: number }; testId?: string; soundPriority?: number; smoothFade?: boolean };
 /** Retain the displayed media until its replacement has decoded successfully. */
 export function CrossfadeMedia(props: Props) {
   const prefs = useMediaPreferences();
@@ -36,16 +36,17 @@ export function CrossfadeMedia(props: Props) {
     const style: CSSProperties = { objectPosition: `${point.x}% ${point.y}%` };
     const common = { className: `${props.className || ''} premium-crossfade-media premium-media-${state}`, style, 'data-testid': state === 'current' ? props.testId : undefined, onError: () => { if (state !== 'outgoing' && wanted.current === media.src) props.onUnavailable?.(); } };
     return media.kind === 'image' ? <img key={media.src} src={media.src} alt={state === 'current' ? props.alt || '' : ''} aria-hidden={state !== 'current'} draggable={false} onLoad={() => ready(media)} {...common} /> :
-      <CrossfadeVideo key={media.src} media={media} state={state} playing={props.playing !== false && !prefs.tranquil} loop={props.loop} poster={props.poster} onReady={() => ready(media)} onEnded={props.onEnded} soundPriority={props.soundPriority} {...common} />;
+      <CrossfadeVideo key={media.src} media={media} state={state} playing={props.playing !== false && !prefs.tranquil} loop={props.loop} poster={props.poster} onReady={() => ready(media)} onEnded={props.onEnded} onNearEnd={props.onNearEnd} soundPriority={props.soundPriority} {...common} />;
   };
   return <div className="premium-crossfade-stack" data-transition={props.smoothFade ? 'fade' : prefs.transition} data-smooth-fade={props.smoothFade || undefined} data-has-outgoing={Boolean(outgoing)} data-testid="crossfade-media" data-media-id={shown?.id}>
     {outgoing && renderMedia(outgoing, 'outgoing')}
     {shown && renderMedia(shown, 'current')}
     {pending.src !== shown?.src && renderMedia(pending, 'pending')}
+    {props.preloadSrc && props.preloadSrc !== props.src && pending.src === shown?.src && <video key={props.preloadSrc} src={props.preloadSrc} preload="auto" muted playsInline aria-hidden tabIndex={-1} style={{ display: 'none' }} />}
   </div>;
 }
-function CrossfadeVideo({ media, state, playing, loop, poster, onReady, onEnded, soundPriority, ...rest }: {
-  media: Media; state: string; playing: boolean; loop?: boolean; poster?: string; soundPriority?: number; onReady: () => void; onEnded?: () => void; onError?: () => void; className: string; style: CSSProperties; 'data-testid'?: string;
+function CrossfadeVideo({ media, state, playing, loop, poster, onReady, onEnded, onNearEnd, soundPriority, ...rest }: {
+  media: Media; state: string; playing: boolean; loop?: boolean; poster?: string; soundPriority?: number; onReady: () => void; onEnded?: () => void; onNearEnd?: () => void; onError?: () => void; className: string; style: CSSProperties; 'data-testid'?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const soundRef = useSiteVideoRef(soundPriority);
@@ -54,7 +55,7 @@ function CrossfadeVideo({ media, state, playing, loop, poster, onReady, onEnded,
     const video = ref.current;
     if (!video) return;
     const sync = () => {
-      if (state !== 'current' || !playing || document.hidden) video.pause();
+      if (state === 'pending' || !playing || document.hidden) video.pause();
       else void video.play().catch(() => undefined);
     };
     sync();
@@ -62,5 +63,20 @@ function CrossfadeVideo({ media, state, playing, loop, poster, onReady, onEnded,
     document.addEventListener('visibilitychange', sync);
     return () => { video.removeEventListener('canplay', sync); document.removeEventListener('visibilitychange', sync); };
   }, [state, playing]);
-  return <video ref={setRef} src={media.src} poster={poster} muted playsInline preload={state === 'outgoing' ? 'none' : 'auto'} loop={loop} controlsList="nodownload noremoteplayback" disablePictureInPicture onLoadedData={onReady} onEnded={() => { if (state === 'current' && playing) onEnded?.(); }} aria-hidden={state !== 'current'} {...rest} />;
+  const early = useRef(false);
+  const nearEnd = useRef(onNearEnd);
+  nearEnd.current = onNearEnd;
+  useEffect(() => {
+    if (state !== 'current' || !playing || loop || !nearEnd.current) return;
+    let raf = 0;
+    // Lance la bascule 0,6 s avant la fin : le clip suivant, déjà préchargé, fond sur la dernière image sans temps mort.
+    const watch = () => {
+      const v = ref.current;
+      if (v && !early.current && v.duration > 3 && !v.paused && v.duration - v.currentTime <= 0.6) { early.current = true; nearEnd.current?.(); }
+      raf = requestAnimationFrame(watch);
+    };
+    raf = requestAnimationFrame(watch);
+    return () => cancelAnimationFrame(raf);
+  }, [state, playing, loop]);
+  return <video ref={setRef} src={media.src} poster={poster} muted playsInline preload={state === 'outgoing' ? 'none' : 'auto'} loop={loop} controlsList="nodownload noremoteplayback" disablePictureInPicture onLoadedData={onReady} onEnded={() => { if (state === 'current' && playing && !early.current) onEnded?.(); }} aria-hidden={state !== 'current'} {...rest} />;
 }

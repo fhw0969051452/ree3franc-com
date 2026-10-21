@@ -190,6 +190,15 @@ export const stepBannerMedia = (delta: number) => {
   if (target >= 0) setBannerMediaIndex(target);
 };
 
+/** Prochain média de la liste de lecture (sans tirage), pour le précharger avant la fin du courant. */
+export const peekNextBannerMedia = (): BannerMedia | undefined => {
+  const ids = loadPlayOrder();
+  const currentId = shared.items[norm(index)]?.id;
+  const pos = ids.indexOf(currentId);
+  if (pos < 0 || pos + 1 >= ids.length) return undefined;
+  return shared.items.find(m => m.id === ids[pos + 1]);
+};
+
 /** Vidéos utilisables pour le mode multi-lecteurs (les images restent dans la bannière seule). */
 export const countBannerVideos = () => shared.items.filter(m => m.kind === "video").length;
 
