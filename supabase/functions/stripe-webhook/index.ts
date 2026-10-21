@@ -1,4 +1,4 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { createClient } from "npm:@supabase/supabase-js@2";
 
 // Webhook Stripe : seul moyen de marquer une commande « payée » (secret STRIPE_WEBHOOK_SECRET).
 const enc = new TextEncoder();

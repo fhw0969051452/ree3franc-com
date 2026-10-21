@@ -1,4 +1,4 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { createClient } from "npm:@supabase/supabase-js@2";
 
 // Paiement de la boutique : Stripe Checkout (cartes internationales, Apple/Google Pay, Link…) et PayPal.
 // Secrets requis : STRIPE_SECRET_KEY, PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET (PAYPAL_ENV=live|sandbox).
