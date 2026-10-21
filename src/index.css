@@ -7208,3 +7208,45 @@ body .site-mode-panel .site-mode-card-art { text-shadow: var(--mode-panel-text-s
 }
 .magnifier-lens--active { border-color: hsl(var(--control-rim, 0 0% 100%) / 1); }
 .magnifier-lens--active::after { opacity: 1; }
+
+/* ===== Barre de menu libre : glissable et ajustable en largeur ===== */
+.nav-float-grip {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  border: 1px solid hsl(0 0% 100% / .7);
+  background: hsl(0 0% 100% / .85);
+  color: hsl(0 0% 12%);
+  cursor: grab;
+  touch-action: none;
+  opacity: .55;
+  transition: opacity 160ms ease;
+}
+.nav-float-grip:hover, .nav-float-grip:active, .site-navbar[data-nav-free="true"] .nav-float-grip { opacity: 1; }
+.nav-float-grip:active { cursor: grabbing; }
+.site-navbar[data-nav-position="left"] .nav-float-grip,
+.site-navbar[data-nav-position="right"] .nav-float-grip { display: none; }
+.site-navbar[data-nav-free="true"] { inset-inline: auto; transition: none; }
+.site-navbar[data-nav-free="true"] .nav-float-resize {
+  position: absolute;
+  top: 8px;
+  right: -6px;
+  bottom: 8px;
+  z-index: 5;
+  width: 12px;
+  cursor: ew-resize;
+  touch-action: none;
+  border-radius: 999px;
+  background: hsl(0 0% 100% / .8);
+  box-shadow: 0 0 0 1px hsl(0 0% 100% / .9), 0 0 8px hsl(0 0% 100% / .6);
+}
+@media (max-width: 767px) {
+  .nav-float-grip { display: none; }
+}
