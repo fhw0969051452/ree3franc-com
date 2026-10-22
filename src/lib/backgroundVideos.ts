@@ -25,6 +25,8 @@ import gardenSky from "@/assets/space-background-2.webp.asset.json";
 const defaultBackgroundImage = "/footer-banner-background.jpg";
 
 import { MIX_FOREGROUND } from "@/lib/mixedVideos";
+import { importedBackgroundVideos } from "@/lib/importedBackgroundVideos";
+import { DRIVE_MIX_VIDEOS } from "@/lib/driveMixVideos";
 export type BackgroundVideoOption = {
   id: string;
   label: string;
@@ -63,6 +65,8 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
   { id: "bg-4", label: "Fond 6", url: video4.url },
   { id: "bg-5", label: "Fond 7", url: video5.url },
   ...VARIANT_VIDEOS,
+  ...importedBackgroundVideos,
+  ...DRIVE_MIX_VIDEOS.map((clip) => ({ id: `bg-drive-${clip.label}`, label: `Fond ${clip.label}`, url: clip.url, mediaType: "video" as const })),
   ...MIX_FOREGROUND,
 ];
 
@@ -76,7 +80,7 @@ export const getPausedStillBackground = (): BackgroundVideoOption =>
 const uniqueByUrl = (items: BackgroundVideoOption[]) =>
   items.filter((item, index) => items.findIndex((candidate) => candidate.url === item.url) === index);
 const SLIDESHOW_IMAGES = uniqueByUrl(BACKGROUND_VIDEOS.filter((item) => item.id.startsWith("bg-pix-") || item.id.startsWith("bg-garden-")));
-const SLIDESHOW_CLIPS = uniqueByUrl(BACKGROUND_VIDEOS.filter((item) => item.id.startsWith("bg-mix-")));
+const SLIDESHOW_CLIPS = uniqueByUrl(BACKGROUND_VIDEOS.filter((item) => /^bg-(mix|var|import|drive)-/.test(item.id)));
 // M\u00e9lange : une image ouvre la s\u00e9quence, les autres sont r\u00e9parties r\u00e9guli\u00e8rement entre les vid\u00e9os.
 export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = (() => {
   const mixed: BackgroundVideoOption[] = [];
@@ -200,7 +204,7 @@ export const getAllBackgrounds = (locale?: string): BackgroundVideoOption[] => [
 export const getSlideshowIds = (locale?: string): string[] => {
   const normalized = normalizeBackgroundLocale(locale);
   const all = getAllBackgrounds(normalized);
-  const restartKey = localizedStorageKey('central:foreground-slides-after-removal-v3', normalized);
+  const restartKey = localizedStorageKey('central:foreground-slides-after-removal-v4', normalized);
   if (readJson<boolean>(restartKey, false) !== true) {
     try {
       const ids = [...DEFAULT_BACKGROUND_VIDEO_SEQUENCE, ...getCustomBackgrounds(normalized).map(item => item.id)];
