@@ -5,7 +5,7 @@
 - Keep rubric gestures on safe edges; device-local radial/ring layouts use keyboard/RTL navigation, non-passive wheel events and time-based damping.
 - Share trailer presentation modes across catalogue pages; serve localized trailer versions and eight-image galleries from offline-imported static JSON, never runtime searches, so visitors trigger no paid or rate-limited lookups; fall back to cached public galleries when a title is not imported.
 - Share raised capsule styling between article modes and phone navigation using global semantic surface tokens, preserving carousel positioning transforms; persist button and rubric-carousel finishes independently in browser storage via scoped token overrides.
-- Use CDN pointers and versioned icons; logo/decorative videos retain posters. Share viewport-aware decorative playback with reduced-motion support to avoid offscreen decoding and runtime AI.
+- Use CDN pointers and versioned icons; logo/decorative videos retain posters. Share viewport-aware decorative playback (muted, gesture/watchdog retry, not gated by OS reduced-motion since the owner requires visible playback) to avoid offscreen decoding and runtime AI.
 - Keep Footer outside routes; resolve banner URL/identity together, advance on ended and retain decoded frames through fades to prevent flashes; respect local quiet-reading/focal settings.
 - Use LocaleContext and static UI dictionaries for instant interface localization without paid translation services or reloads; scope custom background images and slideshow selections by locale.
 - Share virtualized 3D carousels for catalogue media; circular indices avoid endpoints, offline trailer manifests avoid runtime searches; keep settings independently scrolling.
