@@ -9,10 +9,11 @@ describe("imported animated background", () => {
     expect(importedBackgroundVideos[0].url).toContain("53275752678554756.webm");
     expect(importedBackgroundVideos[18].url).toContain("54445326534535.webm");
     const sequence = getBackgroundVideoSequence(DEFAULT_BACKGROUND_VIDEO_ID, "ja");
-    expect(sequence.every(item => item.mediaType === "image" || /^bg-(mix|var|import|drive)-/.test(item.id))).toBe(true);
+    expect(sequence.every(item => item.mediaType === "image" || /^bg-(mix|var|import|drive)-/.test(item.id) || ["bg-latest", "bg-new-default", "bg-1", "bg-2", "bg-3", "bg-4", "bg-5", "bg-legacy"].includes(item.id))).toBe(true);
   });
   it("puts every generated, imported and Drive clip in the main background slideshow", () => {
     const sequence = getBackgroundVideoSequence(DEFAULT_BACKGROUND_VIDEO_ID, "fr").map(item => item.id);
+    for (const id of ["bg-latest", "bg-new-default", "bg-1", "bg-2", "bg-3", "bg-4", "bg-5"]) expect(sequence).toContain(id);
     expect(sequence.filter(id => id.startsWith("bg-var-"))).toHaveLength(7);
     expect(sequence.filter(id => id.startsWith("bg-import-"))).toHaveLength(19);
     expect(sequence.filter(id => id.startsWith("bg-drive-"))).toHaveLength(30);

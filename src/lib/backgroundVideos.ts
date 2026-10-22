@@ -80,7 +80,9 @@ export const getPausedStillBackground = (): BackgroundVideoOption =>
 const uniqueByUrl = (items: BackgroundVideoOption[]) =>
   items.filter((item, index) => items.findIndex((candidate) => candidate.url === item.url) === index);
 const SLIDESHOW_IMAGES = uniqueByUrl(BACKGROUND_VIDEOS.filter((item) => item.id.startsWith("bg-pix-") || item.id.startsWith("bg-garden-")));
-const SLIDESHOW_CLIPS = uniqueByUrl(BACKGROUND_VIDEOS.filter((item) => /^bg-(mix|var|import|drive)-/.test(item.id)));
+// Les 7 vidéos « Fond 1 à 7 » ouvrent le diaporama avec le fond d'origine.
+const CORE_CLIP_IDS = new Set(["bg-latest", "bg-new-default", "bg-1", "bg-2", "bg-3", "bg-4", "bg-5", "bg-legacy"]);
+const SLIDESHOW_CLIPS = uniqueByUrl(BACKGROUND_VIDEOS.filter((item) => /^bg-(mix|var|import|drive)-/.test(item.id) || CORE_CLIP_IDS.has(item.id)));
 // M\u00e9lange : une image ouvre la s\u00e9quence, les autres sont r\u00e9parties r\u00e9guli\u00e8rement entre les vid\u00e9os.
 export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = (() => {
   const mixed: BackgroundVideoOption[] = [];
@@ -204,7 +206,7 @@ export const getAllBackgrounds = (locale?: string): BackgroundVideoOption[] => [
 export const getSlideshowIds = (locale?: string): string[] => {
   const normalized = normalizeBackgroundLocale(locale);
   const all = getAllBackgrounds(normalized);
-  const restartKey = localizedStorageKey('central:foreground-slides-after-removal-v4', normalized);
+  const restartKey = localizedStorageKey('central:foreground-slides-after-removal-v5', normalized);
   if (readJson<boolean>(restartKey, false) !== true) {
     try {
       const ids = [...DEFAULT_BACKGROUND_VIDEO_SEQUENCE, ...getCustomBackgrounds(normalized).map(item => item.id)];
