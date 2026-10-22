@@ -20,7 +20,7 @@ export function DecorativeVideo({ src, fallbackSrc, poster, label, className, te
     const observer = new IntersectionObserver(entries => {
       nearby = entries.some(entry => entry.isIntersecting);
       update();
-    }, { rootMargin: "100px" });
+    }, { rootMargin: "600px" });
     observer.observe(video);
     video.addEventListener("loadeddata", update);
     video.addEventListener("canplay", update);
