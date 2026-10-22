@@ -14,7 +14,7 @@ describe("imported animated background", () => {
   it("puts every generated, imported and Drive clip in the main background slideshow", () => {
     const sequence = getBackgroundVideoSequence(DEFAULT_BACKGROUND_VIDEO_ID, "fr").map(item => item.id);
     for (const id of ["bg-latest", "bg-new-default", "bg-1", "bg-2", "bg-3", "bg-4", "bg-5"]) expect(sequence).toContain(id);
-    expect(sequence.filter(id => id.startsWith("bg-var-"))).toHaveLength(7);
+    expect(sequence.filter(id => id.startsWith("bg-var-"))).toHaveLength(9);
     expect(sequence.filter(id => id.startsWith("bg-import-"))).toHaveLength(19);
     expect(sequence.filter(id => id.startsWith("bg-drive-"))).toHaveLength(30);
     expect(sequence.filter(id => id.startsWith("bg-mix-")).length).toBeGreaterThan(20);
