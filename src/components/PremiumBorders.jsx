@@ -30,8 +30,7 @@ import { isDragDismissEnabled } from '@/lib/footerBannerPrefs';
 import { useLocale } from '@/contexts/LocaleContext';
 import './BorderBackground.css';
 import { useMediaPreferences, getMediaPreferences } from '@/lib/premiumMediaPrefs';
-import animatedBackdrop from '@/assets/videos/ferry-city-bg.mp4.asset.json';
-import animatedBackdropWebm from '@/assets/videos/ferry-city-bg.webm.asset.json';
+import { GeneratedBackgroundSlideshow } from './GeneratedBackgroundSlideshow';
 
 const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
 const BACKGROUND_IMAGE_DISPLAY_MS = 8000;
@@ -79,25 +78,6 @@ export const PremiumBorders = () => {
   const bannerHidden = isBanner && bannerHiddenState;
   // En pause : l'image encadrée d'avant-plan est masquée, une image fixe remplit le fond noir.
   const stillBackdrop = isBanner;
-  const animatedBackdropRef = useRef(null);
-  useEffect(() => {
-    const video = animatedBackdropRef.current;
-    if (!video) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => {
-      if (!isHubBandwidthRoute && !mediaPreferences.tranquil && !document.hidden) {
-        video.play().catch(() => {});
-      } else video.pause();
-    };
-    update();
-    document.addEventListener('visibilitychange', update);
-    reduced.addEventListener('change', update);
-    return () => {
-      video.pause();
-      document.removeEventListener('visibilitychange', update);
-      reduced.removeEventListener('change', update);
-    };
-  }, [playing, isHubBandwidthRoute, mediaPreferences.tranquil, stillBackdrop]);
   const isHome = /^\/(?:[a-z]{2})?\/?$/.test(pathname || '/');
   const fr = locale === 'fr';
   const frameRef = useRef(null);
@@ -364,20 +344,7 @@ export const PremiumBorders = () => {
           aria-hidden="true"
           data-testid="paused-still-background"
         />
-        <video ref={animatedBackdropRef} autoPlay
-          poster={getPausedStillBackground().url} muted loop playsInline
-          preload="auto"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-          controlsList="nodownload noremoteplayback" disablePictureInPicture disableRemotePlayback
-          data-protected-media data-testid="animated-full-background"
-          onLoadedData={() => {
-            if (!isHubBandwidthRoute && !mediaPreferences.tranquil && !document.hidden) {
-              animatedBackdropRef.current?.play().catch(() => {});
-            }
-          }}>
-          <source src={animatedBackdropWebm.url} type="video/webm" />
-          <source src={animatedBackdrop.url} type="video/mp4" />
-        </video>
+        <GeneratedBackgroundSlideshow suspended={isHubBandwidthRoute || mediaPreferences.tranquil || centerHidden} />
         </>
       ) : bannerHidden ? null : isBackgroundImage ? (
         <div ref={frameRef} className="central-slideshow-image soft-interior-frame"

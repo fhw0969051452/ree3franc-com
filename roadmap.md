@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Quatre scènes générées en 1920×1080 (~10 s chacune), versions MP4/WebM sur CDN, grand fond en lecture automatique avec sujets entiers et fondus de 800 ms avant ferry/atmosphère ; 6 tests réussis, lecture et ordre vérifiés avec relais local des fichiers CDN, bannière flottante et pause avant-plan inchangées ; publication non effectuée.
 - [x] Refaire le Répertoire : thème nacré, recherche complète sur 79 313 titres, carrousel 3D, rail de trailers, résumés et pagination défilante ; pages indexables conservées, catalogue fractionné sous 1 Mo, 5 tests réussis et parcours navigateur vérifié.
 - [ ] Connexions Google et Apple au nom de Central 20158 : les écrans des fournisseurs portent le nom des identifiants utilisés ; passage aux identifiants du propriétaire nécessaire (Google Cloud gratuit, Apple Developer 99 $/an) — en attente du choix et des identifiants.
 - [x] Rubrique du hub : icône seule dans le menu (plus le mot « Hub 3D »), nom accessible « Gare Centrale », balises et page actualisées.
