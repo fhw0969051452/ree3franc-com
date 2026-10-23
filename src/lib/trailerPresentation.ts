@@ -20,7 +20,7 @@ export const DUB_TERMS: Record<string, string> = { fr:'bande annonce VF', en:'of
 export const preloadImages = (urls: string[]) => urls.forEach(u => { const img = new Image(); img.decoding = 'async'; img.src = u; });
 export const titleName = (item: TrailerTitle) => typeof item.title === 'string' ? item.title : item.title.english || item.title.romaji || item.title.native || '';
 export const titlePoster = (item: TrailerTitle) => item.coverImage?.extraLarge || item.coverImage?.large || item.cover || item.bannerImage || item.banner || '';
-export const cleanSynopsis = (text = '') => text.replace(/<br\s*\/?\s*>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
+export const cleanSynopsis = (text?: string | null) => String(text ?? '').replace(/<br\s*\/?\s*>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
 const pending = new Map<string, Promise<string[]>>();
 const unique = (urls: (string | undefined)[]) => [...new Set(urls.filter((u): u is string => Boolean(u)))].slice(0, 8);
 const json = async (url: string) => {
