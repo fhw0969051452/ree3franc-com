@@ -67,8 +67,8 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
     {slots.map((sceneIndex, slot) => {
       const scene = GENERATED_BACKGROUND_SCENES[sceneIndex];
       if (!scene) return null;
-      return <video key={slot} ref={video => { refs.current[slot] = video; }}
-        src={scene.url} poster={scene.poster} muted playsInline preload="auto"
+      return <video key={`${slot}-${scene.id}`} ref={video => { refs.current[slot] = video; }}
+        poster={scene.poster} muted playsInline preload="auto"
         autoPlay={!suspended && slot === active}
         className="generated-background-scene"
         data-visible={slot === active || (slot === pending && fading)}
@@ -88,7 +88,10 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
           }
         }}
         controlsList="nodownload noremoteplayback" disablePictureInPicture disableRemotePlayback
-        data-protected-media aria-hidden="true" />;
+        data-protected-media aria-hidden="true">
+        <source src={scene.webm} type="video/webm" />
+        <source src={scene.url} type="video/mp4" />
+      </video>;
     })}
   </div>;
 }
