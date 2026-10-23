@@ -36,10 +36,10 @@ const EMAIL_TEMPLATES: Record<string, React.ComponentType<any>> = {
 }
 
 // Configuration
-const SITE_NAME = "ree3franc"
-const SENDER_DOMAIN = "notify.ree3franc.com"
-const ROOT_DOMAIN = "ree3franc.com"
-const FROM_DOMAIN = "ree3franc.com" // Domain shown in From address (may be root or sender subdomain)
+const SITE_NAME = "Central 20158"
+const SENDER_DOMAIN = "notify.animeofficiel.com"
+const ROOT_DOMAIN = "animeofficiel.com"
+const FROM_DOMAIN = "animeofficiel.com" // Domain shown in From address (may be root or sender subdomain)
 
 function redactEmail(email: string | null | undefined): string {
   if (!email) return '***'
@@ -53,7 +53,7 @@ function redactEmail(email: string | null | undefined): string {
 // The sample email uses a fixed placeholder (RFC 6761 .test TLD) so the Go backend
 // can always find-and-replace it with the actual recipient when sending test emails,
 // even if the project's domain has changed since the template was scaffolded.
-const SAMPLE_PROJECT_URL = "https://ree3franc-com.lovable.app"
+const SAMPLE_PROJECT_URL = "https://ree-3.com"
 const SAMPLE_EMAIL = "user@example.test"
 const SAMPLE_DATA: Record<string, object> = {
   signup: {
