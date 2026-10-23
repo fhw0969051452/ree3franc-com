@@ -34,7 +34,8 @@ export default function Repertoire() {
   const pageRail = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const controller = new AbortController(); setLoading(true); setFailed(false); setItems([]); setGenre(''); setPage(1);
-    fetch(`/directory-catalog/${rubric}.json`, { signal: controller.signal }).then(r => { if (!r.ok) throw new Error('Catalogue indisponible'); return r.json(); }).then(setItems).catch(() => { if (!controller.signal.aborted) setFailed(true); }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    const read = async (url: string) => { const response = await fetch(url, { signal: controller.signal }); if (!response.ok) throw new Error('Catalogue indisponible'); return response.json(); };
+    read(`/directory-catalog/${rubric}.json`).then(async (manifest: { parts: string[] }) => (await Promise.all(manifest.parts.map(read))).flat() as DirectoryItem[]).then(setItems).catch(() => { if (!controller.signal.aborted) setFailed(true); }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
   }, [rubric]);
   useEffect(() => { setPage(1); }, [query, genre, onlyTrailers]);

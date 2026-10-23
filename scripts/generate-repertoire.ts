@@ -112,7 +112,14 @@ function main() {
   mkdirSync(resolve(PUB, "trailer-catalog"), { recursive: true });
   mkdirSync(resolve(PUB, "directory-catalog"), { recursive: true });
   for (const r of RUBRICS) {
-    writeFileSync(resolve(PUB, `directory-catalog/${r.slug}.json`), JSON.stringify(r.items.map((i, n) => ({ id: `${r.slug}-${n}`, title: i.title, cover: i.image, year: i.year, description: i.summary, genre: fr(i.genre), trailer: i.trailer, href: i._play, rubric: r.slug }))));
+    const entries = r.items.map((i, n) => ({ id: `${r.slug}-${n}`, title: i.title, cover: i.image, year: i.year, description: i.summary, genre: fr(i.genre), trailer: i.trailer, href: i._play, rubric: r.slug }));
+    const parts: string[] = [];
+    for (let n = 0; n < entries.length; n += 2000) {
+      const name = `${r.slug}-part-${parts.length + 1}.json`;
+      parts.push(`/directory-catalog/${name}`);
+      writeFileSync(resolve(PUB, `directory-catalog/${name}`), JSON.stringify(entries.slice(n, n + 2000)));
+    }
+    writeFileSync(resolve(PUB, `directory-catalog/${r.slug}.json`), JSON.stringify({ parts, count: entries.length }));
   }
   for (const f of readdirSync(resolve(PUB, "trailer-catalog"))) if (f.endsWith(".json")) rmSync(resolve(PUB, `trailer-catalog/${f}`));
   for (const g of trailerGroups) {
