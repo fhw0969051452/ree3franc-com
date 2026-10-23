@@ -72,6 +72,7 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
         autoPlay={!suspended && slot === active}
         className="generated-background-scene"
         data-visible={slot === active || (slot === pending && fading)}
+        data-incoming={slot === pending}
         data-current={slot === active} data-scene={scene.id}
         data-testid={slot === active ? 'animated-full-background' : 'next-full-background'}
         onCanPlay={() => {
