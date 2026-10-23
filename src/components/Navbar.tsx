@@ -119,11 +119,11 @@ const clampPanelRect = (rect: PanelRect): PanelRect => {
 };
 
 const REPERTOIRE_LINKS = [
-  { to: "/repertoire.html", label: "directory", icon: BookOpen },
-  { to: "/repertoire-films.html", label: "films", icon: BookOpen },
-  { to: "/repertoire-series.html", label: "tv", icon: BookOpen },
-  { to: "/repertoire-series-anime.html", label: "animeSeries", icon: BookOpen },
-  { to: "/repertoire-films-anime.html", label: "animeFilms", icon: BookOpen },
+  { to: "/repertoire", label: "directory", icon: BookOpen },
+  { to: "/repertoire?rubric=films", label: "films", icon: BookOpen },
+  { to: "/repertoire?rubric=series", label: "tv", icon: BookOpen },
+  { to: "/repertoire?rubric=series-anime", label: "animeSeries", icon: BookOpen },
+  { to: "/repertoire?rubric=films-anime", label: "animeFilms", icon: BookOpen },
 ];
 const navPositions: NavPosition[] = ["top", "right", "bottom", "left"];
 
