@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Générer quatre vidéos 1080p depuis les images reçues, adapter le cadrage du grand fond et les lire avant les deux vidéos existantes sans modifier la bannière flottante.
 - [x] Refaire le Répertoire : thème nacré, recherche complète sur 79 313 titres, carrousel 3D, rail de trailers, résumés et pagination défilante ; pages indexables conservées, catalogue fractionné sous 1 Mo, 5 tests réussis et parcours navigateur vérifié.
 - [ ] Connexions Google et Apple au nom de Central 20158 : les écrans des fournisseurs portent le nom des identifiants utilisés ; passage aux identifiants du propriétaire nécessaire (Google Cloud gratuit, Apple Developer 99 $/an) — en attente du choix et des identifiants.
 - [x] Rubrique du hub : icône seule dans le menu (plus le mot « Hub 3D »), nom accessible « Gare Centrale », balises et page actualisées.
