@@ -1,4 +1,5 @@
 # Project architecture rules
+- Serve the interactive Répertoire from full offline directory manifests at /repertoire; keep JavaScript-free .html directory pages and sitemaps, sharing semantic pearl theme tokens, so search covers titles with and without trailers without runtime catalogue services.
 - Share static service links and key-specific decorative posters/CDN clips across promotions and Partners; never invent endorsements or business details.
 - Use shared glass rim/depth and control tint tokens without overlays or replacement transforms, preserving media and gestures.
 - Apply banner relief through shared semantic CSS tokens and delegated pointer events with individual CSS rotation, preserving carousel transforms, media controls and floating-banner resize/drag gestures.
