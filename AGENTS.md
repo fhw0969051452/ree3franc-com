@@ -1,4 +1,5 @@
 # Project architecture rules
+- Resolve React and React DOM as singletons and keep one typed toast hook; duplicate runtimes or shadow hooks can blank every route.
 - Share static service links and key-specific decorative posters/CDN clips across promotions and Partners; never invent endorsements or business details.
 - Use shared glass rim/depth and control tint tokens without overlays or replacement transforms, preserving media and gestures.
 - Apply banner relief through shared semantic CSS tokens and delegated pointer events with individual CSS rotation, preserving carousel transforms, media controls and floating-banner resize/drag gestures.
