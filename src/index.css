@@ -1058,21 +1058,21 @@ body[data-hide-decors] [data-animated-bg] {
   html {
     /* Fond de secours opaque pendant le chargement des pages et des médias.
        Il empêche tout flash blanc, bleu ou turquoise avant le premier rendu. */
-    background-color: var(--page-fallback-bg);
+    background-color: var(--page-fallback-bg, hsl(var(--page-surround, 0 0% 0%)));
     color-scheme: dark;
   }
 
   body {
     @apply antialiased;
     font-family: var(--font-body);
-    background-color: var(--page-fallback-bg);
+    background-color: var(--page-fallback-bg, hsl(var(--page-surround, 0 0% 0%)));
     color: var(--theme-fg-on-bg);
     transition: color 220ms ease;
   }
 
   #root {
     min-height: 100vh;
-    background-color: var(--page-fallback-bg);
+    background-color: var(--page-fallback-bg, hsl(var(--page-surround, 0 0% 0%)));
   }
 
   body::before {
