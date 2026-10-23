@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Corriger le conflit React/notifications et les transitions de page ; chargement Actus sans pulsation, Sélection/Actus/navigation/rechargement vérifiés sans erreur, 5 tests réussis. Publication non demandée dans ce tour.
 - [ ] Connexions Google et Apple au nom de Central 20158 : les écrans des fournisseurs portent le nom des identifiants utilisés ; passage aux identifiants du propriétaire nécessaire (Google Cloud gratuit, Apple Developer 99 $/an) — en attente du choix et des identifiants.
 - [x] Rubrique du hub : icône seule dans le menu (plus le mot « Hub 3D »), nom accessible « Gare Centrale », balises et page actualisées.
 - [ ] Retirer la mention PixVerse du grand fond — bloqué par le refus du service de retouche ; fond conservé.

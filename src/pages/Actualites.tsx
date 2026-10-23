@@ -696,12 +696,12 @@ function NewsRail({ category, items }: { category: string; items: NewsItem[] }) 
 function LoadingSkeleton() {
   return (
     <section className="container mx-auto space-y-6 px-4 py-10 lg:px-8" data-testid="actualites-loading-state">
-      <Skeleton className="h-[320px] rounded-[2rem] bg-white/10" />
+      <Skeleton className="h-[320px] rounded-[2rem] bg-muted/10 !animate-none" />
       <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-        <Skeleton className="h-[420px] rounded-[2rem] bg-white/10" />
+        <Skeleton className="h-[420px] rounded-[2rem] bg-muted/10 !animate-none" />
         <div className="space-y-5">
-          <Skeleton className="h-[200px] rounded-[2rem] bg-white/10" />
-          <Skeleton className="h-[200px] rounded-[2rem] bg-white/10" />
+          <Skeleton className="h-[200px] rounded-[2rem] bg-muted/10 !animate-none" />
+          <Skeleton className="h-[200px] rounded-[2rem] bg-muted/10 !animate-none" />
         </div>
       </div>
     </section>
@@ -926,7 +926,7 @@ function Actualites() {
         } catch { /* affiche le message ci-dessous */ }
         setError("Impossible de charger les actus premium pour le moment.");
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     };
 
@@ -1106,7 +1106,7 @@ function Actualites() {
     return <NewsArchiveSubPage />;
   }
 
-  if (loading) {
+  if (loading && !home && !listing && !detail) {
     return (
       <PageShell className="actualites-monochrome">
         <Helmet>
