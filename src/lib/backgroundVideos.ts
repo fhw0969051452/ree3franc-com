@@ -39,6 +39,7 @@ const VARIANT_VIDEOS: BackgroundVideoOption[] = [
   ["reverse", "Fond inversé"], ["miroir", "Fond miroir"], ["ralenti", "Fond ralenti"], ["teinte-cyan", "Fond cyan"],
   ["teinte-violet", "Fond violet"], ["sunset", "Fond coucher de soleil"], ["zoom", "Fond zoom"],
   ["prisme", "Fond prisme"], ["lueur-cine", "Fond lueur cinéma"],
+  ["film-1", "Film aube dorée"], ["film-2", "Film boucliers"], ["film-3", "Film bataille"], ["film-4", "Film nouveau monde"],
 ].map(([key, label]) => ({ id: `bg-var-${key}`, label, url: `/background-variants/fond-${key}.mp4`, mediaType: "video" as const }));
 
 export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
@@ -207,7 +208,7 @@ export const getAllBackgrounds = (locale?: string): BackgroundVideoOption[] => [
 export const getSlideshowIds = (locale?: string): string[] => {
   const normalized = normalizeBackgroundLocale(locale);
   const all = getAllBackgrounds(normalized);
-  const restartKey = localizedStorageKey('central:foreground-slides-after-removal-v6', normalized);
+  const restartKey = localizedStorageKey('central:foreground-slides-after-removal-v7', normalized);
   if (readJson<boolean>(restartKey, false) !== true) {
     try {
       const ids = [...DEFAULT_BACKGROUND_VIDEO_SEQUENCE, ...getCustomBackgrounds(normalized).map(item => item.id)];
