@@ -32,7 +32,8 @@ export function LoginSidePanel({ standalone = false }: { standalone?: boolean })
     <div data-login-panel onMouseLeave={scheduleClose} onMouseEnter={cancelClose}>
       <aside
         aria-hidden={!open}
-        className={standalone ? "login-side-panel-glass relative mx-auto w-full max-w-sm border rounded-lg px-6 py-8" : `login-side-panel-glass fixed left-0 top-0 z-[80] h-full w-[min(88vw,340px)] overflow-y-auto border-r px-6 py-16 shadow-2xl transition-transform duration-200 ease-out ${open ? "translate-x-0" : "-translate-x-full"}`}
+        className={standalone ? "login-side-panel-glass relative mx-auto w-full max-w-2xl rounded-[2rem] border px-7 py-8 sm:px-12 sm:py-12" : `login-side-panel-glass fixed left-0 top-0 z-[80] h-full w-[min(88vw,340px)] overflow-y-auto border-r px-6 py-16 shadow-2xl transition-transform duration-200 ease-out ${open ? "translate-x-0" : "-translate-x-full"}`}
+        data-standalone={standalone ? "true" : undefined}
         data-testid="login-side-panel"
       >
         {!standalone && <button
