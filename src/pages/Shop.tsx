@@ -275,8 +275,9 @@ const Shop = () => {
       <Helmet>
         <title>{t("shop")} | Central20158 — ree-3</title>
         <script type="application/ld+json">{JSON.stringify(shopStructuredData)}</script>
+        <link rel="stylesheet" href="/repertoire-theme.css" />
       </Helmet>
-      <div className="relative isolate min-h-screen" style={{ background: look.bgColor }} data-testid="shop-page-bg">
+      <div className="directory-page relative isolate min-h-screen" data-testid="shop-page-bg">
         {look.bgVideo && <video src={look.bgVideo} autoPlay muted loop playsInline className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover" />}
         {look.bgImage && !look.bgVideo && <img src={look.bgImage} alt="" className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover" />}
         <div className="shop-frame-clear mx-auto w-full overflow-hidden border-x-4 sm:my-4 sm:rounded-2xl sm:border-4" style={{ maxWidth: look.frameWidth, borderColor: look.accent }} data-testid="shop-frame">
