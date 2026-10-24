@@ -4612,6 +4612,7 @@ body[data-panel-tint="on"] .glass3d-surface a:not(.glass3d-plain):not([style*="b
   padding-left: 1rem;
 }
 .quicknav-floating--left {
+  display: none;
   left: 0.9rem;
 }
 .quicknav-floating--right {
