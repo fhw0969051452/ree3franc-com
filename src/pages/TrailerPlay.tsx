@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { trailerSearchImage } from "@/lib/searchMedia";
+import PosterCoverflow from "@/components/PosterCoverflow";
+import { useNavigate } from "react-router-dom";
 
 // Dedicated playback page for the trailer long tail: reads the per-rubric
 // manifest generated at build time (public/trailer-catalog/<rubric>.json) and
@@ -23,13 +25,15 @@ const RUBRIC_LABEL: Record<string, string> = {
 export default function TrailerPlay() {
   const { rubricSlug = "", itemSlug = "" } = useParams();
   const [entry, setEntry] = useState<Entry | null | undefined>(undefined); // undefined = loading
+  const [related, setRelated] = useState<Entry[]>([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     let alive = true;
     setEntry(undefined);
     fetch(`/trailer-catalog/${rubricSlug}.json`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("manifest"))))
-      .then((list: Entry[]) => { if (alive) setEntry(list.find((e) => e.s === itemSlug) ?? null); })
+      .then((list: Entry[]) => { if (!alive) return; const i = list.findIndex((e) => e.s === itemSlug); setEntry(i >= 0 ? list[i] : null); const from = Math.max(0, i - 12); setRelated(list.slice(from, from + 25).filter((e) => e.s !== itemSlug && ytEmbed(e.tr))); })
       .catch(() => { if (alive) setEntry(null); });
     return () => { alive = false; };
   }, [rubricSlug, itemSlug]);
@@ -58,7 +62,7 @@ export default function TrailerPlay() {
   const back = `/repertoire-${rubricSlug}.html`;
 
   return (
-    <main className="min-h-screen bg-[#06100c] text-[#e8fff6] px-4 py-8 max-w-3xl mx-auto">
+    <main className="directory-page"><div className="directory-inner max-w-4xl">
       <Helmet>
         <title>{`Bande-annonce ${entry?.t ?? ""} | Central20158 — ree-3`}</title>
         <meta name="description" content={`${entry?.d?.slice(0, 140) || `Bande-annonce ${entry?.t ?? ""}`} — Central20158, ree-3.com.`} />
@@ -67,6 +71,7 @@ export default function TrailerPlay() {
         <meta property="og:url" content={`https://ree-3.com/lecture/${rubricSlug}/${itemSlug}`} />
         <meta property="og:image" content={trailerSearchImage(entry?.i)} />
         <meta name="twitter:image" content={trailerSearchImage(entry?.i)} />
+        <link rel="stylesheet" href="/repertoire-theme.css" />
         <link rel="canonical" href={`https://ree-3.com/lecture/${rubricSlug}/${itemSlug}`} />
       </Helmet>
       {entry === undefined && <p className="text-sm opacity-70">Chargement de la bande-annonce…</p>}
@@ -74,16 +79,17 @@ export default function TrailerPlay() {
         <div className="space-y-4">
           <h1 className="text-2xl font-semibold">Bande-annonce introuvable</h1>
           <p className="text-sm opacity-80">Ce titre n'est pas dans le répertoire actuel.</p>
-          <Link to="/selection" className="text-[#00ff9d] underline">Ouvrir la Sélection</Link>
+          <Link to="/selection" className="directory-pill">Ouvrir la Sélection</Link>
         </div>
       )}
       {entry && (
         <article className="space-y-4">
-          <h1 className="text-2xl font-semibold text-white">
+          <p className="directory-kicker">CENTRAL 20158 · BANDE-ANNONCE</p>
+          <h1 className="directory-title">
             Bande-annonce {entry.t}
             {entry.y ? ` (${entry.y})` : ""}
           </h1>
-          <figure className="relative w-full aspect-video bg-black rounded-xl overflow-hidden">
+          <figure className="relative w-full aspect-video bg-muted rounded-lg overflow-hidden">
             {embed ? (
               <iframe
                 src={embed}
@@ -100,26 +106,33 @@ export default function TrailerPlay() {
                   href={entry.tr}
                   target="_blank"
                   rel="nofollow noopener"
-                  className="relative z-10 rounded-full bg-[#0c1d16]/90 px-6 py-3 text-[#00ff9d] font-semibold border border-[#10b981]/60"
+                  className="directory-pill relative z-10 font-semibold"
                 >
                   ▶ Lire la bande-annonce chez le diffuseur
                 </a>
               </div>
             )}
           </figure>
-          <p className="text-sm text-[#9fe]">
+          <p className="text-sm directory-muted">
             {entry.y ? `${entry.y} · ` : ""}
             {entry.g} — lecture de la bande-annonce sur Central 20158.
           </p>
           {entry.d && <p className="text-sm leading-relaxed opacity-90">{entry.d}</p>}
-          <p className="text-sm space-x-3">
-            <a href={back} className="text-[#00ff9d] underline">← Retour au répertoire</a>
-            <Link to={RUBRIC_LABEL[rubricSlug] === "Films" || rubricSlug === "films-anime" ? "/cinema" : "/selection"} className="text-[#22d3ee] underline">
+          <p className="flex flex-wrap gap-3 text-sm">
+            <a href={back} className="directory-pill">← Retour au répertoire</a>
+            <Link to={RUBRIC_LABEL[rubricSlug] === "Films" || rubricSlug === "films-anime" ? "/cinema" : "/selection"} className="directory-pill">
               Ouvrir la rubrique du site
             </Link>
           </p>
         </article>
       )}
+      {related.length > 0 && (
+        <section aria-label="Autres bandes-annonces" className="mt-10">
+          <h2>Autres bandes-annonces · {RUBRIC_LABEL[rubricSlug] ?? "Répertoire"}</h2>
+          <PosterCoverflow items={related.map((e) => ({ id: e.s, title: e.t, cover: e.i, year: e.y, genre: e.g, description: e.d, trailer: e.tr }))} onSelect={(it) => navigate(`/lecture/${rubricSlug}/${String(it.id)}`)} infinite borderless />
+        </section>
+      )}
+      </div>
     </main>
   );
 }
