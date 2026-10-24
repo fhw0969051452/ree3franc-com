@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import { trailerSearchImage } from "@/lib/searchMedia";
 import PosterCoverflow from "@/components/PosterCoverflow";
 import { useNavigate } from "react-router-dom";
+import { youtubeVideoId } from "@/lib/youtubeVideoId";
 
 // Dedicated playback page for the trailer long tail: reads the per-rubric
 // manifest generated at build time (public/trailer-catalog/<rubric>.json) and
@@ -11,8 +12,8 @@ import { useNavigate } from "react-router-dom";
 type Entry = { s: string; t: string; y?: string; i: string; g: string; tr: string; d?: string };
 
 const ytEmbed = (u = "") => {
-  const m = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-  return m ? `https://www.youtube.com/embed/${m[1]}?rel=0&modestbranding=1` : null;
+  const id = youtubeVideoId(u);
+  return id ? `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1` : null;
 };
 
 const RUBRIC_LABEL: Record<string, string> = {
@@ -39,9 +40,10 @@ export default function TrailerPlay() {
   }, [rubricSlug, itemSlug]);
 
   const embed = entry ? ytEmbed(entry.tr) : null;
+  const displayTitle = entry?.t ?? itemSlug.split("-").filter(Boolean).map(word => `${word[0]?.toUpperCase() ?? ""}${word.slice(1)}`).join(" ");
 
   useEffect(() => {
-    if (!entry) return;
+    if (!entry || !embed) return;
     const ld = {
       "@context": "https://schema.org",
       "@type": "VideoObject",
@@ -77,8 +79,8 @@ export default function TrailerPlay() {
       {entry === undefined && <p className="text-sm opacity-70">Chargement de la bande-annonce…</p>}
       {entry === null && (
         <div className="space-y-4">
-          <h1 className="text-2xl font-semibold">Bande-annonce introuvable</h1>
-          <p className="text-sm opacity-80">Ce titre n'est pas dans le répertoire actuel.</p>
+          <h1 className="text-2xl font-semibold">Bande-annonce {displayTitle} non disponible</h1>
+          <p className="text-sm opacity-80">Aucune bande-annonce YouTube vérifiée n’est disponible pour ce titre dans le catalogue actuel.</p>
           <Link to="/selection" className="directory-pill">Ouvrir la Sélection</Link>
         </div>
       )}
@@ -102,14 +104,9 @@ export default function TrailerPlay() {
             ) : (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
                 <img src={entry.i} alt={`Bande-annonce ${entry.t}`} className="absolute inset-0 h-full w-full object-cover opacity-40" />
-                <a
-                  href={entry.tr}
-                  target="_blank"
-                  rel="nofollow noopener"
-                  className="directory-pill relative z-10 font-semibold"
-                >
-                  ▶ Lire la bande-annonce chez le diffuseur
-                </a>
+                <p className="directory-pill relative z-10 font-semibold">
+                  Aucune bande-annonce YouTube vérifiée n’est disponible pour ce titre.
+                </p>
               </div>
             )}
           </figure>

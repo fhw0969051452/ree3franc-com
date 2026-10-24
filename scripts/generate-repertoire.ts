@@ -6,6 +6,7 @@ import { resolve } from "node:path";
 import searchImage from "../src/assets/search/central-search-default.png.asset.json";
 import { SITE_ALIAS_KEYWORDS, SITE_ALIASES } from "../src/lib/siteAliases";
 import { loadState, saveState, syncState, signature, lastmodDate } from "./lib/trailer-state.mjs";
+import { youtubeVideoId } from "../src/lib/youtubeVideoId";
 
 const BASE = "https://ree-3.com";
 /** Visuel du logo du menu affiché sur chaque carte de bande-annonce dans les moteurs de recherche. */
@@ -27,15 +28,16 @@ const pageUrl = (r: string, n: number) => `/repertoire-${r}${n > 1 ? `-${n}` : "
 // Dedicated trailer play pages: static .html for the top YouTube trailers (capped
 // well below the 50,000-file publish limit), dynamic /lecture/… routes for the rest.
 const MAX_TRAILER_PAGES = Math.max(0, Number(process.env.MAX_TRAILER_PAGES ?? 12000));
-const ytId = (u = "") => { const m = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/); return m ? m[1] : ""; };
+const ytId = (u = "") => youtubeVideoId(u) ?? "";
 
 const GENRE_FR: Record<string, string> = { Action: "Action", Adventure: "Aventure", Comedy: "Comédie", Drama: "Drame", Fantasy: "Fantastique", Horror: "Horreur", Mystery: "Mystère", Romance: "Romance", "Sci-Fi": "Science-fiction", "Science-Fiction": "Science-fiction", "Slice of Life": "Tranche de vie", Sports: "Sport", Supernatural: "Surnaturel", Thriller: "Thriller", Crime: "Policier", Family: "Famille", Documentary: "Documentaire", History: "Histoire", Music: "Musique", Musical: "Comédie musicale", War: "Guerre", Western: "Western", Children: "Jeunesse", Kids: "Jeunesse", "Kids & Family": "Famille", Ecchi: "Ecchi", Mecha: "Mecha", "Mahou Shoujo": "Magical girl", Psychological: "Psychologique", Legal: "Judiciaire", Medical: "Médical", Espionage: "Espionnage", Food: "Cuisine", Travel: "Voyage", Nature: "Nature", Scripted: "Fiction", Reality: "Téléréalité", "Talk Show": "Talk-show", "Game Show": "Jeu télévisé", News: "Information", Variety: "Divertissement", Sport: "Sport" };
 const fr = (g: string) => GENRE_FR[g] ?? g;
 
 function card(i: Item, r: Rubric) {
   const label = r.slug.includes("film") ? "film" : "série";
-  const alt = `${i.title}${i.year ? ` (${i.year})` : ""} — affiche ${label}${i.trailer ? " et bande-annonce" : ""}`;
-  return `<li><img src="${esc(i.image)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="180" height="270"><h4>${esc(i.title)}</h4><p class="y">${i.year ? esc(i.year) + " · " : ""}${esc(fr(i.genre))}</p>${i.summary ? `<p>${esc(clip(i.summary))}</p>` : ""}${i.trailer ? `<a href="${esc(i._play || i.trailer)}">▶ Bande-annonce ${esc(i.title)}</a>` : ""}</li>`;
+  const video = ytId(i.trailer);
+  const alt = `${i.title}${i.year ? ` (${i.year})` : ""} — affiche ${label}${video ? " et bande-annonce" : ""}`;
+  return `<li><img src="${esc(i.image)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="180" height="270"><h4>${esc(i.title)}</h4><p class="y">${i.year ? esc(i.year) + " · " : ""}${esc(fr(i.genre))}</p>${i.summary ? `<p>${esc(clip(i.summary))}</p>` : ""}${video ? `<a href="${esc(i._play || i.trailer)}">▶ Bande-annonce ${esc(i.title)}</a>` : ""}</li>`;
 }
 
 const WEBSITE_LD = { "@context": "https://schema.org", "@type": "WebSite", name: "Central 20158", alternateName: [...SITE_ALIASES], url: BASE + "/", inLanguage: "fr-FR", publisher: { "@type": "Organization", name: "Central 20158", alternateName: ["ree-3", "ree3franc", "Anime Officiel"], url: BASE + "/" } };
@@ -71,7 +73,7 @@ function main() {
   for (const f of readdirSync(PUB)) if (/^repertoire.*\.html$/.test(f)) rmSync(resolve(PUB, f));
   const sitemapUrls: string[] = []; const perRubric: Record<string, string[]> = {};
   const total = RUBRICS.reduce((n, r) => n + r.items.length, 0);
-  const trailers = RUBRICS.reduce((n, r) => n + r.items.filter((i) => i.trailer).length, 0);
+  const trailers = RUBRICS.reduce((n, r) => n + r.items.filter((i) => ytId(i.trailer)).length, 0);
 
   // Dedicated playback pages: static /trailer/<rubric>/<slug>.html for the top
   // YouTube trailers, dynamic /lecture/<rubric>/<slug> for the long tail; every
@@ -114,7 +116,7 @@ function main() {
   mkdirSync(resolve(PUB, "trailer-catalog"), { recursive: true });
   mkdirSync(resolve(PUB, "directory-catalog"), { recursive: true });
   for (const r of RUBRICS) {
-    const entries = r.items.map((i, n) => ({ id: `${r.slug}-${n}`, title: i.title, cover: i.image, year: i.year, description: i.summary, genre: fr(i.genre), trailer: i.trailer, href: i._play, rubric: r.slug }));
+    const entries = r.items.map((i, n) => ({ id: `${r.slug}-${n}`, title: i.title, cover: i.image, year: i.year, description: i.summary, genre: fr(i.genre), trailer: ytId(i.trailer) ? i.trailer : undefined, href: ytId(i.trailer) ? i._play : undefined, rubric: r.slug }));
     const parts: string[] = [];
     for (let n = 0; n < entries.length; n += 2000) {
       const name = `${r.slug}-part-${parts.length + 1}.json`;
@@ -125,7 +127,7 @@ function main() {
   }
   for (const f of readdirSync(resolve(PUB, "trailer-catalog"))) if (f.endsWith(".json")) rmSync(resolve(PUB, `trailer-catalog/${f}`));
   for (const g of trailerGroups) {
-    writeFileSync(resolve(PUB, `trailer-catalog/${g.rub.slug}.json`), JSON.stringify(g.items.map((i) => ({ s: slugOf.get(i), t: i.title, y: i.year || undefined, i: i.image, g: fr(i.genre), tr: i.trailer, d: i.summary ? clip(i.summary, 160) : undefined }))));
+    writeFileSync(resolve(PUB, `trailer-catalog/${g.rub.slug}.json`), JSON.stringify(g.items.map((i) => ({ s: slugOf.get(i), t: i.title, y: i.year || undefined, i: i.image, g: fr(i.genre), tr: ytId(i.trailer) ? i.trailer : undefined, d: i.summary ? clip(i.summary, 160) : undefined }))));
   }
   mkdirSync(resolve(PUB, "trailer"), { recursive: true });
   for (const g of trailerGroups) {
@@ -220,6 +222,7 @@ function main() {
   const trailerEntries: { path: string; sig: string; i: Item; loc: string }[] = [];
   for (const g of trailerGroups) {
     for (const i of g.items) {
+      if (!ytId(i.trailer)) continue;
       const s = slugOf.get(i)!;
       const path = staticPlay.has(`${g.rub.slug}|${s}`) ? `/trailer/${g.rub.slug}/${s}.html` : `/lecture/${g.rub.slug}/${s}`;
       if (seenPaths.has(path)) continue;

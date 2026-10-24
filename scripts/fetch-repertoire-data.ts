@@ -45,7 +45,7 @@ async function series() {
     const j = await r.json();
     for (const s of j) {
       if (!s.image?.medium || s.type === "Animation" || (s.genres || []).includes("Anime")) continue;
-      out.push({ title: s.name, year: s.premiered?.slice(0, 4), summary: strip(s.summary), image: s.image.original, genre: s.genres?.[0] || s.type || "Série", trailer: s.officialSite || undefined, kind: "serie" });
+      out.push({ title: s.name, year: s.premiered?.slice(0, 4), summary: strip(s.summary), image: s.image.original, genre: s.genres?.[0] || s.type || "Série", kind: "serie" });
     }
     if (p % 20 === 0) { save("series", out); console.log("series page", p, out.length); }
     await sleep(600);

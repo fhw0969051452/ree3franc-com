@@ -1,4 +1,5 @@
 import type { UpcomingMedia } from "@/lib/upcomingFeed";
+import { youtubeVideoId } from "@/lib/youtubeVideoId";
 
 export const wrapTrailerIndex = (index: number, count: number) => count > 0 ? ((index % count) + count) % count : 0;
 export type StaticTrailer = { s: string; t: string; i?: string; tr?: string; d?: string; g?: string; y?: string };
@@ -6,7 +7,7 @@ export function normalizeStaticTrailers(rows: StaticTrailer[]): UpcomingMedia[] 
   const seen = new Set<string>();
   const result: UpcomingMedia[] = [];
   for (const row of rows) {
-    const video = row.tr?.match(/(?:[?&]v=|youtu\.be\/|embed\/)([\w-]{11})(?:[^\w-]|$)/)?.[1];
+    const video = youtubeVideoId(row.tr);
     if (!video || seen.has(video)) continue;
     seen.add(video);
     result.push({ id: -(result.length + 1), title: { romaji: row.t, english: row.t },

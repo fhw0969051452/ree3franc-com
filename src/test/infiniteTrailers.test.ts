@@ -12,6 +12,7 @@ describe("rotation sans extrémités", () => {
     expect(normalizeStaticTrailers([
       { s: "a", t: "A", tr: "https://youtu.be/abcdefghijk" },
       { s: "b", t: "B", tr: "https://www.youtube.com/watch?v=abcdefghijk" },
+      { s: "c", t: "Faux domaine", tr: "https://notyoutube.com/watch?v=zyxwvutsrqp" },
       { s: "c", t: "C" },
     ])).toHaveLength(1);
   });
