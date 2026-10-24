@@ -47,7 +47,6 @@ import { LocaleProvider } from "./contexts/LocaleContext";
 
 import { GlobalTranslateWidget } from "./components/GlobalTranslateWidget";
 import { FloatingDock, FloatingDockSlot } from "./components/FloatingDock";
-import QuickAccessBubble from "./components/QuickAccessBubble";
 import { CardSkinBubble } from "./components/CardSkinBubble";
 import MagasinQuickBubble from "./components/MagasinQuickBubble";
 import CatalogCardColorBubble from "./components/CatalogCardColorBubble";
@@ -222,7 +221,6 @@ const AppShell = () => {
       {!isHubPreviewRoute && (
         <FloatingDock>
           <FloatingDockSlot><ThemeBubble /></FloatingDockSlot>
-          <FloatingDockSlot><QuickAccessBubble /></FloatingDockSlot>
           <FloatingDockSlot><Mobile3DSettingsToggle /></FloatingDockSlot>
           <FloatingDockSlot><GlobalTranslateWidget /></FloatingDockSlot>
           <FloatingDockSlot><CardSkinBubble /></FloatingDockSlot>
