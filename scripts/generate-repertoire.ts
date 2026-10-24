@@ -178,11 +178,11 @@ function main() {
       const chunk = sorted.slice((p - 1) * PER_PAGE, p * PER_PAGE);
       const groups: [string, Item[]][] = [];
       for (const i of chunk) { const g = fr(i.genre); const last = groups[groups.length - 1]; if (last?.[0] === g) last[1].push(i); else groups.push([g, [i]]); }
-      const pg = `<p class="pg">Pages : ${Array.from({ length: pages }, (_, k) => k + 1 === p ? `<b>${k + 1}</b>` : `<a href="${pageUrl(r.slug, k + 1)}">${k + 1}</a>`).join("")}</p>`;
       const range = groups[0][0] === groups[groups.length - 1][0] ? groups[0][0] : `${groups[0][0]} – ${groups[groups.length - 1][0]}`;
       const path = pageUrl(r.slug, p);
       const hero = chunk.find((i) => ytId(i.trailer));
       const heroHtml = hero ? `<figure class="player"><iframe src="https://www.youtube.com/embed/${ytId(hero.trailer)}" title="${esc(hero.title)} — bande-annonce" loading="lazy" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe><figcaption>${esc(hero.title)} — bande-annonce</figcaption></figure>` : "";
+      const heroLd = hero ? [{ "@context": "https://schema.org", "@type": "VideoObject", name: `${hero.title} — bande-annonce | Central 20158`, description: clip(hero.summary || `Bande-annonce de ${hero.title} sur Central 20158 (ree-3.com).`, 200), thumbnailUrl: BRAND_THUMB, embedUrl: `https://www.youtube.com/embed/${ytId(hero.trailer)}`, contentUrl: hero.trailer, uploadDate: `${hero.year || "2024"}-01-01` }] : [];
       const reel = chunk.filter((i) => ytId(i.trailer)).slice(0, 24);
       const reelHtml = reel.length ? `<section class="static-reel" aria-label="Carrousel de bandes-annonces">${reel.map((i) => `<a href="${esc(i._play || pageUrl(r.slug, p))}"><img src="${esc(i.image)}" alt="${esc(i.title)}" loading="lazy" width="180" height="270"><span>${esc(i.title)}</span></a>`).join("")}</section>` : "";
       const pg = `<nav class="pg" aria-label="Pages">${Array.from({ length: pages }, (_, k) => k + 1 === p ? `<b aria-current="page">${k + 1}</b>` : `<a href="${pageUrl(r.slug, k + 1)}">${k + 1}</a>`).join("")}</nav>`;
