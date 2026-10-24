@@ -1,12 +1,12 @@
 .border-background-layer { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .generated-background-slideshow { position: absolute; inset: 0; background: hsl(var(--page-surround)); overflow: hidden; }
-.generated-background-slideshow[data-home="true"] {
+.generated-background-slideshow {
   background:
     radial-gradient(ellipse at 8% 50%, hsl(var(--slideshow-letterbox-pearl) / .96), hsl(var(--slideshow-letterbox-pearl-border) / .65) 72%),
     radial-gradient(ellipse at 92% 50%, hsl(var(--slideshow-letterbox-pearl) / .96), hsl(var(--slideshow-letterbox-pearl-border) / .65) 72%),
     linear-gradient(145deg, hsl(var(--slideshow-letterbox-pearl)), hsl(var(--slideshow-letterbox-pearl-border) / .5));
 }
-.generated-background-slideshow[data-home="true"]::after {
+.generated-background-slideshow::after {
   content: "";
   position: absolute;
   z-index: 2;
@@ -77,7 +77,7 @@
 .border-background-toolbar { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 65; display: flex; align-items: center; border: 1px solid hsl(var(--border)); border-radius: 8px; background: hsl(var(--background) / .92); color: hsl(var(--foreground)); }
 .border-background-toolbar button[aria-pressed="true"] { color: hsl(var(--primary)); background: hsl(var(--accent)); }
 @keyframes border-ribbon-roll { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
-@media (max-width: 600px) { .generated-background-slideshow[data-home="true"]::after { inset: 6px; border-radius: 13px; }
+@media (max-width: 600px) { .generated-background-slideshow::after { inset: 6px; border-radius: 13px; }
 .border-background-toolbar button { width: 36px; height: 36px; } }
 @media (prefers-reduced-motion: reduce) { .border-background-ribbon { animation: none; transform: none; } }
 /* Bannière d'avant-plan : fermeture et réglage de taille, cliquables malgré la couche inerte. */

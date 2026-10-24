@@ -344,7 +344,7 @@ export const PremiumBorders = () => {
           aria-hidden="true"
           data-testid="paused-still-background"
         />
-        <GeneratedBackgroundSlideshow suspended={isHubBandwidthRoute || mediaPreferences.tranquil || centerHidden} home={isHome} />
+        <GeneratedBackgroundSlideshow suspended={isHubBandwidthRoute || mediaPreferences.tranquil || centerHidden} />
         </>
       ) : bannerHidden ? null : isBackgroundImage ? (
         <div ref={frameRef} className="central-slideshow-image soft-interior-frame"

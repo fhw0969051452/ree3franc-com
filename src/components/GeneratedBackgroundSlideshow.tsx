@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { GENERATED_BACKGROUND_SCENES, nextBackgroundScene } from '@/lib/generatedBackgroundScenes';
 
 /** Two decoders only: retain the ended frame until the next clip is playing. */
-export function GeneratedBackgroundSlideshow({ suspended, home = false }: { suspended: boolean; home?: boolean }) {
+export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean }) {
   const refs = useRef<(HTMLVideoElement | null)[]>([null, null]);
   const [slots, setSlots] = useState([0, 1]);
   const [active, setActive] = useState(0);
@@ -63,7 +63,7 @@ export function GeneratedBackgroundSlideshow({ suspended, home = false }: { susp
     }, 800);
   };
 
-  return <div className="generated-background-slideshow" data-home={home ? 'true' : undefined} data-testid="generated-background-slideshow">
+  return <div className="generated-background-slideshow" data-testid="generated-background-slideshow">
     {slots.map((sceneIndex, slot) => {
       const scene = GENERATED_BACKGROUND_SCENES[sceneIndex];
       if (!scene) return null;
