@@ -12,6 +12,7 @@ import Index from "./pages/Index";
 import RootLandingPage from "./pages/RootLandingPage";
 import PrimeVideo from "./pages/PrimeVideo";
 import Shop from "./pages/Shop";
+import ShopAdmin from "./pages/ShopAdmin";
 import HubGare from "./pages/HubGare";
 import Contact from "./pages/Contact";
 import Legals from "./pages/Legals";
@@ -77,6 +78,7 @@ const APP_ROUTES: Array<{ path: string; element: JSX.Element }> = [
   { path: "/moments", element: <Index /> },
   { path: "/cinema", element: <PrimeVideo /> },
   { path: "/magasin", element: <Shop /> },
+  { path: "/admin/magasin", element: <ShopAdmin /> },
   { path: "/hub-gare", element: <HubGare /> },
   { path: "/partenaires", element: <Partners /> },
   { path: "/nous-ecrire", element: <Contact /> },

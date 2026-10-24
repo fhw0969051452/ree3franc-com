@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { Helmet } from "react-helmet-async";
 import { PageShell } from "@/components/PageShell";
@@ -320,7 +321,10 @@ const Shop = () => {
             <option value="asc">{t("priceAsc")}</option>
             <option value="desc">{t("priceDesc")}</option>
           </select>
-          {isAdmin && <Button size="sm" variant="outline" className="rounded-full" onClick={() => openStudioFor()}><Settings2 className="mr-1 h-4 w-4" />Studio boutique</Button>}
+          {isAdmin && <>
+            <Button asChild size="sm" variant="outline" className="rounded-full"><Link to="/admin/magasin"><Settings2 className="mr-1 h-4 w-4" />Administration magasin</Link></Button>
+            <Button size="sm" variant="outline" className="rounded-full" onClick={() => openStudioFor()}>Studio rapide</Button>
+          </>}
         </div>
       </section>
 

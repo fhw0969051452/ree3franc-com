@@ -8,8 +8,8 @@ import { SHOP_CATEGORIES, type ShopCategory, type ShopProduct } from "@/data/sho
 import { saveManualProducts, loadManualProducts } from "@/data/generatedProducts";
 import { MARKETPLACES, detectMarketplace, marketplaceMeta, type Marketplace } from "@/data/marketplaces";
 import {
-  fileToDataUrl, loadAppearance, loadBanners, saveAppearance, saveBanners,
-  type Order, type ShopBanner,
+  fileToDataUrl, loadAppearance, loadBanners, loadMarketplaceConfigs, saveAppearance, saveBanners,
+  saveMarketplaceConfigs, type MarketplaceConfig, type Order, type ShopBanner,
 } from "@/lib/shopStore";
 import { remoteDeleteProduct, remoteLoadOrders, remoteSaveProduct, remoteSaveSetting, remoteSetOrderStatus, uploadShopMedia } from "@/lib/shopRemote";
 import { useEffect } from "react";
@@ -28,15 +28,84 @@ const blank = (): ShopProduct => ({
 } as ShopProduct);
 const STATUS: Record<Order["status"], string> = { pending_payment: "En attente de paiement", paid: "Payée", shipped: "Expédiée", cancelled: "Annulée" };
 
-type Props = { presetMarketplace?: Marketplace; open: boolean; onOpenChange: (v: boolean) => void; catalog: ShopProduct[]; onProductsChanged: () => void; };
+type Props = { presetMarketplace?: Marketplace; open: boolean; onOpenChange: (v: boolean) => void; catalog: ShopProduct[]; onProductsChanged: () => void; embedded?: boolean; };
+
+const parseProductImport = (text: string, fileName: string): ShopProduct[] => {
+  const rows: unknown = fileName.toLowerCase().endsWith(".csv")
+    ? parseCsvProducts(text)
+    : JSON.parse(text);
+  if (!Array.isArray(rows)) throw new Error("Le fichier doit contenir une liste de produits.");
+  const categories = new Set(SHOP_CATEGORIES.map(category => category.id));
+  return rows.map((value, index) => {
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(`Produit ${index + 1} : entrée invalide.`);
+    const row = value as Record<string, unknown>;
+    if (typeof row.name !== "string" || !row.name.trim()) throw new Error(`Produit ${index + 1} : nom manquant.`);
+    const price = Number(row.price);
+    if (!Number.isFinite(price) || price < 0) throw new Error(`Produit ${index + 1} : prix invalide.`);
+    if (row.category !== undefined && (typeof row.category !== "string" || !categories.has(row.category as ShopCategory))) {
+      throw new Error(`Produit ${index + 1} : catégorie inconnue.`);
+    }
+    const category = typeof row.category === "string" ? row.category as ShopCategory : "daily";
+    const source = row.source === "youtube" || row.source === "tiktok" || row.source === "both" ? row.source : "both";
+    const images = Array.isArray(row.images)
+      ? row.images.filter((image): image is string => typeof image === "string" && Boolean(image.trim()))
+      : typeof row.images === "string"
+        ? row.images.split("|").map(image => image.trim()).filter(Boolean)
+        : [];
+    return {
+      ...row,
+      id: typeof row.id === "string" && row.id.trim() ? row.id.trim() : `imp-${crypto.randomUUID()}`,
+      name: row.name.trim(),
+      category,
+      tag: typeof row.tag === "string" && row.tag.trim() ? row.tag.trim() : "Import",
+      price,
+      description: typeof row.description === "string" ? row.description : "",
+      source,
+      images,
+      marketplace: typeof row.marketplace === "string" ? row.marketplace as Marketplace : "own",
+    } as ShopProduct;
+  });
+};
+
+const parseCsvProducts = (text: string): ShopProduct[] => {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (char === '"' && quoted && text[i + 1] === '"') { field += '"'; i++; }
+    else if (char === '"') quoted = !quoted;
+    else if (char === "," && !quoted) { row.push(field.trim()); field = ""; }
+    else if ((char === "\n" || char === "\r") && !quoted) {
+      if (char === "\r" && text[i + 1] === "\n") i++;
+      row.push(field.trim());
+      if (row.some(Boolean)) rows.push(row);
+      row = [];
+      field = "";
+    } else field += char;
+  }
+  row.push(field.trim());
+  if (row.some(Boolean)) rows.push(row);
+  const headers = rows.shift()?.map(header => header.replace(/^﻿/, "").trim().toLowerCase()) ?? [];
+  if (!headers.includes("name") || !headers.includes("price")) {
+    throw new Error("Le CSV doit contenir les colonnes name et price.");
+  }
+  return rows.map(values => Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ""])));
+};
 
 /** Studio administrateur : produits, bannières, apparence et commandes — tout est modifiable à la main. */
-export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, presetMarketplace }: Props) => {
+export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, presetMarketplace, embedded = false }: Props) => {
   const [draft, setDraft] = useState<ShopProduct | null>(null);
   const [search, setSearch] = useState("");
   const [banners, setBanners] = useState<ShopBanner[]>(() => loadBanners());
   const [look, setLook] = useState(() => loadAppearance());
+  const [marketplaceConfigs, setMarketplaceConfigs] = useState(() => loadMarketplaceConfigs());
   const [orders, setOrders] = useState<Order[]>([]);
+  const [importText, setImportText] = useState("");
+  const [importName, setImportName] = useState("produits.json");
+  const [importBusy, setImportBusy] = useState(false);
+  const [marketplaceSaveBusy, setMarketplaceSaveBusy] = useState(false);
   useEffect(() => { if (open) void remoteLoadOrders().then(setOrders); }, [open]);
   useEffect(() => {
     if (open && presetMarketplace) setDraft({ ...blank(), marketplace: presetMarketplace, type: marketplaceMeta(presetMarketplace).kind === "digital" ? "digital" : "physical" } as ShopProduct);
@@ -44,6 +113,7 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
   const fileRef = useRef<HTMLInputElement>(null);
   const bannerFileRef = useRef<HTMLInputElement>(null);
   const bannerTarget = useRef<string | null>(null);
+  const importFileRef = useRef<HTMLInputElement>(null);
 
   const patch = (p: Partial<ShopProduct>) => setDraft(d => (d ? { ...d, ...p } : d));
   const saveDraft = () => {
@@ -86,22 +156,62 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
   };
   const updateLook = (p: Partial<typeof look>) => { const next = { ...look, ...p }; setLook(next); saveAppearance(next); void remoteSaveSetting("appearance", next); };
   const setStatus = (id: string, status: Order["status"]) => { const next = orders.map(o => (o.id === id ? { ...o, status } : o)); setOrders(next); void remoteSetOrderStatus(id, status); };
+  const updateMarketplaceConfig = (id: Marketplace, patch: Partial<MarketplaceConfig>) => {
+    const next = { ...marketplaceConfigs, [id]: { ...marketplaceConfigs[id], ...patch } };
+    setMarketplaceConfigs(next);
+    saveMarketplaceConfigs(next);
+  };
+  const saveMarketplaces = async () => {
+    setMarketplaceSaveBusy(true);
+    try {
+      const { error } = await remoteSaveSetting("marketplaces", marketplaceConfigs);
+      if (error) throw error;
+      toast({ title: "Vitrines enregistrées" });
+    } catch (error) {
+      toast({ title: "Enregistré sur cet appareil seulement", description: error instanceof Error ? error.message : "La synchronisation distante a échoué.", variant: "destructive" });
+    } finally {
+      setMarketplaceSaveBusy(false);
+    }
+  };
+  const importProducts = async () => {
+    setImportBusy(true);
+    try {
+      const incoming = parseProductImport(importText, importName);
+      const current = loadManualProducts();
+      const byId = new Map(current.map(product => [product.id, product]));
+      incoming.forEach(product => byId.set(product.id, product));
+      const merged = [...byId.values()];
+      saveManualProducts(merged);
+      onProductsChanged();
+      const results = await Promise.allSettled(incoming.map(product => remoteSaveProduct(product)));
+      const failures = results.filter(result => result.status === "rejected" || (result.status === "fulfilled" && result.value.error)).length;
+      setImportText("");
+      toast(failures
+        ? { title: `${incoming.length - failures}/${incoming.length} produits synchronisés`, description: "Les produits restent enregistrés sur cet appareil; vérifiez la connexion et les droits admin.", variant: "destructive" }
+        : { title: `Import réussi : ${incoming.length} produits`, description: "Catalogue local et boutique en ligne mis à jour." });
+    } catch (error) {
+      toast({ title: "Import impossible", description: error instanceof Error ? error.message : "Fichier invalide.", variant: "destructive" });
+    } finally {
+      setImportBusy(false);
+    }
+  };
 
   const shown = catalog.filter(p => !search || p.name.toLowerCase().includes(search.toLowerCase())).slice(0, 60);
   const manualIds = new Set(loadManualProducts().map(p => p.id));
 
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto" data-testid="shop-studio">
+  const panel = (
+    <div className={embedded ? "w-full space-y-4" : ""} data-testid={embedded ? "shop-admin-panel" : undefined}>
         <DialogHeader>
-          <DialogTitle>Studio boutique</DialogTitle>
-          <DialogDescription>Produits, bannières, apparence et commandes (publiés en ligne, modifiables uniquement par un administrateur).</DialogDescription>
+          <DialogTitle>{embedded ? "Administration de la boutique" : "Studio boutique"}</DialogTitle>
+          <DialogDescription>Gérez le catalogue, les imports, le design, les vitrines et les commandes. Les modifications publiées utilisent les droits administrateur.</DialogDescription>
         </DialogHeader>
         <Tabs defaultValue="products" key={presetMarketplace ?? "all"}>
-          <TabsList>
+          <TabsList className={embedded ? "h-auto w-full flex-wrap justify-start gap-1" : ""}>
             <TabsTrigger value="products">Produits</TabsTrigger>
+            {embedded && <TabsTrigger value="import">Importer</TabsTrigger>}
             <TabsTrigger value="banners">Bannières</TabsTrigger>
             <TabsTrigger value="look">Apparence</TabsTrigger>
+            {embedded && <TabsTrigger value="marketplaces">Vitrines</TabsTrigger>}
             <TabsTrigger value="orders">Commandes ({orders.length})</TabsTrigger>
           </TabsList>
 
@@ -170,6 +280,23 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
             )}
           </TabsContent>
 
+          {embedded && <TabsContent value="import" className="space-y-4">
+            <div className="rounded-xl border border-border bg-card/60 p-4">
+              <h3 className="font-semibold">Importer un catalogue JSON ou CSV</h3>
+              <p className="mt-1 text-sm text-muted-foreground">Colonnes minimales : nom (name) et prix (price). Les catégories acceptées sont poster, collector, apparel, sneakers, music, manga, daily et lovacoins. Les photos CSV se séparent avec |.</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button type="button" variant="outline" onClick={() => importFileRef.current?.click()}><ImagePlus className="mr-2 h-4 w-4" />Choisir un fichier</Button>
+                <input ref={importFileRef} type="file" accept=".json,.csv,application/json,text/csv" className="hidden" onChange={async event => {
+                  const file = event.target.files?.[0];
+                  if (file) { setImportName(file.name); setImportText(await file.text()); }
+                  event.target.value = "";
+                }} />
+                <Button type="button" onClick={() => void importProducts()} disabled={!importText.trim() || importBusy}>{importBusy ? "Import en cours…" : "Importer et synchroniser"}</Button>
+              </div>
+              <textarea aria-label="Contenu JSON ou CSV à importer" className="mt-3 min-h-56 w-full rounded-lg border border-border bg-background p-3 font-mono text-xs" placeholder={'[{"name":"Produit","price":19.9,"category":"daily","description":"Description","images":["https://…"]}]'} value={importText} onChange={event => { setImportText(event.target.value); setImportName("produits.json"); }} />
+            </div>
+          </TabsContent>}
+
           <TabsContent value="banners" className="space-y-3">
             {banners.map(b => (
               <div key={b.id} className="flex flex-wrap items-center gap-2 rounded-md border p-2">
@@ -186,6 +313,21 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
             <Button onClick={() => { bannerTarget.current = null; bannerFileRef.current?.click(); }}><ImagePlus className="mr-1 h-4 w-4" />Ajouter une bannière</Button>
             <input ref={bannerFileRef} type="file" accept="image/*" hidden onChange={e => { void addBannerImage(e.target.files); e.target.value = ""; }} />
           </TabsContent>
+
+          {embedded && <TabsContent value="marketplaces" className="space-y-3">
+            {MARKETPLACES.map(marketplace => {
+              const config = marketplaceConfigs[marketplace.id] ?? {};
+              return <div key={marketplace.id} className="grid gap-2 rounded-lg border border-border p-3 sm:grid-cols-2">
+                <strong className="sm:col-span-2">{marketplace.label}</strong>
+                <Input aria-label={`Lien ${marketplace.label}`} placeholder="Lien de la vitrine ou d'affiliation" value={config.url ?? ""} onChange={event => updateMarketplaceConfig(marketplace.id, { url: event.target.value || undefined })} />
+                <Input aria-label={`Accroche ${marketplace.label}`} placeholder="Accroche de la vitrine" value={config.tagline ?? ""} onChange={event => updateMarketplaceConfig(marketplace.id, { tagline: event.target.value || undefined })} />
+                <Input aria-label={`URL de bannière ${marketplace.label}`} placeholder="URL d'image de bannière" value={config.banner ?? ""} onChange={event => updateMarketplaceConfig(marketplace.id, { banner: event.target.value || undefined })} />
+              </div>;
+            })}
+            <Button type="button" onClick={() => void saveMarketplaces()} disabled={marketplaceSaveBusy}>
+              {marketplaceSaveBusy ? "Enregistrement…" : "Enregistrer les vitrines"}
+            </Button>
+          </TabsContent>}
 
           <TabsContent value="look" className="space-y-3 text-sm">
             <label className="flex items-center gap-3">Couleur d'accent <input type="color" value={look.accent} onChange={e => updateLook({ accent: e.target.value })} /></label>
@@ -219,6 +361,16 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
             ))}
           </TabsContent>
         </Tabs>
+    </div>
+  );
+  return embedded ? (
+    <section className="site-glass-card rounded-2xl border border-white/20 bg-background/70 p-4 shadow-xl backdrop-blur-xl sm:p-6">
+      {panel}
+    </section>
+  ) : (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto" data-testid="shop-studio">
+        {panel}
       </DialogContent>
     </Dialog>
   );
