@@ -32,36 +32,24 @@ import HubFerryStandalone from "./pages/HubFerryStandalone";
 import Profile from "./pages/Profile";
 import ResetPassword from "./pages/ResetPassword";
 import Login from "./pages/Login";
-import { ThemeBubble } from "./components/ThemeBubble";
 import { CartProvider } from "./context/CartContext";
 import { CartDrawer } from "./components/CartDrawer";
 import { LocalizedHead } from "./components/LocalizedHead";
 import { AuthProvider } from "./contexts/AuthContext";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import AuthCallback from "./pages/AuthCallback";
-import { Onboarding3D } from "./components/Onboarding3D";
 import { getLaunchFormat } from "./components/LaunchFormatPicker";
 import { AiHub } from "./pages/AiHub";
 import { LoginSidePanel } from "./components/LoginSidePanel";
 import AnnouncementManager from "./pages/AnnouncementManager";
 import { LocaleProvider } from "./contexts/LocaleContext";
 
-import { GlobalTranslateWidget } from "./components/GlobalTranslateWidget";
-import { FloatingDock, FloatingDockSlot } from "./components/FloatingDock";
-import { CardSkinBubble } from "./components/CardSkinBubble";
-import MagasinQuickBubble from "./components/MagasinQuickBubble";
-import CatalogCardColorBubble from "./components/CatalogCardColorBubble";
 import { PiPProvider } from "./contexts/PiPContext";
 import { GamificationProvider } from "./contexts/GamificationContext";
 import { GlobalPiPWidget } from "./components/GlobalPiPWidget";
 import { OfflineIndicator } from "./components/OfflineIndicator";
-import { Mobile3DSettingsToggle } from "./components/Mobile3DSettingsToggle";
-import { SuggestionsBubble } from "./components/SuggestionsBubble";
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from "@/lib/seoI18n";
 import { usePushNotifications } from "./hooks/usePushNotifications";
-import { ForceReloadBubble } from "./components/ForceReloadBubble";
-import MagnifierLens from "./components/MagnifierLens";
-import { MagnifierBubble } from "./components/MagnifierBubble";
 import { Footer } from "./components/Footer";
 import IndustryTopics from "./pages/IndustryTopics";
 import Partners from "./pages/Partners";
@@ -220,23 +208,9 @@ const AppShell = () => {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </AnimatePresence>
-      {!isHubPreviewRoute && (
-        <FloatingDock>
-          <FloatingDockSlot><ThemeBubble /></FloatingDockSlot>
-          <FloatingDockSlot><Mobile3DSettingsToggle /></FloatingDockSlot>
-          <FloatingDockSlot><GlobalTranslateWidget /></FloatingDockSlot>
-          <FloatingDockSlot><CardSkinBubble /></FloatingDockSlot>
-         <FloatingDockSlot><MagasinQuickBubble /></FloatingDockSlot>
-          <FloatingDockSlot><CatalogCardColorBubble /></FloatingDockSlot>
-          <FloatingDockSlot><ForceReloadBubble /></FloatingDockSlot>
-          <FloatingDockSlot><MagnifierBubble /></FloatingDockSlot>
-          <FloatingDockSlot><Onboarding3D /></FloatingDockSlot>
-        </FloatingDock>
-      )}
       {!isHubPreviewRoute && <LoginSidePanel />}
       {!isHubPreviewRoute && <CartDrawer />}
       {!isHubPreviewRoute && <Footer />}
-      {!isHubPreviewRoute && <MagnifierLens />}
           
         </CartProvider>
       </GamificationProvider>
