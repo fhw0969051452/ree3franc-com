@@ -677,6 +677,8 @@ body[data-hide-decors] [data-animated-bg] {
     /* Default: Menthe Vibrant Cypher (mint #00ff9d, cyan #22d3ee, emerald #10b981) */
     --background: 150 45% 4%;
     --slideshow-letterbox: 0 0% 4%;
+    --slideshow-letterbox-pearl: 210 30% 98%;
+    --slideshow-letterbox-pearl-border: 210 25% 86%;
     --page-surround: 0 0% 0%;
     --slideshow-glass-light: 0 0% 100%;
     --slideshow-glass-shadow: 0 0% 0%;
