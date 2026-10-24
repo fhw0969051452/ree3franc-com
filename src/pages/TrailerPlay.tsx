@@ -129,7 +129,7 @@ export default function TrailerPlay() {
       {related.length > 0 && (
         <section aria-label="Autres bandes-annonces" className="mt-10">
           <h2>Autres bandes-annonces · {RUBRIC_LABEL[rubricSlug] ?? "Répertoire"}</h2>
-          <PosterCoverflow items={related.map((e) => ({ id: e.s, title: e.t, cover: e.i, year: e.y, genre: e.g, description: e.d, trailer: e.tr }))} onSelect={(it: { id: string }) => navigate(`/lecture/${rubricSlug}/${it.id}`)} infinite borderless />
+          <PosterCoverflow items={related.map((e) => ({ id: e.s, title: e.t, cover: e.i, year: e.y, genre: e.g, description: e.d, trailer: e.tr }))} onSelect={(it) => navigate(`/lecture/${rubricSlug}/${String(it.id)}`)} infinite borderless />
         </section>
       )}
       </div>
