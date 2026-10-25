@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus, Trash2, GripVertical, ArrowLeft, ArrowRight, ArrowDownToLine, Gem, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+import "./SettingsPearlPanels.css";
 import BannerMediaManager from "@/components/BannerMediaManager";
 import { BorderModeButtons } from "@/components/BorderBackground";
 import { useLocale } from "@/contexts/LocaleContext";
@@ -207,7 +208,14 @@ export const BackgroundVideoPicker = () => {
     else setBackgroundVideoId(current, "page", pathname);
   };
 
-  const [lightPanel, setLightPanel] = useState(() => { try { return localStorage.getItem("bg-panel-mode") === "light"; } catch { return false; } });
+  const [lightPanel, setLightPanel] = useState(() => {
+    try {
+      const savedMode = localStorage.getItem("bg-panel-mode");
+      return savedMode ? savedMode === "light" : true;
+    } catch {
+      return true;
+    }
+  });
   const setPanelMode = (light: boolean) => { setLightPanel(light); try { localStorage.setItem("bg-panel-mode", light ? "light" : "dark"); } catch { /* optional */ } };
 
   const [bannerSize, setBannerSize] = useState<FooterBannerSize>(() => getFooterBannerSize());
@@ -243,12 +251,15 @@ export const BackgroundVideoPicker = () => {
             data-testid="background-video-carousel"
           >
             <div
-              className="glass-clear-panel glass-tilt w-full max-w-2xl max-h-[72vh] overflow-y-auto rounded-3xl p-4"
+              className="background-picker-panel glass-clear-panel glass-tilt w-full max-w-2xl max-h-[72vh] overflow-y-auto rounded-3xl p-4"
               data-panel-mode={lightPanel ? "light" : "dark"}
               onClick={(event) => event.stopPropagation()}
             >
               <div className="mb-4 flex items-center justify-between gap-3">
-                <span className="sr-only">Fonds et défilement</span><span />
+                <div className="min-w-0">
+                  <h2 className="background-picker-heading text-base font-bold tracking-wide">Fond du site et visuels</h2>
+                  <p className="mt-1 text-xs opacity-75">Choisissez les images et vidéos qui accompagnent votre navigation.</p>
+                </div>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
@@ -408,7 +419,7 @@ export const BackgroundVideoPicker = () => {
                     return (
                       <div
                         key={item.id}
-                        className={cn("relative w-36 shrink-0 overflow-hidden rounded-xl border border-white/15", draggedId === item.id && "opacity-50")}
+                        className={cn("background-picker-image-card relative w-36 shrink-0 overflow-hidden rounded-xl border border-white/15", draggedId === item.id && "opacity-50")}
                         draggable={inShow}
                         onDragStart={() => setDraggedId(item.id)}
                         onDragEnd={() => setDraggedId(null)}
@@ -480,7 +491,7 @@ export const BackgroundVideoPicker = () => {
                       type="button"
                       onClick={() => choose(video.id)}
                       className={cn(
-                        "group relative w-56 shrink-0 snap-start overflow-hidden rounded-2xl border transition",
+                        "background-picker-video-card group relative w-56 shrink-0 snap-start overflow-hidden rounded-2xl border transition",
                         active
                           ? "border-emerald-400 shadow-[0_0_25px_rgba(0,255,157,0.35)]"
                           : "border-white/15 hover:border-emerald-300/60",

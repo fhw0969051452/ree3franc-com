@@ -29,6 +29,12 @@
   --pill-icon: 165 82% 75%;
 }
 
+:root:not([data-button-finish="dark"]) {
+  --button-ambient-surface: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(240,244,248,0.9));
+  --button-ambient-border: rgba(255,255,255,0.88);
+  --button-ambient-ink: 222 47% 11%;
+}
+
 /* ─── Formulaire Nous écrire : exclusion du thème bleu global ─────────────── */
 /* Le formulaire reste neutre/menthe : variables de thème bleu surchargées
    localement et fond opaque qui masque le bleu de la page derrière le verre. */
@@ -208,15 +214,60 @@ body[data-hide-decors] [data-animated-bg] {
 .ai-studio-results > div, .ai-studio-status, .ai-studio-checks p { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
 .ai-studio-checks svg, .ai-studio-status svg { width: 1rem; height: 1rem; color: hsl(var(--primary)); }
 
+.ai-studio-player-banner {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-radius: 2.5rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42), 0 18px 54px -28px rgba(0, 0, 0, .72);
+}
+
+.ai-studio-player-banner::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(155deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .075) 48%, rgba(9, 15, 22, .14));
+  content: "";
+  -webkit-backdrop-filter: blur(28px) saturate(1.42);
+  backdrop-filter: blur(28px) saturate(1.42);
+  pointer-events: none;
+}
+
+.ai-studio-player-banner::before {
+  position: absolute;
+  z-index: 1;
+  inset: .75rem;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 2rem;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(255, 255, 255, .09), transparent 38%),
+    radial-gradient(ellipse at 85% 80%, rgba(255, 255, 255, .07), transparent 42%),
+    linear-gradient(130deg, #020304, #111216 48%, #030405);
+  background-size: 180% 180%;
+  content: "";
+  animation: ai-studio-player-night-drift 16s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.ai-studio-player-banner > .audio-shell { position: relative; z-index: 2; }
+
+@keyframes ai-studio-player-night-drift {
+  from { background-position: 0% 20%; }
+  to { background-position: 100% 80%; }
+}
+
 @media (max-width: 767px) {
   .ai-studio-shell { padding-inline: 0; }
   .ai-studio-stage { min-height: 72dvh; }
   .ai-studio-canvas { border-radius: 0; }
+  .ai-studio-player-banner { border-radius: 2rem; }
+  .ai-studio-player-banner::before { inset: .55rem; border-radius: 1.6rem; }
   .ai-studio-console { right: .65rem; bottom: .65rem; width: calc(100% - 1.3rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ai-studio-portal, .ai-studio-audio-link { transition: none; }
+  .ai-studio-player-banner::before { animation: none; }
 }
 
 .ai-hub-bg-video {
@@ -4336,6 +4387,27 @@ body,
     0 26px 60px -18px rgba(0, 0, 0, 0.85) !important;
   backdrop-filter: blur(26px) saturate(1.4) !important;
   -webkit-backdrop-filter: blur(26px) saturate(1.4) !important;
+}
+
+html:root body .global-language-panel {
+  border: 1px solid rgba(255, 255, 255, .62) !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .075) 52%, rgba(9, 15, 22, .16)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42), 0 18px 54px -28px rgba(0, 0, 0, .72) !important;
+  backdrop-filter: blur(28px) saturate(1.42) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.42) !important;
+}
+
+.rubrics-panel-settings .language-select-glass {
+  border-color: rgba(255, 255, 255, .42) !important;
+  background: rgba(255, 255, 255, .12) !important;
+  color: rgba(255, 255, 255, .96) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.rubrics-panel-settings .language-select-glass option {
+  background: #17202a;
+  color: #fff;
 }
 
 body[data-panel-tint="on"] .glass3d-panel {

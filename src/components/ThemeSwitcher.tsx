@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { Wand2, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
@@ -89,6 +90,9 @@ export function ThemeSwitcher({ className }: { className?: string }) {
   const [open, setOpen] = useState(false);
   const [activeTheme, setActiveTheme] = useState("menthe-vibrant-cypher");
   const [hovered, setHovered] = useState<ThemeDef | null>(null);
+  const [panelPosition, setPanelPosition] = useState<{ top: number; left: number } | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const autoTimer = useRef<number | null>(null);
 
   const selectTheme = (id: string) => {
@@ -120,6 +124,52 @@ export function ThemeSwitcher({ className }: { className?: string }) {
     };
   }, [activeTheme]);
 
+  useLayoutEffect(() => {
+    if (!open) return;
+    const updatePosition = () => {
+      const trigger = triggerRef.current;
+      const panel = panelRef.current;
+      if (!trigger || !panel) return;
+      const rect = trigger.getBoundingClientRect();
+      const margin = 12;
+      const width = Math.min(224, window.innerWidth - margin * 2);
+      const height = Math.min(panel.getBoundingClientRect().height, window.innerHeight - margin * 2);
+      const left = Math.min(Math.max(margin, rect.right - width), window.innerWidth - width - margin);
+      const below = rect.bottom + 8;
+      const top = below + height <= window.innerHeight - margin
+        ? below
+        : Math.max(margin, rect.top - height - 8);
+      setPanelPosition({ top, left });
+    };
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [open, hovered]);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (triggerRef.current?.contains(target) || panelRef.current?.contains(target)) return;
+      setOpen(false);
+      setHovered(null);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("pointerdown", closeOnOutsidePointer);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      window.removeEventListener("pointerdown", closeOnOutsidePointer);
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
+
   // Aper\u00e7u : pour \"auto\", montre l'ambiance r\u00e9elle du moment.
   const previewTheme: ThemeDef | null = hovered
     ? hovered.id === "auto"
@@ -135,44 +185,53 @@ export function ThemeSwitcher({ className }: { className?: string }) {
   const light = previewTheme?.id === "kawaii";
 
   return (
-    <div className={cn("relative z-50", className)}>
-      <motion.button
-        whileHover={{ scale: 1.1, rotateY: 15, rotateX: -15, z: 10 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setOpen(!open)}
-        className={cn(
-          "flex h-11 w-11 items-center justify-center rounded-2xl border-2 transition-all duration-300 transform-style-3d shadow-xl relative overflow-hidden",
-          open 
-            ? "border-[var(--nav-theme-accent)] bg-black/60 shadow-[0_0_20px_var(--nav-theme-accent)]" 
-            : "border-white/10 bg-black/40 hover:border-white/30 hover:bg-white/10"
-        )}
-        style={{
-          boxShadow: open ? "0 10px 25px -5px var(--nav-theme-accent)" : "0 10px 25px -5px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.1)"
-        }}
-        aria-label={menuText(locale, "appearance")}
-        data-testid="theme-switcher-button"
-      >
-        <motion.div
-           animate={{
+    <>
+      <div className={cn("relative z-50", className)}>
+        <motion.button
+          ref={triggerRef}
+          type="button"
+          whileHover={{ scale: 1.1, rotateY: 15, rotateX: -15, z: 10 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => setOpen(!open)}
+          className={cn(
+            "flex h-11 w-11 items-center justify-center rounded-2xl border-2 transition-all duration-300 transform-style-3d shadow-xl relative overflow-hidden",
+            open
+              ? "border-[var(--nav-theme-accent)] bg-black/60 shadow-[0_0_20px_var(--nav-theme-accent)]"
+              : "border-white/10 bg-black/40 hover:border-white/30 hover:bg-white/10"
+          )}
+          style={{
+            boxShadow: open ? "0 10px 25px -5px var(--nav-theme-accent)" : "0 10px 25px -5px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.1)"
+          }}
+          aria-label={menuText(locale, "appearance")}
+          aria-expanded={open}
+          aria-controls="site-ambience-options"
+          data-testid="theme-switcher-button"
+        >
+          <motion.div
+            animate={{
               rotateZ: open ? 180 : 0,
               color: open ? "var(--nav-theme-accent)" : "#ffffff",
               filter: open ? "drop-shadow(0 0 8px var(--nav-theme-accent))" : "drop-shadow(0 2px 4px rgba(0,0,0,0.5))"
-           }}
-           transition={{ duration: 0.4 }}
-           className="relative z-10"
-        >
-          <Wand2 className="h-5 w-5" strokeWidth={2.5} />
-        </motion.div>
-        
-        {/* Lueur 3D interne au hover */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/20 opacity-0 hover:opacity-100 transition-opacity" />
-      </motion.button>
+            }}
+            transition={{ duration: 0.4 }}
+            className="relative z-10"
+          >
+            <Wand2 className="h-5 w-5" strokeWidth={2.5} />
+          </motion.div>
 
-      {open && (
+          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/20 opacity-0 hover:opacity-100 transition-opacity" />
+        </motion.button>
+      </div>
+      {open && typeof document !== "undefined" && createPortal(
         <div
-          className="absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-white/10 bg-black/90 p-2 shadow-xl backdrop-blur-xl"
+          ref={panelRef}
+          id="site-ambience-options"
+          className="site-ambience-menu glass3d-panel glass3d-surface fixed z-[10020] max-h-[75dvh] w-56 overflow-y-auto rounded-2xl p-2 shadow-2xl"
+          style={{ top: panelPosition?.top ?? -1000, left: panelPosition?.left ?? -1000 }}
           onMouseLeave={() => setHovered(null)}
+          data-testid="site-ambience-options"
         >
+          <h2 className="mb-2 px-3 pt-1 text-xs font-bold uppercase tracking-[.14em] text-white/75">{menuText(locale, "appearance")}</h2>
           {/* Mini aper\u00e7u live du site */}
           {previewTheme && (
             <div
@@ -262,8 +321,9 @@ export function ThemeSwitcher({ className }: { className?: string }) {
               </button>
             );
           })}
-        </div>
+        </div>,
+        document.body,
       )}
-    </div>
+    </>
   );
 }

@@ -23,7 +23,6 @@ describe("floating video soundtrack", () => {
     expect(tracks[0].style).toBe("hip-hop instrumental");
     expect(tracks).toHaveLength(40);
   });
-
   it("starts a selected track at a moderate volume", async () => {
     const audio = { src: "", volume: 1, play: vi.fn().mockResolvedValue(undefined) };
     const result = await startFloatingVideoTrack(audio, FLOATING_VIDEO_SOUNDTRACK[0]);

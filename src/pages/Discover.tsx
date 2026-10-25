@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import "./Discover.css";
 import { PageShell } from "@/components/PageShell";
 import { Carousel3DSection } from "@/components/Carousel3DSection";
 import { getSiteOrigin } from "@/lib/siteOrigin";
