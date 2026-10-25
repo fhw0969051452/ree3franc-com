@@ -146,7 +146,7 @@ export default function ResetPassword() {
           {saving ? "Patientez..." : "Valider"}
         </Button>
         </>}
-        <Button variant="link" asChild className="w-full h-auto whitespace-normal"><Link to={complete ? "/profil" : "/connexion"}>{complete ? "Accéder à mon compte" : "Demander un nouveau lien / Connexion"}</Link></Button>
+        <Button variant="link" asChild className="w-full h-auto whitespace-normal"><Link to={complete ? "/profil" : "/connexion"}>{complete ? "Continuer vers mon espace" : "Demander un nouveau lien / Connexion"}</Link></Button>
       </form>
     </div>
   );
