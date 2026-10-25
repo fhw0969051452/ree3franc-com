@@ -59,7 +59,7 @@ export function GlobalPiPWidget() {
         </button>
       </div>
       <iframe
-        src={buildYouTubeEmbedUrl(videoId, { autoplay: true, muted: false, controls: true, playsInline: true })}
+        src={buildYouTubeEmbedUrl(videoId, { autoplay: true, muted: true, controls: true, playsInline: true })}
         className="w-full h-full pointer-events-auto"
         frameBorder="0"
         allow="autoplay; encrypted-media"
