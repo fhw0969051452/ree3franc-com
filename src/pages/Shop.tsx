@@ -29,6 +29,7 @@ import { loadAppearance, loadMarketplaceConfigs, saveMarketplaceConfigs, SHOP_ST
 import { ShieldCheck, Truck as TruckIcon, RotateCcw, Headphones, Settings2, Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
 import { videos as VIDEO_LIST } from "@/data/videos";
 import { wishlistApi, recentApi } from "@/components/shop/WidgetDock";
+import "./ShopPage.css";
 
 import { useGamification } from "@/contexts/GamificationContext";
 import { getSiteOrigin } from "@/lib/siteOrigin";
@@ -281,7 +282,7 @@ const Shop = () => {
       <div className="directory-page relative isolate min-h-screen" style={{ backgroundColor: look.bgColor }} data-testid="shop-page-bg">
         {look.bgVideo && <video src={look.bgVideo} autoPlay muted loop playsInline className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover" />}
         {look.bgImage && !look.bgVideo && <img src={look.bgImage} alt="" className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover" />}
-        <div className="shop-frame-clear mx-auto w-full overflow-hidden border-x-4 sm:my-4 sm:rounded-2xl sm:border-4" style={{ maxWidth: look.frameWidth, borderColor: look.accent }} data-testid="shop-frame">
+        <div className="shop-frame-clear shop-login-glass-shell mx-auto w-full overflow-hidden border border-white/50 sm:my-4 sm:rounded-[2rem]" style={{ maxWidth: look.frameWidth }} data-testid="shop-frame">
       {/* HERO BANNER auto-slide (image + vidéo) */}
       {look.showHero && <ShopHeroBanner
         products={heroProducts}
@@ -292,7 +293,7 @@ const Shop = () => {
       />}
 
       {/* SUB-NAV — site dans le site */}
-      <nav className="shop-rgb-zone sticky top-12 z-30 border-y border-border bg-transparent backdrop-blur-xl">
+      <nav className="shop-rgb-zone shop-login-glass sticky top-12 z-30 border-y border-border bg-transparent backdrop-blur-xl">
         <div className="container mx-auto px-3 sm:px-4 lg:px-8 flex items-center gap-1 overflow-x-auto no-scrollbar py-2 text-xs">
           <div className="ml-auto flex items-center gap-2 shrink-0">
              <span className="shop-rgb-text hidden sm:inline font-semibold">{filtered.length.toLocaleString(locale)} {t("products").toLowerCase()}</span>
@@ -308,12 +309,12 @@ const Shop = () => {
       {look.showTrust && <section className="container mx-auto grid grid-cols-2 gap-2 px-3 pt-4 text-xs sm:px-4 md:grid-cols-4 lg:px-8" data-testid="shop-trust">
         {[[TruckIcon, "Achat chez le marchand", "Lien d'affiliation sécurisé"], [ShieldCheck, "Paiement sécurisé", "Sur le site de l'enseigne"], [RotateCcw, "Garanties du marchand", "Retours selon l'enseigne"], [Headphones, "Support client", "Réponse sous 24 h"]].map(([Icon, title, sub]) => {
           const I = Icon as typeof TruckIcon;
-          return <div key={title as string} className="flex items-center gap-2 rounded-xl border border-border bg-card/70 p-3"><I className="h-6 w-6 shrink-0 text-primary" /><div><p className="font-bold">{title as string}</p><p className="text-muted-foreground">{sub as string}</p></div></div>;
+          return <div key={title as string} className="shop-login-glass flex items-center gap-2 rounded-xl p-3"><I className="h-6 w-6 shrink-0 text-primary" /><div><p className="font-bold">{title as string}</p><p className="text-muted-foreground">{sub as string}</p></div></div>;
         })}
       </section>}
 
       <section className="shop-rgb-zone container mx-auto px-3 pt-4 sm:px-4 lg:px-8">
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div className="shop-login-glass flex flex-wrap items-center gap-2 p-2 sm:gap-3 sm:p-3">
           <div className="relative min-w-[180px] max-w-lg flex-1 sm:min-w-[220px]">
             <Input className="shop-rgb-search h-10 pl-4 text-sm sm:h-11" placeholder={t("search")} value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>

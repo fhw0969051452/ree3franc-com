@@ -54,8 +54,10 @@ import { Footer } from "./components/Footer";
 import IndustryTopics from "./pages/IndustryTopics";
 import Partners from "./pages/Partners";
 import ConnectionPage from "./pages/ConnectionPage";
+import AccountPaused from "./pages/AccountPaused";
 import { AutoTranslateScope } from "@/components/AutoTranslateScope";
 import { normalizeRoute } from "@/lib/seoI18n";
+import { useAuth } from "@/contexts/AuthContext";
 
 
 const queryClient = new QueryClient();
@@ -122,6 +124,7 @@ const REDIRECTS: Array<{ from: string; to: string }> = [
 const AppShell = () => {
   usePushNotifications();
   const location = useLocation();
+  const { user, loading } = useAuth();
   const launchFormat = getLaunchFormat();
 
   const isPreviewLikeHost = () => {
@@ -163,6 +166,9 @@ const AppShell = () => {
   }, [location.pathname]);
 
   if (location.hash?.includes('session_id=')) { return <AuthCallback />; }
+  if (!loading && user?.accountPaused) {
+    return <><LocalizedHead /><Toaster /><Sonner /><AccountPaused /></>;
+  }
   if (normalizeRoute(location.pathname) === "/connexion") {
     return <><LocalizedHead /><AutoTranslateScope /><Toaster /><Sonner /><ConnectionPage /></>;
   }
