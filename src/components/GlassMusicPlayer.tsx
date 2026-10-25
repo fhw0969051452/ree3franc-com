@@ -29,7 +29,7 @@ import { Button } from "@/components/ui/button";
 import StudioMixerPanel from "@/components/StudioMixerPanel";
 import { createMixer, type MixerEngine } from "@/lib/studioMixer";
 import {
-  DEFAULT_PLAYER_APPEARANCE, PLAYER_SKINS, readPlayerAppearance, savePlayerAppearance,
+  DEFAULT_FLOATING_PLAYER_SIZE, DEFAULT_PLAYER_APPEARANCE, PLAYER_SKINS, readPlayerAppearance, savePlayerAppearance,
   type PlayerAppearance, type PlayerLayout, type PlayerSkin,
 } from "@/lib/studioPlayerAppearance";
 
@@ -389,7 +389,7 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
   // clic simple pour le ranger dans la page.
   const [floating, setFloating] = useState(false);
   const [pos, setPos] = useState({ x: 0, y: 0 });
-  const [floatingSize, setFloatingSize] = useState({ width: 620, height: 680 });
+  const [floatingSize, setFloatingSize] = useState(DEFAULT_FLOATING_PLAYER_SIZE);
   const dragRef = useRef<{ startX: number; startY: number; origX: number; origY: number; moved: boolean } | null>(null);
   const resizeRef = useRef<{ startX: number; startY: number; width: number; height: number } | null>(null);
 
@@ -558,34 +558,40 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
               aria-pressed={appearance.skin === skin.id}
               data-testid={`studio-player-skin-${skin.id}`}
               className="audio-player-skin flex min-h-12 items-center gap-2 rounded-2xl border px-3 py-2 text-left text-xs font-bold"
-              style={{ background: `linear-gradient(145deg, ${skin.base}cc, ${skin.base}66)`, borderColor: skin.accent }}
+              style={{ background: "linear-gradient(145deg, rgb(255 255 255 / .18), rgb(255 255 255 / .06))", borderColor: "rgb(255 255 255 / .62)" }}
             >
-              <span className="h-5 w-5 shrink-0 rounded-full border border-white/60 shadow-[inset_0_1px_2px_rgba(255,255,255,.7),0_2px_6px_rgba(0,0,0,.35)]" style={{ background: skin.accent }} />
+              <span className="h-5 w-5 shrink-0 rounded-full border border-white/80 shadow-[inset_0_1px_2px_rgba(255,255,255,.7),0_2px_6px_rgba(0,0,0,.2)]" style={{ background: `color-mix(in srgb, ${skin.accent} 24%, white)` }} />
               {skin.label}
             </button>
           ))}
         </div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
-          <label className="flex items-center justify-between gap-3 text-xs font-bold">
-            Disposition
-            <select
-              value={appearance.layout}
-              onChange={(event) => updateAppearance({ ...appearance, layout: event.target.value as PlayerLayout })}
-              aria-label="Disposition du lecteur"
-              className="rounded-xl border border-white/40 bg-white/10 px-3 py-2 text-sm"
-            >
-              <option value="vertical">Vertical immersif</option>
-              <option value="horizontal">Console horizontale</option>
-              <option value="compact">Compact</option>
-            </select>
-          </label>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="text-xs font-bold sm:col-span-2" role="group" aria-label="Disposition du lecteur">
+            <span className="mb-2 block">Orientation et format</span>
+            <div className="grid grid-cols-3 gap-2">
+              {([
+                ["vertical", "Portrait", "Visuel en haut, commandes dessous"],
+                ["horizontal", "Deux colonnes", "Commandes et mixeur côte à côte"],
+                ["compact", "Compact", "Panneau réduit, commandes essentielles"],
+              ] as const satisfies readonly [PlayerLayout, string, string][]).map(([layout, label, description]) => (
+                <button
+                  key={layout}
+                  type="button"
+                  onClick={() => updateAppearance({ ...appearance, layout })}
+                  aria-pressed={appearance.layout === layout}
+                  title={description}
+                  className="audio-player-layout rounded-2xl border px-2 py-3 text-center text-xs font-bold"
+                  data-testid={`studio-player-layout-${layout}`}
+                >
+                  <span className="block">{label}</span>
+                  <span className="mt-1 block text-[10px] font-medium opacity-70">{description}</span>
+                </button>
+              ))}
+            </div>
+          </div>
           <label className="flex items-center justify-between gap-3 text-xs font-bold">
             Teinte du verre
           <input type="color" value={appearance.base} onChange={(event) => updateAppearance({ ...appearance, skin: "custom", base: event.target.value })} aria-label="Teinte du verre du lecteur" className="h-10 w-14 cursor-pointer rounded-lg border border-white/40 bg-transparent p-1" />
-          </label>
-          <label className="flex items-center justify-between gap-3 text-xs font-bold">
-            Accent lumineux
-          <input type="color" value={appearance.accent} onChange={(event) => updateAppearance({ ...appearance, skin: "custom", accent: event.target.value })} aria-label="Couleur de l’accent lumineux" className="h-10 w-14 cursor-pointer rounded-lg border border-white/40 bg-transparent p-1" />
           </label>
           <label className="text-xs font-bold">
             Relief 3D : {appearance.depth}
@@ -599,7 +605,7 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
             Réinitialiser le style
           </button>
         </div>
-        {floating && <p className="mt-3 text-xs font-semibold opacity-80">Lecteur flottant : faites glisser la poignée pour le déplacer et son coin inférieur droit pour régler largeur et hauteur.</p>}
+        {floating && <p className="mt-3 text-xs font-semibold opacity-80">Lecteur flottant : environ 480 × 640 px, comme un panneau de menu. Faites glisser la poignée pour le déplacer ou le coin inférieur droit pour le redimensionner.</p>}
       </section>}
 
       <div className="audio-visual relative mt-5 overflow-hidden rounded-[1.6rem] border border-white/12 bg-black/20">

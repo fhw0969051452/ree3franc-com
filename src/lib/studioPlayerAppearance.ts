@@ -31,8 +31,10 @@ export const DEFAULT_PLAYER_APPEARANCE: PlayerAppearance = {
   base: PLAYER_SKINS[0].base,
   accent: PLAYER_SKINS[0].accent,
   depth: 28,
-  opacity: 22,
+  opacity: 14,
 };
+
+export const DEFAULT_FLOATING_PLAYER_SIZE = { width: 480, height: 640 } as const;
 
 const isHexColor = (value: unknown): value is string => typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value);
 

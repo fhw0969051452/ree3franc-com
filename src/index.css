@@ -7171,39 +7171,105 @@ body .site-mode-panel .site-mode-card-art { text-shadow: var(--mode-panel-text-s
 .audio-shell [hidden] { display: none !important; }
 
 .audio-shell.audio-player-custom {
-  border: 1px solid color-mix(in srgb, var(--audio-player-accent) 68%, white) !important;
+  border: 1.5px solid rgb(255 255 255 / .76) !important;
   background:
     linear-gradient(145deg,
-      color-mix(in srgb, var(--audio-player-base) var(--audio-player-opacity), transparent),
-      color-mix(in srgb, var(--audio-player-base) calc(var(--audio-player-opacity) - 6%), transparent)) !important;
+      color-mix(in srgb, rgb(255 255 255 / .22) var(--audio-player-opacity), transparent),
+      color-mix(in srgb, rgb(255 255 255 / .12) var(--audio-player-opacity), transparent)) !important;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / .58),
-    inset 0 -1px 0 color-mix(in srgb, var(--audio-player-accent) 28%, transparent),
-    0 18px var(--audio-player-depth) color-mix(in srgb, var(--audio-player-accent) 22%, transparent),
+    inset 0 -1px 0 rgb(255 255 255 / .18),
+    0 18px var(--audio-player-depth) rgb(255 255 255 / .12),
     0 12px 36px rgb(0 0 0 / .3) !important;
 }
 .audio-shell.audio-player-custom::before { content: none; }
+.audio-shell.audio-player-custom .chrome-rgb-pill,
+.audio-shell.audio-player-custom .glass3d-btn {
+  border: 1px solid rgb(255 255 255 / .62) !important;
+  background: linear-gradient(145deg, rgb(255 255 255 / .2), rgb(255 255 255 / .07)) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .46), 0 5px 14px rgb(0 0 0 / .18) !important;
+  color: rgb(255 255 255 / .96) !important;
+  filter: none !important;
+}
+.audio-shell.audio-player-custom .chrome-rgb-pill:is(:hover, :focus-visible, .is-active),
+.audio-shell.audio-player-custom .glass3d-btn:hover {
+  border-color: rgb(255 255 255 / .9) !important;
+  background: linear-gradient(145deg, rgb(255 255 255 / .3), rgb(255 255 255 / .12)) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .58), 0 0 0 1px rgb(255 255 255 / .14), 0 7px 18px rgb(0 0 0 / .2) !important;
+}
+.audio-shell.audio-player-custom .chrome-rgb-pill svg {
+  color: rgb(255 255 255 / .96) !important;
+  filter: none !important;
+}
 .audio-shell.audio-player-custom .chrome-rgb-pill.is-active,
 .audio-shell.audio-player-custom .chrome-rgb-pill:focus-visible {
-  border-color: color-mix(in srgb, var(--audio-player-accent) 76%, white) !important;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 0 18px color-mix(in srgb, var(--audio-player-accent) 52%, transparent) !important;
+  border-color: rgb(255 255 255 / .92) !important;
 }
 .audio-shell .audio-player-appearance {
-  border: 1px solid color-mix(in srgb, var(--audio-player-accent) 45%, white);
-  background: linear-gradient(145deg, rgb(255 255 255 / .16), rgb(255 255 255 / .06));
+  border: 1px solid rgb(255 255 255 / .66);
+  background: linear-gradient(145deg, rgb(255 255 255 / .15), rgb(255 255 255 / .04));
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 12px 30px rgb(0 0 0 / .16);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
 .audio-shell .audio-player-skin[aria-pressed="true"] {
   border-width: 2px;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 0 18px color-mix(in srgb, var(--audio-player-accent) 50%, transparent);
+  border-color: rgb(255 255 255 / .96) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .68), 0 0 0 1px rgb(255 255 255 / .2);
+}
+.audio-shell .audio-player-layout {
+  border-color: rgb(255 255 255 / .52);
+  background: linear-gradient(145deg, rgb(255 255 255 / .14), rgb(255 255 255 / .04));
+  color: white;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .32);
+}
+.audio-shell .audio-player-layout[aria-pressed="true"] {
+  border-color: rgb(255 255 255 / .92);
+  background: linear-gradient(145deg, rgb(255 255 255 / .28), rgb(255 255 255 / .12));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .56), 0 0 0 1px rgb(255 255 255 / .14);
+}
+.audio-shell .audio-range {
+  accent-color: rgb(255 255 255 / .96);
+}
+.audio-shell .audio-range::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, rgb(255 255 255 / .34), rgb(255 255 255 / .76), rgb(255 255 255 / .34));
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / .3), 0 1px 4px rgb(0 0 0 / .18);
+}
+.audio-shell .audio-range::-webkit-slider-thumb {
+  border: 1.5px solid rgb(255 255 255 / .96);
+  background: linear-gradient(145deg, #fff, #e9eaf0);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / .9), 0 1px 5px rgb(0 0 0 / .3);
+}
+.audio-shell .audio-range::-moz-range-track {
+  background: linear-gradient(90deg, rgb(255 255 255 / .34), rgb(255 255 255 / .76), rgb(255 255 255 / .34));
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / .3), 0 1px 4px rgb(0 0 0 / .18);
+}
+.audio-shell .audio-range::-moz-range-thumb {
+  border: 1.5px solid rgb(255 255 255 / .96);
+  background: linear-gradient(145deg, #fff, #e9eaf0);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / .9), 0 1px 5px rgb(0 0 0 / .3);
+}
+.audio-shell .audio-seek {
+  border: 1px solid rgb(255 255 255 / .42);
+  background: rgb(255 255 255 / .12);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / .18);
+}
+.audio-shell .audio-seek-fill {
+  background: linear-gradient(90deg, rgb(255 255 255 / .56), rgb(255 255 255 / .96), rgb(255 255 255 / .64));
+  animation: none;
+  box-shadow: 0 0 8px rgb(255 255 255 / .24);
+}
+.audio-shell .audio-visual,
+.audio-shell [data-testid="studio-mixer"],
+.audio-shell .audio-playlist {
+  border-color: rgb(255 255 255 / .48) !important;
+  background-color: rgb(255 255 255 / .045) !important;
 }
 .audio-shell .audio-player-resize {
-  border: 1px solid rgb(255 255 255 / .75);
+  border: 1px solid rgb(255 255 255 / .82);
   color: white;
-  background: color-mix(in srgb, var(--audio-player-accent) 42%, rgb(20 24 38 / .76));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), 0 4px 14px rgb(0 0 0 / .32);
+  background: linear-gradient(145deg, rgb(255 255 255 / .3), rgb(255 255 255 / .12));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .58), 0 4px 14px rgb(0 0 0 / .24);
   touch-action: none;
 }
 .audio-shell[data-player-layout="compact"] .audio-visual canvas { height: 5.5rem; }
