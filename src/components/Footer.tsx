@@ -2,13 +2,16 @@ import { SOUND_PRIORITY } from "@/lib/siteSound";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDownToLine, Bot, Compass, Film, Home, Mail, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
+import { ArrowDownToLine, Bot, Code2, Compass, Film, Home, Mail, Music2, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Upload, UserRound, Video, X } from "lucide-react";
 import { BANNER_MEDIA_EVENT, countBannerVideos, getBannerMediaState, loadBannerMedia, pickMultiVideos, resolveBannerMediaUrl, stepBannerMedia, peekNextBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
 import { CrossfadeMedia } from '@/components/CrossfadeMedia';
 import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
 import { loadSiteTheme } from "@/lib/siteAppearance";
 import { useLocale } from "@/contexts/LocaleContext";
 import type { UiKey } from "@/lib/uiI18n";
+import { getYouTubePlaylistCopy, readYouTubePlaylistId, saveYouTubePlaylist } from "@/lib/youtubePlaylist";
+import { getMusicConsentCopy, getMusicEmbedCopy, getOfficialMusicPlatform, parseOfficialMusicEmbed } from "@/lib/floatingBannerEmbed";
+import { clearFloatingBannerAudio, loadFloatingBannerAudio, saveFloatingBannerAudio } from "@/lib/floatingBannerAudio";
 import {
   FOOTER_BANNER_BOX_KEY,
   FOOTER_BANNER_EVENT,
@@ -30,6 +33,7 @@ const ALL_DESTINATIONS = [
   { to: "/selection", key: "selection", icon: Film }, { to: "/studio-ia", key: "studio", icon: Bot },
   { to: "/monde", key: "world", icon: Compass }, { to: "/actus", key: "news", icon: Newspaper },
   { to: "/magasin", key: "shop", icon: ShoppingBag }, { to: "/nous-ecrire", key: "contact", icon: Mail },
+  { to: "/connexion", key: "account", icon: UserRound },
   { to: "/podium", key: "podium", icon: Trophy }, { to: "/support", key: "support", icon: HeartHandshake },
 ] satisfies Array<{ to: string; key: UiKey; icon: typeof Home }>;
 
@@ -72,7 +76,37 @@ const DRAG_DISMISS_ARM = 0.5;
 export const Footer = () => {
   const mediaPreferences = useMediaPreferences();
   const { t, locale } = useLocale();
-  const destinations = ALL_DESTINATIONS.map(d => ({ ...d, label: t(d.key) }));
+  const [youtubePlaylistId, setYoutubePlaylistId] = useState<string | null>(() => readYouTubePlaylistId() || null);
+  const [youtubePlaylistUrl, setYoutubePlaylistUrl] = useState(() => {
+    const savedId = readYouTubePlaylistId();
+    return savedId ? `https://www.youtube.com/playlist?list=${savedId}` : "";
+  });
+  const [youtubePlayerOpen, setYoutubePlayerOpen] = useState(false);
+  const [youtubePlaylistError, setYoutubePlaylistError] = useState("");
+  const [musicSource, setMusicSource] = useState<"youtube" | "embed" | "local">("youtube");
+  const [musicEmbedInput, setMusicEmbedInput] = useState("");
+  const [musicEmbedUrl, setMusicEmbedUrl] = useState("");
+  const [musicEmbedError, setMusicEmbedError] = useState("");
+  const [youtubePlayerAuthorized, setYoutubePlayerAuthorized] = useState(false);
+  const [pendingMusicConsent, setPendingMusicConsent] = useState<{ source: "youtube" | "embed"; provider: string; url: string } | null>(null);
+  const [uploadedAudio, setUploadedAudio] = useState<{ url: string; name: string } | null>(null);
+  const [uploadedAudioError, setUploadedAudioError] = useState("");
+  const [isImportedAudioPlaying, setIsImportedAudioPlaying] = useState(false);
+  const audioFileInputRef = useRef<HTMLInputElement>(null);
+  const importedAudioUrlRef = useRef<string | null>(null);
+  const youtubeCopy = getYouTubePlaylistCopy(locale);
+  const embedCopy = getMusicEmbedCopy(locale);
+  const consentCopy = getMusicConsentCopy(locale);
+  const musicPlayerActive = youtubePlayerOpen && (
+    (musicSource === "youtube" && youtubePlayerAuthorized && Boolean(youtubePlaylistId))
+    || (musicSource === "embed" && Boolean(musicEmbedUrl))
+    || (musicSource === "local" && isImportedAudioPlaying)
+  );
+  const destinations = ALL_DESTINATIONS.map(d => ({
+    ...d,
+    to: d.to === "/connexion" && locale !== "fr" ? `/${locale}${d.to}` : d.to,
+    label: t(d.key),
+  }));
 
   const [box, setBox] = useState<FooterBannerBox>(() => getFooterBannerBox());
   const [dragDismiss, setDragDismiss] = useState(() => isDragDismissEnabled());
@@ -113,6 +147,28 @@ export const Footer = () => {
   const navHeightRef = useRef(0);
   const navRef = useRef<HTMLElement>(null);
   const inlineVideoRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    let objectUrl: string | undefined;
+    loadFloatingBannerAudio().then((track) => {
+      if (!track) return;
+      objectUrl = URL.createObjectURL(track.blob);
+      importedAudioUrlRef.current = objectUrl;
+      if (active) setUploadedAudio({ url: objectUrl, name: track.name });
+      else {
+        URL.revokeObjectURL(objectUrl);
+        importedAudioUrlRef.current = null;
+      }
+    }).catch((error: unknown) => {
+      if (active) setUploadedAudioError(error instanceof Error ? error.message : "Impossible de charger la piste audio locale.");
+    });
+    return () => {
+      active = false;
+      if (importedAudioUrlRef.current) URL.revokeObjectURL(importedAudioUrlRef.current);
+      importedAudioUrlRef.current = null;
+    };
+  }, []);
 
   const extra = Math.max(0, box.height - bannerRatioHeight(box.width));
   const menuOpen = navHeight > 0 && extra >= navHeight;
@@ -201,6 +257,15 @@ export const Footer = () => {
   }, []);
 
   useEffect(() => {
+    if (!pendingMusicConsent) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPendingMusicConsent(null);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [pendingMusicConsent]);
+
+  useEffect(() => {
     const keepPanelVisible = () => {
       const next = clampFooterBannerBox(liveBoxRef.current);
       setBox(next);
@@ -214,7 +279,7 @@ export const Footer = () => {
     // Le panneau se déplace en le saisissant par son fond :
     // les liens, les boutons et les zones d'étirement gardent leur comportement normal.
     const target = event.target as Element | null;
-    if (target?.closest("a, button, input, select, textarea")) return;
+    if (target?.closest("a, button, input, select, textarea, iframe, [data-youtube-player]")) return;
     if (target?.closest("[data-resize-handle]")) return;
     event.preventDefault();
     const rect = event.currentTarget.getBoundingClientRect();
@@ -481,7 +546,7 @@ export const Footer = () => {
           data-testid="footer-draggable-video"
         >
           <div className="absolute inset-0 overflow-hidden rounded-2xl" data-banner-depth>
-            <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} id={resolvedMedia?.media.id || 'fallback'} src={resolvedMedia?.url || FOOTER_BACKGROUND_VIDEO} kind={resolvedMedia?.media.kind || 'video'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} preloadSrc={mediaState.auto && currentMedia?.kind === 'video' ? peekNextBannerMedia()?.url : undefined} onNearEnd={() => { if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={resolvedMedia?.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
+            <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} muted={musicPlayerActive} id={resolvedMedia?.media.id || 'fallback'} src={resolvedMedia?.url || FOOTER_BACKGROUND_VIDEO} kind={resolvedMedia?.media.kind || 'video'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} preloadSrc={mediaState.auto && currentMedia?.kind === 'video' ? peekNextBannerMedia()?.url : undefined} onNearEnd={() => { if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={resolvedMedia?.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
             <div className="absolute inset-x-0 top-0 z-[2] p-3 sm:p-5">
               <div
                 className="overflow-hidden"
@@ -507,6 +572,278 @@ export const Footer = () => {
               </div>
             </div>
           </div>
+          <button
+            type="button"
+            onClick={() => {
+              setYoutubePlaylistError("");
+              if (youtubePlayerOpen && musicSource === "youtube") {
+                setYoutubePlayerOpen(false);
+                setYoutubePlayerAuthorized(false);
+              } else {
+                setMusicSource("youtube");
+                setIsImportedAudioPlaying(false);
+                setYoutubePlayerOpen(true);
+                setMusicEmbedUrl("");
+                if (youtubePlaylistId) {
+                  setPendingMusicConsent({
+                    source: "youtube",
+                    provider: "YouTube",
+                    url: `https://www.youtube.com/playlist?list=${youtubePlaylistId}`,
+                  });
+                }
+              }
+            }}
+            className="absolute right-12 top-1 z-[7] flex h-9 items-center gap-1.5 rounded-full border border-white/60 bg-black/60 px-3 text-xs font-bold text-white shadow-lg backdrop-blur-md"
+            aria-label={youtubeCopy.title}
+            aria-expanded={youtubePlayerOpen}
+            data-testid="footer-youtube-music-toggle"
+          >
+            <Music2 className="h-4 w-4" />
+            <span>YouTube</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setMusicSource("embed");
+              setIsImportedAudioPlaying(false);
+              setYoutubePlayerAuthorized(false);
+              setMusicEmbedUrl("");
+              setMusicEmbedError("");
+              setPendingMusicConsent(null);
+              setYoutubePlayerOpen(true);
+            }}
+            className="absolute right-[7.5rem] top-1 z-[7] flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-black/60 text-white shadow-lg backdrop-blur-md"
+            aria-label={embedCopy.title}
+            aria-expanded={youtubePlayerOpen && musicSource === "embed"}
+            data-testid="footer-music-embed-toggle"
+          >
+            <Code2 className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setMusicSource("local");
+              setIsImportedAudioPlaying(false);
+              setYoutubePlayerAuthorized(false);
+              setMusicEmbedUrl("");
+              setPendingMusicConsent(null);
+              setUploadedAudioError("");
+              setYoutubePlayerOpen(true);
+            }}
+            className="absolute right-[10.25rem] top-1 z-[7] flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-black/60 text-white shadow-lg backdrop-blur-md"
+            aria-label={youtubeCopy.importTitle}
+            aria-expanded={youtubePlayerOpen && musicSource === "local"}
+            data-testid="footer-music-import-toggle"
+          >
+            <Upload className="h-4 w-4" />
+          </button>
+          {youtubePlayerOpen && (
+            <section
+              className="absolute right-2 top-12 z-[8] w-[min(360px,calc(100%-1rem))] overflow-hidden rounded-xl border border-white/40 bg-slate-950/95 p-3 text-white shadow-2xl"
+              aria-label={musicSource === "embed" ? embedCopy.title : musicSource === "local" ? youtubeCopy.importTitle : youtubeCopy.title}
+              data-testid="footer-youtube-music-panel"
+            >
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <h2 className="text-sm font-bold">{musicSource === "embed" ? embedCopy.title : musicSource === "local" ? youtubeCopy.importTitle : youtubeCopy.title}</h2>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setYoutubePlayerOpen(false);
+                    setYoutubePlayerAuthorized(false);
+                    setIsImportedAudioPlaying(false);
+                    setMusicEmbedUrl("");
+                    setPendingMusicConsent(null);
+                  }}
+                  className="rounded-full p-1 text-white/80 hover:bg-white/15"
+                  aria-label={t("closeBanner")}
+                  data-testid="footer-youtube-music-close"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              {musicSource === "local" ? (
+                <div className="space-y-2">
+                  <input
+                    ref={audioFileInputRef}
+                    type="file"
+                    accept="audio/*,.mp3,.m4a,.ogg,.opus,.wav,.flac"
+                    className="sr-only"
+                    onChange={async (event) => {
+                      const file = event.currentTarget.files?.[0];
+                      event.currentTarget.value = "";
+                      if (!file) return;
+                      setUploadedAudioError("");
+                      try {
+                        await saveFloatingBannerAudio(file);
+                        const url = URL.createObjectURL(file);
+                        if (importedAudioUrlRef.current) URL.revokeObjectURL(importedAudioUrlRef.current);
+                        importedAudioUrlRef.current = url;
+                        setIsImportedAudioPlaying(false);
+                        setUploadedAudio({ url, name: file.name });
+                      } catch (error) {
+                        setUploadedAudioError(error instanceof Error ? error.message : "Impossible d’importer le fichier audio.");
+                      }
+                    }}
+                    data-testid="footer-music-file-input"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => audioFileInputRef.current?.click()}
+                    className="flex w-full items-center justify-center gap-2 rounded-md border border-white/40 bg-white/15 px-3 py-2 text-xs font-bold hover:bg-white/25"
+                    data-testid="footer-music-file-choose"
+                  >
+                    <Upload className="h-4 w-4" />
+                    {youtubeCopy.chooseFile}
+                  </button>
+                  <p className="text-[11px] leading-snug text-white/75">{youtubeCopy.importDescription}</p>
+                  {uploadedAudio && (
+                    <div className="space-y-2 rounded-md border border-white/20 bg-black/30 p-2">
+                      <p className="truncate text-xs font-semibold" title={uploadedAudio.name}>{uploadedAudio.name}</p>
+                      <audio key={uploadedAudio.url} src={uploadedAudio.url} controls preload="metadata" onPlay={() => setIsImportedAudioPlaying(true)} onPause={() => setIsImportedAudioPlaying(false)} onEnded={() => setIsImportedAudioPlaying(false)} className="w-full" data-testid="footer-imported-music-player" />
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          setUploadedAudioError("");
+                          try {
+                            await clearFloatingBannerAudio();
+                            if (importedAudioUrlRef.current) URL.revokeObjectURL(importedAudioUrlRef.current);
+                            importedAudioUrlRef.current = null;
+                            setIsImportedAudioPlaying(false);
+                            setUploadedAudio(null);
+                          } catch (error) {
+                            setUploadedAudioError(error instanceof Error ? error.message : "Impossible de supprimer la piste audio.");
+                          }
+                        }}
+                        className="text-xs font-semibold text-rose-200 underline underline-offset-2"
+                        data-testid="footer-music-file-remove"
+                      >
+                        {youtubeCopy.removeFile}
+                      </button>
+                    </div>
+                  )}
+                  {uploadedAudioError && <p role="alert" className="text-xs font-semibold text-rose-300">{uploadedAudioError}</p>}
+                </div>
+              ) : musicSource === "embed" ? (
+                <div className="space-y-2">
+                  {!musicEmbedUrl ? (
+                    <form
+                      className="space-y-2"
+                      onSubmit={(event) => {
+                        event.preventDefault();
+                        const url = parseOfficialMusicEmbed(musicEmbedInput);
+                        if (!url) {
+                          setMusicEmbedError(embedCopy.invalid);
+                          return;
+                        }
+                        setPendingMusicConsent({ source: "embed", provider: getOfficialMusicPlatform(url), url });
+                        setMusicEmbedError("");
+                      }}
+                    >
+                      <label className="block text-xs font-semibold" htmlFor="footer-music-embed-input">{embedCopy.label}</label>
+                      <textarea
+                        id="footer-music-embed-input"
+                        value={musicEmbedInput}
+                        onChange={(event) => setMusicEmbedInput(event.target.value)}
+                        placeholder="https://open.spotify.com/embed/playlist/..."
+                        rows={3}
+                        required
+                        className="w-full resize-y rounded-md border border-white/30 bg-white/10 px-2 py-2 text-xs text-white placeholder:text-white/45"
+                        data-testid="footer-music-embed-input"
+                      />
+                      {musicEmbedError && <p role="alert" className="text-xs font-semibold text-rose-300">{musicEmbedError}</p>}
+                      <p className="text-[11px] leading-snug text-white/75">{embedCopy.notice}</p>
+                      <button type="submit" className="w-full rounded-md border border-white/40 bg-white/15 px-3 py-2 text-xs font-bold hover:bg-white/25" data-testid="footer-music-embed-submit">
+                        {embedCopy.submit}
+                      </button>
+                    </form>
+                  ) : (
+                    <>
+                      <iframe
+                        title={embedCopy.title}
+                        src={musicEmbedUrl}
+                        className="h-52 w-full rounded-lg border-0"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                        data-testid="footer-music-platform-player"
+                      />
+                      <button type="button" onClick={() => setMusicEmbedUrl("")} className="text-xs font-semibold text-cyan-200 underline underline-offset-2">
+                        {embedCopy.label}
+                      </button>
+                    </>
+                  )}
+                </div>
+              ) : youtubePlaylistId && youtubePlayerAuthorized ? (
+                <div className="space-y-2" data-youtube-player>
+                  <iframe
+                    title={youtubeCopy.title}
+                    src={`https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(youtubePlaylistId)}&autoplay=1&rel=0`}
+                    className="aspect-video w-full rounded-lg"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    data-testid="footer-youtube-music-player"
+                  />
+                  <a
+                    href={`https://www.youtube.com/playlist?list=${encodeURIComponent(youtubePlaylistId)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex text-xs font-semibold text-cyan-200 underline underline-offset-2"
+                  >
+                    YouTube
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setYoutubePlaylistUrl(`https://www.youtube.com/playlist?list=${youtubePlaylistId}`);
+                      setYoutubePlaylistId(null);
+                      setYoutubePlayerAuthorized(false);
+                    }}
+                    className="ml-3 text-xs font-semibold text-cyan-200 underline underline-offset-2"
+                  >
+                    {youtubeCopy.change}
+                  </button>
+                </div>
+              ) : (
+                <form
+                  className="space-y-2"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    const id = saveYouTubePlaylist(youtubePlaylistUrl);
+                    if (!id) {
+                      setYoutubePlaylistError(youtubeCopy.invalid);
+                      return;
+                    }
+                    setYoutubePlayerAuthorized(false);
+                    setYoutubePlaylistId(id);
+                    setPendingMusicConsent({
+                      source: "youtube",
+                      provider: "YouTube",
+                      url: `https://www.youtube.com/playlist?list=${id}`,
+                    });
+                    setYoutubePlaylistError("");
+                  }}
+                >
+                  <label className="block text-xs font-semibold" htmlFor="footer-youtube-playlist-url">{youtubeCopy.urlLabel}</label>
+                  <input
+                    id="footer-youtube-playlist-url"
+                    type="url"
+                    required
+                    value={youtubePlaylistUrl}
+                    onChange={(event) => setYoutubePlaylistUrl(event.target.value)}
+                    placeholder="https://www.youtube.com/playlist?list=..."
+                    className="w-full rounded-md border border-white/30 bg-white/10 px-2 py-2 text-xs text-white placeholder:text-white/45"
+                    data-testid="footer-youtube-playlist-url"
+                  />
+                  {youtubePlaylistError && <p role="alert" className="text-xs font-semibold text-rose-300">{youtubePlaylistError}</p>}
+                  <p className="text-[11px] leading-snug text-white/75">{youtubeCopy.notice}</p>
+                  <button type="submit" className="w-full rounded-md border border-white/40 bg-white/15 px-3 py-2 text-xs font-bold hover:bg-white/25" data-testid="footer-youtube-playlist-play">
+                    {youtubeCopy.play}
+                  </button>
+                </form>
+              )}
+            </section>
+          )}
           {RESIZE_DIRS.map((dir) => (
             <div
               key={dir}
@@ -575,6 +912,45 @@ export const Footer = () => {
             </div>
           );
         }),
+        document.body,
+      )}
+      {pendingMusicConsent && typeof document !== "undefined" && createPortal(
+        <div className="fixed inset-0 z-[10050] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm" data-testid="music-platform-consent-backdrop">
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="music-platform-consent-title"
+            className="w-full max-w-md rounded-2xl border border-white/35 bg-slate-950 p-5 text-white shadow-2xl"
+            data-testid="music-platform-consent-dialog"
+          >
+            <h2 id="music-platform-consent-title" className="text-base font-bold">{consentCopy.title}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-white/80">
+              {consentCopy.message.replace("{platform}", pendingMusicConsent.provider)}
+            </p>
+            <div className="mt-5 flex flex-wrap justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setPendingMusicConsent(null)}
+                className="rounded-lg border border-white/30 px-4 py-2 text-sm font-semibold hover:bg-white/10"
+                data-testid="music-platform-consent-cancel"
+              >
+                {consentCopy.cancel}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (pendingMusicConsent.source === "youtube") setYoutubePlayerAuthorized(true);
+                  else setMusicEmbedUrl(pendingMusicConsent.url);
+                  setPendingMusicConsent(null);
+                }}
+                className="rounded-lg border border-cyan-200/70 bg-cyan-300/15 px-4 py-2 text-sm font-bold text-cyan-100 hover:bg-cyan-300/25"
+                data-testid="music-platform-consent-confirm"
+              >
+                {consentCopy.confirm}
+              </button>
+            </div>
+          </section>
+        </div>,
         document.body,
       )}
     </footer>
