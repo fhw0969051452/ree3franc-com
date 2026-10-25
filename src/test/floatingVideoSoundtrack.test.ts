@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FLOATING_VIDEO_SOUNDTRACK, orderSoundtrackForVideo } from "@/lib/floatingVideoSoundtrack";
+import { FLOATING_VIDEO_SOUNDTRACK, orderSoundtrackForVideo, startFloatingVideoTrack } from "@/lib/floatingVideoSoundtrack";
 
 describe("floating video soundtrack", () => {
   it("contains 40 unique audio tracks with explicit CC BY attribution", () => {
@@ -22,5 +22,21 @@ describe("floating video soundtrack", () => {
     const tracks = orderSoundtrackForVideo("anime romance", () => 0);
     expect(tracks[0].style).toBe("hip-hop instrumental");
     expect(tracks).toHaveLength(40);
+  });
+
+  it("starts a selected track at a moderate volume", async () => {
+    const audio = { src: "", volume: 1, play: vi.fn().mockResolvedValue(undefined) };
+    const result = await startFloatingVideoTrack(audio, FLOATING_VIDEO_SOUNDTRACK[0]);
+    expect(audio.src).toBe(FLOATING_VIDEO_SOUNDTRACK[0].url);
+    expect(audio.volume).toBe(0.4);
+    expect(audio.play).toHaveBeenCalledOnce();
+    expect(result).toEqual({ playing: true });
+  });
+
+  it("reports a rejected autoplay so the banner can offer manual playback", async () => {
+    const error = new DOMException("Playback was prevented", "NotAllowedError");
+    const audio = { src: "", volume: 1, play: vi.fn().mockRejectedValue(error) };
+    const result = await startFloatingVideoTrack(audio, FLOATING_VIDEO_SOUNDTRACK[0]);
+    expect(result).toEqual({ playing: false, error });
   });
 });

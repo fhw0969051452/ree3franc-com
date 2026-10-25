@@ -8,6 +8,20 @@ export type FloatingVideoTrack = {
   licenseUrl: string;
 };
 
+export async function startFloatingVideoTrack(
+  audio: Pick<HTMLAudioElement, "src" | "volume" | "play">,
+  track: FloatingVideoTrack,
+): Promise<{ playing: true } | { playing: false; error: unknown }> {
+  audio.src = track.url;
+  audio.volume = 0.4;
+  try {
+    await audio.play();
+    return { playing: true };
+  } catch (error) {
+    return { playing: false, error };
+  }
+}
+
 const LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
 const BEATS_ITEM = "https://archive.org/details/DJIterateCodeBeats";
 const BEATS_BASE = "https://archive.org/download/DJIterateCodeBeats";

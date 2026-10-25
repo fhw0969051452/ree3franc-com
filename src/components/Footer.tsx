@@ -2,8 +2,9 @@ import { SOUND_PRIORITY } from "@/lib/siteSound";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDownToLine, Bot, Compass, Film, Home, Mail, Newspaper, Play, ShoppingBag, Trophy, HeartHandshake, Video, X } from "lucide-react";
+import { ArrowDownToLine, Bot, Compass, Film, Home, Mail, Music2, Newspaper, Pause, Play, ShoppingBag, SkipForward, Trophy, HeartHandshake, Video, X } from "lucide-react";
 import { BANNER_MEDIA_EVENT, countBannerVideos, getBannerMediaState, loadBannerMedia, pickMultiVideos, resolveBannerMediaUrl, stepBannerMedia, peekNextBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
+import { orderSoundtrackForVideo, startFloatingVideoTrack, type FloatingVideoTrack } from "@/lib/floatingVideoSoundtrack";
 import { CrossfadeMedia } from '@/components/CrossfadeMedia';
 import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
 import { loadSiteTheme } from "@/lib/siteAppearance";
@@ -113,6 +114,15 @@ export const Footer = () => {
   const navHeightRef = useRef(0);
   const navRef = useRef<HTMLElement>(null);
   const inlineVideoRef = useRef<HTMLDivElement>(null);
+  const soundtrackAudioRef = useRef<HTMLAudioElement | null>(null);
+  const soundtrackPlaylistRef = useRef<FloatingVideoTrack[]>([]);
+  const soundtrackIndexRef = useRef(0);
+  const soundtrackRequestRef = useRef(0);
+  const playSoundtrackRef = useRef<(index: number) => void>(() => undefined);
+  const [soundtrackTrack, setSoundtrackTrack] = useState<FloatingVideoTrack | null>(null);
+  const [soundtrackPlaying, setSoundtrackPlaying] = useState(false);
+  const [soundtrackBlocked, setSoundtrackBlocked] = useState(false);
+  const [soundtrackError, setSoundtrackError] = useState<string | null>(null);
 
   const extra = Math.max(0, box.height - bannerRatioHeight(box.width));
   const menuOpen = navHeight > 0 && extra >= navHeight;
@@ -140,6 +150,86 @@ export const Footer = () => {
     failedMedia.current.clear();
     setReadyMediaId(resolvedMedia?.media.id);
   }, [resolvedMedia?.media.id]);
+  const playSoundtrackTrack = useCallback(async (index: number) => {
+    const track = soundtrackPlaylistRef.current[index];
+    if (!track || typeof Audio === "undefined") return;
+    soundtrackIndexRef.current = index;
+    setSoundtrackTrack(track);
+    setSoundtrackBlocked(false);
+    setSoundtrackError(null);
+    const request = ++soundtrackRequestRef.current;
+    const audio = soundtrackAudioRef.current ?? new Audio();
+    soundtrackAudioRef.current = audio;
+    audio.onended = () => {
+      const playlist = soundtrackPlaylistRef.current;
+      if (playlist.length) playSoundtrackRef.current((soundtrackIndexRef.current + 1) % playlist.length);
+    };
+    audio.onerror = () => {
+      if (request !== soundtrackRequestRef.current) return;
+      setSoundtrackPlaying(false);
+      const error = new Error("The soundtrack audio source could not be loaded.");
+      console.error("Could not load the floating banner soundtrack.", audio.src, error);
+      setSoundtrackError(error.message);
+    };
+    const result = await startFloatingVideoTrack(audio, track);
+    if (request !== soundtrackRequestRef.current) return;
+    setSoundtrackPlaying(result.playing);
+    const blocked = !result.playing
+      && result.error instanceof Error
+      && result.error.name === "NotAllowedError";
+    setSoundtrackBlocked(blocked);
+    if (!result.playing && !blocked) {
+      const message = result.error instanceof Error ? result.error.message : String(result.error);
+      console.error("Could not play the floating banner soundtrack.", result.error);
+      setSoundtrackError(message);
+    }
+  }, []);
+  playSoundtrackRef.current = (index) => { void playSoundtrackTrack(index); };
+  const soundtrackVideo = resolvedMedia?.media;
+  const soundtrackReady = Boolean(
+    soundtrackVideo?.kind === "video"
+    && currentMedia?.id === soundtrackVideo.id
+    && readyMediaId === soundtrackVideo.id
+    && !isVideoDismissed
+    && !mediaPreferences.tranquil,
+  );
+  useEffect(() => {
+    if (!soundtrackReady || !soundtrackVideo) {
+      soundtrackRequestRef.current += 1;
+      soundtrackAudioRef.current?.pause();
+      soundtrackPlaylistRef.current = [];
+      setSoundtrackTrack(null);
+      setSoundtrackPlaying(false);
+      setSoundtrackBlocked(false);
+      setSoundtrackError(null);
+      return;
+    }
+    soundtrackPlaylistRef.current = orderSoundtrackForVideo(
+      `${soundtrackVideo.id} ${soundtrackVideo.name}`,
+    );
+    void playSoundtrackTrack(0);
+    return () => {
+      soundtrackRequestRef.current += 1;
+      soundtrackAudioRef.current?.pause();
+    };
+  }, [soundtrackReady, soundtrackVideo, playSoundtrackTrack]);
+  const toggleSoundtrack = () => {
+    const audio = soundtrackAudioRef.current;
+    if (!audio || !soundtrackTrack) return;
+    if (soundtrackPlaying) {
+      soundtrackRequestRef.current += 1;
+      audio.pause();
+      setSoundtrackPlaying(false);
+      return;
+    }
+    void playSoundtrackTrack(soundtrackIndexRef.current);
+  };
+  const nextSoundtrack = () => {
+    const playlist = soundtrackPlaylistRef.current;
+    if (playlist.length) {
+      void playSoundtrackTrack((soundtrackIndexRef.current + 1) % playlist.length);
+    }
+  };
   useEffect(() => {
     const sync = () => setMediaState(getBannerMediaState());
     window.addEventListener(BANNER_MEDIA_EVENT, sync);
@@ -482,6 +572,44 @@ export const Footer = () => {
         >
           <div className="absolute inset-0 overflow-hidden rounded-2xl" data-banner-depth>
             <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} id={resolvedMedia?.media.id || 'fallback'} src={resolvedMedia?.url || FOOTER_BACKGROUND_VIDEO} kind={resolvedMedia?.media.kind || 'video'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} preloadSrc={mediaState.auto && currentMedia?.kind === 'video' ? peekNextBannerMedia()?.url : undefined} onNearEnd={() => { if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={resolvedMedia?.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
+            {soundtrackTrack && !isVideoDismissed && (
+              <div
+                className="absolute inset-x-0 bottom-0 z-[3] flex items-center gap-2 border-t border-white/25 bg-black/45 px-2 py-1.5 text-white backdrop-blur-md"
+                data-testid="footer-soundtrack-controls"
+              >
+                <button
+                  type="button"
+                  onClick={toggleSoundtrack}
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/15 hover:bg-white/25"
+                  aria-label={`${t(soundtrackPlaying ? "pause" : "play")} ${soundtrackTrack.title}`}
+                  title={t(soundtrackPlaying ? "pause" : "play")}
+                  data-testid="footer-soundtrack-toggle"
+                >
+                  {soundtrackPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={nextSoundtrack}
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/15 hover:bg-white/25"
+                  aria-label={t("next")}
+                  title={t("next")}
+                  data-testid="footer-soundtrack-next"
+                >
+                  <SkipForward className="h-4 w-4" />
+                </button>
+                <Music2 className="h-4 w-4 shrink-0 text-white/80" aria-hidden="true" />
+                <span className="min-w-0 flex-1 truncate text-xs font-medium" title={soundtrackError ?? undefined}>
+                  {soundtrackTrack.title} · {soundtrackTrack.artist}
+                  {soundtrackBlocked && <span className="ml-2 text-white/70">{t("soundOn")}</span>}
+                </span>
+                <a href={soundtrackTrack.sourceUrl} target="_blank" rel="noreferrer" className="shrink-0 text-[10px] underline underline-offset-2">
+                  {t("details")}
+                </a>
+                <a href={soundtrackTrack.licenseUrl} target="_blank" rel="noreferrer" className="shrink-0 text-[10px] underline underline-offset-2">
+                  CC BY
+                </a>
+              </div>
+            )}
             <div className="absolute inset-x-0 top-0 z-[2] p-3 sm:p-5">
               <div
                 className="overflow-hidden"
