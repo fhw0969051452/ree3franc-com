@@ -16,13 +16,16 @@ describe("Unified public indexing", () => {
       expect(graphs.find((graph) => graph["@type"] === "WebSite").alternateName).toContain("animeofficiel.com");
     }
   });
-  it("keeps sitemap page locations and robots directives on ree-3.com only (sitemap-videos.xml est multi-domaine par conception)", () => {
-    for (const file of readdirSync("public").filter((name) => name.includes("sitemap") && name.endsWith(".xml") && name !== "sitemap-videos.xml")) {
+  it("keeps sitemap page locations and robots directives on the canonical ree-3.com domain", () => {
+    for (const file of readdirSync("public").filter((name) => name.includes("sitemap") && name.endsWith(".xml"))) {
       const xml = readFileSync(`public/${file}`, "utf8");
       for (const match of xml.matchAll(/<(?:loc|video:player_loc|video:content_loc)\b[^>]*>([^<]+)<\//g)) {
         if (match[0].startsWith("<loc>")) expect(new URL(match[1]).hostname).toBe("ree-3.com");
       }
     }
+    const videoSitemap = readFileSync("public/sitemap-videos.xml", "utf8");
+    expect(videoSitemap).not.toContain("trailer-card-logo.jpg");
+    expect(videoSitemap).toContain("<video:thumbnail_loc>");
     const directives = readFileSync("public/robots.txt", "utf8").match(/^Sitemap: .+$/gm) ?? [];
     expect(directives.length).toBeGreaterThan(0);
     for (const directive of directives) expect(new URL(directive.slice(9)).hostname).toBe("ree-3.com");
@@ -41,6 +44,17 @@ describe("Unified public indexing", () => {
     expect(sitemap).toContain("<loc>https://ree-3.com/connexion</loc>");
     expect(sitemap).toContain("<loc>https://ree-3.com/en/connexion</loc>");
   });
+  it("presents the English account page with a clear title and self-referencing localized metadata", () => {
+    const source = readFileSync("index.html", "utf8");
+    const html = rewriteHead(source, "en", "/connexion", metaFor("en", "/connexion"));
+    expect(metaFor("en", "/connexion").title).toContain("Sign in or create an account");
+    expect(metaFor("en", "/connexion").description).toContain("create a Central20158 account");
+    expect(html).toContain('<link rel="canonical" href="https://ree-3.com/en/connexion" />');
+    expect(html).toContain('hreflang="en" href="https://ree-3.com/en/connexion"');
+    expect(html).toContain('hreflang="x-default" href="https://ree-3.com/connexion"');
+    expect(html.match(/<h1\b/g)).toHaveLength(1);
+    expect(html).not.toContain("Central 20158 : anime, manga, cinéma");
+  });
   it("keeps ree-3.com canonical even on a legacy host", () => {
     expect(getSiteOrigin()).toBe("https://ree-3.com");
     expect(SITE).toBe("https://ree-3.com");
@@ -50,6 +64,26 @@ describe("Unified public indexing", () => {
     expect(KEY_PATHS).toContain("/partenaires");
     expect(KEY_PATHS).toContain("/thematiques");
     expect(KEY_PATHS).toContain("/vi/partenaires");
+  });
+  it("renders localized sitelink navigation for all 18 languages", () => {
+    const source = readFileSync("index.html", "utf8");
+    const navigationRoutes = [
+      "/", "/monde", "/magasin", "/cinema", "/actus", "/podium",
+      "/thematiques", "/partenaires", "/connexion", "/nous-ecrire", "/legals",
+    ];
+    for (const locale of SUPPORTED_LOCALES) {
+      const html = rewriteHead(source, locale, "/connexion", metaFor(locale, "/connexion"));
+      const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]));
+      const navigation = graphs.flatMap((graph) => graph["@graph"] ?? [])
+        .filter((node) => node["@type"] === "SiteNavigationElement");
+      expect(navigation).toHaveLength(11);
+      expect(navigation.map((node) => node.url)).toEqual(navigationRoutes.map((route) => {
+        const localizedRoute = locale === "fr" ? route : route === "/" ? `/${locale}` : `/${locale}${route}`;
+        return `https://ree-3.com${localizedRoute}`;
+      }));
+      expect(navigation.find((node) => node.url.endsWith("/connexion"))?.name).toBe(metaFor(locale, "/connexion").title);
+    }
   });
   it("emits one current social title and self-referencing URL per section", () => {
     const source = readFileSync("index.html", "utf8");

@@ -16,7 +16,7 @@ import { resolve, join } from "node:path";
 import type { Plugin } from "vite";
 import { organizationNode, shopNodes } from "../src/lib/seoGraph";
 import { MARKETPLACES } from "../src/data/marketplaces";
-import { metaFor, SUPPORTED_LOCALES, DEFAULT_LOCALE, ROUTES, type Locale } from "../src/lib/seoI18n";
+import { metaFor, SUPPORTED_LOCALES, DEFAULT_LOCALE, ROUTES, type Locale, type RouteKey } from "../src/lib/seoI18n";
 
 const OG_LOCALE: Record<Locale, string> = {
   fr: "fr_FR", en: "en_US", es: "es_ES", de: "de_DE",
@@ -27,6 +27,10 @@ const OG_LOCALE: Record<Locale, string> = {
 type Meta = { title: string; description: string };
 
 const SITE = "https://ree-3.com";
+const NAVIGATION_ROUTES: RouteKey[] = [
+  "/", "/monde", "/magasin", "/cinema", "/actus", "/podium",
+  "/thematiques", "/partenaires", "/connexion", "/nous-ecrire", "/legals",
+];
 
 function localizedPath(route: string, locale: Locale) {
   const suffix = route === "/" ? "" : route;
@@ -35,6 +39,19 @@ function localizedPath(route: string, locale: Locale) {
 
 function esc(s: string) {
   return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function navigationElements(locale: Locale) {
+  return NAVIGATION_ROUTES.map((route, index) => {
+    const meta = metaFor(locale, route);
+    return {
+      "@type": "SiteNavigationElement",
+      position: index + 1,
+      name: meta.title,
+      description: meta.description,
+      url: `${SITE}${localizedPath(route, locale)}`,
+    };
+  });
 }
 
 function renderHead(locale: Locale, route: string, meta: Meta): string {
@@ -85,6 +102,7 @@ function staticGraph(locale: Locale, route: string, meta: Meta, canonical: strin
       organizationNode(imageUrl),
       { "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: "Central 20158", inLanguage: locale, publisher: { "@id": `${SITE}/#organization` },
         potentialAction: { "@type": "SearchAction", target: `${SITE}/selection?q={search_term_string}`, "query-input": "required name=search_term_string" } },
+      ...navigationElements(locale),
       { "@type": "WebPage", "@id": `${canonical}#webpage`, name: meta.title, headline: meta.title, description: meta.description, url: canonical, inLanguage: locale,
         isPartOf: { "@id": `${SITE}/#website` }, primaryImageOfPage: { "@type": "ImageObject", url: imageUrl }, image: imageUrl, breadcrumb: { "@id": `${canonical}#breadcrumb` } },
       { "@type": "BreadcrumbList", "@id": `${canonical}#breadcrumb`, itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })) },
@@ -105,7 +123,11 @@ function noscriptBlock(locale: Locale, route: string, meta: Meta): string {
 export function rewriteHead(html: string, locale: Locale, route: string, meta: Meta): string {
   let out = html;
   const imageUrl = `${SITE}${searchImage.url}`;
-  out = out.replace(/(<meta\b[^>]*(?:property="og:image(?:\:secure_?url)?"|name="twitter:image")[^>]*content=")[^"]*(")/g, `$1${imageUrl}$2`);
+  out = out.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (script, json: string) => {
+    const data = JSON.parse(json) as { "@graph"?: Array<{ "@type"?: string }> };
+    return data["@graph"]?.some((node) => node["@type"] === "SiteNavigationElement") ? "" : script;
+  });
+  out = out.replace(/(<meta\b[^>]*(?:property="og:image(?::secure_?url)?"|name="twitter:image")[^>]*content=")[^"]*(")/g, `$1${imageUrl}$2`);
   out = out.replace(/(<meta\b[^>]*property="og:image:type"[^>]*content=")[^"]*(")/g, '$1image/png$2');
   out = out.replace(/(<meta\b[^>]*property="og:image:width"[^>]*content=")[^"]*(")/g, '$11792$2');
   out = out.replace(/(<meta\b[^>]*property="og:image:height"[^>]*content=")[^"]*(")/g, '$1768$2');
@@ -154,7 +176,11 @@ export function rewriteHead(html: string, locale: Locale, route: string, meta: M
     `<script type="application/ld+json">${JSON.stringify(staticGraph(locale, route, meta, canonical, imageUrl))}</script>`,
   ].join("\n    ");
   out = out.replace("</head>", `    ${injected}\n  </head>`);
-  out = out.replace("</body>", `${noscriptBlock(locale, route, meta)}</body>`);
+  const localizedNoScript = noscriptBlock(locale, route, meta);
+  const noScriptPattern = /<noscript\b[^>]*>[\s\S]*?<\/noscript>/i;
+  out = noScriptPattern.test(out)
+    ? out.replace(noScriptPattern, localizedNoScript)
+    : out.replace("</body>", `${localizedNoScript}</body>`);
   return out;
 }
 
