@@ -4,13 +4,14 @@ import { useGamification } from "@/contexts/GamificationContext";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/contexts/LocaleContext";
 import { UI_LANGUAGES } from "@/lib/uiI18n";
+import type { Locale } from "@/lib/seoI18n";
 
 export function GlobalTranslateWidget() {
   const [open, setOpen] = useState(false);
   const { locale, setLocale, t } = useLocale();
   const { incrementQuest, unlockAchievement } = useGamification();
 
-  const handleSwitch = (code: any) => {
+  const handleSwitch = (code: Locale) => {
     setLocale(code);
     incrementQuest("translate_item");
     unlockAchievement("translate_item");
@@ -21,8 +22,9 @@ export function GlobalTranslateWidget() {
     <div className="fixed bottom-[150px] right-3 z-[100] flex flex-col items-end sm:right-4 md:bottom-[165px] md:right-6 lg:bottom-[96px] lg:right-6">
       {open ? (
         <div
-          className="dock-popup glass3d-panel glass3d-surface mb-3 flex flex-col gap-2 rounded-2xl p-4 animate-in fade-in slide-in-from-bottom-5"
+          className="dock-popup global-language-panel glass3d-panel glass3d-surface mb-3 flex flex-col gap-2 rounded-2xl p-4 animate-in fade-in slide-in-from-bottom-5"
           data-panel-key="traduire-le-site"
+          data-testid="global-language-panel"
         >
           <div className="flex cursor-move items-center justify-between mb-2 gap-8" data-panel-drag-handle>
              <span className="text-xs font-bold uppercase tracking-wider text-white/70 drop-shadow-md">{t("chooseLanguage")}</span>

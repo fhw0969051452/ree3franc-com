@@ -116,7 +116,7 @@ export const AiHub = () => {
           </AnimatePresence>}
         </div>
 
-        <div className="ml-auto w-full max-w-xl px-4 pb-8 pt-6 sm:pr-8" data-testid="centralc20158-player">
+        <div className="ai-studio-player-banner ml-auto w-full max-w-xl px-4 pb-8 pt-6 sm:pr-8" data-testid="centralc20158-player">
           <GlassMusicPlayer className="w-full" />
         </div>
       </section>

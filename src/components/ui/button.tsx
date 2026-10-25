@@ -5,24 +5,24 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "btn-interactive inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "btn-interactive inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border text-sm font-medium ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-[0_0_20px_hsl(var(--primary)/0.5)]",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "capture-pill border border-primary/50 bg-transparent text-primary hover:bg-primary/10 hover:border-primary hover:shadow-[0_0_20px_hsl(var(--primary)/0.3)]",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 hover:shadow-[0_0_20px_hsl(var(--secondary)/0.5)]",
-        ghost: "hover:bg-muted hover:text-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
-        neon: "bg-gradient-to-r from-primary to-accent text-primary-foreground hover:shadow-[0_0_30px_hsl(var(--primary)/0.6),0_0_60px_hsl(var(--accent)/0.4)] hover:scale-105",
-        glass: "bg-card/40 backdrop-blur-xl border border-border/50 text-foreground hover:bg-card/60 hover:border-primary/50 hover:shadow-[0_0_20px_hsl(var(--primary)/0.2)]",
+        default: "border-white/80 bg-white/85 text-slate-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_22px_rgba(15,23,42,0.12)] hover:bg-white hover:border-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_14px_28px_rgba(15,23,42,0.16)]",
+        destructive: "border-red-200 bg-red-50 text-red-700 hover:bg-red-100",
+        outline: "border-white/75 bg-white/20 text-slate-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] hover:bg-white/30 hover:border-white/90",
+        secondary: "border-white/75 bg-slate-900/5 text-slate-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] hover:bg-slate-900/10",
+        ghost: "border-transparent bg-transparent text-slate-900 hover:bg-white/10 hover:border-white/50",
+        link: "border-transparent bg-transparent text-slate-900 underline-offset-4 hover:underline",
+        neon: "border-white/80 bg-white/85 text-slate-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_22px_rgba(15,23,42,0.12)] hover:bg-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_14px_28px_rgba(15,23,42,0.16)]",
+        glass: "border-white/70 bg-white/15 text-slate-900 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_12px_24px_rgba(15,23,42,0.12)] hover:bg-white/25 hover:border-white/90",
       },
       size: {
         default: "h-10 px-4 py-2",
-        sm: "h-9 rounded-md px-3",
-        lg: "h-12 rounded-md px-8 text-base",
-        xl: "h-14 rounded-lg px-10 text-lg",
+        sm: "h-9 rounded-full px-3",
+        lg: "h-12 rounded-full px-8 text-base",
+        xl: "h-14 rounded-full px-10 text-lg",
         icon: "h-10 w-10",
       },
     },
@@ -42,10 +42,13 @@ export interface ButtonProps
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
-    const usesColoredBackground = variant === undefined || variant === "default" || variant === "secondary" || variant === "neon";
+    const usePearlDefault = variant === undefined || variant === "default" || variant === "secondary" || variant === "neon";
     return (
       <Comp
-        className={cn(usesColoredBackground && "site-rgb-control", buttonVariants({ variant, size, className }))}
+        className={cn(
+          usePearlDefault && "site-rgb-control",
+          buttonVariants({ variant, size, className })
+        )}
         ref={ref}
         {...props}
       />

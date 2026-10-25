@@ -74,7 +74,7 @@ export const Carousel3D = ({ items = [], onSelect, activeId, spacing = 0.42, pau
                 onKeyDown={(e) => { if (e.key === "Enter") onSelect?.(item); }}
                 style={{ width: 200, height: 300 }}
                 className={[
-                  "group relative cursor-pointer overflow-hidden rounded-2xl border bg-[#0b1020] shadow-2xl transition-transform duration-300",
+                  "carousel-3d-card group relative cursor-pointer overflow-hidden rounded-2xl border bg-[#0b1020] shadow-2xl transition-transform duration-300",
                   isActive
                     ? "border-amber-300/80 ring-2 ring-amber-300/60 scale-[1.04]"
                     : isHovered

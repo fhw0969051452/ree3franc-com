@@ -620,7 +620,14 @@ function NewsCard({ item, priority = false, testId }: { item: NewsItem; priority
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                playVideo(item.embed_video!);
+                playVideo(item.embed_video!, [
+                  item.title,
+                  item.excerpt,
+                  item.description,
+                  ...(item.categories ?? []),
+                  ...(item.categoryLabels ?? []),
+                  ...(item.tags ?? []),
+                ].filter(Boolean).join(" "));
                 incrementQuest("watch_trailer");
                 unlockAchievement("watch_trailer");
               }}

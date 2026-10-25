@@ -17,6 +17,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import "./SettingsPearlPanels.css";
 import SiteModePreview from "@/components/SiteModePreview";
 import { SiteModeAppInstall } from "@/components/SiteModeAppInstall";
 
@@ -193,7 +194,7 @@ export const SiteModePicker = () => {
           data-testid="site-mode-picker"
         >
           <section
-            className="site-mode-panel flex max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#101413] text-white shadow-2xl"
+            className="site-mode-panel site-mode-pearl-panel flex max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#101413] text-white shadow-2xl"
             onClick={(event) => event.stopPropagation()}
             aria-labelledby="site-mode-title"
             aria-modal="true"
@@ -252,7 +253,7 @@ export const SiteModePicker = () => {
                         key={id}
                         type="button"
                         onClick={() => openPreSite(id)}
-                        className={cn("group overflow-hidden rounded-xl border text-left transition duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white", selected ? "border-white/60 ring-1 ring-white/40" : "border-white/10 hover:border-white/30")}
+                        className={cn("site-mode-option-card group overflow-hidden rounded-xl border text-left transition duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white", selected ? "border-white/60 ring-1 ring-white/40" : "border-white/10 hover:border-white/30")}
                         aria-pressed={selected}
                         aria-label={`Pré-site ${category.label}, version ${version}`}
                         data-testid={`site-mode-option-${id}`}
@@ -265,7 +266,7 @@ export const SiteModePicker = () => {
                           </span>
                           {selected && <span className="absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full border border-white/40 bg-black/30"><Check className="h-4 w-4" /></span>}
                         </span>
-                        <span className="block bg-[#171c1b] px-3 py-3">
+                        <span className="site-mode-option-copy block bg-[#171c1b] px-3 py-3">
                           <span className="block text-sm font-semibold">{category.label}</span>
                           <span className="mt-1 block text-xs font-medium text-white/65">Version {version}</span>
                           <span className="mt-1 block text-xs leading-relaxed text-white/50">{modeCopy[category.id].summaries[index]}</span>

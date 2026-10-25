@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  DEFAULT_PLAYER_APPEARANCE, PLAYER_APPEARANCE_KEY, PLAYER_SKINS, readPlayerAppearance, savePlayerAppearance,
+  DEFAULT_FLOATING_PLAYER_SIZE, DEFAULT_PLAYER_APPEARANCE, PLAYER_APPEARANCE_KEY, PLAYER_SKINS, readPlayerAppearance, savePlayerAppearance,
 } from "@/lib/studioPlayerAppearance";
 
 describe("apparence personnalisable du player Studio", () => {
@@ -8,6 +8,8 @@ describe("apparence personnalisable du player Studio", () => {
     expect(PLAYER_SKINS).toHaveLength(10);
     expect(new Set(PLAYER_SKINS.map((skin) => skin.id)).size).toBe(10);
     expect(DEFAULT_PLAYER_APPEARANCE.skin).toBe("pearl");
+    expect(DEFAULT_PLAYER_APPEARANCE.opacity).toBe(14);
+    expect(DEFAULT_FLOATING_PLAYER_SIZE).toEqual({ width: 480, height: 640 });
   });
 
   it("restaure une disposition et des réglages de style valides", () => {

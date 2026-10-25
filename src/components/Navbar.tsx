@@ -798,7 +798,7 @@ export const Navbar = () => {
           </div>
           <MediaPreferenceControls />
           <label className="flex items-center gap-3 text-sm"><Languages className="h-5 w-5" />{t("language")}
-            <select value={locale} onChange={(event) => setLocale(event.target.value as typeof locale)} aria-label={t("language")} className="min-h-12 min-w-0 flex-1 rounded-md border border-input bg-background px-2 text-foreground">
+            <select value={locale} onChange={(event) => setLocale(event.target.value as typeof locale)} aria-label={t("language")} className="language-select-glass min-h-12 min-w-0 flex-1 rounded-md border px-2">
               {UI_LANGUAGES.map((language) => <option key={language.code} value={language.code}>{language.label}</option>)}
             </select>
           </label>

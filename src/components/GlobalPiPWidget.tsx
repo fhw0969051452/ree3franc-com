@@ -1,11 +1,14 @@
-import { X, Minimize2, Move } from "lucide-react";
+import { AudioLines, Move, Pause, Play, SkipForward, VolumeX, X } from "lucide-react";
 import { usePiP } from "@/contexts/PiPContext";
 import { useState, useRef, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 
 export function GlobalPiPWidget() {
-  const { videoId, closeVideo } = usePiP();
+  const {
+    videoId, soundtrackTrack, soundtrackPlaying, soundtrackError,
+    closeVideo, toggleSoundtrack, nextSoundtrack,
+  } = usePiP();
   const [position, setPosition] = useState({ x: 20, y: 80 }); // Default bottom-right (calculated from bottom)
   const [isDragging, setIsDragging] = useState(false);
   const dragRef = useRef<{ startX: number, startY: number, initialX: number, initialY: number } | null>(null);
@@ -54,17 +57,38 @@ export function GlobalPiPWidget() {
         }}
       >
         <Move className="w-4 h-4 text-white/50" />
-        <button onClick={closeVideo} className="text-white/70 hover:text-white p-1 bg-black/40 rounded-full">
+        <span className="flex items-center gap-1 text-[10px] font-semibold text-white/75"><VolumeX className="h-3 w-3" /> Vidéo muette</span>
+        <button onMouseDown={(event) => event.stopPropagation()} onClick={closeVideo} aria-label="Fermer la vidéo et sa musique" className="text-white/70 hover:text-white p-1 bg-black/40 rounded-full">
           <X className="w-3 h-3" />
         </button>
       </div>
       <iframe
-        src={buildYouTubeEmbedUrl(videoId, { autoplay: true, muted: false, controls: true, playsInline: true })}
+        src={buildYouTubeEmbedUrl(videoId, { autoplay: true, muted: true, controls: true, playsInline: true })}
+        title="Vidéo flottante avec son vidéo coupé"
         className="w-full h-full pointer-events-auto"
         frameBorder="0"
         allow="autoplay; encrypted-media"
         allowFullScreen
       />
+      {soundtrackTrack && <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/95 via-black/80 to-transparent px-2 pb-2 pt-6 text-white">
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={toggleSoundtrack} aria-label={soundtrackPlaying ? "Mettre la musique en pause" : "Reprendre la musique"} className="rounded-full bg-white/15 p-1.5 hover:bg-white/25">
+            {soundtrackPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+          </button>
+          <button type="button" onClick={nextSoundtrack} aria-label="Musique suivante" className="rounded-full bg-white/15 p-1.5 hover:bg-white/25">
+            <SkipForward className="h-3.5 w-3.5" />
+          </button>
+          <AudioLines className="h-4 w-4 shrink-0 text-cyan-200" />
+          <div className="min-w-0 flex-1 text-[10px] leading-tight">
+            <p className="truncate font-semibold">{soundtrackTrack.title} · {soundtrackTrack.artist}</p>
+            <p className="truncate text-white/70">
+              Instrumental (sans paroles) · <a href={soundtrackTrack.sourceUrl} target="_blank" rel="noreferrer" className="underline">source</a>
+              {" · "}<a href={soundtrackTrack.licenseUrl} target="_blank" rel="noreferrer" className="underline">CC BY 4.0</a>
+            </p>
+          </div>
+        </div>
+        {soundtrackError && <p className="mt-1 text-[10px] text-amber-200" role="status">{soundtrackError}</p>}
+      </div>}
     </div>
   );
 }
