@@ -628,7 +628,6 @@ const applyTheme = (theme: ThemeOption, navMode: NavPreviewMode = "derived") => 
   const root = document.documentElement;
   const styles = root.style;
 
-  styles.setProperty("--background", theme.backgroundHsl);
   styles.setProperty("--foreground", theme.foregroundHsl);
   styles.setProperty("--card", theme.cardHsl);
   styles.setProperty("--card-foreground", theme.cardForegroundHsl);
@@ -685,9 +684,6 @@ const applyTheme = (theme: ThemeOption, navMode: NavPreviewMode = "derived") => 
   root.dataset.themeId = theme.id;
   root.dataset.themeMood = theme.mood;
   root.style.colorScheme = "dark";
-  /* Don't tint body background — video must show without theme coloring */
-  document.body.style.background = "";
-  document.body.style.backgroundAttachment = "";
   document.body.style.color = theme.foregroundHex;
 };
 

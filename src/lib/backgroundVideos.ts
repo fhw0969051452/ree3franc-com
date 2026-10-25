@@ -44,7 +44,7 @@ const VARIANT_VIDEOS: BackgroundVideoOption[] = [
 
 export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
   { id: "bg-pix-11", label: "Fond anime 4", url: bg11.url, mediaType: "image" },
-  { id: "bg-pix-15", label: "Fond anime 8", url: bg15.url, mediaType: "image" },
+  { id: "bg-pix-15", label: "Fond par défaut — anime 8", url: bg15.url, mediaType: "image" },
   { id: "bg-pix-16", label: "Fond anime 9", url: bg16.url, mediaType: "image" },
   { id: "bg-pix-17", label: "Fond anime 10", url: bg17.url, mediaType: "image" },
   { id: "bg-pix-18", label: "Fond anime 11", url: bg18.url, mediaType: "image" },
