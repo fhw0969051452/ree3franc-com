@@ -1,8 +1,10 @@
 // ============= Full file contents =============
 
-import React, { useEffect, useState } from "react";
-import { Mail, Lock, ShieldCheck, LogIn } from "lucide-react";
-import { toast } from "sonner";
+import React, { useEffect, useId, useRef, useState } from "react";
+import { Mail, Lock, ShieldCheck, LogIn, Eye, EyeOff } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { AuthFieldNotice, type AuthNotice } from "@/components/AuthFieldNotice";
+import { authErrorMessage, emailSchema, passwordSchema } from "@/lib/authForms";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import RootLandingPage from "./RootLandingPage";
@@ -31,16 +33,29 @@ export function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [confirmError, setConfirmError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<AuthNotice | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
+  const [pendingConfirmation, setPendingConfirmation] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
+  const requestLock = useRef(false);
+  const id = useId();
   const [isLoading, setIsLoading] = useState(false);
-  const [compact] = useState(false);
+
+  useEffect(() => {
+    if (!cooldown) return;
+    const timer = window.setTimeout(() => setCooldown((value) => Math.max(0, value - 1)), 1000);
+    return () => window.clearTimeout(timer);
+  }, [cooldown]);
+
+  const feedback = (field: string, message: string, error = false) => setNotice({ field, message, error });
 
   const googleLogin = async () => {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: `${window.location.origin}/` },
     });
-    if (error) toast.error(error.message);
+    if (error) feedback("email", authErrorMessage(error), true);
   };
 
   const appleLogin = async () => {
@@ -48,183 +63,217 @@ export function LoginForm() {
       redirect_uri: window.location.origin,
     });
     if (result.redirected) return;
-    if (result.error) toast.error(result.error.message || "Connexion Apple impossible");
+    if (result.error) feedback("email", result.error.message || "Connexion Apple impossible", true);
   };
 
-  const handleForgotPassword = async () => {
-    if (!email) {
-      toast.error("Saisis d'abord ton adresse mail, puis reclique ici.");
-      return;
-    }
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`,
-    });
-    if (error) {
-      toast.error(error.message);
-      return;
-    }
-    toast.success("Un mail vient d'être envoyé pour réinitialiser ton mot de passe.");
+  const sendEmail = async (confirmation = false) => {
+    if (requestLock.current || cooldown > 0) return;
+    const parsed = emailSchema.safeParse(email);
+    if (!parsed.success) { feedback("email", parsed.error.issues[0].message, true); return; }
+    requestLock.current = true;
+    setSending(true);
+    setNotice(null);
+    try {
+      const { error } = confirmation
+        ? await supabase.auth.resend({ type: "signup", email: parsed.data, options: { emailRedirectTo: window.location.origin } })
+        : await supabase.auth.resetPasswordForEmail(parsed.data, { redirectTo: `${window.location.origin}/reset-password` });
+      if (error) {
+        if (error.status === 429) setCooldown(60);
+        throw error;
+      }
+      setCooldown(60);
+      feedback("email", confirmation
+        ? "Si ce compte attend une confirmation, un nouveau mail est en cours d’envoi. Vérifie aussi les indésirables."
+        : "Si un compte correspond à cette adresse, un lien de réinitialisation est en cours d’envoi. Vérifie aussi les indésirables et utilise uniquement le dernier lien reçu.");
+    } catch (error) { feedback("email", authErrorMessage(error as Error), true); }
+    finally { requestLock.current = false; setSending(false); }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (requestLock.current) return;
+    const parsedEmail = emailSchema.safeParse(email);
+    if (!parsedEmail.success) { feedback("email", parsedEmail.error.issues[0].message, true); return; }
     if (isRegister) {
-      if (password.length < 6) {
-        setConfirmError("Le mot de passe doit contenir au moins 6 caractères.");
+      const parsedPassword = passwordSchema.safeParse(password);
+      if (!parsedPassword.success) {
+        feedback("password", parsedPassword.error.issues[0].message, true);
         return;
       }
       if (password !== confirmPassword) {
-        setConfirmError("Les deux mots de passe ne sont pas identiques. Saisis le même mot de passe pour continuer.");
+        feedback("confirm", "Les deux mots de passe ne sont pas identiques. Saisis le même mot de passe pour continuer.", true);
         return;
       }
     }
-    setConfirmError(null);
+    setNotice(null);
+    requestLock.current = true;
     setIsLoading(true);
     try {
       if (isRegister) {
         const { data, error } = await supabase.auth.signUp({
-          email,
+          email: parsedEmail.data,
           password,
           options: { emailRedirectTo: `${window.location.origin}/` },
         });
         if (error) throw error;
         if (data.session) {
-          toast.success("Compte créé !");
           window.location.href = "/profil";
         } else {
-          toast.success("Compte créé ! Confirme ton adresse mail pour activer l'accès.");
-          setIsRegister(false);
+          setPendingConfirmation(true);
+          setCooldown(60);
+          setPassword("");
+          setConfirmPassword("");
+          feedback("email", "Demande d’inscription reçue. Consulte tes mails et les indésirables pour confirmer ton adresse. Si tu avais déjà un compte, connecte-toi ou réinitialise ton mot de passe.");
         }
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { error } = await supabase.auth.signInWithPassword({ email: parsedEmail.data, password });
         if (error) throw error;
-        toast.success("Bienvenue !");
         window.location.href = "/profil";
       }
-    } catch (error: any) {
-      toast.error(error?.message || "Une erreur s'est produite");
+    } catch (error) {
+      const authError = error as { code?: string; message?: string };
+      if (authError.code === "email_not_confirmed") setPendingConfirmation(true);
+      feedback("email", authErrorMessage(authError), true);
     } finally {
+      requestLock.current = false;
       setIsLoading(false);
     }
   };
 
   return (
-    <div>
-      <h2 className="text-2xl font-semibold mb-2" style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>{isRegister ? "Créer un compte" : <LogIn className="h-7 w-7" aria-label="Espace membre" />}</h2>
+    <div className="auth-form-scope">
+      <h2 className="text-2xl font-semibold mb-2 text-foreground">{isRegister ? "Créer un compte" : "Connexion"}</h2>
             <div className="mt-6">
-              <form onSubmit={handleSubmit} className="space-y-6" data-testid="auth-form">
+              <form onSubmit={handleSubmit} noValidate className="space-y-6" data-testid="auth-form">
                 <div className="space-y-6">
                   <div>
-                    <label className="text-sm font-medium" style={{ color: "#4ade80", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Email</label>
+                    <label htmlFor={`${id}-email`} className="text-sm font-medium text-foreground">Email</label>
                     <div className="relative mt-2">
+                      <AuthFieldNotice notice={notice} field="email" id={`${id}-email-notice`} />
                       <input
+                        id={`${id}-email`}
+                        autoComplete="email"
+                        maxLength={255}
+                        aria-describedby={notice?.field === "email" ? `${id}-email-notice` : undefined}
+                        aria-invalid={notice?.field === "email" && notice.error}
                         type="email"
                         required
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => { setEmail(e.target.value); setNotice(null); }}
                         className="w-full glass-input text-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all shop-rgb-search px-4 py-3 pr-11 rounded-lg"
                         placeholder=""
                       />
                       <Mail className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 pointer-events-none" aria-hidden="true" />
                     </div>
                   </div>
-                  <div>
-                    <label className="text-sm font-medium" style={{ color: "#f87171", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Mot de passe</label>
+                  {!pendingConfirmation && <div>
+                    <label htmlFor={`${id}-password`} className="text-sm font-medium text-foreground">Mot de passe</label>
                     <div className="relative mt-2">
+                      <AuthFieldNotice notice={notice} field="password" id={`${id}-password-notice`} />
+                      <div className="relative">
                       <input
-                        type="password"
+                        id={`${id}-password`}
+                        type={showPassword ? "text" : "password"}
+                        autoComplete={isRegister ? "new-password" : "current-password"}
+                        maxLength={128}
+                        aria-describedby={notice?.field === "password" ? `${id}-password-notice` : undefined}
+                        aria-invalid={notice?.field === "password" && notice.error}
                         required
                         value={password}
-                        onChange={(e) => setPassword(e.target.value)}
+                        onChange={(e) => { setPassword(e.target.value); setNotice(null); }}
                         className="w-full glass-input text-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all shop-rgb-search px-4 py-3 pr-11 rounded-lg"
                         placeholder=""
                       />
-                      <Lock className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 pointer-events-none" aria-hidden="true" />
+                      <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2" aria-label={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"} onClick={() => setShowPassword((value) => !value)}>{showPassword ? <EyeOff /> : <Eye />}</Button>
+                      </div>
                     </div>
-                  </div>
+                    {isRegister && <p className="mt-2 text-xs text-muted-foreground">8 caractères minimum.</p>}
+                  </div>}
 
-                  {isRegister && (
+                  {isRegister && !pendingConfirmation && (
                     <div>
-                      <label className="text-sm font-medium" style={{ color: "#fb923c", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Confirmation du mot de passe</label>
+                      <label htmlFor={`${id}-confirm`} className="text-sm font-medium text-foreground">Confirmation du mot de passe</label>
                       <div className="relative mt-2">
+                        <AuthFieldNotice notice={notice} field="confirm" id={`${id}-confirm-notice`} />
                         <input
-                          type="password"
+                          id={`${id}-confirm`}
+                          type={showPassword ? "text" : "password"}
+                          autoComplete="new-password"
+                          maxLength={128}
                           required
                           value={confirmPassword}
                           onChange={(e) => {
                             setConfirmPassword(e.target.value);
-                            if (confirmError) setConfirmError(null);
+                            setNotice(null);
                           }}
-                          aria-invalid={Boolean(confirmError)}
+                          aria-invalid={notice?.field === "confirm" && notice.error}
+                          aria-describedby={notice?.field === "confirm" ? `${id}-confirm-notice` : undefined}
                           data-testid="confirm-password-input"
-                          className={`w-full glass-input text-foreground focus:outline-none focus:ring-2 transition-all shop-rgb-search px-4 py-3 pr-11 rounded-lg ${confirmError ? "ring-2 ring-destructive focus:ring-destructive" : "focus:ring-primary"}`}
+                          className="w-full glass-input text-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all shop-rgb-search px-4 py-3 pr-11 rounded-lg"
                           placeholder=""
                         />
                         <ShieldCheck className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 pointer-events-none" aria-hidden="true" />
-                        {confirmError && (
-                          <div
-                            role="alert"
-                            data-testid="confirm-password-error"
-                            className="rgb-color-exclusion absolute left-0 top-full z-20 mt-2 w-full rounded-xl border border-destructive/60 bg-black/80 px-3 py-2 text-xs text-destructive-foreground backdrop-blur-md shadow-lg"
-                          >
-                            <span className="absolute -top-1 left-6 h-2 w-2 rotate-45 border-l border-t border-destructive/60 bg-black/80" />
-                            {confirmError}
-                          </div>
-                        )}
                       </div>
                     </div>
                   )}
 
-                  <button
+                  {!pendingConfirmation && <Button
                     type="submit"
-                    disabled={isLoading}
+                    disabled={isLoading || sending}
+                    variant="glass"
                     className="w-full shop-rgb-button font-medium py-3 rounded-lg transition-all mt-2 disabled:opacity-50"
-                    style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
                     data-testid="submit-auth-btn"
                   >
-                    {isLoading ? "Patientez..." : isRegister ? "S'inscrire" : <LogIn className="h-5 w-5" aria-label="Entrer" />}
-                  </button>
+                    {isLoading ? "Patientez..." : isRegister ? "S'inscrire" : "Se connecter"}
+                  </Button>}
+
+                  {(isRegister || pendingConfirmation) && <Button type="button" variant="glass" disabled={sending || isLoading || cooldown > 0} onClick={() => sendEmail(true)} className="w-full h-auto whitespace-normal" data-testid="resend-confirmation-btn">
+                    <Mail /> {sending ? "Envoi…" : cooldown > 0 ? `Renvoyer dans ${cooldown} s` : "Renvoyer le mail de confirmation"}
+                  </Button>}
 
                   {!isRegister && (
-                    <button
+                    <Button
                       type="button"
                       data-testid="forgot-password-btn"
-                      onClick={handleForgotPassword}
+                      onClick={() => sendEmail()}
+                      disabled={sending || isLoading || cooldown > 0}
+                      variant="link"
                       className="w-full text-center text-xs hover:underline"
-                      style={{ color: "#a78bfa", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
                     >
-                      Mot de passe oublié ?
-                    </button>
+                      {sending ? "Envoi…" : cooldown > 0 ? `Renvoyer dans ${cooldown} s` : "Mot de passe oublié ?"}
+                    </Button>
                   )}
                 </div>
               </form>
 
               <div className="mt-8 flex items-center justify-between">
                 <span className="w-1/5 border-b border-border"></span>
-                <span className="text-xs uppercase" style={{ color: "#facc15", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Ou continuer avec</span>
+                <span className="text-xs uppercase text-muted-foreground">Ou continuer avec</span>
                 <span className="w-1/5 border-b border-border"></span>
               </div>
 
               <div className="mt-6 flex flex-col items-center gap-3">
-                <button onClick={() => googleLogin()} className="flex items-center gap-3 w-full justify-center shop-rgb-button rounded-lg py-3 transition-all">
+                <Button variant="glass" disabled={isLoading || sending} onClick={() => googleLogin()} className="flex items-center gap-3 w-full justify-center shop-rgb-button rounded-lg py-3 transition-all">
                   <GoogleLogo className="h-6 w-6" />
-                  <span className="text-sm font-medium" style={{ color: "#60a5fa", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Continuer avec Google</span>
-                </button>
-                <button onClick={() => appleLogin()} className="flex items-center gap-3 w-full justify-center shop-rgb-button rounded-lg py-3 transition-all" data-testid="login-apple-button">
+                  <span className="text-sm font-medium">Continuer avec Google</span>
+                </Button>
+                <Button variant="glass" disabled={isLoading || sending} onClick={() => appleLogin()} className="flex items-center gap-3 w-full justify-center shop-rgb-button rounded-lg py-3 transition-all" data-testid="login-apple-button">
                   <AppleLogo className="h-6 w-6" />
-                  <span className="text-sm font-medium" style={{ color: "#e5e7eb", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Continuer avec Apple</span>
-                </button>
+                  <span className="text-sm font-medium">Continuer avec Apple</span>
+                </Button>
               </div>
 
               <p className="login-auth-switch mt-8 text-center text-xs">
                 <span>{isRegister ? "Déjà un compte ?" : "Pas encore de compte ?"}</span>
-                <button
+                <Button
                   type="button"
-                  onClick={() => setIsRegister(!isRegister)}
+                  variant="link"
+                  disabled={isLoading || sending}
+                  onClick={() => { setIsRegister(!isRegister); setPendingConfirmation(false); setNotice(null); }}
                   className="login-auth-switch-action font-medium hover:underline"
                 >
-                  {isRegister ? <LogIn className="inline h-4 w-4" aria-label="Entrer" /> : "S'inscrire"}
-                </button>
+                  {isRegister ? "Se connecter" : "S'inscrire"}
+                </Button>
               </p>
             </div>
     </div>
