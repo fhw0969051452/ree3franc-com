@@ -91,7 +91,7 @@ const parseCsvProducts = (text: string): ShopProduct[] => {
   if (!headers.includes("name") || !headers.includes("price")) {
     throw new Error("Le CSV doit contenir les colonnes name et price.");
   }
-  return rows.map(values => Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ""])));
+  return rows.map(values => Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ""]))) as unknown as ShopProduct[];
 };
 
 /** Studio administrateur : produits, bannières, apparence et commandes — tout est modifiable à la main. */
