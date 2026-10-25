@@ -150,7 +150,7 @@ export function LoginForm() {
 
   return (
     <div className="auth-form-scope">
-      <h2 className="text-2xl font-semibold mb-2 text-foreground">{isRegister ? "Créer un compte" : "Me connecter"}</h2>
+      <h2 className="text-2xl font-semibold mb-2 text-foreground">{isRegister ? "Créer un compte" : "Ouvrir mon espace"}</h2>
             <div className="mt-6">
               <form onSubmit={handleSubmit} noValidate className="space-y-6" data-testid="auth-form">
                 <div className="space-y-6">
