@@ -14,8 +14,10 @@ import { initInteractivity } from "./lib/interactivity";
 import { initBannerDepth } from "./lib/bannerDepth";
 import { registerServiceWorker } from "./lib/registerServiceWorker";
 import { installSiteMirror } from "./lib/siteMirror";
+import { applyButtonAppearance } from "./lib/buttonAppearance";
 
 installSiteMirror();
+applyButtonAppearance();
 initNavSkin();
 initTilt3D();
 initInteractivity();

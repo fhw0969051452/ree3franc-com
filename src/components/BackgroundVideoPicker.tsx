@@ -1,13 +1,23 @@
 import { useEffect, useMemo, useState, type ChangeEvent, type DragEvent } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
-import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus, Trash2, GripVertical, ArrowLeft, ArrowRight, ArrowDownToLine } from "lucide-react";
+import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus, Trash2, GripVertical, ArrowLeft, ArrowRight, ArrowDownToLine, Gem, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import BannerMediaManager from "@/components/BannerMediaManager";
 import { BorderModeButtons } from "@/components/BorderBackground";
 import { useLocale } from "@/contexts/LocaleContext";
+import { menuText } from "@/lib/menuI18n";
 import { UI_LANGUAGES } from "@/lib/uiI18n";
 import { SlideshowVisibilityToggles } from "@/components/SlideshowVisibilityToggles";
+import {
+  BUTTON_APPEARANCE_EVENT,
+  getButtonStyle,
+  loadButtonAppearance,
+  normalizeButtonPage,
+  saveButtonAppearance,
+  type ButtonStyle,
+  type ButtonStyleScope,
+} from "@/lib/buttonAppearance";
 import {
   BACKGROUND_VIDEOS,
   BACKGROUND_VIDEO_EVENT,
@@ -63,6 +73,13 @@ export const BackgroundVideoPicker = () => {
   );
   const [current, setCurrent] = useState(() => getStoredBackgroundVideoId(pathname));
   const [playing, setPlaying] = useState(() => isBackgroundVideoPlaying(pathname));
+  const [buttonStyle, setButtonStyle] = useState<ButtonStyle>(() =>
+    getButtonStyle(loadButtonAppearance(), pathname ?? "/"),
+  );
+  const [buttonStyleScope, setButtonStyleScope] = useState<ButtonStyleScope>(() =>
+    loadButtonAppearance().pages[normalizeButtonPage(pathname ?? "/")] ? "page" : "site",
+  );
+  const [buttonStyleNotice, setButtonStyleNotice] = useState("");
   const [allBackgrounds, setAllBackgrounds] = useState(() => getAllBackgrounds(locale));
   const [slideshow, setSlideshow] = useState(() => getSlideshowIds(locale));
   const [notice, setNotice] = useState("");
@@ -90,6 +107,31 @@ export const BackgroundVideoPicker = () => {
     window.addEventListener(BACKGROUND_VIDEO_EVENT, sync as EventListener);
     return () => window.removeEventListener(BACKGROUND_VIDEO_EVENT, sync as EventListener);
   }, [pathname, locale]);
+
+  useEffect(() => {
+    const syncButtonStyle = () => {
+      const appearance = loadButtonAppearance();
+      setButtonStyle(getButtonStyle(appearance, pathname ?? "/"));
+      setButtonStyleScope(appearance.pages[normalizeButtonPage(pathname ?? "/")] ? "page" : "site");
+    };
+    syncButtonStyle();
+    window.addEventListener(BUTTON_APPEARANCE_EVENT, syncButtonStyle);
+    window.addEventListener("storage", syncButtonStyle);
+    return () => {
+      window.removeEventListener(BUTTON_APPEARANCE_EVENT, syncButtonStyle);
+      window.removeEventListener("storage", syncButtonStyle);
+    };
+  }, [pathname]);
+
+  const chooseButtonStyle = (style: ButtonStyle) => {
+    try {
+      saveButtonAppearance(style, buttonStyleScope, pathname ?? "/");
+      setButtonStyle(style);
+      setButtonStyleNotice("");
+    } catch {
+      setButtonStyleNotice(menuText(locale, "buttonAppearanceStorageError"));
+    }
+  };
 
   const onUpload = async (event: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files ?? []);
@@ -258,6 +300,63 @@ export const BackgroundVideoPicker = () => {
                   Tout le site
                 </button>
               </div>
+
+              <section className="mb-4 rounded-2xl border border-white/15 p-3" data-testid="button-appearance-settings">
+                <p className="mb-2 text-xs uppercase tracking-[0.16em]">{menuText(locale, "buttonAppearance")}</p>
+                <div className="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label={menuText(locale, "applyStyleTo")}>
+                  <span className="mr-auto text-xs opacity-75">{menuText(locale, "applyStyleTo")}</span>
+                  <button
+                    type="button"
+                    onClick={() => setButtonStyleScope("page")}
+                    className={cn("nav-theme-chip rounded-full px-4 py-2 text-xs", buttonStyleScope === "page" && (buttonStyle === "white" ? "ring-1 ring-black" : "ring-1 ring-white"))}
+                    aria-pressed={buttonStyleScope === "page"}
+                    data-testid="button-style-scope-page"
+                  >
+                    {menuText(locale, "thisPage")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setButtonStyleScope("site")}
+                    className={cn("nav-theme-chip rounded-full px-4 py-2 text-xs", buttonStyleScope === "site" && (buttonStyle === "white" ? "ring-1 ring-black" : "ring-1 ring-white"))}
+                    aria-pressed={buttonStyleScope === "site"}
+                    data-testid="button-style-scope-site"
+                  >
+                    {menuText(locale, "entireSite")}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-2" role="group" aria-label={menuText(locale, "buttonAppearance")}>
+                  <button
+                    type="button"
+                    onClick={() => chooseButtonStyle("pearl")}
+                    className={cn("nav-theme-chip inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs", buttonStyle === "pearl" && "ring-1 ring-white")}
+                    aria-pressed={buttonStyle === "pearl"}
+                    data-testid="button-style-pearl"
+                  >
+                    <Gem className="h-3.5 w-3.5" />
+                    {menuText(locale, "pearl")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => chooseButtonStyle("white")}
+                    className={cn("nav-theme-chip inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs", buttonStyle === "white" && "ring-1 ring-black")}
+                    aria-pressed={buttonStyle === "white"}
+                    data-testid="button-style-white-black"
+                  >
+                    {menuText(locale, "whiteButtonsBlackText")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => chooseButtonStyle("multicolor")}
+                    className={cn("nav-theme-chip inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs", buttonStyle === "multicolor" && "ring-1 ring-white")}
+                    aria-pressed={buttonStyle === "multicolor"}
+                    data-testid="button-style-multicolor"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    {menuText(locale, "multicolorButtons")}
+                  </button>
+                </div>
+                {buttonStyleNotice && <p className="mt-2 text-xs text-rose-700" role="status">{buttonStyleNotice}</p>}
+              </section>
 
               <SlideshowVisibilityToggles />
 

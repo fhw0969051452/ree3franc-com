@@ -1,7 +1,8 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { initPanelDrag } from "@/lib/panelDrag";
 import { initPanelTint } from "@/lib/panelTint";
+import { applyButtonAppearance } from "@/lib/buttonAppearance";
 import { AnimatePresence, motion } from "framer-motion";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -64,6 +65,12 @@ import { useAuth } from "@/contexts/AuthContext";
 
 const queryClient = new QueryClient();
 const LOCALE_PREFIXES = SUPPORTED_LOCALES.filter((l) => l !== DEFAULT_LOCALE);
+
+const ButtonAppearanceRouteSync = () => {
+  const { pathname } = useLocation();
+  useLayoutEffect(() => applyButtonAppearance(pathname), [pathname]);
+  return null;
+};
 
 const APP_ROUTES: Array<{ path: string; element: JSX.Element }> = [
   { path: "/", element: <RootLandingPage /> },
@@ -250,6 +257,7 @@ const App = () => (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <BrowserRouter>
+          <ButtonAppearanceRouteSync />
           <LocaleProvider>
             <AuthProvider>
               <PerformanceProvider>
