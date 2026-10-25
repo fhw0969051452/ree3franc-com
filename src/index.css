@@ -5236,29 +5236,34 @@ body[data-panel-tint="on"] .glass3d-surface a:not(.glass3d-plain):not([style*="b
     0 18px 34px rgba(0,0,0,0.35),
     0 0 22px color-mix(in srgb, var(--nav-theme-accent, #00ff9d) 30%, transparent);
 }
-/* anneau néon en rotation lente, placé sous le dôme de verre immobile */
+/* Anneau spectral complet, placé sous le dôme de verre immobile. */
 .nav-logo-pin::before {
   content: "";
   position: absolute;
-  inset: -4px;
+  inset: -2px;
   z-index: 0;
   border-radius: 999px;
   pointer-events: none;
   background: conic-gradient(
     from 0deg,
-    transparent 0deg 42deg,
-    var(--nav-theme-accent, #00ff9d) 78deg,
-    var(--theme-secondary, #22d3ee) 132deg,
-    transparent 178deg 258deg,
-    var(--nav-theme-accent, #00ff9d) 304deg,
-    transparent 360deg
+    #ff477e 0deg,
+    #ff9f43 48deg,
+    #ffe66d 94deg,
+    #50e3a4 140deg,
+    #36d9ff 188deg,
+    #6388ff 232deg,
+    #b76cff 278deg,
+    #ff5bd6 322deg,
+    #ff477e 360deg
   );
-  filter: blur(2px) saturate(1.35);
-  box-shadow:
-    0 0 8px var(--nav-theme-accent, #00ff9d),
-    0 0 18px color-mix(in srgb, var(--nav-theme-accent, #00ff9d) 72%, transparent),
-    0 0 28px color-mix(in srgb, var(--theme-secondary, #22d3ee) 42%, transparent);
-  animation: nav-logo-neon-orbit 12s linear infinite;
+  padding: 3px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, .62))
+    drop-shadow(0 0 7px rgba(73, 225, 255, .84))
+    drop-shadow(0 0 13px rgba(198, 88, 255, .72));
+  animation: nav-logo-neon-orbit 7s linear infinite;
 }
 @keyframes nav-logo-neon-orbit {
   to { transform: rotate(360deg); }
@@ -5299,8 +5304,53 @@ body[data-panel-tint="on"] .glass3d-surface a:not(.glass3d-plain):not([style*="b
   background: linear-gradient(180deg, rgba(255,255,255,0.80), rgba(255,255,255,0.14) 58%, transparent);
   filter: blur(1px);
 }
+.nav-logo-pin-sparkles {
+  position: absolute;
+  z-index: 18;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.nav-logo-pin-sparkles i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  box-shadow: 0 0 3px 1px #fff, 0 0 8px 2px #55eaff, 0 0 13px 3px #f56bff;
+  animation: nav-logo-sparkle 2.4s ease-in-out infinite;
+}
+.nav-logo-pin-sparkles i::before,
+.nav-logo-pin-sparkles i::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #fff 48%, transparent);
+  content: "";
+  transform: translate(-50%, -50%);
+}
+.nav-logo-pin-sparkles i::before { width: 17px; height: 1px; }
+.nav-logo-pin-sparkles i::after {
+  width: 1px;
+  height: 17px;
+  background: linear-gradient(180deg, transparent, #fff 48%, transparent);
+}
+.nav-logo-pin-sparkles i:nth-child(1) { top: 8%; left: 48%; animation-delay: -.4s; }
+.nav-logo-pin-sparkles i:nth-child(2) { top: 45%; left: 3%; animation-delay: -1.3s; }
+.nav-logo-pin-sparkles i:nth-child(3) { top: 48%; right: 3%; width: 5px; height: 5px; animation-delay: -1.9s; }
+.nav-logo-pin-sparkles i:nth-child(4) { bottom: 7%; left: 66%; width: 4px; height: 4px; animation-delay: -.9s; }
+@keyframes nav-logo-sparkle {
+  0%, 100% { opacity: .08; filter: brightness(.8); }
+  42% { opacity: .95; filter: brightness(1.5); }
+  58% { opacity: .3; filter: brightness(1); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .nav-logo-pin::before { animation: none; }
+  .nav-logo-pin::before,
+  .nav-logo-pin-sparkles i { animation: none; }
+  .nav-logo-pin-sparkles i { opacity: .55; }
 }
 
 /* ===== LovaBot : orbe transparent animé ===== */

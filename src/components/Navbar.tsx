@@ -517,6 +517,12 @@ export const Navbar = () => {
           <source src={`https://ree-3.com${menuVideoAsset.url}`} type="video/mp4" />
         </video>
         <span className="nav-logo-pin-gloss" aria-hidden="true" />
+        <span className="nav-logo-pin-sparkles" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+        </span>
       </span>
     </Link>
   );
