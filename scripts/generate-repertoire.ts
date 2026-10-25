@@ -25,9 +25,10 @@ const slug = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").t
 const load = (n: string): Item[] => { const dir = resolve("scripts/data"); if (!existsSync(dir)) return []; return readdirSync(dir).filter((f) => new RegExp(`^repertoire-${n}(-\\d+)?\\.json$`).test(f)).flatMap((f) => JSON.parse(readFileSync(resolve(dir, f), "utf8"))); };
 const dedupe = (l: Item[]) => { const s = new Set<string>(); return l.filter((i) => { const k = `${i.title}|${i.year}`.toLowerCase(); if (!i.title || s.has(k)) return false; s.add(k); return true; }); };
 const pageUrl = (r: string, n: number) => `/repertoire-${r}${n > 1 ? `-${n}` : ""}.html`;
-// Dedicated trailer play pages: static .html for the top YouTube trailers (capped
-// well below the 50,000-file publish limit), dynamic /lecture/… routes for the rest.
-const MAX_TRAILER_PAGES = Math.max(0, Number(process.env.MAX_TRAILER_PAGES ?? 12000));
+// Pre-render the trailer long tail so crawlers receive title metadata without
+// waiting for client-side JavaScript, while leaving room under the 50,000-file
+// publish limit for the rest of the static site.
+const MAX_TRAILER_PAGES = Math.max(0, Number(process.env.MAX_TRAILER_PAGES ?? 45000));
 const ytId = (u = "") => youtubeVideoId(u) ?? "";
 
 const GENRE_FR: Record<string, string> = { Action: "Action", Adventure: "Aventure", Comedy: "Comédie", Drama: "Drame", Fantasy: "Fantastique", Horror: "Horreur", Mystery: "Mystère", Romance: "Romance", "Sci-Fi": "Science-fiction", "Science-Fiction": "Science-fiction", "Slice of Life": "Tranche de vie", Sports: "Sport", Supernatural: "Surnaturel", Thriller: "Thriller", Crime: "Policier", Family: "Famille", Documentary: "Documentaire", History: "Histoire", Music: "Musique", Musical: "Comédie musicale", War: "Guerre", Western: "Western", Children: "Jeunesse", Kids: "Jeunesse", "Kids & Family": "Famille", Ecchi: "Ecchi", Mecha: "Mecha", "Mahou Shoujo": "Magical girl", Psychological: "Psychologique", Legal: "Judiciaire", Medical: "Médical", Espionage: "Espionnage", Food: "Cuisine", Travel: "Voyage", Nature: "Nature", Scripted: "Fiction", Reality: "Téléréalité", "Talk Show": "Talk-show", "Game Show": "Jeu télévisé", News: "Information", Variety: "Divertissement", Sport: "Sport" };
@@ -87,7 +88,7 @@ function main() {
     const pageOf = new Map<Item, number>();
     sorted.forEach((i, n) => pageOf.set(i, Math.floor(n / PER_PAGE) + 1));
     const used = new Map<string, number>();
-    const items = r.items.filter((i) => i.trailer);
+    const items = r.items.filter((i) => i.trailer && ytId(i.trailer));
     for (const i of items) {
       let s = slug(i.title); const n = (used.get(s) ?? 0) + 1; used.set(s, n);
       if (n > 1) s = `${s}-${n}`;
@@ -146,10 +147,9 @@ function main() {
       const yr = i.year ? ` (${i.year})` : "";
       const gen = fr(i.genre);
       const blurb = clip(i.summary || `Bande-annonce officielle de ${i.title}.`, 160);
-      const upload = /^\d{4}$/.test(i.year ?? "") ? `${i.year}-01-01` : "2024-01-01";
       const workType = g.rub.schema;
       const ld = [
-        { "@context": "https://schema.org", "@type": "VideoObject", "@id": `${BASE}${path}#video`, name: `${i.title}${yr} — bande-annonce officielle VF`, description: blurb, thumbnailUrl: BRAND_THUMB, uploadDate: upload, embedUrl: embed, contentUrl: i.trailer, inLanguage: "fr", isFamilyFriendly: true, genre: gen, keywords: `${i.title}, bande-annonce, trailer, ${gen}`, url: `${BASE}${path}`, mainEntityOfPage: `${BASE}${path}`, publisher: { "@type": "Organization", name: "Central 20158", url: BASE + "/" }, about: { "@type": workType, name: i.title, image: i.image, genre: gen, ...(i.year ? { datePublished: i.year } : {}), ...(i.summary ? { description: clip(i.summary, 300) } : {}) }, potentialAction: { "@type": "WatchAction", target: `${BASE}${path}` } },
+        { "@context": "https://schema.org", "@type": "VideoObject", "@id": `${BASE}${path}#video`, name: `${i.title}${yr} — bande-annonce officielle VF`, description: blurb, thumbnailUrl: i.image, embedUrl: embed, contentUrl: i.trailer, inLanguage: "fr", isFamilyFriendly: true, genre: gen, keywords: `${i.title}, bande-annonce, trailer, ${gen}`, url: `${BASE}${path}`, mainEntityOfPage: `${BASE}${path}`, publisher: { "@type": "Organization", name: "Central 20158", url: BASE + "/" }, about: { "@type": workType, name: i.title, image: i.image, genre: gen, ...(i.year ? { datePublished: i.year } : {}), ...(i.summary ? { description: clip(i.summary, 300) } : {}) }, potentialAction: { "@type": "WatchAction", target: `${BASE}${path}` } },
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Central 20158", item: BASE + "/" },
           { "@type": "ListItem", position: 2, name: "Répertoire", item: `${BASE}/repertoire.html` },
@@ -237,13 +237,14 @@ function main() {
     : `[repertoire] bandes-annonces : ${sync.added} nouvelles, ${sync.changed} modifiées, ${sync.removed} retirées`);
   const trailerUrls: string[] = [`<url><loc>${BASE}/medias.html</loc></url>`];
   for (const { path, i, loc } of trailerEntries) {
-    trailerUrls.push(`<url><loc>${loc}</loc><lastmod>${lastmodDate(sync.state.urls[path][1])}</lastmod><image:image><image:loc>${esc(i.image)}</image:loc><image:title>${esc(i.title)} — bande-annonce</image:title></image:image>${i.trailer && ytId(i.trailer) ? `<video:video><video:thumbnail_loc>${BRAND_THUMB}</video:thumbnail_loc><video:title>${esc(`${i.title} — bande-annonce`)}</video:title><video:description>${esc(clip(i.summary || `Bande-annonce de ${i.title}`, 200))}</video:description><video:player_loc>https://www.youtube.com/embed/${ytId(i.trailer)}</video:player_loc><video:family_friendly>yes</video:family_friendly></video:video>` : ""}</url>`);
+    trailerUrls.push(`<url><loc>${loc}</loc><lastmod>${lastmodDate(sync.state.urls[path][1])}</lastmod><image:image><image:loc>${esc(i.image)}</image:loc><image:title>${esc(i.title)} — bande-annonce</image:title></image:image>${i.trailer && ytId(i.trailer) ? `<video:video><video:thumbnail_loc>${esc(i.image)}</video:thumbnail_loc><video:title>${esc(`${i.title} — bande-annonce`)}</video:title><video:description>${esc(clip(i.summary || `Bande-annonce de ${i.title}`, 200))}</video:description><video:player_loc>https://www.youtube.com/embed/${ytId(i.trailer)}</video:player_loc><video:family_friendly>yes</video:family_friendly></video:video>` : ""}</url>`);
   }
   const tFiles: string[] = [];
   for (let k = 0; k * 5000 < trailerUrls.length; k++) {
     const name = `sitemap-trailer-${k + 1}.xml`; tFiles.push(name);
     writeFileSync(resolve(PUB, name), `${head}${trailerUrls.slice(k * 5000, (k + 1) * 5000).join("")}</urlset>`);
   }
+  for (const f of readdirSync(PUB)) if (/^sitemap-trailer-\d+\.xml$/.test(f) && !tFiles.includes(f)) rmSync(resolve(PUB, f));
   writeFileSync(resolve(PUB, "sitemap-repertoire.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${BASE}/sitemap-repertoire-index.xml</loc></sitemap>${files.map((f) => `<sitemap><loc>${BASE}/${f}</loc></sitemap>`).join("")}${tFiles.map((f) => `<sitemap><loc>${BASE}/${f}</loc></sitemap>`).join("")}</sitemapindex>`);
   writeFileSync(resolve(PUB, "sitemap-repertoire-index.xml"), `${head}<url><loc>${BASE}/repertoire.html</loc></url></urlset>`);
   // Dedicated playback page for the site's own banner videos, so decorative

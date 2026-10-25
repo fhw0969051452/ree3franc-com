@@ -50,7 +50,6 @@ export default function TrailerPlay() {
       name: `${entry.t} — bande-annonce`,
       description: entry.d || `Bande-annonce de ${entry.t} sur Central 20158.`,
       thumbnailUrl: trailerSearchImage(entry.i),
-      uploadDate: `${entry.y || "2024"}-01-01`,
       ...(embed ? { embedUrl: embed, contentUrl: entry.tr } : {}),
     };
     const el = document.createElement("script");
