@@ -221,10 +221,17 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
 
   const panel = (
     <div className={embedded ? "w-full space-y-4" : ""} data-testid={embedded ? "shop-admin-panel" : undefined}>
-        <DialogHeader>
-          <DialogTitle>{embedded ? "Administration de la boutique" : "Studio boutique"}</DialogTitle>
-          <DialogDescription>Gérez le catalogue, les imports, le design, les vitrines et les commandes. Les modifications publiées utilisent les droits administrateur.</DialogDescription>
-        </DialogHeader>
+        {embedded ? (
+          <header className="space-y-1 text-left">
+            <h2 className="text-lg font-semibold leading-none tracking-tight">Administration de la boutique</h2>
+            <p className="text-sm text-muted-foreground">Gérez le catalogue, les imports, le design, les vitrines et les commandes. Les modifications publiées utilisent les droits administrateur.</p>
+          </header>
+        ) : (
+          <DialogHeader>
+            <DialogTitle>Studio boutique</DialogTitle>
+            <DialogDescription>Gérez le catalogue, les imports, le design, les vitrines et les commandes. Les modifications publiées utilisent les droits administrateur.</DialogDescription>
+          </DialogHeader>
+        )}
         <Tabs defaultValue="products" key={presetMarketplace ?? "all"}>
           <TabsList className={embedded ? "h-auto w-full flex-wrap justify-start gap-1" : ""}>
             <TabsTrigger value="products">Produits</TabsTrigger>
