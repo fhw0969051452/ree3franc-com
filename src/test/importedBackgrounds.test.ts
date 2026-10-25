@@ -3,6 +3,12 @@ import { importedBackgroundVideos } from "@/lib/importedBackgroundVideos";
 import { BACKGROUND_VIDEOS, DEFAULT_BACKGROUND_VIDEO_ID, getBackgroundVideoSequence } from "@/lib/backgroundVideos";
 
 describe("imported animated background", () => {
+  it("restores the previously used default background and exposes it in the picker", () => {
+    expect(DEFAULT_BACKGROUND_VIDEO_ID).toBe("bg-latest");
+    expect(BACKGROUND_VIDEOS.find(item => item.id === DEFAULT_BACKGROUND_VIDEO_ID)?.label).toContain("par défaut");
+    expect(BACKGROUND_VIDEOS.some(item => item.id === "bg-pix-15")).toBe(true);
+  });
+
   it("plays all nineteen hosted clips in upload order without duplicates", () => {
     expect(importedBackgroundVideos).toHaveLength(19);
     expect(new Set(importedBackgroundVideos.map(item => item.url)).size).toBe(19);

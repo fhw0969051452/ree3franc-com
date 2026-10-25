@@ -44,7 +44,7 @@ const VARIANT_VIDEOS: BackgroundVideoOption[] = [
 
 export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
   { id: "bg-pix-11", label: "Fond anime 4", url: bg11.url, mediaType: "image" },
-  { id: "bg-pix-15", label: "Fond par défaut — anime 8", url: bg15.url, mediaType: "image" },
+  { id: "bg-pix-15", label: "Fond anime 8", url: bg15.url, mediaType: "image" },
   { id: "bg-pix-16", label: "Fond anime 9", url: bg16.url, mediaType: "image" },
   { id: "bg-pix-17", label: "Fond anime 10", url: bg17.url, mediaType: "image" },
   { id: "bg-pix-18", label: "Fond anime 11", url: bg18.url, mediaType: "image" },
@@ -58,7 +58,7 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
   { id: "bg-garden-01", label: "Univers 1", url: gardenStairs.url, mediaType: "image" },
   { id: "bg-garden-02", label: "Univers 2", url: gardenSky.url, mediaType: "image" },
   { id: "bg-contact", label: "Fond image", url: defaultBackgroundImage, mediaType: "image" },
-  { id: "bg-latest", label: "Fond 1", url: latestVideo.url },
+  { id: "bg-latest", label: "Fond par défaut — Fond 1", url: latestVideo.url },
   { id: "bg-new-default", label: "Fond 2", url: newDefaultVideo.url },
   { id: "bg-1", label: "Fond 3", url: video1.url },
   { id: "bg-legacy", label: "Fond d'origine", url: legacyVideo.url },
@@ -72,8 +72,8 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
   ...MIX_FOREGROUND,
 ];
 
-// Fond figé par défaut sur une image fixe (une vidéo en pause ne s'affiche pas toujours).
-export const DEFAULT_BACKGROUND_VIDEO_ID = "bg-pix-15";
+// Fond vidéo par défaut; l'image fixe séparée sert de poster lorsque la lecture est en pause.
+export const DEFAULT_BACKGROUND_VIDEO_ID = "bg-latest";
 // En pause, la bannière encadrée disparaît et cette image fixe remplit tout l'écran.
 export const PAUSED_STILL_BACKGROUND_ID = "bg-paused-still";
 export const getPausedStillBackground = (): BackgroundVideoOption =>
@@ -101,6 +101,8 @@ export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = (() => {
 const BACKGROUND_LOCALES = ["fr", "en", "es", "de", "it", "pt", "ja", "zh", "ko", "ar", "hi", "ru", "tr", "nl", "pl", "id", "th", "vi"] as const;
 export const BACKGROUND_VIDEO_STORAGE_KEY = "lovanet:background-video";
 const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "lovanet:background-video-default:v10";
+const PREVIOUS_DEFAULT_BACKGROUND_VIDEO_ID = "bg-pix-15";
+const BACKGROUND_VIDEO_DEFAULT_RESTORE_MIGRATION_KEY = "lovanet:background-video-default:v11";
 export const BACKGROUND_VIDEO_PAGES_KEY = "lovanet:background-video-pages";
 export const BACKGROUND_VIDEO_PLAYBACK_KEY = "central:background-playback:v3";
 export const BACKGROUND_VIDEO_EVENT = "lovanet:background-video-change";
@@ -139,6 +141,14 @@ const emit = () => {
 export const getGlobalBackgroundVideoId = (): string => {
   try {
     const stored = localStorage.getItem(BACKGROUND_VIDEO_STORAGE_KEY);
+    if (localStorage.getItem(BACKGROUND_VIDEO_DEFAULT_RESTORE_MIGRATION_KEY) !== "done") {
+      localStorage.setItem(BACKGROUND_VIDEO_DEFAULT_RESTORE_MIGRATION_KEY, "done");
+      localStorage.setItem(BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY, "done");
+      if (!stored || stored === PREVIOUS_DEFAULT_BACKGROUND_VIDEO_ID) {
+        localStorage.setItem(BACKGROUND_VIDEO_STORAGE_KEY, DEFAULT_BACKGROUND_VIDEO_ID);
+        return DEFAULT_BACKGROUND_VIDEO_ID;
+      }
+    }
     const migrated = localStorage.getItem(BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY) === "done";
     if (!migrated) {
       // Activer le nouveau fond sans écraser un choix individuel de vidéo.
