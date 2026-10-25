@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Play, Pause, SkipBack, SkipForward, Shuffle, Repeat, VolumeX, AudioLines,
-  Loader2, ListMusic, Disc3, ListPlus, Upload, Move, Waves, Zap,
+  Loader2, ListMusic, Disc3, ListPlus, Upload, Move, Waves, Zap, Settings2, Grip,
 } from "lucide-react";
 
 /** Tons d'ambiance : doux (calme) ou fort (énergique), appliqués aux genres du catalogue. */
@@ -28,6 +28,10 @@ import { updateStudioAudio } from "@/lib/studioAudioBus";
 import { Button } from "@/components/ui/button";
 import StudioMixerPanel from "@/components/StudioMixerPanel";
 import { createMixer, type MixerEngine } from "@/lib/studioMixer";
+import {
+  DEFAULT_PLAYER_APPEARANCE, PLAYER_SKINS, readPlayerAppearance, savePlayerAppearance,
+  type PlayerAppearance, type PlayerLayout, type PlayerSkin,
+} from "@/lib/studioPlayerAppearance";
 
 
 
@@ -67,6 +71,8 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
   const [volume, setVolume] = useState(0.85);
   const [muted, setMuted] = useState(false);
   const [visualizerPaused, setVisualizerPaused] = useState(false);
+  const [appearanceOpen, setAppearanceOpen] = useState(false);
+  const [appearance, setAppearance] = useState<PlayerAppearance>(() => readPlayerAppearance());
   const [tone, setTone] = useState<MusicTone | null>(null);
   const [mixedPlaylist, setMixedPlaylist] = useState(false);
   const [playlistOrder, setPlaylistOrder] = useState<string[]>([]);
@@ -383,15 +389,37 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
   // clic simple pour le ranger dans la page.
   const [floating, setFloating] = useState(false);
   const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [floatingSize, setFloatingSize] = useState({ width: 620, height: 680 });
   const dragRef = useRef<{ startX: number; startY: number; origX: number; origY: number; moved: boolean } | null>(null);
+  const resizeRef = useRef<{ startX: number; startY: number; width: number; height: number } | null>(null);
 
   const detachPlayer = useCallback(() => {
-    const width = 400;
+    const width = Math.min(floatingSize.width, window.innerWidth - 24);
+    const height = Math.min(floatingSize.height, window.innerHeight - 16);
     const x = Math.max(12, Math.min((window.innerWidth - width) / 2, window.innerWidth - width - 12));
-    const y = Math.max(12, window.innerHeight * 0.18);
+    const y = Math.max(8, Math.min(window.innerHeight * 0.08, window.innerHeight - height - 8));
     setPos({ x, y });
     setFloating(true);
-  }, []);
+  }, [floatingSize.height, floatingSize.width]);
+
+  const updateAppearance = useCallback((next: PlayerAppearance) => {
+    setAppearance(next);
+    try {
+      savePlayerAppearance(next);
+    } catch (error) {
+      toast({
+        title: "Personnalisation non enregistrée",
+        description: error instanceof Error ? error.message : "Le stockage local est indisponible.",
+        variant: "destructive",
+      });
+    }
+  }, [toast]);
+
+  const selectSkin = (skinId: PlayerSkin) => {
+    const skin = PLAYER_SKINS.find((item) => item.id === skinId);
+    if (!skin) return;
+    updateAppearance({ ...appearance, skin: skin.id, base: skin.base, accent: skin.accent });
+  };
 
   const onGrabStart = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (!floating) return;
@@ -408,8 +436,8 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
     if (!d.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
     d.moved = true;
     setPos({
-      x: Math.max(-40, Math.min(d.origX + dx, window.innerWidth - 80)),
-      y: Math.max(-10, Math.min(d.origY + dy, window.innerHeight - 60)),
+      x: Math.max(8, Math.min(d.origX + dx, window.innerWidth - floatingSize.width - 8)),
+      y: Math.max(8, Math.min(d.origY + dy, window.innerHeight - floatingSize.height - 8)),
     });
   };
 
@@ -423,15 +451,54 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
     }
   };
 
+  const onResizeStart = (e: React.PointerEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    resizeRef.current = { startX: e.clientX, startY: e.clientY, width: floatingSize.width, height: floatingSize.height };
+  };
+  const onResizeMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const start = resizeRef.current;
+    if (!start) return;
+    const maxWidth = Math.max(320, window.innerWidth - 16);
+    const maxHeight = Math.max(380, window.innerHeight - 16);
+    const width = Math.max(320, Math.min(maxWidth, start.width + e.clientX - start.startX));
+    const height = Math.max(380, Math.min(maxHeight, start.height + e.clientY - start.startY));
+    setFloatingSize({ width, height });
+    setPos((currentPos) => ({
+      x: Math.max(8, Math.min(currentPos.x, window.innerWidth - width - 8)),
+      y: Math.max(8, Math.min(currentPos.y, window.innerHeight - height - 8)),
+    }));
+  };
+  const onResizeEnd = () => { resizeRef.current = null; };
+
+  const playerStyle: React.CSSProperties & Record<`--audio-player-${string}`, string> = {
+    ...(floating ? {
+      position: "fixed",
+      left: pos.x,
+      top: pos.y,
+      width: Math.min(floatingSize.width, window.innerWidth - 16),
+      height: Math.min(floatingSize.height, window.innerHeight - 16),
+      zIndex: 60,
+    } : {}),
+    "--audio-player-base": appearance.base,
+    "--audio-player-accent": appearance.accent,
+    "--audio-player-opacity": `${appearance.opacity}%`,
+    "--audio-player-depth": `${appearance.depth}px`,
+  };
+
   return (
     <section
       ref={shellRef}
       data-testid="aihub-glass-music-player"
-      style={floating ? { position: "fixed", left: pos.x, top: pos.y, width: 400, zIndex: 60 } : undefined}
-      className={`glass3d-panel glass3d-surface audio-shell relative w-full rounded-[2.2rem] p-5 sm:p-7 ${playing && !visualizerPaused ? "is-visualizing" : "is-visualizer-paused"} ${className} ${floating ? "max-h-[86vh] overflow-y-auto shadow-2xl" : "overflow-hidden"}`}
+      data-player-floating={floating}
+      data-audio-skin={appearance.skin}
+      data-player-layout={appearance.layout}
+      style={playerStyle}
+      className={`glass3d-panel glass3d-surface audio-shell audio-player-custom relative w-full rounded-[2.2rem] p-5 sm:p-7 ${playing && !visualizerPaused ? "is-visualizing" : "is-visualizer-paused"} ${className} ${floating ? "overflow-y-auto shadow-2xl" : "overflow-hidden"}`}
     >
 
-      <header className="relative flex items-center justify-end gap-3">
+      <header className="audio-player-header relative flex items-center justify-end gap-3">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -445,12 +512,24 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
             }}
             aria-label={floating ? "Déplacer le lecteur (glisser) — cliquer pour le ranger" : "Détacher et déplacer le lecteur"}
             title={floating ? "Glisser pour déplacer — cliquer pour ranger" : "Déplacer le lecteur"}
-            className={`chrome-rgb-pill flex h-10 w-10 cursor-grab touch-none items-center justify-center rounded-full active:cursor-grabbing ${floating ? "is-active" : ""}`}
+            className={`chrome-rgb-pill flex h-12 w-12 cursor-grab touch-none items-center justify-center rounded-full active:cursor-grabbing ${floating ? "is-active" : ""}`}
           >
             <Move className="h-5 w-5" />
           </button>
+          <button
+            type="button"
+            onClick={() => setAppearanceOpen((open) => !open)}
+            aria-expanded={appearanceOpen}
+            aria-controls="studio-player-appearance"
+            aria-label="Personnaliser le style et la disposition du lecteur"
+            title="Personnaliser le lecteur"
+            data-testid="studio-player-appearance-toggle"
+            className={`chrome-rgb-pill flex h-12 w-12 items-center justify-center rounded-full ${appearanceOpen ? "is-active" : ""}`}
+          >
+            <Settings2 className="h-5 w-5" />
+          </button>
           <label
-            className="glass3d-btn inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-white"
+            className="glass3d-btn inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-white"
             aria-label="Ajouter mes musiques"
             title="Ajouter mes musiques"
           >
@@ -466,8 +545,64 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
         </div>
       </header>
 
+      {appearanceOpen && <section id="studio-player-appearance" className="audio-player-appearance mt-4 rounded-3xl p-4 sm:p-5" aria-label="Personnalisation du lecteur">
+        <div className="mb-3 flex items-center gap-2 text-sm font-extrabold">
+          <Settings2 className="h-4 w-4" /> Ambiance et disposition
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5" role="group" aria-label="Dix ambiances 3D du lecteur">
+          {PLAYER_SKINS.map((skin) => (
+            <button
+              key={skin.id}
+              type="button"
+              onClick={() => selectSkin(skin.id)}
+              aria-pressed={appearance.skin === skin.id}
+              data-testid={`studio-player-skin-${skin.id}`}
+              className="audio-player-skin flex min-h-12 items-center gap-2 rounded-2xl border px-3 py-2 text-left text-xs font-bold"
+              style={{ background: `linear-gradient(145deg, ${skin.base}cc, ${skin.base}66)`, borderColor: skin.accent }}
+            >
+              <span className="h-5 w-5 shrink-0 rounded-full border border-white/60 shadow-[inset_0_1px_2px_rgba(255,255,255,.7),0_2px_6px_rgba(0,0,0,.35)]" style={{ background: skin.accent }} />
+              {skin.label}
+            </button>
+          ))}
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          <label className="flex items-center justify-between gap-3 text-xs font-bold">
+            Disposition
+            <select
+              value={appearance.layout}
+              onChange={(event) => updateAppearance({ ...appearance, layout: event.target.value as PlayerLayout })}
+              aria-label="Disposition du lecteur"
+              className="rounded-xl border border-white/40 bg-white/10 px-3 py-2 text-sm"
+            >
+              <option value="vertical">Vertical immersif</option>
+              <option value="horizontal">Console horizontale</option>
+              <option value="compact">Compact</option>
+            </select>
+          </label>
+          <label className="flex items-center justify-between gap-3 text-xs font-bold">
+            Teinte du verre
+          <input type="color" value={appearance.base} onChange={(event) => updateAppearance({ ...appearance, skin: "custom", base: event.target.value })} aria-label="Teinte du verre du lecteur" className="h-10 w-14 cursor-pointer rounded-lg border border-white/40 bg-transparent p-1" />
+          </label>
+          <label className="flex items-center justify-between gap-3 text-xs font-bold">
+            Accent lumineux
+          <input type="color" value={appearance.accent} onChange={(event) => updateAppearance({ ...appearance, skin: "custom", accent: event.target.value })} aria-label="Couleur de l’accent lumineux" className="h-10 w-14 cursor-pointer rounded-lg border border-white/40 bg-transparent p-1" />
+          </label>
+          <label className="text-xs font-bold">
+            Relief 3D : {appearance.depth}
+            <input type="range" min={0} max={60} value={appearance.depth} onChange={(event) => updateAppearance({ ...appearance, depth: Number(event.target.value) })} aria-label="Relief 3D du lecteur" className="audio-range mt-2 h-8 w-full" />
+          </label>
+          <label className="text-xs font-bold">
+            Transparence : {appearance.opacity} %
+            <input type="range" min={8} max={70} value={appearance.opacity} onChange={(event) => updateAppearance({ ...appearance, opacity: Number(event.target.value) })} aria-label="Transparence du lecteur" className="audio-range mt-2 h-8 w-full" />
+          </label>
+          <button type="button" onClick={() => updateAppearance(DEFAULT_PLAYER_APPEARANCE)} className="chrome-rgb-pill min-h-11 self-end rounded-full px-4 text-sm font-bold">
+            Réinitialiser le style
+          </button>
+        </div>
+        {floating && <p className="mt-3 text-xs font-semibold opacity-80">Lecteur flottant : faites glisser la poignée pour le déplacer et son coin inférieur droit pour régler largeur et hauteur.</p>}
+      </section>}
 
-      <div className="relative mt-5 overflow-hidden rounded-[1.6rem] border border-white/12 bg-black/20 audio-visual">
+      <div className="audio-visual relative mt-5 overflow-hidden rounded-[1.6rem] border border-white/12 bg-black/20">
         <canvas ref={canvasRef} className="block h-32 w-full sm:h-40" />
         <button
           type="button"
@@ -498,11 +633,11 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
         <div className="audio-seek-fill h-full" style={{ width: `${progress}%` }} />
       </div>
 
-      <div className="relative mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+      <div className="audio-transport relative mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
         <button type="button" onClick={() => setShuffle((v) => !v)} aria-label="Lecture aléatoire" className={`chrome-rgb-pill h-11 w-11 rounded-full ${shuffle ? "is-active" : ""}`}><Shuffle className="mx-auto h-4 w-4" /></button>
         <button type="button" onClick={goPrev} aria-label="Précédent" className="chrome-rgb-pill h-12 w-12 rounded-full"><SkipBack className="mx-auto h-5 w-5" /></button>
-        <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Lecture"} className="chrome-rgb-pill h-16 w-16 rounded-full">
-          {playing ? <Pause className="mx-auto h-7 w-7" /> : <Play className="mx-auto h-7 w-7" />}
+        <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Lecture"} className="chrome-rgb-pill h-[4.5rem] w-[4.5rem] rounded-full">
+          {playing ? <Pause className="mx-auto h-8 w-8" /> : <Play className="mx-auto h-8 w-8" />}
         </button>
         <button type="button" onClick={goNext} aria-label="Suivant" className="chrome-rgb-pill h-12 w-12 rounded-full"><SkipForward className="mx-auto h-5 w-5" /></button>
         <button type="button" onClick={() => setRepeat((v) => !v)} aria-label="Répéter" className={`chrome-rgb-pill h-11 w-11 rounded-full ${repeat ? "is-active" : ""}`}><Repeat className="mx-auto h-4 w-4" /></button>
@@ -525,7 +660,7 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
 
       <StudioMixerPanel getEngine={() => { ensureGraph(); return mixerRef.current; }} audio={audioRef.current} />
 
-      <div className="relative mt-5 flex items-center gap-2">
+      <div className="audio-search relative mt-5 flex items-center gap-2">
         <div className="chrome-rgb-pill flex flex-1 items-center gap-2 rounded-full px-4 py-2">
           <input
             value={search}
@@ -537,7 +672,7 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
         </div>
       </div>
 
-      <div className="chrome-rgb-pill is-panel relative mt-4 max-h-80 overflow-y-auto p-3" data-ambience-category={ambienceCategory}>
+      <div className="audio-playlist chrome-rgb-pill is-panel relative mt-4 max-h-80 overflow-y-auto p-3" data-ambience-category={ambienceCategory}>
         <div className="chrome-rgb-text mb-2 flex items-center gap-2 px-2 text-[11px] font-bold uppercase tracking-wide">
           <ListMusic className="h-4 w-4" /> Playlist ambiance
         </div>
@@ -624,6 +759,30 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
         onPause={() => setPlaying(false)}
         hidden
       />
+      {floating && <button
+        type="button"
+        onPointerDown={onResizeStart}
+        onPointerMove={onResizeMove}
+        onPointerUp={onResizeEnd}
+        onPointerCancel={onResizeEnd}
+        onKeyDown={(event) => {
+          if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(event.key)) return;
+          event.preventDefault();
+          const delta = event.shiftKey ? 48 : 16;
+          const widthChange = event.key === "ArrowRight" ? delta : event.key === "ArrowLeft" ? -delta : 0;
+          const heightChange = event.key === "ArrowDown" ? delta : event.key === "ArrowUp" ? -delta : 0;
+          setFloatingSize((size) => ({
+            width: Math.max(320, Math.min(window.innerWidth - 16, size.width + widthChange)),
+            height: Math.max(380, Math.min(window.innerHeight - 16, size.height + heightChange)),
+          }));
+        }}
+        aria-label="Redimensionner le lecteur"
+        title="Glisser pour régler la largeur et la hauteur · flèches au clavier"
+        className="audio-player-resize absolute bottom-2 right-2 z-20 flex h-11 w-11 touch-none cursor-nwse-resize items-center justify-center rounded-xl"
+        data-testid="studio-player-resize"
+      >
+        <Grip className="h-5 w-5" />
+      </button>}
     </section>
   );
 }

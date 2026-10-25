@@ -87,7 +87,7 @@ export default function StudioMixerPanel({ getEngine, audio }: { getEngine: () =
         </li>)}
       </ul>}
       <div className="mb-3 grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap sm:justify-center" role="tablist">
-        {([["eq", "Égaliseur", SlidersHorizontal], ["voix", "Voix · 300 tons", Mic2], ["master", "Mixeur & master", Gauge], ["synth", "Synthé", Piano]] as const).map(([id, label, Icon]) => (
+        {([["eq", "Égaliseur", SlidersHorizontal], ["voix", "Voix & effets", Mic2], ["master", "Mixeur & master", Gauge], ["synth", "Synthé", Piano]] as const).map(([id, label, Icon]) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`${pill(tab === id)} inline-flex items-center gap-1.5`}>
             <Icon className="h-3.5 w-3.5" /><span className="chrome-rgb-text">{label}</span>
           </button>
@@ -114,24 +114,26 @@ export default function StudioMixerPanel({ getEngine, audio }: { getEngine: () =
       </div>}
 
       {tab === "voix" && <div>
-        <p className="mb-2 text-center text-[11px] font-semibold text-white/80">12 familles × {LEVELS_PER_FAMILY} intensités = {VOICE_PRESETS.length} tons appliqués à la voix et au morceau en lecture.</p>
-        <div className="mb-3 flex flex-wrap justify-center gap-1.5">
-          <button type="button" className={pill(family === null)} onClick={() => setFamily(null)}><span className="chrome-rgb-text">Voix naturelle</span></button>
-          {VOICE_FAMILIES.map(f => <button key={f.id} type="button" className={pill(family === f.id)} onClick={() => setFamily(f.id)} data-voice-family={f.id}><span className="chrome-rgb-text">{f.label}</span></button>)}
+        <p className="mb-2 text-center text-xs font-semibold text-white/80">
+          {VOICE_FAMILIES.length} familles d’effets × {LEVELS_PER_FAMILY} intensités = {VOICE_PRESETS.length} réglages, plus le mode naturel. Le player traite le morceau en lecture : ce ne sont pas {VOICE_PRESETS.length} voix parlées ou synthétiques.
+        </p>
+        <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <button type="button" aria-pressed={family === null} className={pill(family === null)} onClick={() => setFamily(null)}><span className="chrome-rgb-text">Son naturel</span></button>
+          {VOICE_FAMILIES.map(f => <button key={f.id} type="button" aria-pressed={family === f.id} className={pill(family === f.id)} onClick={() => setFamily(f.id)} data-voice-family={f.id}><span className="chrome-rgb-text">{f.label}</span></button>)}
         </div>
         <label className="block text-xs font-bold text-white">Intensité : {currentPreset?.label ?? "—"}
           <input type="range" min={1} max={LEVELS_PER_FAMILY} value={level} disabled={!family} onChange={e => setLevel(Number(e.target.value))} className={slider} aria-label="Intensité du ton" />
         </label>
         <select value={currentPreset?.id ?? ""} onChange={e => { const p = VOICE_PRESETS.find(x => x.id === e.target.value); if (p) { setFamily(p.family); setLevel(p.level); } }}
-          className="mt-2 w-full rounded-lg border border-border bg-background p-2 text-sm text-foreground" aria-label="Liste des 300 tons">
-          <option value="">Choisir parmi les 300 tons…</option>
+          className="mt-2 w-full rounded-lg border border-border bg-background p-2 text-sm text-foreground" aria-label="Liste des réglages d’effets vocaux">
+          <option value="">Choisir un réglage d’effet…</option>
           {VOICE_PRESETS.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}
         </select>
         <label className="mt-3 block text-xs font-bold text-white">Vitesse : ×{speed.toFixed(2)}
           <input type="range" min={0.5} max={1.5} step={0.01} value={speed} onChange={e => setSpeed(Number(e.target.value))} className={slider} aria-label="Vitesse" />
         </label>
         <label className="mt-1 flex items-center gap-2 text-xs font-bold text-white">
-          <input type="checkbox" checked={pitchLinked} onChange={e => setPitchLinked(e.target.checked)} /> La vitesse change aussi la hauteur (voix plus grave ou plus aiguë)
+          <input type="checkbox" checked={pitchLinked} onChange={e => setPitchLinked(e.target.checked)} /> La vitesse change aussi la hauteur (sons plus graves ou plus aigus)
         </label>
       </div>}
 
