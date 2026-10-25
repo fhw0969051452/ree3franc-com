@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { loadAppearance, loadBanners, SHOP_STORE_EVENT, type ShopBanner } from "@/lib/shopStore";
 
 /** Bannières de la boutique, modifiables à la main depuis le studio administrateur. */
@@ -27,15 +27,19 @@ export const ShopBanners = () => {
   const current = banners[index % banners.length];
   const go = (step: number) => setIndex(i => (i + step + banners.length) % banners.length);
   const content = (
-    <div className="relative w-full overflow-hidden" style={{ height: look.heroHeight, borderRadius: look.cardRadius + 6 }}>
+    <div className="shop-campaign-banner relative w-full overflow-hidden" data-banner-depth style={{ height: look.heroHeight, borderRadius: look.cardRadius + 6 }}>
       {current.image.startsWith("linear-gradient")
-        ? <div className="absolute inset-0" style={{ background: current.image }} />
-        : <img src={current.image} alt={current.title} className="absolute inset-0 h-full w-full object-cover" />}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent" />
-      <div className="absolute bottom-5 left-5 max-w-[70%] text-white drop-shadow">
+        ? <div className="absolute inset-0" aria-hidden="true" style={{ background: current.image }} />
+        : <img src={current.image} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+      <div className="shop-campaign-shade absolute inset-0" />
+      <div className="absolute bottom-5 left-5 z-10 max-w-[70%] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,.9)] sm:bottom-7 sm:left-7">
+        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-white/35 bg-black/35 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
+          <Sparkles className="shop-campaign-icon h-3.5 w-3.5 text-cyan-100" aria-hidden="true" /> Central 20158
+        </div>
         {current.title && <h2 className="font-display text-2xl font-extrabold sm:text-4xl">{current.title}</h2>}
         {current.subtitle && <p className="mt-1 text-sm sm:text-base">{current.subtitle}</p>}
       </div>
+      <Sparkles className="shop-campaign-orbit pointer-events-none absolute right-[16%] top-[20%] z-10 hidden h-12 w-12 text-white/85 drop-shadow-[0_0_18px_rgba(255,255,255,.85)] sm:block" aria-hidden="true" />
     </div>
   );
   return (
@@ -44,8 +48,8 @@ export const ShopBanners = () => {
         {current.link ? <a href={current.link} target={/^https?:/.test(current.link) ? "_blank" : undefined} rel="noreferrer">{content}</a> : content}
         {banners.length > 1 && (
           <>
-            <button type="button" onClick={() => go(-1)} aria-label="Bannière précédente" className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white"><ChevronLeft className="h-5 w-5" /></button>
-            <button type="button" onClick={() => go(1)} aria-label="Bannière suivante" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white"><ChevronRight className="h-5 w-5" /></button>
+            <button type="button" onClick={() => go(-1)} aria-label="Bannière précédente" className="shop-hero-icon-button absolute left-2 top-1/2 z-20 -translate-y-1/2 rounded-full border border-white/35 bg-black/55 p-2 text-white backdrop-blur"><ChevronLeft className="h-5 w-5" /></button>
+            <button type="button" onClick={() => go(1)} aria-label="Bannière suivante" className="shop-hero-icon-button absolute right-2 top-1/2 z-20 -translate-y-1/2 rounded-full border border-white/35 bg-black/55 p-2 text-white backdrop-blur"><ChevronRight className="h-5 w-5" /></button>
           </>
         )}
       </div>

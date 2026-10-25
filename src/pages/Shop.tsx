@@ -27,7 +27,6 @@ import { MarketplaceStorefront, MarketplaceLogo } from "@/components/shop/Market
 import { remoteDeleteProduct, remoteSaveSetting } from "@/lib/shopRemote";
 import { loadAppearance, loadMarketplaceConfigs, saveMarketplaceConfigs, SHOP_STORE_EVENT, type MarketplaceConfig } from "@/lib/shopStore";
 import { ShieldCheck, Truck as TruckIcon, RotateCcw, Headphones, Settings2, Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
-import { videos as VIDEO_LIST } from "@/data/videos";
 import { wishlistApi, recentApi } from "@/components/shop/WidgetDock";
 import "./ShopPage.css";
 
@@ -113,7 +112,6 @@ const Shop = () => {
     .sort((a, b) => (1 - b.price / b.compareAt!) - (1 - a.price / a.compareAt!)).slice(0, 24), [uniqueProducts]);
   const fresh = useMemo(() => [...manual, ...uniqueProducts.filter((p) => !manual.includes(p))].slice(0, 24), [manual, uniqueProducts]);
   const heroProducts = useMemo(() => bestSellers.slice(0, 5), [bestSellers]);
-  const heroVideoIds = useMemo(() => VIDEO_LIST.slice(0, 4).map((v) => v.id), []);
 
   const openStudioFor = (m?: Marketplace) => { setStudioPreset(m); setStudioOpen(true); };
   const removeProduct = (p: ShopProduct) => {
@@ -286,7 +284,6 @@ const Shop = () => {
       {/* HERO BANNER auto-slide (image + vidéo) */}
       {look.showHero && <ShopHeroBanner
         products={heroProducts}
-        videoIds={heroVideoIds}
         onOpen={openProduct}
         onOpenCart={() => openCart(true)}
         cartCount={count}
