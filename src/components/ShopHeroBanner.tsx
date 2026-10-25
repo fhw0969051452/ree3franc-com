@@ -1,79 +1,63 @@
-import { useEffect, useRef, useState, useCallback } from "react";
-import { Button } from "@/components/ui/button";
-import { ProductArtwork } from "@/components/ProductArtwork";
-import type { ShopProduct } from "@/data/shopProducts";
-import { BANNER_VIDEO_SLIDES } from "@/data/shopBanners";
-import { getUploadedBanners } from "@/lib/bannerStore";
-import { ShoppingCart, Play, AudioLines, VolumeX } from "lucide-react";
+import { useEffect, useState } from "react";
 
-type VideoSlideData = { src: string; poster?: string; title: string; subtitle: string; badge?: string };
+const BANNER_MEDIA = [
+  { type: "video", src: "/multimarket-banner-motion.mp4", poster: "/multimarket-banner-image-01.svg" },
+  { type: "image", src: "/multimarket-banner-image-02.svg" },
+  { type: "image", src: "/multimarket-banner-image-03.svg" },
+] as const;
 
-type Slide =
-  | { kind: "product"; product: ShopProduct }
-  | { kind: "video"; src: string; poster?: string; title: string; subtitle: string; badge?: string };
+export const ShopHeroBanner = ({ height = 280, radius = 20 }: { height?: number; radius?: number }) => {
+  const [index, setIndex] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? 1 : 0,
+  );
 
-export const ShopHeroBanner = ({
-  products,
-  onOpen,
-  onOpenCart,
-  cartCount,
-}: {
-  products: ShopProduct[];
-  videoIds?: string[];
-  onOpen: (p: ShopProduct) => void;
-  onOpenCart: () => void;
-  cartCount: number;
-}) => {
-  const [uploaded, setUploaded] = useState<VideoSlideData[]>([]);
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
-  const loadUploaded = useCallback(async () => {
-    const items = await getUploadedBanners();
-    setUploaded(
-      items.map((i) => ({ src: i.url, title: i.title, subtitle: i.subtitle, badge: i.badge }))
-    );
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % BANNER_MEDIA.length);
+    }, 7200);
+    return () => window.clearInterval(timer);
   }, []);
 
-  useEffect(() => {
-    loadUploaded();
-  }, [loadUploaded]);
-
-  const videoSlides: VideoSlideData[] = [...BANNER_VIDEO_SLIDES, ...uploaded];
-
-  const slides: Slide[] = [
-    ...products.slice(0, 3).map<Slide>((p) => ({ kind: "product", product: p })),
-    ...videoSlides.map<Slide>((v) => ({
-      kind: "video",
-      src: v.src,
-      poster: v.poster,
-      title: v.title,
-      subtitle: v.subtitle,
-      badge: v.badge,
-    })),
-    ...products.slice(3, 5).map<Slide>((p) => ({ kind: "product", product: p })),
-  ];
-
-  const [idx, setIdx] = useState(0);
-  const [muted, setMuted] = useState(true);
-  const paused = useRef(false);
-
-  useEffect(() => {
-    const t = window.setInterval(() => {
-      if (!paused.current) setIdx((i) => (i + 1) % slides.length);
-    }, 4200);
-    return () => window.clearInterval(t);
-  }, [slides.length]);
+  const current = BANNER_MEDIA[index];
 
   return (
-    <section
-      className="container mx-auto px-3 sm:px-4 lg:px-8 pt-4 sm:pt-8"
-      onMouseEnter={() => { paused.current = true; }}
-      onMouseLeave={() => { paused.current = false; }}
-    >
-      <header className="sr-only">
-        <h1 className="shop-rgb-text font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold mt-2 leading-[1.05]">
-          Central 20158
-        </h1>
-      </header>
+    <section className="container mx-auto px-3 pt-4 sm:px-4 sm:pt-8 lg:px-8" data-testid="shop-hero-banner">
+      <div
+        className="relative w-full overflow-hidden bg-[#10152f]"
+        role="img"
+        aria-label="Visuel animé original de la marketplace Central 20158"
+        style={{ height, borderRadius: radius }}
+      >
+        {current.type === "video" ? (
+          <video
+            key={current.src}
+            src={current.src}
+            poster={current.poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            controlsList="nodownload noremoteplayback"
+            disablePictureInPicture
+            disableRemotePlayback
+            aria-hidden="true"
+            data-testid="shop-hero-banner-video"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        ) : (
+          <img
+            key={current.src}
+            src={current.src}
+            alt=""
+            aria-hidden="true"
+            data-testid="shop-hero-banner-image"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+      </div>
     </section>
   );
 };

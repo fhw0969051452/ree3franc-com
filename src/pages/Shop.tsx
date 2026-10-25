@@ -18,7 +18,6 @@ import { ProductGrid } from "@/components/shop/ProductGrid";
 import { PaymentReturnHandler } from "@/components/shop/PaymentReturnHandler";
 import { AutoScrollRow } from "@/components/shop/AutoScrollRow";
 import { MarketplaceLogos, PaymentLogos } from "@/components/shop/BrandMarks";
-import { ShopBanners } from "@/components/shop/ShopBanners";
 import { ShopStudio } from "@/components/shop/ShopStudio";
 import { marketplacesOfKind, marketplaceMeta, type Marketplace } from "@/data/marketplaces";
 import { syncShopFromRemote } from "@/lib/shopRemote";
@@ -27,7 +26,6 @@ import { MarketplaceStorefront, MarketplaceLogo } from "@/components/shop/Market
 import { remoteDeleteProduct, remoteSaveSetting } from "@/lib/shopRemote";
 import { loadAppearance, loadMarketplaceConfigs, saveMarketplaceConfigs, SHOP_STORE_EVENT, type MarketplaceConfig } from "@/lib/shopStore";
 import { ShieldCheck, Truck as TruckIcon, RotateCcw, Headphones, Settings2, Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
-import { videos as VIDEO_LIST } from "@/data/videos";
 import { wishlistApi, recentApi } from "@/components/shop/WidgetDock";
 import "./ShopPage.css";
 
@@ -105,15 +103,9 @@ const Shop = () => {
     return list;
   }, [uniqueProducts, filter, query, sort]);
 
-  const bestSellers = useMemo(
-    () => [...uniqueProducts].sort((a, b) => (b.sold ?? 0) - (a.sold ?? 0)).slice(0, 16),
-    [uniqueProducts]
-  );
   const promos = useMemo(() => uniqueProducts.filter((p) => p.compareAt && p.compareAt > p.price)
     .sort((a, b) => (1 - b.price / b.compareAt!) - (1 - a.price / a.compareAt!)).slice(0, 24), [uniqueProducts]);
   const fresh = useMemo(() => [...manual, ...uniqueProducts.filter((p) => !manual.includes(p))].slice(0, 24), [manual, uniqueProducts]);
-  const heroProducts = useMemo(() => bestSellers.slice(0, 5), [bestSellers]);
-  const heroVideoIds = useMemo(() => VIDEO_LIST.slice(0, 4).map((v) => v.id), []);
 
   const openStudioFor = (m?: Marketplace) => { setStudioPreset(m); setStudioOpen(true); };
   const removeProduct = (p: ShopProduct) => {
@@ -283,13 +275,10 @@ const Shop = () => {
         {look.bgVideo && <video src={look.bgVideo} autoPlay muted loop playsInline className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover" />}
         {look.bgImage && !look.bgVideo && <img src={look.bgImage} alt="" className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover" />}
         <div className="shop-frame-clear shop-login-glass-shell mx-auto w-full overflow-hidden border border-white/50 sm:my-4 sm:rounded-[2rem]" style={{ maxWidth: look.frameWidth }} data-testid="shop-frame">
-      {/* HERO BANNER auto-slide (image + vidéo) */}
+      {/* Visuels multimarket originaux, sans texte ni commandes superposés. */}
       {look.showHero && <ShopHeroBanner
-        products={heroProducts}
-        videoIds={heroVideoIds}
-        onOpen={openProduct}
-        onOpenCart={() => openCart(true)}
-        cartCount={count}
+        height={look.heroHeight}
+        radius={look.cardRadius + 6}
       />}
 
       {/* SUB-NAV — site dans le site */}
@@ -304,8 +293,6 @@ const Shop = () => {
       </nav>
 
       <PaymentReturnHandler />
-      {look.showCampaignBanner && <ShopBanners />}
-
       {look.showTrust && <section className="container mx-auto grid grid-cols-2 gap-2 px-3 pt-4 text-xs sm:px-4 md:grid-cols-4 lg:px-8" data-testid="shop-trust">
         {[[TruckIcon, "Achat chez le marchand", "Lien d'affiliation sécurisé"], [ShieldCheck, "Paiement sécurisé", "Sur le site de l'enseigne"], [RotateCcw, "Garanties du marchand", "Retours selon l'enseigne"], [Headphones, "Support client", "Réponse sous 24 h"]].map(([Icon, title, sub]) => {
           const I = Icon as typeof TruckIcon;

@@ -8,8 +8,8 @@ import { SHOP_CATEGORIES, type ShopCategory, type ShopProduct } from "@/data/sho
 import { saveManualProducts, loadManualProducts } from "@/data/generatedProducts";
 import { MARKETPLACES, detectMarketplace, marketplaceMeta, type Marketplace } from "@/data/marketplaces";
 import {
-  fileToDataUrl, loadAppearance, loadBanners, loadMarketplaceConfigs, saveAppearance, saveBanners,
-  saveMarketplaceConfigs, type MarketplaceConfig, type Order, type ShopBanner,
+  fileToDataUrl, loadAppearance, loadMarketplaceConfigs, saveAppearance,
+  saveMarketplaceConfigs, type MarketplaceConfig, type Order,
 } from "@/lib/shopStore";
 import { remoteDeleteProduct, remoteLoadOrders, remoteSaveProduct, remoteSaveSetting, remoteSetOrderStatus, uploadShopMedia } from "@/lib/shopRemote";
 import { useEffect } from "react";
@@ -98,7 +98,6 @@ const parseCsvProducts = (text: string): Record<string, string>[] => {
 export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, presetMarketplace, embedded = false }: Props) => {
   const [draft, setDraft] = useState<ShopProduct | null>(null);
   const [search, setSearch] = useState("");
-  const [banners, setBanners] = useState<ShopBanner[]>(() => loadBanners());
   const [look, setLook] = useState(() => loadAppearance());
   const [marketplaceConfigs, setMarketplaceConfigs] = useState(() => loadMarketplaceConfigs());
   const [orders, setOrders] = useState<Order[]>([]);
@@ -111,8 +110,6 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
     if (open && presetMarketplace) setDraft({ ...blank(), marketplace: presetMarketplace, type: marketplaceMeta(presetMarketplace).kind === "digital" ? "digital" : "physical" } as ShopProduct);
   }, [open, presetMarketplace]);
   const fileRef = useRef<HTMLInputElement>(null);
-  const bannerFileRef = useRef<HTMLInputElement>(null);
-  const bannerTarget = useRef<string | null>(null);
   const importFileRef = useRef<HTMLInputElement>(null);
 
   const patch = (p: Partial<ShopProduct>) => setDraft(d => (d ? { ...d, ...p } : d));
@@ -161,16 +158,6 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
     try {
       const urls = await Promise.all(Array.from(files).map(f => uploadImage(f, 1100, 0.82)));
       setDraft(d => (d ? { ...d, images: [...d.images, ...urls] } : d));
-    } catch { toast({ title: "Image illisible", variant: "destructive" }); }
-  };
-  const updateBanners = (list: ShopBanner[]) => { setBanners(list); saveBanners(list); void remoteSaveSetting("banners", list); };
-  const addBannerImage = async (files: FileList | null) => {
-    const file = files?.[0];
-    if (!file) return;
-    try {
-      const image = await uploadImage(file, 1800, 0.8);
-      const id = bannerTarget.current;
-      updateBanners(id ? banners.map(b => (b.id === id ? { ...b, image } : b)) : [...banners, { id: uid(), image, title: "", subtitle: "" }]);
     } catch { toast({ title: "Image illisible", variant: "destructive" }); }
   };
   const updateLook = (p: Partial<typeof look>) => { const next = { ...look, ...p }; setLook(next); saveAppearance(next); void remoteSaveSetting("appearance", next); };
@@ -235,7 +222,6 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
           <TabsList className={embedded ? "h-auto w-full flex-wrap justify-start gap-1" : ""}>
             <TabsTrigger value="products">Produits</TabsTrigger>
             {embedded && <TabsTrigger value="import">Importer</TabsTrigger>}
-            <TabsTrigger value="banners">Bannières</TabsTrigger>
             <TabsTrigger value="look">Apparence</TabsTrigger>
             {embedded && <TabsTrigger value="marketplaces">Vitrines</TabsTrigger>}
             <TabsTrigger value="orders">Commandes ({orders.length})</TabsTrigger>
@@ -324,23 +310,6 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
             </div>
           </TabsContent>}
 
-          <TabsContent value="banners" className="space-y-3">
-            {banners.map(b => (
-              <div key={b.id} className="flex flex-wrap items-center gap-2 rounded-md border p-2">
-                <img src={b.image} alt="" className="h-16 w-28 rounded object-cover" />
-                <div className="grid min-w-[200px] flex-1 gap-1">
-                  <Input placeholder="Titre" value={b.title} onChange={e => updateBanners(banners.map(x => (x.id === b.id ? { ...x, title: e.target.value } : x)))} />
-                  <Input placeholder="Sous-titre" value={b.subtitle} onChange={e => updateBanners(banners.map(x => (x.id === b.id ? { ...x, subtitle: e.target.value } : x)))} />
-                  <Input placeholder="Lien (facultatif)" value={b.link ?? ""} onChange={e => updateBanners(banners.map(x => (x.id === b.id ? { ...x, link: e.target.value || undefined } : x)))} />
-                </div>
-                <Button size="sm" variant="outline" onClick={() => { bannerTarget.current = b.id; bannerFileRef.current?.click(); }}>Changer l'image</Button>
-                <Button size="sm" variant="destructive" aria-label="Supprimer la bannière" onClick={() => updateBanners(banners.filter(x => x.id !== b.id))}><Trash2 className="h-4 w-4" /></Button>
-              </div>
-            ))}
-            <Button onClick={() => { bannerTarget.current = null; bannerFileRef.current?.click(); }}><ImagePlus className="mr-1 h-4 w-4" />Ajouter une bannière</Button>
-            <input ref={bannerFileRef} type="file" accept="image/*" hidden onChange={e => { void addBannerImage(e.target.files); e.target.value = ""; }} />
-          </TabsContent>
-
           {embedded && <TabsContent value="marketplaces" className="space-y-3">
             {MARKETPLACES.map(marketplace => {
               const config = marketplaceConfigs[marketplace.id] ?? {};
@@ -376,8 +345,7 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
             <label className="flex items-center gap-3"><input type="checkbox" checked={look.dense} onChange={e => updateLook({ dense: e.target.checked })} />Grille dense (plus de produits par ligne)</label>
             <div className="grid gap-2 rounded-lg border p-3">
               <p className="font-semibold">Sections visibles sur la vitrine</p>
-              <label className="flex items-center gap-2"><input type="checkbox" checked={look.showHero} onChange={e => updateLook({ showHero: e.target.checked })} />Bannière vidéo principale</label>
-              <label className="flex items-center gap-2"><input type="checkbox" checked={look.showCampaignBanner} onChange={e => updateLook({ showCampaignBanner: e.target.checked })} />Bannières de campagne</label>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={look.showHero} onChange={e => updateLook({ showHero: e.target.checked })} />Visuel multimarket original</label>
               <label className="flex items-center gap-2"><input type="checkbox" checked={look.showTrust} onChange={e => updateLook({ showTrust: e.target.checked })} />Informations de réassurance</label>
             </div>
           </TabsContent>
