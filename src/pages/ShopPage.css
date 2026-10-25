@@ -1,3 +1,196 @@
+.directory-page[data-testid="shop-page-bg"] {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: rgba(255, 255, 255, 0.94);
+  background-color: #080a12 !important;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(105, 88, 150, 0.2), transparent 42%),
+    radial-gradient(ellipse at 88% 34%, rgba(98, 132, 158, 0.16), transparent 40%),
+    linear-gradient(145deg, #080a12 0%, #11121b 48%, #080a12 100%) !important;
+  background-size: 160% 160%;
+  animation: shop-scene-drift 24s ease-in-out infinite alternate;
+}
+
+.directory-page[data-testid="shop-page-bg"]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 16%, rgba(255, 255, 255, 0.08), transparent 34%),
+    radial-gradient(ellipse at 82% 70%, rgba(190, 183, 220, 0.07), transparent 38%);
+  content: "";
+  pointer-events: none;
+}
+
+.directory-page[data-testid="shop-page-bg"] > video,
+.directory-page[data-testid="shop-page-bg"] > img {
+  opacity: 0.24;
+  mix-blend-mode: screen;
+}
+
+.directory-page[data-testid="shop-page-bg"] .shop-login-glass-shell {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.025) 48%, rgba(7, 9, 16, 0.32));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 28px 74px -34px rgba(0, 0, 0, 0.9);
+}
+
+.directory-page[data-testid="shop-page-bg"] .shop-login-glass {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.055) 70%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 10px 26px rgba(0, 0, 0, 0.3);
+}
+
+.directory-page[data-testid="shop-page-bg"] .shop-pearl {
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.055) 70%) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 10px 26px rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+}
+
+.directory-page[data-testid="shop-page-bg"] .shop-pearl-text {
+  background: none !important;
+  background-image: none !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.72);
+  filter: none !important;
+}
+
+html:root:not(#unpainted-media-control):not([data-button-finish="dark"]) body .directory-page[data-testid="shop-page-bg"] :is(
+  button.shop-rgb-button,
+  a.shop-rgb-button,
+  .shop-login-glass button,
+  .shop-login-glass a[role="button"],
+  .shop-pearl button
+):not([data-no-glass]):not([data-rgb-exclude="true"]):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]) {
+  min-height: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.76) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.14)) !important;
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.14)) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.18),
+    0 5px 0 rgba(255, 255, 255, 0.3),
+    0 9px 18px rgba(0, 0, 0, 0.44) !important;
+  backdrop-filter: blur(16px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.4) !important;
+  transition: background 180ms ease, box-shadow 180ms ease, transform 180ms ease !important;
+}
+
+html:root:not(#unpainted-media-control):not([data-button-finish="dark"]) body .directory-page[data-testid="shop-page-bg"] :is(
+  .shop-rgb-button span:not(:has(svg)),
+  .shop-rgb-button strong,
+  .shop-rgb-button em
+) {
+  background: none !important;
+  background-image: none !important;
+  color: #fff !important;
+  -webkit-text-fill-color: currentColor !important;
+  filter: none !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65) !important;
+}
+
+html:root:not(#unpainted-media-control):not([data-button-finish="dark"]) body .directory-page[data-testid="shop-page-bg"] .shop-rgb-button svg {
+  color: #fff !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)) !important;
+}
+
+html:root:not(#unpainted-media-control):not([data-button-finish="dark"]) body .directory-page[data-testid="shop-page-bg"] :is(
+  button.shop-rgb-button,
+  a.shop-rgb-button,
+  .shop-login-glass button,
+  .shop-login-glass a[role="button"],
+  .shop-pearl button
+):not([data-no-glass]):not([data-rgb-exclude="true"]):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]):is(:hover, :focus-visible) {
+  border-color: rgba(255, 255, 255, 0.96) !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.28)) !important;
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.28)) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.82),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.16),
+    0 4px 0 rgba(255, 255, 255, 0.36),
+    0 14px 26px rgba(0, 0, 0, 0.48) !important;
+  transform: translateY(-2px);
+}
+
+html:root:not(#unpainted-media-control):not([data-button-finish="dark"]) body .directory-page[data-testid="shop-page-bg"] :is(
+  button.shop-rgb-button,
+  a.shop-rgb-button,
+  .shop-login-glass button,
+  .shop-login-glass a[role="button"],
+  .shop-pearl button
+):not([data-no-glass]):not([data-rgb-exclude="true"]):is(:active, [aria-pressed="true"]) {
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.22),
+    0 2px 0 rgba(255, 255, 255, 0.24),
+    0 5px 12px rgba(0, 0, 0, 0.34) !important;
+  transform: translateY(2px);
+}
+
+.directory-page[data-testid="shop-page-bg"] [data-testid^="shop-card-"] {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 12px 24px rgba(0, 0, 0, 0.38),
+    0 4px 0 rgba(255, 255, 255, 0.12);
+  transform: perspective(1100px) rotateX(1deg);
+  transform-style: preserve-3d;
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.directory-page[data-testid="shop-page-bg"] [data-testid^="shop-card-"]:hover,
+.directory-page[data-testid="shop-page-bg"] [data-testid^="shop-card-"]:focus-within {
+  z-index: 2;
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    0 24px 42px rgba(0, 0, 0, 0.5),
+    0 7px 0 rgba(255, 255, 255, 0.18);
+  transform: perspective(1100px) translateY(-7px) rotateX(2deg) rotateY(-0.5deg);
+}
+
+.directory-page[data-testid="shop-page-bg"] [data-testid^="shop-card-"] > button:first-child {
+  transform: translateZ(12px);
+}
+
+.directory-page[data-testid="shop-page-bg"] :is(.text-neutral-700, .text-neutral-600, .text-neutral-500, .text-muted-foreground) {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+@keyframes shop-scene-drift {
+  from { background-position: 0% 10%; }
+  to { background-position: 100% 90%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .directory-page[data-testid="shop-page-bg"] { animation: none; }
+  .directory-page[data-testid="shop-page-bg"] [data-testid^="shop-card-"] {
+    transform: none;
+    transition: none;
+  }
+  html:root body .directory-page[data-testid="shop-page-bg"] :is(button, a[role="button"]) {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
 .shop-login-glass-shell {
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.055) 48%, rgba(9, 15, 22, 0.14));
   box-shadow:
