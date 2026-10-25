@@ -23,7 +23,7 @@ html:root body :is(
 
 /* Only replace painted surface controls, never the invisible video activation
    sheet, colour samples, resize handles, checkboxes or sliders. */
-html:root body :is(button, .btn-interactive, .glass3d-btn, .capture-pill,
+html:root:not([data-button-style="pearl"]):not([data-button-style="white"]) body :is(button, .btn-interactive, .glass3d-btn, .capture-pill,
   .nav-theme-chip, .cinema-chrome-pill, a[role="button"],
   .floating-dock-panel a, .rubrics-grid a, .site-mode-panel a,
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]), textarea, select
@@ -39,17 +39,17 @@ html:root body :is(button, .btn-interactive, .glass3d-btn, .capture-pill,
   text-shadow: var(--site-glass-text-shadow);
 }
 
-html:root body :is(button, .btn-interactive, .glass3d-btn, .capture-pill, .nav-theme-chip):not([data-testid="catalog-player-activate-sound-overlay"]):not([class*="swatch"]):not([data-rgb-exclude="true"]):is(:hover, :focus-visible) {
+html:root:not([data-button-style="pearl"]):not([data-button-style="white"]) body :is(button, .btn-interactive, .glass3d-btn, .capture-pill, .nav-theme-chip):not([data-testid="catalog-player-activate-sound-overlay"]):not([class*="swatch"]):not([data-rgb-exclude="true"]):is(:hover, :focus-visible) {
   border-color: var(--site-glass-rim-active) !important;
   box-shadow: var(--site-glass-control-depth), 0 0 0 2px var(--site-glass-selection) !important;
 }
-html:root body :is(button, .capture-pill, .nav-theme-chip):not([class*="swatch"]):not([data-rgb-exclude="true"]):is([aria-pressed="true"], [aria-current="page"], :active) {
+html:root:not([data-button-style="pearl"]):not([data-button-style="white"]) body :is(button, .capture-pill, .nav-theme-chip):not([class*="swatch"]):not([data-rgb-exclude="true"]):is([aria-pressed="true"], [aria-current="page"], :active) {
   border-color: var(--site-glass-rim-active) !important;
   box-shadow: var(--site-glass-control-pressed) !important;
 }
 
 /* Retain fixed RGB lettering; the new clear surface requires light tones. */
-html:root body :is(.capture-pill-text, .nav-theme-chip span:not(:has(svg))) {
+html:root:not([data-button-style="pearl"]):not([data-button-style="white"]) body :is(.capture-pill-text, .nav-theme-chip span:not(:has(svg))) {
   background: var(--pill-dark-spectrum) !important;
   background-clip: text !important;
   -webkit-background-clip: text !important;
@@ -115,7 +115,7 @@ html:root body :is(.glass-clear-panel, .rubrics-dialog, .site-mode-panel) :is(p,
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
-html:root body :is(.capture-pill, .nav-theme-chip, .cinema-chrome-pill, .nav-primary-links a,
+html:root:not([data-button-style="pearl"]):not([data-button-style="white"]) body :is(.capture-pill, .nav-theme-chip, .cinema-chrome-pill, .nav-primary-links a,
   .floating-dock-panel button, .floating-dock-panel a, .glass-clear-panel button,
   .glass-clear-panel select, .rubrics-dialog button, .rubrics-dialog a):not(#unpainted-media-control):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]):not([data-rgb-exclude="true"]) {
   background: hsl(var(--control-tint) / var(--control-tint-opacity)) !important;
@@ -128,7 +128,7 @@ html:root body :is(.capture-pill, .nav-theme-chip, .cinema-chrome-pill, .nav-pri
   -webkit-backdrop-filter: none !important;
   box-shadow: var(--site-glass-control-depth), inset 0 2px 2px hsl(var(--control-rim)), 0 0 6px hsl(var(--control-rim) / .65) !important;
 }
-html:root body :is(.capture-pill-text, .nav-primary-links a > span):not(#unpainted-media-control) {
+html:root:not([data-button-style="pearl"]):not([data-button-style="white"]) body :is(.capture-pill-text, .nav-primary-links a > span):not(#unpainted-media-control) {
   background: var(--control-spectrum) !important;
   background-clip: text !important;
   -webkit-background-clip: text !important;
@@ -138,15 +138,15 @@ html:root body :is(.capture-pill-text, .nav-primary-links a > span):not(#unpaint
   font-weight: 800;
   animation: none !important;
 }
-html:root body .glass-clear-panel :is(.nav-theme-chip, button, label) :is(span, svg):not(#unpainted-media-control),
-html:root body .glass-clear-panel .nav-theme-chip,
+html:root:not([data-button-style="pearl"]):not([data-button-style="white"]) body .glass-clear-panel :is(.nav-theme-chip, button, label) :is(span, svg):not(#unpainted-media-control),
+html:root:not([data-button-style="pearl"]):not([data-button-style="white"]) body .glass-clear-panel .nav-theme-chip,
 html:root body .rubrics-dialog :is(.rubrics-orient, .rubrics-panel-settings) span:not(#unpainted-media-control) {
   background-image: none !important;
   color: hsl(var(--control-ink)) !important;
   -webkit-text-fill-color: currentColor !important;
   text-shadow: var(--control-legibility) !important;
 }
-html:root body :is(.capture-pill, .nav-theme-chip, .nav-primary-links a) svg { color: hsl(var(--control-ink)) !important; }
+html:root:not([data-button-style="pearl"]):not([data-button-style="white"]) body :is(.capture-pill, .nav-theme-chip, .nav-primary-links a) svg { color: hsl(var(--control-ink)) !important; }
 :root[data-carousel-finish="pearl"] .rubrics-3d-stage {
   --control-tint: 0 0% 96%; --control-ink: 0 0% 8%; --control-legibility: none;
   --control-spectrum: linear-gradient(90deg, #075b3a, #732174, #872743, #655500);
@@ -184,7 +184,7 @@ html:root body :is(.login-orb-btn, [data-testid="submit-auth-btn"]) svg {
 
 /* Paint bright letter faces, not their surfaces. Black text shadows and
    strokes otherwise paint over transparent gradient glyphs and dull them. */
-html:root body :is(
+html:root:not([data-button-style="pearl"]):not([data-button-style="white"]) body :is(
   .capture-pill-text, .nav-theme-chip span:not(:has(svg)),
   .nav-primary-links a > span, .shop-rgb-text, .chrome-rgb-text,
   .neon-rgb-text, .neon-rgb-text-soft, .neon-rgb-text-mini,
@@ -210,13 +210,13 @@ html:root body :is(
   animation: none !important;
 }
 /* Only text sitting on a genuinely light pearl surface uses deep inks. */
-:root[data-button-finish="pearl"] body :is(.capture-pill, .nav-primary-links a) :is(.capture-pill-text, span):not(#unpainted-media-control),
+:root[data-button-finish="pearl"]:not([data-button-style="pearl"]):not([data-button-style="white"]) body :is(.capture-pill, .nav-primary-links a) :is(.capture-pill-text, span):not(#unpainted-media-control),
 :root[data-carousel-finish="pearl"] .rubrics-3d-stage .capture-pill-text {
   background-image: var(--control-spectrum) !important;
   filter: none !important;
 }
 /* White panel labels remain white rather than becoming rainbow text. */
-html:root body .glass-clear-panel :is(button, label) span:not(#unpainted-media-control),
+html:root:not([data-button-style="pearl"]):not([data-button-style="white"]) body .glass-clear-panel :is(button, label) span:not(#unpainted-media-control),
 html:root body .rubrics-panel-settings span:not(#unpainted-media-control) {
   background-image: none !important;
   color: hsl(var(--control-ink)) !important;
@@ -261,11 +261,11 @@ html:root body :is(
 /* Text-node labels inside site RGB controls (provider chips, counters, small
    filters) show the full static vivid spectrum. The legacy 300% animated
    gradient exposed only one dim hue, and black text shadows dulled glyphs. */
-html:root body .site-rgb-controls :is(
+html:root:not([data-button-style="pearl"]):not([data-button-style="white"]) body .site-rgb-controls :is(
   button[class*="bg-"], [role="button"][class*="bg-"],
   a[class*="rounded-full"][class*="bg-"], span[class*="rounded-full"][class*="bg-"]
 ):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]):not(#unpainted-media-control) :is(span, strong, em):not(:has(svg)),
-html:root body .site-rgb-controls .site-rgb-control:not(.rgb-color-exclusion):not([data-rgb-exclude="true"]):not(#unpainted-media-control) {
+html:root:not([data-button-style="pearl"]):not([data-button-style="white"]) body .site-rgb-controls .site-rgb-control:not(.rgb-color-exclusion):not([data-rgb-exclude="true"]):not(#unpainted-media-control) {
   background-image: var(--text-spectrum-vivid) !important;
   background-size: 100% 100% !important;
   background-position: center !important;
@@ -294,7 +294,7 @@ html:root body .rubrics-dialog.glass-clear-panel {
   --control-tint: 0 0% 96%;
   --control-ink: var(--capture-pearl-ink);
 }
-html:root:not(#unpainted-media-control):not([data-button-finish="dark"]) body :is(button, .capture-pill, .nav-theme-chip, .cinema-chrome-pill, .chrome-rgb-pill, .shop-rgb-button, a[role="button"], .nav-primary-links a, .floating-dock-panel a, .site-rgb-control):not([data-testid="catalog-player-activate-sound-overlay"]):not([role="slider"]):not([role="checkbox"]):not([role="switch"]):not([data-no-glass]):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]),
+html:root:not(#unpainted-media-control):not([data-button-finish="dark"]):not([data-button-style="pearl"]):not([data-button-style="white"]) body :is(button, .capture-pill, .nav-theme-chip, .cinema-chrome-pill, .chrome-rgb-pill, .shop-rgb-button, a[role="button"], .nav-primary-links a, .floating-dock-panel a, .site-rgb-control):not([data-testid="catalog-player-activate-sound-overlay"]):not([role="slider"]):not([role="checkbox"]):not([role="switch"]):not([data-no-glass]):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]),
 html:root[data-carousel-finish="pearl"] body .rubrics-3d-stage .capture-pill {
   background: var(--capture-pearl-surface) !important;
   background-clip: border-box !important;
@@ -307,7 +307,7 @@ html:root[data-carousel-finish="pearl"] body .rubrics-3d-stage .capture-pill {
   text-shadow: none !important;
   filter: none !important;
 }
-html:root:not(#unpainted-media-control):not([data-button-finish="dark"]) body :is(.capture-pill-text, .nav-theme-chip span:not(:has(svg)), .nav-primary-links a > span, .shop-rgb-text, .chrome-rgb-text, .neon-rgb-text, .neon-rgb-text-mini, .shop-rgb-button span:not(:has(svg)), .cinema-chrome-pill span:not(:has(svg)), .chrome-rgb-pill span:not(:has(svg)), .site-rgb-control span:not(:has(svg))),
+html:root:not(#unpainted-media-control):not([data-button-finish="dark"]):not([data-button-style="pearl"]):not([data-button-style="white"]) body :is(.capture-pill-text, .nav-theme-chip span:not(:has(svg)), .nav-primary-links a > span, .shop-rgb-text, .chrome-rgb-text, .neon-rgb-text, .neon-rgb-text-mini, .shop-rgb-button span:not(:has(svg)), .cinema-chrome-pill span:not(:has(svg)), .chrome-rgb-pill span:not(:has(svg)), .site-rgb-control span:not(:has(svg))),
 html:root[data-carousel-finish="pearl"] body .rubrics-3d-stage .capture-pill-text {
   background-image: var(--capture-pearl-spectrum) !important;
   background-clip: text !important;
@@ -319,7 +319,7 @@ html:root[data-carousel-finish="pearl"] body .rubrics-3d-stage .capture-pill-tex
   opacity: 1 !important;
   animation: none !important;
 }
-html:root:not(#unpainted-media-control):not([data-button-finish="dark"]) body :is(button, .capture-pill, .nav-theme-chip, .cinema-chrome-pill) svg,
+html:root:not(#unpainted-media-control):not([data-button-finish="dark"]):not([data-button-style="pearl"]):not([data-button-style="white"]) body :is(button, .capture-pill, .nav-theme-chip, .cinema-chrome-pill) svg,
 html:root[data-carousel-finish="pearl"] body .rubrics-3d-stage .capture-pill svg {
   color: hsl(var(--capture-pearl-ink)) !important;
 }
