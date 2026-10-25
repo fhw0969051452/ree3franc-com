@@ -43,3 +43,36 @@
 }
 
 .login-side-panel-toggle svg { color: #fff !important; stroke: #fff !important; }
+
+.auth-form-scope {
+  --foreground: var(--auth-label-text);
+  --muted-foreground: var(--auth-label-text);
+  color: hsl(var(--foreground));
+}
+.auth-form-scope label, .auth-form-scope h1, .auth-form-scope h2 {
+  color: hsl(var(--auth-label-text)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+.auth-form-scope input {
+  color: hsl(var(--auth-field-text)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: hsl(var(--auth-input-surface) / .95) !important;
+  text-shadow: none !important;
+}
+.auth-form-scope .auth-field-notice {
+  color: hsl(var(--auth-notice-text)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: hsl(var(--auth-notice-surface)) !important;
+  border-color: hsl(var(--auth-notice-border));
+  text-shadow: none !important;
+  overflow-wrap: anywhere;
+}
+.auth-form-scope .auth-field-notice[role="alert"] {
+  color: hsl(var(--auth-notice-error)) !important;
+  border-color: hsl(var(--auth-notice-error));
+}
+.auth-form-scope button {
+  min-height: 2.5rem;
+  white-space: normal;
+}

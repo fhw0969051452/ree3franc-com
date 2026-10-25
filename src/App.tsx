@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { initPanelDrag } from "@/lib/panelDrag";
 import { initPanelTint } from "@/lib/panelTint";
@@ -56,6 +56,8 @@ import Partners from "./pages/Partners";
 import ConnectionPage from "./pages/ConnectionPage";
 import { AutoTranslateScope } from "@/components/AutoTranslateScope";
 import { normalizeRoute } from "@/lib/seoI18n";
+import { isRecoveryHash, RECOVERY_KEY } from "@/lib/authForms";
+import { supabase } from "@/integrations/supabase/client";
 
 
 const queryClient = new QueryClient();
@@ -122,7 +124,23 @@ const REDIRECTS: Array<{ from: string; to: string }> = [
 const AppShell = () => {
   usePushNotifications();
   const location = useLocation();
+  const navigate = useNavigate();
   const launchFormat = getLaunchFormat();
+
+  useEffect(() => {
+    const routeRecovery = () => {
+      sessionStorage.setItem(RECOVERY_KEY, "true");
+      if (normalizeRoute(window.location.pathname) !== "/reset-password") {
+        navigate(`/reset-password${window.location.search}${window.location.hash}`, { replace: true });
+      }
+    };
+    if (isRecoveryHash(window.location.hash)) routeRecovery();
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") routeRecovery();
+      if (event === "SIGNED_OUT") sessionStorage.removeItem(RECOVERY_KEY);
+    });
+    return () => data.subscription.unsubscribe();
+  }, [navigate]);
 
   const isPreviewLikeHost = () => {
     if (typeof window === "undefined") return false;
@@ -163,6 +181,9 @@ const AppShell = () => {
   }, [location.pathname]);
 
   if (location.hash?.includes('session_id=')) { return <AuthCallback />; }
+  if (normalizeRoute(location.pathname) === "/reset-password") {
+    return <><LocalizedHead /><ResetPassword /></>;
+  }
   if (normalizeRoute(location.pathname) === "/connexion") {
     return <><LocalizedHead /><AutoTranslateScope /><Toaster /><Sonner /><ConnectionPage /></>;
   }
