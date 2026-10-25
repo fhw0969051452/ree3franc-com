@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Circle, Download, Square, SlidersHorizontal, Mic2, Piano, Gauge } from "lucide-react";
+import { Circle, Download, Square, SlidersHorizontal, Mic2, Piano, Gauge, Search, Sparkles, Volume2 } from "lucide-react";
 import {
-  EQ_BANDS, VOICE_FAMILIES, VOICE_PRESETS, LEVELS_PER_FAMILY, voiceParams, noteFrequency, playSynthNote, type MixerEngine,
+  EQ_BANDS, VOICE_FAMILIES, VOICE_PRESETS, LEVELS_PER_FAMILY, STUDIO_SOUND_EFFECTS,
+  DEFAULT_VOICE_MODULATION, modulateVoiceParams, voiceParams, noteFrequency, playSynthNote, playStudioSoundEffect,
+  type MixerEngine, type StudioSoundEffectId, type VoiceModulation,
 } from "@/lib/studioMixer";
 
 type Tab = "eq" | "voix" | "master" | "synth";
+type VoicePanelMode = "timbres" | "expressions";
 const EQ_PRESETS: Record<string, number[]> = {
   Plat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   "Bass boost": [8, 7, 5, 2, 0, 0, 0, 0, 0, 0],
@@ -23,6 +26,11 @@ export default function StudioMixerPanel({ getEngine, audio }: { getEngine: () =
   const [bass, setBass] = useState(0);
   const [family, setFamily] = useState<string | null>(null);
   const [level, setLevel] = useState(10);
+  const [voiceMode, setVoiceMode] = useState<VoicePanelMode>("timbres");
+  const [voiceSearch, setVoiceSearch] = useState("");
+  const [manualVoiceOpen, setManualVoiceOpen] = useState(false);
+  const [voiceModulation, setVoiceModulation] = useState<VoiceModulation>(DEFAULT_VOICE_MODULATION);
+  const [soundIntensity, setSoundIntensity] = useState(65);
   const [master, setMaster] = useState(1);
   const [pan, setPan] = useState(0);
   const [comp, setComp] = useState(0.2);
@@ -44,7 +52,9 @@ export default function StudioMixerPanel({ getEngine, audio }: { getEngine: () =
   useEffect(() => { withEngine(e => e.setPan(pan)); }, [pan]);
   useEffect(() => { withEngine(e => e.setCompressor(comp)); }, [comp]);
   useEffect(() => { withEngine(e => e.setLimiter(limiter)); }, [limiter]);
-  useEffect(() => { withEngine(e => e.setVoice(voiceParams(family ?? "", family ? level : 0))); }, [family, level]);
+  useEffect(() => {
+    withEngine(e => e.setVoice(modulateVoiceParams(voiceParams(family ?? "", family ? level : 0), voiceModulation)));
+  }, [family, level, voiceModulation]);
   useEffect(() => {
     if (!audio) return;
     audio.playbackRate = speed;
@@ -52,6 +62,15 @@ export default function StudioMixerPanel({ getEngine, audio }: { getEngine: () =
   }, [audio, speed, pitchLinked]);
 
   const currentPreset = useMemo(() => family ? VOICE_PRESETS.find(p => p.family === family && p.level === level) : null, [family, level]);
+  const visibleFamilies = useMemo(() => {
+    const query = voiceSearch.trim().toLocaleLowerCase();
+    return query ? VOICE_FAMILIES.filter(item => `${item.label} ${item.id}`.toLocaleLowerCase().includes(query)) : VOICE_FAMILIES;
+  }, [voiceSearch]);
+  const resetVoice = () => {
+    setFamily(null);
+    setLevel(10);
+    setVoiceModulation(DEFAULT_VOICE_MODULATION);
+  };
 
   const startRec = () => withEngine(e => {
     if (typeof MediaRecorder === "undefined") return;
@@ -66,7 +85,10 @@ export default function StudioMixerPanel({ getEngine, audio }: { getEngine: () =
     rec.start(); recRef.current = rec; setRecording(true);
   });
   const stopRec = () => { recRef.current?.stop(); recRef.current = null; setRecording(false); };
-  const reset = () => { setEq(EQ_PRESETS.Plat); setBass(0); setFamily(null); setMaster(1); setPan(0); setComp(0.2); setLimiter(true); setSpeed(1); setPitchLinked(false); };
+  const reset = () => {
+    setEq(EQ_PRESETS.Plat); setBass(0); setFamily(null); setMaster(1); setPan(0); setComp(0.2);
+    setLimiter(true); setSpeed(1); setPitchLinked(false); setVoiceModulation(DEFAULT_VOICE_MODULATION);
+  };
 
   const pill = (active: boolean) => `chrome-rgb-pill min-h-11 rounded-full px-4 py-2 text-sm font-bold touch-manipulation sm:min-h-0 sm:px-3 sm:py-1.5 sm:text-xs ${active ? "is-active" : ""}`;
   const slider = "audio-range h-8 w-full touch-manipulation sm:h-1";
@@ -115,20 +137,85 @@ export default function StudioMixerPanel({ getEngine, audio }: { getEngine: () =
 
       {tab === "voix" && <div>
         <p className="mb-2 text-center text-xs font-semibold text-white/80">
-          {VOICE_FAMILIES.length} familles d’effets × {LEVELS_PER_FAMILY} intensités = {VOICE_PRESETS.length} réglages, plus le mode naturel. Le player traite le morceau en lecture : ce ne sont pas {VOICE_PRESETS.length} voix parlées ou synthétiques.
+          {VOICE_FAMILIES.length} timbres × {LEVELS_PER_FAMILY} intensités = {VOICE_PRESETS.length} traitements modulables, appliqués au son en lecture. Sons courts générés localement, sans imitation ni enregistrement de voix réelles.
         </p>
-        <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <button type="button" aria-pressed={family === null} className={pill(family === null)} onClick={() => setFamily(null)}><span className="chrome-rgb-text">Son naturel</span></button>
-          {VOICE_FAMILIES.map(f => <button key={f.id} type="button" aria-pressed={family === f.id} className={pill(family === f.id)} onClick={() => setFamily(f.id)} data-voice-family={f.id}><span className="chrome-rgb-text">{f.label}</span></button>)}
+        <div className="mb-3 flex flex-wrap justify-center gap-2" role="group" aria-label="Mode des effets">
+          <button type="button" aria-pressed={voiceMode === "timbres"} className={pill(voiceMode === "timbres")} onClick={() => setVoiceMode("timbres")} data-testid="studio-voice-mode-timbres">
+            <span className="chrome-rgb-text">Timbres · {VOICE_FAMILIES.length}</span>
+          </button>
+          <button type="button" aria-pressed={voiceMode === "expressions"} className={pill(voiceMode === "expressions")} onClick={() => setVoiceMode("expressions")} data-testid="studio-voice-mode-expressions">
+            <Sparkles className="mr-1 inline h-4 w-4" /><span className="chrome-rgb-text">Sons expressifs · {STUDIO_SOUND_EFFECTS.length}</span>
+          </button>
+          {voiceMode === "timbres" && <button type="button" aria-pressed={manualVoiceOpen} className={pill(manualVoiceOpen)} onClick={() => setManualVoiceOpen(open => !open)} data-testid="studio-voice-modulation-toggle">
+            <SlidersHorizontal className="mr-1 inline h-4 w-4" /><span className="chrome-rgb-text">Modulation manuelle</span>
+          </button>}
         </div>
-        <label className="block text-xs font-bold text-white">Intensité : {currentPreset?.label ?? "—"}
-          <input type="range" min={1} max={LEVELS_PER_FAMILY} value={level} disabled={!family} onChange={e => setLevel(Number(e.target.value))} className={slider} aria-label="Intensité du ton" />
-        </label>
-        <select value={currentPreset?.id ?? ""} onChange={e => { const p = VOICE_PRESETS.find(x => x.id === e.target.value); if (p) { setFamily(p.family); setLevel(p.level); } }}
-          className="mt-2 w-full rounded-lg border border-border bg-background p-2 text-sm text-foreground" aria-label="Liste des réglages d’effets vocaux">
-          <option value="">Choisir un réglage d’effet…</option>
-          {VOICE_PRESETS.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}
-        </select>
+        {voiceMode === "timbres" && <div>
+          <div className="mb-3 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+            <label className="chrome-rgb-pill flex min-h-11 items-center gap-2 rounded-2xl px-3">
+              <Search className="h-4 w-4 shrink-0" />
+              <input value={voiceSearch} onChange={event => setVoiceSearch(event.target.value)} placeholder="Rechercher parmi les 40 timbres" aria-label="Rechercher un timbre" className="chrome-rgb-text min-w-0 flex-1 bg-transparent text-sm outline-none" />
+            </label>
+            <button type="button" aria-pressed={family === null} className={pill(family === null)} onClick={() => setFamily(null)}><span className="chrome-rgb-text">Son naturel</span></button>
+          </div>
+          <div className="mb-3 grid max-h-56 grid-cols-2 gap-2 overflow-y-auto rounded-2xl border border-white/20 p-2 sm:grid-cols-4" role="group" aria-label="Catalogue des familles de timbres" data-testid="studio-voice-family-catalog">
+            {visibleFamilies.map(item => <button key={item.id} type="button" aria-pressed={family === item.id} className={`${pill(family === item.id)} justify-center`} onClick={() => setFamily(item.id)} data-voice-family={item.id}><span className="chrome-rgb-text">{item.label}</span></button>)}
+            {!visibleFamilies.length && <p className="col-span-full p-3 text-center text-sm">Aucun timbre trouvé.</p>}
+          </div>
+          <label className="block text-xs font-bold text-white">Intensité du timbre : {currentPreset?.label ?? "Naturel"}
+            <input type="range" min={1} max={LEVELS_PER_FAMILY} value={level} disabled={!family} onChange={e => setLevel(Number(e.target.value))} className={slider} aria-label="Intensité du timbre" />
+          </label>
+          <select value={currentPreset?.id ?? ""} onChange={e => { const preset = VOICE_PRESETS.find(item => item.id === e.target.value); if (preset) { setFamily(preset.family); setLevel(preset.level); } }}
+            className="mt-2 w-full rounded-lg border border-border bg-background p-2 text-sm text-foreground" aria-label="Catalogue des 1000 traitements">
+            <option value="">Parcourir les {VOICE_PRESETS.length} traitements…</option>
+            {VOICE_PRESETS.map(preset => <option key={preset.id} value={preset.id}>{preset.label}</option>)}
+          </select>
+          {manualVoiceOpen && <div className="mt-3 grid gap-3 rounded-2xl border border-white/20 bg-white/5 p-3 sm:grid-cols-2" data-testid="studio-voice-manual-controls">
+            <label className="text-xs font-bold text-white">Intensité de l’effet : {voiceModulation.amount} %
+              <input type="range" min={0} max={100} step={1} value={voiceModulation.amount} onChange={event => setVoiceModulation(value => ({ ...value, amount: Number(event.target.value) }))} className={slider} aria-label="Mélange de l’effet de timbre" />
+            </label>
+            <label className="text-xs font-bold text-white">Graves : {voiceModulation.low > 0 ? "+" : ""}{voiceModulation.low} dB
+              <input type="range" min={-12} max={12} step={1} value={voiceModulation.low} onChange={event => setVoiceModulation(value => ({ ...value, low: Number(event.target.value) }))} className={slider} aria-label="Modulation manuelle des graves" />
+            </label>
+            <label className="text-xs font-bold text-white">Aigus : {voiceModulation.high > 0 ? "+" : ""}{voiceModulation.high} dB
+              <input type="range" min={-12} max={12} step={1} value={voiceModulation.high} onChange={event => setVoiceModulation(value => ({ ...value, high: Number(event.target.value) }))} className={slider} aria-label="Modulation manuelle des aigus" />
+            </label>
+            <label className="text-xs font-bold text-white">Présence : {voiceModulation.presence > 0 ? "+" : ""}{voiceModulation.presence} dB
+              <input type="range" min={-12} max={12} step={1} value={voiceModulation.presence} onChange={event => setVoiceModulation(value => ({ ...value, presence: Number(event.target.value) }))} className={slider} aria-label="Modulation manuelle de présence" />
+            </label>
+            <label className="text-xs font-bold text-white">Réverbération : {voiceModulation.reverb > 0 ? "+" : ""}{voiceModulation.reverb} %
+              <input type="range" min={-50} max={50} step={1} value={voiceModulation.reverb} onChange={event => setVoiceModulation(value => ({ ...value, reverb: Number(event.target.value) }))} className={slider} aria-label="Modulation manuelle de réverbération" />
+            </label>
+            <label className="text-xs font-bold text-white">Écho : {voiceModulation.delay > 0 ? "+" : ""}{voiceModulation.delay} %
+              <input type="range" min={-50} max={50} step={1} value={voiceModulation.delay} onChange={event => setVoiceModulation(value => ({ ...value, delay: Number(event.target.value) }))} className={slider} aria-label="Modulation manuelle de l’écho" />
+            </label>
+            <label className="text-xs font-bold text-white">Saturation : {voiceModulation.drive > 0 ? "+" : ""}{voiceModulation.drive} %
+              <input type="range" min={-50} max={50} step={1} value={voiceModulation.drive} onChange={event => setVoiceModulation(value => ({ ...value, drive: Number(event.target.value) }))} className={slider} aria-label="Modulation manuelle de saturation" />
+            </label>
+            <label className="text-xs font-bold text-white">Chorus : {voiceModulation.chorus > 0 ? "+" : ""}{voiceModulation.chorus} %
+              <input type="range" min={-50} max={50} step={1} value={voiceModulation.chorus} onChange={event => setVoiceModulation(value => ({ ...value, chorus: Number(event.target.value) }))} className={slider} aria-label="Modulation manuelle du chorus" />
+            </label>
+            <button type="button" onClick={resetVoice} className={`${pill(false)} sm:col-span-2`}><span className="chrome-rgb-text">Réinitialiser les réglages voix</span></button>
+          </div>}
+        </div>}
+        {voiceMode === "expressions" && <div className="rounded-2xl border border-white/20 bg-white/5 p-3">
+          <p className="mb-3 text-center text-xs font-semibold text-white/80">Effets synthétiques ponctuels, créés avec Web Audio et superposés à la musique. Ils ne sont pas des prises de voix humaines.</p>
+          <div className="mb-3 max-h-80 space-y-3 overflow-y-auto rounded-2xl border border-white/15 p-2" data-testid="studio-sound-effect-catalog">
+            {[...new Set(STUDIO_SOUND_EFFECTS.map(effect => effect.group))].map(group => (
+              <section key={group} aria-label={group}>
+                <h4 className="mb-1 px-1 text-[10px] font-extrabold uppercase tracking-wider text-white/70">{group}</h4>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {STUDIO_SOUND_EFFECTS.filter(effect => effect.group === group).map(effect => <button key={effect.id} type="button" onClick={() => withEngine(engine => playStudioSoundEffect(engine, effect.id as StudioSoundEffectId, soundIntensity / 100))} data-testid={`studio-sound-effect-${effect.id}`} className={`${pill(false)} inline-flex items-center justify-center gap-2`}>
+                    <Volume2 className="h-4 w-4" /><span className="chrome-rgb-text">{effect.label}</span>
+                  </button>)}
+                </div>
+              </section>
+            ))}
+          </div>
+          <label className="block text-xs font-bold text-white">Volume des sons expressifs : {soundIntensity} %
+            <input type="range" min={0} max={100} step={1} value={soundIntensity} onChange={event => setSoundIntensity(Number(event.target.value))} className={slider} aria-label="Volume des sons expressifs" />
+          </label>
+        </div>}
         <label className="mt-3 block text-xs font-bold text-white">Vitesse : ×{speed.toFixed(2)}
           <input type="range" min={0.5} max={1.5} step={0.01} value={speed} onChange={e => setSpeed(Number(e.target.value))} className={slider} aria-label="Vitesse" />
         </label>
