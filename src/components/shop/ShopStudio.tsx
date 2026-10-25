@@ -14,6 +14,7 @@ import {
 import { remoteDeleteProduct, remoteLoadOrders, remoteSaveProduct, remoteSaveSetting, remoteSetOrderStatus, uploadShopMedia } from "@/lib/shopRemote";
 import { useEffect } from "react";
 import { ImagePlus, Trash2, Plus, Copy } from "lucide-react";
+import { ShopBenefitsAdmin } from "@/components/shop/ShopBenefitsAdmin";
 
 const dataUrlToBlob = async (url: string) => (await fetch(url)).blob();
 /** Photo réduite, envoyée dans le stockage ; repli en data URL si l'envoi échoue. */
@@ -67,7 +68,7 @@ const parseProductImport = (text: string, fileName: string): ShopProduct[] => {
   });
 };
 
-const parseCsvProducts = (text: string): Record<string, string>[] => {
+const parseCsvProducts = (text: string): Record<string, unknown>[] => {
   const rows: string[][] = [];
   let row: string[] = [];
   let field = "";
@@ -91,7 +92,7 @@ const parseCsvProducts = (text: string): Record<string, string>[] => {
   if (!headers.includes("name") || !headers.includes("price")) {
     throw new Error("Le CSV doit contenir les colonnes name et price.");
   }
-  return rows.map(values => Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ""]))) as unknown as ShopProduct[];
+  return rows.map(values => Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ""])));
 };
 
 /** Studio administrateur : produits, bannières, apparence et commandes — tout est modifiable à la main. */
@@ -231,6 +232,7 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
             <TabsTrigger value="banners">Bannières</TabsTrigger>
             <TabsTrigger value="look">Apparence</TabsTrigger>
             {embedded && <TabsTrigger value="marketplaces">Vitrines</TabsTrigger>}
+            {embedded && <TabsTrigger value="benefits">Coupons & cartes cadeaux</TabsTrigger>}
             <TabsTrigger value="orders">Commandes ({orders.length})</TabsTrigger>
           </TabsList>
 
@@ -347,6 +349,10 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
             <Button type="button" onClick={() => void saveMarketplaces()} disabled={marketplaceSaveBusy}>
               {marketplaceSaveBusy ? "Enregistrement…" : "Enregistrer les vitrines"}
             </Button>
+          </TabsContent>}
+
+          {embedded && <TabsContent value="benefits" className="space-y-3">
+            <ShopBenefitsAdmin />
           </TabsContent>}
 
           <TabsContent value="look" className="space-y-3 text-sm">

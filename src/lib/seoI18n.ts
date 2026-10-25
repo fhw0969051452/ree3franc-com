@@ -33,6 +33,7 @@ export type RouteKey =
   | "/profil"
   | "/login"
   | "/connexion"
+  | "/reset-password"
   | "/nous-ecrire"
   | "/thematiques"
   | "/partenaires"
@@ -62,7 +63,7 @@ export const ROUTES: RouteKey[] = [
 type Meta = { title: string; description: string };
 
 // Route-level snippets used by search engines for each service page.
-const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare">, string>> = {
+const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare" | "/reset-password">, string>> = {
   fr: {
     "/": "Central 20158",
     "/moments": "Retrouvez les Moments Anime de Central 20158 : sélections, scènes marquantes, nouveautés et découvertes autour de vos univers préférés.",
@@ -195,7 +196,7 @@ const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiq
 
 // Titles use " : " as separator (never em-dash). Homepage title matches the
 // exact wording requested by the brand.
-const TITLES: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare">, string>> = {
+const TITLES: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare" | "/reset-password">, string>> = {
   fr: {
 "/": "Central 20158 | Central 20158",
     "/moments": "Moments Anime : sélections et nouveautés | Central 20158",
@@ -396,6 +397,7 @@ export function normalizeRoute(pathname: string): RouteKey {
     key = "/" + parts.slice(1).join("/");
     if (key === "/") return "/";
   }
+  if (key === "/reset-password") return key;
   if (key.startsWith("/actus/")) return "/actus";
   return (ROUTES.includes(key as RouteKey) ? (key as RouteKey) : "/");
 }

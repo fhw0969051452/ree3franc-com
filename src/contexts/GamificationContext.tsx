@@ -58,9 +58,12 @@ export function GamificationProvider({ children }: { children: React.ReactNode }
   useEffect(() => {
     try {
       const savedCoins = localStorage.getItem("lovanet.coins");
-      if (savedCoins) setLovaCoins(parseInt(savedCoins, 10));
+      if (savedCoins) {
+        const parsedCoins = Number(savedCoins);
+        if (Number.isFinite(parsedCoins) && parsedCoins >= 0) setLovaCoins(Math.floor(parsedCoins));
+      }
 
-            const savedAchievements = localStorage.getItem("lovanet.achievements");
+      const savedAchievements = localStorage.getItem("lovanet.achievements");
       if (savedAchievements) setAchievements(JSON.parse(savedAchievements));
 
       const savedAvatars = localStorage.getItem("lovanet.unlockedAvatars");
@@ -82,14 +85,16 @@ export function GamificationProvider({ children }: { children: React.ReactNode }
         const savedProgress = localStorage.getItem("lovanet.questProgress");
         if (savedProgress) setQuestProgress(JSON.parse(savedProgress));
       }
-    } catch {}
+    } catch (error) {
+      console.warn("Impossible de charger les progrès locaux.", error);
+    }
   }, []);
 
   const addCoins = useCallback((amount: number, reason: string) => {
     setLovaCoins(prev => {
       const next = prev + amount;
       localStorage.setItem("lovanet.coins", next.toString());
-      toast.success(`+${amount} LovaCoins !`, { description: reason });
+      toast.success(`+${amount} points !`, { description: reason });
       return next;
     });
   }, []);
@@ -106,11 +111,11 @@ export function GamificationProvider({ children }: { children: React.ReactNode }
           localStorage.setItem("lovanet.unlockedAvatars", JSON.stringify(nextAvatars));
           return nextAvatars;
         });
-        toast.success(`Avatar débloqué !`, { description: `-${cost} LovaCoins` });
+        toast.success(`Avatar débloqué !`, { description: `-${cost} points` });
         success = true;
         return nextCoins;
       } else {
-        toast.error("Fonds insuffisants", { description: "Vous n'avez pas assez de LovaCoins." });
+        toast.error("Points insuffisants", { description: "Votre solde de points est insuffisant." });
         return prev;
       }
     });

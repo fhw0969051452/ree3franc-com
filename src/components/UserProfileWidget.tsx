@@ -44,7 +44,8 @@ export function UserProfileWidget() {
     <button
       onClick={() => navigate("/profil")}
       className="profile-pill flex h-10 items-center justify-center gap-2 rounded-full border border-white/10 bg-black/40 px-3 text-white/80 transition-all hover:border-white/30 hover:bg-white/10 hover:text-white hover:scale-105"
-      title="Mon Profil"
+      title={`Mon profil · solde de points : ${lovaCoins}`}
+      aria-label={`Mon profil, solde de points : ${lovaCoins}`}
     >
       <div className="profile-coins flex items-center gap-1.5 text-xs font-bold text-amber-400">
         <Coins className="h-3 w-3" /> {lovaCoins}

@@ -21,7 +21,7 @@ export type Order = {
   customer: { name: string; email: string; phone: string; address: string; city: string; zip: string; country: string };
   payment: "card" | "paypal" | "transfer" | "cod";
   paypalOrderId?: string;
-  note?: string; lines: OrderLine[];
+  note?: string; lines: OrderLine[]; couponDiscountCents?: number; giftCardDiscountCents?: number;
 };
 
 const BANNERS_KEY = "lovanet:shop:banners";

@@ -44,7 +44,7 @@ const CATEGORY_LABEL: Record<ShopCategory, string> = {
   music: "Musique",
   manga: "Manga & BD",
   daily: "Quotidien",
-  lovacoins: "LovaCoins Exclusif",
+  lovacoins: "Récompenses en points",
 };
 
 type Seed = {

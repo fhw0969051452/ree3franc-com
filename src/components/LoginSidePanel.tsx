@@ -4,7 +4,7 @@ import { LoginForm } from "@/pages/Login";
 import loginSideVideo from "@/assets/background-imports/login-elf.mp4.asset.json";
 import "@/pages/Login.css";
 
-/** Panneau fin de connexion au bord gauche, ouvert/fermé par un chevron. */
+/** Panneau de compte au bord gauche, ouvert/fermé par un chevron. */
 export function LoginSidePanel({ standalone = false }: { standalone?: boolean }) {
   const [open, setOpen] = useState(standalone);
   const closeTimer = useRef<number>();
@@ -45,7 +45,7 @@ export function LoginSidePanel({ standalone = false }: { standalone?: boolean })
           <X className="h-4 w-4" />
         </button>}
         {open && !standalone && (
-          <div className="login-side-panel-media" role="group" aria-label="Vidéo du panneau de connexion">
+          <div className="login-side-panel-media" role="group" aria-label="Vidéo de présentation de l’espace membre">
             <video
               src={loginSideVideo.url}
               className="login-side-panel-video"
@@ -54,7 +54,7 @@ export function LoginSidePanel({ standalone = false }: { standalone?: boolean })
               muted
               playsInline
               preload="metadata"
-              aria-label="Vidéo de connexion"
+              aria-label="Vidéo de présentation"
               data-testid="login-side-panel-video"
             />
           </div>

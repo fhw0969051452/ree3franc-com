@@ -30,6 +30,8 @@ describe("Unified public indexing", () => {
   it("makes /connexion/ discoverable while preserving Lovanet aliases and existing rich data", () => {
     expect(normalizeRoute("/connexion/")).toBe("/connexion");
     expect(normalizeRoute("/en/connexion/")).toBe("/connexion");
+    expect(normalizeRoute("/reset-password")).toBe("/reset-password");
+    expect(KEY_PATHS).not.toContain("/reset-password");
     expect(KEY_PATHS).toContain("/connexion");
     const source = readFileSync("index.html", "utf8");
     const html = rewriteHead(source, "fr", "/connexion", metaFor("fr", "/connexion"));
