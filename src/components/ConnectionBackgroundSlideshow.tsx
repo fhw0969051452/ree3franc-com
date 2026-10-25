@@ -30,7 +30,7 @@ const collectCandidates = (locale: string): BannerMedia[] => {
     .map(item => ({ id: item.id, name: item.label, kind: "video" as const, url: item.url }));
   const seen = new Set<string>();
   return [...bannerVideos, ...slideshowVideos].filter(item => {
-    const key = item.url ?? item.path;
+    const key = item.url ?? ("path" in item ? item.path : undefined);
     if (!key || seen.has(key)) return false;
     seen.add(key);
     return true;
