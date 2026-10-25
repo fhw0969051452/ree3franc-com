@@ -7,23 +7,20 @@ describe("bannière multimarket du magasin", () => {
     vi.useRealTimers();
   });
 
-  it("présente le nouveau visuel vidéo sans ancien texte ni contrôles superposés", () => {
+  it("présente un visuel multimarket sans vidéo, ancien texte ni commandes", () => {
     render(<ShopHeroBanner />);
 
-    const banner = screen.getByRole("img", { name: "Visuel animé original de la marketplace Central 20158" });
-    const video = screen.getByTestId("shop-hero-banner-video") as HTMLVideoElement;
+    const banner = screen.getByRole("img", { name: "Visuels multimarket originaux de Central 20158" });
+    const image = screen.getByTestId("shop-hero-banner-image");
 
-    expect(banner).toHaveAttribute("aria-label", "Visuel animé original de la marketplace Central 20158");
-    expect(video).toHaveAttribute("src", "/multimarket-banner-motion.mp4");
-    expect(video).toHaveAttribute("poster", "/multimarket-banner-image-01.svg");
-    expect(video).toHaveAttribute("autoplay");
-    expect(video.muted).toBe(true);
-    expect(video).not.toHaveAttribute("controls");
+    expect(banner).toBeInTheDocument();
+    expect(image).toHaveAttribute("src", "/multimarket-banner-image-01.svg");
+    expect(document.querySelector("video")).not.toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
     expect(screen.queryByText(/soldes|livraison|anime|central market/i)).not.toBeInTheDocument();
   });
 
-  it("alterne les créations image et vidéo sans contrôles de navigation", () => {
+  it("alterne uniquement les images multimarket sans contrôles de navigation", () => {
     vi.useFakeTimers();
     render(<ShopHeroBanner />);
 
