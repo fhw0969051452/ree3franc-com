@@ -15,12 +15,12 @@ type ThemeDef = {
 };
 
 const THEMES: ThemeDef[] = [
-  { id: "menthe-vibrant-cypher", label: "Menthe Vibrant Cypher", bg: "#06120d", preview: ["#00ff9d", "#22d3ee", "#10b981"] },
-  { id: "default-blue", label: "Moments Anime", bg: "#020617", preview: ["#38bdf8", "#f472b6", "#8b5cf6"] },
-  { id: "cyberpunk", label: "Cyberpunk", bg: "#09090b", preview: ["#22c55e", "#facc15", "#ef4444"] },
-  { id: "kawaii", label: "Kawaii Pink", bg: "#fff0f5", preview: ["#ff69b4", "#ff1493", "#ba55d3"] },
-  { id: "samurai", label: "Samurai Red", bg: "#1a0f14", preview: ["#dc2626", "#b91c1c", "#eab308"] },
-  { id: "aurora", label: "Aurora N\u00e9on", bg: "#071a1c", preview: ["#2dd4bf", "#22d3ee", "#818cf8"] },
+  { id: "menthe-vibrant-cypher", label: "#00FF9D", bg: "#06120d", preview: ["#00ff9d", "#22d3ee", "#10b981"] },
+  { id: "default-blue", label: "#38BDF8", bg: "#020617", preview: ["#38bdf8", "#f472b6", "#8b5cf6"] },
+  { id: "cyberpunk", label: "#22C55E", bg: "#09090b", preview: ["#22c55e", "#facc15", "#ef4444"] },
+  { id: "kawaii", label: "#FF69B4", bg: "#fff0f5", preview: ["#ff69b4", "#ff1493", "#ba55d3"] },
+  { id: "samurai", label: "#DC2626", bg: "#1a0f14", preview: ["#dc2626", "#b91c1c", "#eab308"] },
+  { id: "aurora", label: "#2DD4BF", bg: "#071a1c", preview: ["#2dd4bf", "#22d3ee", "#818cf8"] },
   { id: "auto", label: "Auto Jour / Nuit", bg: "#0a1020", preview: ["#fcd34d", "#38bdf8", "#0f172a"], auto: true },
 ];
 
