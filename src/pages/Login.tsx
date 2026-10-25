@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { Mail, Lock, ShieldCheck, LogIn } from "lucide-react";
-import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import RootLandingPage from "./RootLandingPage";
@@ -28,81 +27,152 @@ function GoogleLogo({ className = "h-5 w-5" }: { className?: string }) {
 
 export function LoginForm() {
   const [isRegister, setIsRegister] = useState(false);
+  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [confirmError, setConfirmError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [compact] = useState(false);
+  const [busyAction, setBusyAction] = useState<"reset" | "resend" | null>(null);
+  const [feedback, setFeedback] = useState<{ kind: "success" | "error" | "info"; message: string; resend?: boolean } | null>(null);
 
   const googleLogin = async () => {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/` },
-    });
-    if (error) toast.error(error.message);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}/` },
+      });
+      if (error) setFeedback({ kind: "error", message: error.message });
+    } catch (error) {
+      setFeedback({ kind: "error", message: error instanceof Error ? error.message : "La connexion Google a échoué." });
+    }
   };
 
   const appleLogin = async () => {
-    const result = await lovable.auth.signInWithOAuth("apple", {
-      redirect_uri: window.location.origin,
-    });
-    if (result.redirected) return;
-    if (result.error) toast.error(result.error.message || "Connexion Apple impossible");
+    try {
+      const result = await lovable.auth.signInWithOAuth("apple", {
+        redirect_uri: window.location.origin,
+      });
+      if (result.redirected) return;
+      if (result.error) setFeedback({ kind: "error", message: result.error.message || "Connexion Apple impossible" });
+    } catch (error) {
+      setFeedback({ kind: "error", message: error instanceof Error ? error.message : "La connexion Apple a échoué." });
+    }
   };
 
   const handleForgotPassword = async () => {
-    if (!email) {
-      toast.error("Saisis d'abord ton adresse mail, puis reclique ici.");
+    const normalizedEmail = email.trim();
+    if (!normalizedEmail) {
+      setFeedback({ kind: "error", message: "Saisis ton adresse e-mail dans le champ ci-dessous avant de demander le lien." });
+      document.querySelector<HTMLInputElement>('[data-testid="auth-email-input"]')?.focus();
       return;
     }
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`,
-    });
-    if (error) {
-      toast.error(error.message);
+    setBusyAction("reset");
+    setFeedback(null);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(normalizedEmail, {
+        redirectTo: new URL("/reset-password", window.location.origin).toString(),
+      });
+      if (error) throw error;
+      setFeedback({
+        kind: "success",
+        message: "Si cette adresse correspond à un compte, un lien de réinitialisation va être envoyé. Vérifie aussi les courriers indésirables.",
+      });
+    } catch (error) {
+      setFeedback({
+        kind: "error",
+        message: error instanceof Error ? error.message : "L’envoi du lien a échoué. Réessaie dans un instant.",
+      });
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const resendSignupEmail = async () => {
+    const normalizedEmail = email.trim();
+    if (!normalizedEmail) {
+      setFeedback({ kind: "error", message: "Saisis ton adresse e-mail pour renvoyer le message de confirmation." });
       return;
     }
-    toast.success("Un mail vient d'être envoyé pour réinitialiser ton mot de passe.");
+    setBusyAction("resend");
+    setFeedback(null);
+    try {
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email: normalizedEmail,
+        options: { emailRedirectTo: new URL("/connexion", window.location.origin).toString() },
+      });
+      if (error) throw error;
+      setFeedback({
+        kind: "success",
+        message: "Demande de confirmation envoyée. Vérifie ta boîte de réception et tes courriers indésirables.",
+      });
+    } catch (error) {
+      setFeedback({
+        kind: "error",
+        message: error instanceof Error ? error.message : "Le renvoi du message a échoué. Réessaie dans un instant.",
+        resend: true,
+      });
+    } finally {
+      setBusyAction(null);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isRegister) {
-      if (password.length < 6) {
-        setConfirmError("Le mot de passe doit contenir au moins 6 caractères.");
+      if (fullName.trim().length < 2) {
+        setFeedback({ kind: "error", message: "Indique ton nom ou le nom à afficher sur ton profil." });
+        return;
+      }
+      if (password.length < 8) {
+        setFeedback({ kind: "error", message: "Le mot de passe doit contenir au moins 8 caractères." });
         return;
       }
       if (password !== confirmPassword) {
-        setConfirmError("Les deux mots de passe ne sont pas identiques. Saisis le même mot de passe pour continuer.");
+        setFeedback({ kind: "error", message: "Les deux mots de passe ne correspondent pas. Vérifie le champ de confirmation." });
+        document.querySelector<HTMLInputElement>('[data-testid="confirm-password-input"]')?.focus();
         return;
       }
     }
-    setConfirmError(null);
+    setFeedback(null);
     setIsLoading(true);
     try {
       if (isRegister) {
         const { data, error } = await supabase.auth.signUp({
-          email,
+          email: email.trim(),
           password,
-          options: { emailRedirectTo: `${window.location.origin}/` },
+          options: {
+            emailRedirectTo: new URL("/connexion", window.location.origin).toString(),
+            data: { full_name: fullName.trim(), name: fullName.trim() },
+          },
         });
         if (error) throw error;
         if (data.session) {
-          toast.success("Compte créé !");
           window.location.href = "/profil";
+        } else if (data.user?.identities?.length === 0) {
+          setFeedback({
+            kind: "info",
+            message: "Un compte existe peut-être déjà avec cette adresse. Essaie de te connecter ou demande un lien de réinitialisation du mot de passe.",
+          });
+          setIsRegister(false);
         } else {
-          toast.success("Compte créé ! Confirme ton adresse mail pour activer l'accès.");
+          setFeedback({
+            kind: "info",
+            message: "Demande de création reçue. Confirme ton adresse e-mail depuis le message envoyé pour activer ton compte. Si rien n’arrive, vérifie les courriers indésirables ou demande un renvoi.",
+            resend: true,
+          });
           setIsRegister(false);
         }
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
-        toast.success("Bienvenue !");
         window.location.href = "/profil";
       }
-    } catch (error: any) {
-      toast.error(error?.message || "Une erreur s'est produite");
+    } catch (error) {
+      setFeedback({
+        kind: "error",
+        message: error instanceof Error ? error.message : "Une erreur s’est produite. Vérifie les informations saisies puis réessaie.",
+      });
     } finally {
       setIsLoading(false);
     }
@@ -113,31 +183,80 @@ export function LoginForm() {
       <h2 className="text-2xl font-semibold mb-2" style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>{isRegister ? "Créer un compte" : <LogIn className="h-7 w-7" aria-label="Espace membre" />}</h2>
             <div className="mt-6">
               <form onSubmit={handleSubmit} className="space-y-6" data-testid="auth-form">
+                {feedback && (
+                  <div
+                    role={feedback.kind === "error" ? "alert" : "status"}
+                    aria-live={feedback.kind === "error" ? "assertive" : "polite"}
+                    data-testid="auth-form-feedback"
+                    data-kind={feedback.kind}
+                    className={`rounded-xl border px-4 py-3 text-sm shadow-lg backdrop-blur-md ${
+                      feedback.kind === "error"
+                        ? "border-red-300/60 bg-red-950/75 text-red-50"
+                        : feedback.kind === "success"
+                          ? "border-emerald-300/50 bg-emerald-950/70 text-emerald-50"
+                          : "border-sky-300/50 bg-sky-950/70 text-sky-50"
+                    }`}
+                  >
+                    <p>{feedback.message}</p>
+                    {feedback.resend && (
+                      <button
+                        type="button"
+                        onClick={() => void resendSignupEmail()}
+                        disabled={busyAction !== null}
+                        className="mt-2 font-semibold underline underline-offset-2 disabled:opacity-60"
+                        data-testid="resend-confirmation-btn"
+                      >
+                        {busyAction === "resend" ? "Renvoi en cours…" : "Renvoyer l’e-mail de confirmation"}
+                      </button>
+                    )}
+                  </div>
+                )}
                 <div className="space-y-6">
+                  {isRegister && (
+                    <div>
+                      <label htmlFor="auth-full-name" className="text-sm font-medium" style={{ color: "#4ade80", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Nom affiché</label>
+                      <input
+                        id="auth-full-name"
+                        type="text"
+                        required
+                        minLength={2}
+                        autoComplete="name"
+                        value={fullName}
+                        onChange={e => { setFullName(e.target.value); if (feedback?.kind === "error") setFeedback(null); }}
+                        className="mt-2 w-full rounded-lg px-4 py-3 text-foreground glass-input transition-all shop-rgb-search focus:outline-none focus:ring-2 focus:ring-primary"
+                        data-testid="auth-full-name-input"
+                      />
+                    </div>
+                  )}
                   <div>
-                    <label className="text-sm font-medium" style={{ color: "#4ade80", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Email</label>
+                    <label htmlFor="auth-email" className="text-sm font-medium" style={{ color: "#4ade80", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Adresse e-mail</label>
                     <div className="relative mt-2">
                       <input
+                        id="auth-email"
                         type="email"
                         required
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => { setEmail(e.target.value); if (feedback?.kind === "error") setFeedback(null); }}
+                        autoComplete="email"
                         className="w-full glass-input text-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all shop-rgb-search px-4 py-3 pr-11 rounded-lg"
-                        placeholder=""
+                        data-testid="auth-email-input"
                       />
                       <Mail className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 pointer-events-none" aria-hidden="true" />
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm font-medium" style={{ color: "#f87171", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Mot de passe</label>
+                    <label htmlFor="auth-password" className="text-sm font-medium" style={{ color: "#f87171", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Mot de passe {isRegister && <span>(8 caractères minimum)</span>}</label>
                     <div className="relative mt-2">
                       <input
+                        id="auth-password"
                         type="password"
                         required
                         value={password}
-                        onChange={(e) => setPassword(e.target.value)}
+                        onChange={(e) => { setPassword(e.target.value); if (feedback?.kind === "error") setFeedback(null); }}
+                        autoComplete={isRegister ? "new-password" : "current-password"}
+                        minLength={isRegister ? 8 : undefined}
                         className="w-full glass-input text-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all shop-rgb-search px-4 py-3 pr-11 rounded-lg"
-                        placeholder=""
+                        data-testid="auth-password-input"
                       />
                       <Lock className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 pointer-events-none" aria-hidden="true" />
                     </div>
@@ -145,55 +264,44 @@ export function LoginForm() {
 
                   {isRegister && (
                     <div>
-                      <label className="text-sm font-medium" style={{ color: "#fb923c", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Confirmation du mot de passe</label>
+                      <label htmlFor="auth-password-confirm" className="text-sm font-medium" style={{ color: "#fb923c", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>Confirmation du mot de passe</label>
                       <div className="relative mt-2">
                         <input
+                          id="auth-password-confirm"
                           type="password"
                           required
                           value={confirmPassword}
-                          onChange={(e) => {
-                            setConfirmPassword(e.target.value);
-                            if (confirmError) setConfirmError(null);
-                          }}
-                          aria-invalid={Boolean(confirmError)}
+                          onChange={e => { setConfirmPassword(e.target.value); if (feedback?.kind === "error") setFeedback(null); }}
+                          autoComplete="new-password"
+                          minLength={8}
                           data-testid="confirm-password-input"
-                          className={`w-full glass-input text-foreground focus:outline-none focus:ring-2 transition-all shop-rgb-search px-4 py-3 pr-11 rounded-lg ${confirmError ? "ring-2 ring-destructive focus:ring-destructive" : "focus:ring-primary"}`}
-                          placeholder=""
+                          className="w-full rounded-lg px-4 py-3 pr-11 text-foreground glass-input transition-all shop-rgb-search focus:outline-none focus:ring-2 focus:ring-primary"
                         />
                         <ShieldCheck className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 pointer-events-none" aria-hidden="true" />
-                        {confirmError && (
-                          <div
-                            role="alert"
-                            data-testid="confirm-password-error"
-                            className="rgb-color-exclusion absolute left-0 top-full z-20 mt-2 w-full rounded-xl border border-destructive/60 bg-black/80 px-3 py-2 text-xs text-destructive-foreground backdrop-blur-md shadow-lg"
-                          >
-                            <span className="absolute -top-1 left-6 h-2 w-2 rotate-45 border-l border-t border-destructive/60 bg-black/80" />
-                            {confirmError}
-                          </div>
-                        )}
                       </div>
                     </div>
                   )}
 
                   <button
                     type="submit"
-                    disabled={isLoading}
+                    disabled={isLoading || busyAction !== null}
                     className="w-full shop-rgb-button font-medium py-3 rounded-lg transition-all mt-2 disabled:opacity-50"
                     style={{ color: "#22d3ee", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
                     data-testid="submit-auth-btn"
                   >
-                    {isLoading ? "Patientez..." : isRegister ? "S'inscrire" : <LogIn className="h-5 w-5" aria-label="Entrer" />}
+                    {isLoading ? "Patientez..." : isRegister ? "Créer mon compte" : <LogIn className="h-5 w-5" aria-label="Entrer" />}
                   </button>
 
                   {!isRegister && (
                     <button
                       type="button"
                       data-testid="forgot-password-btn"
-                      onClick={handleForgotPassword}
+                      onClick={() => void handleForgotPassword()}
+                      disabled={busyAction !== null}
                       className="w-full text-center text-xs hover:underline"
                       style={{ color: "#a78bfa", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
                     >
-                      Mot de passe oublié ?
+                      {busyAction === "reset" ? "Envoi du lien…" : "Mot de passe oublié ?"}
                     </button>
                   )}
                 </div>
@@ -220,7 +328,10 @@ export function LoginForm() {
                 <span>{isRegister ? "Déjà un compte ?" : "Pas encore de compte ?"}</span>
                 <button
                   type="button"
-                  onClick={() => setIsRegister(!isRegister)}
+                  onClick={() => {
+                    setIsRegister(!isRegister);
+                    setFeedback(null);
+                  }}
                   className="login-auth-switch-action font-medium hover:underline"
                 >
                   {isRegister ? <LogIn className="inline h-4 w-4" aria-label="Entrer" /> : "S'inscrire"}
