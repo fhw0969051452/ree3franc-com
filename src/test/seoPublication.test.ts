@@ -46,6 +46,17 @@ describe("Unified public indexing", () => {
     expect(sitemap).toContain("<loc>https://ree-3.com/connexion</loc>");
     expect(sitemap).toContain("<loc>https://ree-3.com/en/connexion</loc>");
   });
+  it("presents the English account page with a clear title and self-referencing localized metadata", () => {
+    const source = readFileSync("index.html", "utf8");
+    const html = rewriteHead(source, "en", "/connexion", metaFor("en", "/connexion"));
+    expect(metaFor("en", "/connexion").title).toContain("Sign in or create an account");
+    expect(metaFor("en", "/connexion").description).toContain("create a Central20158 account");
+    expect(html).toContain('<link rel="canonical" href="https://ree-3.com/en/connexion" />');
+    expect(html).toContain('hreflang="en" href="https://ree-3.com/en/connexion"');
+    expect(html).toContain('hreflang="x-default" href="https://ree-3.com/connexion"');
+    expect(html.match(/<h1\b/g)).toHaveLength(1);
+    expect(html).not.toContain("Central 20158 : anime, manga, cinéma");
+  });
   it("keeps ree-3.com canonical even on a legacy host", () => {
     expect(getSiteOrigin()).toBe("https://ree-3.com");
     expect(SITE).toBe("https://ree-3.com");
@@ -55,6 +66,26 @@ describe("Unified public indexing", () => {
     expect(KEY_PATHS).toContain("/partenaires");
     expect(KEY_PATHS).toContain("/thematiques");
     expect(KEY_PATHS).toContain("/vi/partenaires");
+  });
+  it("renders localized sitelink navigation for all 18 languages", () => {
+    const source = readFileSync("index.html", "utf8");
+    const navigationRoutes = [
+      "/", "/monde", "/magasin", "/cinema", "/actus", "/podium",
+      "/thematiques", "/partenaires", "/connexion", "/nous-ecrire", "/legals",
+    ];
+    for (const locale of SUPPORTED_LOCALES) {
+      const html = rewriteHead(source, locale, "/connexion", metaFor(locale, "/connexion"));
+      const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]));
+      const navigation = graphs.flatMap((graph) => graph["@graph"] ?? [])
+        .filter((node) => node["@type"] === "SiteNavigationElement");
+      expect(navigation).toHaveLength(11);
+      expect(navigation.map((node) => node.url)).toEqual(navigationRoutes.map((route) => {
+        const localizedRoute = locale === "fr" ? route : route === "/" ? `/${locale}` : `/${locale}${route}`;
+        return `https://ree-3.com${localizedRoute}`;
+      }));
+      expect(navigation.find((node) => node.url.endsWith("/connexion"))?.name).toBe(metaFor(locale, "/connexion").title);
+    }
   });
   it("emits one current social title and self-referencing URL per section", () => {
     const source = readFileSync("index.html", "utf8");
