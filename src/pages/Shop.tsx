@@ -278,18 +278,18 @@ const Shop = () => {
         <script type="application/ld+json">{JSON.stringify(shopStructuredData)}</script>
         <link rel="stylesheet" href="/repertoire-theme.css" />
       </Helmet>
-      <div className="directory-page relative isolate min-h-screen" data-testid="shop-page-bg">
+      <div className="directory-page relative isolate min-h-screen" style={{ backgroundColor: look.bgColor }} data-testid="shop-page-bg">
         {look.bgVideo && <video src={look.bgVideo} autoPlay muted loop playsInline className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover" />}
         {look.bgImage && !look.bgVideo && <img src={look.bgImage} alt="" className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover" />}
         <div className="shop-frame-clear mx-auto w-full overflow-hidden border-x-4 sm:my-4 sm:rounded-2xl sm:border-4" style={{ maxWidth: look.frameWidth, borderColor: look.accent }} data-testid="shop-frame">
       {/* HERO BANNER auto-slide (image + vidéo) */}
-      <ShopHeroBanner
+      {look.showHero && <ShopHeroBanner
         products={heroProducts}
         videoIds={heroVideoIds}
         onOpen={openProduct}
         onOpenCart={() => openCart(true)}
         cartCount={count}
-      />
+      />}
 
       {/* SUB-NAV — site dans le site */}
       <nav className="shop-rgb-zone sticky top-12 z-30 border-y border-border bg-transparent backdrop-blur-xl">
@@ -303,14 +303,14 @@ const Shop = () => {
       </nav>
 
       <PaymentReturnHandler />
-      <ShopBanners />
+      {look.showCampaignBanner && <ShopBanners />}
 
-      <section className="container mx-auto grid grid-cols-2 gap-2 px-3 pt-4 text-xs sm:px-4 md:grid-cols-4 lg:px-8" data-testid="shop-trust">
+      {look.showTrust && <section className="container mx-auto grid grid-cols-2 gap-2 px-3 pt-4 text-xs sm:px-4 md:grid-cols-4 lg:px-8" data-testid="shop-trust">
         {[[TruckIcon, "Achat chez le marchand", "Lien d'affiliation sécurisé"], [ShieldCheck, "Paiement sécurisé", "Sur le site de l'enseigne"], [RotateCcw, "Garanties du marchand", "Retours selon l'enseigne"], [Headphones, "Support client", "Réponse sous 24 h"]].map(([Icon, title, sub]) => {
           const I = Icon as typeof TruckIcon;
           return <div key={title as string} className="flex items-center gap-2 rounded-xl border border-border bg-card/70 p-3"><I className="h-6 w-6 shrink-0 text-primary" /><div><p className="font-bold">{title as string}</p><p className="text-muted-foreground">{sub as string}</p></div></div>;
         })}
-      </section>
+      </section>}
 
       <section className="shop-rgb-zone container mx-auto px-3 pt-4 sm:px-4 lg:px-8">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">

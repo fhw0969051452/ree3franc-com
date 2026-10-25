@@ -13,7 +13,7 @@ import {
 } from "@/lib/shopStore";
 import { remoteDeleteProduct, remoteLoadOrders, remoteSaveProduct, remoteSaveSetting, remoteSetOrderStatus, uploadShopMedia } from "@/lib/shopRemote";
 import { useEffect } from "react";
-import { ImagePlus, Trash2, Plus } from "lucide-react";
+import { ImagePlus, Trash2, Plus, Copy } from "lucide-react";
 
 const dataUrlToBlob = async (url: string) => (await fetch(url)).blob();
 /** Photo réduite, envoyée dans le stockage ; repli en data URL si l'envoi échoue. */
@@ -67,7 +67,7 @@ const parseProductImport = (text: string, fileName: string): ShopProduct[] => {
   });
 };
 
-const parseCsvProducts = (text: string): ShopProduct[] => {
+const parseCsvProducts = (text: string): Record<string, string>[] => {
   const rows: string[][] = [];
   let row: string[] = [];
   let field = "";
@@ -87,7 +87,7 @@ const parseCsvProducts = (text: string): ShopProduct[] => {
   }
   row.push(field.trim());
   if (row.some(Boolean)) rows.push(row);
-  const headers = rows.shift()?.map(header => header.replace(/^﻿/, "").trim().toLowerCase()) ?? [];
+  const headers = rows.shift()?.map(header => header.replace(/^\uFEFF/, "").trim().toLowerCase()) ?? [];
   if (!headers.includes("name") || !headers.includes("price")) {
     throw new Error("Le CSV doit contenir les colonnes name et price.");
   }
@@ -136,6 +136,25 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
     void remoteDeleteProduct(id);
     onProductsChanged();
     setDraft(null);
+  };
+  const duplicateProduct = (product: ShopProduct) => {
+    const id = `man-${crypto.randomUUID()}`;
+    const copy: ShopProduct = {
+      ...product,
+      id,
+      name: `${product.name} (copie)`,
+      slug: product.slug ? `${product.slug}-copie-${id.slice(-6)}` : undefined,
+      images: [...(product.images ?? [])],
+      bullets: [...(product.bullets ?? [])],
+    };
+    const next = [copy, ...loadManualProducts()];
+    saveManualProducts(next);
+    onProductsChanged();
+    void remoteSaveProduct(copy).then(result => {
+      toast(result.error
+        ? { title: "Copie enregistrée sur cet appareil", description: "La synchronisation distante a échoué.", variant: "destructive" }
+        : { title: "Produit dupliqué", description: copy.name });
+    }).catch(() => toast({ title: "Copie enregistrée sur cet appareil", description: "La synchronisation distante a échoué.", variant: "destructive" }));
   };
   const addPhotos = async (files: FileList | null) => {
     if (!files?.length || !draft) return;
@@ -273,6 +292,7 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
                       <span className="min-w-0 flex-1 truncate">{p.name}</span>
                       <span className="text-muted-foreground">{p.price} €</span>
                       <Button size="sm" variant="outline" onClick={() => setDraft({ ...p, images: [...(p.images ?? [])] })}>Modifier</Button>
+                      <Button size="icon" variant="outline" aria-label={`Dupliquer ${p.name}`} title="Dupliquer le produit" onClick={() => duplicateProduct(p)}><Copy className="h-4 w-4" /></Button>
                     </li>
                   ))}
                 </ul>
@@ -330,6 +350,10 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
           </TabsContent>}
 
           <TabsContent value="look" className="space-y-3 text-sm">
+            <div className="grid gap-3 rounded-lg border p-3 sm:grid-cols-2">
+              <label className="grid gap-1">Titre de la boutique<Input value={look.storeTitle} onChange={e => updateLook({ storeTitle: e.target.value })} /></label>
+              <label className="grid gap-1">Sous-titre<Input value={look.storeSubtitle} onChange={e => updateLook({ storeSubtitle: e.target.value })} /></label>
+            </div>
             <label className="flex items-center gap-3">Couleur d'accent <input type="color" value={look.accent} onChange={e => updateLook({ accent: e.target.value })} /></label>
             <label className="flex items-center gap-3">Hauteur des bannières ({look.heroHeight}px) <input type="range" min="140" max="480" value={look.heroHeight} onChange={e => updateLook({ heroHeight: Number(e.target.value) })} /></label>
             <label className="flex items-center gap-3">Arrondi des cartes ({look.cardRadius}px) <input type="range" min="0" max="28" value={look.cardRadius} onChange={e => updateLook({ cardRadius: Number(e.target.value) })} /></label>
@@ -343,6 +367,12 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
               {(look.bgImage || look.bgVideo) && <Button size="sm" variant="outline" onClick={() => updateLook({ bgImage: undefined, bgVideo: undefined })}>Retirer image / vidéo de fond</Button>}
             </div>
             <label className="flex items-center gap-3"><input type="checkbox" checked={look.dense} onChange={e => updateLook({ dense: e.target.checked })} />Grille dense (plus de produits par ligne)</label>
+            <div className="grid gap-2 rounded-lg border p-3">
+              <p className="font-semibold">Sections visibles sur la vitrine</p>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={look.showHero} onChange={e => updateLook({ showHero: e.target.checked })} />Bannière vidéo principale</label>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={look.showCampaignBanner} onChange={e => updateLook({ showCampaignBanner: e.target.checked })} />Bannières de campagne</label>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={look.showTrust} onChange={e => updateLook({ showTrust: e.target.checked })} />Informations de réassurance</label>
+            </div>
           </TabsContent>
 
           <TabsContent value="orders" className="space-y-2">

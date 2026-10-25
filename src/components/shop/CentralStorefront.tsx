@@ -38,8 +38,8 @@ export const CentralStorefront = ({ products, look, isAdmin, onOpen, onAdd, onAd
       <header className="shop-pearl flex flex-wrap items-center gap-3 rounded-xl p-3">
         <span className="grid h-12 w-12 place-items-center rounded-xl text-xl font-black text-white" style={{ background: look.accent }}>C</span>
         <div className="min-w-0 flex-1">
-          <h2 className="shop-pearl-text text-xl sm:text-2xl">Boutique Central 20158</h2>
-          <p className="text-xs text-neutral-700">Notre boutique officielle · paiement sécurisé par carte, PayPal, virement</p>
+          <h2 className="shop-pearl-text text-xl sm:text-2xl">{look.storeTitle}</h2>
+          <p className="text-xs text-neutral-700">{look.storeSubtitle}</p>
         </div>
         {isAdmin && (
           <div className="flex gap-2">
