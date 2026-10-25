@@ -10,7 +10,6 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { writeRubricFeeds, mirrorFeedsPerDomain } from "./rubric-feeds.mjs";
-import { ALL_HOSTS } from "./lib/domains.mjs";
 
 const SITE = "https://ree-3.com";
 const PUBLIC_DIR = resolve(process.cwd(), "public");
@@ -237,11 +236,10 @@ function writeVideoSitemap(catalog, prime) {
       .slice(0, limit)
       .map((x) => ({
         loc: `${SITE}${path}?anime=${x.id}`,
-        thumbnail: `${SITE}/trailer-card-logo.jpg`,
+        thumbnail: x.cover || x.banner,
         title: x.title,
         description: (x.summary || x.title || "").slice(0, 2048) || x.title,
         playerLoc: `https://www.youtube.com/embed/${x.trailerId}`,
-        publicationDate: x.year ? `${x.year}-01-01T00:00:00+00:00` : undefined,
       }));
 
   const entries = [
@@ -249,24 +247,10 @@ function writeVideoSitemap(catalog, prime) {
     ...videoUrl("/cinema", prime, 500),
   ].filter((v) => v.thumbnail && v.title);
 
-  const hostedEntries = ALL_HOSTS.flatMap((host) =>
-    entries.map((entry) => ({
-      ...entry,
-      loc: entry.loc.replace(SITE, `https://${host}`),
-      keywords: [
-        "ree-3",
-        "ree3",
-        "ree3franc",
-        "lovanet",
-        "animeofficiel",
-        "animemomentsofficiel",
-        "bande-annonce",
-        "trailer",
-        "short vidéo",
-        host,
-      ],
-    })),
-  );
+  const hostedEntries = entries.map((entry) => ({
+    ...entry,
+    keywords: ["bande-annonce", "trailer", "anime", "cinéma", "ree-3.com"],
+  }));
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
@@ -278,7 +262,7 @@ ${hostedEntries
       <video:thumbnail_loc>${esc(v.thumbnail)}</video:thumbnail_loc>
       <video:title>${esc(v.title)}</video:title>
       <video:description>${esc(v.description)}</video:description>
-      <video:player_loc allow_embed="yes">${esc(v.playerLoc)}</video:player_loc>${v.publicationDate ? `\n      <video:publication_date>${v.publicationDate}</video:publication_date>` : ""}
+      <video:player_loc allow_embed="yes">${esc(v.playerLoc)}</video:player_loc>
       <video:family_friendly>yes</video:family_friendly>
       ${v.keywords.map((k) => `<video:tag>${esc(k)}</video:tag>`).join("\n      ")}
     </video:video>
@@ -288,7 +272,7 @@ ${hostedEntries
 </urlset>
 `;
   writeFileSync(resolve(PUBLIC_DIR, "sitemap-videos.xml"), xml);
-  console.log(`[feeds] sitemap-videos.xml — ${hostedEntries.length} URLs vidéo (tous domaines)`);
+  console.log(`[feeds] sitemap-videos.xml — ${hostedEntries.length} URLs vidéo canoniques`);
   return hostedEntries;
 }
 

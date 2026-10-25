@@ -42,14 +42,38 @@ query ($page: Int, $perPage: Int) {
 }`;
 
 async function fetchPage(page: number): Promise<AniMedia[]> {
-  const res = await fetch("https://graphql.anilist.co", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ query: QUERY, variables: { page, perPage: PER_PAGE } }),
-  });
-  if (!res.ok) throw new Error(`AniList page ${page}: ${res.status}`);
-  const j = await res.json();
-  return j?.data?.Page?.media ?? [];
+  for (let attempt = 0; attempt < 4; attempt++) {
+    let res: Response;
+    try {
+      res = await fetch("https://graphql.anilist.co", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ query: QUERY, variables: { page, perPage: PER_PAGE } }),
+        signal: AbortSignal.timeout(15000),
+      });
+    } catch (err) {
+      if (attempt === 3) throw err;
+      await new Promise((r) => setTimeout(r, 1500 * 2 ** attempt));
+      continue;
+    }
+    if (res.ok) {
+      const j = await res.json();
+      return j?.data?.Page?.media ?? [];
+    }
+    if (res.status !== 429 && res.status < 500) throw new Error(`AniList page ${page}: ${res.status}`);
+    if (attempt === 3) throw new Error(`AniList page ${page}: ${res.status}`);
+    const retryAfter = res.headers.get("retry-after");
+    const retryAfterDate = retryAfter ? Date.parse(retryAfter) : Number.NaN;
+    const retryAfterMs = retryAfter
+      ? Number.isFinite(Number(retryAfter))
+        ? Number(retryAfter) * 1000
+        : Number.isNaN(retryAfterDate)
+          ? 0
+          : Math.max(0, retryAfterDate - Date.now())
+      : 0;
+    await new Promise((r) => setTimeout(r, Math.max(retryAfterMs, 1500 * 2 ** attempt)));
+  }
+  throw new Error(`AniList page ${page}: retries exhausted`);
 }
 
 function stripHtml(s: string | null): string {
@@ -63,17 +87,23 @@ function xmlEscape(s: string): string {
 async function main() {
   const items: AniMedia[] = [];
   const pages = Math.ceil(TARGET / PER_PAGE);
+  let fetchFailed = false;
   for (let p = 1; p <= pages; p++) {
     try {
       const batch = await fetchPage(p);
       if (!batch.length) break;
       items.push(...batch);
-      // gentle: avoid 429s
-      await new Promise((r) => setTimeout(r, 120));
+      await new Promise((r) => setTimeout(r, 800));
     } catch (err) {
       console.warn(`[catalog-seo] page ${p} failed:`, (err as Error).message);
+      fetchFailed = true;
       break;
     }
+  }
+
+  if (fetchFailed && existsSync(OUT_JSON)) {
+    console.warn("[catalog-seo] incomplete refresh — keeping the last complete catalogue");
+    return;
   }
 
   if (!items.length) {
