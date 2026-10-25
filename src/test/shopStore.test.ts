@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { detectMarketplace } from "@/data/marketplaces";
-import { addOrder, loadOrders, type Order } from "@/lib/shopStore";
+import {
+  addOrder, loadAppearance, loadOrders, saveAppearance, type Order,
+} from "@/lib/shopStore";
 
 describe("shop store", () => {
   it("detects marketplaces from affiliate links", () => {
@@ -17,5 +19,17 @@ describe("shop store", () => {
     addOrder({ ...base, id: "A", createdAt: "x" });
     addOrder({ ...base, id: "B", createdAt: "y" });
     expect(loadOrders().map(o => o.id)).toEqual(["B", "A"]);
+  });
+  it("persists storefront controls with backward-compatible defaults", () => {
+    const appearance = loadAppearance();
+    expect(appearance).toMatchObject({
+      storeTitle: "Boutique Central 20158",
+      showHero: true,
+      showCampaignBanner: true,
+      showTrust: true,
+    });
+    saveAppearance({ ...appearance, storeTitle: "Vitrine de test", showTrust: false });
+    expect(loadAppearance()).toMatchObject({ storeTitle: "Vitrine de test", showTrust: false });
+    saveAppearance({ ...appearance });
   });
 });
