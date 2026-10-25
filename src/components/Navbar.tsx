@@ -15,7 +15,6 @@ import {
   Mail,
   Play,
   ShoppingBag,
-  ShoppingCart,
   Sparkles,
   Trophy,
   Bot,
@@ -687,12 +686,12 @@ export const Navbar = () => {
                   to="/magasin"
                   onClick={() => { if (pathname.replace(/\/$/, "").endsWith("/magasin")) window.scrollTo({ top: 0, behavior: "smooth" }); }}
                   data-testid="menu-cart-link"
-                  className="group relative flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 shadow-inner transition-all hover:bg-white/10 hover:shadow-white/20"
+                  className="group relative flex h-11 w-11 items-center justify-center rounded-full border border-cyan-100/45 bg-gradient-to-br from-white/25 via-white/10 to-slate-950/45 shadow-[inset_0_1px_0_rgba(255,255,255,.55),0_8px_22px_rgba(0,0,0,.32)] backdrop-blur-md transition-all hover:border-cyan-100/80 hover:bg-white/20 hover:shadow-[0_0_20px_rgba(103,232,249,.35),inset_0_1px_0_rgba(255,255,255,.6)]"
                   aria-label={t("cart")}
                 >
-                  <ShoppingCart className="h-5 w-5 text-white transition-transform group-hover:scale-110" />
+                  <ShoppingBag className="h-5 w-5 text-cyan-50 drop-shadow-[0_1px_5px_rgba(103,232,249,.75)] transition-transform group-hover:scale-110" />
                   {count > 0 && (
-                    <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-fuchsia-500 text-[10px] font-bold text-white shadow-lg ring-2 ring-black">
+                    <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full border border-white/80 bg-gradient-to-br from-cyan-300 to-sky-600 text-[10px] font-bold text-slate-950 shadow-[0_2px_9px_rgba(0,0,0,.5)] ring-2 ring-slate-950/80">
                       {count}
                     </span>
                   )}
