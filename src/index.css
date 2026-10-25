@@ -4319,6 +4319,88 @@ body,
   border-color: rgba(255,255,255,0.28) !important;
 }
 
+/* Theme Switcher: a selected palette changes the actual menu chrome and
+   settings surfaces, with an opaque-enough finish to keep labels legible. */
+html:root[data-menu-theme] body :is(
+  .nav-bar-shell,
+  .site-ambience-menu,
+  .glass3d-panel,
+  .theme-panel-surface,
+  .theme-subpanel,
+  .global-language-panel,
+  .site-mode-pearl-panel,
+  .rubrics-dialog,
+  .floating-dock-panel
+) {
+  border-color: color-mix(in srgb, var(--menu-theme-accent) 55%, white 45%) !important;
+  background:
+    linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--menu-theme-background) 92%, white 8%),
+      color-mix(in srgb, var(--menu-theme-background) 94%, var(--menu-theme-accent) 6%)
+    ) !important;
+  color: var(--menu-theme-ink) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 45%, transparent),
+    0 16px 42px color-mix(in srgb, var(--menu-theme-background) 65%, transparent),
+    0 0 22px color-mix(in srgb, var(--menu-theme-accent) 24%, transparent) !important;
+  backdrop-filter: blur(22px) saturate(1.35) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.35) !important;
+}
+
+html:root[data-menu-theme] body :is(
+  .nav-bar-shell,
+  .site-ambience-menu,
+  .glass3d-panel,
+  .theme-panel-surface,
+  .theme-subpanel,
+  .global-language-panel,
+  .site-mode-pearl-panel,
+  .rubrics-dialog,
+  .floating-dock-panel
+) :is(h1, h2, h3, h4, p, label, span, a, button, input, select, textarea) {
+  color: var(--menu-theme-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+html:root[data-menu-theme] body :is(
+  .nav-bar-shell,
+  .site-ambience-menu,
+  .glass3d-panel,
+  .theme-panel-surface,
+  .theme-subpanel,
+  .global-language-panel,
+  .site-mode-pearl-panel,
+  .rubrics-dialog,
+  .floating-dock-panel
+) :is(button, a[role="button"], select, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"])) {
+  border-color: color-mix(in srgb, var(--menu-theme-accent) 55%, white 45%) !important;
+  background: color-mix(in srgb, var(--menu-theme-accent) 14%, var(--menu-theme-background)) !important;
+  color: var(--menu-theme-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 30%, transparent), 0 3px 10px color-mix(in srgb, var(--menu-theme-background) 35%, transparent) !important;
+}
+
+html:root[data-menu-theme] body :is(
+  .nav-bar-shell,
+  .site-ambience-menu,
+  .glass3d-panel,
+  .theme-panel-surface,
+  .theme-subpanel,
+  .global-language-panel,
+  .site-mode-pearl-panel,
+  .rubrics-dialog,
+  .floating-dock-panel
+) :is(button, a[role="button"], select):is(:hover, :focus-visible, [aria-pressed="true"], [aria-current="page"]) {
+  border-color: var(--menu-theme-accent) !important;
+  background: color-mix(in srgb, var(--menu-theme-accent) 24%, var(--menu-theme-background)) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--menu-theme-accent) 40%, transparent) !important;
+}
+
+html:root[data-menu-theme] body .site-ambience-menu [data-testid^="theme-option-"] {
+  min-height: 44px;
+}
+
 [data-testid="home-platforms-pill-row"] a p,
 [data-testid="home-platforms-pill-row"] a span {
   color: #ffffff !important;

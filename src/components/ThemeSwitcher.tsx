@@ -25,6 +25,7 @@ const THEMES: ThemeDef[] = [
 ];
 
 const REAL_THEME_IDS = ["dark", "cyberpunk", "kawaii", "samurai", "aurora", "menthe-vibrant-cypher"];
+const DEFAULT_THEME_ID = "default-blue";
 
 function isDaytime(): boolean {
   const h = new Date().getHours();
@@ -32,7 +33,7 @@ function isDaytime(): boolean {
 }
 
 function resolveEffective(id: string): string {
-  if (id === "auto") return isDaytime() ? "aurora" : "dark";
+  if (id === "auto") return isDaytime() ? "aurora" : DEFAULT_THEME_ID;
   return id;
 }
 
@@ -40,8 +41,16 @@ let currentEffective = "dark";
 
 function applyClasses(effectiveId: string) {
   const root = document.documentElement;
-  REAL_THEME_IDS.forEach((id) => root.classList.remove(`theme-${id}`));
-  if (effectiveId !== "dark") root.classList.add(`theme-${effectiveId}`);
+  [...REAL_THEME_IDS, DEFAULT_THEME_ID].forEach((id) => root.classList.remove(`theme-${id}`));
+  const theme = THEMES.find((item) => item.id === effectiveId) ?? THEMES.find((item) => item.id === DEFAULT_THEME_ID)!;
+  const lightTheme = effectiveId === "kawaii";
+  root.classList.add(`theme-${effectiveId}`);
+  root.dataset.menuTheme = effectiveId;
+  root.style.setProperty("--menu-theme-background", theme.bg);
+  root.style.setProperty("--menu-theme-accent", theme.preview[0]);
+  root.style.setProperty("--menu-theme-accent-2", theme.preview[1]);
+  root.style.setProperty("--menu-theme-accent-3", theme.preview[2]);
+  root.style.setProperty("--menu-theme-ink", lightTheme ? "#382133" : "#f8fafc");
 }
 
 // Douce transition crossfade lors d'un changement de th\u00e8me (ou bascule jour/nuit).
@@ -103,7 +112,8 @@ export function ThemeSwitcher({ className }: { className?: string }) {
 
   useEffect(() => {
     // Défaut Menthe Vibrant Cypher ; respecte la préférence sauvegardée si elle existe.
-    const saved = localStorage.getItem("lovanet.theme") || "menthe-vibrant-cypher";
+    const stored = localStorage.getItem("lovanet.theme");
+    const saved = THEMES.some((theme) => theme.id === stored) ? stored! : "menthe-vibrant-cypher";
     setActiveTheme(saved);
     currentEffective = "__init__"; // force premi\u00e8re application (sans animation)
     setEffective(resolveEffective(saved), false);
@@ -293,11 +303,12 @@ export function ThemeSwitcher({ className }: { className?: string }) {
                   setOpen(false);
                 }}
                 className={cn(
-                  "flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors",
+                  "flex w-full items-center justify-between rounded-lg border px-3 py-2 text-sm transition-colors",
                   active
                     ? "bg-sky-500/20 text-sky-300"
                     : "text-white/70 hover:bg-white/10 hover:text-white"
                 )}
+                aria-pressed={active}
                 data-testid={`theme-option-${t.id}`}
               >
                 <span className="flex items-center gap-2.5">
