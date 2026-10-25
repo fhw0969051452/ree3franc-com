@@ -1,20 +1,38 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { ShopHeroBanner } from "@/components/ShopHeroBanner";
 
-describe("ShopHeroBanner", () => {
-  it("renders existing video banners with accessible navigation and sound controls", () => {
-    render(<ShopHeroBanner products={[]} onOpen={vi.fn()} onOpenCart={vi.fn()} cartCount={0} />);
+describe("bannière multimarket du magasin", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
-    expect(screen.getByTestId("shop-hero-banner")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Moments Anime · Drop TikTok viral" })).toBeInTheDocument();
-    expect(screen.getByLabelText("Activer le son de la vidéo")).toBeInTheDocument();
-    expect(document.querySelector("video")).toHaveAttribute("src", "/banner-seq-2.mp4");
+  it("présente le nouveau visuel vidéo sans ancien texte ni contrôles superposés", () => {
+    render(<ShopHeroBanner />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Bannière suivante" }));
-    expect(screen.getByRole("heading", { name: "Édition YouTube Officielle" })).toBeInTheDocument();
+    const banner = screen.getByRole("img", { name: "Visuel animé original de la marketplace Central 20158" });
+    const video = screen.getByTestId("shop-hero-banner-video") as HTMLVideoElement;
 
-    fireEvent.click(screen.getByLabelText("Activer le son de la vidéo"));
-    expect(screen.getByLabelText("Couper le son de la vidéo")).toBeInTheDocument();
+    expect(banner).toBeInTheDocument();
+    expect(video).toHaveAttribute("src", "/multimarket-banner-motion.mp4");
+    expect(video).toHaveAttribute("poster", "/multimarket-banner-image-01.svg");
+    expect(video).toHaveAttribute("autoplay");
+    expect(video.muted).toBe(true);
+    expect(video).toHaveAttribute("loop");
+    expect(video).toHaveAttribute("playsinline");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.queryByText(/soldes|livraison|anime|central market/i)).not.toBeInTheDocument();
+  });
+
+  it("alterne les créations image et vidéo sans contrôles de navigation", () => {
+    vi.useFakeTimers();
+    render(<ShopHeroBanner />);
+
+    act(() => vi.advanceTimersByTime(7200));
+    expect(screen.getByTestId("shop-hero-banner-image")).toHaveAttribute("src", "/multimarket-banner-image-02.svg");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+
+    act(() => vi.advanceTimersByTime(7200));
+    expect(screen.getByTestId("shop-hero-banner-image")).toHaveAttribute("src", "/multimarket-banner-image-03.svg");
   });
 });
