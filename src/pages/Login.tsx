@@ -30,6 +30,7 @@ function GoogleLogo({ className = "h-5 w-5" }: { className?: string }) {
 
 export function LoginForm() {
   const [isRegister, setIsRegister] = useState(false);
+  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -75,7 +76,7 @@ export function LoginForm() {
     setNotice(null);
     try {
       const { error } = confirmation
-        ? await supabase.auth.resend({ type: "signup", email: parsed.data, options: { emailRedirectTo: window.location.origin } })
+        ? await supabase.auth.resend({ type: "signup", email: parsed.data, options: { emailRedirectTo: new URL("/connexion", window.location.origin).toString() } })
         : await supabase.auth.resetPasswordForEmail(parsed.data, { redirectTo: `${window.location.origin}/reset-password` });
       if (error) {
         if (error.status === 429) setCooldown(60);
@@ -95,6 +96,10 @@ export function LoginForm() {
     const parsedEmail = emailSchema.safeParse(email);
     if (!parsedEmail.success) { feedback("email", parsedEmail.error.issues[0].message, true); return; }
     if (isRegister) {
+      if (fullName.trim().length < 2) {
+        feedback("name", "Indique ton nom ou le nom à afficher sur ton profil.", true);
+        return;
+      }
       const parsedPassword = passwordSchema.safeParse(password);
       if (!parsedPassword.success) {
         feedback("password", parsedPassword.error.issues[0].message, true);
@@ -113,7 +118,10 @@ export function LoginForm() {
         const { data, error } = await supabase.auth.signUp({
           email: parsedEmail.data,
           password,
-          options: { emailRedirectTo: `${window.location.origin}/` },
+          options: {
+            emailRedirectTo: new URL("/connexion", window.location.origin).toString(),
+            data: { full_name: fullName.trim(), name: fullName.trim() },
+          },
         });
         if (error) throw error;
         if (data.session) {
@@ -123,7 +131,7 @@ export function LoginForm() {
           setCooldown(60);
           setPassword("");
           setConfirmPassword("");
-          feedback("email", "Demande d’inscription reçue. Consulte tes mails et les indésirables pour confirmer ton adresse. Si tu avais déjà un compte, connecte-toi ou réinitialise ton mot de passe.");
+          feedback("email", "Demande d’inscription reçue. Un e-mail de confirmation est nécessaire pour activer le compte. Vérifie ta boîte et les indésirables ; si rien n’arrive, utilise le renvoi ou vérifie les réglages d’envoi des e-mails.");
         }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: parsedEmail.data, password });
@@ -146,6 +154,26 @@ export function LoginForm() {
             <div className="mt-6">
               <form onSubmit={handleSubmit} noValidate className="space-y-6" data-testid="auth-form">
                 <div className="space-y-6">
+                  {isRegister && !pendingConfirmation && (
+                    <div>
+                      <label htmlFor={`${id}-name`} className="text-sm font-medium text-foreground">Nom affiché</label>
+                      <AuthFieldNotice notice={notice} field="name" id={`${id}-name-notice`} />
+                      <input
+                        id={`${id}-name`}
+                        autoComplete="name"
+                        maxLength={100}
+                        aria-describedby={notice?.field === "name" ? `${id}-name-notice` : undefined}
+                        aria-invalid={notice?.field === "name" && notice.error}
+                        type="text"
+                        required
+                        minLength={2}
+                        value={fullName}
+                        onChange={(e) => { setFullName(e.target.value); setNotice(null); }}
+                        className="mt-2 w-full glass-input text-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all shop-rgb-search px-4 py-3 rounded-lg"
+                        data-testid="auth-full-name-input"
+                      />
+                    </div>
+                  )}
                   <div>
                     <label htmlFor={`${id}-email`} className="text-sm font-medium text-foreground">Email</label>
                     <div className="relative mt-2">
