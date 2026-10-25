@@ -13,7 +13,11 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { User, LogOut, Mail, Trash2, KeyRound, Gift, Coins, Heart, Clock3, Package, Ticket, MapPin } from "lucide-react";
+import {
+  AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter,
+  AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { User, LogOut, Mail, Trash2, KeyRound, Gift, Coins, Heart, Clock3, Package, Ticket, MapPin, Pause, UserX } from "lucide-react";
 import { toast } from "sonner";
 import { useLocale } from "@/contexts/LocaleContext";
 
@@ -74,6 +78,10 @@ export default function Profile() {
   const [claimingCard, setClaimingCard] = useState(false);
   const [giftCardCode, setGiftCardCode] = useState("");
   const [giftCards, setGiftCards] = useState<{ id: string; balance_cents: number; expires_at: string | null; created_at: string }[]>([]);
+  const [pauseDialogOpen, setPauseDialogOpen] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [deleteConfirmation, setDeleteConfirmation] = useState("");
+  const [accountActionBusy, setAccountActionBusy] = useState(false);
   const [wishlist, setWishlist] = useState<string[]>(() => wishlistApi.get());
   const [recent, setRecent] = useState<string[]>(() => recentApi.get());
   const localProducts = useMemo(() => allProducts(), []);
@@ -225,6 +233,45 @@ export default function Profile() {
   const continueCheckout = () => {
     navigate("/magasin");
     cart.setOpen(true);
+  };
+
+  const pauseAccount = async () => {
+    if (!user) return;
+    setAccountActionBusy(true);
+    const { error } = await supabase.from("profiles")
+      .update({ account_paused: true, updated_at: new Date().toISOString() })
+      .eq("id", user.user_id);
+    setAccountActionBusy(false);
+    if (error) {
+      toast.error(`Mise en pause impossible : ${error.message}`);
+      return;
+    }
+    setPauseDialogOpen(false);
+    await refreshProfile();
+    toast.success("Votre espace est en pause. Vous pourrez le réactiver après vous être reconnecté.");
+  };
+
+  const deleteAccount = async () => {
+    if (!user || deleteConfirmation.trim().toLowerCase() !== user.email.trim().toLowerCase()) return;
+    setAccountActionBusy(true);
+    const { data, error } = await supabase.functions.invoke("delete-account", {
+      body: { confirmationEmail: deleteConfirmation.trim() },
+    });
+    setAccountActionBusy(false);
+    if (error || data?.error) {
+      const reason = data?.error ?? error?.message;
+      const message = reason === "confirmation_mismatch"
+        ? "L’adresse saisie ne correspond pas à celle du compte."
+        : reason === "invalid_session"
+          ? "Votre session a expiré. Reconnectez-vous puis recommencez."
+          : "La suppression n’a pas abouti. Réessayez plus tard ou contactez l’assistance.";
+      toast.error(message);
+      return;
+    }
+    setDeleteDialogOpen(false);
+    await logout();
+    navigate("/", { replace: true });
+    toast.success("Votre compte a été supprimé.");
   };
 
   if (loading || !user) {
@@ -509,11 +556,68 @@ export default function Profile() {
                 <Button variant="outline" className="w-full" onClick={handlePasswordEmail}>
                   <KeyRound className="mr-2 h-4 w-4" /> Changer mon mot de passe par mail
                 </Button>
+                <section className="space-y-3 rounded-xl border border-white/15 bg-white/5 p-4" aria-labelledby="account-controls-heading">
+                  <div>
+                    <h2 id="account-controls-heading" className="font-semibold">Gestion du compte</h2>
+                    <p className="mt-1 text-sm text-muted-foreground">Mettez temporairement votre espace en pause ou supprimez définitivement votre compte.</p>
+                  </div>
+                  <Button type="button" variant="outline" className="w-full" onClick={() => setPauseDialogOpen(true)}>
+                    <Pause className="mr-2 h-4 w-4" /> Mettre mon compte en pause
+                  </Button>
+                  <Button type="button" variant="destructive" className="w-full" onClick={() => setDeleteDialogOpen(true)}>
+                    <UserX className="mr-2 h-4 w-4" /> Supprimer définitivement mon compte
+                  </Button>
+                </section>
               </CardContent>
             </Card>
           </TabsContent>
         </Tabs>
       </div>
+      <AlertDialog open={pauseDialogOpen} onOpenChange={open => { if (!accountActionBusy) setPauseDialogOpen(open); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Mettre votre espace en pause ?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Votre espace sera masqué sur le site jusqu’à sa réactivation. Vous pourrez le reprendre en vous reconnectant avec ce compte. Vos données ne seront pas supprimées.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={accountActionBusy}>Garder mon compte actif</AlertDialogCancel>
+            <Button type="button" variant="outline" disabled={accountActionBusy} onClick={() => void pauseAccount()}>
+              {accountActionBusy ? "Mise en pause…" : "Confirmer la pause"}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <AlertDialog open={deleteDialogOpen} onOpenChange={open => { if (!accountActionBusy) setDeleteDialogOpen(open); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Supprimer définitivement votre compte ?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Cette action est irréversible : votre compte d’authentification et votre profil seront supprimés. Certaines données de commande peuvent être conservées lorsque la loi l’exige. Pour confirmer, saisissez l’adresse {user.email}.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <Input
+            type="email"
+            autoComplete="off"
+            aria-label="Adresse e-mail de confirmation"
+            placeholder={user.email}
+            value={deleteConfirmation}
+            onChange={event => setDeleteConfirmation(event.target.value)}
+          />
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={accountActionBusy}>Annuler</AlertDialogCancel>
+            <Button
+              type="button"
+              variant="destructive"
+              disabled={accountActionBusy || deleteConfirmation.trim().toLowerCase() !== user.email.trim().toLowerCase()}
+              onClick={() => void deleteAccount()}
+            >
+              <UserX className="mr-2 h-4 w-4" /> {accountActionBusy ? "Suppression…" : "Supprimer le compte"}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </PageShell>
   );
 }

@@ -54,10 +54,12 @@ import { Footer } from "./components/Footer";
 import IndustryTopics from "./pages/IndustryTopics";
 import Partners from "./pages/Partners";
 import ConnectionPage from "./pages/ConnectionPage";
+import AccountPaused from "./pages/AccountPaused";
 import { AutoTranslateScope } from "@/components/AutoTranslateScope";
 import { normalizeRoute } from "@/lib/seoI18n";
 import { isRecoveryHash, RECOVERY_KEY } from "@/lib/authForms";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
 
 
 const queryClient = new QueryClient();
@@ -125,6 +127,7 @@ const AppShell = () => {
   usePushNotifications();
   const location = useLocation();
   const navigate = useNavigate();
+  const { user, loading } = useAuth();
   const launchFormat = getLaunchFormat();
 
   useEffect(() => {
@@ -183,6 +186,9 @@ const AppShell = () => {
   if (location.hash?.includes('session_id=')) { return <AuthCallback />; }
   if (normalizeRoute(location.pathname) === "/reset-password") {
     return <><LocalizedHead /><ResetPassword /></>;
+  }
+  if (!loading && user?.accountPaused) {
+    return <><LocalizedHead /><Toaster /><Sonner /><AccountPaused /></>;
   }
   if (normalizeRoute(location.pathname) === "/connexion") {
     return <><LocalizedHead /><AutoTranslateScope /><Toaster /><Sonner /><ConnectionPage /></>;

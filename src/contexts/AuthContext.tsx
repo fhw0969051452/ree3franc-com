@@ -8,6 +8,7 @@ type User = {
   name: string;
   role?: string;
   picture?: string;
+  accountPaused?: boolean;
 };
 
 type AuthContextType = {
@@ -82,7 +83,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
 
     const [{ data: profile }, { data: roles }] = await Promise.all([
-      supabase.from("profiles").select("display_name, avatar_url, bio").eq("id", authUser.id).maybeSingle(),
+      supabase.from("profiles").select("display_name, avatar_url, bio, account_paused").eq("id", authUser.id).maybeSingle(),
       supabase.from("user_roles").select("role").eq("user_id", authUser.id),
     ]);
 
@@ -91,6 +92,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       email: authUser.email ?? "",
       name: profile?.display_name || fallbackName,
       picture: profile?.avatar_url ?? undefined,
+      accountPaused: profile?.account_paused === true,
       role: roles?.some((r) => r.role === "admin") ? "admin" : roles?.[0]?.role ?? "user",
     });
   }, []);

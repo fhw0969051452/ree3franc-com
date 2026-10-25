@@ -537,48 +537,51 @@ export type Database = {
       }
       profiles: {
         Row: {
+          account_paused: boolean
           avatar_url: string | null
           bio: string | null
           created_at: string
           display_name: string | null
           favorite_genre: string | null
           id: string
-            phone: string | null
-            shipping_address: string | null
-            shipping_city: string | null
-            shipping_country: string | null
-            shipping_postal_code: string | null
-            updated_at: string
-          }
-          Insert: {
-            avatar_url?: string | null
-            bio?: string | null
-            created_at?: string
-            display_name?: string | null
-            favorite_genre?: string | null
-            id: string
-            phone?: string | null
-            shipping_address?: string | null
-            shipping_city?: string | null
-            shipping_country?: string | null
-            shipping_postal_code?: string | null
-            updated_at?: string
-          }
-          Update: {
-            avatar_url?: string | null
-            bio?: string | null
-            created_at?: string
-            display_name?: string | null
-            favorite_genre?: string | null
-            id?: string
-            phone?: string | null
-            shipping_address?: string | null
-            shipping_city?: string | null
-            shipping_country?: string | null
-            shipping_postal_code?: string | null
-            updated_at?: string
-          }
-          Relationships: []
+          phone: string | null
+          shipping_address: string | null
+          shipping_city: string | null
+          shipping_country: string | null
+          shipping_postal_code: string | null
+          updated_at: string
+        }
+        Insert: {
+          account_paused?: boolean
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          display_name?: string | null
+          favorite_genre?: string | null
+          id: string
+          phone?: string | null
+          shipping_address?: string | null
+          shipping_city?: string | null
+          shipping_country?: string | null
+          shipping_postal_code?: string | null
+          updated_at?: string
+        }
+        Update: {
+          account_paused?: boolean
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          display_name?: string | null
+          favorite_genre?: string | null
+          id?: string
+          phone?: string | null
+          shipping_address?: string | null
+          shipping_city?: string | null
+          shipping_country?: string | null
+          shipping_postal_code?: string | null
+          updated_at?: string
+        }
+        Relationships: []
       }
       shop_benefit_codes: {
           Row: {
