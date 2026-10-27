@@ -389,7 +389,7 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
   // clic simple pour le ranger dans la page.
   const [floating, setFloating] = useState(false);
   const [pos, setPos] = useState({ x: 0, y: 0 });
-  const [floatingSize, setFloatingSize] = useState(DEFAULT_FLOATING_PLAYER_SIZE);
+  const [floatingSize, setFloatingSize] = useState<{ width: number; height: number }>(DEFAULT_FLOATING_PLAYER_SIZE);
   const dragRef = useRef<{ startX: number; startY: number; origX: number; origY: number; moved: boolean } | null>(null);
   const resizeRef = useRef<{ startX: number; startY: number; width: number; height: number } | null>(null);
 

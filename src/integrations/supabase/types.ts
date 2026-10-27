@@ -584,106 +584,193 @@ export type Database = {
         Relationships: []
       }
       shop_benefit_codes: {
-          Row: {
-            active: boolean
-            balance_cents: number
-            code_hash: string
-            created_at: string
-            discount_type: string | null
-            discount_value: number | null
-            expires_at: string | null
-            id: string
-            kind: string
-            max_redemptions: number | null
-            minimum_order_cents: number
-            owner_user_id: string | null
-            redemption_count: number
-          }
-          Insert: {
-            active?: boolean
-            balance_cents?: number
-            code_hash: string
-            created_at?: string
-            discount_type?: string | null
-            discount_value?: number | null
-            expires_at?: string | null
-            id?: string
-            kind: string
-            max_redemptions?: number | null
-            minimum_order_cents?: number
-            owner_user_id?: string | null
-            redemption_count?: number
-          }
-          Update: {
-            active?: boolean
-            balance_cents?: number
-            code_hash?: string
-            created_at?: string
-            discount_type?: string | null
-            discount_value?: number | null
-            expires_at?: string | null
-            id?: string
-            kind?: string
-            max_redemptions?: number | null
-            minimum_order_cents?: number
-            owner_user_id?: string | null
-            redemption_count?: number
-          }
-          Relationships: []
+        Row: {
+          active: boolean
+          balance_cents: number
+          code_hash: string
+          created_at: string
+          discount_type: string | null
+          discount_value: number | null
+          expires_at: string | null
+          id: string
+          kind: string
+          max_redemptions: number | null
+          minimum_order_cents: number
+          owner_user_id: string | null
+          redemption_count: number
+        }
+        Insert: {
+          active?: boolean
+          balance_cents?: number
+          code_hash: string
+          created_at?: string
+          discount_type?: string | null
+          discount_value?: number | null
+          expires_at?: string | null
+          id?: string
+          kind: string
+          max_redemptions?: number | null
+          minimum_order_cents?: number
+          owner_user_id?: string | null
+          redemption_count?: number
+        }
+        Update: {
+          active?: boolean
+          balance_cents?: number
+          code_hash?: string
+          created_at?: string
+          discount_type?: string | null
+          discount_value?: number | null
+          expires_at?: string | null
+          id?: string
+          kind?: string
+          max_redemptions?: number | null
+          minimum_order_cents?: number
+          owner_user_id?: string | null
+          redemption_count?: number
+        }
+        Relationships: []
+      }
+      shop_benefit_redemptions: {
+        Row: {
+          amount_cents: number
+          benefit_id: string
+          created_at: string
+          id: string
+          kind: string
+          order_id: string
+          status: string
+        }
+        Insert: {
+          amount_cents: number
+          benefit_id: string
+          created_at?: string
+          id?: string
+          kind: string
+          order_id: string
+          status: string
+        }
+        Update: {
+          amount_cents?: number
+          benefit_id?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          order_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shop_benefit_redemptions_benefit_id_fkey"
+            columns: ["benefit_id"]
+            isOneToOne: false
+            referencedRelation: "shop_benefit_codes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shop_benefit_redemptions_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "shop_orders"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       shop_orders: {
-          Row: {
-            coupon_discount_cents: number
-            created_at: string
-            currency: string
-            customer: Json
-            gift_card_discount_cents: number
-            id: string
-            lines: Json
-            note: string | null
-            payment: string
-            provider_ref: string | null
-            status: string
-            subtotal: number
-            total: number
-            updated_at: string
-            user_id: string | null
-          }
-          Insert: {
-            coupon_discount_cents?: number
-            created_at?: string
-            currency?: string
-            customer: Json
-            gift_card_discount_cents?: number
-            id: string
-            lines: Json
-            note?: string | null
-            payment: string
-            provider_ref?: string | null
-            status?: string
-            subtotal?: number
-            total: number
-            updated_at?: string
-            user_id?: string | null
-          }
-          Update: {
-            coupon_discount_cents?: number
-            created_at?: string
-            currency?: string
-            customer?: Json
-            gift_card_discount_cents?: number
-            id?: string
-            lines?: Json
-            note?: string | null
-            payment?: string
-            provider_ref?: string | null
-            status?: string
-            subtotal?: number
-            total?: number
-            updated_at?: string
-            user_id?: string | null
-          }
-          Relationships: []
+        Row: {
+          cancel_token_hash: string | null
+          coupon_discount_cents: number
+          created_at: string
+          currency: string
+          customer: Json
+          gift_card_discount_cents: number
+          id: string
+          lines: Json
+          note: string | null
+          payment: string
+          provider_ref: string | null
+          status: string
+          subtotal: number
+          total: number
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          cancel_token_hash?: string | null
+          coupon_discount_cents?: number
+          created_at?: string
+          currency?: string
+          customer: Json
+          gift_card_discount_cents?: number
+          id: string
+          lines: Json
+          note?: string | null
+          payment: string
+          provider_ref?: string | null
+          status?: string
+          subtotal?: number
+          total: number
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          cancel_token_hash?: string | null
+          coupon_discount_cents?: number
+          created_at?: string
+          currency?: string
+          customer?: Json
+          gift_card_discount_cents?: number
+          id?: string
+          lines?: Json
+          note?: string | null
+          payment?: string
+          provider_ref?: string | null
+          status?: string
+          subtotal?: number
+          total?: number
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      shop_products: {
+        Row: {
+          created_at: string
+          data: Json
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          data: Json
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      shop_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          value: Json
+        }
+        Insert: {
+          key: string
+          updated_at?: string
+          value: Json
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: Json
+        }
+        Relationships: []
       }
       site_appearance: {
         Row: {
@@ -897,6 +984,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_shop_gift_card: { Args: { p_code_hash: string }; Returns: Json }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
@@ -913,20 +1001,6 @@ export type Database = {
         }
         Returns: boolean
       }
-      claim_shop_gift_card: {
-        Args: { p_code_hash: string }
-        Returns: Json
-      }
-      prepare_shop_checkout: {
-        Args: {
-          p_coupon_hash?: string | null
-          p_gift_card_hash?: string | null
-          p_gift_card_id?: string | null
-          p_order: Json
-          p_user_id: string | null
-        }
-        Returns: Json
-      }
       move_to_dlq: {
         Args: {
           dlq_name: string
@@ -935,6 +1009,16 @@ export type Database = {
           source_queue: string
         }
         Returns: number
+      }
+      prepare_shop_checkout: {
+        Args: {
+          p_coupon_hash?: string
+          p_gift_card_hash?: string
+          p_gift_card_id?: string
+          p_order: Json
+          p_user_id: string
+        }
+        Returns: Json
       }
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number }

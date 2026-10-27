@@ -69,11 +69,11 @@ export default function TrailerPlay() {
         <meta name="description" content={`${entry?.d?.slice(0, 140) || `Bande-annonce ${entry?.t ?? ""}`} — Central20158, ree-3.com.`} />
         <meta property="og:title" content={`Bande-annonce ${entry?.t ?? ""} | Central20158 — ree-3`} />
         <meta property="og:description" content={`${entry?.d?.slice(0, 140) || `Bande-annonce ${entry?.t ?? ""}`} — Central20158, ree-3.com.`} />
-        <meta property="og:url" content={`https://ree-3.com/lecture/${rubricSlug}/${itemSlug}`} />
+        <meta property="og:url" content={`https://animeofficiel.com/lecture/${rubricSlug}/${itemSlug}`} />
         <meta property="og:image" content={trailerSearchImage(entry?.i)} />
         <meta name="twitter:image" content={trailerSearchImage(entry?.i)} />
         <link rel="stylesheet" href="/repertoire-theme.css" />
-        <link rel="canonical" href={`https://ree-3.com/lecture/${rubricSlug}/${itemSlug}`} />
+        <link rel="canonical" href={`https://animeofficiel.com/lecture/${rubricSlug}/${itemSlug}`} />
       </Helmet>
       {entry === undefined && <p className="text-sm opacity-70">Chargement de la bande-annonce…</p>}
       {entry === null && (

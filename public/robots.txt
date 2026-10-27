@@ -46,14 +46,14 @@ Allow: /
 
 
 # XML sitemaps
-Sitemap: https://ree-3.com/sitemap.xml
-Sitemap: https://ree-3.com/sitemap-repertoire.xml
-Sitemap: https://ree-3.com/sitemap-pages.xml
-Sitemap: https://ree-3.com/sitemap-locales.xml
-Sitemap: https://ree-3.com/sitemap-index.xml
-Sitemap: https://ree-3.com/sitemap-i18n.xml
-Sitemap: https://ree-3.com/sitemap-actualites.xml
-Sitemap: https://ree-3.com/sitemap-images.xml
-Sitemap: https://ree-3.com/sitemap-videos.xml
-Sitemap: https://ree-3.com/news-sitemap.xml
-Sitemap: https://ree-3.com/sitemap-repertoire-index.xml
+Sitemap: https://animeofficiel.com/sitemap.xml
+Sitemap: https://animeofficiel.com/sitemap-repertoire.xml
+Sitemap: https://animeofficiel.com/sitemap-pages.xml
+Sitemap: https://animeofficiel.com/sitemap-locales.xml
+Sitemap: https://animeofficiel.com/sitemap-index.xml
+Sitemap: https://animeofficiel.com/sitemap-i18n.xml
+Sitemap: https://animeofficiel.com/sitemap-actualites.xml
+Sitemap: https://animeofficiel.com/sitemap-images.xml
+Sitemap: https://animeofficiel.com/sitemap-videos.xml
+Sitemap: https://animeofficiel.com/news-sitemap.xml
+Sitemap: https://animeofficiel.com/sitemap-repertoire-index.xml

@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { writeRubricFeeds, mirrorFeedsPerDomain } from "./rubric-feeds.mjs";
 
-const SITE = "https://ree-3.com";
+const SITE = "https://animeofficiel.com";
 const PUBLIC_DIR = resolve(process.cwd(), "public");
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;

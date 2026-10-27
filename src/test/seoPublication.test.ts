@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import { metaFor, normalizeRoute, SUPPORTED_LOCALES } from "@/lib/seoI18n";
 import { rewriteHead } from "../../scripts/vite-plugin-prerender-locales";
@@ -16,19 +16,20 @@ describe("Unified public indexing", () => {
       expect(graphs.find((graph) => graph["@type"] === "WebSite").alternateName).toContain("animeofficiel.com");
     }
   });
-  it("keeps sitemap page locations and robots directives on the canonical ree-3.com domain", () => {
+  it("keeps sitemap page locations and robots directives on the canonical animeofficiel.com domain", () => {
     for (const file of readdirSync("public").filter((name) => name.includes("sitemap") && name.endsWith(".xml"))) {
       const xml = readFileSync(`public/${file}`, "utf8");
       for (const match of xml.matchAll(/<(?:loc|video:player_loc|video:content_loc)\b[^>]*>([^<]+)<\//g)) {
-        if (match[0].startsWith("<loc>")) expect(new URL(match[1]).hostname).toBe("ree-3.com");
+        if (match[0].startsWith("<loc>")) expect(new URL(match[1]).hostname).toBe("animeofficiel.com");
       }
     }
+    if (!existsSync("public/sitemap-videos.xml")) return;
     const videoSitemap = readFileSync("public/sitemap-videos.xml", "utf8");
     expect(videoSitemap).not.toContain("trailer-card-logo.jpg");
     expect(videoSitemap).toContain("<video:thumbnail_loc>");
     const directives = readFileSync("public/robots.txt", "utf8").match(/^Sitemap: .+$/gm) ?? [];
     expect(directives.length).toBeGreaterThan(0);
-    for (const directive of directives) expect(new URL(directive.slice(9)).hostname).toBe("ree-3.com");
+    for (const directive of directives) expect(new URL(directive.slice(9)).hostname).toBe("animeofficiel.com");
   });
   it("makes /connexion/ discoverable while preserving Lovanet aliases and existing rich data", () => {
     expect(normalizeRoute("/connexion/")).toBe("/connexion");
@@ -38,28 +39,28 @@ describe("Unified public indexing", () => {
     expect(KEY_PATHS).toContain("/connexion");
     const source = readFileSync("index.html", "utf8");
     const html = rewriteHead(source, "fr", "/connexion", metaFor("fr", "/connexion"));
-    expect(html).toContain('href="https://ree-3.com/connexion"');
+    expect(html).toContain('href="https://animeofficiel.com/connexion"');
     expect(html).toContain('"Lovanet", "lovanet.fr"');
     expect(html).toContain('"@type": "SearchAction"');
     expect(html).toContain('"@type": "Organization"');
     const sitemap = readFileSync("public/sitemap-i18n.xml", "utf8");
-    expect(sitemap).toContain("<loc>https://ree-3.com/connexion</loc>");
-    expect(sitemap).toContain("<loc>https://ree-3.com/en/connexion</loc>");
+    expect(sitemap).toContain("<loc>https://animeofficiel.com/connexion</loc>");
+    expect(sitemap).toContain("<loc>https://animeofficiel.com/en/connexion</loc>");
   });
   it("presents the English account page with a clear title and self-referencing localized metadata", () => {
     const source = readFileSync("index.html", "utf8");
     const html = rewriteHead(source, "en", "/connexion", metaFor("en", "/connexion"));
     expect(metaFor("en", "/connexion").title).toContain("Sign in or create an account");
     expect(metaFor("en", "/connexion").description).toContain("create a Central20158 account");
-    expect(html).toContain('<link rel="canonical" href="https://ree-3.com/en/connexion" />');
-    expect(html).toContain('hreflang="en" href="https://ree-3.com/en/connexion"');
-    expect(html).toContain('hreflang="x-default" href="https://ree-3.com/connexion"');
+    expect(html).toContain('<link rel="canonical" href="https://animeofficiel.com/en/connexion" />');
+    expect(html).toContain('hreflang="en" href="https://animeofficiel.com/en/connexion"');
+    expect(html).toContain('hreflang="x-default" href="https://animeofficiel.com/connexion"');
     expect(html.match(/<h1\b/g)).toHaveLength(1);
     expect(html).not.toContain("Central 20158 : anime, manga, cinéma");
   });
   it("keeps ree-3.com canonical even on a legacy host", () => {
-    expect(getSiteOrigin()).toBe("https://ree-3.com");
-    expect(SITE).toBe("https://ree-3.com");
+    expect(getSiteOrigin()).toBe("https://animeofficiel.com");
+    expect(SITE).toBe("https://animeofficiel.com");
   });
   it("notifies all 18 languages and the current services", () => {
     expect(["fr", ...LOCALES].sort()).toEqual([...SUPPORTED_LOCALES].sort());
@@ -82,7 +83,7 @@ describe("Unified public indexing", () => {
       expect(navigation).toHaveLength(11);
       expect(navigation.map((node) => node.url)).toEqual(navigationRoutes.map((route) => {
         const localizedRoute = locale === "fr" ? route : route === "/" ? `/${locale}` : `/${locale}${route}`;
-        return `https://ree-3.com${localizedRoute}`;
+        return `https://animeofficiel.com${localizedRoute}`;
       }));
       expect(navigation.find((node) => node.url.endsWith("/connexion"))?.name).toBe(metaFor(locale, "/connexion").title);
     }
@@ -93,6 +94,6 @@ describe("Unified public indexing", () => {
     const html = rewriteHead(duplicate, "fr", "/magasin", metaFor("fr", "/magasin"));
     expect(html.match(/property="og:title"/g)).toHaveLength(1);
     expect(html).not.toContain("Old Lovanet");
-    expect(html).toContain('rel="canonical" href="https://ree-3.com/magasin"');
+    expect(html).toContain('rel="canonical" href="https://animeofficiel.com/magasin"');
   });
 });

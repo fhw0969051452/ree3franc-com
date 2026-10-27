@@ -356,11 +356,15 @@ function buildLocale(locale: Locale): Record<RouteKey, Meta> {
       out[r] = { title: `${copy.industryTitle} | Central 20158`, description: copy.industryIntro };
       continue;
     }
+    if (r === "/reset-password") {
+      out[r] = { title: "Nouveau mot de passe | Central 20158", description: "Choisissez un nouveau mot de passe pour votre compte Central 20158." };
+      continue;
+    }
     if ((BASE_LOCALES as readonly string[]).includes(locale)) {
-      const baseRoute = r as Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare">;
+      const baseRoute = r as Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare" | "/reset-password">;
       out[r] = { title: TITLES[locale as BaseLocale][baseRoute], description: ROUTE_DESCRIPTIONS[locale as BaseLocale][baseRoute] };
     } else {
-      const [title, description] = EXTRA_SEO[locale as ExtraLocale][r as Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare">];
+      const [title, description] = EXTRA_SEO[locale as ExtraLocale][r as Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare" | "/reset-password">];
       out[r] = { title, description };
     }
   }

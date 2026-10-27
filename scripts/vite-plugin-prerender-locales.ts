@@ -26,7 +26,7 @@ const OG_LOCALE: Record<Locale, string> = {
 
 type Meta = { title: string; description: string };
 
-const SITE = "https://ree-3.com";
+const SITE = "https://animeofficiel.com";
 const NAVIGATION_ROUTES: RouteKey[] = [
   "/", "/monde", "/magasin", "/cinema", "/actus", "/podium",
   "/thematiques", "/partenaires", "/connexion", "/nous-ecrire", "/legals",
@@ -85,7 +85,7 @@ function renderHead(locale: Locale, route: string, meta: Meta): string {
       description: meta.description,
       url: canonical,
       inLanguage: locale,
-      isPartOf: { "@type": "WebSite", "@id": "https://ree-3.com/#website" },
+      isPartOf: { "@type": "WebSite", "@id": "https://animeofficiel.com/#website" },
     })}</script>`,
   ].join("\n    ");
 }

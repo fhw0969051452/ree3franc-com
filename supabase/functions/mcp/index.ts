@@ -30,7 +30,7 @@ var CATEGORY_LABEL = {
   music: "Musique",
   manga: "Manga & BD",
   daily: "Quotidien",
-  lovacoins: "LovaCoins Exclusif"
+  lovacoins: "R\xE9compenses en points"
 };
 var SEEDS = [
   // ===== AFFICHES / POSTERS (12) =====

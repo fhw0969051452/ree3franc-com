@@ -82,7 +82,7 @@ export function ShopBenefitsAdmin() {
           minimum_order_cents: minimum,
           max_redemptions: maxRedemptions,
         };
-    const { error } = await supabase.from("shop_benefit_codes").insert(row);
+    const { error } = await supabase.from("shop_benefit_codes").insert(row as never);
     setBusy(false);
     if (error) {
       toast({ title: "Création impossible", description: error.message, variant: "destructive" });

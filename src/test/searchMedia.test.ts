@@ -4,7 +4,7 @@ import asset from "@/assets/search/central-search-default.png.asset.json";
 
 describe("Search media defaults", () => {
   it("uses the uploaded image for generic search previews", () => {
-    expect(DEFAULT_SEARCH_IMAGE).toBe(`https://ree-3.com${asset.url}`);
+    expect(DEFAULT_SEARCH_IMAGE).toBe(`https://animeofficiel.com${asset.url}`);
     expect(trailerSearchImage("")).toBe(TRAILER_CARD_IMAGE);
   });
   it("always exposes the menu-logo card for trailers in search results", () => {
