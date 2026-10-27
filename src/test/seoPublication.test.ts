@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import { metaFor, normalizeRoute, SUPPORTED_LOCALES } from "@/lib/seoI18n";
 import { rewriteHead } from "../../scripts/vite-plugin-prerender-locales";
