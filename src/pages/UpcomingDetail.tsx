@@ -45,8 +45,8 @@ export default function UpcomingDetail() {
           <meta name="description" content={`${clean(media.description).slice(0, 140)} — Central20158, ree-3.com.`} />
           <meta property="og:title" content={`${title} | Central20158 — ree-3`} />
           <meta property="og:description" content={`${clean(media.description).slice(0, 140)} — Central20158, ree-3.com.`} />
-          <meta property="og:url" content={`https://ree-3.com${location.pathname}`} />
-          <link rel="canonical" href={`https://ree-3.com${location.pathname}`} />
+          <meta property="og:url" content={`https://animeofficiel.com${location.pathname}`} />
+          <link rel="canonical" href={`https://animeofficiel.com${location.pathname}`} />
         </Helmet>
       )}
       <div className="mx-auto max-w-5xl space-y-6 px-4 pt-8">

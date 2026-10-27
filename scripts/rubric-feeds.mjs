@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 
 import { resolve } from "node:path";
 import { ALL_HOSTS, FEED_FILE } from "./lib/domains.mjs";
 
-const SITE = "https://ree-3.com";
+const SITE = "https://animeofficiel.com";
 const PUBLIC_DIR = resolve(process.cwd(), "public");
 const ICON = `${SITE}/central-app-512-v28.png`;
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\"/g, "&quot;");

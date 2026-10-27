@@ -1,4 +1,4 @@
-const FALLBACK_SITE_ORIGIN = "https://ree-3.com";
+const FALLBACK_SITE_ORIGIN = "https://animeofficiel.com";
 
 export function getSiteOrigin() {
   // Consolidate all legacy domains and previews under the public primary.

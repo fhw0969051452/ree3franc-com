@@ -268,7 +268,7 @@ export const AnimeMomentsPresentation = () => {
   const activeVideo = videos.find((v) => v.id === bannerId) ?? videos[0];
 
   const shareUrl =
-    typeof window !== "undefined" ? window.location.href : "https://ree-3.com";
+    typeof window !== "undefined" ? window.location.href : "https://animeofficiel.com";
   const shareText = "Central 20158 — Moments Anime, catalogue & shop";
 
   const copyLink = async () => {

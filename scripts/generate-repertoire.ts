@@ -8,7 +8,7 @@ import { SITE_ALIAS_KEYWORDS, SITE_ALIASES } from "../src/lib/siteAliases";
 import { loadState, saveState, syncState, signature, lastmodDate } from "./lib/trailer-state.mjs";
 import { youtubeVideoId } from "../src/lib/youtubeVideoId";
 
-const BASE = "https://ree-3.com";
+const BASE = "https://animeofficiel.com";
 /** Visuel du logo du menu affiché sur chaque carte de bande-annonce dans les moteurs de recherche. */
 const BRAND_THUMB = `${BASE}/trailer-card-logo.jpg`;
 const DEFAULT_SEARCH_IMAGE = `${BASE}${searchImage.url}`;
