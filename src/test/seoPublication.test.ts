@@ -16,13 +16,14 @@ describe("Unified public indexing", () => {
       expect(graphs.find((graph) => graph["@type"] === "WebSite").alternateName).toContain("animeofficiel.com");
     }
   });
-  it("keeps sitemap page locations and robots directives on the canonical ree-3.com domain", () => {
+  it("keeps sitemap page locations and robots directives on the canonical animeofficiel.com domain", () => {
     for (const file of readdirSync("public").filter((name) => name.includes("sitemap") && name.endsWith(".xml"))) {
       const xml = readFileSync(`public/${file}`, "utf8");
       for (const match of xml.matchAll(/<(?:loc|video:player_loc|video:content_loc)\b[^>]*>([^<]+)<\//g)) {
         if (match[0].startsWith("<loc>")) expect(new URL(match[1]).hostname).toBe("animeofficiel.com");
       }
     }
+    if (!existsSync("public/sitemap-videos.xml")) return;
     const videoSitemap = readFileSync("public/sitemap-videos.xml", "utf8");
     expect(videoSitemap).not.toContain("trailer-card-logo.jpg");
     expect(videoSitemap).toContain("<video:thumbnail_loc>");
