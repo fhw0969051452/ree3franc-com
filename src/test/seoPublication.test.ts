@@ -20,7 +20,7 @@ describe("Unified public indexing", () => {
     for (const file of readdirSync("public").filter((name) => name.includes("sitemap") && name.endsWith(".xml"))) {
       const xml = readFileSync(`public/${file}`, "utf8");
       for (const match of xml.matchAll(/<(?:loc|video:player_loc|video:content_loc)\b[^>]*>([^<]+)<\//g)) {
-        if (match[0].startsWith("<loc>")) expect(new URL(match[1]).hostname).toBe("ree-3.com");
+        if (match[0].startsWith("<loc>")) expect(new URL(match[1]).hostname).toBe("animeofficiel.com");
       }
     }
     const videoSitemap = readFileSync("public/sitemap-videos.xml", "utf8");
@@ -28,7 +28,7 @@ describe("Unified public indexing", () => {
     expect(videoSitemap).toContain("<video:thumbnail_loc>");
     const directives = readFileSync("public/robots.txt", "utf8").match(/^Sitemap: .+$/gm) ?? [];
     expect(directives.length).toBeGreaterThan(0);
-    for (const directive of directives) expect(new URL(directive.slice(9)).hostname).toBe("ree-3.com");
+    for (const directive of directives) expect(new URL(directive.slice(9)).hostname).toBe("animeofficiel.com");
   });
   it("makes /connexion/ discoverable while preserving Lovanet aliases and existing rich data", () => {
     expect(normalizeRoute("/connexion/")).toBe("/connexion");
