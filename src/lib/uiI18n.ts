@@ -21,7 +21,7 @@ export type UiKey =
   | "genre" | "allGenres" | "status" | "allStatuses" | "releasing" | "finished" | "paused" | "cancelled" | "score" | "allScores" | "year" | "everyYear"
   | "sort" | "trending" | "newest" | "bestScores" | "resetFilters" | "recommended" | "noResults" | "noAnime" | "changeSearch" | "loading" | "catalogEnd"
   | "play" | "pause" | "next" | "previous" | "soundOn" | "soundOff" | "details" | "favorites" | "addFavorites" | "removeFavorites" | "translation" | "chooseLanguage"
-  | "language" | "openBanner" | "moveBanner" | "closeBanner" | "growBanner" | "shrinkBanner" | "bannerTitle" | "dragToClose";
+  | "language" | "openBanner" | "moveBanner" | "closeBanner" | "growBanner" | "shrinkBanner" | "bannerTitle" | "dragToClose" | "account" | "music";
 
 type Pack = Record<UiKey, string>;
 const fr: Pack = {
@@ -52,10 +52,16 @@ const rows: Record<Exclude<Locale, "fr">, string[]> = {
   vi:["Trung tâm","Khoảnh khắc Anime","Rạp phim","Sắp ra mắt -o- Mới","Tuyển chọn","Studio AI","Thế giới","Tin tức","Cửa hàng","Liên hệ","Bảng vàng","Ủng hộ","Danh mục","Sản phẩm","Giỏ hàng","Tìm kiếm","Giá tăng dần","Giá giảm dần","Kỹ thuật số","Mô tả","Thông số","Giao hàng","đánh giá","đã bán","Thêm vào giỏ","Xem tại đối tác","Ẩn","Mã","Thương hiệu","Danh mục","Thẻ","Gửi hàng","Đổi trả","Kho","còn hàng","Giỏ hàng trống.","Tổng","Xóa","Đặt hàng","Đã xác nhận đơn!","Sản phẩm đang được chuẩn bị.","sản phẩm","sản phẩm","Thể loại","Tất cả thể loại","Trạng thái","Tất cả trạng thái","Đang phát","Hoàn thành","Tạm dừng","Đã hủy","Điểm","Tất cả điểm","Năm","Mọi năm","Sắp xếp","Xu hướng","Mới nhất","Điểm cao nhất","Đặt lại bộ lọc","Đề xuất cho bạn","Không có kết quả","Không có anime phù hợp.","Đổi tìm kiếm hoặc đặt lại bộ lọc.","Đang tải…","Hết danh mục","Phát","Tạm dừng","Tiếp","Trước","Bật tiếng","Tắt tiếng","Chi tiết","Yêu thích","Thêm yêu thích","Bỏ yêu thích","Bản dịch","Chọn ngôn ngữ","Ngôn ngữ","Mở banner","Di chuyển banner","Đóng banner","Phóng to banner","Thu nhỏ banner","Trung tâm 20158","Thả ra để loại bỏ banner"],
 };
 
-const keys = Object.keys(fr) as UiKey[];
+const extraKeys: Partial<Record<UiKey, Partial<Record<Locale, string>>>> = {
+  account: { fr: "Compte", en: "Account", es: "Cuenta", de: "Konto", it: "Account", pt: "Conta", ja: "アカウント", zh: "账户", ko: "계정", ar: "الحساب", hi: "खाता", ru: "Аккаунт", tr: "Hesap", nl: "Account", pl: "Konto", id: "Akun", th: "บัญชี", vi: "Tài khoản" },
+  music: { fr: "Musique", en: "Music", es: "Música", de: "Musik", it: "Musica", pt: "Música", ja: "音楽", zh: "音乐", ko: "음악", ar: "موسيقى", hi: "संगीत", ru: "Музыка", tr: "Müzik", nl: "Muziek", pl: "Muzyka", id: "Musik", th: "ดนตรี", vi: "Âm nhạc" },
+};
+const keys = (Object.keys(fr) as UiKey[]).filter((key) => !(key in extraKeys));
 const packs = Object.fromEntries(Object.entries(rows).map(([locale, values]) => [locale, Object.fromEntries(keys.map((key, index) => [key, values[index] ?? fr[key]]))])) as Record<Exclude<Locale, "fr">, Pack>;
 export const uiText = (locale: Locale, key: UiKey) => {
   if (key === "studio") return "Centralc20158";
+  const extra = extraKeys[key];
+  if (extra) return extra[locale] ?? extra.fr ?? key;
   return (locale === "fr" ? fr : packs[locale])?.[key] ?? fr[key];
 };
 
