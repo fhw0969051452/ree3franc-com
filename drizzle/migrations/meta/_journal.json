@@ -64,6 +64,13 @@
       "when": 1792300180995,
       "tag": "0008_partner_logos_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1793077438011,
+      "tag": "0009_shop_orders_benefits_account_pause",
+      "breakpoints": true
     }
   ]
 }
