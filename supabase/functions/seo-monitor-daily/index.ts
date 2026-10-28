@@ -56,6 +56,10 @@ async function query(dimensions: string[]) {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  const syncSecret = Deno.env.get("SYNC_SECRET");
+  if (!syncSecret || req.headers.get("x-sync-secret") !== syncSecret) {
+    return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+  }
   try {
     console.log(`[seo-monitor] window ${iso(28)} → ${iso(1)}`);
 

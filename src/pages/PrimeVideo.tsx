@@ -583,6 +583,7 @@ const PrimeVideo = () => {
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
+      if (!/^https:\/\/(www\.)?youtube(-nocookie)?\.com$/.test(event.origin)) return;
       if (typeof event.data !== "string") return;
       try {
         const data = JSON.parse(event.data);
