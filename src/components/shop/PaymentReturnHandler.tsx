@@ -35,7 +35,7 @@ export const PaymentReturnHandler = () => {
       clean(); return;
     }
     if (paid === "paypal") {
-      void supabase.functions.invoke("shop-checkout", { body: { action: "paypal-capture", orderId: id } }).then(({ data }) => {
+      void supabase.functions.invoke("shop-checkout", { body: { action: "paypal-capture", orderId: id, paypalToken: q.get("token") } }).then(({ data }) => {
         if (data?.status === "COMPLETED") {
           updateOrder(id, { status: "paid" });
           toast({ title: "Paiement PayPal reçu", description: `Commande ${id} confirmée.` });

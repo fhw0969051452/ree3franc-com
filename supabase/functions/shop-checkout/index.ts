@@ -203,7 +203,10 @@ async function paypalCapture(body: Record<string, unknown>) {
   const orderId = str(body.orderId, 60);
   const db = admin();
   const { data: order } = await db.from("shop_orders").select("provider_ref,status,payment").eq("id", orderId).maybeSingle();
+  const paypalOrderToken = str(body.paypalToken, 60);
   if (!order || order.payment !== "paypal" || !order.provider_ref) return json({ error: "order_not_found" }, 404);
+  // Only the buyer returning from PayPal knows the PayPal order token for this order.
+  if (!paypalOrderToken || paypalOrderToken !== order.provider_ref) return json({ error: "order_not_found" }, 404);
   if (order.status === "paid") return json({ status: "COMPLETED" });
   const r = await fetch(`${paypalBase()}/v2/checkout/orders/${encodeURIComponent(order.provider_ref)}/capture`, {
     method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },

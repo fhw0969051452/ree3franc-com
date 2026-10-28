@@ -1671,7 +1671,7 @@ Deno.serve(async (req) => {
       return await handleBannerMediaUrl(req);
     }
     if (route === "banner-media/cleanup" && req.method === "POST") {
-      if (!requirePublicClientKey(req)) return json({ error: "unauthorized" }, 401);
+      if (!(await requireSyncSecret(req))) return json({ error: "unauthorized" }, 401);
       return await handleBannerMediaCleanup();
     }
     if (route === "prime/catalog") return await handlePrimeCatalog(url);
