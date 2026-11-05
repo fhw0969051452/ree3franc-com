@@ -1,4 +1,4 @@
-import brand from "../assets/ree3franc-logo-anime.webp.asset.json";
+import brand from "../assets/branding/central-pearl-original-v29.jpg.asset.json";
 
 export const SERVICE_LOGO = brand.url;
 export const SERVICE_LINKS = [
