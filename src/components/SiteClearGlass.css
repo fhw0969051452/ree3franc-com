@@ -401,7 +401,7 @@ html:root body form.contact-form-exclude .field-icon { color: hsl(0 0% 20%) !imp
 html:root body form.contact-form-exclude button[type="submit"] svg { color: hsl(0 0% 8%) !important; }
 
 /* Plus de bleu turquoise sous les pages (Actus, rubriques, boutons, sections) : blanc nacré transparent comme la page Sélection. */
-html:root body {
+html:root:not([data-colour-ambience]) body {
   --theme-card: rgba(255, 255, 255, 0.14) !important;
   --theme-card-2: rgba(246, 243, 238, 0.1) !important;
   --theme-border: rgba(255, 255, 255, 0.7) !important;

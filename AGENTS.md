@@ -1,4 +1,5 @@
 # Project architecture rules
+- Share the recovered offline theme catalogue between ambience and background palettes; select diverse colour combinations by distance and apply semantic tokens with local persistence, keeping media and finish preferences independent.
 - Share account-field feedback and input validation across signup/login/reset; route PASSWORD_RECOVERY to the lightweight reset screen and require the current password for ordinary signed-in changes, so recovery tokens cannot be confused with normal sessions.
 - Serve the interactive Répertoire from full offline directory manifests at /repertoire; keep JavaScript-free .html directory pages and sitemaps, sharing semantic pearl theme tokens, so search covers titles with and without trailers without runtime catalogue services.
 - Share static service links and key-specific decorative posters/CDN clips across promotions and Partners; never invent endorsements or business details.
