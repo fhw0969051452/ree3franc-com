@@ -1,19 +1,20 @@
 /* Palette values come only from the shared offline catalogue and global tokens. */
 .ambience-choice { color: var(--menu-theme-ink); }
-html:root body .ambience-choice .ambience-swatch:not(#palette-colour-preview) {
+html:root body .ambience-choice .ambience-swatch:not(#palette-colour-preview):not(#unpainted-media-control) {
   background: var(--ambience-swatch) !important;
   background-image: var(--ambience-swatch) !important;
   background-clip: border-box !important;
   -webkit-background-clip: border-box !important;
   flex: 0 0 2.5rem;
 }
-html:root body .ambience-choice .ambience-label:not(#palette-colour-preview) {
+html:root body .ambience-choice .ambience-label:not(#palette-colour-preview):not(#unpainted-media-control) {
   color: var(--menu-theme-ink) !important;
   -webkit-text-fill-color: currentColor !important;
   background: none !important;
   background-image: none !important;
   text-shadow: none !important;
   filter: none !important;
+  -webkit-text-stroke: 0 !important;
   white-space: normal;
 }
 html:root[data-button-style="pearl-rgb"] body :is(button, a[role="button"], .capture-pill, .nav-theme-chip, .nav-primary-links a, .shop-rgb-button, .chrome-rgb-pill, .cinema-chrome-pill):not([data-no-glass]):not(.rgb-color-exclusion):not([role="checkbox"]):not([role="switch"]):not([role="slider"]):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]) {
