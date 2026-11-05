@@ -1,29 +1,80 @@
-import iceQuad from '@/assets/videos/ice-quad-background.mp4.asset.json';
-import iceQuadWebm from '@/assets/videos/ice-quad-background.webm.asset.json';
-import iceRaceWebm from '@/assets/videos/ice-race-background.webm.asset.json';
-import desertQuadWebm from '@/assets/videos/desert-quad-background.webm.asset.json';
-import futureCityWebm from '@/assets/videos/future-city-background.webm.asset.json';
-import ferryCityWebm from '@/assets/videos/ferry-city-bg.webm.asset.json';
-import atmosphereWebm from '@/assets/videos/background-atmosphere-v3.webm.asset.json';
-import iceRace from '@/assets/videos/ice-race-background.mp4.asset.json';
-import desertQuad from '@/assets/videos/desert-quad-background.mp4.asset.json';
-import futureCity from '@/assets/videos/future-city-background.mp4.asset.json';
-import iceQuadPoster from '@/assets/videos/ice-quad-poster.jpeg.asset.json';
-import iceRacePoster from '@/assets/videos/ice-race-poster.jpeg.asset.json';
-import desertQuadPoster from '@/assets/videos/desert-quad-poster.jpeg.asset.json';
-import futureCityPoster from '@/assets/videos/future-city-poster.jpeg.asset.json';
-import ferryCity from '@/assets/videos/ferry-city-bg.mp4.asset.json';
-import atmosphere from '@/assets/videos/background-atmosphere-v3.mp4.asset.json';
-import ferryPoster from '@/assets/ferry-city-still.jpg.asset.json';
+import clip0 from '@/assets/background-november/WpOn87fM5525X8wWyPav.mp4.asset.json';
+import poster0 from '@/assets/background-november/WpOn87fM5525X8wWyPav.jpg.asset.json';
+import clip1 from '@/assets/background-november/WpOn87fM55522X8wWyPav.mp4.asset.json';
+import poster1 from '@/assets/background-november/WpOn87fM55522X8wWyPav.jpg.asset.json';
+import clip2 from '@/assets/background-november/WpOn87fM754X8wWyPav.mp4.asset.json';
+import poster2 from '@/assets/background-november/WpOn87fM754X8wWyPav.jpg.asset.json';
+import clip3 from '@/assets/background-november/WpOn87fMX2358wWyPav.mp4.asset.json';
+import poster3 from '@/assets/background-november/WpOn87fMX2358wWyPav.jpg.asset.json';
+import clip4 from '@/assets/background-november/WpOn87fMX844wWyPav.mp4.asset.json';
+import poster4 from '@/assets/background-november/WpOn87fMX844wWyPav.jpg.asset.json';
+import clip5 from '@/assets/background-november/WpOn87fMX85225wWyPav.mp4.asset.json';
+import poster5 from '@/assets/background-november/WpOn87fMX85225wWyPav.jpg.asset.json';
+import clip6 from '@/assets/background-november/WpOn87fMX855225wWyPav.mp4.asset.json';
+import poster6 from '@/assets/background-november/WpOn87fMX855225wWyPav.jpg.asset.json';
+import clip7 from '@/assets/background-november/WpOn87fMX8558888888458wWyPav.mp4.asset.json';
+import poster7 from '@/assets/background-november/WpOn87fMX8558888888458wWyPav.jpg.asset.json';
+import clip8 from '@/assets/background-november/WpOn87fMX8w4477WyPav.mp4.asset.json';
+import poster8 from '@/assets/background-november/WpOn87fMX8w4477WyPav.jpg.asset.json';
+import clip9 from '@/assets/background-november/WpOn87fMX8w5252WyPav.mp4.asset.json';
+import poster9 from '@/assets/background-november/WpOn87fMX8w5252WyPav.jpg.asset.json';
+import clip10 from '@/assets/background-november/WpOn87fMX8w52545WyPav.mp4.asset.json';
+import poster10 from '@/assets/background-november/WpOn87fMX8w52545WyPav.jpg.asset.json';
+import clip11 from '@/assets/background-november/WpOn87fMX8w74458WyPav.mp4.asset.json';
+import poster11 from '@/assets/background-november/WpOn87fMX8w74458WyPav.jpg.asset.json';
+import clip12 from '@/assets/background-november/WpOn87fMX8wWyPav.mp4.asset.json';
+import poster12 from '@/assets/background-november/WpOn87fMX8wWyPav.jpg.asset.json';
 
 export const GENERATED_BACKGROUND_SCENES = [
-  { id: 'ice-quad', url: iceQuad.url, webm: iceQuadWebm.url, poster: iceQuadPoster.url },
-  { id: 'ice-race', url: iceRace.url, webm: iceRaceWebm.url, poster: iceRacePoster.url },
-  { id: 'desert-quad', url: desertQuad.url, webm: desertQuadWebm.url, poster: desertQuadPoster.url },
-  { id: 'future-city', url: futureCity.url, webm: futureCityWebm.url, poster: futureCityPoster.url },
-  { id: 'ferry-city', url: ferryCity.url, webm: ferryCityWebm.url, poster: ferryPoster.url },
-  { id: 'atmosphere', url: atmosphere.url, webm: atmosphereWebm.url, poster: ferryPoster.url },
+  { id: 'uploaded-01', theme: 'human', url: clip0.url, poster: poster0.url },
+  { id: 'uploaded-02', theme: 'ice-race', url: clip1.url, poster: poster1.url },
+  { id: 'uploaded-03', theme: 'ice-race', url: clip2.url, poster: poster2.url },
+  { id: 'uploaded-04', theme: 'future-city', url: clip3.url, poster: poster3.url },
+  { id: 'uploaded-05', theme: 'portal', url: clip4.url, poster: poster4.url },
+  { id: 'uploaded-06', theme: 'desert', url: clip5.url, poster: poster5.url },
+  { id: 'uploaded-07', theme: 'ice-race', url: clip6.url, poster: poster6.url },
+  { id: 'uploaded-08', theme: 'portal', url: clip7.url, poster: poster7.url },
+  { id: 'uploaded-09', theme: 'water', url: clip8.url, poster: poster8.url },
+  { id: 'uploaded-10', theme: 'portal', url: clip9.url, poster: poster9.url },
+  { id: 'uploaded-11', theme: 'water', url: clip10.url, poster: poster10.url },
+  { id: 'uploaded-12', theme: 'portal', url: clip11.url, poster: poster11.url },
+  { id: 'uploaded-13', theme: 'ice-race', url: clip12.url, poster: poster12.url },
 ] as const;
+
+/** Randomized circular ordering: each clip once, never adjacent matching themes. */
+export function mixBackgroundScenes<T extends { id: string; theme: string }>(scenes: readonly T[], random = Math.random): T[] {
+  if (scenes.length < 2) return [...scenes];
+  const search = (remaining: T[], ordered: T[]): T[] | null => {
+    if (!remaining.length) return ordered[0]?.theme !== ordered[ordered.length - 1]?.theme ? ordered : null;
+    const counts = new Map<string, number>();
+    remaining.forEach(scene => counts.set(scene.theme, (counts.get(scene.theme) ?? 0) + 1));
+    const candidates = remaining.map(scene => ({ scene, tie: random() }))
+      .filter(({ scene }) => scene.theme !== ordered[ordered.length - 1]?.theme)
+      .sort((a, b) => (counts.get(b.scene.theme) ?? 0) - (counts.get(a.scene.theme) ?? 0) || a.tie - b.tie);
+    for (const { scene } of candidates) {
+      if (remaining.length === 1 && scene.theme === ordered[0]?.theme) continue;
+      const result = search(remaining.filter(item => item.id !== scene.id), [...ordered, scene]);
+      if (result) return result;
+    }
+    return null;
+  };
+  return search([...scenes], []) ?? [...scenes];
+}
+
+const ORDER_KEY = 'central:uploaded-background-order:2026-11-05';
+export function getMixedBackgroundScenes() {
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(ORDER_KEY) ?? 'null');
+    if (Array.isArray(stored) && stored.length === GENERATED_BACKGROUND_SCENES.length && new Set(stored).size === stored.length) {
+      const ordered = stored.map(id => GENERATED_BACKGROUND_SCENES.find(scene => scene.id === id));
+      if (ordered.every((scene): scene is typeof GENERATED_BACKGROUND_SCENES[number] => !!scene) &&
+          ordered.every((scene, index) => scene.theme !== ordered[(index + 1) % ordered.length]?.theme)) return ordered;
+    }
+  } catch { /* optional local storage */ }
+  const ordered = mixBackgroundScenes(GENERATED_BACKGROUND_SCENES);
+  try { localStorage.setItem(ORDER_KEY, JSON.stringify(ordered.map(scene => scene.id))); } catch { /* session order */ }
+  return ordered;
+}
 
 export const nextBackgroundScene = (index: number) =>
   (index + 1) % GENERATED_BACKGROUND_SCENES.length;
