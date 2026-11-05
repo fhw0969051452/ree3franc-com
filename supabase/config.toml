@@ -10,8 +10,5 @@ project_id = "pvgfxzzwuhjhfqsiylpr"
   [functions.stripe-webhook]
     verify_jwt = false
 
-  [functions.process-email-queue]
-    verify_jwt = true
-
   [functions.delete-account]
     verify_jwt = true
