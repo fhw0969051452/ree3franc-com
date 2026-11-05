@@ -73,14 +73,6 @@ type Media = {
 
 type PlayerMode = "video" | "fallback" | "hidden";
 
-declare global {
-  interface Window {
-    documentPictureInPicture?: {
-      requestWindow: (options?: { width?: number; height?: number }) => Promise<Window>;
-      window?: Window | null;
-    };
-  }
-}
 
 const PRIMARY_SITE = getSiteOrigin();
 const FAVORITES_STORAGE_KEY = "lovanet.catalog.favorites.v2";
