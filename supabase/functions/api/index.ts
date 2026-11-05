@@ -892,6 +892,25 @@ async function validateProxyTarget(candidate: URL): Promise<string | null> {
   return null;
 }
 
+// Only relay images from the news sources we publish (and their known image CDNs),
+// so the relay cannot be used as an open fetcher for arbitrary websites.
+const EXTRA_IMAGE_HOSTS = [
+  "animenewsnetwork.cc", "kinja-img.com", "vox-cdn.com", "crunchyroll.com", "crunchyrollsvc.com",
+  "nflxso.net", "feedburner.com", "googleusercontent.com", "wp.com", "livedoor.jp", "blogimg.jp",
+];
+function baseDomain(host: string) {
+  return host.toLowerCase().replace(/^www\./, "").split(".").slice(-2).join(".");
+}
+const ALLOWED_IMAGE_DOMAINS = new Set<string>([
+  ...NEWS_SOURCES.flatMap((s) => [baseDomain(new URL(s.url).hostname), baseDomain(new URL(s.site).hostname)]),
+  ...EXTRA_IMAGE_HOSTS,
+]);
+function isAllowedImageHost(host: string) {
+  const h = host.toLowerCase();
+  for (const d of ALLOWED_IMAGE_DOMAINS) if (h === d || h.endsWith(`.${d}`)) return true;
+  return false;
+}
+
 async function fetchRemoteImage(parsed: URL): Promise<{ body: ArrayBuffer; contentType: string } | Response> {
   const initialError = await validateProxyTarget(parsed);
   if (initialError) return json({ error: initialError }, initialError === "blocked-host" ? 403 : 400);
@@ -972,6 +991,7 @@ async function handleImageProxy(url: URL) {
   } catch {
     return json({ error: "bad-url" }, 400);
   }
+  if (!isAllowedImageHost(parsed.hostname)) return json({ error: "blocked-host" }, 403);
 
   const result = await fetchRemoteImage(parsed);
   if (result instanceof Response) return result;
