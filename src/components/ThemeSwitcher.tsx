@@ -1,10 +1,15 @@
-import { useState, useEffect, useLayoutEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Wand2, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { useLocale } from "@/contexts/LocaleContext";
 import { menuText } from "@/lib/menuI18n";
+import { Button } from "@/components/ui/button";
+import { THEME_CATALOG } from "@/lib/legacyThemeCatalog";
+import { SITE_AMBIENCES, SITE_AMBIENCE_EVENT, applyLegacyAmbience, clearAmbienceTokens } from "@/lib/siteAmbiences";
+import { saveButtonAppearance } from "@/lib/buttonAppearance";
+import "./SiteAmbiences.css";
 
 type ThemeDef = {
   id: string;
@@ -24,6 +29,10 @@ const THEMES: ThemeDef[] = [
   { id: "auto", label: "Auto Jour / Nuit", bg: "#0a1020", preview: ["#fcd34d", "#38bdf8", "#0f172a"], auto: true },
 ];
 
+const PEARL_THEME: ThemeDef = { id: "pearl-rgb", label: "Blanc nacré · RGB", bg: "#f6f8fc", preview: ["#d9266e", "#1675ad", "#299345"] };
+const AMBIENCE_THEMES: ThemeDef[] = SITE_AMBIENCES.map((theme) => ({ id: theme.id, label: theme.label, bg: theme.backgroundHex, preview: [theme.primaryHex, theme.accentHex, theme.tertiaryHex] }));
+const ALL_THEMES = [...THEMES, PEARL_THEME, ...AMBIENCE_THEMES];
+
 const REAL_THEME_IDS = ["dark", "cyberpunk", "kawaii", "samurai", "aurora", "menthe-vibrant-cypher"];
 const DEFAULT_THEME_ID = "default-blue";
 
@@ -41,9 +50,13 @@ let currentEffective = "dark";
 
 function applyClasses(effectiveId: string) {
   const root = document.documentElement;
-  [...REAL_THEME_IDS, DEFAULT_THEME_ID].forEach((id) => root.classList.remove(`theme-${id}`));
-  const theme = THEMES.find((item) => item.id === effectiveId) ?? THEMES.find((item) => item.id === DEFAULT_THEME_ID)!;
-  const lightTheme = effectiveId === "kawaii";
+  [...REAL_THEME_IDS, DEFAULT_THEME_ID, "pearl-rgb"].forEach((id) => root.classList.remove(`theme-${id}`));
+  clearAmbienceTokens();
+  const recovered = THEME_CATALOG.find((item) => item.id === effectiveId);
+  if (recovered) { applyLegacyAmbience(recovered); return; }
+  const theme = ALL_THEMES.find((item) => item.id === effectiveId) ?? THEMES[0];
+  if (!theme) return;
+  const lightTheme = effectiveId === "kawaii" || effectiveId === "pearl-rgb";
   root.classList.add(`theme-${effectiveId}`);
   root.dataset.menuTheme = effectiveId;
   root.style.setProperty("--menu-theme-background", theme.bg);
@@ -107,16 +120,23 @@ export function ThemeSwitcher({ className }: { className?: string }) {
   const selectTheme = (id: string) => {
     localStorage.setItem("lovanet.theme", id);
     setActiveTheme(id);
+    if (id === "pearl-rgb") saveButtonAppearance("pearl-rgb", "site", window.location.pathname);
     setEffective(resolveEffective(id), true);
   };
 
   useEffect(() => {
     // Défaut Menthe Vibrant Cypher ; respecte la préférence sauvegardée si elle existe.
     const stored = localStorage.getItem("lovanet.theme");
-    const saved = THEMES.some((theme) => theme.id === stored) ? stored! : "menthe-vibrant-cypher";
+    const saved = stored && (ALL_THEMES.some((theme) => theme.id === stored) || THEME_CATALOG.some((theme) => theme.id === stored)) ? stored : "menthe-vibrant-cypher";
     setActiveTheme(saved);
     currentEffective = "__init__"; // force premi\u00e8re application (sans animation)
     setEffective(resolveEffective(saved), false);
+  }, []);
+
+  useEffect(() => {
+    const sync = () => { const id = localStorage.getItem("lovanet.theme"); if (id) { setActiveTheme(id); currentEffective = id; } };
+    window.addEventListener(SITE_AMBIENCE_EVENT, sync);
+    return () => window.removeEventListener(SITE_AMBIENCE_EVENT, sync);
   }, []);
 
   useEffect(() => {
@@ -180,38 +200,16 @@ export function ThemeSwitcher({ className }: { className?: string }) {
     };
   }, [open]);
 
-  // Aper\u00e7u : pour \"auto\", montre l'ambiance r\u00e9elle du moment.
-  const previewTheme: ThemeDef | null = hovered
-    ? hovered.id === "auto"
-      ? {
-          ...hovered,
-          bg: isDaytime() ? "#071a1c" : "#0a1020",
-          preview: (isDaytime()
-            ? ["#2dd4bf", "#22d3ee", "#818cf8"]
-            : ["#38bdf8", "#f472b6", "#8b5cf6"]) as [string, string, string],
-        }
-      : hovered
-    : null;
-  const light = previewTheme?.id === "kawaii";
-
   return (
     <>
       <div className={cn("relative z-50", className)}>
-        <motion.button
+        <Button
           ref={triggerRef}
           type="button"
-          whileHover={{ scale: 1.1, rotateY: 15, rotateX: -15, z: 10 }}
-          whileTap={{ scale: 0.95 }}
+          variant="ghost"
+          size="icon"
           onClick={() => setOpen(!open)}
-          className={cn(
-            "flex h-11 w-11 items-center justify-center rounded-2xl border-2 transition-all duration-300 transform-style-3d shadow-xl relative overflow-hidden",
-            open
-              ? "border-[var(--nav-theme-accent)] bg-black/60 shadow-[0_0_20px_var(--nav-theme-accent)]"
-              : "border-white/10 bg-black/40 hover:border-white/30 hover:bg-white/10"
-          )}
-          style={{
-            boxShadow: open ? "0 10px 25px -5px var(--nav-theme-accent)" : "0 10px 25px -5px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.1)"
-          }}
+          className="ambience-trigger nav-theme-chip h-11 w-11"
           aria-label={menuText(locale, "appearance")}
           aria-expanded={open}
           aria-controls="site-ambience-options"
@@ -220,8 +218,8 @@ export function ThemeSwitcher({ className }: { className?: string }) {
           <motion.div
             animate={{
               rotateZ: open ? 180 : 0,
-              color: open ? "var(--nav-theme-accent)" : "#ffffff",
-              filter: open ? "drop-shadow(0 0 8px var(--nav-theme-accent))" : "drop-shadow(0 2px 4px rgba(0,0,0,0.5))"
+              color: "var(--menu-theme-ink)",
+              filter: "none"
             }}
             transition={{ duration: 0.4 }}
             className="relative z-10"
@@ -229,72 +227,25 @@ export function ThemeSwitcher({ className }: { className?: string }) {
             <Wand2 className="h-5 w-5" strokeWidth={2.5} />
           </motion.div>
 
-          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/20 opacity-0 hover:opacity-100 transition-opacity" />
-        </motion.button>
+
+        </Button>
       </div>
       {open && typeof document !== "undefined" && createPortal(
         <div
           ref={panelRef}
           id="site-ambience-options"
-          className="site-ambience-menu glass3d-panel glass3d-surface fixed z-[10020] max-h-[75dvh] w-56 overflow-y-auto rounded-2xl p-2 shadow-2xl"
+          className="site-ambience-menu glass3d-panel glass3d-surface fixed z-[10020] max-h-[75dvh] w-56 overflow-y-auto rounded-lg p-2 shadow-2xl"
           style={{ top: panelPosition?.top ?? -1000, left: panelPosition?.left ?? -1000 }}
           onMouseLeave={() => setHovered(null)}
           data-testid="site-ambience-options"
         >
-          <h2 className="mb-2 px-3 pt-1 text-xs font-bold uppercase tracking-[.14em] text-white/75">{menuText(locale, "appearance")}</h2>
-          {/* Mini aper\u00e7u live du site */}
-          {previewTheme && (
-            <div
-              className="pointer-events-none absolute right-full top-0 mr-3 hidden w-52 rounded-xl border border-white/15 p-3 shadow-2xl backdrop-blur-xl sm:block"
-              style={{ background: previewTheme.bg }}
-              data-testid="theme-preview-panel"
-            >
-              <div
-                className="flex items-center gap-1.5 rounded-md px-2 py-1.5"
-                style={{ background: light ? "rgba(0,0,0,0.05)" : "rgba(255,255,255,0.07)" }}
-              >
-                <span className="h-2.5 w-2.5 rounded-full" style={{ background: previewTheme.preview[0] }} />
-                <span
-                  className="h-1.5 flex-1 rounded"
-                  style={{ background: light ? "rgba(0,0,0,0.12)" : "rgba(255,255,255,0.16)" }}
-                />
-                <span className="h-1.5 w-4 rounded" style={{ background: previewTheme.preview[1] }} />
-              </div>
-              <div
-                className="mt-2 h-10 rounded-md"
-                style={{
-                  background: `linear-gradient(135deg, ${previewTheme.preview[0]}, ${previewTheme.preview[1]} 55%, ${previewTheme.preview[2]})`,
-                }}
-              />
-              <div className="mt-2 grid grid-cols-2 gap-1.5">
-                <div
-                  className="h-7 rounded-md"
-                  style={{
-                    background: light ? "rgba(0,0,0,0.05)" : "rgba(255,255,255,0.06)",
-                    border: `1px solid ${previewTheme.preview[2]}55`,
-                  }}
-                />
-                <div
-                  className="h-7 rounded-md"
-                  style={{
-                    background: light ? "rgba(0,0,0,0.05)" : "rgba(255,255,255,0.06)",
-                    border: `1px solid ${previewTheme.preview[0]}55`,
-                  }}
-                />
-              </div>
-              <div
-                className="mt-2 text-center text-[9px]"
-                style={{ color: light ? "#7a2c4d" : "rgba(255,255,255,0.6)" }}
-              >
-                Aper\u00e7u live \u00b7 {previewTheme.label}
-              </div>
-            </div>
-          )}
-
-          {THEMES.map((t) => {
+          <h2 className="mb-2 px-3 pt-1 text-xs font-bold uppercase tracking-[.14em] text-foreground">{menuText(locale, "appearance")}</h2>
+          {ALL_THEMES.map((t) => {
             const active = activeTheme === t.id;
             return (
-              <button
+              <Button
+                variant="ghost"
+                type="button"
                 key={t.id}
                 onMouseEnter={() => setHovered(t)}
                 onFocus={() => setHovered(t)}
@@ -302,34 +253,29 @@ export function ThemeSwitcher({ className }: { className?: string }) {
                   selectTheme(t.id);
                   setOpen(false);
                 }}
-                className={cn(
-                  "flex w-full items-center justify-between rounded-lg border px-3 py-2 text-sm transition-colors",
-                  active
-                    ? "bg-sky-500/20 text-sky-300"
-                    : "text-white/70 hover:bg-white/10 hover:text-white"
-                )}
+                className={cn("ambience-choice w-full justify-between h-auto min-h-11 whitespace-normal rounded-lg px-3 py-2", active && "ring-1 ring-ring")}
                 aria-pressed={active}
                 data-testid={`theme-option-${t.id}`}
               >
                 <span className="flex items-center gap-2.5">
                   <span
-                    className="h-4 w-4 shrink-0 rounded-full ring-1 ring-white/25 shadow-[0_0_8px_rgba(255,255,255,0.18)]"
+                    className="ambience-swatch h-6 w-10 shrink-0 rounded border border-border"
                     style={{
-                      background: `linear-gradient(135deg, ${t.preview[0]} 0%, ${t.preview[1]} 50%, ${t.preview[2]} 100%)`,
-                    }}
+                      "--ambience-swatch": `linear-gradient(135deg, ${t.preview[0]} 0%, ${t.preview[1]} 50%, ${t.preview[2]} 100%)`,
+                    } as CSSProperties}
                     aria-hidden="true"
                   />
                   <span className="flex flex-col items-start leading-tight">
-                    <span>{t.label}</span>
+                    <span className="ambience-label text-start">{t.label}</span>
                     {t.auto && (
-                      <span className="text-[10px] text-white/40">
+                      <span className="text-[10px] text-muted-foreground">
                         {isDaytime() ? "Jour \u00b7 Aurora" : "Nuit \u00b7 Deep Space"}
                       </span>
                     )}
                   </span>
                 </span>
                 {active && <Check className="h-4 w-4" />}
-              </button>
+              </Button>
             );
           })}
         </div>,

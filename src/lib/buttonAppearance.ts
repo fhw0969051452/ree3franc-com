@@ -1,7 +1,7 @@
 export const BUTTON_APPEARANCE_KEY = "central20158.button-appearance.v1";
 export const BUTTON_APPEARANCE_EVENT = "central20158:button-appearance";
 
-export type ButtonStyle = "pearl" | "white" | "multicolor";
+export type ButtonStyle = "pearl" | "white" | "multicolor" | "pearl-rgb";
 export type ButtonStyleScope = "page" | "site";
 export type ButtonAppearance = {
   site: ButtonStyle;
@@ -22,11 +22,11 @@ export function readButtonAppearance(raw: string | null): ButtonAppearance {
     const pages = Object.fromEntries(
       Object.entries(parsed.pages ?? {}).filter(
         ([page, style]) =>
-          typeof page === "string" && (style === "pearl" || style === "white" || style === "multicolor"),
+          typeof page === "string" && (style === "pearl" || style === "white" || style === "multicolor" || style === "pearl-rgb"),
       ),
     ) as Record<string, ButtonStyle>;
     return {
-      site: parsed.site === "multicolor" || parsed.site === "white" ? parsed.site : "pearl",
+      site: parsed.site === "multicolor" || parsed.site === "white" || parsed.site === "pearl-rgb" ? parsed.site : "pearl",
       pages,
     };
   } catch {

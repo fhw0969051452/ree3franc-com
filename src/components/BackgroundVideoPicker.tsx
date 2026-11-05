@@ -3,6 +3,9 @@ import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus, Trash2, GripVertical, ArrowLeft, ArrowRight, ArrowDownToLine, Gem, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { LegacyAmbiencePalette } from "@/components/LegacyAmbiencePalette";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import "./SettingsPearlPanels.css";
 import BannerMediaManager from "@/components/BannerMediaManager";
 import { BorderModeButtons } from "@/components/BorderBackground";
@@ -336,6 +339,9 @@ export const BackgroundVideoPicker = () => {
                   </button>
                 </div>
                 <div className="flex flex-wrap items-center gap-2" role="group" aria-label={menuText(locale, "buttonAppearance")}>
+                  <Button type="button" variant="ghost" onClick={() => chooseButtonStyle("pearl-rgb")} className="nav-theme-chip h-auto whitespace-normal px-4 py-2 text-xs" aria-pressed={buttonStyle === "pearl-rgb"} data-testid="button-style-pearl-rgb">
+                    <Gem className="h-3.5 w-3.5" /><span>Blanc nacré · RGB</span>
+                  </Button>
                   <button
                     type="button"
                     onClick={() => chooseButtonStyle("pearl")}
@@ -369,6 +375,11 @@ export const BackgroundVideoPicker = () => {
                 {buttonStyleNotice && <p className="mt-2 text-xs text-rose-700" role="status">{buttonStyleNotice}</p>}
               </section>
 
+              <div className="mb-4 flex items-center justify-between gap-3 md:hidden">
+                <h3 className="text-sm font-semibold">{menuText(locale, "appearance")}</h3>
+                <ThemeSwitcher />
+              </div>
+              <LegacyAmbiencePalette />
               <SlideshowVisibilityToggles />
 
               <div className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-white/15 p-3" data-testid="background-border-section">

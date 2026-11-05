@@ -7,6 +7,11 @@ import {
 } from "@/lib/buttonAppearance";
 
 describe("button appearance preferences", () => {
+  it("persists the restored pearl RGB finish without replacing other finishes", () => {
+    const saved = updateButtonAppearance(readButtonAppearance(null), "pearl-rgb", "site", "/");
+    expect(readButtonAppearance(JSON.stringify(saved)).site).toBe("pearl-rgb");
+    expect(getButtonStyle(saved, "/prochainement")).toBe("pearl-rgb");
+  });
   it("defaults to pearl and normalizes route paths", () => {
     const appearance = readButtonAppearance(null);
     expect(getButtonStyle(appearance, "/")).toBe("pearl");
