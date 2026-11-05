@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { GENERATED_BACKGROUND_SCENES, nextBackgroundScene } from '@/lib/generatedBackgroundScenes';
+import { getMixedBackgroundScenes, nextBackgroundScene } from '@/lib/generatedBackgroundScenes';
+import { registerSiteVideo, SOUND_PRIORITY } from '@/lib/siteSound';
 
 /** Two decoders only: retain the ended frame until the next clip is playing. */
 export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean }) {
   const refs = useRef<(HTMLVideoElement | null)[]>([null, null]);
+  const [scenes] = useState(getMixedBackgroundScenes);
   const [slots, setSlots] = useState([0, 1]);
   const [active, setActive] = useState(0);
   const [pending, setPending] = useState<number | null>(null);
@@ -11,10 +13,16 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
   const transitionTimer = useRef<ReturnType<typeof setTimeout>>();
 
   useEffect(() => {
+    const video = refs.current[active];
+    if (!video) return;
+    return registerSiteVideo(video, SOUND_PRIORITY.background);
+  }, [active, slots]);
+
+  useEffect(() => {
     const refresh = () => {
       refs.current.forEach((video, slot) => {
         if (!video) return;
-        video.muted = true;
+        if (slot !== active) video.muted = true;
         if (suspended || document.hidden || (slot !== active && slot !== pending)) video.pause();
         else if (!video.ended) void video.play().catch(() => {});
       });
@@ -65,7 +73,7 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
 
   return <div className="generated-background-slideshow" data-testid="generated-background-slideshow">
     {slots.map((sceneIndex, slot) => {
-      const scene = GENERATED_BACKGROUND_SCENES[sceneIndex];
+      const scene = scenes[sceneIndex];
       if (!scene) return null;
       return <video key={`${slot}-${scene.id}`} ref={video => { refs.current[slot] = video; }}
         poster={scene.poster} muted playsInline preload="auto"
@@ -89,7 +97,6 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
         }}
         controlsList="nodownload noremoteplayback" disablePictureInPicture disableRemotePlayback
         data-protected-media aria-hidden="true">
-        <source src={scene.webm} type="video/webm" />
         <source src={scene.url} type="video/mp4" />
       </video>;
     })}

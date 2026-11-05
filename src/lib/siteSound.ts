@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 // Une seule vidéo est audible à la fois (la plus prioritaire). Si le navigateur refuse le son
 // avant toute interaction, la vidéo reste muette puis le son démarre au premier geste.
 export const SITE_SOUND_EVENT = "central:site-sound";
-export const SOUND_PRIORITY = { ribbon: 1, floatingBanner: 2, foregroundBanner: 3 } as const;
+export const SOUND_PRIORITY = { ribbon: 1, floatingBanner: 2, foregroundBanner: 3, background: 4 } as const;
 
 const KEY = "central:site-sound:v1";
 
