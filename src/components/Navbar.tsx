@@ -48,9 +48,7 @@ import { UserProfileWidget } from "@/components/UserProfileWidget";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { MobileNavFloater } from "@/components/MobileNavFloater";
 import { NavSuggestionsBar } from "@/components/NavSuggestionsBar";
-import siteLogoAsset from "@/assets/search/central-search-default.png.asset.json";
-import menuVideoAsset from "@/assets/videos/menu-effects-v2.mp4.asset.json";
-import menuWebmAsset from "@/assets/videos/menu-effects-v2.webm.asset.json";
+import siteLogoAsset from "@/assets/branding/central-pearl-original-v29.jpg.asset.json";
 import { UI_LANGUAGES, type UiKey } from "@/lib/uiI18n";
 import { pageCopy } from "@/lib/pageCopy";
 import { Button } from "@/components/ui/button";
@@ -494,27 +492,19 @@ export const Navbar = () => {
       data-testid="header-home-logo-link"
     >
       <span className="nav-logo-pin relative inline-flex h-11 w-24 items-center justify-center overflow-hidden rounded-full p-[3px] sm:h-12 sm:w-28">
-        <video
-          poster={`https://animeofficiel.com${siteLogoAsset.url}`}
-          aria-label="Central 20158"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          controlsList="nodownload noremoteplayback"
-          disablePictureInPicture
-          data-protected-media
-          data-testid="menu-logo-video"
+        <img
+          src={siteLogoAsset.url}
           onError={(event) => {
             event.currentTarget.onerror = null;
-            event.currentTarget.poster = `https://animeofficiel.com${siteLogoAsset.url}`;
+            event.currentTarget.src = "/central-app-512-v29.png";
           }}
-          className="relative z-10 h-full w-full rounded-full object-cover object-center"
-        >
-          <source src={`https://animeofficiel.com${menuWebmAsset.url}`} type="video/webm" />
-          <source src={`https://animeofficiel.com${menuVideoAsset.url}`} type="video/mp4" />
-        </video>
+          alt="Central 20158"
+          width={48}
+          height={48}
+          data-protected-media
+          data-testid="menu-logo-image"
+          className="relative z-10 h-full w-auto max-w-full object-contain object-center"
+        />
         <span className="nav-logo-pin-gloss" aria-hidden="true" />
         <span className="nav-logo-pin-sparkles" aria-hidden="true">
         <i />

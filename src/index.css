@@ -5362,11 +5362,11 @@ body[data-panel-tint="on"] .glass3d-surface a:not(.glass3d-plain):not([style*="b
   /* l'identité panoramique remplit la bulle sans déformation */
   transform: scale(1) !important;
   animation: none !important;
-  border-radius: 999px;
-  object-fit: cover;
+  border-radius: 0;
+  object-fit: contain;
   object-position: center;
-  filter: saturate(1.35) contrast(1.24) brightness(0.82);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.32), 0 2px 8px rgba(0,0,0,0.58);
+  filter: none;
+  box-shadow: none;
 }
 /* dôme de verre par-dessus : réfraction claire + ombre de bord */
 .nav-logo-pin::after {

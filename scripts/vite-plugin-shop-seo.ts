@@ -109,7 +109,7 @@ function generate(videos: Video[]) {
   ];
 
   const shopImages = [
-    { loc: `${BASE_URL}/central-app-512-v28.png`, title: "Boutique Central 20158", caption: "Boutique principale Central 20158 et marketplaces partenaires" },
+    { loc: `${BASE_URL}/central-app-512-v29.png`, title: "Boutique Central 20158", caption: "Boutique principale Central 20158 et marketplaces partenaires" },
     ...MARKETPLACES.map((m) => ({ loc: `https://www.google.com/s2/favicons?domain=${m.domain}&sz=128`, title: `${m.label} — marketplace partenaire`, caption: m.tagline })),
   ]
     .map((i) => `    <image:image>
