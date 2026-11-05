@@ -30,7 +30,7 @@ const THEMES: ThemeDef[] = [
 ];
 
 const PEARL_THEME: ThemeDef = { id: "pearl-rgb", label: "Blanc nacré · RGB", bg: "#f6f8fc", preview: ["#d9266e", "#1675ad", "#299345"] };
-const AMBIENCE_THEMES: ThemeDef[] = SITE_AMBIENCES.map((theme) => ({ id: theme.id, label: theme.label, bg: theme.backgroundHex, preview: [theme.primaryHex, theme.accentHex, theme.tertiaryHex] }));
+const AMBIENCE_THEMES: ThemeDef[] = SITE_AMBIENCES.map((theme) => ({ id: theme.id, label: theme.primaryHex.toUpperCase(), bg: theme.backgroundHex, preview: [theme.primaryHex, theme.accentHex, theme.tertiaryHex] }));
 const ALL_THEMES = [...THEMES, PEARL_THEME, ...AMBIENCE_THEMES];
 
 const REAL_THEME_IDS = ["dark", "cyberpunk", "kawaii", "samurai", "aurora", "menthe-vibrant-cypher"];
