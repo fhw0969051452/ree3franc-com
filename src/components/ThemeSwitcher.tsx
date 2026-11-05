@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Wand2, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -50,7 +50,7 @@ let currentEffective = "dark";
 
 function applyClasses(effectiveId: string) {
   const root = document.documentElement;
-  [...REAL_THEME_IDS, DEFAULT_THEME_ID].forEach((id) => root.classList.remove(`theme-${id}`));
+  [...REAL_THEME_IDS, DEFAULT_THEME_ID, "pearl-rgb"].forEach((id) => root.classList.remove(`theme-${id}`));
   clearAmbienceTokens();
   const recovered = THEME_CATALOG.find((item) => item.id === effectiveId);
   if (recovered) { applyLegacyAmbience(recovered); return; }
@@ -261,8 +261,8 @@ export function ThemeSwitcher({ className }: { className?: string }) {
                   <span
                     className="ambience-swatch h-6 w-10 shrink-0 rounded border border-border"
                     style={{
-                      background: `linear-gradient(135deg, ${t.preview[0]} 0%, ${t.preview[1]} 50%, ${t.preview[2]} 100%)`,
-                    }}
+                      "--ambience-swatch": `linear-gradient(135deg, ${t.preview[0]} 0%, ${t.preview[1]} 50%, ${t.preview[2]} 100%)`,
+                    } as CSSProperties}
                     aria-hidden="true"
                   />
                   <span className="flex flex-col items-start leading-tight">
