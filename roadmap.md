@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Remplacer uniquement les vidéos du diaporama de fond par les fichiers reçus, mélanger leurs thèmes sans répétition consécutive, activer leur son après interaction et vérifier lecture/transition ; conserver images, ruban et bannière flottante.
 - [x] Restaurer 40 ambiances distinctes issues du catalogue ancien ; 255 dégradés conservés dans Fond/Visuel, blanc nacré RGB ajouté dans Ambiance, sélection/mémorisation et lisibilité vérifiées sur ordinateur/mobile ; 13 tests réussis, non publié.
 - [ ] Corriger inscription/réinitialisation, renvoi des mails et alertes au-dessus des champs ; vérifier envoi et parcours de récupération sans divulguer ni changer le mot de passe existant.
 - [x] Quatre scènes générées en 1920×1080 (~10 s chacune), versions MP4/WebM sur CDN, grand fond en lecture automatique avec sujets entiers et fondus de 800 ms avant ferry/atmosphère ; 6 tests réussis, lecture et ordre vérifiés avec relais local des fichiers CDN, bannière flottante et pause avant-plan inchangées ; publication non effectuée.
