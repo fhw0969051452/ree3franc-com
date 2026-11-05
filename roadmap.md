@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Restaurer 40 ambiances issues de l'ancien catalogue, conserver tous les dégradés dans Fond/Visuel et proposer le blanc nacré à textes RGB dans Ambiance ; vérifier sélection et mémorisation sur ordinateur/mobile.
+- [x] Restaurer 40 ambiances distinctes issues du catalogue ancien ; 255 dégradés conservés dans Fond/Visuel, blanc nacré RGB ajouté dans Ambiance, sélection/mémorisation et lisibilité vérifiées sur ordinateur/mobile ; 13 tests réussis, non publié.
 - [ ] Corriger inscription/réinitialisation, renvoi des mails et alertes au-dessus des champs ; vérifier envoi et parcours de récupération sans divulguer ni changer le mot de passe existant.
 - [x] Quatre scènes générées en 1920×1080 (~10 s chacune), versions MP4/WebM sur CDN, grand fond en lecture automatique avec sujets entiers et fondus de 800 ms avant ferry/atmosphère ; 6 tests réussis, lecture et ordre vérifiés avec relais local des fichiers CDN, bannière flottante et pause avant-plan inchangées ; publication non effectuée.
 - [x] Refaire le Répertoire : thème nacré, recherche complète sur 79 313 titres, carrousel 3D, rail de trailers, résumés et pagination défilante ; pages indexables conservées, catalogue fractionné sous 1 Mo, 5 tests réussis et parcours navigateur vérifié.
