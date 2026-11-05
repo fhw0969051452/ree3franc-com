@@ -71,6 +71,13 @@
       "when": 1793077438011,
       "tag": "0009_shop_orders_benefits_account_pause",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1793865510685,
+      "tag": "0010_harden_shop_settings_and_email_functions",
+      "breakpoints": true
     }
   ]
 }
