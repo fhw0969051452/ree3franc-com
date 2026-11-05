@@ -65,6 +65,18 @@ describe("son des vidéos du site", () => {
     expect(video.muted).toBe(false);
   });
 
+  it("rend audible le nouveau fond plutôt que les bannières sans mélanger les pistes", () => {
+    const floating = makeVideo();
+    const background = makeVideo();
+    cleanups.push(registerSiteVideo(floating, SOUND_PRIORITY.floatingBanner));
+    cleanups.push(registerSiteVideo(background, SOUND_PRIORITY.background));
+    expect(background.muted).toBe(false);
+    expect(background.volume).toBe(1);
+    expect(floating.muted).toBe(true);
+    setSiteSoundEnabled(false);
+    expect(background.muted).toBe(true);
+  });
+
   it("repasse en muet si le navigateur refuse le son", async () => {
     vi.spyOn(HTMLMediaElement.prototype, "play").mockRejectedValueOnce(new Error("blocked")).mockResolvedValue(undefined);
     const video = makeVideo();
