@@ -1,6 +1,6 @@
 import { SOUND_PRIORITY } from "@/lib/siteSound";
 import { Button } from "@/components/ui/button";
-import playerArtwork from "@/assets/player/aquande-player.jpg.asset.json";
+import playerArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
