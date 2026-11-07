@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Appliquer aux rubriques de la barre et du menu rapide le contour néon multicolore animé et le fond bombé lumineux de la capture ; vérifier menus ordinateur/mobile et navigation.
 - [x] Logo nacré original entier avec fond appliqué au menu, services, favicons et icônes installables v29 ; proportions conservées, anciennes URLs v28 compatibles ; icônes HTTP 200 et affichage mobile/connexion vérifiés, 3 tests réussis, sans publication (domaines en ligne à actualiser par publication).
 - [x] Remplacer les anciennes vidéos du grand fond par les 13 fichiers reçus, ordre mélangé mémorisé sans thèmes consécutifs identiques (jonction incluse), son après interaction via commande existante ; 14 tests réussis, lecture/fin réelle/son vérifiés ordinateur-mobile avec relais local des médias CDN (accès direct non vérifié dans le navigateur de test) ; images, ruban et vidéos de bannière conservés, non publié.
 - [x] Restaurer 40 ambiances distinctes issues du catalogue ancien ; 255 dégradés conservés dans Fond/Visuel, blanc nacré RGB ajouté dans Ambiance, sélection/mémorisation et lisibilité vérifiées sur ordinateur/mobile ; 13 tests réussis, non publié.
