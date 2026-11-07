@@ -622,6 +622,9 @@ html:root body [data-testid="footer-draggable-video"] > [data-banner-depth] {
   inset: 4px;
   border-radius: 1.75rem;
 }
+html:root body [data-testid="footer-draggable-video"] > [data-banner-depth] > .absolute:not(.premium-crossfade-media) {
+  padding-top: 3.5rem;
+}
 html:root body [data-testid="footer-banner-menu"] {
   padding: 6px;
   border-radius: 1.5rem;
