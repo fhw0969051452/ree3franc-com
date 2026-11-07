@@ -568,6 +568,11 @@ html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(
   .site-navbar .nav-logo-pin,
   .site-navbar .nav-rubrics-trigger,
   .site-navbar .nav-theme-chip-active,
+  .site-navbar .nav-theme-chip,
+  .site-navbar .site-mode-toggle,
+  .site-navbar [data-testid="menu-cart-link"],
+  .site-navbar .nav-position-control > button,
+  [data-testid="footer-video-restore"],
   .rubrics-3d-stage a.capture-pill,
   .rubrics-grid a,
   .quicknav-floating a.quicknav-card,
@@ -591,6 +596,9 @@ html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(
 }
 html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(#neon-menu-depth) body :is(
   .site-navbar .nav-primary-links a, .site-navbar .nav-theme-chip-active,
+  .site-navbar .nav-theme-chip, .site-navbar .site-mode-toggle,
+  .site-navbar [data-testid="menu-cart-link"], .site-navbar .nav-position-control > button,
+  [data-testid="footer-video-restore"],
   .rubrics-3d-stage a.capture-pill, .rubrics-grid a,
   .quicknav-floating a.quicknav-card, .detached-bubble-panel--quick-access a,
   .mnav-item, .mnav-chip-slim, .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card
@@ -606,6 +614,9 @@ html:root body .quicknav-floating a.quicknav-card > .absolute { display: none; }
   html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(#neon-menu-depth) body :is(
     .site-navbar .nav-primary-links a, .site-navbar .nav-logo-pin,
     .site-navbar .nav-rubrics-trigger, .site-navbar .nav-theme-chip-active,
+    .site-navbar .nav-theme-chip, .site-navbar .site-mode-toggle,
+    .site-navbar [data-testid="menu-cart-link"], .site-navbar .nav-position-control > button,
+    [data-testid="footer-video-restore"],
     .rubrics-3d-stage a.capture-pill, .rubrics-grid a,
     .quicknav-floating a.quicknav-card, .detached-bubble-panel--quick-access a,
     .mnav-item, .mnav-chip-slim, .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card
