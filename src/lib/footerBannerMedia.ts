@@ -14,7 +14,7 @@ import { importedBackgroundVideos } from "@/lib/importedBackgroundVideos";
 import { additionalFloatingVideos } from "@/lib/additionalFloatingVideos";
 import { MIX_BANNER } from "@/lib/mixedVideos";
 import { DRIVE_MIX_VIDEOS } from "@/lib/driveMixVideos";
-import playerArtwork from "@/assets/player/aquande-player.jpg.asset.json";
+import playerArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
 
 export type BannerMediaKind = "video" | "image";
 export type BannerMedia = { id: string; kind: BannerMediaKind; name: string; url?: string; path?: string };
@@ -31,7 +31,7 @@ const ROW = "banner_media";
 export const DEFAULT_BANNER_MEDIA: BannerMedia = {
   id: "default-video",
   kind: "image",
-  name: "Aquandé",
+  name: "Loups nacrés",
   url: playerArtwork.url,
 };
 

@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { Footer } from "@/components/Footer";
 import { LocaleProvider } from "@/contexts/LocaleContext";
-import playerArtwork from "@/assets/player/aquande-player.jpg.asset.json";
+import playerArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
 
 // Minimal in-memory routing harness — simulates a click on each footer link
 // and asserts the router lands on the exact internal URL.
@@ -54,7 +54,7 @@ describe("E2E — footer navigation", () => {
     unmount();
   });
 
-  it("uses Aquandé inside the movable footer banner", () => {
+  it("uses Loups nacrés inside the movable footer banner", () => {
     render(<AppUnderTest path="/" />);
     const restore = screen.queryByTestId("footer-video-restore");
     if (restore) fireEvent.click(restore);
