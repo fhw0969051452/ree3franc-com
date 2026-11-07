@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Animer harmonieusement la barre à travers les 40 ambiances, transitions douces et textes fixes, sans modifier les couleurs des autres pages.
 - [ ] Barre du menu arrondie iOS, verre bombé épais et reflets nacrés aqua/dorés selon les captures ; vérifier affichage et commandes ordinateur/téléphone.
 - [x] Rendu néon étendu aux commandes langue, ambiance, fonds, panier, position et réouverture vidéo ; contours animés confirmés, capture mobile et réouverture vidéo vérifiées, compilation OK ; sans publication.
 - [x] Contour néon multicolore animé et fond bombé lumineux partagés par les rubriques de la barre et des menus rapides ; captures ordinateur/mobile et passage vers Cinéma vérifiés, 4 tests réussis, compilation OK ; anciens panneaux rapides non montés dans la page testée, sans publication.
