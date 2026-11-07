@@ -1,4 +1,6 @@
 import { SOUND_PRIORITY } from "@/lib/siteSound";
+import { Button } from "@/components/ui/button";
+import playerArtwork from "@/assets/player/aquande-player.jpg.asset.json";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
@@ -22,8 +24,7 @@ import {
   type FooterBannerBox,
 } from "@/lib/footerBannerPrefs";
 
-const FOOTER_BACKGROUND_IMAGE = "/footer-banner-background.jpg";
-const FOOTER_BACKGROUND_VIDEO = "/footer-banner-background.webm";
+const FOOTER_BACKGROUND_IMAGE = playerArtwork.url;
 
 const ALL_DESTINATIONS = [
   { to: "/", key: "central", icon: Home }, { to: "/moments", key: "moments", icon: Film },
@@ -34,13 +35,6 @@ const ALL_DESTINATIONS = [
   { to: "/connexion", key: "account", icon: UserRound },
   { to: "/podium", key: "podium", icon: Trophy }, { to: "/support", key: "support", icon: HeartHandshake },
 ] satisfies Array<{ to: string; key: UiKey; icon: typeof Home }>;
-
-// Static per-rubric font colours (like platform pills), never animated.
-const RUBRIC_TEXT_COLORS: Record<string, string> = {
-  "/": "#4ade80", "/moments": "#f472b6", "/cinema": "#f87171", "/prochainement": "#fb923c",
-  "/selection": "#a78bfa", "/studio-ia": "#22d3ee", "/monde": "#38bdf8", "/actus": "#facc15",
-  "/magasin": "#34d399", "/nous-ecrire": "#e879f9", "/podium": "#fbbf24", "/support": "#f9a8d4",
-};
 
 const FOOTER_VIDEO_POSITION_KEY = "ree3franc.footer-video.position.v2";
 const FOOTER_VIDEO_DISMISSED_KEY = "ree3franc.footer-video.dismissed.v1";
@@ -513,7 +507,7 @@ export const Footer = () => {
           data-testid="footer-draggable-video"
         >
           <div className="absolute inset-0 overflow-hidden rounded-2xl" data-banner-depth>
-            <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} id={resolvedMedia?.media.id || 'fallback'} src={resolvedMedia?.url || FOOTER_BACKGROUND_VIDEO} kind={resolvedMedia?.media.kind || 'video'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} preloadSrc={mediaState.auto && currentMedia?.kind === 'video' ? peekNextBannerMedia()?.url : undefined} onNearEnd={() => { if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={resolvedMedia?.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
+            <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} id={resolvedMedia?.media.id || 'fallback'} src={resolvedMedia?.url || FOOTER_BACKGROUND_IMAGE} kind={resolvedMedia?.media.kind || 'image'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} preloadSrc={mediaState.auto && currentMedia?.kind === 'video' ? peekNextBannerMedia()?.url : undefined} onNearEnd={() => { if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={!resolvedMedia || resolvedMedia.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
             <div className="absolute inset-x-0 top-0 z-[2] p-3 sm:p-5">
               <div
                 className="overflow-hidden"
@@ -530,28 +524,29 @@ export const Footer = () => {
                   aria-label={t("bannerTitle")}
                 >
                   {destinations.map((item) => (
-                    <Link key={item.to} to={item.to} className="glass3d-btn flex min-h-9 items-center gap-2 rounded-xl px-2 py-1.5 text-[10px] font-bold sm:min-h-10 sm:px-3">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white"><item.icon className="h-3.5 w-3.5" /></span>
-                      <span className="truncate" style={{ color: RUBRIC_TEXT_COLORS[item.to] ?? "#e2e8f0", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>{item.label}</span>
+                    <Link key={item.to} to={item.to} className="floating-player-neon flex min-h-9 items-center gap-2 rounded-full px-2 py-1.5 text-[10px] font-bold sm:min-h-10 sm:px-3">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center"><item.icon className="h-3.5 w-3.5" /></span>
+                      <span className="truncate">{item.label}</span>
                     </Link>
                   ))}
                 </nav>
               </div>
             </div>
           </div>
-          <button
+          <Button variant="ghost" size="icon"
             type="button"
             onClick={() => setMusicImportOpen((open) => !open)}
-            className="absolute right-12 top-1 z-[7] flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-black/60 text-white shadow-lg backdrop-blur-md"
+            className="floating-player-neon absolute right-14 top-2 z-[7] h-10 w-10"
             aria-label={t("music")}
+            title={t("music")}
             aria-expanded={musicImportOpen}
             data-testid="footer-music-import-toggle"
           >
             <Upload className="h-4 w-4" />
-          </button>
+          </Button>
           {musicImportOpen && (
             <section
-              className="absolute right-2 top-12 z-[8] flex w-[min(320px,calc(100%-1rem))] items-center gap-2 rounded-xl border border-white/40 bg-slate-950/95 p-3 text-white shadow-2xl"
+              className="floating-player-import absolute right-2 top-14 z-[8] flex w-[min(320px,calc(100%-1rem))] items-center gap-2 rounded-xl border border-border bg-popover p-3 text-popover-foreground shadow-2xl"
               aria-label={t("music")}
               data-testid="footer-music-import-panel"
             >
@@ -577,19 +572,19 @@ export const Footer = () => {
                 }}
                 data-testid="footer-music-file-input"
               />
-              <button
+              <Button variant="ghost" size="icon"
                 type="button"
                 onClick={() => audioFileInputRef.current?.click()}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/15 hover:bg-white/25"
+                className="floating-player-neon h-10 w-10 shrink-0"
                 aria-label={t("music")}
                 data-testid="footer-music-file-choose"
               >
                 <Upload className="h-4 w-4" />
-              </button>
+              </Button>
               {uploadedAudio && (
                 <div className="flex min-w-0 flex-1 items-center gap-2">
                   <audio key={uploadedAudio.url} src={uploadedAudio.url} controls preload="metadata" className="min-w-0 flex-1" data-testid="footer-imported-music-player" />
-                  <button
+                  <Button variant="ghost" size="icon"
                     type="button"
                     onClick={async () => {
                       setUploadedAudioError("");
@@ -602,12 +597,12 @@ export const Footer = () => {
                         setUploadedAudioError(error instanceof Error ? error.message : "Impossible de supprimer la piste audio.");
                       }
                     }}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/30 text-white/80 hover:bg-white/10"
+                    className="floating-player-neon h-10 w-10 shrink-0"
                     aria-label={t("closeBanner")}
                     data-testid="footer-music-file-remove"
                   >
                     <X className="h-4 w-4" />
-                  </button>
+                  </Button>
                 </div>
               )}
               {uploadedAudioError && <p role="alert" className="text-xs text-rose-300">{uploadedAudioError}</p>}
@@ -625,16 +620,16 @@ export const Footer = () => {
             />
           ))}
           <div className="pointer-events-none absolute left-1/2 top-1 z-[5] h-1.5 w-24 -translate-x-1/2 rounded-full bg-white/45" aria-hidden="true" />
-          <button
+          <Button variant="ghost" size="icon"
             type="button"
             onClick={dismissVideo}
-            className="absolute -right-11 bottom-0 z-[6] flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-white/25 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-white/40"
+            className="floating-player-neon absolute right-2 top-2 z-[7] h-10 w-10"
             aria-label={t("closeBanner")}
             title={t("closeBanner")}
             data-testid="footer-video-dismiss"
           >
             <X className="h-4 w-4" />
-          </button>
+          </Button>
         </div>,
         document.body,
       )}

@@ -14,6 +14,7 @@ import { importedBackgroundVideos } from "@/lib/importedBackgroundVideos";
 import { additionalFloatingVideos } from "@/lib/additionalFloatingVideos";
 import { MIX_BANNER } from "@/lib/mixedVideos";
 import { DRIVE_MIX_VIDEOS } from "@/lib/driveMixVideos";
+import playerArtwork from "@/assets/player/aquande-player.jpg.asset.json";
 
 export type BannerMediaKind = "video" | "image";
 export type BannerMedia = { id: string; kind: BannerMediaKind; name: string; url?: string; path?: string };
@@ -29,9 +30,9 @@ const ROW = "banner_media";
 
 export const DEFAULT_BANNER_MEDIA: BannerMedia = {
   id: "default-video",
-  kind: "video",
-  name: "Vidéo d'origine",
-  url: "/footer-banner-background.webm",
+  kind: "image",
+  name: "Aquandé",
+  url: playerArtwork.url,
 };
 
 type Shared = { items: BannerMedia[]; auto: boolean };
@@ -47,7 +48,9 @@ export const IMPORTED_FLOATING_MEDIA: BannerMedia[] = [...importedBackgroundVide
 const fallback: Shared = { items: [DEFAULT_BANNER_MEDIA, ...ADDED_BANNER_MEDIA], auto: true };
 
 const reconcileBuiltIns = (state: Shared): Shared => {
-  const withoutRetired = state.items.filter((item) => !RETIRED_BANNER_IDS.includes(item.id));
+  const withoutRetired = state.items.filter((item) => !RETIRED_BANNER_IDS.includes(item.id)).map((item) =>
+    item.id === "default-video" || item.url?.startsWith("/footer-banner-background.") ? { ...DEFAULT_BANNER_MEDIA } : item,
+  );
   const stationIndex = withoutRetired.findIndex((item) => item.id === "banner-896829f9");
   if (stationIndex >= 0) withoutRetired.splice(stationIndex, 1);
   const fourthMediaIndex = Math.min(3, withoutRetired.length - 1);

@@ -573,6 +573,7 @@ html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(
   .site-navbar [data-testid="menu-cart-link"],
   .site-navbar .nav-position-control > button,
   [data-testid="footer-video-restore"],
+  .floating-player-neon,
   .rubrics-3d-stage a.capture-pill,
   .rubrics-grid a,
   .quicknav-floating a.quicknav-card,
@@ -599,6 +600,7 @@ html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(
   .site-navbar .nav-theme-chip, .site-navbar .site-mode-toggle,
   .site-navbar [data-testid="menu-cart-link"], .site-navbar .nav-position-control > button,
   [data-testid="footer-video-restore"],
+  .floating-player-neon,
   .rubrics-3d-stage a.capture-pill, .rubrics-grid a,
   .quicknav-floating a.quicknav-card, .detached-bubble-panel--quick-access a,
   .mnav-item, .mnav-chip-slim, .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card
@@ -610,6 +612,29 @@ html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(
   animation: none !important;
 }
 html:root body .quicknav-floating a.quicknav-card > .absolute { display: none; }
+html:root:not(#floating-player-glass):not(#floating-player-depth) body [data-testid="footer-draggable-video"] {
+  border: 2px solid hsl(var(--menu-glass-light) / .85) !important;
+  border-radius: 2rem !important;
+  background: transparent !important;
+  box-shadow: var(--menu-glass-depth) !important;
+}
+html:root body [data-testid="footer-draggable-video"] > [data-banner-depth] {
+  inset: 4px;
+  border-radius: 1.75rem;
+}
+html:root body [data-testid="footer-banner-menu"] {
+  padding: 6px;
+  border-radius: 1.5rem;
+  background: var(--menu-glass-surface) !important;
+  box-shadow: var(--menu-glass-depth) !important;
+}
+html:root:not(#floating-player-glass) body .floating-player-import {
+  background: hsl(var(--rubric-neon-core) / .94) !important;
+  color: hsl(var(--rubric-neon-ink)) !important;
+  border-color: hsl(var(--menu-glass-light) / .7) !important;
+  box-shadow: var(--menu-glass-depth) !important;
+}
+html:root body [data-testid="footer-menu-image"] { object-fit: contain !important; }
 /* Rounded optical rail: refraction at the edges, clear centre, no media wash.
    Layered paint preserves the rail's drag, positioning and scrolling geometry. */
 @property --menu-cycle-a { syntax: '<color>'; inherits: false; initial-value: #a1edf2; }
@@ -642,6 +667,7 @@ html:root body .site-navbar .nav-bar-shell .nav-cloud {
     .site-navbar .nav-theme-chip, .site-navbar .site-mode-toggle,
     .site-navbar [data-testid="menu-cart-link"], .site-navbar .nav-position-control > button,
     [data-testid="footer-video-restore"],
+    .floating-player-neon,
     .rubrics-3d-stage a.capture-pill, .rubrics-grid a,
     .quicknav-floating a.quicknav-card, .detached-bubble-panel--quick-access a,
     .mnav-item, .mnav-chip-slim, .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card
