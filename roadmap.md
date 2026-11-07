@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Lecteur flottant : visuel Aquandé entier remplaçant l’ancien défaut même mémorisé, verre iOS neutre et commandes/rubriques néon ; fermeture/réouverture, import audio et persistance vérifiés ordinateur/mobile avec relais local de l’image CDN (accès direct non vérifié), 17 tests réussis, compilation OK ; autres vidéos et fonds conservés, non publié.
 - [x] Barre animée localement à travers les 40 ambiances (4 s par transition), couleurs interpolées confirmées et 41 étapes avec retour au départ ; textes et thème du site indépendants, 3 tests réussis, compilation OK.
 - [x] Barre du menu arrondie iOS, verre bombé épais et reflets nacrés selon les captures ; affichage haute position ordinateur/téléphone et ouverture rubriques vérifiés, sans débordement mobile, sans publication. La vidéo flottante préexistante peut recouvrir le menu bas ; comportement non modifié.
 - [x] Rendu néon étendu aux commandes langue, ambiance, fonds, panier, position et réouverture vidéo ; contours animés confirmés, capture mobile et réouverture vidéo vérifiées, compilation OK ; sans publication.

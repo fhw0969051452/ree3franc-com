@@ -32,4 +32,15 @@ describe("bannière flottante sans la vidéo du panneau de connexion", () => {
     expect(items.some(item => item.url === loginClip.url)).toBe(false);
     expect(items.some(item => item.id === "banner-import-32")).toBe(false);
   });
+  it("remplace l’ancien visuel par Aquandé même dans une liste mémorisée", async () => {
+    localStorage.setItem("central20158.banner-media.shared.v7", JSON.stringify({
+      items: [{ id: "default-video", kind: "video", name: "ancien", url: "/footer-banner-background.webm" }], auto: true,
+    }));
+    const artwork = await import("@/assets/player/aquande-player.jpg.asset.json");
+    const lib = await import("@/lib/footerBannerMedia");
+    expect(lib.getBannerMediaState().items.find(item => item.id === "default-video")).toEqual({
+      id: "default-video", kind: "image", name: "Aquandé", url: artwork.default.url,
+    });
+    expect(lib.getBannerMediaState().items.some(item => item.url?.startsWith("/footer-banner-background."))).toBe(false);
+  });
 });
