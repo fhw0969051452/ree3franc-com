@@ -553,3 +553,61 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
   .site-mode-panel { max-height: 92dvh; border-radius: 22px 22px 0 0; }
 }
 @media (display-mode: standalone) { body { padding-bottom: env(safe-area-inset-bottom); } }
+
+/* Shared reference rim: background layers only, leaving media and gestures intact. */
+@property --rubric-rim-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes rubric-rim-orbit {
+  to { --rubric-rim-angle: 360deg; }
+}
+html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(#neon-menu-depth) body :is(
+  .site-navbar .nav-primary-links a,
+  .site-navbar .nav-logo-pin,
+  .site-navbar .nav-rubrics-trigger,
+  .site-navbar .nav-theme-chip-active,
+  .rubrics-3d-stage a.capture-pill,
+  .rubrics-grid a,
+  .quicknav-floating a.quicknav-card,
+  .detached-bubble-panel--quick-access a,
+  .mnav-item, .mnav-chip-slim, .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card
+) {
+  border: 2px solid transparent !important;
+  border-radius: 999px !important;
+  background-color: transparent !important;
+  background-image: var(--rubric-neon-surface), conic-gradient(from var(--rubric-rim-angle), hsl(var(--rubric-neon-rose)), hsl(var(--rubric-neon-violet)), hsl(var(--rubric-neon-cyan)), hsl(var(--rubric-neon-mint)), hsl(var(--rubric-neon-gold)), hsl(var(--rubric-neon-rose))) !important;
+  background-origin: padding-box, padding-box, padding-box, padding-box, border-box !important;
+  background-clip: padding-box, padding-box, padding-box, padding-box, border-box !important;
+  box-shadow: var(--rubric-neon-depth) !important;
+  color: hsl(var(--rubric-neon-ink)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  animation: rubric-rim-orbit 8s linear infinite !important;
+  transition: box-shadow .2s ease !important;
+}
+html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(#neon-menu-depth) body :is(
+  .site-navbar .nav-primary-links a, .site-navbar .nav-theme-chip-active,
+  .rubrics-3d-stage a.capture-pill, .rubrics-grid a,
+  .quicknav-floating a.quicknav-card, .detached-bubble-panel--quick-access a,
+  .mnav-item, .mnav-chip-slim, .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card
+) :is(span, svg, .capture-pill-text) {
+  color: hsl(var(--rubric-neon-ink)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background-image: none !important;
+  text-shadow: none !important;
+  animation: none !important;
+}
+html:root body .quicknav-floating a.quicknav-card > .absolute { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(#neon-menu-depth) body :is(
+    .site-navbar .nav-primary-links a, .site-navbar .nav-logo-pin,
+    .site-navbar .nav-rubrics-trigger, .site-navbar .nav-theme-chip-active,
+    .rubrics-3d-stage a.capture-pill, .rubrics-grid a,
+    .quicknav-floating a.quicknav-card, .detached-bubble-panel--quick-access a,
+    .mnav-item, .mnav-chip-slim, .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card
+  ) { animation: none !important; }
+}

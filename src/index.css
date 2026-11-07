@@ -20,6 +20,16 @@
   --pill-dark-spectrum: linear-gradient(90deg, hsl(142 77% 72%), hsl(177 78% 72%), hsl(280 83% 78%), hsl(325 90% 76%), hsl(54 93% 74%));
   --pill-dark-shadow: inset 0 2px 3px hsl(var(--pill-edge) / .4), inset 0 -3px 5px hsl(var(--pill-shadow) / .7), 0 5px 0 hsl(var(--pill-shadow) / .85), 0 9px 13px hsl(var(--pill-shadow) / .45);
   --pill-glass-rail: 0 0% 100%;
+  --rubric-neon-rose: 320 100% 78%;
+  --rubric-neon-cyan: 183 100% 78%;
+  --rubric-neon-mint: 145 100% 77%;
+  --rubric-neon-gold: 39 100% 75%;
+  --rubric-neon-violet: 265 100% 81%;
+  --rubric-neon-white: 0 0% 100%;
+  --rubric-neon-core: 190 18% 7%;
+  --rubric-neon-ink: 0 0% 98%;
+  --rubric-neon-surface: radial-gradient(ellipse 12% 78% at 5% 50%, hsl(var(--rubric-neon-white) / .65), transparent 85%), radial-gradient(ellipse 12% 78% at 95% 50%, hsl(var(--rubric-neon-cyan) / .48), transparent 85%), linear-gradient(180deg, hsl(var(--rubric-neon-white) / .46), transparent 32%, transparent 65%, hsl(var(--rubric-neon-white) / .23)), linear-gradient(hsl(var(--rubric-neon-core)), hsl(var(--rubric-neon-core)));
+  --rubric-neon-depth: inset 0 2px 3px hsl(var(--rubric-neon-white) / .8), inset 0 -3px 4px hsl(var(--rubric-neon-white) / .4), inset 3px 0 7px hsl(var(--rubric-neon-cyan) / .28), inset -3px 0 7px hsl(var(--rubric-neon-rose) / .25), 0 3px 0 hsl(var(--rubric-neon-core) / .8), 0 7px 12px hsl(var(--rubric-neon-core) / .5), 0 0 9px hsl(var(--rubric-neon-cyan) / .36), 0 0 14px hsl(var(--rubric-neon-rose) / .22);
 }
 
 :root[data-button-finish="dark"] {
