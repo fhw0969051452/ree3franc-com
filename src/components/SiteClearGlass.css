@@ -610,6 +610,31 @@ html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(
   animation: none !important;
 }
 html:root body .quicknav-floating a.quicknav-card > .absolute { display: none; }
+/* Rounded optical rail: refraction at the edges, clear centre, no media wash.
+   Layered paint preserves the rail's drag, positioning and scrolling geometry. */
+@property --menu-cycle-a { syntax: '<color>'; inherits: false; initial-value: #a1edf2; }
+@property --menu-cycle-b { syntax: '<color>'; inherits: false; initial-value: #fde2af; }
+@property --menu-cycle-c { syntax: '<color>'; inherits: false; initial-value: #e7c4f3; }
+html:root:not(#menu-glass-surface):not(#menu-glass-depth) body .site-navbar .nav-bar-shell {
+  --menu-glass-surface: radial-gradient(ellipse 5% 120% at 0% 50%, hsl(var(--menu-glass-light) / .72), transparent 90%), radial-gradient(ellipse 5% 120% at 100% 50%, color-mix(in srgb, var(--menu-cycle-b) 65%, transparent), transparent 90%), linear-gradient(180deg, hsl(var(--menu-glass-light) / .7) 0%, hsl(var(--menu-glass-light) / .22) 14%, transparent 36%, transparent 65%, color-mix(in srgb, var(--menu-cycle-a) 28%, transparent) 83%, hsl(var(--menu-glass-light) / .52) 100%), linear-gradient(110deg, color-mix(in srgb, var(--menu-cycle-a) 42%, transparent), hsl(var(--menu-glass-light) / .06) 40%, color-mix(in srgb, var(--menu-cycle-c) 34%, transparent) 67%, color-mix(in srgb, var(--menu-cycle-b) 42%, transparent));
+  border: 2px solid hsl(var(--menu-glass-light) / .85) !important;
+  border-radius: var(--menu-glass-radius) !important;
+  background-color: transparent !important;
+  background-image: var(--menu-glass-surface) !important;
+  background-origin: padding-box, padding-box, padding-box, padding-box, border-box !important;
+  background-clip: padding-box, padding-box, padding-box, padding-box, border-box !important;
+  box-shadow: var(--menu-glass-depth) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html:root body .site-navbar .nav-bar-shell .nav-cloud {
+  display: none;
+}
+@media (max-width: 767px) {
+  html:root:not(#menu-glass-surface):not(#menu-glass-depth) body .site-navbar .nav-bar-shell {
+    --menu-glass-radius: 2rem;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(#neon-menu-depth) body :is(
     .site-navbar .nav-primary-links a, .site-navbar .nav-logo-pin,

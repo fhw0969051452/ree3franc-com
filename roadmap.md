@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Barre animée localement à travers les 40 ambiances (4 s par transition), couleurs interpolées confirmées et 41 étapes avec retour au départ ; textes et thème du site indépendants, 3 tests réussis, compilation OK.
+- [x] Barre du menu arrondie iOS, verre bombé épais et reflets nacrés selon les captures ; affichage haute position ordinateur/téléphone et ouverture rubriques vérifiés, sans débordement mobile, sans publication. La vidéo flottante préexistante peut recouvrir le menu bas ; comportement non modifié.
 - [x] Rendu néon étendu aux commandes langue, ambiance, fonds, panier, position et réouverture vidéo ; contours animés confirmés, capture mobile et réouverture vidéo vérifiées, compilation OK ; sans publication.
 - [x] Contour néon multicolore animé et fond bombé lumineux partagés par les rubriques de la barre et des menus rapides ; captures ordinateur/mobile et passage vers Cinéma vérifiés, 4 tests réussis, compilation OK ; anciens panneaux rapides non montés dans la page testée, sans publication.
 - [x] Logo nacré original entier avec fond appliqué au menu, services, favicons et icônes installables v29 ; proportions conservées, anciennes URLs v28 compatibles ; icônes HTTP 200 et affichage mobile/connexion vérifiés, 3 tests réussis, sans publication (domaines en ligne à actualiser par publication).

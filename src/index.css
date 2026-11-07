@@ -20,6 +20,15 @@
   --pill-dark-spectrum: linear-gradient(90deg, hsl(142 77% 72%), hsl(177 78% 72%), hsl(280 83% 78%), hsl(325 90% 76%), hsl(54 93% 74%));
   --pill-dark-shadow: inset 0 2px 3px hsl(var(--pill-edge) / .4), inset 0 -3px 5px hsl(var(--pill-shadow) / .7), 0 5px 0 hsl(var(--pill-shadow) / .85), 0 9px 13px hsl(var(--pill-shadow) / .45);
   --pill-glass-rail: 0 0% 100%;
+  --menu-glass-light: 0 0% 100%;
+  --menu-glass-aqua: 184 76% 79%;
+  --menu-glass-warm: 39 95% 84%;
+  --menu-glass-lilac: 285 65% 86%;
+  --menu-glass-shade: 190 23% 12%;
+  --menu-glass-radius: 2.6rem;
+  --menu-glass-surface: radial-gradient(ellipse 5% 120% at 0% 50%, hsl(var(--menu-glass-light) / .72), transparent 90%), radial-gradient(ellipse 5% 120% at 100% 50%, color-mix(in srgb, var(--menu-cycle-b) 65%, transparent), transparent 90%), linear-gradient(180deg, hsl(var(--menu-glass-light) / .7) 0%, hsl(var(--menu-glass-light) / .22) 14%, transparent 36%, transparent 65%, color-mix(in srgb, var(--menu-cycle-a) 28%, transparent) 83%, hsl(var(--menu-glass-light) / .52) 100%), linear-gradient(110deg, color-mix(in srgb, var(--menu-cycle-a) 42%, transparent), hsl(var(--menu-glass-light) / .06) 40%, color-mix(in srgb, var(--menu-cycle-c) 34%, transparent) 67%, color-mix(in srgb, var(--menu-cycle-b) 42%, transparent));
+  --menu-glass-rim: linear-gradient(115deg, hsl(var(--menu-glass-light)), hsl(var(--menu-glass-aqua) / .85) 25%, hsl(var(--menu-glass-light)) 48%, hsl(var(--menu-glass-lilac) / .8) 70%, hsl(var(--menu-glass-warm)), hsl(var(--menu-glass-light)));
+  --menu-glass-depth: inset 0 2px 2px hsl(var(--menu-glass-light) / .95), inset 0 6px 8px hsl(var(--menu-glass-light) / .28), inset 0 -2px 2px hsl(var(--menu-glass-light) / .85), inset 0 -7px 8px hsl(var(--menu-glass-aqua) / .23), inset 4px 0 6px hsl(var(--menu-glass-light) / .5), inset -4px 0 6px hsl(var(--menu-glass-warm) / .45), 0 2px 0 hsl(var(--menu-glass-shade) / .38), 0 5px 0 -1px hsl(var(--menu-glass-light) / .65), 0 8px 0 -2px hsl(var(--menu-glass-aqua) / .32), 0 14px 18px -8px hsl(var(--menu-glass-shade) / .65), 0 0 12px hsl(var(--menu-glass-light) / .25);
   --rubric-neon-rose: 320 100% 78%;
   --rubric-neon-cyan: 183 100% 78%;
   --rubric-neon-mint: 145 100% 77%;

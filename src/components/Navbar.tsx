@@ -1,4 +1,5 @@
 import { Rubrics3DCarousel } from "./Rubrics3DCarousel";
+import { useMenuGlassCycle } from "@/hooks/useMenuGlassCycle";
 import { clampNavFloat, loadNavFloat, saveNavFloat, type NavFloat } from "@/lib/navFloat";
 import { rubricAriaName } from "@/lib/rubricNames";
 import { MediaPreferenceControls } from './MediaPreferenceControls';
@@ -250,6 +251,7 @@ export const Navbar = () => {
   const [positionMenuStyle, setPositionMenuStyle] = useState<{ top: number; left: number } | null>(null);
 
   const navShellRef = useRef<HTMLDivElement | null>(null);
+  useMenuGlassCycle(navShellRef);
   const navLinksRef = useRef<HTMLElement | null>(null);
 
   const selectNavPosition = useCallback(
