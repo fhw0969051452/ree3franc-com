@@ -610,6 +610,27 @@ html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(
   animation: none !important;
 }
 html:root body .quicknav-floating a.quicknav-card > .absolute { display: none; }
+/* Rounded optical rail: refraction at the edges, clear centre, no media wash.
+   Layered paint preserves the rail's drag, positioning and scrolling geometry. */
+html:root:not(#menu-glass-surface):not(#menu-glass-depth) body .site-navbar .nav-bar-shell {
+  border: 2px solid transparent !important;
+  border-radius: var(--menu-glass-radius) !important;
+  background-color: transparent !important;
+  background-image: var(--menu-glass-surface), var(--menu-glass-rim) !important;
+  background-origin: padding-box, padding-box, padding-box, padding-box, border-box !important;
+  background-clip: padding-box, padding-box, padding-box, padding-box, border-box !important;
+  box-shadow: var(--menu-glass-depth) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html:root body .site-navbar .nav-bar-shell .nav-cloud {
+  display: none;
+}
+@media (max-width: 767px) {
+  html:root:not(#menu-glass-surface):not(#menu-glass-depth) body .site-navbar .nav-bar-shell {
+    --menu-glass-radius: 2rem;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(#neon-menu-depth) body :is(
     .site-navbar .nav-primary-links a, .site-navbar .nav-logo-pin,

@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Barre du menu arrondie iOS, verre bombé épais et reflets nacrés aqua/dorés selon les captures ; vérifier affichage et commandes ordinateur/téléphone.
 - [x] Rendu néon étendu aux commandes langue, ambiance, fonds, panier, position et réouverture vidéo ; contours animés confirmés, capture mobile et réouverture vidéo vérifiées, compilation OK ; sans publication.
 - [x] Contour néon multicolore animé et fond bombé lumineux partagés par les rubriques de la barre et des menus rapides ; captures ordinateur/mobile et passage vers Cinéma vérifiés, 4 tests réussis, compilation OK ; anciens panneaux rapides non montés dans la page testée, sans publication.
 - [x] Logo nacré original entier avec fond appliqué au menu, services, favicons et icônes installables v29 ; proportions conservées, anciennes URLs v28 compatibles ; icônes HTTP 200 et affichage mobile/connexion vérifiés, 3 tests réussis, sans publication (domaines en ligne à actualiser par publication).
