@@ -4,6 +4,7 @@
 - Serve the interactive Répertoire from full offline directory manifests at /repertoire; keep JavaScript-free .html directory pages and sitemaps, sharing semantic pearl theme tokens, so search covers titles with and without trailers without runtime catalogue services.
 - Share static service links and key-specific decorative posters/CDN clips across promotions and Partners; never invent endorsements or business details.
 - Use shared glass rim/depth and control tint tokens without overlays or replacement transforms, preserving media and gestures.
+- Animate the menu rail through the shared offline ambience catalogue using scoped registered color tokens and Web Animations, pausing hidden pages and respecting reduced motion, so text and site theme stay independent.
 - Apply banner relief through shared semantic CSS tokens and delegated pointer events with individual CSS rotation, preserving carousel transforms, media controls and floating-banner resize/drag gestures.
 - Keep rubric gestures on safe edges; device-local radial/ring layouts use keyboard/RTL navigation, non-passive wheel events and time-based damping.
 - Share trailer presentation modes across catalogue pages; serve localized trailer versions and eight-image galleries from offline-imported static JSON, never runtime searches, so visitors trigger no paid or rate-limited lookups; fall back to cached public galleries when a title is not imported.

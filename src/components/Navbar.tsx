@@ -1,4 +1,5 @@
 import { Rubrics3DCarousel } from "./Rubrics3DCarousel";
+import { useMenuGlassCycle } from "@/hooks/useMenuGlassCycle";
 import { clampNavFloat, loadNavFloat, saveNavFloat, type NavFloat } from "@/lib/navFloat";
 import { rubricAriaName } from "@/lib/rubricNames";
 import { MediaPreferenceControls } from './MediaPreferenceControls';
@@ -193,6 +194,7 @@ export const Navbar = () => {
     return () => window.removeEventListener("resize", fit);
   }, [!!navFloat]);
   const [navPosition, setNavPosition] = useState<NavPosition>(getStoredNavPosition);
+  useMenuGlassCycle(navShellRef);
   const [navPinned, setNavPinned] = useState<boolean>(() => typeof window !== "undefined" && localStorage.getItem(NAV_PINNED_KEY) === "1");
   const navPinnedRef = useRef(navPinned);
   useEffect(() => {

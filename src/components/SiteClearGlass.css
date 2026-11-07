@@ -612,11 +612,14 @@ html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(
 html:root body .quicknav-floating a.quicknav-card > .absolute { display: none; }
 /* Rounded optical rail: refraction at the edges, clear centre, no media wash.
    Layered paint preserves the rail's drag, positioning and scrolling geometry. */
+@property --menu-cycle-a { syntax: '<color>'; inherits: false; initial-value: #a1edf2; }
+@property --menu-cycle-b { syntax: '<color>'; inherits: false; initial-value: #fde2af; }
+@property --menu-cycle-c { syntax: '<color>'; inherits: false; initial-value: #e7c4f3; }
 html:root:not(#menu-glass-surface):not(#menu-glass-depth) body .site-navbar .nav-bar-shell {
-  border: 2px solid transparent !important;
+  border: 2px solid hsl(var(--menu-glass-light) / .85) !important;
   border-radius: var(--menu-glass-radius) !important;
   background-color: transparent !important;
-  background-image: var(--menu-glass-surface), var(--menu-glass-rim) !important;
+  background-image: var(--menu-glass-surface) !important;
   background-origin: padding-box, padding-box, padding-box, padding-box, border-box !important;
   background-clip: padding-box, padding-box, padding-box, padding-box, border-box !important;
   box-shadow: var(--menu-glass-depth) !important;
