@@ -56,6 +56,8 @@ def main():
     items = [(f, it) for f, l in files.items() for it in l if it.get("image")]
     if sample:
         items = random.sample(items, 600)
+    elif "--all" not in sys.argv:  # samples show only AniList links decay
+        items = [p for p in items if "anilist" in p[1]["image"]]
     with ThreadPoolExecutor(48) as ex:
         ok = list(ex.map(lambda p: alive(p[1]["image"]), items))
     broken = [p for p, good in zip(items, ok) if not good]
