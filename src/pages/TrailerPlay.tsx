@@ -116,7 +116,7 @@ export default function TrailerPlay() {
               </div>
             )}
           </figure>
-          <TrailerVersionChips data={versions} current={picked} onPick={setPicked} pillClass="directory-pill text-xs" />
+          <TrailerVersionChips data={versions} current={picked} onPick={setPicked} light />
           <p className="text-sm directory-muted">
             {entry.y ? `${entry.y} · ` : ""}
             {entry.g} — lecture de la bande-annonce sur Central 20158.
