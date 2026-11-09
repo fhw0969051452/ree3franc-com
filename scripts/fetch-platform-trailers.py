@@ -224,6 +224,8 @@ def do_match():
             alias = next((a for a in [norm(s.get("originalTitle")), *sorted(confirmed)] if a in index), None)
             if alias:
                 k = alias
+            elif not confirmed:
+                continue  # French-only names AniList cannot confirm would duplicate existing works
         if k in index:
             entry = versions.setdefault(k, {"t": index[k][0][1]["title"], "v": [], "p": {}})
             entry["p"].setdefault("ADN", set()).update(tags)
