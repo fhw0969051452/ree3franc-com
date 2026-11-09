@@ -14,6 +14,7 @@ import { buildYouTubeEmbedUrl } from '@/lib/youtubeEmbed';
 import { DIRECTORY_RUBRICS, directoryVideoId, filterDirectory, type DirectoryItem } from '@/lib/repertoire';
 import { cleanSynopsis, importedVersion } from '@/lib/trailerPresentation';
 import { useLocale } from '@/contexts/LocaleContext';
+import TrailerVersionChips, { useTrailerVersions } from '@/components/TrailerVersionChips';
 
 const PAGE_SIZE = 24;
 export default function Repertoire() {
@@ -29,6 +30,7 @@ export default function Repertoire() {
   const [rotating, setRotating] = useState(true);
   const [selected, setSelected] = useState<DirectoryItem | null>(null);
   const [dubbed, setDubbed] = useState(false);
+  const [picked, setPicked] = useState<string>();
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const pageRail = useRef<HTMLDivElement>(null);
@@ -46,9 +48,10 @@ export default function Repertoire() {
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const activePage = Math.min(page, pages);
   const shown = filtered.slice((activePage - 1) * PAGE_SIZE, activePage * PAGE_SIZE);
-  const open = (item: DirectoryItem) => { setDubbed(false); setSelected(item); };
+  const open = (item: DirectoryItem) => { setDubbed(false); setPicked(undefined); setSelected(item); };
+  const versions = useTrailerVersions(selected?.title);
   const dub = selected ? importedVersion({ id: selected.id, title: selected.title }, locale) : undefined;
-  const video = selected ? dubbed && dub ? dub : directoryVideoId(selected.trailer) : undefined;
+  const video = selected ? picked || (dubbed && dub ? dub : directoryVideoId(selected.trailer)) : undefined;
   return <PageShell><Helmet><title>Répertoire films, séries et anime | Central 20158 · ree-3</title><meta name="description" content="Explorez le répertoire Central 20158 : films, séries et anime, affiches, résumés et bandes-annonces. Recherche par titre et genre sur ree-3.com." /><meta property="og:title" content="Répertoire · Central 20158" /><meta property="og:description" content="Films, séries et anime : affiches, résumés et bandes-annonces." /><link rel="stylesheet" href="/repertoire-theme.css" /></Helmet>
     <div className="directory-page" dir={locale === 'ar' ? 'rtl' : 'ltr'}><div className="directory-inner">
       <header><p className="directory-kicker">CENTRAL 20158 · COLLECTION</p><h1 className="directory-title">Répertoire</h1><p className="directory-muted">Films, séries & animation</p></header>
@@ -67,6 +70,6 @@ export default function Repertoire() {
         <a href={`/repertoire-${rubric}.html`} className="directory-muted text-sm">Répertoire par catégorie ↗</a>
       </>}
     </div></div>
-    <Dialog open={Boolean(selected)} onOpenChange={value => { if (!value) setSelected(null); }}><DialogContent className="directory-page directory-dialog max-w-3xl" closeLabel="Fermer"><DialogTitle>{selected?.title}</DialogTitle><DialogDescription>{[selected?.year, selected?.genre].filter(Boolean).join(' · ')}</DialogDescription>{video && <div className="aspect-video overflow-hidden rounded-lg"><iframe className="h-full w-full border-0" title={`Bande-annonce ${selected?.title}`} src={buildYouTubeEmbedUrl(video, { autoplay: true, muted: false, controls: true, playsInline: true })} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen /></div>}{selected?.trailer && !video && <p className="directory-muted" role="status">Aucune bande-annonce YouTube vérifiée n’est disponible pour ce titre.</p>}{dub && <Button variant="glass" className="directory-pill" aria-pressed={dubbed} onClick={() => setDubbed(v => !v)}>{dubbed ? 'Version originale' : 'Version doublée'}</Button>}<p>{cleanSynopsis(selected?.description) || 'Résumé indisponible.'}</p></DialogContent></Dialog>
+    <Dialog open={Boolean(selected)} onOpenChange={value => { if (!value) setSelected(null); }}><DialogContent className="directory-page directory-dialog max-w-3xl" closeLabel="Fermer"><DialogTitle>{selected?.title}</DialogTitle><DialogDescription>{[selected?.year, selected?.genre].filter(Boolean).join(' · ')}</DialogDescription>{video && <div className="aspect-video overflow-hidden rounded-lg"><iframe className="h-full w-full border-0" title={`Bande-annonce ${selected?.title}`} src={buildYouTubeEmbedUrl(video, { autoplay: true, muted: false, controls: true, playsInline: true })} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen /></div>}{selected?.trailer && !video && !versions.versions.length && <p className="directory-muted" role="status">Aucune bande-annonce YouTube vérifiée n’est disponible pour ce titre.</p>}<TrailerVersionChips data={versions} current={picked} onPick={setPicked} light />{dub && <Button variant="glass" className="directory-pill" aria-pressed={dubbed} onClick={() => { setPicked(undefined); setDubbed(v => !v); }}>{dubbed ? 'Version originale' : 'Version doublée'}</Button>}<p>{cleanSynopsis(selected?.description) || 'Résumé indisponible.'}</p></DialogContent></Dialog>
   </PageShell>;
 }

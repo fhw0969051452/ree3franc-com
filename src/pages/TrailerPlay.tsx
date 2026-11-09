@@ -5,6 +5,7 @@ import { trailerSearchImage } from "@/lib/searchMedia";
 import PosterCoverflow from "@/components/PosterCoverflow";
 import { useNavigate } from "react-router-dom";
 import { youtubeVideoId } from "@/lib/youtubeVideoId";
+import TrailerVersionChips, { useTrailerVersions } from "@/components/TrailerVersionChips";
 
 // Dedicated playback page for the trailer long tail: reads the per-rubric
 // manifest generated at build time (public/trailer-catalog/<rubric>.json) and
@@ -28,6 +29,9 @@ export default function TrailerPlay() {
   const [entry, setEntry] = useState<Entry | null | undefined>(undefined); // undefined = loading
   const [related, setRelated] = useState<Entry[]>([]);
   const navigate = useNavigate();
+  const [picked, setPicked] = useState<string>();
+  const versions = useTrailerVersions(entry?.t);
+  useEffect(() => { setPicked(undefined); }, [rubricSlug, itemSlug]);
 
   useEffect(() => {
     let alive = true;
@@ -50,7 +54,8 @@ export default function TrailerPlay() {
       name: `${entry.t} — bande-annonce`,
       description: entry.d || `Bande-annonce de ${entry.t} sur Central 20158.`,
       thumbnailUrl: trailerSearchImage(entry.i),
-      ...(embed ? { embedUrl: embed, contentUrl: entry.tr } : {}),
+      ...(embed ? { embedUrl: embed } : {}),
+      uploadDate: `${entry.y || "2024"}-01-01`,
     };
     const el = document.createElement("script");
     el.type = "application/ld+json";
@@ -61,6 +66,7 @@ export default function TrailerPlay() {
   }, [entry, embed]);
 
   const back = `/repertoire-${rubricSlug}.html`;
+  const shown = picked ? `https://www.youtube.com/embed/${picked}?rel=0&modestbranding=1&autoplay=1` : embed;
 
   return (
     <main className="directory-page"><div className="directory-inner max-w-4xl">
@@ -91,9 +97,10 @@ export default function TrailerPlay() {
             {entry.y ? ` (${entry.y})` : ""}
           </h1>
           <figure className="relative w-full aspect-video bg-muted rounded-lg overflow-hidden">
-            {embed ? (
+            {shown ? (
               <iframe
-                src={embed}
+                key={shown}
+                src={shown}
                 title={`${entry.t} — bande-annonce`}
                 className="absolute inset-0 h-full w-full border-0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -109,6 +116,7 @@ export default function TrailerPlay() {
               </div>
             )}
           </figure>
+          <TrailerVersionChips data={versions} current={picked} onPick={setPicked} light />
           <p className="text-sm directory-muted">
             {entry.y ? `${entry.y} · ` : ""}
             {entry.g} — lecture de la bande-annonce sur Central 20158.

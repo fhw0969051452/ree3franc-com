@@ -60,7 +60,7 @@ function writeNewsSitemap(articles) {
       </news:publication>
       <news:publication_date>${a.date}</news:publication_date>
       <news:title>${esc(a.title)}</news:title>
-    </news:news>${a.image ? `\n    <image:image><image:loc>${esc(a.image)}</image:loc><image:title>${esc(a.title)}</image:title></image:image>` : ""}
+    </news:news>${a.image ? `\n    <image:image><image:loc>${esc(a.image)}</image:loc></image:image>` : ""}
   </url>`,
     )
     .join("\n");
@@ -163,7 +163,7 @@ ${entries
     (e) => `  <url>
     <loc>${esc(e.loc)}</loc>
 ${e.images
-  .map((i) => `    <image:image><image:loc>${esc(i.loc)}</image:loc><image:title>${esc(i.title)}</image:title></image:image>`)
+  .map((i) => `    <image:image><image:loc>${esc(i.loc)}</image:loc></image:image>`)
   .join("\n")}
   </url>`,
   )
