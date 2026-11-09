@@ -520,15 +520,33 @@ function slugify(value: string) {
     .slice(0, 90);
 }
 
+// Feeds sometimes hand us a YouTube player or a WordPress emoji instead of a picture:
+// turn players into their real thumbnail and drop emoji glyphs.
+function normalizeImageUrl(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  let parsed: URL;
+  try { parsed = new URL(raw); } catch { return raw; }
+  const host = parsed.hostname.toLowerCase();
+  if (host === "s.w.org" && parsed.pathname.includes("/emoji/")) return null;
+  if (/(^|\.)youtube(-nocookie)?\.com$/.test(host) || host === "youtu.be") {
+    const id =
+      parsed.pathname.match(/\/(?:embed|shorts|v)\/([\w-]{6,})/)?.[1] ||
+      parsed.searchParams.get("v") ||
+      (host === "youtu.be" ? parsed.pathname.slice(1) : "");
+    return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
+  }
+  return raw;
+}
+
 function extractImage(block: string) {
   const media =
     block.match(/<media:(?:content|thumbnail)[^>]*url="([^"]+)"/i) ||
     block.match(/<enclosure[^>]*url="([^"]+)"[^>]*type="image/i) ||
     block.match(/<img[^>]*src="([^"]+)"/i) ||
     block.match(/&lt;img[^&]*src=&quot;([^&]+)&quot;/i);
-  if (media) return decodeEntities(media[1]);
+  if (media) return normalizeImageUrl(decodeEntities(media[1]));
   const loose = decodeEntities(block).match(/https?:\/\/[^\s"'<>]+\.(?:jpg|jpeg|png|webp|gif)(?:\?[^\s"'<>]*)?/i);
-  return loose ? loose[0] : null;
+  return loose ? normalizeImageUrl(loose[0]) : null;
 }
 
 /* --------------------------- og:image enrichment -------------------------- */
@@ -897,6 +915,8 @@ async function validateProxyTarget(candidate: URL): Promise<string | null> {
 const EXTRA_IMAGE_HOSTS = [
   "animenewsnetwork.cc", "kinja-img.com", "vox-cdn.com", "crunchyroll.com", "crunchyrollsvc.com",
   "nflxso.net", "feedburner.com", "googleusercontent.com", "wp.com", "livedoor.jp", "blogimg.jp",
+  // Picture CDNs used by Eurogamer, IGN, Polygon, CBR and YouTube thumbnails.
+  "gnwcdn.com", "ignimgs.com", "polygonimages.com", "cbrimages.com", "ytimg.com",
 ];
 function baseDomain(host: string) {
   return host.toLowerCase().replace(/^www\./, "").split(".").slice(-2).join(".");
@@ -985,9 +1005,11 @@ async function handleImageProxy(url: URL) {
   const target = url.searchParams.get("url");
   if (!target) return json({ error: "missing-url" }, 400);
 
+  const normalized = normalizeImageUrl(target);
+  if (!normalized) return json({ error: "not-an-image" }, 415);
   let parsed: URL;
   try {
-    parsed = new URL(target);
+    parsed = new URL(normalized);
   } catch {
     return json({ error: "bad-url" }, 400);
   }
