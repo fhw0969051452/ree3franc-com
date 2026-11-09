@@ -51,6 +51,8 @@ CHANNELS = {
     "TOHOanimation": ("TOHO animation", "ja", "vo"),
 }
 
+STREAMING = {"ADN", "Crunchyroll", "Prime Video", "Netflix", "Disney+", "Canal+", "Apple TV+", "HBO Max", "Paramount+"}
+
 TRAILER = re.compile(r"bande[- ]?annonce|trailer|teaser|\bPV\b|予告|ティザー|official clip", re.I)
 REJECT = re.compile(r"#shorts|\bshorts?\b|recap|récap|making[- ]of|interview|behind the scenes|coulisses|reaction|réaction|episode \d|épisode \d|\bep\.? ?\d|full episode|opening|ending|\bOST\b|music video|clip musical|playlist|live stream|en direct|podcast|compilation|best of|top \d", re.I)
 TAGS = [
@@ -165,7 +167,8 @@ def do_match():
             entry = versions.setdefault(hit, {"t": index[hit][0][1]["title"], "v": [], "p": {}})
             if not any(v["id"] == vid for v in entry["v"]):
                 entry["v"].append({"id": vid, "ver": ver, "lang": lang, "p": platform, "title": title[:120]})
-            entry["p"].setdefault(platform, set()).add(ver)
+            if platform in STREAMING:  # distributors' channels say nothing about availability
+                entry["p"].setdefault(platform, set()).add(ver)
             works = {(it.get("year") or "")[:4] for _, it in index[hit]}
             if len(works) == 1:
                 for _, it in index[hit]:
