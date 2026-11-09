@@ -218,7 +218,10 @@ def do_match():
             continue  # promotional entries, not a work
         if k not in index:
             # ADN often uses the French or romaji name: reuse the catalogue entry under any known alias.
-            alias = next((a for a in [norm(s.get("originalTitle"))] + [norm(x) for x in anilist_aliases(s["title"])] if a in index), None)
+            names = {norm(x) for x in anilist_aliases(s["title"])}
+            own = {k, norm(s.get("originalTitle"))} - {""}
+            confirmed = names if names & own else set()  # the AniList hit must be this very show
+            alias = next((a for a in [norm(s.get("originalTitle")), *sorted(confirmed)] if a in index), None)
             if alias:
                 k = alias
         if k in index:
