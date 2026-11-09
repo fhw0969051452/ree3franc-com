@@ -134,6 +134,37 @@ def load_caches():
     return {f: json.loads(f.read_text()) for f in files}
 
 
+ALIASES = CACHE / "anilist-aliases.json"
+_aliases = None
+
+
+def anilist_aliases(title):
+    """English/romaji/native names and synonyms of the closest AniList entry (cached)."""
+    global _aliases
+    if _aliases is None:
+        _aliases = json.loads(ALIASES.read_text()) if ALIASES.exists() else {}
+    if title not in _aliases:
+        q = "query($s:String){Media(search:$s,type:ANIME){title{romaji english native} synonyms}}"
+        names = []
+        for attempt in range(4):
+            try:
+                body = json.dumps({"query": q, "variables": {"s": title}}).encode()
+                req = urllib.request.Request("https://graphql.anilist.co", body, {"User-Agent": "Mozilla/5.0 Central20158", "Content-Type": "application/json", "Accept": "application/json"})
+                m = json.load(urllib.request.urlopen(req, timeout=30))["data"]["Media"]
+                names = [n for n in [*(m["title"] or {}).values(), *(m.get("synonyms") or [])] if n]
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    break
+                time.sleep(10 * (attempt + 1))
+            except Exception:
+                time.sleep(5)
+        _aliases[title] = names
+        ALIASES.write_text(json.dumps(_aliases))
+        time.sleep(0.8)
+    return _aliases[title]
+
+
 def shard_of(key):
     c = key[:1]
     return c if c.isalnum() else "_"
@@ -183,6 +214,13 @@ def do_match():
         langs = {"vostf": "vostfr", "vf": "vf"}
         tags = sorted({langs.get(l, l) for l in s.get("languages") or []})
         k = norm(s.get("title"))
+        if "|" in (s.get("title") or ""):
+            continue  # promotional entries, not a work
+        if k not in index:
+            # ADN often uses the French or romaji name: reuse the catalogue entry under any known alias.
+            alias = next((a for a in [norm(s.get("originalTitle"))] + [norm(x) for x in anilist_aliases(s["title"])] if a in index), None)
+            if alias:
+                k = alias
         if k in index:
             entry = versions.setdefault(k, {"t": index[k][0][1]["title"], "v": [], "p": {}})
             entry["p"].setdefault("ADN", set()).update(tags)
