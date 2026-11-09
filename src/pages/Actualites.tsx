@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useRef } from "react";
+import { useEffect, useMemo, useState, useRef, type SyntheticEvent } from "react";
 import { X as CloseIcon, ArrowRight as ArrowRightIcon } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
@@ -139,7 +139,7 @@ type NewsDetailPayload = {
 };
 
 // A refused or broken news picture falls back once to the default artwork.
-function onNewsImageError(event: React.SyntheticEvent<HTMLImageElement>) {
+function onNewsImageError(event: SyntheticEvent<HTMLImageElement>) {
   const img = event.currentTarget;
   if (img.dataset.fallback === "1") return;
   img.dataset.fallback = "1";
