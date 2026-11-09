@@ -101,10 +101,8 @@ async function cacheImage(url: string): Promise<boolean> {
   const key = `${IMG_PREFIX}${url}`;
   const existing = await idbGet<Blob>(key);
   if (existing) return true;
-  // Source directe, puis relais serveur pour les hôtes qui bloquent le CORS.
-  const blob =
-    (await fetchBlob(url)) ??
-    (await fetchBlob(`${API_BASE}/news/image-proxy?url=${encodeURIComponent(url)}`));
+  // Les sites d'actualité refusent presque tous la lecture directe (CORS) : passer par le relais.
+  const blob = await fetchBlob(`${API_BASE}/news/image-proxy?url=${encodeURIComponent(url)}`);
   if (!blob) return false;
   await idbSet(key, blob);
   return true;
