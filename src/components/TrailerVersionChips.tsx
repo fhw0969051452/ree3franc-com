@@ -20,7 +20,7 @@ export default function TrailerVersionChips({ data, current, onPick, light = fal
     {data.versions.length > 0 && <div className={light ? 'flex flex-wrap gap-2' : 'raised-pill-rail flex flex-wrap gap-2 p-1'} role="group" aria-label="Versions de la bande-annonce">
       {data.versions.map(v => light
         // Light directory pages: links keep the dark directory text (global button styles force white text).
-        ? <a key={`${v.ver}-${v.p}`} href={`https://www.youtube.com/watch?v=${v.id}`} className="directory-pill text-xs" aria-current={current === v.id ? 'true' : undefined} title={v.title} onClick={e => { e.preventDefault(); onPick(v.id); }} data-testid="trailer-version">{label(v)}</a>
+        ? <a key={`${v.ver}-${v.p}`} href={`https://www.youtube.com/watch?v=${v.id}`} role="button" className="directory-pill text-xs" aria-pressed={current === v.id} title={v.title} onClick={e => { e.preventDefault(); onPick(v.id); }} data-testid="trailer-version">{label(v)}</a>
         : <Button key={`${v.ver}-${v.p}`} variant="glass" size="sm" className="capture-pill" aria-pressed={current === v.id} title={v.title} onClick={() => onPick(v.id)} data-testid="trailer-version">{label(v)}</Button>)}
     </div>}
     {data.platforms.length > 0 && <p className="text-xs opacity-90" data-testid="trailer-platforms">Disponible sur : {data.platforms.map((p, i) => <span key={p.name}>{i > 0 && ' · '}{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="underline">{p.name}</a> : p.name} ({p.versions.map(v => VERSION_LABEL[v] ?? v.toUpperCase()).join(', ')})</span>)}</p>}
