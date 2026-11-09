@@ -138,6 +138,14 @@ type NewsDetailPayload = {
   source: string;
 };
 
+// A refused or broken news picture falls back once to the default artwork.
+function onNewsImageError(event: React.SyntheticEvent<HTMLImageElement>) {
+  const img = event.currentTarget;
+  if (img.dataset.fallback === "1") return;
+  img.dataset.fallback = "1";
+  img.src = "/lovanet-og.svg";
+}
+
 function displayImage(image?: string | null) {
   if (!image) return "/lovanet-og.svg";
   if (image.startsWith("http")) return `${API}/news/image-proxy?url=${encodeURIComponent(image)}`;
@@ -329,7 +337,7 @@ function AutoArticleViewer({ items }: { items: NewsItem[] }) {
                 allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               />
             ) : (
-              <img src={displayImage(item.image)} alt={item.title} className="absolute inset-0 h-full w-full object-cover" />
+              <img src={displayImage(item.image)} alt={item.title} onError={onNewsImageError} className="absolute inset-0 h-full w-full object-cover" />
             )}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(56,189,248,0.18),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(236,72,153,0.16),transparent_32%)]" />
           </motion.div>
@@ -488,6 +496,7 @@ function NewsCarouselSwitcher({
               <img
                 src={displayImage(focused.image)}
                 alt={focused.title}
+                onError={onNewsImageError}
                 referrerPolicy="no-referrer"
                 className="h-48 w-full shrink-0 rounded-2xl object-cover sm:h-full sm:w-[45%]"
               />
@@ -610,6 +619,7 @@ function NewsCard({ item, priority = false, testId }: { item: NewsItem; priority
             <img
               src={displayImage(item.image)}
               alt={item.title}
+              onError={onNewsImageError}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
               loading={priority ? "eager" : "lazy"}
             />
@@ -1194,7 +1204,7 @@ function Actualites() {
                 </div>
               </div>
               <div data-banner-depth className="relative overflow-hidden rounded-[1.8rem] border border-white/10 bg-white/[0.04]">
-                <img src={displayImage(item.image)} alt={item.title} className="h-full min-h-[320px] w-full object-cover" />
+                <img src={displayImage(item.image)} alt={item.title} onError={onNewsImageError} className="h-full min-h-[320px] w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,10,22,0.9)] via-transparent to-transparent" />
               </div>
             </div>
