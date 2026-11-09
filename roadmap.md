@@ -239,3 +239,10 @@
 - [ ] Studio IA : retirer les musiques préchargées du lecteur et celles de la poubelle.
 
 - [x] Déplacer le Hub du Magasin vers /hub-gare et ajouter la rubrique Hub 3D au menu ; métadonnées et sitemap 18 langues ajoutés, 7 tests réussis. Scène noire dans le navigateur de test (ressources 3D existantes non chargées).
+
+## Demande du 9 nov 2026 — trailers des plateformes
+- [x] Importer les bandes-annonces officielles des plateformes (Prime Video, ADN, Crunchyroll, Netflix, Disney+, Canal+, Apple TV+, HBO Max, Paramount+, distributeurs) avec versions VF / VOSTFR / VO.
+- [x] Réparer les affiches anime cassées (AniList).
+- [x] Boutons de version et « Disponible sur » dans Répertoire, présentation des trailers et pages de lecture.
+- [x] Plan de site : index sans imbrication, dates des vidéos.
+- [ ] Après publication : soumettre chaque plan du répertoire à Search Console pour lire le nombre d’affiches reçues (attend la publication).
