@@ -114,7 +114,6 @@ function generate(videos: Video[]) {
   ]
     .map((i) => `    <image:image>
       <image:loc>${escapeXml(i.loc)}</image:loc>
-      <image:title>${escapeXml(i.title)}</image:title>
       <image:caption>${escapeXml(i.caption)}</image:caption>
     </image:image>`)
     .join("\n");
@@ -123,7 +122,6 @@ function generate(videos: Video[]) {
     .map(
       (v) => `    <image:image>
       <image:loc>https://i.ytimg.com/vi/${v.id}/hqdefault.jpg</image:loc>
-      <image:title>${escapeXml(v.title)}</image:title>
       <image:caption>${escapeXml(v.series)} — AnimemomentsAnimeofficiel</image:caption>
     </image:image>`,
     )
