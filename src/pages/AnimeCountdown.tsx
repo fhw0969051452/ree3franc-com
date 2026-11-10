@@ -305,6 +305,12 @@ function UpcomingAutoReader({ items }: { items: any[] }) {
     return () => window.clearInterval(id);
   }, [hold, items.length]);
   const current = items[index % items.length];
+  // Fetch the next cover ahead: the card stays in place and its picture swaps without a blank frame.
+  const upcomingCover = items[(index + 1) % Math.max(1, items.length)]?.coverImage;
+  useEffect(() => {
+    const src = upcomingCover?.extraLarge || upcomingCover?.large;
+    if (src) new Image().src = src;
+  }, [upcomingCover]);
   const text = useAutoTranslate(String(current?.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
   if (!current) return null;
   const title = current.title?.english || current.title?.romaji || "";
@@ -319,7 +325,6 @@ function UpcomingAutoReader({ items }: { items: any[] }) {
         onSelect={(item) => setIndex(Math.max(0, items.findIndex((x) => x.id === item.id)))}
       />
       <article
-        key={current.id}
         onMouseEnter={() => setHold(true)}
         onMouseLeave={() => setHold(false)}
         className="upcoming-glass-card mx-auto mt-4 flex max-w-4xl flex-col gap-4 rounded-2xl p-4 backdrop-blur-xl sm:flex-row"
