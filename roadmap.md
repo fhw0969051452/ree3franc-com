@@ -248,8 +248,8 @@
 - [ ] Après publication : soumettre chaque plan du répertoire à Search Console pour lire le nombre d’affiches reçues (attend la publication).
 
 ## Demandes du 10 nov 2026
-- [ ] Diaporama de fond : lecture automatique dès l'ouverture (sans bouton Lecture).
-- [ ] Relais d'images : accepter ADN, Prime Video, Crunchyroll et autres plateformes (fin des refus 403).
+- [x] Diaporama de fond : lecture automatique dès l'ouverture (sans bouton Lecture).
+- [x] Relais d'images : accepter ADN, Prime Video, Crunchyroll et autres plateformes (fin des refus 403).
 - [ ] Suivi Google sur animeofficiel.com : pages, affiches, bandes-annonces (relevé ponctuel).
 - [ ] Envoyer les plans par catégorie (films, séries, anime/manga) à Search Console.
-- [ ] Diaporama de fond : les 7 vidéos ajoutées le 10 nov passent en premier, avant les anciennes.
+- [x] Diaporama de fond : les 7 vidéos ajoutées le 10 nov passent en premier, avant les anciennes.
