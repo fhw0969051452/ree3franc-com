@@ -535,6 +535,11 @@ function normalizeImageUrl(raw: string | null | undefined): string | null {
       (host === "youtu.be" ? parsed.pathname.slice(1) : "");
     return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
   }
+  // Prime Video / Amazon originals can exceed the size limit: ask Amazon's CDN for a 1000 px copy.
+  if (/(^|\.)(media-amazon|ssl-images-amazon)\.com$/.test(host) && /\._V1_\.(jpe?g|png|webp)$/i.test(parsed.pathname)) {
+    parsed.pathname = parsed.pathname.replace(/\._V1_\.(jpe?g|png|webp)$/i, "._V1_SX1000_.$1");
+    return parsed.toString();
+  }
   return raw;
 }
 
@@ -917,6 +922,12 @@ const EXTRA_IMAGE_HOSTS = [
   "nflxso.net", "feedburner.com", "googleusercontent.com", "wp.com", "livedoor.jp", "blogimg.jp",
   // Picture CDNs used by Eurogamer, IGN, Polygon, CBR and YouTube thumbnails.
   "gnwcdn.com", "ignimgs.com", "polygonimages.com", "cbrimages.com", "ytimg.com",
+  // Streaming platforms and catalogue artwork: ADN, Prime Video / Amazon, Crunchyroll,
+  // Netflix, Disney+, Apple TV+, Canal+, Max, Paramount+, TMDB, TVMaze, AniList, Metahub.
+  "animationdigitalnetwork.com", "animationdigitalnetwork.fr", "media-amazon.com", "ssl-images-amazon.com",
+  "primevideo.com", "aiv-cdn.net", "disney-plus.net", "bamgrid.com", "dssott.com", "mzstatic.com",
+  "canal-plus.com", "canalplus.com", "hbomaxcdn.com", "max.com", "paramountplus.com", "cbsistatic.com",
+  "tmdb.org", "tvmaze.com", "anilist.co", "metahub.space",
 ];
 function baseDomain(host: string) {
   return host.toLowerCase().replace(/^www\./, "").split(".").slice(-2).join(".");
@@ -1058,6 +1069,11 @@ async function handleArchiveImages(req: Request) {
       parsed = new URL(target);
     } catch {
       failed.push({ url: target, error: "bad-url" });
+      continue;
+    }
+    // Same approved picture sites as the relay: never an open fetcher.
+    if (!isAllowedImageHost(parsed.hostname)) {
+      failed.push({ url: target, error: "blocked-host" });
       continue;
     }
 

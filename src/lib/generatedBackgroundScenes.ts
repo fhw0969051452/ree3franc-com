@@ -24,6 +24,20 @@ import clip11 from '@/assets/background-november/WpOn87fMX8w74458WyPav.mp4.asset
 import poster11 from '@/assets/background-november/WpOn87fMX8w74458WyPav.jpg.asset.json';
 import clip12 from '@/assets/background-november/WpOn87fMX8wWyPav.mp4.asset.json';
 import poster12 from '@/assets/background-november/WpOn87fMX8wWyPav.jpg.asset.json';
+import clip13 from '@/assets/background-november/WpOn87fM55522X02258wWyPav.mp4.asset.json';
+import poster13 from '@/assets/background-november/WpOn87fM55522X02258wWyPav.jpg.asset.json';
+import clip14 from '@/assets/background-november/WpOn871214521M55522X8wWyPav.mp4.asset.json';
+import poster14 from '@/assets/background-november/WpOn871214521M55522X8wWyPav.jpg.asset.json';
+import clip15 from '@/assets/background-november/WpOn87fM555241442X8wWyPav.mp4.asset.json';
+import poster15 from '@/assets/background-november/WpOn87fM555241442X8wWyPav.jpg.asset.json';
+import clip16 from '@/assets/background-november/WpOn87fM55414152522X8wWyPav.mp4.asset.json';
+import poster16 from '@/assets/background-november/WpOn87fM55414152522X8wWyPav.jpg.asset.json';
+import clip17 from '@/assets/background-november/WpOn87fM555141422X8wWyPav.mp4.asset.json';
+import poster17 from '@/assets/background-november/WpOn87fM555141422X8wWyPav.jpg.asset.json';
+import clip18 from '@/assets/background-november/WpOn87fM5554144122X8wWyPav.mp4.asset.json';
+import poster18 from '@/assets/background-november/WpOn87fM5554144122X8wWyPav.jpg.asset.json';
+import clip19 from '@/assets/background-november/WpOn87fM5522522X8wWyPav.mp4.asset.json';
+import poster19 from '@/assets/background-november/WpOn87fM5522522X8wWyPav.jpg.asset.json';
 
 export const GENERATED_BACKGROUND_SCENES = [
   { id: 'uploaded-01', theme: 'human', url: clip0.url, poster: poster0.url },
@@ -39,6 +53,14 @@ export const GENERATED_BACKGROUND_SCENES = [
   { id: 'uploaded-11', theme: 'water', url: clip10.url, poster: poster10.url },
   { id: 'uploaded-12', theme: 'portal', url: clip11.url, poster: poster11.url },
   { id: 'uploaded-13', theme: 'ice-race', url: clip12.url, poster: poster12.url },
+  // Vidéos ajoutées le 10/11/2026 : elles passent en tête du diaporama, avant les anciennes.
+  { id: 'uploaded-14', theme: 'starship', url: clip13.url, poster: poster13.url, fresh: true },
+  { id: 'uploaded-15', theme: 'starship', url: clip14.url, poster: poster14.url, fresh: true },
+  { id: 'uploaded-16', theme: 'starship', url: clip15.url, poster: poster15.url, fresh: true },
+  { id: 'uploaded-17', theme: 'desert', url: clip16.url, poster: poster16.url, fresh: true },
+  { id: 'uploaded-18', theme: 'wolves', url: clip17.url, poster: poster17.url, fresh: true },
+  { id: 'uploaded-19', theme: 'wolves', url: clip18.url, poster: poster18.url, fresh: true },
+  { id: 'uploaded-20', theme: 'wolves', url: clip19.url, poster: poster19.url, fresh: true },
 ] as const;
 
 /** Randomized circular ordering: each clip once, never adjacent matching themes. */
@@ -61,20 +83,39 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-11-05';
+const ORDER_KEY = 'central:uploaded-background-order:2026-11-10';
+type Scene = typeof GENERATED_BACKGROUND_SCENES[number];
+const isFresh = (scene: Scene) => 'fresh' in scene && scene.fresh === true;
+
+/** Newest clips first, then the older ones; themes never repeat back to back, loop included. */
+export function orderBackgroundScenes(random = Math.random): Scene[] {
+  const fresh = mixBackgroundScenes(GENERATED_BACKGROUND_SCENES.filter(isFresh), random);
+  const older = GENERATED_BACKGROUND_SCENES.filter(scene => !isFresh(scene));
+  let rest = mixBackgroundScenes(older, random);
+  for (let attempt = 0; attempt < 50; attempt++) {
+    if (rest[0]?.theme !== fresh[fresh.length - 1]?.theme && rest[rest.length - 1]?.theme !== fresh[0]?.theme) break;
+    rest = mixBackgroundScenes(older, random);
+  }
+  return [...fresh, ...rest];
+}
+
+const validOrder = (ordered: Scene[]) => {
+  const freshCount = GENERATED_BACKGROUND_SCENES.filter(isFresh).length;
+  return ordered.every((scene, index) => scene.theme !== ordered[(index + 1) % ordered.length]?.theme) &&
+    ordered.every((scene, index) => isFresh(scene) === index < freshCount);
+};
+
 export function getMixedBackgroundScenes() {
   try {
     const stored: unknown = JSON.parse(localStorage.getItem(ORDER_KEY) ?? 'null');
     if (Array.isArray(stored) && stored.length === GENERATED_BACKGROUND_SCENES.length && new Set(stored).size === stored.length) {
       const ordered = stored.map(id => GENERATED_BACKGROUND_SCENES.find(scene => scene.id === id));
-      if (ordered.every((scene): scene is typeof GENERATED_BACKGROUND_SCENES[number] => !!scene) &&
-          ordered.every((scene, index) => scene.theme !== ordered[(index + 1) % ordered.length]?.theme)) return ordered;
+      if (ordered.every((scene): scene is Scene => !!scene) && validOrder(ordered)) return ordered;
     }
   } catch { /* optional local storage */ }
-  const ordered = mixBackgroundScenes(GENERATED_BACKGROUND_SCENES);
+  const ordered = orderBackgroundScenes();
   try { localStorage.setItem(ORDER_KEY, JSON.stringify(ordered.map(scene => scene.id))); } catch { /* session order */ }
   return ordered;
 }
-
 export const nextBackgroundScene = (index: number) =>
   (index + 1) % GENERATED_BACKGROUND_SCENES.length;
