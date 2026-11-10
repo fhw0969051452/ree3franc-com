@@ -126,7 +126,7 @@ export const MiniPreviewPlayer = ({
         }}
       />
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="text-white/45 text-[10px] tracking-[0.3em] uppercase animate-pulse">
+        <span className="text-white/45 text-[10px] tracking-[0.3em] uppercase">
           ● Lecture
         </span>
       </div>

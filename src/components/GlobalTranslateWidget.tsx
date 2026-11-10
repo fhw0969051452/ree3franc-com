@@ -58,7 +58,7 @@ export function GlobalTranslateWidget() {
           <div className="relative flex h-8 w-8 items-center justify-center [transform-style:preserve-3d] animate-[spin_8s_linear_infinite]">
             <div className="absolute inset-0 rounded-full border-[1.5px] border-sky-400/70 shadow-[0_0_10px_rgba(56,189,248,0.5)] [transform:rotateX(60deg)] group-hover:border-sky-300 transition-colors" />
             <div className="absolute inset-0 rounded-full border-[1.5px] border-fuchsia-400/70 shadow-[0_0_10px_rgba(232,121,249,0.5)] [transform:rotateY(60deg)] group-hover:border-fuchsia-300 transition-colors" />
-            <Globe className="absolute inset-0 m-auto h-5 w-5 text-white/80 animate-pulse drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]" strokeWidth={1.5} />
+            <Globe className="absolute inset-0 m-auto h-5 w-5 text-white/80 drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]" strokeWidth={1.5} />
           </div>
         </button>
       )}
