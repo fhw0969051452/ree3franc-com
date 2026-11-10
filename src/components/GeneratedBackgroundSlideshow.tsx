@@ -35,6 +35,8 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
         // Only the visible clip runs; the incoming one waits on its first frame.
         if (suspended || document.hidden || slot !== active) video.pause();
         else if (!video.ended && pending === null) void video.play().catch(() => {});
+        // Finished clip whose successor failed to load: try the next one.
+        else if (video.ended && pending === null) advance(slot);
       });
     };
     refresh();
@@ -70,6 +72,7 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
       setActive(slot);
       setPending(null);
       setFading(false);
+      recovery.current = null;
       const incoming = refs.current[slot];
       if (incoming && !suspended && !document.hidden) void incoming.play().catch(() => {});
     }, FADE_MS);
