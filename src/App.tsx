@@ -220,24 +220,24 @@ const AppShell = () => {
           <AnimatePresence mode="wait">
             <Routes location={location} key={location.pathname}>
               {APP_ROUTES.map((r) => (
-                <Route key={r.path} path={r.path} element={<motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} transition={{ duration: 0.3 }} className="w-full h-full">{r.element}</motion.div>} />
+                <Route key={r.path} path={r.path} element={<div className="w-full h-full">{r.element}</motion.div>} />
               ))}
               {LOCALE_PREFIXES.flatMap((lang) =>
                 APP_ROUTES.map((r) => (
                   <Route
                     key={`${lang}-${r.path}`}
                     path={r.path === "/" ? `/${lang}` : `/${lang}${r.path}`}
-                    element={<motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} transition={{ duration: 0.3 }} className="w-full h-full">{r.element}</motion.div>}
+                    element={<div className="w-full h-full">{r.element}</motion.div>}
                   />
                 )),
               )}
               {REDIRECTS.map((r) => (
                 <Route key={`redir-${r.from}`} path={r.from} element={<Navigate to={r.to} replace />} />
               ))}
-              <Route path="/admin/sync" element={<motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} transition={{ duration: 0.3 }} className="w-full h-full"><SyncDashboard /></motion.div>} />
-              <Route path="/admin/annonces" element={<motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} transition={{ duration: 0.3 }} className="w-full h-full"><AnnouncementManager /></motion.div>} />
+              <Route path="/admin/sync" element={<div className="w-full h-full"><SyncDashboard /></motion.div>} />
+              <Route path="/admin/annonces" element={<div className="w-full h-full"><AnnouncementManager /></motion.div>} />
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
-              <Route path="/login" element={<motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} transition={{ duration: 0.3 }} className="w-full h-full"><Login /></motion.div>} />
+              <Route path="/login" element={<div className="w-full h-full"><Login /></motion.div>} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
