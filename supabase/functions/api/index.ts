@@ -535,6 +535,11 @@ function normalizeImageUrl(raw: string | null | undefined): string | null {
       (host === "youtu.be" ? parsed.pathname.slice(1) : "");
     return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
   }
+  // Prime Video / Amazon originals can exceed the size limit: ask Amazon's CDN for a 1000 px copy.
+  if (/(^|\.)(media-amazon|ssl-images-amazon)\.com$/.test(host) && /\._V1_\.(jpe?g|png|webp)$/i.test(parsed.pathname)) {
+    parsed.pathname = parsed.pathname.replace(/\._V1_\.(jpe?g|png|webp)$/i, "._V1_SX1000_.$1");
+    return parsed.toString();
+  }
   return raw;
 }
 
