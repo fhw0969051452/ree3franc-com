@@ -252,3 +252,4 @@
 - [ ] Relais d'images : accepter ADN, Prime Video, Crunchyroll et autres plateformes (fin des refus 403).
 - [ ] Suivi Google sur animeofficiel.com : pages, affiches, bandes-annonces (relevé ponctuel).
 - [ ] Envoyer les plans par catégorie (films, séries, anime/manga) à Search Console.
+- [ ] Diaporama de fond : les 7 vidéos ajoutées le 10 nov passent en premier, avant les anciennes.
