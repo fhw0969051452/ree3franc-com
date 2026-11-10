@@ -40,28 +40,34 @@ import clip19 from '@/assets/background-november/WpOn87fM5522522X8wWyPav.mp4.ass
 import poster19 from '@/assets/background-november/WpOn87fM5522522X8wWyPav.jpg.asset.json';
 
 export const GENERATED_BACKGROUND_SCENES = [
-  { id: 'uploaded-01', theme: 'human', url: clip0.url, poster: poster0.url },
-  { id: 'uploaded-02', theme: 'ice-race', url: clip1.url, poster: poster1.url },
-  { id: 'uploaded-03', theme: 'ice-race', url: clip2.url, poster: poster2.url },
-  { id: 'uploaded-04', theme: 'future-city', url: clip3.url, poster: poster3.url },
-  { id: 'uploaded-05', theme: 'portal', url: clip4.url, poster: poster4.url },
-  { id: 'uploaded-06', theme: 'desert', url: clip5.url, poster: poster5.url },
-  { id: 'uploaded-07', theme: 'ice-race', url: clip6.url, poster: poster6.url },
-  { id: 'uploaded-08', theme: 'portal', url: clip7.url, poster: poster7.url },
-  { id: 'uploaded-09', theme: 'water', url: clip8.url, poster: poster8.url },
-  { id: 'uploaded-10', theme: 'portal', url: clip9.url, poster: poster9.url },
-  { id: 'uploaded-11', theme: 'water', url: clip10.url, poster: poster10.url },
-  { id: 'uploaded-12', theme: 'portal', url: clip11.url, poster: poster11.url },
-  { id: 'uploaded-13', theme: 'ice-race', url: clip12.url, poster: poster12.url },
+  { id: 'uploaded-01', theme: 'homme', url: clip0.url, poster: poster0.url },
+  { id: 'uploaded-02', theme: 'quad', url: clip1.url, poster: poster1.url },
+  { id: 'uploaded-03', theme: 'quad', url: clip2.url, poster: poster2.url },
+  { id: 'uploaded-04', theme: 'ville', url: clip3.url, poster: poster3.url },
+  { id: 'uploaded-05', theme: 'femme', url: clip4.url, poster: poster4.url },
+  { id: 'uploaded-06', theme: 'quad', url: clip5.url, poster: poster5.url },
+  { id: 'uploaded-07', theme: 'quad', url: clip6.url, poster: poster6.url },
+  { id: 'uploaded-08', theme: 'femme', url: clip7.url, poster: poster7.url },
+  { id: 'uploaded-09', theme: 'jetski', url: clip8.url, poster: poster8.url },
+  { id: 'uploaded-10', theme: 'femme', url: clip9.url, poster: poster9.url },
+  { id: 'uploaded-11', theme: 'jetski', url: clip10.url, poster: poster10.url },
+  { id: 'uploaded-12', theme: 'femme', url: clip11.url, poster: poster11.url },
+  { id: 'uploaded-13', theme: 'quad', url: clip12.url, poster: poster12.url },
   // Vidéos ajoutées le 10/11/2026 : elles passent en tête du diaporama, avant les anciennes.
-  { id: 'uploaded-14', theme: 'starship', url: clip13.url, poster: poster13.url, fresh: true },
-  { id: 'uploaded-15', theme: 'starship', url: clip14.url, poster: poster14.url, fresh: true },
-  { id: 'uploaded-16', theme: 'starship', url: clip15.url, poster: poster15.url, fresh: true },
-  { id: 'uploaded-17', theme: 'desert', url: clip16.url, poster: poster16.url, fresh: true },
-  { id: 'uploaded-18', theme: 'wolves', url: clip17.url, poster: poster17.url, fresh: true },
-  { id: 'uploaded-19', theme: 'wolves', url: clip18.url, poster: poster18.url, fresh: true },
-  { id: 'uploaded-20', theme: 'wolves', url: clip19.url, poster: poster19.url, fresh: true },
+  { id: 'uploaded-14', theme: 'vaisseau', url: clip13.url, poster: poster13.url, fresh: true },
+  { id: 'uploaded-15', theme: 'vaisseau', url: clip14.url, poster: poster14.url, fresh: true },
+  { id: 'uploaded-16', theme: 'vaisseau', url: clip15.url, poster: poster15.url, fresh: true },
+  { id: 'uploaded-17', theme: 'voiture', url: clip16.url, poster: poster16.url, fresh: true },
+  { id: 'uploaded-18', theme: 'loup', url: clip17.url, poster: poster17.url, fresh: true },
+  { id: 'uploaded-19', theme: 'loup', url: clip18.url, poster: poster18.url, fresh: true },
+  { id: 'uploaded-20', theme: 'loup', url: clip19.url, poster: poster19.url, fresh: true },
 ] as const;
+
+/** Theme rotation requested by the owner: spaceship, wolf, jet ski, quad, then the others. */
+export const BACKGROUND_THEME_ROTATION = ['vaisseau', 'loup', 'jetski', 'quad', 'voiture', 'femme', 'ville', 'homme'] as const;
+
+const adjacentRepeat = (ordered: readonly { theme: string }[]) =>
+  ordered.length > 1 && ordered.some((scene, index) => scene.theme === ordered[(index + 1) % ordered.length]?.theme);
 
 /** Randomized circular ordering: each clip once, never adjacent matching themes. */
 export function mixBackgroundScenes<T extends { id: string; theme: string }>(scenes: readonly T[], random = Math.random): T[] {
@@ -83,27 +89,48 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-11-10';
+const ORDER_KEY = 'central:uploaded-background-order:2026-11-10b';
 type Scene = typeof GENERATED_BACKGROUND_SCENES[number];
-const isFresh = (scene: Scene) => 'fresh' in scene && scene.fresh === true;
+const isFresh = (scene: { fresh?: boolean }) => scene.fresh === true;
 
-/** Newest clips first, then the older ones; themes never repeat back to back, loop included. */
-export function orderBackgroundScenes(random = Math.random): Scene[] {
-  const fresh = mixBackgroundScenes(GENERATED_BACKGROUND_SCENES.filter(isFresh), random);
-  const older = GENERATED_BACKGROUND_SCENES.filter(scene => !isFresh(scene));
-  let rest = mixBackgroundScenes(older, random);
-  for (let attempt = 0; attempt < 50; attempt++) {
-    if (rest[0]?.theme !== fresh[fresh.length - 1]?.theme && rest[rest.length - 1]?.theme !== fresh[0]?.theme) break;
-    rest = mixBackgroundScenes(older, random);
+/**
+ * Newest clips lead each theme, and themes rotate (spaceship, wolf, jet ski, quad…)
+ * so the same theme never plays twice in a row, loop included.
+ */
+export function orderBackgroundScenes<T extends { id: string; theme: string; fresh?: boolean }>(
+  scenes: readonly T[] = GENERATED_BACKGROUND_SCENES as unknown as T[],
+  random = Math.random,
+): T[] {
+  const rotation: string[] = [...BACKGROUND_THEME_ROTATION];
+  scenes.forEach(scene => { if (!rotation.includes(scene.theme)) rotation.push(scene.theme); });
+  const queues = new Map<string, T[]>();
+  for (const theme of rotation) {
+    const clips = scenes.filter(scene => scene.theme === theme)
+      .map(scene => ({ scene, tie: random() }))
+      .sort((a, b) => Number(isFresh(b.scene)) - Number(isFresh(a.scene)) || a.tie - b.tie)
+      .map(({ scene }) => scene);
+    if (clips.length) queues.set(theme, clips);
   }
-  return [...fresh, ...rest];
+  const ordered: T[] = [];
+  let pointer = -1;
+  while (ordered.length < scenes.length) {
+    const remaining = scenes.length - ordered.length;
+    const last = ordered[ordered.length - 1]?.theme;
+    const first = ordered[0]?.theme;
+    const available = rotation.filter(theme => (queues.get(theme)?.length ?? 0) > 0 && theme !== last &&
+      !(remaining === 1 && theme === first));
+    if (!available.length) break;
+    // A theme holding more than half of what is left must go now, or it would end up back to back.
+    const urgent = available.find(theme => (queues.get(theme)!.length) * 2 > remaining);
+    const theme = urgent ?? available.find(candidate => rotation.indexOf(candidate) > pointer) ?? available[0];
+    pointer = rotation.indexOf(theme);
+    ordered.push(queues.get(theme)!.shift()!);
+  }
+  if (ordered.length !== scenes.length || adjacentRepeat(ordered)) return mixBackgroundScenes(scenes, random);
+  return ordered;
 }
 
-const validOrder = (ordered: Scene[]) => {
-  const freshCount = GENERATED_BACKGROUND_SCENES.filter(isFresh).length;
-  return ordered.every((scene, index) => scene.theme !== ordered[(index + 1) % ordered.length]?.theme) &&
-    ordered.every((scene, index) => isFresh(scene) === index < freshCount);
-};
+const validOrder = (ordered: Scene[]) => !adjacentRepeat(ordered);
 
 export function getMixedBackgroundScenes() {
   try {
@@ -113,7 +140,7 @@ export function getMixedBackgroundScenes() {
       if (ordered.every((scene): scene is Scene => !!scene) && validOrder(ordered)) return ordered;
     }
   } catch { /* optional local storage */ }
-  const ordered = orderBackgroundScenes();
+  const ordered = orderBackgroundScenes<Scene>();
   try { localStorage.setItem(ORDER_KEY, JSON.stringify(ordered.map(scene => scene.id))); } catch { /* session order */ }
   return ordered;
 }

@@ -2,7 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { getMixedBackgroundScenes, nextBackgroundScene } from '@/lib/generatedBackgroundScenes';
 import { registerSiteVideo, SOUND_PRIORITY } from '@/lib/siteSound';
 
-/** Two decoders only: retain the ended frame until the next clip is playing. */
+const FADE_MS = 800;
+/** An `ended` event this far before the real end is a network hiccup, not the end of the clip. */
+const EARLY_END_TOLERANCE_S = 0.6;
+
+/**
+ * Two decoders only. Each clip plays to its very last frame; the next clip then fades in
+ * on its first frame (still paused) and only starts once fully visible, so no second of
+ * either clip is hidden by the transition.
+ */
 export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean }) {
   const refs = useRef<(HTMLVideoElement | null)[]>([null, null]);
   const [scenes] = useState(getMixedBackgroundScenes);
@@ -11,6 +19,7 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
   const [pending, setPending] = useState<number | null>(null);
   const [fading, setFading] = useState(false);
   const transitionTimer = useRef<ReturnType<typeof setTimeout>>();
+  const recovery = useRef<{ scene: string; time: number } | null>(null);
 
   useEffect(() => {
     const video = refs.current[active];
@@ -23,8 +32,11 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
       refs.current.forEach((video, slot) => {
         if (!video) return;
         if (slot !== active) video.muted = true;
-        if (suspended || document.hidden || (slot !== active && slot !== pending)) video.pause();
-        else if (!video.ended) void video.play().catch(() => {});
+        // Only the visible clip runs; the incoming one waits on its first frame.
+        if (suspended || document.hidden || slot !== active) video.pause();
+        else if (!video.ended && pending === null) void video.play().catch(() => {});
+        // Finished clip whose successor failed to load: try the next one.
+        else if (video.ended && pending === null) advance(slot);
       });
     };
     refresh();
@@ -37,38 +49,79 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
       document.removeEventListener('visibilitychange', refresh);
       window.removeEventListener('pointerdown', refresh);
       window.removeEventListener('keydown', refresh);
-      refs.current.forEach(video => video?.pause());
     };
   }, [suspended, active, pending, slots]);
 
-  useEffect(() => () => { clearTimeout(transitionTimer.current); }, []);
+  useEffect(() => () => {
+    clearTimeout(transitionTimer.current);
+    refs.current.forEach(video => video?.pause());
+  }, []);
 
-  const advance = (slot: number) => {
-    if (slot !== active || pending !== null || suspended || document.hidden) return;
-    const nextSlot = 1 - active;
-    setPending(nextSlot);
-    const next = refs.current[nextSlot];
-    if (next) {
-      next.currentTime = 0;
-      void next.play().catch(() => {});
-    }
-  };
-
-  const reveal = (slot: number) => {
-    if (slot !== pending || fading) return;
+  const startFade = (slot: number) => {
+    if (fading) return;
     setFading(true);
     clearTimeout(transitionTimer.current);
     transitionTimer.current = setTimeout(() => {
-      refs.current[active]?.pause();
+      const outgoing = active;
+      refs.current[outgoing]?.pause();
       setSlots(current => {
         const updated = [...current];
-        updated[active] = nextBackgroundScene(current[slot]);
+        updated[outgoing] = nextBackgroundScene(current[slot]);
         return updated;
       });
       setActive(slot);
       setPending(null);
       setFading(false);
-    }, 800);
+      recovery.current = null;
+      const incoming = refs.current[slot];
+      if (incoming && !suspended && !document.hidden) void incoming.play().catch(() => {});
+    }, FADE_MS);
+  };
+
+  const advance = (slot: number) => {
+    if (slot !== active || pending !== null || suspended || document.hidden) return;
+    const nextSlot = 1 - active;
+    const next = refs.current[nextSlot];
+    setPending(nextSlot);
+    if (!next) return;
+    next.pause();
+    if (next.currentTime !== 0) next.currentTime = 0;
+    // Fade in as soon as the first frame is decoded (otherwise onLoadedData does it).
+    if (next.readyState >= 2) startFade(nextSlot);
+  };
+
+  const handleEnded = (slot: number) => {
+    const video = refs.current[slot];
+    if (!video) return;
+    const { duration, currentTime } = video;
+    if (Number.isFinite(duration) && duration > 0 && currentTime < duration - EARLY_END_TOLERANCE_S) {
+      // Stopped short of the real end: resume instead of skipping the remaining seconds.
+      void video.play().catch(() => {});
+      return;
+    }
+    advance(slot);
+  };
+
+  const handleError = (slot: number) => {
+    const video = refs.current[slot];
+    const scene = scenes[slots[slot]];
+    if (slot === active && video && scene) {
+      // One reload attempt at the same moment before giving up on the clip.
+      if (recovery.current?.scene !== scene.id) {
+        recovery.current = { scene: scene.id, time: video.currentTime || 0 };
+        const resumeAt = recovery.current.time;
+        video.load();
+        video.addEventListener('loadedmetadata', () => {
+          video.currentTime = resumeAt;
+          if (!suspended && !document.hidden) void video.play().catch(() => {});
+        }, { once: true });
+        return;
+      }
+      advance(slot);
+    } else if (slot === pending) {
+      setPending(null);
+      setSlots(current => current.map((index, i) => i === slot ? nextBackgroundScene(index) : index));
+    }
   };
 
   return <div className="generated-background-slideshow" data-testid="generated-background-slideshow">
@@ -84,20 +137,16 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
         data-current={slot === active} data-scene={scene.id}
         data-testid={slot === active ? 'animated-full-background' : 'next-full-background'}
         onCanPlay={() => {
-          if (!suspended && !document.hidden && (slot === active || slot === pending)) {
+          if (!suspended && !document.hidden && slot === active && pending === null && !refs.current[slot]?.ended) {
             void refs.current[slot]?.play().catch(() => {});
           }
         }}
-        onPlaying={() => reveal(slot)} onEnded={() => advance(slot)}
-        onError={() => {
-          if (slot === active) advance(slot);
-          else if (slot === pending) {
-            setSlots(current => current.map((index, i) => i === slot ? nextBackgroundScene(index) : index));
-          }
-        }}
+        onLoadedData={() => { if (slot === pending) startFade(slot); }}
+        onEnded={() => handleEnded(slot)}
+        onError={() => handleError(slot)}
         controlsList="nodownload noremoteplayback" disablePictureInPicture disableRemotePlayback
         data-protected-media aria-hidden="true">
-        <source src={scene.url} type="video/mp4" />
+        <source src={scene.url} type="video/mp4" onError={() => handleError(slot)} />
       </video>;
     })}
   </div>;
