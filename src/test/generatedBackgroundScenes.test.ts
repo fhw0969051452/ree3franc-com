@@ -9,7 +9,7 @@ const seeded = (seed: number) => {
   };
 };
 const TOTAL = GENERATED_BACKGROUND_SCENES.length;
-const isFresh = (scene: { fresh?: boolean }) => scene.fresh === true;
+const isFresh = (scene: { id: string; fresh?: boolean }) => scene.fresh === true;
 
 describe('generated full-background playlist', () => {
   beforeEach(() => localStorage.clear());

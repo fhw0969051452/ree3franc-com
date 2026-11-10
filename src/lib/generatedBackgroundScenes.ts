@@ -37,7 +37,9 @@ import poster17 from '@/assets/background-november/WpOn87fM555141422X8wWyPav.jpg
 import clip19 from '@/assets/background-november/WpOn87fM5522522X8wWyPav.mp4.asset.json';
 import poster19 from '@/assets/background-november/WpOn87fM5522522X8wWyPav.jpg.asset.json';
 
-export const GENERATED_BACKGROUND_SCENES = [
+export type BackgroundScene = { id: string; theme: string; url: string; poster: string; fresh?: boolean };
+
+export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-01', theme: 'homme', url: clip0.url, poster: poster0.url },
   { id: 'uploaded-02', theme: 'quad', url: clip1.url, poster: poster1.url },
   { id: 'uploaded-03', theme: 'quad', url: clip2.url, poster: poster2.url },
@@ -58,7 +60,7 @@ export const GENERATED_BACKGROUND_SCENES = [
   { id: 'uploaded-17', theme: 'voiture', url: clip16.url, poster: poster16.url, fresh: true },
   { id: 'uploaded-18', theme: 'loup', url: clip17.url, poster: poster17.url, fresh: true },
   { id: 'uploaded-20', theme: 'loup', url: clip19.url, poster: poster19.url, fresh: true },
-] as const;
+];
 
 /** Theme rotation requested by the owner: spaceship, jet ski, quad, then the others. */
 export const BACKGROUND_THEME_ROTATION = ['vaisseau', 'jetski', 'quad', 'voiture', 'femme', 'ville', 'homme'] as const;
@@ -89,15 +91,15 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
 }
 
 const ORDER_KEY = 'central:uploaded-background-order:2026-11-10c';
-type Scene = typeof GENERATED_BACKGROUND_SCENES[number];
-const isFresh = (scene: { fresh?: boolean }) => scene.fresh === true;
+type Scene = BackgroundScene;
+const isFresh = (scene: { id: string; fresh?: boolean }) => scene.fresh === true;
 
 /**
  * Newest clips lead each theme, and themes rotate (spaceship, wolf, jet ski, quad…)
  * so the same theme never plays twice in a row, loop included.
  */
 export function orderBackgroundScenes<T extends { id: string; theme: string; fresh?: boolean }>(
-  scenes: readonly T[] = GENERATED_BACKGROUND_SCENES as unknown as T[],
+  scenes: readonly T[] = GENERATED_BACKGROUND_SCENES as readonly T[],
   random = Math.random,
 ): T[] {
   const deferredThemes: readonly string[] = BACKGROUND_DEFERRED_THEMES;
