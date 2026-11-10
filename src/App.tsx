@@ -3,7 +3,6 @@ import { useEffect, useLayoutEffect } from "react";
 import { initPanelDrag } from "@/lib/panelDrag";
 import { initPanelTint } from "@/lib/panelTint";
 import { applyButtonAppearance } from "@/lib/buttonAppearance";
-import { AnimatePresence, motion } from "framer-motion";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
@@ -217,31 +216,31 @@ const AppShell = () => {
           <Sonner />
           {!isHubPreviewRoute && <GlobalPiPWidget />}
           <OfflineIndicator />
-          <AnimatePresence mode="wait">
+          <>
             <Routes location={location} key={location.pathname}>
               {APP_ROUTES.map((r) => (
-                <Route key={r.path} path={r.path} element={<div className="w-full h-full">{r.element}</motion.div>} />
+                <Route key={r.path} path={r.path} element={<div className="w-full h-full">{r.element}</div>} />
               ))}
               {LOCALE_PREFIXES.flatMap((lang) =>
                 APP_ROUTES.map((r) => (
                   <Route
                     key={`${lang}-${r.path}`}
                     path={r.path === "/" ? `/${lang}` : `/${lang}${r.path}`}
-                    element={<div className="w-full h-full">{r.element}</motion.div>}
+                    element={<div className="w-full h-full">{r.element}</div>}
                   />
                 )),
               )}
               {REDIRECTS.map((r) => (
                 <Route key={`redir-${r.from}`} path={r.from} element={<Navigate to={r.to} replace />} />
               ))}
-              <Route path="/admin/sync" element={<div className="w-full h-full"><SyncDashboard /></motion.div>} />
-              <Route path="/admin/annonces" element={<div className="w-full h-full"><AnnouncementManager /></motion.div>} />
+              <Route path="/admin/sync" element={<div className="w-full h-full"><SyncDashboard /></div>} />
+              <Route path="/admin/annonces" element={<div className="w-full h-full"><AnnouncementManager /></div>} />
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
-              <Route path="/login" element={<div className="w-full h-full"><Login /></motion.div>} />
+              <Route path="/login" element={<div className="w-full h-full"><Login /></div>} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
-          </AnimatePresence>
+          </>
       {!isHubPreviewRoute && <LoginSidePanel />}
       {!isHubPreviewRoute && <CartDrawer />}
       {!isHubPreviewRoute && <Footer />}
