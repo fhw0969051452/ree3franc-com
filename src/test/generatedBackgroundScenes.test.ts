@@ -9,7 +9,7 @@ const seeded = (seed: number) => {
   };
 };
 const TOTAL = GENERATED_BACKGROUND_SCENES.length;
-const isFresh = (scene: { fresh?: boolean }) => scene.fresh === true;
+const isFresh = (scene: { id: string; fresh?: boolean }) => scene.fresh === true;
 
 describe('generated full-background playlist', () => {
   beforeEach(() => localStorage.clear());
@@ -24,16 +24,21 @@ describe('generated full-background playlist', () => {
       ordered.forEach((scene, index) => expect(scene.theme).not.toBe(ordered[(index + 1) % ordered.length]?.theme));
     }
   });
-  it('alternates spaceship, wolf, jet ski then quad at the start, newest clip first in each theme', () => {
+  it('no longer contains the removed two-wolves oasis clip', () => {
+    expect(TOTAL).toBe(19);
+    expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
+  });
+  it('alternates spaceship, jet ski then quad, newest first per theme, wolves at the end of the cycle', () => {
     for (let seed = 1; seed <= 50; seed++) {
       const ordered = orderBackgroundScenes(GENERATED_BACKGROUND_SCENES, seeded(seed));
-      expect(ordered.slice(0, 4).map(scene => scene.theme)).toEqual(['vaisseau', 'loup', 'jetski', 'quad']);
+      expect(ordered.slice(0, 3).map(scene => scene.theme)).toEqual(['vaisseau', 'jetski', 'quad']);
       expect(isFresh(ordered[0])).toBe(true);
-      expect(isFresh(ordered[1])).toBe(true);
+      const wolfPositions = ordered.flatMap((scene, index) => scene.theme === 'loup' ? [index] : []);
+      expect(wolfPositions).toEqual([TOTAL - 3, TOTAL - 1]);
       expect(new Set(ordered.map(scene => scene.id)).size).toBe(TOTAL);
       ordered.forEach((scene, index) => expect(scene.theme).not.toBe(ordered[(index + 1) % ordered.length]?.theme));
       // Within a theme, every newer clip plays before any older one.
-      for (const theme of BACKGROUND_THEME_ROTATION) {
+      for (const theme of [...BACKGROUND_THEME_ROTATION, 'loup']) {
         const flags = ordered.filter(scene => scene.theme === theme).map(isFresh);
         expect(flags).toEqual([...flags].sort((a, b) => Number(b) - Number(a)));
       }

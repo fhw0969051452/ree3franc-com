@@ -13,7 +13,7 @@
 - Share rubric neon rims through layered CSS backgrounds and an animated angle token, not overlays or element transforms, so navigation, carousel geometry and fixed labels remain intact.
 - Use CDN pointers and versioned icons; logo/decorative videos retain posters. Share viewport-aware decorative playback (muted, gesture/watchdog retry, not gated by OS reduced-motion since the owner requires visible playback) to avoid offscreen decoding and runtime AI.
 - Derive favicon and install icons from the same original branding asset without cropping or filters; retain compatible old icon URLs so static pages share the current identity before regeneration.
-- Keep full-background uploads in a locally persisted, theme-alternating circular CDN playlist with two buffered decoders and ended-driven fades; contain original frames without stretching and register only the active decoder with shared sound priority, leaving other media preferences independent.
+- Keep full-background uploads in a locally persisted circular CDN playlist ordered by a data-driven theme rotation (deferred themes close the cycle) with two buffered decoders; fade the next clip in paused on its first frame after a verified real end, so transitions never hide any part of a clip; contain frames without stretching and register only the active decoder with shared sound priority.
 - Keep Footer outside routes; resolve banner URL/identity together, advance on ended and retain decoded frames through fades to prevent flashes; respect local quiet-reading/focal settings.
 - Use LocaleContext and static UI dictionaries for instant interface localization without paid translation services or reloads; scope custom background images and slideshow selections by locale.
 - Share virtualized 3D carousels for catalogue media; circular indices avoid endpoints, offline trailer manifests avoid runtime searches; keep settings independently scrolling.
@@ -33,3 +33,4 @@
 - Consolidate SEO canonicals on the primary domain and regenerate static pages/sitemaps in prebuild with best-effort postbuild notifications; do not create runtime SEO jobs or treat URL Inspection as an indexing request.
 - MagnifierLens in AppShell briefly shows wheel zoom (1–3) on cards/carousels/text; use individual CSS scale, restore styles on exit, exclude forms/backdrop; MagnifierBubble stores `magnifier-enabled` locally.
 - Scope copy deterrents to media to preserve forms/navigation; OS screenshots cannot be blocked by website code.
+- Merge the device-local Actus archive by each article's original link (slug/id only as fallback), never by title, never storing temporary blob URLs, and never writing fewer entries than before, so archived articles persist indefinitely without being overwritten.

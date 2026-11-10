@@ -34,12 +34,12 @@ import clip16 from '@/assets/background-november/WpOn87fM55414152522X8wWyPav.mp4
 import poster16 from '@/assets/background-november/WpOn87fM55414152522X8wWyPav.jpg.asset.json';
 import clip17 from '@/assets/background-november/WpOn87fM555141422X8wWyPav.mp4.asset.json';
 import poster17 from '@/assets/background-november/WpOn87fM555141422X8wWyPav.jpg.asset.json';
-import clip18 from '@/assets/background-november/WpOn87fM5554144122X8wWyPav.mp4.asset.json';
-import poster18 from '@/assets/background-november/WpOn87fM5554144122X8wWyPav.jpg.asset.json';
 import clip19 from '@/assets/background-november/WpOn87fM5522522X8wWyPav.mp4.asset.json';
 import poster19 from '@/assets/background-november/WpOn87fM5522522X8wWyPav.jpg.asset.json';
 
-export const GENERATED_BACKGROUND_SCENES = [
+export type BackgroundScene = { id: string; theme: string; url: string; poster: string; fresh?: boolean };
+
+export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-01', theme: 'homme', url: clip0.url, poster: poster0.url },
   { id: 'uploaded-02', theme: 'quad', url: clip1.url, poster: poster1.url },
   { id: 'uploaded-03', theme: 'quad', url: clip2.url, poster: poster2.url },
@@ -59,12 +59,13 @@ export const GENERATED_BACKGROUND_SCENES = [
   { id: 'uploaded-16', theme: 'vaisseau', url: clip15.url, poster: poster15.url, fresh: true },
   { id: 'uploaded-17', theme: 'voiture', url: clip16.url, poster: poster16.url, fresh: true },
   { id: 'uploaded-18', theme: 'loup', url: clip17.url, poster: poster17.url, fresh: true },
-  { id: 'uploaded-19', theme: 'loup', url: clip18.url, poster: poster18.url, fresh: true },
   { id: 'uploaded-20', theme: 'loup', url: clip19.url, poster: poster19.url, fresh: true },
-] as const;
+];
 
-/** Theme rotation requested by the owner: spaceship, wolf, jet ski, quad, then the others. */
-export const BACKGROUND_THEME_ROTATION = ['vaisseau', 'loup', 'jetski', 'quad', 'voiture', 'femme', 'ville', 'homme'] as const;
+/** Theme rotation requested by the owner: spaceship, jet ski, quad, then the others. */
+export const BACKGROUND_THEME_ROTATION = ['vaisseau', 'jetski', 'quad', 'voiture', 'femme', 'ville', 'homme'] as const;
+/** Themes the owner wants played after all the others, at the end of each cycle. */
+export const BACKGROUND_DEFERRED_THEMES = ['loup'] as const;
 
 const adjacentRepeat = (ordered: readonly { theme: string }[]) =>
   ordered.length > 1 && ordered.some((scene, index) => scene.theme === ordered[(index + 1) % ordered.length]?.theme);
@@ -89,23 +90,29 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-11-10b';
-type Scene = typeof GENERATED_BACKGROUND_SCENES[number];
-const isFresh = (scene: { fresh?: boolean }) => scene.fresh === true;
+const ORDER_KEY = 'central:uploaded-background-order:2026-11-10c';
+type Scene = BackgroundScene;
+const isFresh = (scene: { id: string; fresh?: boolean }) => scene.fresh === true;
 
 /**
  * Newest clips lead each theme, and themes rotate (spaceship, wolf, jet ski, quad…)
  * so the same theme never plays twice in a row, loop included.
  */
 export function orderBackgroundScenes<T extends { id: string; theme: string; fresh?: boolean }>(
-  scenes: readonly T[] = GENERATED_BACKGROUND_SCENES as unknown as T[],
+  scenes: readonly T[] = GENERATED_BACKGROUND_SCENES as unknown as readonly T[],
   random = Math.random,
 ): T[] {
+  const deferredThemes: readonly string[] = BACKGROUND_DEFERRED_THEMES;
+  const deferred = scenes.filter(scene => deferredThemes.includes(scene.theme))
+    .map(scene => ({ scene, tie: random() }))
+    .sort((a, b) => Number(isFresh(b.scene)) - Number(isFresh(a.scene)) || a.tie - b.tie)
+    .map(({ scene }) => scene);
+  const main = scenes.filter(scene => !deferredThemes.includes(scene.theme));
   const rotation: string[] = [...BACKGROUND_THEME_ROTATION];
-  scenes.forEach(scene => { if (!rotation.includes(scene.theme)) rotation.push(scene.theme); });
+  main.forEach(scene => { if (!rotation.includes(scene.theme)) rotation.push(scene.theme); });
   const queues = new Map<string, T[]>();
   for (const theme of rotation) {
-    const clips = scenes.filter(scene => scene.theme === theme)
+    const clips = main.filter(scene => scene.theme === theme)
       .map(scene => ({ scene, tie: random() }))
       .sort((a, b) => Number(isFresh(b.scene)) - Number(isFresh(a.scene)) || a.tie - b.tie)
       .map(({ scene }) => scene);
@@ -113,8 +120,8 @@ export function orderBackgroundScenes<T extends { id: string; theme: string; fre
   }
   const ordered: T[] = [];
   let pointer = -1;
-  while (ordered.length < scenes.length) {
-    const remaining = scenes.length - ordered.length;
+  while (ordered.length < main.length) {
+    const remaining = main.length - ordered.length;
     const last = ordered[ordered.length - 1]?.theme;
     const first = ordered[0]?.theme;
     const available = rotation.filter(theme => (queues.get(theme)?.length ?? 0) > 0 && theme !== last &&
@@ -126,7 +133,12 @@ export function orderBackgroundScenes<T extends { id: string; theme: string; fre
     pointer = rotation.indexOf(theme);
     ordered.push(queues.get(theme)!.shift()!);
   }
-  if (ordered.length !== scenes.length || adjacentRepeat(ordered)) return mixBackgroundScenes(scenes, random);
+  if (ordered.length !== main.length) return mixBackgroundScenes(scenes, random);
+  // Deferred clips close the cycle, each followed by one other clip so they never touch.
+  for (let i = 0; i < deferred.length; i++) {
+    ordered.splice(Math.max(0, ordered.length - 2 * i), 0, deferred[deferred.length - 1 - i]);
+  }
+  if (adjacentRepeat(ordered)) return mixBackgroundScenes(scenes, random);
   return ordered;
 }
 
