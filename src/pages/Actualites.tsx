@@ -1069,6 +1069,15 @@ function Actualites() {
     }, 5000);
     return () => clearInterval(interval);
   }, [heroPool.length]);
+  // Pictures of the rotating headline cards are fetched ahead, so each swap shows them at once.
+  useEffect(() => {
+    heroPool.forEach((entry) => {
+      if (typeof entry?.image !== "string" || !entry.image) return;
+      const picture = new Image();
+      picture.decoding = "async";
+      picture.src = displayImage(entry.image);
+    });
+  }, [heroPool]);
   const rotatingHero = heroPool[heroIndex] || topHero;
   const rotatingSideHero = useMemo(() => {
     if (heroPool.length < 3) return sideHero;
@@ -1367,8 +1376,8 @@ function Actualites() {
               <div className="grid gap-4 items-start">
               <NewsCard item={rotatingHero || topHero} priority testId={`actualites-hero-card-${(rotatingHero || topHero).slug}`} />
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-2">
-                {(rotatingSideHero.length ? rotatingSideHero : sideHero).map((item) => (
-                  <NewsCard key={item.slug} item={item} testId={`actualites-side-hero-card-${item.slug}`} />
+                {(rotatingSideHero.length ? rotatingSideHero : sideHero).map((item, slot) => (
+                  <NewsCard key={`side-hero-slot-${slot}`} item={item} testId={`actualites-side-hero-card-${item.slug}`} />
                 ))}
               </div>
               {heroPool.length > 1 && (
