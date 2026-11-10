@@ -41,4 +41,23 @@ try {
   /* stockage indisponible : rien à reprendre */
 }
 
+// v5 (10/11/2026) : le diaporama de fond démarre seul dès l'ouverture. Les anciennes
+// pauses enregistrées quand la pause était le réglage par défaut sont effacées une fois ;
+// une pause demandée ensuite par le visiteur reste respectée.
+const AUTOPLAY_KEY = "central20158.background-autoplay.v5";
+try {
+  if (typeof window !== "undefined" && localStorage.getItem(AUTOPLAY_KEY) !== "done") {
+    localStorage.removeItem("central:background-playback:v3");
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i);
+      if (!key || !/^central:border-backgrounds:v1:[^:]+$/.test(key)) continue;
+      const settings = JSON.parse(localStorage.getItem(key) || "null");
+      if (settings && typeof settings === "object") localStorage.setItem(key, JSON.stringify({ ...settings, playing: true }));
+    }
+    localStorage.setItem(AUTOPLAY_KEY, "done");
+  }
+} catch {
+  /* stockage indisponible : lecture automatique par défaut */
+}
+
 export {};

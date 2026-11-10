@@ -7,29 +7,29 @@ import {
 import { getBorderSettings } from "@/lib/borderBackgrounds";
 
 /**
- * Le grand fond et le ruban d'avant-plan démarrent en pause : le visiteur doit
- * lui-même demander la lecture, et son choix reste mémorisé.
+ * Le diaporama de fond démarre seul dès l'ouverture de la page (demande du 10/11/2026) ;
+ * une pause demandée par le visiteur reste mémorisée.
  */
-describe("background playback starts paused", () => {
+describe("background playback starts automatically", () => {
   beforeEach(() => {
     localStorage.clear();
   });
 
-  it("leaves the large background paused until the visitor asks for playback", () => {
-    expect(isBackgroundVideoPlaying("/")).toBe(false);
+  it("plays the large background on first visit without any click", () => {
+    expect(isBackgroundVideoPlaying("/")).toBe(true);
     expect(localStorage.getItem(BACKGROUND_VIDEO_PLAYBACK_KEY)).toBeNull();
   });
 
-  it("keeps the visitor's own choice once playback is requested", () => {
-    setBackgroundVideoPlaying(true, "/");
-    expect(isBackgroundVideoPlaying("/")).toBe(true);
+  it("keeps the visitor's own pause once requested", () => {
     setBackgroundVideoPlaying(false, "/");
     expect(isBackgroundVideoPlaying("/")).toBe(false);
+    setBackgroundVideoPlaying(true, "/");
+    expect(isBackgroundVideoPlaying("/")).toBe(true);
   });
 
-  it("starts the border ribbon paused on every locale", () => {
-    expect(getBorderSettings("fr").playing).toBe(false);
-    expect(getBorderSettings("en").playing).toBe(false);
+  it("starts the border ribbon playing on every locale", () => {
+    expect(getBorderSettings("fr").playing).toBe(true);
+    expect(getBorderSettings("en").playing).toBe(true);
   });
 });
 

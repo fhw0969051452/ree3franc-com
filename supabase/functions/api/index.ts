@@ -917,6 +917,12 @@ const EXTRA_IMAGE_HOSTS = [
   "nflxso.net", "feedburner.com", "googleusercontent.com", "wp.com", "livedoor.jp", "blogimg.jp",
   // Picture CDNs used by Eurogamer, IGN, Polygon, CBR and YouTube thumbnails.
   "gnwcdn.com", "ignimgs.com", "polygonimages.com", "cbrimages.com", "ytimg.com",
+  // Streaming platforms and catalogue artwork: ADN, Prime Video / Amazon, Crunchyroll,
+  // Netflix, Disney+, Apple TV+, Canal+, Max, Paramount+, TMDB, TVMaze, AniList, Metahub.
+  "animationdigitalnetwork.com", "animationdigitalnetwork.fr", "media-amazon.com", "ssl-images-amazon.com",
+  "primevideo.com", "aiv-cdn.net", "disney-plus.net", "bamgrid.com", "dssott.com", "mzstatic.com",
+  "canal-plus.com", "canalplus.com", "hbomaxcdn.com", "max.com", "paramountplus.com", "cbsistatic.com",
+  "tmdb.org", "tvmaze.com", "anilist.co", "metahub.space",
 ];
 function baseDomain(host: string) {
   return host.toLowerCase().replace(/^www\./, "").split(".").slice(-2).join(".");
