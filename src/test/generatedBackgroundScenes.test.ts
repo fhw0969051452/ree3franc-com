@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { GENERATED_BACKGROUND_SCENES, getMixedBackgroundScenes, mixBackgroundScenes, nextBackgroundScene, orderBackgroundScenes } from '@/lib/generatedBackgroundScenes';
+import { BACKGROUND_THEME_ROTATION, GENERATED_BACKGROUND_SCENES, getMixedBackgroundScenes, mixBackgroundScenes, nextBackgroundScene, orderBackgroundScenes } from '@/lib/generatedBackgroundScenes';
 
 const seeded = (seed: number) => {
   let value = seed;
@@ -8,37 +8,43 @@ const seeded = (seed: number) => {
     return value / 2147483647;
   };
 };
-const NEW_IDS = ['uploaded-14', 'uploaded-15', 'uploaded-16', 'uploaded-17', 'uploaded-18', 'uploaded-19', 'uploaded-20'];
+const TOTAL = GENERATED_BACKGROUND_SCENES.length;
+const isFresh = (scene: { fresh?: boolean }) => scene.fresh === true;
 
 describe('generated full-background playlist', () => {
   beforeEach(() => localStorage.clear());
-  it('holds the thirteen earlier clips plus the seven added on November 10, without duplicates', () => {
-    expect(GENERATED_BACKGROUND_SCENES).toHaveLength(20);
-    expect(new Set(GENERATED_BACKGROUND_SCENES.map(scene => scene.url)).size).toBe(20);
-    expect(new Set(GENERATED_BACKGROUND_SCENES.map(scene => scene.poster)).size).toBe(20);
+  it('holds each clip once, without duplicates', () => {
+    expect(new Set(GENERATED_BACKGROUND_SCENES.map(scene => scene.url)).size).toBe(TOTAL);
+    expect(new Set(GENERATED_BACKGROUND_SCENES.map(scene => scene.poster)).size).toBe(TOTAL);
   });
   it('mixes themes without consecutive repeats including the loop boundary', () => {
     for (let seed = 1; seed <= 50; seed++) {
       const ordered = mixBackgroundScenes(GENERATED_BACKGROUND_SCENES, seeded(seed));
-      expect(new Set(ordered.map(scene => scene.id)).size).toBe(20);
+      expect(new Set(ordered.map(scene => scene.id)).size).toBe(TOTAL);
       ordered.forEach((scene, index) => expect(scene.theme).not.toBe(ordered[(index + 1) % ordered.length]?.theme));
     }
   });
-  it('plays the seven newest videos first, before any older one, with no theme twice in a row', () => {
+  it('alternates spaceship, wolf, jet ski then quad at the start, newest clip first in each theme', () => {
     for (let seed = 1; seed <= 50; seed++) {
-      const ordered = orderBackgroundScenes(seeded(seed));
-      expect(ordered.slice(0, 7).map(scene => scene.id).sort()).toEqual(NEW_IDS);
-      expect(new Set(ordered.map(scene => scene.id)).size).toBe(20);
+      const ordered = orderBackgroundScenes(GENERATED_BACKGROUND_SCENES, seeded(seed));
+      expect(ordered.slice(0, 4).map(scene => scene.theme)).toEqual(['vaisseau', 'loup', 'jetski', 'quad']);
+      expect(isFresh(ordered[0])).toBe(true);
+      expect(isFresh(ordered[1])).toBe(true);
+      expect(new Set(ordered.map(scene => scene.id)).size).toBe(TOTAL);
       ordered.forEach((scene, index) => expect(scene.theme).not.toBe(ordered[(index + 1) % ordered.length]?.theme));
+      // Within a theme, every newer clip plays before any older one.
+      for (const theme of BACKGROUND_THEME_ROTATION) {
+        const flags = ordered.filter(scene => scene.theme === theme).map(isFresh);
+        expect(flags).toEqual([...flags].sort((a, b) => Number(b) - Number(a)));
+      }
     }
   });
-  it('starts the slideshow on a new video and keeps the order across reloads', () => {
+  it('keeps the order across reloads', () => {
     const first = getMixedBackgroundScenes().map(scene => scene.id);
-    expect(NEW_IDS).toContain(first[0]);
     expect(getMixedBackgroundScenes().map(scene => scene.id)).toEqual(first);
   });
-  it('returns to the first scene only after the full twenty-video cycle', () => {
-    expect(nextBackgroundScene(18)).toBe(19);
-    expect(nextBackgroundScene(19)).toBe(0);
+  it('returns to the first scene only after the full cycle', () => {
+    expect(nextBackgroundScene(TOTAL - 2)).toBe(TOTAL - 1);
+    expect(nextBackgroundScene(TOTAL - 1)).toBe(0);
   });
 });
