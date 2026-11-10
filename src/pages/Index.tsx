@@ -1,6 +1,7 @@
 import { PageShell } from "@/components/PageShell";
 import HomeTrailerShowcase from "@/components/HomeTrailerShowcase";
-import momentsTopVideo from "@/assets/moments-top.mp4.asset.json";
+import momentsTopVideo from "@/assets/moments-wolves-oasis.mp4.asset.json";
+import momentsTopPoster from "@/assets/moments-wolves-oasis.jpg.asset.json";
 
 const Index = () => {
   return (
@@ -23,8 +24,9 @@ const Index = () => {
         <div data-banner-depth className="overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-2xl">
           <video
             src={momentsTopVideo.url}
+            poster={momentsTopPoster.url}
             className="block w-full object-contain"
-            style={{ aspectRatio: "1616 / 1280" }}
+            style={{ aspectRatio: "1920 / 832" }}
             autoPlay
             loop
             muted
