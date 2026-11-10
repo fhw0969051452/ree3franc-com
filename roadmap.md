@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Supprimer les scintillements/clignotements : bord gauche de /connexion puis chaque rubrique où un contenu ou panneau clignote.
 - [x] Grand fond : vidéo « deux loups à l’oasis » retirée (19 vidéos), lecture jusqu’à la dernière image puis fondu de la suivante en pause sur sa première image, ordre vaisseau/jet ski/quad… récentes d’abord, loups en fin de cycle ; 6 tests et lecture navigateur vérifiés (copies de test), non publié.
 - [x] Archives Actus : articles identifiés par leur lien d’origine (plus par le titre), champs et images d’origine jamais écrasés, aucune écriture plus petite que l’archive, stockage persistant demandé ; 4 tests réussis. Articles déjà écrasés auparavant non récupérables.
 - [x] Lecteur flottant : visuel Aquandé entier remplaçant l’ancien défaut même mémorisé, verre iOS neutre et commandes/rubriques néon ; fermeture/réouverture, import audio et persistance vérifiés ordinateur/mobile avec relais local de l’image CDN (accès direct non vérifié), 17 tests réussis, compilation OK ; autres vidéos et fonds conservés, non publié.
