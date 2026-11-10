@@ -245,11 +245,11 @@
 - [x] Réparer les affiches anime cassées (AniList).
 - [x] Boutons de version et « Disponible sur » dans Répertoire, présentation des trailers et pages de lecture.
 - [x] Plan de site : index sans imbrication, dates des vidéos.
-- [ ] Après publication : soumettre chaque plan du répertoire à Search Console pour lire le nombre d’affiches reçues (attend la publication).
+- [x] Après publication : chaque plan du répertoire soumis à Search Console (79 333 affiches reçues).
 
 ## Demandes du 10 nov 2026
 - [x] Diaporama de fond : lecture automatique dès l'ouverture (sans bouton Lecture).
 - [x] Relais d'images : accepter ADN, Prime Video, Crunchyroll et autres plateformes (fin des refus 403).
-- [ ] Suivi Google sur animeofficiel.com : pages, affiches, bandes-annonces (relevé ponctuel).
-- [ ] Envoyer les plans par catégorie (films, séries, anime/manga) à Search Console.
+- [x] Suivi Google sur animeofficiel.com : relevé ponctuel du 10 nov (162 pages web, 90 en Images, 395 en Vidéos).
+- [x] Envoyer les plans par catégorie (films, séries, anime/manga) à Search Console : 42 listes, 0 erreur.
 - [x] Diaporama de fond : les 7 vidéos ajoutées le 10 nov passent en premier, avant les anciennes.
