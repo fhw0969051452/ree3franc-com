@@ -54,8 +54,13 @@ const filled = (value: unknown) =>
  */
 export function mergeArchivedNews(existing: ArchivedNews[], incoming: ArchivedNews[], now = Date.now()): ArchivedNews[] {
   const byId = new Map<string, ArchivedNews>();
-  const add = (item: ArchivedNews, archivedAt: number) => {
-    if (!item || !(item.slug || item.title)) return;
+  const add = (raw: ArchivedNews, archivedAt: number) => {
+    if (!raw || !(raw.slug || raw.title)) return;
+    // Une copie locale affichée (blob:) n'est jamais enregistrée à la place de l'adresse d'origine.
+    const { __remoteImage, ...rest } = raw;
+    const item: ArchivedNews = { ...rest };
+    if (typeof __remoteImage === "string" && __remoteImage) item.image = __remoteImage;
+    for (const [key, value] of Object.entries(item)) if (typeof value === "string" && value.startsWith("blob:")) delete item[key];
     const id = archiveIdentity(item);
     if (!id) return;
     const previous = byId.get(id);
@@ -216,7 +221,7 @@ async function archiveNewsItemsInner(items: ArchivedNews[]): Promise<ArchivedNew
 
   const trimmed = mergeArchivedNews(existing, incoming); // conservation sans limite de durée ni de nombre
   // Garde-fou : une écriture ne doit jamais contenir moins d'articles qu'avant.
-  if (trimmed.length < existing.length) return existing;
+  if (trimmed.length < mergeArchivedNews(existing, []).length) return existing;
   try {
     await idbSetStrict(KEY, trimmed);
   } catch {
