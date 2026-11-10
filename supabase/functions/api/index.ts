@@ -1066,6 +1066,11 @@ async function handleArchiveImages(req: Request) {
       failed.push({ url: target, error: "bad-url" });
       continue;
     }
+    // Same approved picture sites as the relay: never an open fetcher.
+    if (!isAllowedImageHost(parsed.hostname)) {
+      failed.push({ url: target, error: "blocked-host" });
+      continue;
+    }
 
     const result = await fetchRemoteImage(parsed);
     if (result instanceof Response) {
