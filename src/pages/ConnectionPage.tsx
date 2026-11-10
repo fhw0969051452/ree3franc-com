@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { LoginSidePanel } from "@/components/LoginSidePanel";
 import { ConnectionBackgroundSlideshow } from "@/components/ConnectionBackgroundSlideshow";
 import "./ConnectionPage.css";
@@ -8,7 +7,6 @@ import "./ConnectionPage.css";
 export default function ConnectionPage() {
   return (
     <main className="connection-page directory-page">
-      <Helmet></Helmet>
       <ConnectionBackgroundSlideshow />
       <div className="connection-page-content">
         <header className="connection-page-header">

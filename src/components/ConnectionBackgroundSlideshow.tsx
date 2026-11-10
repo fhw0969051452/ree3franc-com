@@ -86,7 +86,9 @@ export function ConnectionBackgroundSlideshow() {
         setFading(false);
       });
     };
-    const onMediaChange = () => refresh();
+    // Later media updates only fill an empty background: a clip already on screen is never
+    // reshuffled and replaced, which made the page flash several times while opening.
+    const onMediaChange = () => { if (!clipsRef.current.length) refresh(); };
     window.addEventListener(BANNER_MEDIA_EVENT, onMediaChange);
     refresh();
     void loadBannerMedia();
