@@ -34,3 +34,4 @@
 - MagnifierLens in AppShell briefly shows wheel zoom (1–3) on cards/carousels/text; use individual CSS scale, restore styles on exit, exclude forms/backdrop; MagnifierBubble stores `magnifier-enabled` locally.
 - Scope copy deterrents to media to preserve forms/navigation; OS screenshots cannot be blocked by website code.
 - Merge the device-local Actus archive by each article's original link (slug/id only as fallback), never by title, never storing temporary blob URLs, and never writing fewer entries than before, so archived articles persist indefinitely without being overwritten.
+- Avoid blink-on-load: reveal-on-scroll only for content still below the fold, no route fade-outs, render-blocking shared stylesheets/fonts in index.html, and stable slot keys plus preloaded pictures for rotating menus/cards, so displayed content is never hidden and re-shown.

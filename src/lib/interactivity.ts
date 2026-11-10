@@ -124,6 +124,15 @@ function setupEnhancer(reduce: boolean, coarse: boolean) {
 
   const skipTilt = reduce || coarse;
 
+  // Only content still below the fold may be revealed later. Anything already on screen
+  // (or not laid out yet) stays visible, so nothing that was displayed ever blinks out and back.
+  const canReveal = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) return false;
+    if (el.closest('[role="dialog"], [data-radix-popper-content-wrapper], .fixed, [class*="carousel"]')) return false;
+    return r.top >= window.innerHeight;
+  };
+
   const enhance = (root: ParentNode) => {
     // Cards → 3D tilt + reveal
     root.querySelectorAll<HTMLElement>(CARD_SELECTOR).forEach((el) => {
@@ -136,7 +145,7 @@ function setupEnhancer(reduce: boolean, coarse: boolean) {
           el.classList.add("tilt-card");
         }
       }
-      if (io) {
+      if (io && canReveal(el)) {
         el.classList.add("fx-reveal");
         io.observe(el);
       }
@@ -159,6 +168,7 @@ function setupEnhancer(reduce: boolean, coarse: boolean) {
       root.querySelectorAll<HTMLElement>("section").forEach((el) => {
         if (el.dataset.fxSec) return;
         el.dataset.fxSec = "1";
+        if (!canReveal(el)) return;
         el.classList.add("fx-reveal-soft");
         io.observe(el);
       });

@@ -235,7 +235,7 @@ export const RecentEpisodesCarousel = () => {
               </span>
               <div className="absolute top-3 right-3 z-10 flex flex-col items-end gap-1.5">
                 {fresh && (
-                  <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white text-[10px] font-bold uppercase tracking-wider shadow-[0_0_18px_hsl(var(--primary)/0.5)] animate-pulse">
+                  <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white text-[10px] font-bold uppercase tracking-wider shadow-[0_0_18px_hsl(var(--primary)/0.5)]">
                     <Sparkles className="w-3 h-3" />
                     Nouveau
                   </span>

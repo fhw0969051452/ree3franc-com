@@ -29,7 +29,7 @@ export function NavSuggestionsIndicator({
       aria-label="Ouvrir suggestions intelligentes"
       title="Suggestions rapides pour vous"
     >
-      <div className="absolute inset-0 bg-white/10 animate-pulse mix-blend-overlay" />
+      <div className="absolute inset-0 bg-white/10 mix-blend-overlay" />
 
       <motion.div
         animate={{ rotate: 360 }}
@@ -43,7 +43,7 @@ export function NavSuggestionsIndicator({
       </motion.div>
 
       {/* Pulsing badge */}
-      <div className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-orange-400 animate-pulse shadow-[0_0_8px_rgba(251,146,60,0.8)]" />
+      <div className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-orange-400 shadow-[0_0_8px_rgba(251,146,60,0.8)]" />
     </motion.button>
   );
 }
