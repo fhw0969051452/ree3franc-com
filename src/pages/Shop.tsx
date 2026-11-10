@@ -269,7 +269,7 @@ const Shop = () => {
       <Helmet>
         <title>{t("shop")} | Central20158 — ree-3</title>
         <script type="application/ld+json">{JSON.stringify(shopStructuredData)}</script>
-        <link rel="stylesheet" href="/repertoire-theme.css" />
+        
       </Helmet>
       <div className="directory-page relative isolate min-h-screen" style={{ backgroundColor: look.bgColor }} data-testid="shop-page-bg">
         {look.bgVideo && <video src={look.bgVideo} autoPlay muted loop playsInline className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover" />}

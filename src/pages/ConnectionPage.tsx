@@ -8,7 +8,7 @@ import "./ConnectionPage.css";
 export default function ConnectionPage() {
   return (
     <main className="connection-page directory-page">
-      <Helmet><link rel="stylesheet" href="/repertoire-theme.css" /></Helmet>
+      <Helmet></Helmet>
       <ConnectionBackgroundSlideshow />
       <div className="connection-page-content">
         <header className="connection-page-header">
