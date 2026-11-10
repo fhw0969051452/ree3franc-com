@@ -246,3 +246,9 @@
 - [x] Boutons de version et « Disponible sur » dans Répertoire, présentation des trailers et pages de lecture.
 - [x] Plan de site : index sans imbrication, dates des vidéos.
 - [ ] Après publication : soumettre chaque plan du répertoire à Search Console pour lire le nombre d’affiches reçues (attend la publication).
+
+## Demandes du 10 nov 2026
+- [ ] Diaporama de fond : lecture automatique dès l'ouverture (sans bouton Lecture).
+- [ ] Relais d'images : accepter ADN, Prime Video, Crunchyroll et autres plateformes (fin des refus 403).
+- [ ] Suivi Google sur animeofficiel.com : pages, affiches, bandes-annonces (relevé ponctuel).
+- [ ] Envoyer les plans par catégorie (films, séries, anime/manga) à Search Console.

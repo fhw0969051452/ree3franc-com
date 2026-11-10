@@ -12,15 +12,15 @@ export function getBorderSettings(locale: string): Settings {
     const migrationKey = `${key(locale)}:two-space-backgrounds`;
     if (localStorage.getItem(migrationKey) !== 'done') {
       const previous = stored ? JSON.parse(stored) : {};
-    const restarted = { images: [], removed: [], ...previous, playing: false, mode: 'hidden' as const, pinned: false };
+    const restarted = { images: [], removed: [], ...previous, playing: true, mode: 'hidden' as const, pinned: false };
       restarted.removed = restarted.removed.filter((id: string) => !id.startsWith('border-') && !id.startsWith('garden-current-'));
       localStorage.setItem(key(locale), JSON.stringify(restarted));
       localStorage.setItem(migrationKey, 'done');
       return restarted;
     }
-    if (stored) return { images: [], removed: [], playing: false, mode: 'hidden', pinned: false, ...JSON.parse(stored) };
+    if (stored) return { images: [], removed: [], playing: true, mode: 'hidden', pinned: false, ...JSON.parse(stored) };
   } catch { /* use defaults */ }
-  return { images: [], removed: [], playing: false, mode: 'hidden', pinned: false };
+  return { images: [], removed: [], playing: true, mode: 'hidden', pinned: false };
 }
 export const getBorderImages = (locale: string) => [...defaults, ...getBorderSettings(locale).images];
 export function saveBorderSettings(locale: string, changes: Partial<Settings>): boolean {
