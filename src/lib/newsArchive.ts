@@ -16,12 +16,73 @@ export type ArchivedNews = Record<string, any> & {
   __imageKeys?: string[];
 };
 
-const keysOf = (item: ArchivedNews) =>
-  [
-    item.slug ? `s:${item.slug}` : "",
-    item.title ? `t:${String(item.title).trim().toLowerCase().replace(/\s+/g, " ")}` : "",
-    item.url ? `u:${String(item.url).split("?")[0].toLowerCase()}` : "",
-  ].filter(Boolean);
+const normalizeLink = (value: unknown) => {
+  if (typeof value !== "string" || !/^https?:\/\//i.test(value)) return "";
+  try {
+    const parsed = new URL(value);
+    parsed.hash = "";
+    // Paramètres de suivi uniquement : les autres font partie de l'adresse de l'article.
+    [...parsed.searchParams.keys()].filter((key) => /^utm_|^fbclid$|^gclid$/i.test(key)).forEach((key) => parsed.searchParams.delete(key));
+    return parsed.toString().toLowerCase();
+  } catch {
+    return "";
+  }
+};
+
+/**
+ * Identité unique et stable d'un article : son lien d'origine, sinon son identifiant.
+ * Le titre seul n'est utilisé qu'en dernier recours, pour qu'un nouvel article portant
+ * un titre proche ne remplace jamais un ancien article archivé.
+ */
+export function archiveIdentity(item: ArchivedNews): string {
+  const link = normalizeLink(item.source_path) || normalizeLink(item.url) || normalizeLink(item.link);
+  if (link) return `u:${link}`;
+  if (item.slug) return `s:${item.slug}`;
+  if (item.id) return `i:${item.id}`;
+  const title = item.title ? String(item.title).trim().toLowerCase().replace(/\s+/g, " ") : "";
+  return title ? `t:${title}:${item.published_at || ""}` : "";
+}
+
+const filled = (value: unknown) =>
+  value !== undefined && value !== null && !(typeof value === "string" && value.trim() === "") &&
+  !(Array.isArray(value) && value.length === 0);
+
+/**
+ * Fusionne sans jamais rien perdre : chaque article reste une entrée distincte,
+ * une nouvelle version du même article complète l'ancienne sans effacer ses champs,
+ * et aucune limite de durée ni de nombre n'est appliquée.
+ */
+export function mergeArchivedNews(existing: ArchivedNews[], incoming: ArchivedNews[], now = Date.now()): ArchivedNews[] {
+  const byId = new Map<string, ArchivedNews>();
+  const add = (item: ArchivedNews, archivedAt: number) => {
+    if (!item || !(item.slug || item.title)) return;
+    const id = archiveIdentity(item);
+    if (!id) return;
+    const previous = byId.get(id);
+    if (!previous) {
+      byId.set(id, { ...item, __archivedAt: item.__archivedAt ?? archivedAt });
+      return;
+    }
+    const merged: ArchivedNews = { ...previous };
+    for (const [key, value] of Object.entries(item)) {
+      if (key === "__archivedAt") continue;
+      if (filled(value)) merged[key] = value;
+    }
+    merged.__archivedAt = Math.min(previous.__archivedAt ?? archivedAt, item.__archivedAt ?? archivedAt);
+    byId.set(id, merged);
+  };
+  for (const item of existing || []) add(item, item?.__archivedAt ?? now);
+  for (const item of incoming || []) add(item, now);
+  return [...byId.values()].sort((a, b) => (b.__archivedAt ?? 0) - (a.__archivedAt ?? 0));
+}
+
+let persistRequested = false;
+/** Demande au navigateur de ne pas effacer les archives quand l'espace se raréfie. */
+function requestPersistentStorage() {
+  if (persistRequested || typeof navigator === "undefined") return;
+  persistRequested = true;
+  void navigator.storage?.persist?.().catch(() => undefined);
+}
 
 /** Toutes les URL d'images présentes dans un article (visuel + contenu HTML). */
 export function imageUrlsOf(item: ArchivedNews): string[] {
@@ -151,33 +212,11 @@ async function archiveNewsItemsInner(items: ArchivedNews[]): Promise<ArchivedNew
   // serait remplacée par les seuls articles du jour).
   const existing = (await idbGetStrict<ArchivedNews[]>(KEY)) ?? [];
   if (!incoming.length) return existing;
+  requestPersistentStorage();
 
-  const byKey = new Map<string, ArchivedNews>();
-  const order: ArchivedNews[] = [];
-  const merge = (item: ArchivedNews, archivedAt: number) => {
-    const keys = keysOf(item);
-    if (!keys.length) return;
-    const previousKey = keys.find((key) => byKey.has(key));
-    if (previousKey) {
-      // Conserve la version la plus complète (le détail d'article enrichit la fiche).
-      const previous = byKey.get(previousKey)!;
-      const merged = { ...previous, ...item, __archivedAt: previous.__archivedAt ?? archivedAt };
-      const index = order.indexOf(previous);
-      if (index >= 0) order[index] = merged;
-      keys.forEach((key) => byKey.set(key, merged));
-      return;
-    }
-    const stored = { ...item, __archivedAt: item.__archivedAt ?? archivedAt };
-    keys.forEach((key) => byKey.set(key, stored));
-    order.push(stored);
-  };
-
-  const now = Date.now();
-  for (const item of existing) merge(item, item.__archivedAt ?? now);
-  for (const item of incoming) merge(item, now);
-
-  order.sort((a, b) => (b.__archivedAt ?? 0) - (a.__archivedAt ?? 0));
-  const trimmed = order; // conservation sans limite de durée ni de nombre
+  const trimmed = mergeArchivedNews(existing, incoming); // conservation sans limite de durée ni de nombre
+  // Garde-fou : une écriture ne doit jamais contenir moins d'articles qu'avant.
+  if (trimmed.length < existing.length) return existing;
   try {
     await idbSetStrict(KEY, trimmed);
   } catch {
