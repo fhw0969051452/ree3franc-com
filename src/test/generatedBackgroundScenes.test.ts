@@ -26,7 +26,7 @@ describe('generated full-background playlist', () => {
   });
   it('no longer contains the removed two-wolves oasis clip', () => {
     expect(TOTAL).toBe(19);
-    expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.id === 'uploaded-19')).toBe(false);
+    expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
   });
   it('alternates spaceship, jet ski then quad, newest first per theme, wolves at the end of the cycle', () => {
     for (let seed = 1; seed <= 50; seed++) {
