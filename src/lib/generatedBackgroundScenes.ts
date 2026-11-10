@@ -99,7 +99,7 @@ const isFresh = (scene: { id: string; fresh?: boolean }) => scene.fresh === true
  * so the same theme never plays twice in a row, loop included.
  */
 export function orderBackgroundScenes<T extends { id: string; theme: string; fresh?: boolean }>(
-  scenes: readonly T[] = GENERATED_BACKGROUND_SCENES as readonly T[],
+  scenes: readonly T[] = GENERATED_BACKGROUND_SCENES as unknown as readonly T[],
   random = Math.random,
 ): T[] {
   const deferredThemes: readonly string[] = BACKGROUND_DEFERRED_THEMES;
