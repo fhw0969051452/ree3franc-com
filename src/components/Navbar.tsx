@@ -602,7 +602,7 @@ export const Navbar = () => {
                   const Icon = item.icon;
                   return (
                     <Link
-                      key={`desktop-rotating-nav-${index}-${item.to}`}
+                      key={`desktop-rotating-nav-${index}`}
                       to={item.to}
                       title={item.label || rubricAriaName(item)}
                       className={cn(
@@ -621,7 +621,7 @@ export const Navbar = () => {
                       </motion.div>
                       {item.label ? (
                         <span
-                          key={`desktop-label-${index}-${item.to}-${menuRotationIndex}`}
+                          key={`desktop-label-${index}`}
                           className="inline-block whitespace-nowrap text-xs font-semibold"
                           style={{ color: DESTINATION_COLORS[item.to] ?? FALLBACK_RUBRIC_COLOR, textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
                         >
@@ -642,7 +642,7 @@ export const Navbar = () => {
                   className="nav-theme-chip nav-theme-chip-active inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
                 >
                   <span
-                    key={`desktop-cta-${rotatingCta.to}-${menuRotationIndex}`}
+                    key="desktop-cta"
                     className="inline-flex items-center gap-2 text-xs font-semibold"
                     style={{ color: DESTINATION_COLORS[rotatingCta.to] ?? FALLBACK_RUBRIC_COLOR, textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
                   >
