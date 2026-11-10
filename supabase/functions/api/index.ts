@@ -980,6 +980,8 @@ async function fetchRemoteImage(parsed: URL): Promise<{ body: ArrayBuffer; conte
       }
       const hopError = await validateProxyTarget(next);
       if (hopError) return json({ error: hopError }, hopError === "blocked-host" ? 403 : 400);
+      // A redirect must stay on an approved picture site, never jump elsewhere.
+      if (!isAllowedImageHost(next.hostname)) return json({ error: "blocked-host" }, 403);
       await res.body?.cancel();
       current = next;
       res = null;
@@ -1048,8 +1050,40 @@ function arrayBufferToBase64(buffer: ArrayBuffer) {
   return btoa(binary);
 }
 
+// Picture URLs that appear in the published news feed. The archive relay only
+// copies these, so callers can never choose which website the server contacts.
+function canonicalImageKey(raw: string): string | null {
+  try {
+    const parsed = new URL(raw);
+    parsed.hash = "";
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+async function publishedNewsImageUrls(): Promise<Set<string>> {
+  const set = new Set<string>();
+  const add = (value: unknown) => {
+    if (typeof value !== "string" || !/^https?:\/\//i.test(value)) return;
+    const key = canonicalImageKey(value);
+    if (key) set.add(key);
+  };
+  const items = await loadNews();
+  for (const item of items) {
+    add(item.image);
+    add(item.thumbnail);
+    add(item.cover);
+    if (Array.isArray(item.images)) item.images.forEach(add);
+    const html = [item.content, item.description, item.excerpt].filter((v) => typeof v === "string").join(" ");
+    for (const match of html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)) add(match[1]);
+  }
+  return set;
+}
+
 async function handleArchiveImages(req: Request) {
   if (!requirePublicClientKey(req) && !(await requireSyncSecret(req))) return json({ error: "unauthorized" }, 401);
+  const publishedImages = await publishedNewsImageUrls();
 
   const body = await req.json().catch(() => null);
   const urls = Array.isArray(body?.urls)
@@ -1071,7 +1105,12 @@ async function handleArchiveImages(req: Request) {
       failed.push({ url: target, error: "bad-url" });
       continue;
     }
-    // Same approved picture sites as the relay: never an open fetcher.
+    // Only pictures from articles we publish, on approved picture sites: never an open fetcher.
+    const key = canonicalImageKey(target);
+    if (!key || !publishedImages.has(key)) {
+      failed.push({ url: target, error: "not-in-feed" });
+      continue;
+    }
     if (!isAllowedImageHost(parsed.hostname)) {
       failed.push({ url: target, error: "blocked-host" });
       continue;
