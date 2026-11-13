@@ -25,13 +25,13 @@ describe('generated full-background playlist', () => {
     }
   });
   it('no longer contains the removed two-wolves oasis clip', () => {
-    expect(TOTAL).toBe(19);
+    expect(TOTAL).toBe(23);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
   });
-  it('alternates spaceship, jet ski then quad, newest first per theme, wolves at the end of the cycle', () => {
+  it('alternates spaceship, heroes, jet ski then quad, newest first per theme, wolves at the end of the cycle', () => {
     for (let seed = 1; seed <= 50; seed++) {
       const ordered = orderBackgroundScenes(GENERATED_BACKGROUND_SCENES, seeded(seed));
-      expect(ordered.slice(0, 3).map(scene => scene.theme)).toEqual(['vaisseau', 'jetski', 'quad']);
+      expect(ordered.slice(0, 4).map(scene => scene.theme)).toEqual(['vaisseau', 'heros', 'jetski', 'quad']);
       expect(isFresh(ordered[0])).toBe(true);
       const wolfPositions = ordered.flatMap((scene, index) => scene.theme === 'loup' ? [index] : []);
       expect(wolfPositions).toEqual([TOTAL - 3, TOTAL - 1]);
