@@ -36,6 +36,14 @@ import clip17 from '@/assets/background-november/WpOn87fM555141422X8wWyPav.mp4.a
 import poster17 from '@/assets/background-november/WpOn87fM555141422X8wWyPav.jpg.asset.json';
 import clip19 from '@/assets/background-november/WpOn87fM5522522X8wWyPav.mp4.asset.json';
 import poster19 from '@/assets/background-november/WpOn87fM5522522X8wWyPav.jpg.asset.json';
+import clip20 from '@/assets/background-november/WpOn87fM5552141442X8wWyPav.mp4.asset.json';
+import poster20 from '@/assets/background-november/WpOn87fM5552141442X8wWyPav.jpg.asset.json';
+import clip21 from '@/assets/background-november/WpOn87fM5155241442X8wWyPav_3.mp4.asset.json';
+import poster21 from '@/assets/background-november/WpOn87fM5155241442X8wWyPav_3.jpg.asset.json';
+import clip22 from '@/assets/background-november/WpOn87fM5552411442X8wWyPav.mp4.asset.json';
+import poster22 from '@/assets/background-november/WpOn87fM5552411442X8wWyPav.jpg.asset.json';
+import clip23 from '@/assets/background-november/WpOn87fM5515241442X8wWyPav.mp4.asset.json';
+import poster23 from '@/assets/background-november/WpOn87fM5515241442X8wWyPav.jpg.asset.json';
 
 export type BackgroundScene = { id: string; theme: string; url: string; poster: string; fresh?: boolean };
 
@@ -60,10 +68,15 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-17', theme: 'voiture', url: clip16.url, poster: poster16.url, fresh: true },
   { id: 'uploaded-18', theme: 'loup', url: clip17.url, poster: poster17.url, fresh: true },
   { id: 'uploaded-20', theme: 'loup', url: clip19.url, poster: poster19.url, fresh: true },
+  // Vidéos ajoutées le 13/11/2026 : elles passent en tête du diaporama, avant les anciennes.
+  { id: 'uploaded-21', theme: 'vaisseau', url: clip20.url, poster: poster20.url, fresh: true },
+  { id: 'uploaded-22', theme: 'heros', url: clip21.url, poster: poster21.url, fresh: true },
+  { id: 'uploaded-23', theme: 'vaisseau', url: clip22.url, poster: poster22.url, fresh: true },
+  { id: 'uploaded-24', theme: 'heros', url: clip23.url, poster: poster23.url, fresh: true },
 ];
 
 /** Theme rotation requested by the owner: spaceship, jet ski, quad, then the others. */
-export const BACKGROUND_THEME_ROTATION = ['vaisseau', 'jetski', 'quad', 'voiture', 'femme', 'ville', 'homme'] as const;
+export const BACKGROUND_THEME_ROTATION = ['vaisseau', 'heros', 'jetski', 'quad', 'voiture', 'femme', 'ville', 'homme'] as const;
 /** Themes the owner wants played after all the others, at the end of each cycle. */
 export const BACKGROUND_DEFERRED_THEMES = ['loup'] as const;
 
@@ -90,7 +103,7 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-11-10c';
+const ORDER_KEY = 'central:uploaded-background-order:2026-11-13a';
 type Scene = BackgroundScene;
 const isFresh = (scene: { id: string; fresh?: boolean }) => scene.fresh === true;
 
