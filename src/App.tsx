@@ -72,7 +72,7 @@ const ButtonAppearanceRouteSync = () => {
 };
 
 const APP_ROUTES: Array<{ path: string; element: JSX.Element }> = [
-  { path: "/", element: <RootLandingPage /> },
+  { path: "/", element: <Navigate to="/login" replace /> },
   { path: "/moments", element: <Index /> },
   { path: "/cinema", element: <PrimeVideo /> },
   { path: "/magasin", element: <Shop /> },
@@ -226,7 +226,7 @@ const AppShell = () => {
                   <Route
                     key={`${lang}-${r.path}`}
                     path={r.path === "/" ? `/${lang}` : `/${lang}${r.path}`}
-                    element={<div className="w-full h-full">{r.element}</div>}
+                    element={r.path === "/" ? <Navigate to={`/${lang}/login`} replace /> : <div className="w-full h-full">{r.element}</div>}
                   />
                 )),
               )}
@@ -236,6 +236,7 @@ const AppShell = () => {
               <Route path="/admin/sync" element={<div className="w-full h-full"><SyncDashboard /></div>} />
               <Route path="/admin/annonces" element={<div className="w-full h-full"><AnnouncementManager /></div>} />
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
+              <Route path={`/${DEFAULT_LOCALE}`} element={<Navigate to="/login" replace />} />
               <Route path="/login" element={<div className="w-full h-full"><Login /></div>} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="*" element={<NotFound />} />

@@ -93,7 +93,7 @@ const prefersHover = () =>
   typeof window !== "undefined" && window.matchMedia?.(HOVER_MEDIA_QUERY)?.matches === true;
 const NAV_POSITION_KEY = "lovanet.nav.position";
 const NAV_POSITION_DEFAULT_VERSION_KEY = "ree3franc.nav.position-default-version";
-const NAV_POSITION_DEFAULT_VERSION = "bottom-v1";
+const NAV_POSITION_DEFAULT_VERSION = "top-v2";
 
 type NavPosition = "top" | "bottom" | "left" | "right";
 const NAV_PINNED_KEY = "ree3franc.nav.pinned";
@@ -126,14 +126,14 @@ const REPERTOIRE_LINKS = [
 const navPositions: NavPosition[] = ["top", "right", "bottom", "left"];
 
 const getStoredNavPosition = (): NavPosition => {
-  if (typeof window === "undefined") return "bottom";
+  if (typeof window === "undefined") return "top";
   if (localStorage.getItem(NAV_POSITION_DEFAULT_VERSION_KEY) !== NAV_POSITION_DEFAULT_VERSION) {
-    localStorage.setItem(NAV_POSITION_KEY, "bottom");
+    localStorage.setItem(NAV_POSITION_KEY, "top");
     localStorage.setItem(NAV_POSITION_DEFAULT_VERSION_KEY, NAV_POSITION_DEFAULT_VERSION);
-    return "bottom";
+    return "top";
   }
   const stored = localStorage.getItem(NAV_POSITION_KEY);
-  return stored === "left" || stored === "right" || stored === "top" || stored === "bottom" ? stored : "bottom";
+  return stored === "left" || stored === "right" || stored === "top" || stored === "top" ? stored : "top";
 };
 
 export const Navbar = () => {

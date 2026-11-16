@@ -257,3 +257,4 @@
 - [x] Suivi Google sur animeofficiel.com : relevé ponctuel du 10 nov (162 pages web, 90 en Images, 395 en Vidéos).
 - [x] Envoyer les plans par catégorie (films, séries, anime/manga) à Search Console : 42 listes, 0 erreur.
 - [x] Diaporama de fond : les 7 vidéos ajoutées le 10 nov passent en premier, avant les anciennes.
+- [ ] Barre de menu par défaut comme la capture du 16/11
