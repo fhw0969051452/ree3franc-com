@@ -44,8 +44,13 @@ import clip22 from '@/assets/background-november/WpOn87fM5552411442X8wWyPav.mp4.
 import poster22 from '@/assets/background-november/WpOn87fM5552411442X8wWyPav.jpg.asset.json';
 import clip23 from '@/assets/background-november/WpOn87fM5515241442X8wWyPav.mp4.asset.json';
 import poster23 from '@/assets/background-november/WpOn87fM5515241442X8wWyPav.jpg.asset.json';
+import clip24 from '@/assets/background-november/heros-vaisseau-ville.mp4.asset.json';
+import poster24 from '@/assets/background-november/heros-vaisseau-ville.jpg.asset.json';
+import clip25 from '@/assets/background-november/heros-vaisseau-fleuve.mp4.asset.json';
+import poster25 from '@/assets/background-november/heros-vaisseau-fleuve.jpg.asset.json';
 
-export type BackgroundScene = { id: string; theme: string; url: string; poster: string; fresh?: boolean };
+/** `added` (YYYYMMDD) ranks recent uploads so the newest batch leads its theme. */
+export type BackgroundScene = { id: string; theme: string; url: string; poster: string; fresh?: boolean; added?: number };
 
 export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-01', theme: 'homme', url: clip0.url, poster: poster0.url },
@@ -62,17 +67,20 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-12', theme: 'femme', url: clip11.url, poster: poster11.url },
   { id: 'uploaded-13', theme: 'quad', url: clip12.url, poster: poster12.url },
   // Vidéos ajoutées le 10/11/2026 : elles passent en tête du diaporama, avant les anciennes.
-  { id: 'uploaded-14', theme: 'vaisseau', url: clip13.url, poster: poster13.url, fresh: true },
-  { id: 'uploaded-15', theme: 'vaisseau', url: clip14.url, poster: poster14.url, fresh: true },
-  { id: 'uploaded-16', theme: 'vaisseau', url: clip15.url, poster: poster15.url, fresh: true },
-  { id: 'uploaded-17', theme: 'voiture', url: clip16.url, poster: poster16.url, fresh: true },
-  { id: 'uploaded-18', theme: 'loup', url: clip17.url, poster: poster17.url, fresh: true },
-  { id: 'uploaded-20', theme: 'loup', url: clip19.url, poster: poster19.url, fresh: true },
+  { id: 'uploaded-14', theme: 'vaisseau', url: clip13.url, poster: poster13.url, fresh: true, added: 20261110 },
+  { id: 'uploaded-15', theme: 'vaisseau', url: clip14.url, poster: poster14.url, fresh: true, added: 20261110 },
+  { id: 'uploaded-16', theme: 'vaisseau', url: clip15.url, poster: poster15.url, fresh: true, added: 20261110 },
+  { id: 'uploaded-17', theme: 'voiture', url: clip16.url, poster: poster16.url, fresh: true, added: 20261110 },
+  { id: 'uploaded-18', theme: 'loup', url: clip17.url, poster: poster17.url, fresh: true, added: 20261110 },
+  { id: 'uploaded-20', theme: 'loup', url: clip19.url, poster: poster19.url, fresh: true, added: 20261110 },
   // Vidéos ajoutées le 13/11/2026 : elles passent en tête du diaporama, avant les anciennes.
-  { id: 'uploaded-21', theme: 'vaisseau', url: clip20.url, poster: poster20.url, fresh: true },
-  { id: 'uploaded-22', theme: 'heros', url: clip21.url, poster: poster21.url, fresh: true },
-  { id: 'uploaded-23', theme: 'vaisseau', url: clip22.url, poster: poster22.url, fresh: true },
-  { id: 'uploaded-24', theme: 'heros', url: clip23.url, poster: poster23.url, fresh: true },
+  { id: 'uploaded-21', theme: 'vaisseau', url: clip20.url, poster: poster20.url, fresh: true, added: 20261113 },
+  { id: 'uploaded-22', theme: 'heros', url: clip21.url, poster: poster21.url, fresh: true, added: 20261113 },
+  { id: 'uploaded-23', theme: 'vaisseau', url: clip22.url, poster: poster22.url, fresh: true, added: 20261113 },
+  { id: 'uploaded-24', theme: 'heros', url: clip23.url, poster: poster23.url, fresh: true, added: 20261113 },
+  // Vidéos ajoutées le 16/11/2026 : héros capés et vaisseau, en tête de leur thème.
+  { id: 'uploaded-25', theme: 'heros', url: clip24.url, poster: poster24.url, fresh: true, added: 20261116 },
+  { id: 'uploaded-26', theme: 'heros', url: clip25.url, poster: poster25.url, fresh: true, added: 20261116 },
 ];
 
 /** Theme rotation requested by the owner: spaceship, jet ski, quad, then the others. */
@@ -103,22 +111,22 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-11-13a';
+const ORDER_KEY = 'central:uploaded-background-order:2026-11-16a';
 type Scene = BackgroundScene;
-const isFresh = (scene: { id: string; fresh?: boolean }) => scene.fresh === true;
+const recency = (scene: { fresh?: boolean; added?: number }) => scene.added ?? (scene.fresh === true ? 1 : 0);
 
 /**
  * Newest clips lead each theme, and themes rotate (spaceship, wolf, jet ski, quad…)
  * so the same theme never plays twice in a row, loop included.
  */
-export function orderBackgroundScenes<T extends { id: string; theme: string; fresh?: boolean }>(
+export function orderBackgroundScenes<T extends { id: string; theme: string; fresh?: boolean; added?: number }>(
   scenes: readonly T[] = GENERATED_BACKGROUND_SCENES as unknown as readonly T[],
   random = Math.random,
 ): T[] {
   const deferredThemes: readonly string[] = BACKGROUND_DEFERRED_THEMES;
   const deferred = scenes.filter(scene => deferredThemes.includes(scene.theme))
     .map(scene => ({ scene, tie: random() }))
-    .sort((a, b) => Number(isFresh(b.scene)) - Number(isFresh(a.scene)) || a.tie - b.tie)
+    .sort((a, b) => recency(b.scene) - recency(a.scene) || a.tie - b.tie)
     .map(({ scene }) => scene);
   const main = scenes.filter(scene => !deferredThemes.includes(scene.theme));
   const rotation: string[] = [...BACKGROUND_THEME_ROTATION];
@@ -127,7 +135,7 @@ export function orderBackgroundScenes<T extends { id: string; theme: string; fre
   for (const theme of rotation) {
     const clips = main.filter(scene => scene.theme === theme)
       .map(scene => ({ scene, tie: random() }))
-      .sort((a, b) => Number(isFresh(b.scene)) - Number(isFresh(a.scene)) || a.tie - b.tie)
+      .sort((a, b) => recency(b.scene) - recency(a.scene) || a.tie - b.tie)
       .map(({ scene }) => scene);
     if (clips.length) queues.set(theme, clips);
   }
