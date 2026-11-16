@@ -72,7 +72,7 @@ const ButtonAppearanceRouteSync = () => {
 };
 
 const APP_ROUTES: Array<{ path: string; element: JSX.Element }> = [
-  { path: "/", element: <RootLandingPage /> },
+  { path: "/", element: <Navigate to="/login" replace /> },
   { path: "/moments", element: <Index /> },
   { path: "/cinema", element: <PrimeVideo /> },
   { path: "/magasin", element: <Shop /> },
