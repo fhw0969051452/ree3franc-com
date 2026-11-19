@@ -48,6 +48,12 @@ import clip24 from '@/assets/background-november/heros-vaisseau-ville.mp4.asset.
 import poster24 from '@/assets/background-november/heros-vaisseau-ville.jpg.asset.json';
 import clip25 from '@/assets/background-november/heros-vaisseau-fleuve.mp4.asset.json';
 import poster25 from '@/assets/background-november/heros-vaisseau-fleuve.jpg.asset.json';
+import clip26 from '@/assets/background-november/vaisseau-ocean-autoroute.mp4.asset.json';
+import poster26 from '@/assets/background-november/vaisseau-ocean-autoroute.jpg.asset.json';
+import clip27 from '@/assets/background-november/vaisseau-ciel-tours.mp4.asset.json';
+import poster27 from '@/assets/background-november/vaisseau-ciel-tours.jpg.asset.json';
+import clip28 from '@/assets/background-november/vaisseau-bolide-mer.mp4.asset.json';
+import poster28 from '@/assets/background-november/vaisseau-bolide-mer.jpg.asset.json';
 
 /** `added` (YYYYMMDD) ranks recent uploads so the newest batch leads its theme. */
 export type BackgroundScene = { id: string; theme: string; url: string; poster: string; fresh?: boolean; added?: number };
@@ -81,6 +87,10 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   // Vidéos ajoutées le 16/11/2026 : héros capés et vaisseau, en tête de leur thème.
   { id: 'uploaded-25', theme: 'heros', url: clip24.url, poster: poster24.url, fresh: true, added: 20261116 },
   { id: 'uploaded-26', theme: 'heros', url: clip25.url, poster: poster25.url, fresh: true, added: 20261116 },
+  // Vidéos ajoutées le 19/11/2026 : trois vaisseaux, en tête de leur thème.
+  { id: 'uploaded-27', theme: 'vaisseau', url: clip26.url, poster: poster26.url, fresh: true, added: 20261119 },
+  { id: 'uploaded-28', theme: 'vaisseau', url: clip27.url, poster: poster27.url, fresh: true, added: 20261119 },
+  { id: 'uploaded-29', theme: 'vaisseau', url: clip28.url, poster: poster28.url, fresh: true, added: 20261119 },
 ];
 
 /** Theme rotation requested by the owner: spaceship, jet ski, quad, then the others. */
@@ -111,7 +121,7 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-11-16a';
+const ORDER_KEY = 'central:uploaded-background-order:2026-11-19a';
 type Scene = BackgroundScene;
 const recency = (scene: { fresh?: boolean; added?: number }) => scene.added ?? (scene.fresh === true ? 1 : 0);
 
@@ -149,7 +159,8 @@ export function orderBackgroundScenes<T extends { id: string; theme: string; fre
       !(remaining === 1 && theme === first));
     if (!available.length) break;
     // A theme holding more than half of what is left must go now, or it would end up back to back.
-    const urgent = available.find(theme => (queues.get(theme)!.length) * 2 > remaining);
+    // The opening theme cannot take the final slot either (the cycle loops), so it gets one slot less.
+    const urgent = available.find(theme => (queues.get(theme)!.length) * 2 > remaining - (theme === first ? 1 : 0));
     const theme = urgent ?? available.find(candidate => rotation.indexOf(candidate) > pointer) ?? available[0];
     pointer = rotation.indexOf(theme);
     ordered.push(queues.get(theme)!.shift()!);

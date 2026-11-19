@@ -97,6 +97,18 @@ const NAV_POSITION_DEFAULT_VERSION = "top-v2";
 
 type NavPosition = "top" | "bottom" | "left" | "right";
 const NAV_PINNED_KEY = "ree3franc.nav.pinned";
+const NAV_PINNED_DEFAULT_VERSION_KEY = "central20158.nav.pinned-default-version";
+const NAV_PINNED_DEFAULT_VERSION = "pinned-v1";
+/** The owner wants the bar fixed and always visible by default; visitors can still unpin it. */
+const getStoredNavPinned = (): boolean => {
+  if (typeof window === "undefined") return true;
+  if (localStorage.getItem(NAV_PINNED_DEFAULT_VERSION_KEY) !== NAV_PINNED_DEFAULT_VERSION) {
+    localStorage.setItem(NAV_PINNED_KEY, "1");
+    localStorage.setItem(NAV_PINNED_DEFAULT_VERSION_KEY, NAV_PINNED_DEFAULT_VERSION);
+    return true;
+  }
+  return localStorage.getItem(NAV_PINNED_KEY) !== "0";
+};
 const RUBRICS_PANEL_KEY = "central20158.rubrics-panel.v2";
 
 type PanelRect = { x: number; y: number; width: number; height: number };
@@ -194,7 +206,7 @@ export const Navbar = () => {
     return () => window.removeEventListener("resize", fit);
   }, [!!navFloat]);
   const [navPosition, setNavPosition] = useState<NavPosition>(getStoredNavPosition);
-  const [navPinned, setNavPinned] = useState<boolean>(() => typeof window !== "undefined" && localStorage.getItem(NAV_PINNED_KEY) === "1");
+  const [navPinned, setNavPinned] = useState<boolean>(getStoredNavPinned);
   const navPinnedRef = useRef(navPinned);
   useEffect(() => {
     navPinnedRef.current = navPinned;

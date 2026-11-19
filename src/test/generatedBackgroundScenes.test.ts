@@ -25,7 +25,7 @@ describe('generated full-background playlist', () => {
     }
   });
   it('no longer contains the removed two-wolves oasis clip', () => {
-    expect(TOTAL).toBe(25);
+    expect(TOTAL).toBe(28);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
   });
   it('alternates spaceship, heroes, jet ski then quad, newest first per theme, wolves at the end of the cycle', () => {
@@ -46,6 +46,9 @@ describe('generated full-background playlist', () => {
       }
       // The two heroes-and-spaceship clips added on 16/11 lead the heroes theme.
       expect(ordered.filter(scene => scene.theme === 'heros').slice(0, 2).map(scene => scene.id).sort()).toEqual(['uploaded-25', 'uploaded-26']);
+      // The three spaceship clips added on 19/11 lead the spaceship theme and open the cycle.
+      expect(ordered.filter(scene => scene.theme === 'vaisseau').slice(0, 3).map(scene => scene.id).sort()).toEqual(['uploaded-27', 'uploaded-28', 'uploaded-29']);
+      expect(['uploaded-27', 'uploaded-28', 'uploaded-29']).toContain(ordered[0].id);
     }
   });
   it('keeps the order across reloads', () => {
