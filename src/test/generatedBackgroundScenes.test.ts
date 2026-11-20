@@ -25,13 +25,13 @@ describe('generated full-background playlist', () => {
     }
   });
   it('no longer contains the removed two-wolves oasis clip', () => {
-    expect(TOTAL).toBe(28);
+    expect(TOTAL).toBe(43);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
   });
   it('alternates spaceship, heroes, jet ski then quad, newest first per theme, wolves at the end of the cycle', () => {
     for (let seed = 1; seed <= 50; seed++) {
       const ordered = orderBackgroundScenes(GENERATED_BACKGROUND_SCENES, seeded(seed));
-      expect(ordered.slice(0, 4).map(scene => scene.theme)).toEqual(['vaisseau', 'heros', 'jetski', 'quad']);
+      expect(ordered.slice(0, 4).map(scene => scene.theme)).toEqual(['vaisseau', 'heros', 'vaisseau-mer', 'jetski']);
       expect(isFresh(ordered[0])).toBe(true);
       const wolfPositions = ordered.flatMap((scene, index) => scene.theme === 'loup' ? [index] : []);
       expect(wolfPositions).toEqual([TOTAL - 3, TOTAL - 1]);
@@ -45,7 +45,7 @@ describe('generated full-background playlist', () => {
         expect(dates).toEqual([...dates].sort((a, b) => b - a));
       }
       // The two heroes-and-spaceship clips added on 16/11 lead the heroes theme.
-      expect(ordered.filter(scene => scene.theme === 'heros').slice(0, 2).map(scene => scene.id).sort()).toEqual(['uploaded-25', 'uploaded-26']);
+      expect(ordered.filter(scene => scene.theme === 'heros').slice(0, 2).map(scene => scene.id).sort()).toEqual(['uploaded-39', 'uploaded-40']);
       // The three spaceship clips added on 19/11 lead the spaceship theme and open the cycle.
       expect(ordered.filter(scene => scene.theme === 'vaisseau').slice(0, 3).map(scene => scene.id).sort()).toEqual(['uploaded-27', 'uploaded-28', 'uploaded-29']);
       expect(['uploaded-27', 'uploaded-28', 'uploaded-29']).toContain(ordered[0].id);
