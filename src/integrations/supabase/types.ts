@@ -992,6 +992,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_published_background_file: {
+        Args: { _name: string }
+        Returns: boolean
+      }
       prepare_shop_checkout: {
         Args: {
           p_coupon_hash?: string

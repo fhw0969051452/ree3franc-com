@@ -222,17 +222,21 @@ export function orderBackgroundScenes<T extends { id: string; theme: string; fre
 
 const validOrder = (ordered: Scene[]) => !adjacentRepeat(ordered);
 
-export function getMixedBackgroundScenes() {
+/**
+ * Device-persisted mixed order for the given scenes. The stored order is reused only while
+ * it covers exactly the same clips, so adding or removing a clip reshuffles once.
+ */
+export function getMixedBackgroundScenes<T extends Scene>(scenes: readonly T[] = GENERATED_BACKGROUND_SCENES as readonly T[]): T[] {
   try {
     const stored: unknown = JSON.parse(localStorage.getItem(ORDER_KEY) ?? 'null');
-    if (Array.isArray(stored) && stored.length === GENERATED_BACKGROUND_SCENES.length && new Set(stored).size === stored.length) {
-      const ordered = stored.map(id => GENERATED_BACKGROUND_SCENES.find(scene => scene.id === id));
-      if (ordered.every((scene): scene is Scene => !!scene) && validOrder(ordered)) return ordered;
+    if (Array.isArray(stored) && stored.length === scenes.length && new Set(stored).size === stored.length) {
+      const ordered = stored.map(id => scenes.find(scene => scene.id === id));
+      if (ordered.every((scene): scene is T => !!scene) && validOrder(ordered)) return ordered;
     }
   } catch { /* optional local storage */ }
-  const ordered = orderBackgroundScenes<Scene>();
+  const ordered = orderBackgroundScenes<T>(scenes);
   try { localStorage.setItem(ORDER_KEY, JSON.stringify(ordered.map(scene => scene.id))); } catch { /* session order */ }
   return ordered;
 }
-export const nextBackgroundScene = (index: number) =>
-  (index + 1) % GENERATED_BACKGROUND_SCENES.length;
+export const nextBackgroundScene = (index: number, total = GENERATED_BACKGROUND_SCENES.length) =>
+  total > 0 ? (index + 1) % total : 0;

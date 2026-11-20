@@ -16,6 +16,8 @@ import {
 import { SITE_THEME_EVENT, getSiteTheme, saveSiteTheme } from "@/lib/siteAppearance";
 
 import { MediaPreferenceControls } from '@/components/MediaPreferenceControls';
+import { Link } from "react-router-dom";
+import { useIsAdmin } from "@/hooks/use-is-admin";
 
 const chip = "nav-theme-chip inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.65rem] uppercase tracking-[0.12em]";
 
@@ -48,6 +50,7 @@ export default function BannerMediaManager() {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<SaveResult>({ message: null, localOnly: false });
   const inputRef = useRef<HTMLInputElement>(null);
+  const isAdmin = useIsAdmin();
 
   useEffect(() => {
     const sync = () => setState(getBannerMediaState());
@@ -80,6 +83,11 @@ export default function BannerMediaManager() {
 
   return (
     <>
+      {isAdmin && (
+        <Link to="/admin/diaporama" className={cn(chip, "mb-3")} data-testid="background-admin-link">
+          <Film className="h-3.5 w-3.5" /> Gérer le diaporama de fond
+        </Link>
+      )}
       <SiteThemeOptions onNote={(m) => setNote({ message: m, localOnly: false })} />
       <MediaPreferenceControls mediaId={state.items[state.index]?.id} image={state.items[state.index]?.kind === "image"} />
       <div className="mb-4 rounded-2xl border border-white/15 p-3" data-testid="banner-media-manager">

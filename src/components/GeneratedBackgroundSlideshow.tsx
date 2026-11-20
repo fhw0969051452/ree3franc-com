@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { getMixedBackgroundScenes, nextBackgroundScene } from '@/lib/generatedBackgroundScenes';
+import { nextBackgroundScene } from '@/lib/generatedBackgroundScenes';
+import { BACKGROUND_SLIDESHOW_EVENT, getConfiguredBackgroundScenes, loadBackgroundSlideshowConfig } from '@/lib/backgroundSlideshowConfig';
 import { registerSiteVideo, SOUND_PRIORITY } from '@/lib/siteSound';
 
 const FADE_MS = 800;
@@ -13,11 +14,39 @@ const EARLY_END_TOLERANCE_S = 0.6;
  */
 export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean }) {
   const refs = useRef<(HTMLVideoElement | null)[]>([null, null]);
-  const [scenes] = useState(getMixedBackgroundScenes);
+  const [scenes, setScenes] = useState(getConfiguredBackgroundScenes);
   const [slots, setSlots] = useState([0, 1]);
   const [active, setActive] = useState(0);
   const [pending, setPending] = useState<number | null>(null);
   const [fading, setFading] = useState(false);
+  const [listVersion, setListVersion] = useState(0);
+  const total = scenes.length;
+
+  // The admin-managed list (added, sorted or removed clips) is shared with every visitor.
+  useEffect(() => {
+    const onChange = () => setListVersion(v => v + 1);
+    window.addEventListener(BACKGROUND_SLIDESHOW_EVENT, onChange);
+    void loadBackgroundSlideshowConfig();
+    return () => window.removeEventListener(BACKGROUND_SLIDESHOW_EVENT, onChange);
+  }, []);
+
+  // Apply a new list between clips only, keeping the clip on screen where it is.
+  useEffect(() => {
+    if (listVersion === 0 || pending !== null || fading) return;
+    const next = getConfiguredBackgroundScenes();
+    if (next.map(s => s.id).join('|') === scenes.map(s => s.id).join('|')) return;
+    const playingId = scenes[slots[active]]?.id;
+    const position = Math.max(0, next.findIndex(scene => scene.id === playingId));
+    setScenes(next);
+    if (!next.length) return;
+    setSlots(current => {
+      const updated = [...current];
+      updated[active] = position;
+      updated[1 - active] = nextBackgroundScene(position, next.length);
+      return updated;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [listVersion, pending, fading]);
   const transitionTimer = useRef<ReturnType<typeof setTimeout>>();
   const recovery = useRef<{ scene: string; time: number } | null>(null);
 
@@ -66,7 +95,7 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
       refs.current[outgoing]?.pause();
       setSlots(current => {
         const updated = [...current];
-        updated[outgoing] = nextBackgroundScene(current[slot]);
+        updated[outgoing] = nextBackgroundScene(current[slot], total);
         return updated;
       });
       setActive(slot);
@@ -120,7 +149,7 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
       advance(slot);
     } else if (slot === pending) {
       setPending(null);
-      setSlots(current => current.map((index, i) => i === slot ? nextBackgroundScene(index) : index));
+      setSlots(current => current.map((index, i) => i === slot ? nextBackgroundScene(index, total) : index));
     }
   };
 

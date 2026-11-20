@@ -78,6 +78,13 @@
       "when": 1793865510685,
       "tag": "0010_harden_shop_settings_and_email_functions",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795148206468,
+      "tag": "0011_background_slideshow_storage",
+      "breakpoints": true
     }
   ]
 }

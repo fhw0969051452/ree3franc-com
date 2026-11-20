@@ -258,3 +258,6 @@
 - [x] Envoyer les plans par catégorie (films, séries, anime/manga) à Search Console : 42 listes, 0 erreur.
 - [x] Diaporama de fond : les 7 vidéos ajoutées le 10 nov passent en premier, avant les anciennes.
 - [ ] Barre de menu par défaut comme la capture du 16/11
+
+## Demande du 20 nov 2026
+- [x] Page admin du diaporama de fond (/admin/diaporama) : ajouter, trier, supprimer/remettre les vidéos sans passer par le chat.

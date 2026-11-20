@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { PageShell } from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
-import { RefreshCw, CheckCircle2, XCircle, Clock, Users, Trash2, Shield, Activity, HardDrive, Edit, EyeOff, Save } from "lucide-react";
+import { RefreshCw, CheckCircle2, XCircle, Clock, Users, Trash2, Shield, Activity, HardDrive, Edit, EyeOff, Save, Film } from "lucide-react";
 import { toast } from "sonner";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -203,6 +203,9 @@ export default function SyncDashboard() {
           </button>
           <Button asChild variant="outline" className="w-full justify-start">
             <Link to="/admin/annonces"><Clock className="mr-3 h-[18px] w-[18px]" />Annonces des Hubs</Link>
+          </Button>
+          <Button asChild variant="outline" className="w-full justify-start">
+            <Link to="/admin/diaporama"><Film className="mr-3 h-[18px] w-[18px]" />Diaporama de fond</Link>
           </Button>
         </div>
 

@@ -42,6 +42,7 @@ import { getLaunchFormat } from "./components/LaunchFormatPicker";
 import { AiHub } from "./pages/AiHub";
 import { LoginSidePanel } from "./components/LoginSidePanel";
 import AnnouncementManager from "./pages/AnnouncementManager";
+import BackgroundSlideshowAdmin from "./pages/BackgroundSlideshowAdmin";
 import { LocaleProvider } from "./contexts/LocaleContext";
 
 import { PiPProvider } from "./contexts/PiPContext";
@@ -235,6 +236,7 @@ const AppShell = () => {
               ))}
               <Route path="/admin/sync" element={<div className="w-full h-full"><SyncDashboard /></div>} />
               <Route path="/admin/annonces" element={<div className="w-full h-full"><AnnouncementManager /></div>} />
+              <Route path="/admin/diaporama" element={<div className="w-full h-full"><BackgroundSlideshowAdmin /></div>} />
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
               <Route path={`/${DEFAULT_LOCALE}`} element={<Navigate to="/login" replace />} />
               <Route path="/login" element={<div className="w-full h-full"><Login /></div>} />
