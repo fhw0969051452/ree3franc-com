@@ -246,7 +246,8 @@ const AppShell = () => {
           </>
       {!isHubPreviewRoute && <LoginSidePanel />}
       {!isHubPreviewRoute && <CartDrawer />}
-      {!isHubPreviewRoute && <Footer />}
+      {/* The floating player would cover the slideshow admin list and its previews. */}
+      {!isHubPreviewRoute && pathname !== "/admin/diaporama" && <Footer />}
           
         </CartProvider>
       </GamificationProvider>

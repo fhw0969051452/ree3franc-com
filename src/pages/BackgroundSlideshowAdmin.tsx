@@ -143,11 +143,11 @@ export default function BackgroundSlideshowAdmin() {
         <section className="space-y-3 rounded-2xl border border-border bg-card/70 p-4 backdrop-blur" aria-label="Ordre de lecture">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="mr-auto font-semibold">Ordre de lecture</h2>
-            <Button size="sm" variant={config.mode === "auto" ? "default" : "outline"} onClick={() => setMode("auto")} disabled={!!busy || config.mode === "auto"}>
-              <Shuffle className="mr-2 h-4 w-4" /> Mélange par thème
+            <Button size="sm" variant={config.mode === "auto" ? "default" : "outline"} className={cn(config.mode === "auto" && "ring-2 ring-primary")} aria-pressed={config.mode === "auto"} onClick={() => config.mode !== "auto" && setMode("auto")} disabled={!!busy}>
+              <Shuffle className="mr-2 h-4 w-4" /> Mélange par thème{config.mode === "auto" ? " ✓" : ""}
             </Button>
-            <Button size="sm" variant={config.mode === "manual" ? "default" : "outline"} onClick={() => setMode("manual")} disabled={!!busy || config.mode === "manual"}>
-              <ListOrdered className="mr-2 h-4 w-4" /> Ordre manuel
+            <Button size="sm" variant={config.mode === "manual" ? "default" : "outline"} className={cn(config.mode === "manual" && "ring-2 ring-primary")} aria-pressed={config.mode === "manual"} onClick={() => config.mode !== "manual" && setMode("manual")} disabled={!!busy}>
+              <ListOrdered className="mr-2 h-4 w-4" /> Ordre manuel{config.mode === "manual" ? " ✓" : ""}
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
@@ -167,23 +167,27 @@ export default function BackgroundSlideshowAdmin() {
           <ol className="space-y-2" data-testid="background-admin-list">
             {ordered.map((entry, index) => (
               <li key={entry.id} className={cn("flex flex-wrap items-center gap-2 rounded-xl border border-border bg-background/60 p-2", previewId === entry.id && "ring-2 ring-primary")} data-scene={entry.id}>
-                <span className="w-7 text-center text-sm tabular-nums text-muted-foreground">{index + 1}</span>
-                <button type="button" onClick={() => setPreviewId(previewId === entry.id ? null : entry.id)} className="relative h-12 w-20 shrink-0 overflow-hidden rounded-md bg-muted" aria-label={`Aperçu de ${entry.name}`}>
-                  {entry.poster ? <img src={entry.poster} alt="" loading="lazy" className="h-full w-full object-cover" /> : <Film className="m-auto h-5 w-5 text-muted-foreground" />}
-                  <Eye className="absolute bottom-1 right-1 h-3.5 w-3.5 text-foreground drop-shadow" />
-                </button>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium" title={entry.name}>{entry.name}</p>
-                  <p className="text-xs text-muted-foreground">{entry.source === "upload" ? "Envoyée depuis cette page" : "Vidéo d’origine"}{entry.added ? ` · ajoutée le ${String(entry.added).replace(/(\d{4})(\d{2})(\d{2})/, "$3/$2/$1")}` : ""}</p>
+                <div className="flex min-w-0 w-full items-center gap-2 sm:w-auto sm:flex-1">
+                  <span className="w-7 text-center text-sm tabular-nums text-muted-foreground">{index + 1}</span>
+                  <button type="button" onClick={() => setPreviewId(previewId === entry.id ? null : entry.id)} className="relative h-12 w-20 shrink-0 overflow-hidden rounded-md bg-muted" aria-label={`Aperçu de ${entry.name}`}>
+                    {entry.poster ? <img src={entry.poster} alt="" loading="lazy" className="h-full w-full object-cover" /> : <Film className="m-auto h-5 w-5 text-muted-foreground" />}
+                    <Eye className="absolute bottom-1 right-1 h-3.5 w-3.5 text-foreground drop-shadow" />
+                  </button>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium" title={entry.name}>{entry.name}</p>
+                    <p className="text-xs text-muted-foreground">{entry.source === "upload" ? "Envoyée depuis cette page" : "Vidéo d’origine"}{entry.added ? ` · ajoutée le ${String(entry.added).replace(/(\d{4})(\d{2})(\d{2})/, "$3/$2/$1")}` : ""}</p>
+                  </div>
                 </div>
-                <select className={selectClass} value={entry.theme} aria-label={`Thème de ${entry.name}`} disabled={!!busy}
-                  onChange={e => void run("Thème…", () => setBackgroundSceneTheme(entry.id, e.target.value))}>
-                  {[...new Set([...themes, entry.theme])].map(theme => <option key={theme} value={theme}>{themeLabel(theme)}</option>)}
-                </select>
-                <Button size="icon" variant="outline" aria-label="Placer en premier" disabled={!!busy || index === 0} onClick={() => move(index, 0)}><ChevronsUp className="h-4 w-4" /></Button>
-                <Button size="icon" variant="outline" aria-label="Monter" disabled={!!busy || index === 0} onClick={() => move(index, index - 1)}><ArrowUp className="h-4 w-4" /></Button>
-                <Button size="icon" variant="outline" aria-label="Descendre" disabled={!!busy || index === ordered.length - 1} onClick={() => move(index, index + 1)}><ArrowDown className="h-4 w-4" /></Button>
-                <Button size="icon" variant="destructive" aria-label={`Supprimer ${entry.name}`} disabled={!!busy} onClick={() => remove(entry)}><Trash2 className="h-4 w-4" /></Button>
+                <div className="flex w-full items-center gap-2 sm:w-auto">
+                  <select className={cn(selectClass, "min-w-0 flex-1 sm:w-40 sm:flex-none")} value={entry.theme} aria-label={`Thème de ${entry.name}`} disabled={!!busy}
+                    onChange={e => void run("Thème…", () => setBackgroundSceneTheme(entry.id, e.target.value))}>
+                    {[...new Set([...themes, entry.theme])].map(theme => <option key={theme} value={theme}>{themeLabel(theme)}</option>)}
+                  </select>
+                  <Button size="icon" variant="outline" aria-label="Placer en premier" disabled={!!busy || index === 0} onClick={() => move(index, 0)}><ChevronsUp className="h-4 w-4" /></Button>
+                  <Button size="icon" variant="outline" aria-label="Monter" disabled={!!busy || index === 0} onClick={() => move(index, index - 1)}><ArrowUp className="h-4 w-4" /></Button>
+                  <Button size="icon" variant="outline" aria-label="Descendre" disabled={!!busy || index === ordered.length - 1} onClick={() => move(index, index + 1)}><ArrowDown className="h-4 w-4" /></Button>
+                  <Button size="icon" variant="destructive" aria-label={`Supprimer ${entry.name}`} disabled={!!busy} onClick={() => remove(entry)}><Trash2 className="h-4 w-4" /></Button>
+                </div>
               </li>
             ))}
           </ol>
