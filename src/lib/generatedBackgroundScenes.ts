@@ -84,6 +84,28 @@ import clip42 from '@/assets/background-november/vaisseau-mer-drive-17.mp4.asset
 import poster42 from '@/assets/background-november/vaisseau-mer-drive-17.jpg.asset.json';
 import clip43 from '@/assets/background-november/vaisseau-ville-drive-18.mp4.asset.json';
 import poster43 from '@/assets/background-november/vaisseau-ville-drive-18.jpg.asset.json';
+import clip44 from '@/assets/background-november/heros-jetboat-ville-01.mp4.asset.json';
+import poster44 from '@/assets/background-november/heros-jetboat-ville-01.jpg.asset.json';
+import clip45 from '@/assets/background-november/heros-jetboat-ocean-02.mp4.asset.json';
+import poster45 from '@/assets/background-november/heros-jetboat-ocean-02.jpg.asset.json';
+import clip46 from '@/assets/background-november/heros-espace-ville-03.mp4.asset.json';
+import poster46 from '@/assets/background-november/heros-espace-ville-03.jpg.asset.json';
+import clip47 from '@/assets/background-november/heros-desert-neon-04.mp4.asset.json';
+import poster47 from '@/assets/background-november/heros-desert-neon-04.jpg.asset.json';
+import clip48 from '@/assets/background-november/voiture-desert-05.mp4.asset.json';
+import poster48 from '@/assets/background-november/voiture-desert-05.jpg.asset.json';
+import clip49 from '@/assets/background-november/voiture-desert-06.mp4.asset.json';
+import poster49 from '@/assets/background-november/voiture-desert-06.jpg.asset.json';
+import clip50 from '@/assets/background-november/voiture-desert-07.mp4.asset.json';
+import poster50 from '@/assets/background-november/voiture-desert-07.jpg.asset.json';
+import clip51 from '@/assets/background-november/voiture-desert-08.mp4.asset.json';
+import poster51 from '@/assets/background-november/voiture-desert-08.jpg.asset.json';
+import clip52 from '@/assets/background-november/voiture-desert-09.mp4.asset.json';
+import poster52 from '@/assets/background-november/voiture-desert-09.jpg.asset.json';
+import clip53 from '@/assets/background-november/voiture-desert-10.mp4.asset.json';
+import poster53 from '@/assets/background-november/voiture-desert-10.jpg.asset.json';
+import clip54 from '@/assets/background-november/voiture-desert-11.mp4.asset.json';
+import poster54 from '@/assets/background-november/voiture-desert-11.jpg.asset.json';
 
 /** `added` (YYYYMMDD) ranks recent uploads so the newest batch leads its theme. */
 export type BackgroundScene = { id: string; theme: string; url: string; poster: string; fresh?: boolean; added?: number };
@@ -137,10 +159,25 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-42', theme: 'vaisseau-ville', url: clip41.url, poster: poster41.url, fresh: true, added: 20261120 },
   { id: 'uploaded-43', theme: 'vaisseau-mer', url: clip42.url, poster: poster42.url, fresh: true, added: 20261120 },
   { id: 'uploaded-44', theme: 'vaisseau-ville', url: clip43.url, poster: poster43.url, fresh: true, added: 20261120 },
+  // Drive folder of 21/11: heroes on spacecraft and desert supercars.
+  { id: 'uploaded-45', theme: 'heros', url: clip44.url, poster: poster44.url, fresh: true, added: 20261121 },
+  { id: 'uploaded-46', theme: 'heros', url: clip45.url, poster: poster45.url, fresh: true, added: 20261121 },
+  { id: 'uploaded-47', theme: 'heros', url: clip46.url, poster: poster46.url, fresh: true, added: 20261121 },
+  { id: 'uploaded-48', theme: 'heros', url: clip47.url, poster: poster47.url, fresh: true, added: 20261121 },
+  { id: 'uploaded-49', theme: 'voiture', url: clip48.url, poster: poster48.url, fresh: true, added: 20261121 },
+  { id: 'uploaded-50', theme: 'voiture', url: clip49.url, poster: poster49.url, fresh: true, added: 20261121 },
+  { id: 'uploaded-51', theme: 'voiture', url: clip50.url, poster: poster50.url, fresh: true, added: 20261121 },
+  { id: 'uploaded-52', theme: 'voiture', url: clip51.url, poster: poster51.url, fresh: true, added: 20261121 },
+  { id: 'uploaded-53', theme: 'voiture', url: clip52.url, poster: poster52.url, fresh: true, added: 20261121 },
+  { id: 'uploaded-54', theme: 'voiture', url: clip53.url, poster: poster53.url, fresh: true, added: 20261121 },
+  { id: 'uploaded-55', theme: 'voiture', url: clip54.url, poster: poster54.url, fresh: true, added: 20261121 },
 ];
 
-/** Theme rotation requested by the owner: spaceship, jet ski, quad, then the others. */
-export const BACKGROUND_THEME_ROTATION = ['vaisseau', 'heros', 'vaisseau-mer', 'jetski', 'vaisseau-ville', 'quad', 'vaisseau-ciel', 'voiture', 'femme', 'ville', 'homme'] as const;
+/**
+ * Theme rotation requested by the owner: the themes of the latest batch open the cycle,
+ * spaceship groups stay separated by other themes (jet ski, quad…).
+ */
+export const BACKGROUND_THEME_ROTATION = ['heros', 'vaisseau', 'voiture', 'vaisseau-mer', 'jetski', 'vaisseau-ville', 'quad', 'vaisseau-ciel', 'femme', 'ville', 'homme'] as const;
 /** Themes the owner wants played after all the others, at the end of each cycle. */
 export const BACKGROUND_DEFERRED_THEMES = ['loup'] as const;
 
@@ -167,7 +204,7 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-11-20a';
+const ORDER_KEY = 'central:uploaded-background-order:2026-11-21a';
 type Scene = BackgroundScene;
 const recency = (scene: { fresh?: boolean; added?: number }) => scene.added ?? (scene.fresh === true ? 1 : 0);
 
