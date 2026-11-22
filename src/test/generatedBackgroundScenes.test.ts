@@ -24,9 +24,10 @@ describe('generated full-background playlist', () => {
       ordered.forEach((scene, index) => expect(scene.theme).not.toBe(ordered[(index + 1) % ordered.length]?.theme));
     }
   });
-  it('no longer contains the removed two-wolves oasis clip', () => {
-    expect(TOTAL).toBe(56);
+  it('no longer contains the removed two-wolves oasis clip nor the woman jet ski pool clip', () => {
+    expect(TOTAL).toBe(55);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
+    expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-11')).toBe(false);
   });
   it('opens with the latest heroines duel, then heroes and cars, alternates themes, newest first per theme, wolves at the end of the cycle', () => {
     for (let seed = 1; seed <= 50; seed++) {

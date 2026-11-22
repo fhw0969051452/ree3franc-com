@@ -18,8 +18,6 @@ import clip8 from '@/assets/background-november/WpOn87fMX8w4477WyPav.mp4.asset.j
 import poster8 from '@/assets/background-november/WpOn87fMX8w4477WyPav.jpg.asset.json';
 import clip9 from '@/assets/background-november/WpOn87fMX8w5252WyPav.mp4.asset.json';
 import poster9 from '@/assets/background-november/WpOn87fMX8w5252WyPav.jpg.asset.json';
-import clip10 from '@/assets/background-november/WpOn87fMX8w52545WyPav.mp4.asset.json';
-import poster10 from '@/assets/background-november/WpOn87fMX8w52545WyPav.jpg.asset.json';
 import clip11 from '@/assets/background-november/WpOn87fMX8w74458WyPav.mp4.asset.json';
 import poster11 from '@/assets/background-november/WpOn87fMX8w74458WyPav.jpg.asset.json';
 import clip12 from '@/assets/background-november/WpOn87fMX8wWyPav.mp4.asset.json';
@@ -125,7 +123,6 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-08', theme: 'femme', url: clip7.url, poster: poster7.url },
   { id: 'uploaded-09', theme: 'jetski', url: clip8.url, poster: poster8.url },
   { id: 'uploaded-10', theme: 'femme', url: clip9.url, poster: poster9.url },
-  { id: 'uploaded-11', theme: 'jetski', url: clip10.url, poster: poster10.url },
   { id: 'uploaded-12', theme: 'femme', url: clip11.url, poster: poster11.url },
   { id: 'uploaded-13', theme: 'quad', url: clip12.url, poster: poster12.url },
   // Vidéos ajoutées le 10/11/2026 : elles passent en tête du diaporama, avant les anciennes.
@@ -211,7 +208,7 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-11-22a';
+const ORDER_KEY = 'central:uploaded-background-order:2026-11-22b';
 type Scene = BackgroundScene;
 const recency = (scene: { fresh?: boolean; added?: number }) => scene.added ?? (scene.fresh === true ? 1 : 0);
 
