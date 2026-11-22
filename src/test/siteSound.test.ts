@@ -28,14 +28,15 @@ describe("son des vidéos du site", () => {
     vi.restoreAllMocks();
   });
 
-  it("est actif par défaut", () => {
-    expect(getSiteSoundEnabled()).toBe(true);
+  it("est coupé par défaut, le visiteur doit l'allumer", () => {
+    expect(getSiteSoundEnabled()).toBe(false);
     const video = makeVideo();
     cleanups.push(registerSiteVideo(video, SOUND_PRIORITY.ribbon));
-    expect(video.muted).toBe(false);
+    expect(video.muted).toBe(true);
   });
 
   it("ne rend audible qu'une seule vidéo, la plus prioritaire", () => {
+    setSiteSoundEnabled(true);
     const ribbon = makeVideo();
     const floating = makeVideo();
     const foreground = makeVideo();
@@ -46,6 +47,7 @@ describe("son des vidéos du site", () => {
   });
 
   it("redonne le son à la vidéo suivante quand la prioritaire disparaît", () => {
+    setSiteSoundEnabled(true);
     const ribbon = makeVideo();
     const foreground = makeVideo();
     cleanups.push(registerSiteVideo(ribbon, SOUND_PRIORITY.ribbon));
@@ -56,16 +58,20 @@ describe("son des vidéos du site", () => {
   });
 
   it("coupe et rétablit rapidement le son, réglage mémorisé", () => {
+    setSiteSoundEnabled(true);
     const video = makeVideo();
     cleanups.push(registerSiteVideo(video, SOUND_PRIORITY.ribbon));
+    expect(video.muted).toBe(false);
     setSiteSoundEnabled(false);
     expect(video.muted).toBe(true);
     expect(localStorage.getItem("central:site-sound:v1")).toBe("0");
     setSiteSoundEnabled(true);
     expect(video.muted).toBe(false);
+    expect(localStorage.getItem("central:site-sound:v1")).toBe("1");
   });
 
   it("rend audible le nouveau fond plutôt que les bannières sans mélanger les pistes", () => {
+    setSiteSoundEnabled(true);
     const floating = makeVideo();
     const background = makeVideo();
     cleanups.push(registerSiteVideo(floating, SOUND_PRIORITY.floatingBanner));
@@ -77,7 +83,17 @@ describe("son des vidéos du site", () => {
     expect(background.muted).toBe(true);
   });
 
+  it("reste muet tant que le son n'est pas activé, même après un geste", () => {
+    const video = makeVideo();
+    cleanups.push(registerSiteVideo(video, SOUND_PRIORITY.background));
+    unlockSiteSound();
+    expect(video.muted).toBe(true);
+    setSiteSoundEnabled(true);
+    expect(video.muted).toBe(false);
+  });
+
   it("repasse en muet si le navigateur refuse le son", async () => {
+    setSiteSoundEnabled(true);
     vi.spyOn(HTMLMediaElement.prototype, "play").mockRejectedValueOnce(new Error("blocked")).mockResolvedValue(undefined);
     const video = makeVideo();
     cleanups.push(registerSiteVideo(video, SOUND_PRIORITY.ribbon));

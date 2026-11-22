@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-// Son des vidéos de fond et des bannières : actif par défaut, coupable d'un clic.
+// Son des vidéos de fond et des bannières : coupé par défaut, le visiteur l'allume d'un clic.
 // Une seule vidéo est audible à la fois (la plus prioritaire). Si le navigateur refuse le son
 // avant toute interaction, la vidéo reste muette puis le son démarre au premier geste.
 export const SITE_SOUND_EVENT = "central:site-sound";
@@ -17,9 +17,9 @@ const emit = () => window.dispatchEvent(new Event(SITE_SOUND_EVENT));
 
 export const getSiteSoundEnabled = (): boolean => {
   try {
-    return localStorage.getItem(KEY) !== "0";
+    return localStorage.getItem(KEY) === "1";
   } catch {
-    return true;
+    return false;
   }
 };
 
@@ -60,6 +60,8 @@ export const setSiteSoundEnabled = (enabled: boolean) => {
   } catch {
     /* stockage optionnel : le réglage vaut pour la session */
   }
+  // Appelé depuis un clic : le geste de l'utilisateur autorise la lecture du son.
+  if (enabled) gesture = true;
   refresh();
   emit();
 };
