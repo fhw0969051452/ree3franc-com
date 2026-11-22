@@ -106,6 +106,10 @@ import clip53 from '@/assets/background-november/voiture-desert-10.mp4.asset.jso
 import poster53 from '@/assets/background-november/voiture-desert-10.jpg.asset.json';
 import clip54 from '@/assets/background-november/voiture-desert-11.mp4.asset.json';
 import poster54 from '@/assets/background-november/voiture-desert-11.jpg.asset.json';
+import clip55 from '@/assets/background-november/combat-heroines-ville-01.mp4.asset.json';
+import poster55 from '@/assets/background-november/combat-heroines-ville-01.jpg.asset.json';
+import clip56 from '@/assets/background-november/combat-heroines-ville-02.mp4.asset.json';
+import poster56 from '@/assets/background-november/combat-heroines-ville-02.jpg.asset.json';
 
 /** `added` (YYYYMMDD) ranks recent uploads so the newest batch leads its theme. */
 export type BackgroundScene = { id: string; theme: string; url: string; poster: string; fresh?: boolean; added?: number };
@@ -171,13 +175,16 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-53', theme: 'voiture', url: clip52.url, poster: poster52.url, fresh: true, added: 20261121 },
   { id: 'uploaded-54', theme: 'voiture', url: clip53.url, poster: poster53.url, fresh: true, added: 20261121 },
   { id: 'uploaded-55', theme: 'voiture', url: clip54.url, poster: poster54.url, fresh: true, added: 20261121 },
+  // Drive folder of 22/11: anime heroines duelling in a night city.
+  { id: 'uploaded-56', theme: 'combat', url: clip55.url, poster: poster55.url, fresh: true, added: 20261122 },
+  { id: 'uploaded-57', theme: 'combat', url: clip56.url, poster: poster56.url, fresh: true, added: 20261122 },
 ];
 
 /**
  * Theme rotation requested by the owner: the themes of the latest batch open the cycle,
  * spaceship groups stay separated by other themes (jet ski, quad…).
  */
-export const BACKGROUND_THEME_ROTATION = ['heros', 'vaisseau', 'voiture', 'vaisseau-mer', 'jetski', 'vaisseau-ville', 'quad', 'vaisseau-ciel', 'femme', 'ville', 'homme'] as const;
+export const BACKGROUND_THEME_ROTATION = ['combat', 'heros', 'vaisseau', 'voiture', 'vaisseau-mer', 'jetski', 'vaisseau-ville', 'quad', 'vaisseau-ciel', 'femme', 'ville', 'homme'] as const;
 /** Themes the owner wants played after all the others, at the end of each cycle. */
 export const BACKGROUND_DEFERRED_THEMES = ['loup'] as const;
 
@@ -204,7 +211,7 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-11-21a';
+const ORDER_KEY = 'central:uploaded-background-order:2026-11-22a';
 type Scene = BackgroundScene;
 const recency = (scene: { fresh?: boolean; added?: number }) => scene.added ?? (scene.fresh === true ? 1 : 0);
 
