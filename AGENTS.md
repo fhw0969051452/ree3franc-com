@@ -4,7 +4,7 @@
 - Serve the interactive Répertoire from full offline directory manifests at /repertoire; keep JavaScript-free .html directory pages and sitemaps, sharing semantic pearl theme tokens, so search covers titles with and without trailers without runtime catalogue services.
 - Share static service links and key-specific decorative posters/CDN clips across promotions and Partners; never invent endorsements or business details.
 - Use shared glass rim/depth and control tint tokens without overlays or replacement transforms, preserving media and gestures.
-- Reconcile retired floating-player default media in both cached and hosted lists, retaining its stable ID and the other playlist entries, so old devices cannot restore retired artwork.
+- Reconcile the floating player's built-in list (stable default artwork plus curated clips) in both cached and hosted lists, dropping retired built-ins by ID/URL while keeping admin uploads; retired clips stay selectable in the background panel outside the auto slideshow, so old devices cannot restore them and nothing disappears from the site.
 - Animate the menu rail through the shared offline ambience catalogue using scoped registered color tokens and Web Animations, pausing hidden pages and respecting reduced motion, so text and site theme stay independent.
 - Apply banner relief through shared semantic CSS tokens and delegated pointer events with individual CSS rotation, preserving carousel transforms, media controls and floating-banner resize/drag gestures.
 - Keep rubric gestures on safe edges; device-local radial/ring layouts use keyboard/RTL navigation, non-passive wheel events and time-based damping.

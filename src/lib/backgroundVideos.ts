@@ -27,6 +27,12 @@ const defaultBackgroundImage = "/footer-banner-background.jpg";
 import { MIX_FOREGROUND } from "@/lib/mixedVideos";
 import { importedBackgroundVideos } from "@/lib/importedBackgroundVideos";
 import { DRIVE_MIX_VIDEOS } from "@/lib/driveMixVideos";
+import { MIX_BANNER } from "@/lib/mixedVideos";
+import { additionalFloatingVideos } from "@/lib/additionalFloatingVideos";
+import playerClip from "@/assets/banner-5865856868638.webm.asset.json";
+import playerGroup from "@/assets/7856586868.webp.asset.json";
+import playerTerrace from "@/assets/455555223.webp.asset.json";
+import playerStation from "@/assets/pixverse_i2i_ori_896829f9-68e4-46d2-b580-0ac8966daf5e.png.asset.json";
 export type BackgroundVideoOption = {
   id: string;
   label: string;
@@ -41,6 +47,20 @@ const VARIANT_VIDEOS: BackgroundVideoOption[] = [
   ["prisme", "Fond prisme"], ["lueur-cine", "Fond lueur cinéma"],
   ["film-1", "Film aube dorée"], ["film-2", "Film boucliers"], ["film-3", "Film bataille"], ["film-4", "Film nouveau monde"],
 ].map(([key, label]) => ({ id: `bg-var-${key}`, label, url: `/background-variants/fond-${key}.mp4`, mediaType: "video" as const }));
+
+/**
+ * Anciens médias du lecteur flottant : retirés du lecteur, ils restent au choix
+ * dans le panneau des fonds (hors diaporama automatique).
+ */
+export const PLAYER_ARCHIVE_MEDIA: BackgroundVideoOption[] = [
+  { id: "bg-player-clip", label: "Fond lecteur 01", url: playerClip.url, mediaType: "video" },
+  ...[...additionalFloatingVideos, ...MIX_BANNER].map((clip, i) => ({
+    id: `bg-player-${clip.id}`, label: `Fond lecteur ${String(i + 2).padStart(2, "0")}`, url: clip.url, mediaType: "video" as const,
+  })),
+  { id: "bg-player-img-group", label: "Image lecteur 1", url: playerGroup.url, mediaType: "image" },
+  { id: "bg-player-img-terrace", label: "Image lecteur 2", url: playerTerrace.url, mediaType: "image" },
+  { id: "bg-player-img-station", label: "Image lecteur 3", url: playerStation.url, mediaType: "image" },
+];
 
 export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
   { id: "bg-pix-11", label: "Fond anime 4", url: bg11.url, mediaType: "image" },
@@ -70,6 +90,7 @@ export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
   ...importedBackgroundVideos,
   ...DRIVE_MIX_VIDEOS.map((clip) => ({ id: `bg-drive-${clip.label}`, label: `Fond ${clip.label}`, url: clip.url, mediaType: "video" as const })),
   ...MIX_FOREGROUND,
+  ...PLAYER_ARCHIVE_MEDIA,
 ];
 
 // Fond vidéo par défaut; l'image fixe séparée sert de poster lorsque la lecture est en pause.

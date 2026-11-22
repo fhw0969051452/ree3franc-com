@@ -6,15 +6,14 @@
  */
 import { supabase } from "@/integrations/supabase/client";
 import { API_BASE, API_HEADERS } from "@/lib/apiBase";
-import bannerGroup from "@/assets/7856586868.webp.asset.json";
-import bannerTerrace from "@/assets/455555223.webp.asset.json";
-import bannerClip from "@/assets/banner-5865856868638.webm.asset.json";
-import bannerStation from "@/assets/pixverse_i2i_ori_896829f9-68e4-46d2-b580-0ac8966daf5e.png.asset.json";
 import { importedBackgroundVideos } from "@/lib/importedBackgroundVideos";
 import { additionalFloatingVideos } from "@/lib/additionalFloatingVideos";
 import { MIX_BANNER } from "@/lib/mixedVideos";
 import { DRIVE_MIX_VIDEOS } from "@/lib/driveMixVideos";
 import playerArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
+import lionClip from "@/assets/player/lion-samourai-marche.mp4.asset.json";
+import heroineClip from "@/assets/player/heroine-ville-energie.mp4.asset.json";
+import squirrelClip from "@/assets/player/ecureuil-ville-neon.mp4.asset.json";
 
 export type BannerMediaKind = "video" | "image";
 export type BannerMedia = { id: string; kind: BannerMediaKind; name: string; url?: string; path?: string };
@@ -36,26 +35,34 @@ export const DEFAULT_BANNER_MEDIA: BannerMedia = {
 };
 
 type Shared = { items: BannerMedia[]; auto: boolean };
-const ADDED_BANNER_MEDIA: BannerMedia[] = [
-  { id: "banner-5865856868638", kind: "video", name: "5865856868638.mp4", url: bannerClip.url },
-  { id: "banner-7856586868", kind: "image", name: "7856586868.webp", url: bannerGroup.url },
-  { id: "banner-455555223", kind: "image", name: "455555223.webp", url: bannerTerrace.url },
-  { id: "banner-896829f9", kind: "image", name: "pixverse_i2i_ori_896829f9-68e4-46d2-b580-0ac8966daf5e.png", url: bannerStation.url },
+/** Vidéos du lecteur flottant, de la plus récente à la plus ancienne (l'image des loups reste en tête). */
+export const PLAYER_CLIPS: BannerMedia[] = [
+  { id: "player-lion-samourai", kind: "video", name: "lion-samourai-marche.mp4", url: lionClip.url },
+  { id: "player-heroine-ville", kind: "video", name: "heroine-ville-energie.mp4", url: heroineClip.url },
+  { id: "player-ecureuil-neon", kind: "video", name: "ecureuil-ville-neon.mp4", url: squirrelClip.url },
 ];
-export const IMPORTED_FLOATING_MEDIA: BannerMedia[] = [...importedBackgroundVideos, ...additionalFloatingVideos, ...MIX_BANNER, ...DRIVE_MIX_VIDEOS].map(clip => ({
-  id: clip.id, kind: "video", name: clip.url.split("/").pop() ?? clip.label, url: clip.url,
-}));
-const fallback: Shared = { items: [DEFAULT_BANNER_MEDIA, ...ADDED_BANNER_MEDIA], auto: true };
+/**
+ * Anciens médias intégrés retirés du lecteur flottant (aucun ne montre de loup) :
+ * ils restent proposés dans le panneau des fonds, mais disparaissent aussi du
+ * lecteur sur les appareils qui les avaient gardés en mémoire.
+ */
+const RETIRED_FROM_PLAYER = [
+  ...[...importedBackgroundVideos, ...additionalFloatingVideos, ...MIX_BANNER, ...DRIVE_MIX_VIDEOS].map(clip => ({ id: clip.id, url: clip.url })),
+  { id: "banner-5865856868638", url: undefined },
+  { id: "banner-7856586868", url: undefined },
+  { id: "banner-455555223", url: undefined },
+  { id: "banner-896829f9", url: undefined },
+];
+const retiredIds = new Set([...RETIRED_BANNER_IDS, ...RETIRED_FROM_PLAYER.map(item => item.id)]);
+const retiredUrls = new Set(RETIRED_FROM_PLAYER.map(item => item.url).filter(Boolean));
+const fallback: Shared = { items: [DEFAULT_BANNER_MEDIA, ...PLAYER_CLIPS], auto: true };
 
 const reconcileBuiltIns = (state: Shared): Shared => {
-  const withoutRetired = state.items.filter((item) => !RETIRED_BANNER_IDS.includes(item.id)).map((item) =>
-    item.id === "default-video" || item.url?.startsWith("/footer-banner-background.") ? { ...DEFAULT_BANNER_MEDIA } : item,
-  );
-  const stationIndex = withoutRetired.findIndex((item) => item.id === "banner-896829f9");
-  if (stationIndex >= 0) withoutRetired.splice(stationIndex, 1);
-  const fourthMediaIndex = Math.min(3, withoutRetired.length - 1);
-  withoutRetired.splice(fourthMediaIndex + 1, 0, ADDED_BANNER_MEDIA[3]);
-  return { ...state, items: [...withoutRetired, ...IMPORTED_FLOATING_MEDIA.filter(clip => !withoutRetired.some(item => item.id === clip.id || item.url === clip.url))] };
+  const kept = state.items
+    .filter((item) => !retiredIds.has(item.id) && !(item.url && retiredUrls.has(item.url)))
+    .filter((item) => item.id !== "default-video" && !item.url?.startsWith("/footer-banner-background."));
+  const clips = PLAYER_CLIPS.filter(clip => !kept.some(item => item.id === clip.id || item.url === clip.url));
+  return { ...state, items: [{ ...DEFAULT_BANNER_MEDIA }, ...clips, ...kept] };
 };
 
 let shared: Shared = (() => {
@@ -67,7 +74,7 @@ let shared: Shared = (() => {
       const saved = JSON.parse(previous) as Shared;
       if (Array.isArray(saved.items)) {
         const kept = saved.items.filter((item) => !RETIRED_BANNER_IDS.includes(item.id));
-        const migrated = reconcileBuiltIns({ ...saved, items: [...kept, ...ADDED_BANNER_MEDIA.slice(0, 3).filter((item) => !kept.some((existing) => existing.id === item.id || existing.url === item.url))] });
+        const migrated = reconcileBuiltIns({ ...saved, items: kept });
         localStorage.setItem(CACHE_KEY, JSON.stringify(migrated));
         return migrated;
       }
@@ -82,19 +89,19 @@ let index = (() => { try { return Number(localStorage.getItem(INDEX_KEY)) || 0; 
  * qu'un nouveau tirage mélangé reprenne, sans remettre le média courant en tête.
  * L'ordre est gardé par appareil pour continuer le cycle au fil des visites.
  */
-const ORDER_KEY = "central20158.banner-media.playorder.v2";
+const ORDER_KEY = "central20158.banner-media.playorder.v3";
 let playOrder: string[] | null = null;
 let playOrderLoaded = false;
 
 /**
- * Tirage « du plus récent au moins récent, avec variation » : les vidéos Drive
- * (d001 = la plus récente) passent d'abord, puis les autres de la plus récemment
+ * Tirage « du plus récent au moins récent, avec variation » : les vidéos du
+ * lecteur (PLAYER_CLIPS) passent d'abord, puis les autres de la plus récemment
  * ajoutée à la plus ancienne ; une part d'aléa mélange les voisins à chaque cycle.
  */
 const recencyRank = (id: string, position: number, total: number) => {
-  const drive = DRIVE_MIX_VIDEOS.findIndex(v => v.id === id);
-  if (drive >= 0) return drive / total;
-  return (DRIVE_MIX_VIDEOS.length + (total - 1 - position)) / total;
+  const fresh = PLAYER_CLIPS.findIndex(v => v.id === id);
+  if (fresh >= 0) return fresh / total;
+  return (PLAYER_CLIPS.length + (total - 1 - position)) / total;
 };
 
 const shuffleIds = (ids: string[]) => {
