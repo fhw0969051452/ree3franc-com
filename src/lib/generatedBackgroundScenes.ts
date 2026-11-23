@@ -108,6 +108,22 @@ import clip55 from '@/assets/background-november/combat-heroines-ville-01.mp4.as
 import poster55 from '@/assets/background-november/combat-heroines-ville-01.jpg.asset.json';
 import clip56 from '@/assets/background-november/combat-heroines-ville-02.mp4.asset.json';
 import poster56 from '@/assets/background-november/combat-heroines-ville-02.jpg.asset.json';
+import clip57 from '@/assets/background-november/vaisseau-mer-terre-ville-19.mp4.asset.json';
+import poster57 from '@/assets/background-november/vaisseau-mer-terre-ville-19.jpg.asset.json';
+import clip58 from '@/assets/background-november/homme-portail-cite-verte-01.mp4.asset.json';
+import poster58 from '@/assets/background-november/homme-portail-cite-verte-01.jpg.asset.json';
+import clip59 from '@/assets/background-november/ville-loup-cite-verte-01.mp4.asset.json';
+import poster59 from '@/assets/background-november/ville-loup-cite-verte-01.jpg.asset.json';
+import clip60 from '@/assets/background-november/loup-noir-ruines-01.mp4.asset.json';
+import poster60 from '@/assets/background-november/loup-noir-ruines-01.jpg.asset.json';
+import clip61 from '@/assets/background-november/femme-cite-verte-01.mp4.asset.json';
+import poster61 from '@/assets/background-november/femme-cite-verte-01.jpg.asset.json';
+import clip62 from '@/assets/background-november/femme-portail-neige-01.mp4.asset.json';
+import poster62 from '@/assets/background-november/femme-portail-neige-01.jpg.asset.json';
+import clip63 from '@/assets/background-november/combat-guerrieres-cite-01.mp4.asset.json';
+import poster63 from '@/assets/background-november/combat-guerrieres-cite-01.jpg.asset.json';
+import clip64 from '@/assets/background-november/combat-guerrieres-ruines-02.mp4.asset.json';
+import poster64 from '@/assets/background-november/combat-guerrieres-ruines-02.jpg.asset.json';
 
 /** `added` (YYYYMMDD) ranks recent uploads so the newest batch leads its theme. */
 export type BackgroundScene = { id: string; theme: string; url: string; poster: string; fresh?: boolean; added?: number };
@@ -175,13 +191,22 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   // Drive folder of 22/11: anime heroines duelling in a night city.
   { id: 'uploaded-56', theme: 'combat', url: clip55.url, poster: poster55.url, fresh: true, added: 20261122 },
   { id: 'uploaded-57', theme: 'combat', url: clip56.url, poster: poster56.url, fresh: true, added: 20261122 },
+  // Drive folder of 23/11: green future city, snow portal, warrior women and a black wolf.
+  { id: 'uploaded-58', theme: 'vaisseau-mer', url: clip57.url, poster: poster57.url, fresh: true, added: 20261123 },
+  { id: 'uploaded-59', theme: 'homme', url: clip58.url, poster: poster58.url, fresh: true, added: 20261123 },
+  { id: 'uploaded-60', theme: 'ville', url: clip59.url, poster: poster59.url, fresh: true, added: 20261123 },
+  { id: 'uploaded-61', theme: 'loup', url: clip60.url, poster: poster60.url, fresh: true, added: 20261123 },
+  { id: 'uploaded-62', theme: 'femme', url: clip61.url, poster: poster61.url, fresh: true, added: 20261123 },
+  { id: 'uploaded-63', theme: 'femme', url: clip62.url, poster: poster62.url, fresh: true, added: 20261123 },
+  { id: 'uploaded-64', theme: 'combat', url: clip63.url, poster: poster63.url, fresh: true, added: 20261123 },
+  { id: 'uploaded-65', theme: 'combat', url: clip64.url, poster: poster64.url, fresh: true, added: 20261123 },
 ];
 
 /**
  * Theme rotation requested by the owner: the themes of the latest batch open the cycle,
  * spaceship groups stay separated by other themes (jet ski, quad…).
  */
-export const BACKGROUND_THEME_ROTATION = ['combat', 'heros', 'vaisseau', 'voiture', 'vaisseau-mer', 'jetski', 'vaisseau-ville', 'quad', 'vaisseau-ciel', 'femme', 'ville', 'homme'] as const;
+export const BACKGROUND_THEME_ROTATION = ['combat', 'femme', 'vaisseau-mer', 'homme', 'heros', 'ville', 'vaisseau', 'voiture', 'jetski', 'vaisseau-ville', 'quad', 'vaisseau-ciel'] as const;
 /** Themes the owner wants played after all the others, at the end of each cycle. */
 export const BACKGROUND_DEFERRED_THEMES = ['loup'] as const;
 
@@ -208,7 +233,7 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-11-22b';
+const ORDER_KEY = 'central:uploaded-background-order:2026-11-23a';
 type Scene = BackgroundScene;
 const recency = (scene: { fresh?: boolean; added?: number }) => scene.added ?? (scene.fresh === true ? 1 : 0);
 

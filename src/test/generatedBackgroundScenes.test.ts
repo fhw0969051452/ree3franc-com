@@ -25,19 +25,24 @@ describe('generated full-background playlist', () => {
     }
   });
   it('no longer contains the removed two-wolves oasis clip nor the woman jet ski pool clip', () => {
-    expect(TOTAL).toBe(55);
+    expect(TOTAL).toBe(63);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-11')).toBe(false);
   });
-  it('opens with the latest heroines duel, then heroes and cars, alternates themes, newest first per theme, wolves at the end of the cycle', () => {
+  it('opens with the 23/11 warriors, snow heroine, spaceship and portal man, alternates themes, newest first per theme, wolves at the end of the cycle', () => {
     for (let seed = 1; seed <= 50; seed++) {
       const ordered = orderBackgroundScenes(GENERATED_BACKGROUND_SCENES, seeded(seed));
-      expect(ordered.slice(0, 5).map(scene => scene.theme)).toEqual(['combat', 'heros', 'vaisseau', 'voiture', 'vaisseau-mer']);
-      // The two heroines duel clips of 22/11 open the cycle.
-      expect(['uploaded-56', 'uploaded-57']).toContain(ordered[0].id);
+      expect(ordered.slice(0, 5).map(scene => scene.theme)).toEqual(['combat', 'femme', 'vaisseau-mer', 'homme', 'heros']);
+      // The 23/11 Drive clips open the cycle: warriors, heroine, spaceship, portal man.
+      expect(['uploaded-64', 'uploaded-65']).toContain(ordered[0].id);
+      expect(['uploaded-62', 'uploaded-63']).toContain(ordered[1].id);
+      expect(ordered[2].id).toBe('uploaded-58');
+      expect(ordered[3].id).toBe('uploaded-59');
       expect(isFresh(ordered[0])).toBe(true);
       const wolfPositions = ordered.flatMap((scene, index) => scene.theme === 'loup' ? [index] : []);
-      expect(wolfPositions).toEqual([TOTAL - 3, TOTAL - 1]);
+      expect(wolfPositions).toEqual([TOTAL - 5, TOTAL - 3, TOTAL - 1]);
+      // The new black wolf opens the wolves block.
+      expect(ordered[TOTAL - 5].id).toBe('uploaded-61');
       expect(new Set(ordered.map(scene => scene.id)).size).toBe(TOTAL);
       ordered.forEach((scene, index) => expect(scene.theme).not.toBe(ordered[(index + 1) % ordered.length]?.theme));
       // Within a theme, every newer clip plays before any older one.
@@ -47,14 +52,13 @@ describe('generated full-background playlist', () => {
         const dates = ordered.filter(scene => scene.theme === theme).map(scene => scene.added ?? 0);
         expect(dates).toEqual([...dates].sort((a, b) => b - a));
       }
-      // The four heroes clips of 21/11 lead the heroes theme, the first one second in the cycle.
+      // The four heroes clips of 21/11 lead the heroes theme, the first one fifth in the cycle.
       const newHeroes = ['uploaded-45', 'uploaded-46', 'uploaded-47', 'uploaded-48'];
       expect(ordered.filter(scene => scene.theme === 'heros').slice(0, 4).map(scene => scene.id).sort()).toEqual(newHeroes);
-      expect(newHeroes).toContain(ordered[1].id);
-      // The seven desert cars of 21/11 lead the cars theme, the first one fourth in the cycle.
+      expect(newHeroes).toContain(ordered[4].id);
+      // The seven desert cars of 21/11 lead the cars theme.
       const newCars = ['uploaded-49', 'uploaded-50', 'uploaded-51', 'uploaded-52', 'uploaded-53', 'uploaded-54', 'uploaded-55'];
       expect(ordered.filter(scene => scene.theme === 'voiture').slice(0, 7).map(scene => scene.id).sort()).toEqual(newCars);
-      expect(newCars).toContain(ordered[3].id);
       // The three spaceship clips added on 19/11 still lead the spaceship theme.
       expect(ordered.filter(scene => scene.theme === 'vaisseau').slice(0, 3).map(scene => scene.id).sort()).toEqual(['uploaded-27', 'uploaded-28', 'uploaded-29']);
     }
