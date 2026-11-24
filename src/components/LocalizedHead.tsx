@@ -123,9 +123,20 @@ export function LocalizedHead() {
         : null;
   const deepSeoKey = isShopPage ? "product" : isCatalogPage ? "anime" : null;
   const deepSeoQuery = deepSeoParam && deepSeoKey ? `?${deepSeoKey}=${encodeURIComponent(deepSeoParam)}` : "";
-  const { title, description } = metaFor(locale, route);
+  // The sign-in panel is shown on the home page; /login is the same page, so it
+  // points search engines at the home page instead of competing with it.
+  const isLoginAlias = route === "/login";
+  const effectiveRoute = isLoginAlias ? "/" : route;
+  const { title, description } = metaFor(locale, effectiveRoute);
+  // Only pages that really are this route share its hreflang set; other paths
+  // (Répertoire, trailer pages, 404) must not claim the home page's alternates.
+  const bareSegments = location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+  const barePath = "/" + (pathLocale ? bareSegments.slice(1) : bareSegments).join("/");
+  const isExactRoute = barePath === route || (route === "/" && barePath === "/");
+  const isPrivatePage = barePath.startsWith("/profil") || barePath.startsWith("/admin") || barePath === "/reset-password" || barePath.startsWith("/.lovable");
+  const robots = isPrivatePage ? "noindex,follow" : "index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1";
   const socialImage = route === "/" ? HOME_SOCIAL_IMAGE : DEFAULT_SOCIAL_IMAGE;
-  const canonicalPath = location.pathname.replace(/\/+$/, "") || "/";
+  const canonicalPath = isLoginAlias ? localizedPath("/", locale) : (location.pathname.replace(/\/+$/, "") || "/");
   const canonical = `${PRIMARY_SITE}${canonicalPath}${deepSeoQuery}`;
   const alternateCanonicals = ALTERNATE_SITES.map((site) => `${site}${canonicalPath}${deepSeoQuery}`);
   const serviceRoutes = ["/", "/monde", "/magasin", "/cinema", "/actus", "/podium", "/thematiques", "/partenaires", "/connexion", "/nous-ecrire", "/legals"] as const;
@@ -200,7 +211,7 @@ export function LocalizedHead() {
         isPartOf: { "@id": `${PRIMARY_SITE}/#website` },
         primaryImageOfPage: { "@type": "ImageObject", url: socialImage },
       },
-      breadcrumbFor(route, canonical),
+      breadcrumbFor(effectiveRoute, canonical),
       ...(route === "/magasin" ? shopNodes(canonical) : []),
     ],
   };
@@ -213,8 +224,8 @@ export function LocalizedHead() {
       <title>{title}</title>
       {!pageOwnsCoreSeo && <meta name="description" key="localized-description" content={description} />}
       <meta name="keywords" content={KEYWORDS} />
-      <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1" />
-      <meta name="googlebot" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1" />
+      <meta name="robots" content={robots} />
+      <meta name="googlebot" content={robots} />
       <meta name="author" content="Central 20158" />
       <meta name="publisher" content="Central 20158" />
       <meta name="news_keywords" content="anime, manga, Central 20158, Centralc20158, Cinéma anime" />
@@ -223,7 +234,6 @@ export function LocalizedHead() {
       {YANDEX_SITE_VERIFICATION ? <meta name="yandex-verification" content={YANDEX_SITE_VERIFICATION} /> : null}
       {BAIDU_SITE_VERIFICATION ? <meta name="baidu-site-verification" content={BAIDU_SITE_VERIFICATION} /> : null}
       {NAVER_SITE_VERIFICATION ? <meta name="naver-site-verification" content={NAVER_SITE_VERIFICATION} /> : null}
-      <meta name="alternate-domains" content={ALTERNATE_SITES.join(", ")} />
       {!pageOwnsCoreSeo && <link rel="canonical" href={canonical} />}
       {alternateCanonicals.map((href) => (
         <link key={`domain-alt-${href}`} rel="alternate" href={href} />
@@ -234,7 +244,6 @@ export function LocalizedHead() {
       <link rel="alternate" type="application/atom+xml" title="Central 20158 Actus Atom" href={`${PRIMARY_SITE}/atom.xml`} />
       <link rel="alternate" type="text/x-opml" title="Central 20158 Tous les flux" href={`${PRIMARY_SITE}/feeds.opml`} />
       <link rel="sitemap" type="application/xml" href={`${PRIMARY_SITE}/sitemap.xml`} />
-      <link rel="sitemap" type="application/xml" href={`${PRIMARY_SITE}/sitemap-videos.xml`} />
       <meta property="og:site_name" content="Central 20158" />
       <meta property="og:type" content={route === "/actus" ? "article" : "website"} />
       <meta property="og:title" content={title} />
@@ -253,10 +262,10 @@ export function LocalizedHead() {
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={socialImage} />
-      {SUPPORTED_LOCALES.map((l) => (
-        <link key={`hreflang-${l}`} rel="alternate" hrefLang={HREFLANG_MAP[l]} href={`${PRIMARY_SITE}${localizedPath(route, l)}`} />
+      {(isExactRoute || isLoginAlias) && SUPPORTED_LOCALES.map((l) => (
+        <link key={`hreflang-${l}`} rel="alternate" hrefLang={HREFLANG_MAP[l]} href={`${PRIMARY_SITE}${localizedPath(effectiveRoute, l)}`} />
       ))}
-      <link rel="alternate" hrefLang="x-default" href={`${PRIMARY_SITE}${route === "/" ? "/" : route}`} />
+      {(isExactRoute || isLoginAlias) && <link rel="alternate" hrefLang="x-default" href={`${PRIMARY_SITE}${effectiveRoute === "/" ? "/" : effectiveRoute}`} />}
       <script type="application/ld+json">{JSON.stringify(graph)}</script>
     </Helmet>
   );

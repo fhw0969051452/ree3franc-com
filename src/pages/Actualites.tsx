@@ -1035,12 +1035,12 @@ function Actualites() {
   }, [detail?.item, newsLang]);
 
   const pageTitle = detail?.item
-    ? `${detail.item.title} | Actus Central20158 — ree-3`
-    : "Actus nouveautés | Central20158 — ree-3";
+    ? `${detail.item.title} | Actus · Central 20158 · animeofficiel`
+    : "Actus nouveautés | Central 20158 · animeofficiel";
 
   const pageDescription = detail?.item
-    ? `${stripHtml(detail.item.description || detail.item.excerpt || detail.item.content).slice(0, 150)} — Central20158, ree-3.com.`
-    : "Toute l'actualité et les nouveautés Central20158 sur ree-3.com.";
+    ? `${stripHtml(detail.item.description || detail.item.excerpt || detail.item.content).slice(0, 150)} — animeofficiel.com`
+    : "Actus anime, manga, cinéma et séries : toutes les nouveautés sur animeofficiel.com (Central 20158).";
 
   const canonical = detail?.item ? `${PRIMARY_SITE}/actus/${detail.item.slug}` : `${PRIMARY_SITE}/actus`;
   const detailParagraphs = useMemo(() => articleParagraphs(detail?.item), [detail]);

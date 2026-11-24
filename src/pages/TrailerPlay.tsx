@@ -71,10 +71,12 @@ export default function TrailerPlay() {
   return (
     <main className="directory-page"><div className="directory-inner max-w-4xl">
       <Helmet>
-        <title>{`Bande-annonce ${entry?.t ?? ""} | Central20158 — ree-3`}</title>
-        <meta name="description" content={`${entry?.d?.slice(0, 140) || `Bande-annonce ${entry?.t ?? ""}`} — Central20158, ree-3.com.`} />
-        <meta property="og:title" content={`Bande-annonce ${entry?.t ?? ""} | Central20158 — ree-3`} />
-        <meta property="og:description" content={`${entry?.d?.slice(0, 140) || `Bande-annonce ${entry?.t ?? ""}`} — Central20158, ree-3.com.`} />
+        <title>{`Bande-annonce ${entry?.t ?? displayTitle}${entry?.y ? ` (${entry.y})` : ""} | Central 20158 · animeofficiel`}</title>
+        <meta name="description" content={`${entry?.d?.slice(0, 150) || `Bande-annonce ${entry?.t ?? displayTitle}`} — animeofficiel.com`} />
+        <meta property="og:title" content={`Bande-annonce ${entry?.t ?? displayTitle} | Central 20158 · animeofficiel`} />
+        <meta property="og:description" content={`${entry?.d?.slice(0, 150) || `Bande-annonce ${entry?.t ?? displayTitle}`} — animeofficiel.com`} />
+        {entry === null && <meta name="robots" content="noindex,follow" />}
+        {entry === null && <meta name="googlebot" content="noindex,follow" />}
         <meta property="og:url" content={`https://animeofficiel.com/lecture/${rubricSlug}/${itemSlug}`} />
         <meta property="og:image" content={trailerSearchImage(entry?.i)} />
         <meta name="twitter:image" content={trailerSearchImage(entry?.i)} />

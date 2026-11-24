@@ -41,10 +41,10 @@ export default function UpcomingDetail() {
     <PageShell className="min-h-screen pb-20 nav-theme-shell">
       {title && (
         <Helmet>
-          <title>{`${title} | Central20158 — ree-3`}</title>
-          <meta name="description" content={`${clean(media.description).slice(0, 140)} — Central20158, ree-3.com.`} />
-          <meta property="og:title" content={`${title} | Central20158 — ree-3`} />
-          <meta property="og:description" content={`${clean(media.description).slice(0, 140)} — Central20158, ree-3.com.`} />
+          <title>{`${title} | Central 20158 · animeofficiel`}</title>
+          <meta name="description" content={`${clean(media.description).slice(0, 140)} — animeofficiel.com`} />
+          <meta property="og:title" content={`${title} | Central 20158 · animeofficiel`} />
+          <meta property="og:description" content={`${clean(media.description).slice(0, 140)} — animeofficiel.com`} />
           <meta property="og:url" content={`https://animeofficiel.com${location.pathname}`} />
           <link rel="canonical" href={`https://animeofficiel.com${location.pathname}`} />
         </Helmet>

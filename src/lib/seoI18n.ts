@@ -62,6 +62,23 @@ export const ROUTES: RouteKey[] = [
 
 type Meta = { title: string; description: string };
 
+/** Brand shown at the end of every page title: public name + primary domain. */
+export const SITE_BRAND = "Central 20158 · animeofficiel";
+
+const HOME_TOPIC: Partial<Record<Locale, string>> & { en: string } = {
+  fr: "films, séries, anime, bandes-annonces et actus",
+  en: "films, series, anime, trailers and news",
+  es: "películas, series, anime, tráileres y noticias",
+  de: "Filme, Serien, Anime, Trailer und News",
+  it: "film, serie, anime, trailer e notizie",
+  pt: "filmes, séries, anime, trailers e notícias",
+};
+
+const HOME_DESCRIPTION: Partial<Record<Locale, string>> = {
+  fr: "animeofficiel.com (Central 20158) : bandes-annonces de films, séries et anime, affiches HD, répertoire de plus de 80 000 titres, actus anime et manga, sélection et prochaines sorties.",
+  en: "animeofficiel.com (Central 20158): film, series and anime trailers, HD posters, a directory of 80,000+ titles, anime and manga news, picks and upcoming releases.",
+};
+
 // Route-level snippets used by search engines for each service page.
 const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare" | "/reset-password">, string>> = {
   fr: {
@@ -370,10 +387,17 @@ function buildLocale(locale: Locale): Record<RouteKey, Meta> {
   }
   for (const route of ROUTES) {
     const meta = out[route];
-    const topic = meta.title.replace(/Central\s*20158/g, "").replace(/\s*[|:—]\s*$/, "").trim();
+    const topic = meta.title.replace(/Central\s*20158/g, "").replace(/^\s*[|:—]\s*|\s*[|:—]\s*$/g, "").trim();
+    const home = route === "/";
     out[route] = {
-      title: `${topic || "Films, séries, anime et bandes-annonces"} | Central20158 — ree-3`,
-      description: `${(route === "/" ? out["/selection"].description : meta.description).replace(/Central\s*20158/g, "Central20158")} — ree-3.com.`,
+      // The primary domain (animeofficiel.com) names every page so brand searches
+      // match it; legacy names (ree-3, ree3franc, Lovanet) stay in alternateName/keywords only.
+      title: home
+        ? `${SITE_BRAND} : ${HOME_TOPIC[locale] ?? HOME_TOPIC.en}`
+        : `${topic || HOME_TOPIC[locale] || HOME_TOPIC.en} | ${SITE_BRAND}`,
+      description: home
+        ? (HOME_DESCRIPTION[locale] ?? `${SITE_BRAND} — ${out["/selection"].description}`)
+        : `${meta.description.replace(/\s*[.。]?\s*$/, "")}. ${SITE_BRAND}`,
     };
   }
   return out;

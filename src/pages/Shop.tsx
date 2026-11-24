@@ -267,7 +267,7 @@ const Shop = () => {
   return (
     <PageShell>
       <Helmet>
-        <title>{t("shop")} | Central20158 — ree-3</title>
+        <title>{t("shop")} | Central 20158 · animeofficiel</title>
         <script type="application/ld+json">{JSON.stringify(shopStructuredData)}</script>
         
       </Helmet>
