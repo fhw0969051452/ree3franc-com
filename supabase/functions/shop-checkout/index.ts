@@ -13,6 +13,32 @@ type Line = { id: string; name: string; price: number; qty: number; marketplace?
 const admin = () => createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const str = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
 const CURRENCY = "eur";
+const ALLOWED_RETURN_HOSTS = new Set([
+  "animeofficiel.com",
+  "www.animeofficiel.com",
+  "lovanet.fr",
+  "www.lovanet.fr",
+  "ree-3.com",
+  "www.ree-3.com",
+  "ree3.com",
+  "www.ree3.com",
+  "ree3franc.com",
+  "www.ree3franc.com",
+]);
+const isLocalDevelopment =
+  Deno.env.get("ENVIRONMENT") === "development" ||
+  /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::|\/|$)/i.test(Deno.env.get("SUPABASE_URL") ?? "");
+
+function isAllowedReturnUrl(url: URL) {
+  if (url.username || url.password) return false;
+  const hostname = url.hostname.toLowerCase();
+  if (["localhost", "127.0.0.1", "[::1]"].includes(hostname)) {
+    return isLocalDevelopment && url.protocol === "http:";
+  }
+  return url.protocol === "https:" &&
+    !url.port &&
+    (ALLOWED_RETURN_HOSTS.has(hostname) || hostname.endsWith(".lovable.app"));
+}
 
 function parseLines(raw: unknown): Line[] {
   if (!Array.isArray(raw) || raw.length === 0 || raw.length > 50) throw new Error("Panier invalide");
@@ -27,8 +53,17 @@ function parseLines(raw: unknown): Line[] {
 
 function safeReturnUrl(req: Request, url: unknown, order: string) {
   const origin = req.headers.get("origin") ?? "";
+  if (!origin) throw new Error("URL de retour refusée");
+  const originUrl = new URL(origin);
   const u = new URL(String(url || origin));
-  if (!origin || u.origin !== origin) throw new Error("URL de retour refusée");
+  if (
+    originUrl.origin !== origin ||
+    u.origin !== originUrl.origin ||
+    !isAllowedReturnUrl(originUrl) ||
+    !isAllowedReturnUrl(u)
+  ) {
+    throw new Error("URL de retour refusée");
+  }
   u.searchParams.set("order", order);
   return u;
 }

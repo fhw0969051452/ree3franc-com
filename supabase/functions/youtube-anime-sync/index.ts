@@ -73,6 +73,17 @@ const REQUIRE_ANY = [
   'sub', 'dub', 'vostfr', 'vf', 'shonen', 'seinen', 'shojo', 'isekai',
 ];
 
+function sanitizeModerationKeyword(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const keyword = value
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return keyword || null;
+}
+
 function isAnimeVideo(
   title: string, desc: string, channel: string,
   tags: string[] = [], extraKeywords: string[] = [],
@@ -170,11 +181,16 @@ Deno.serve(async (req) => {
       const bl = (body as any)?.blacklist;
       if (bl && (Array.isArray(bl.videoIds) || Array.isArray(bl.keywords))) {
         const rows: { kind: string; value: string; reason?: string }[] = [];
+        const keywords = [...new Set(
+          (Array.isArray(bl.keywords) ? bl.keywords : [])
+            .map(sanitizeModerationKeyword)
+            .filter((keyword): keyword is string => keyword !== null),
+        )];
         for (const v of bl.videoIds ?? []) {
           if (typeof v === 'string' && v.trim()) rows.push({ kind: 'video_id', value: v.trim(), reason: bl.reason });
         }
-        for (const k of bl.keywords ?? []) {
-          if (typeof k === 'string' && k.trim()) rows.push({ kind: 'keyword', value: k.trim().toLowerCase(), reason: bl.reason });
+        for (const keyword of keywords) {
+          rows.push({ kind: 'keyword', value: keyword, reason: bl.reason });
         }
         if (rows.length) {
           await admin
@@ -187,14 +203,12 @@ Deno.serve(async (req) => {
               .update({ is_hidden: true })
               .in('video_id', bl.videoIds);
           }
-          if (bl.keywords?.length) {
-            for (const k of bl.keywords) {
-              const like = `%${String(k).toLowerCase()}%`;
-              await admin
-                .from('youtube_manga_videos')
-                .update({ is_hidden: true })
-                .or(`title.ilike.${like},description.ilike.${like},channel_title.ilike.${like}`);
-            }
+          for (const keyword of keywords) {
+            const like = `%${keyword}%`;
+            await admin
+              .from('youtube_manga_videos')
+              .update({ is_hidden: true })
+              .or(`title.ilike.${like},description.ilike.${like},channel_title.ilike.${like}`);
           }
         }
         return new Response(JSON.stringify({ ok: true, added: rows.length }), {
@@ -212,7 +226,10 @@ Deno.serve(async (req) => {
     const blockedKeywords: string[] = [];
     for (const r of blRows ?? []) {
       if (r.kind === 'video_id') blockedIds.add(r.value);
-      else if (r.kind === 'keyword') blockedKeywords.push(r.value);
+      else if (r.kind === 'keyword') {
+        const keyword = sanitizeModerationKeyword(r.value);
+        if (keyword) blockedKeywords.push(keyword);
+      }
     }
 
     const url = new URL(req.url);
