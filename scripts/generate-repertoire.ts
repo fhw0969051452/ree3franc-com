@@ -4,13 +4,12 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import searchImage from "../src/assets/search/central-search-default.png.asset.json";
-import { SITE_ALIAS_KEYWORDS, SITE_ALIASES } from "../src/lib/siteAliases";
+import { SITE_ALIASES } from "../src/lib/siteAliases";
+import { SITE_BRAND } from "../src/lib/seoI18n";
 import { loadState, saveState, syncState, signature, lastmodDate } from "./lib/trailer-state.mjs";
 import { youtubeVideoId } from "../src/lib/youtubeVideoId";
 
 const BASE = "https://animeofficiel.com";
-/** Visuel du logo du menu affiché sur chaque carte de bande-annonce dans les moteurs de recherche. */
-const BRAND_THUMB = `${BASE}/trailer-card-logo.jpg`;
 const DEFAULT_SEARCH_IMAGE = `${BASE}${searchImage.url}`;
 const PUB = resolve(process.env.REPERTOIRE_PUBLIC ?? "public");
 const PER_PAGE = 100;
@@ -41,10 +40,10 @@ function card(i: Item, r: Rubric) {
   return `<li><img src="${esc(i.image)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="180" height="270"><h4>${esc(i.title)}</h4><p class="y">${i.year ? esc(i.year) + " · " : ""}${esc(fr(i.genre))}</p>${i.summary ? `<p>${esc(clip(i.summary))}</p>` : ""}${video ? `<a href="${esc(i._play || i.trailer)}">▶ Bande-annonce ${esc(i.title)}</a>` : ""}</li>`;
 }
 
-const WEBSITE_LD = { "@context": "https://schema.org", "@type": "WebSite", name: "Central 20158", alternateName: [...SITE_ALIASES], url: BASE + "/", inLanguage: "fr-FR", publisher: { "@type": "Organization", name: "Central 20158", alternateName: ["ree-3", "ree3franc", "Anime Officiel"], url: BASE + "/" } };
+const WEBSITE_LD = { "@context": "https://schema.org", "@type": "WebSite", name: SITE_BRAND, alternateName: [...SITE_ALIASES], url: BASE + "/", inLanguage: "fr-FR", publisher: { "@type": "Organization", name: SITE_BRAND, alternateName: [...SITE_ALIASES], url: BASE + "/" } };
 
-function shell(title: string, desc: string, path: string, body: string, ld: object[], extraHead = "", opts: { image?: string; type?: string; keywords?: string } = {}) {
-  title = `${title} | animeofficiel`;
+function shell(title: string, desc: string, path: string, body: string, ld: object[], extraHead = "", opts: { image?: string; type?: string } = {}) {
+  title = `${title} | ${SITE_BRAND} · Central 20158`;
   desc = `${desc} animeofficiel.com.`;
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${BASE}${path}">
@@ -52,7 +51,7 @@ function shell(title: string, desc: string, path: string, body: string, ld: obje
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6377816269623272" crossorigin="anonymous"></script>
 ${VERIFY.map((v) => `<meta name="google-site-verification" content="${v}">`).join("")}
 <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
-<meta name="keywords" content="${esc(opts.keywords ?? title)}, bande-annonce, trailer, ${SITE_ALIAS_KEYWORDS}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${path}"><meta property="og:type" content="${opts.type ?? "website"}"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Central 20158 · animeofficiel"><meta property="og:image" content="${esc(opts.image ?? DEFAULT_SEARCH_IMAGE)}"><meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(opts.image ?? DEFAULT_SEARCH_IMAGE)}"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="fr" href="${BASE}${path}"><link rel="alternate" hreflang="x-default" href="${BASE}${path}">${extraHead}
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${path}"><meta property="og:type" content="${opts.type ?? "website"}"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="${SITE_BRAND}"><meta property="og:image" content="${esc(opts.image ?? DEFAULT_SEARCH_IMAGE)}"><meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(opts.image ?? DEFAULT_SEARCH_IMAGE)}"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="fr" href="${BASE}${path}"><link rel="alternate" hreflang="x-default" href="${BASE}${path}">${extraHead}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/central-app-32-v29.png"><link rel="apple-touch-icon" sizes="180x180" href="/central-app-180-v29.png">
 <link rel="stylesheet" href="/repertoire-theme.css">
 ${[WEBSITE_LD, ...ld].map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("")}
@@ -149,22 +148,22 @@ function main() {
       const blurb = clip(i.summary || `Bande-annonce officielle de ${i.title}.`, 160);
       const workType = g.rub.schema;
       const ld = [
-        { "@context": "https://schema.org", "@type": "VideoObject", "@id": `${BASE}${path}#video`, name: `${i.title}${yr} — bande-annonce officielle`, description: blurb, thumbnailUrl: i.image, embedUrl: embed, uploadDate: `${i.year || "2024"}-01-01`, inLanguage: "fr", isFamilyFriendly: true, genre: gen, keywords: `${i.title}, bande-annonce, trailer, ${gen}`, url: `${BASE}${path}`, mainEntityOfPage: `${BASE}${path}`, publisher: { "@type": "Organization", name: "Central 20158", url: BASE + "/" }, about: { "@type": workType, name: i.title, image: i.image, genre: gen, ...(i.year ? { datePublished: i.year } : {}), ...(i.summary ? { description: clip(i.summary, 300) } : {}) }, potentialAction: { "@type": "WatchAction", target: `${BASE}${path}` } },
+        { "@context": "https://schema.org", "@type": "VideoObject", "@id": `${BASE}${path}#video`, name: `${i.title}${yr} — bande-annonce | ${SITE_BRAND}`, description: blurb, thumbnailUrl: i.image, embedUrl: embed, inLanguage: "fr", genre: gen, keywords: `${i.title}, bande-annonce, trailer, ${gen}`, url: `${BASE}${path}`, mainEntityOfPage: `${BASE}${path}`, publisher: { "@type": "Organization", name: SITE_BRAND, alternateName: [...SITE_ALIASES], url: BASE + "/" }, about: { "@type": workType, name: i.title, image: i.image, genre: gen, ...(i.year ? { datePublished: i.year } : {}), ...(i.summary ? { description: clip(i.summary, 300) } : {}) }, potentialAction: { "@type": "WatchAction", target: `${BASE}${path}` } },
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Central 20158", item: BASE + "/" },
+          { "@type": "ListItem", position: 1, name: SITE_BRAND, item: BASE + "/" },
           { "@type": "ListItem", position: 2, name: "Répertoire", item: `${BASE}/repertoire.html` },
           { "@type": "ListItem", position: 3, name: g.rub.name, item: `${BASE}${pageUrl(g.rub.slug, 1)}` },
           { "@type": "ListItem", position: 4, name: `Bande-annonce ${i.title}`, item: `${BASE}${path}` },
         ] },
       ];
-      const body = `<h1>Bande-annonce ${esc(i.title)}${i.year ? ` (${esc(i.year)})` : ""} — Central 20158</h1>` +
+      const body = `<h1>Bande-annonce ${esc(i.title)}${i.year ? ` (${esc(i.year)})` : ""} — ${esc(SITE_BRAND)}</h1>` +
         `<figure class="player"><iframe src="${embed}" title="${esc(`${i.title} — bande-annonce`)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></figure>` +
-        `<p class="y">${i.year ? esc(i.year) + " · " : ""}${esc(fr(i.genre))} — lecture de la bande-annonce sur Central 20158.</p>` +
+        `<p class="y">${i.year ? esc(i.year) + " · " : ""}${esc(fr(i.genre))} — bande-annonce disponible sur ${esc(SITE_BRAND)}.</p>` +
         (i.summary ? `<p>${esc(clip(i.summary))}</p>` : "") +
         `<p><a href="${esc(backUrl(g.rub, page))}">← Retour à ${esc(g.rub.name)}</a> · <a href="${esc(g.rub.slug.includes("film") && !g.rub.slug.includes("anime") ? "/cinema" : "/selection")}">Ouvrir la rubrique du site</a></p>`;
-      const metaDesc = clip(`Regardez la bande-annonce de ${i.title}${yr} — ${gen} — en streaming gratuit. ${i.summary ? clip(i.summary, 110) : "Affiche, résumé et vidéo officielle."}`, 158);
+      const metaDesc = clip(`Regardez la bande-annonce de ${i.title}${yr} (${gen}) sur ${SITE_BRAND}. ${i.summary ? clip(i.summary, 110) : "Affiche, résumé et vidéo."}`, 158);
       const vid = `<meta property="og:video" content="${embed}"><meta property="og:video:secure_url" content="${embed}"><meta property="og:video:type" content="text/html"><meta property="og:video:width" content="1280"><meta property="og:video:height" content="720">`;
-      writeFileSync(resolve(PUB, path.replace(/^\//, "")), shell(`Bande-annonce ${i.title}${yr} | Central 20158`, metaDesc, path, body, ld, `${vid}<link rel="preload" as="image" href="${esc(i.image)}">`, { image: i.image, type: "video.other", keywords: `${i.title}, bande-annonce ${i.title}, ${i.title} trailer, ${i.title} streaming, ${gen}` }));
+      writeFileSync(resolve(PUB, path.replace(/^\//, "")), shell(`Bande-annonce ${i.title}${yr}`, metaDesc, path, body, ld, `${vid}<link rel="preload" as="image" href="${esc(i.image)}">`, { image: i.image, type: "video.other" }));
       staticPlay.add(`${g.rub.slug}|${s}`);
     }
   }
@@ -186,7 +185,7 @@ function main() {
       const path = pageUrl(r.slug, p);
       const hero = chunk.find((i) => ytId(i.trailer));
       const heroHtml = hero ? `<figure class="player"><iframe src="https://www.youtube.com/embed/${ytId(hero.trailer)}" title="${esc(hero.title)} — bande-annonce" loading="lazy" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe><figcaption>${esc(hero.title)} — bande-annonce</figcaption></figure>` : "";
-      const heroLd = hero ? [{ "@context": "https://schema.org", "@type": "VideoObject", name: `${hero.title} — bande-annonce | Central 20158`, description: clip(hero.summary || `Bande-annonce de ${hero.title} sur Central 20158 (ree-3.com).`, 200), thumbnailUrl: BRAND_THUMB, embedUrl: `https://www.youtube.com/embed/${ytId(hero.trailer)}`, uploadDate: `${hero.year || "2024"}-01-01` }] : [];
+      const heroLd = hero ? [{ "@context": "https://schema.org", "@type": "VideoObject", name: `${hero.title} — bande-annonce | ${SITE_BRAND}`, description: clip(hero.summary || `Bande-annonce de ${hero.title} sur ${SITE_BRAND}.`, 200), thumbnailUrl: hero.image, embedUrl: `https://www.youtube.com/embed/${ytId(hero.trailer)}` }] : [];
       const reel = chunk.filter((i) => ytId(i.trailer)).slice(0, 24);
       const reelHtml = reel.length ? `<section class="static-reel" aria-label="Carrousel de bandes-annonces">${reel.map((i) => `<a href="${esc(i._play || pageUrl(r.slug, p))}"><img src="${esc(i.image)}" alt="${esc(i.title)}" loading="lazy" width="180" height="270"><span>${esc(i.title)}</span></a>`).join("")}</section>` : "";
       const pg = `<nav class="pg" aria-label="Pages">${Array.from({ length: pages }, (_, k) => k + 1 === p ? `<b aria-current="page">${k + 1}</b>` : `<a href="${pageUrl(r.slug, k + 1)}">${k + 1}</a>`).join("")}</nav>`;
@@ -194,7 +193,7 @@ function main() {
         groups.map(([g, l]) => `<section><h2 id="${slug(g)}">${esc(r.name)} · ${esc(g)}</h2><ul class="g">${l.map((i) => card(i, r)).join("")}</ul></section>`).join("") + pg;
       const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: `${r.name} ${range}`, url: `${BASE}${path}`, isPartOf: { "@type": "WebSite", name: "Central 20158", url: BASE },
         breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Central 20158", item: BASE + "/" }, { "@type": "ListItem", position: 2, name: "Répertoire", item: `${BASE}/repertoire.html` }, { "@type": "ListItem", position: 3, name: r.name, item: `${BASE}${pageUrl(r.slug, 1)}` }] },
-        mainEntity: { "@type": "ItemList", numberOfItems: chunk.length, itemListElement: chunk.map((i, n) => ({ "@type": "ListItem", position: (p - 1) * PER_PAGE + n + 1, item: { "@type": r.schema, name: i.title, image: i.image, genre: fr(i.genre), ...(i.year ? { dateCreated: i.year } : {}), ...(i.trailer && /youtube|apple/.test(i.trailer) ? { trailer: { "@type": "VideoObject", name: `${i.title} — bande-annonce`, description: clip(i.summary || `Bande-annonce de ${i.title}`, 140), thumbnailUrl: i.image, ...(ytId(i.trailer) ? { embedUrl: `https://www.youtube.com/embed/${ytId(i.trailer)}` } : { contentUrl: i.trailer }), uploadDate: `${i.year || "2024"}-01-01` } } : {}) } })) } };
+        mainEntity: { "@type": "ItemList", numberOfItems: chunk.length, itemListElement: chunk.map((i, n) => ({ "@type": "ListItem", position: (p - 1) * PER_PAGE + n + 1, item: { "@type": r.schema, name: i.title, image: i.image, genre: fr(i.genre), ...(i.year ? { dateCreated: i.year } : {}), ...(i.trailer && /youtube|apple/.test(i.trailer) ? { trailer: { "@type": "VideoObject", name: `${i.title} — bande-annonce`, description: clip(i.summary || `Bande-annonce de ${i.title}`, 140), thumbnailUrl: i.image, ...(ytId(i.trailer) ? { embedUrl: `https://www.youtube.com/embed/${ytId(i.trailer)}` } : { contentUrl: i.trailer }) } } : {}) } })) } };
       const head = (p > 1 ? `<link rel="prev" href="${BASE}${pageUrl(r.slug, p - 1)}">` : "") + (p < pages ? `<link rel="next" href="${BASE}${pageUrl(r.slug, p + 1)}">` : "");
       writeFileSync(resolve(PUB, path.slice(1)), shell(`${r.name} ${range}${p > 1 ? ` (page ${p})` : ""} : affiches et bandes-annonces | Central 20158`, `${r.name} ${range} : ${chunk.length} titres avec affiche, résumé et bande-annonce sur Central 20158.`, path, body, [ld, ...heroLd], head));
       (perRubric[r.slug] ??= []).push(`<url><loc>${BASE}${path}</loc>${chunk.slice(0, 400).map((i) => `<image:image><image:loc>${esc(i.image)}</image:loc></image:image>`).join("")}</url>`);
@@ -261,7 +260,7 @@ function main() {
   const mediasBody = `<h1>Médias en lecture — Central 20158</h1><p>Les vidéos d'ambiance du site, lisibles ici avec contrôle de lecture.</p>` +
     bannerVideos.map((f) => `<section><h2>${esc(f.replace(/\.(mp4|webm)$/i, "").replace(/[-_]/g, " "))}</h2><figure class="player"><video controls preload="metadata"><source src="${BASE}/${f}" type="video/${/\.webm$/i.test(f) ? "webm" : "mp4"}"></video></figure></section>`).join("");
   writeFileSync(resolve(PUB, "medias.html"), shell("Médias en lecture | Central 20158", "Vidéos d'ambiance de Central 20158, lisibles directement sur cette page de lecture.", "/medias.html", mediasBody,
-    bannerVideos.map((f) => ({ "@context": "https://schema.org", "@type": "VideoObject", name: f.replace(/\.(mp4|webm)$/i, ""), contentUrl: `${BASE}/${f}`, uploadDate: "2026-01-01", description: `Vidéo d'ambiance ${f} de Central 20158, lisible sur cette page.` }))));
+    bannerVideos.map((f) => ({ "@context": "https://schema.org", "@type": "VideoObject", name: f.replace(/\.(mp4|webm)$/i, ""), contentUrl: `${BASE}/${f}`, description: `Vidéo d'ambiance ${f} de ${SITE_BRAND}, lisible sur cette page.` }))));
   console.log(`[repertoire] ${total} titles (${trailers} trailers), ${staticCount} static play pages, ${trailerUrls.length} trailer URLs, ${sitemapUrls.length + 1 + tFiles.length} sitemap files`);
 }
 main();

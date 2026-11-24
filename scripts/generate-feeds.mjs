@@ -12,6 +12,7 @@ import { resolve } from "node:path";
 import { writeRubricFeeds, mirrorFeedsPerDomain } from "./rubric-feeds.mjs";
 
 const SITE = "https://animeofficiel.com";
+const SITE_NAME = "animeofficiel.com";
 const PUBLIC_DIR = resolve(process.cwd(), "public");
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
@@ -39,7 +40,7 @@ const safeHttpUrl = (value) => {
 async function fetchArticles() {
   if (!SUPABASE_URL || !SUPABASE_KEY) {
     console.warn("[feeds] Supabase credentials missing; preserving existing news pages and feeds");
-    return [];
+    return null;
   }
   try {
     const r = await fetch(
@@ -56,19 +57,23 @@ async function fetchArticles() {
     }
     return [...uniqueArticles.values()]
       .slice(0, 300)
-      .map((i) => ({
-        slug: i.slug,
-        title: i.title,
-        summary: i.excerpt || i.content || i.title,
-        content: plainText(i.description || i.content || i.excerpt || i.title),
-        image: safeHttpUrl(i.image) || null,
-        source: i.source_name || i.source || "",
-        sourceUrl: safeHttpUrl(i.url || i.link),
-        date: new Date(i.publishedAt || i.published_at || i.date || Date.now()).toISOString(),
-      }));
+      .flatMap((i) => {
+        const published = Date.parse(i.publishedAt || i.published_at || i.date || "");
+        if (!Number.isFinite(published)) return [];
+        return [{
+          slug: i.slug,
+          title: i.title,
+          summary: i.excerpt || i.content || i.title,
+          content: plainText(i.description || i.content || i.excerpt || i.title),
+          image: safeHttpUrl(i.image) || null,
+          source: i.source_name || i.source || "",
+          sourceUrl: safeHttpUrl(i.url || i.link),
+          date: new Date(published).toISOString(),
+        }];
+      });
   } catch (e) {
     console.warn("[feeds] articles indisponibles:", e.message);
-    return [];
+    return null;
   }
 }
 
@@ -90,7 +95,7 @@ function writeArticlePages(articles) {
 
   for (const article of validArticles) {
     const articleUrl = `${SITE}/actus/${article.slug}`;
-    const title = `${article.title} | Central 20158 · animeofficiel`;
+    const title = `${article.title} | ${SITE_NAME} · Central 20158`;
     const description = plainText(article.summary).slice(0, 180);
     const body = article.content
       .split(/(?<=[.!?])\s+/)
@@ -111,7 +116,7 @@ function writeArticlePages(articles) {
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="${esc(articleUrl)}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Central 20158 · animeofficiel">
+<meta property="og:type" content="article"><meta property="og:site_name" content="${SITE_NAME}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(articleUrl)}">${article.image ? `<meta property="og:image" content="${esc(article.image)}">` : ""}
 <script type="application/ld+json">${JSON.stringify(articleSchema).replace(/</g, "\\u003c")}</script>
@@ -142,7 +147,7 @@ function writeNewsSitemap(articles) {
     <loc>${SITE}/actus/${esc(a.slug)}</loc>
     <news:news>
       <news:publication>
-        <news:name>ree3franc</news:name>
+        <news:name>${SITE_NAME}</news:name>
         <news:language>fr</news:language>
       </news:publication>
       <news:publication_date>${a.date}</news:publication_date>
@@ -166,9 +171,9 @@ function writeRssAtom(articles) {
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>ree3franc — Actus anime, manga, cinéma</title>
+    <title>${SITE_NAME} — Actualités anime, manga et cinéma</title>
     <link>${SITE}/actus</link>
-    <description>Toute la culture anime et manga sur ree3franc : cinéma, prochaines sorties, sélections.</description>
+    <description>Actualités anime, manga et cinéma sur ${SITE_NAME} : prochaines sorties et sélections. Central 20158.</description>
     <language>fr</language>
     <lastBuildDate>${build}</lastBuildDate>
     <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
@@ -188,7 +193,7 @@ ${items
 `;
   const atom = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>ree3franc — Actus anime, manga, cinéma</title>
+  <title>${SITE_NAME} — Actualités anime, manga et cinéma</title>
   <id>${SITE}/actus</id>
   <updated>${new Date().toISOString()}</updated>
   <link href="${SITE}/atom.xml" rel="self" />
@@ -212,8 +217,8 @@ ${items
 }
 
 const PAGE_IMAGES = [
-  { page: "/", files: ["/favicon.png", "/icons/favicon-512.png"], caption: "ree3franc — anime, manga, cinéma" },
-  { page: "/studio-ia", files: ["/images/aihub-player-bg.jpg", "/images/aihub-player-bottom.png"], caption: "Studio IA et Game Station ree3franc" },
+  { page: "/", files: ["/favicon.png", "/icons/favicon-512.png"], caption: "animeofficiel.com — anime, manga et cinéma" },
+  { page: "/studio-ia", files: ["/images/aihub-player-bg.jpg", "/images/aihub-player-bottom.png"], caption: "Studio IA et Game Station animeofficiel.com" },
 ];
 
 function writeImageSitemap(articles) {
@@ -240,7 +245,7 @@ function writeImageSitemap(articles) {
   };
   addEntry(`${SITE}/`, [...new Set([...PAGE_IMAGES[0].files, ...localImages])].map((f) => ({
       loc: `${SITE}${f}`,
-      title: "ree3franc — anime, manga, cinéma",
+      title: "animeofficiel.com — anime, manga et cinéma",
     })));
   rubricImages(entries, RUBRIC_DATA.catalog, "/selection", 300);
   rubricImages(entries, RUBRIC_DATA.prime, "/cinema", 300);
@@ -301,7 +306,7 @@ function rubricRss(file, title, path, items) {
   <channel>
     <title>${esc(title)}</title>
     <link>${SITE}${path}</link>
-    <description>${esc(title)} — ree3franc</description>
+    <description>${esc(title)} — ${SITE_NAME}</description>
     <language>fr</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${items
@@ -354,7 +359,7 @@ function writeVideoSitemap(catalog, prime) {
 
   const hostedEntries = uniqueEntries.map((entry) => ({
     ...entry,
-    keywords: ["bande-annonce", "trailer", "anime", "cinéma", "ree-3.com"],
+    keywords: ["bande-annonce", "trailer", "anime", "cinéma"],
   }));
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -368,7 +373,6 @@ ${hostedEntries
       <video:title>${esc(v.title)}</video:title>
       <video:description>${esc(v.description)}</video:description>
       <video:player_loc allow_embed="yes">${esc(v.playerLoc)}</video:player_loc>
-      <video:family_friendly>yes</video:family_friendly>
       ${v.keywords.map((k) => `<video:tag>${esc(k)}</video:tag>`).join("\n      ")}
     </video:video>
   </url>`,
@@ -382,7 +386,7 @@ ${hostedEntries
 }
 
 const articles = await fetchArticles();
-if (articles.length) {
+if (articles !== null) {
   writeArticlePages(articles);
   writeNewsSitemap(articles);
   writeRssAtom(articles);
@@ -414,9 +418,9 @@ const soonItems = RUBRIC_DATA.prime
     image: c.cover || c.banner,
   }));
 
-rubricRss("rss-selection.xml", "Sélection anime ree3franc", "/selection", catItems);
-rubricRss("rss-cinema.xml", "Cinéma anime ree3franc", "/cinema", primeItems);
-rubricRss("rss-prochainement.xml", "Prochaines sorties anime ree3franc", "/prochainement", soonItems);
+rubricRss("rss-selection.xml", "Sélection anime — animeofficiel.com", "/selection", catItems);
+rubricRss("rss-cinema.xml", "Cinéma anime — animeofficiel.com", "/cinema", primeItems);
+rubricRss("rss-prochainement.xml", "Prochaines sorties anime — animeofficiel.com", "/prochainement", soonItems);
 const shortVideoItems = [
   ...RUBRIC_DATA.catalog.filter((x) => x.trailerId).slice(0, 140).map((x) => ({
     id: `trailer-cat-${x.id}`,

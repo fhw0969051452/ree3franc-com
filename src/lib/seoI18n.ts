@@ -62,8 +62,8 @@ export const ROUTES: RouteKey[] = [
 
 type Meta = { title: string; description: string };
 
-/** Brand shown at the end of every page title: public name + primary domain. */
-export const SITE_BRAND = "Central 20158 · animeofficiel";
+/** Primary searchable site name; Central 20158 remains a public brand alias. */
+export const SITE_BRAND = "animeofficiel.com";
 
 const HOME_TOPIC: Partial<Record<Locale, string>> & { en: string } = {
   fr: "films, séries, anime, bandes-annonces et actus",
@@ -75,8 +75,8 @@ const HOME_TOPIC: Partial<Record<Locale, string>> & { en: string } = {
 };
 
 const HOME_DESCRIPTION: Partial<Record<Locale, string>> = {
-  fr: "animeofficiel.com (Central 20158) : bandes-annonces de films, séries et anime, affiches HD, répertoire de plus de 80 000 titres, actus anime et manga, sélection et prochaines sorties.",
-  en: "animeofficiel.com (Central 20158): film, series and anime trailers, HD posters, a directory of 80,000+ titles, anime and manga news, picks and upcoming releases.",
+  fr: "animeofficiel.com — Répertoire de films, séries et anime avec affiches et bandes-annonces, actualités anime et manga, sélection et prochaines sorties. Central 20158.",
+  en: "animeofficiel.com — Film, series and anime directory with posters and trailers, anime and manga news, picks and upcoming releases. Central 20158.",
 };
 
 // Route-level snippets used by search engines for each service page.
@@ -391,10 +391,10 @@ function buildLocale(locale: Locale): Record<RouteKey, Meta> {
     const home = route === "/";
     out[route] = {
       // The primary domain (animeofficiel.com) names every page so brand searches
-      // match it; legacy names (ree-3, ree3franc, Lovanet) stay in alternateName/keywords only.
+      // match it; legacy names (ree-3, ree3franc, Lovanet) remain secondary aliases.
       title: home
-        ? `${SITE_BRAND} : ${HOME_TOPIC[locale] ?? HOME_TOPIC.en}`
-        : `${topic || HOME_TOPIC[locale] || HOME_TOPIC.en} | ${SITE_BRAND}`,
+        ? `${SITE_BRAND} — ${HOME_TOPIC[locale] ?? HOME_TOPIC.en} | Central 20158`
+        : `${topic || HOME_TOPIC[locale] || HOME_TOPIC.en} | ${SITE_BRAND} — Central 20158`,
       description: home
         ? (HOME_DESCRIPTION[locale] ?? `${SITE_BRAND} — ${out["/selection"].description}`)
         : `${meta.description.replace(/\s*[.。]?\s*$/, "")}. ${SITE_BRAND}`,

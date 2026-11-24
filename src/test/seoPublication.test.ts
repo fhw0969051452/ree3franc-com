@@ -6,14 +6,23 @@ import { rewriteHead } from "../../scripts/vite-plugin-prerender-locales";
 import { LOCALES, KEY_PATHS, SITE } from "../../scripts/ping-search-engines.mjs";
 
 describe("Unified public indexing", () => {
-  it("preserves animeofficiel.com as an alias in all localized static pages", () => {
+  it("uses animeofficiel.com as the primary identity and keeps only brand aliases", () => {
     const source = readFileSync("index.html", "utf8");
     for (const locale of SUPPORTED_LOCALES) {
       const html = rewriteHead(source, locale, "/cinema", metaFor(locale, "/cinema"));
       const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
         .map((match) => JSON.parse(match[1]));
-      expect(graphs.find((graph) => graph["@type"] === "Organization").alternateName).toContain("animeofficiel.com");
-      expect(graphs.find((graph) => graph["@type"] === "WebSite").alternateName).toContain("animeofficiel.com");
+      const nodes = graphs.flatMap((graph) => graph["@graph"] ?? [graph]);
+      const organization = nodes.find((node) => node["@type"] === "Organization");
+      const website = nodes.find((node) => node["@type"] === "WebSite");
+      expect(organization.name).toBe("animeofficiel.com");
+      expect(organization.alternateName).toContain("Central 20158");
+      expect(organization.alternateName).not.toContain("animeofficiel.com");
+      expect(organization.alternateName).not.toContain("ree-3.com");
+      expect(organization.alternateName).not.toContain("lovanet.fr");
+      expect(website.name).toBe("animeofficiel.com");
+      expect(website.alternateName).toContain("Central 20158");
+      expect(html).not.toMatch(/<meta\b[^>]*name="keywords"/i);
     }
   });
   it("keeps sitemap page locations and robots directives on the canonical animeofficiel.com domain", () => {
@@ -31,7 +40,7 @@ describe("Unified public indexing", () => {
     expect(directives.length).toBeGreaterThan(0);
     for (const directive of directives) expect(new URL(directive.slice(9)).hostname).toBe("animeofficiel.com");
   });
-  it("makes /connexion/ discoverable while preserving Lovanet aliases and existing rich data", () => {
+  it("makes /connexion/ discoverable without reintroducing redirected domains", () => {
     expect(normalizeRoute("/connexion/")).toBe("/connexion");
     expect(normalizeRoute("/en/connexion/")).toBe("/connexion");
     expect(normalizeRoute("/reset-password")).toBe("/reset-password");
@@ -40,9 +49,14 @@ describe("Unified public indexing", () => {
     const source = readFileSync("index.html", "utf8");
     const html = rewriteHead(source, "fr", "/connexion", metaFor("fr", "/connexion"));
     expect(html).toContain('href="https://animeofficiel.com/connexion"');
-    expect(html).toContain('"Lovanet", "lovanet.fr"');
-    expect(html).toContain('"@type": "SearchAction"');
-    expect(html).toContain('"@type": "Organization"');
+    expect(html).toContain('"Lovanet"');
+    expect(html).not.toContain("lovanet.fr");
+    expect(html).not.toContain("ree-3.com");
+    const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]));
+    const nodes = graphs.flatMap((graph) => graph["@graph"] ?? [graph]);
+    expect(nodes.some((node) => node.potentialAction?.["@type"] === "SearchAction")).toBe(true);
+    expect(nodes.some((node) => node["@type"] === "Organization")).toBe(true);
     const sitemap = readFileSync("public/sitemap-i18n.xml", "utf8");
     expect(sitemap).toContain("<loc>https://animeofficiel.com/connexion</loc>");
     expect(sitemap).toContain("<loc>https://animeofficiel.com/en/connexion</loc>");

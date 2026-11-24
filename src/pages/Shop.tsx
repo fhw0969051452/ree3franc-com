@@ -30,10 +30,8 @@ import { wishlistApi, recentApi } from "@/components/shop/WidgetDock";
 import "./ShopPage.css";
 
 import { useGamification } from "@/contexts/GamificationContext";
-import { getSiteOrigin } from "@/lib/siteOrigin";
 import { useLocale } from "@/contexts/LocaleContext";
 import { localizedCategoryLabel } from "@/lib/uiI18n";
-const DEFAULT_SHOP_ORIGIN = getSiteOrigin();
 const HIDDEN_SHOP_CATEGORIES = new Set<ShopCategory>(["poster", "apparel", "lovacoins"]);
 const SOURCE_LABEL: Record<ShopProduct["source"], string> = {
   youtube: "YouTube drop",
@@ -126,138 +124,6 @@ const Shop = () => {
     saveHiddenIds(next);
   };
 
-  const shopStructuredData = useMemo(() => {
-    const origin = typeof window !== "undefined" ? window.location.origin : DEFAULT_SHOP_ORIGIN;
-    const fallbackImage = `${origin}/lovanet-og.svg`;
-    const shopImage = fallbackImage;
-    const shippingDestination = {
-      "@type": "DefinedRegion",
-      addressCountry: "FR",
-    };
-    const merchantReturnPolicy = {
-      "@type": "MerchantReturnPolicy",
-      applicableCountry: "FR",
-      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-      merchantReturnDays: 14,
-      returnMethod: "https://schema.org/ReturnByMail",
-      returnFees: "https://schema.org/FreeReturn",
-      refundType: "https://schema.org/FullRefund",
-      inStoreReturnsOffered: false,
-    };
-
-    return {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "CollectionPage",
-          name: "Magasin Central 20158",
-          url: `${origin}/magasin`,
-          image: shopImage,
-          description: "Magasin Central 20158 avec produits anime, manga et culture pop japonaise.",
-          mainEntity: {
-            "@id": `${origin}/magasin#item-list`,
-          },
-        },
-        {
-          "@type": "ItemList",
-          "@id": `${origin}/magasin#item-list`,
-          name: "Magasin Central 20158",
-          numberOfItems: uniqueProducts.length,
-          itemListElement: uniqueProducts.slice(0, 200).map((p, i) => {
-            const ratingValue = Number((p.rating ?? 4.7).toFixed(1));
-            const reviewCount = p.reviews ?? Math.max(12, Math.round((p.sold ?? 100) / 4));
-            const productImage = p.id.startsWith("am-") ? `${origin}/products/${p.id}.svg` : fallbackImage;
-            const productUrl = `${origin}/magasin#${p.id}`;
-            const brandName = "Central 20158";
-            const mpn = `${p.id.toUpperCase()}-${String(p.category).toUpperCase()}`;
-            const stockCount = p.stock ?? 25;
-            const availability = stockCount > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock";
-            const shippingRate = p.type === "digital" ? "0.00" : p.price >= 79 ? "0.00" : "4.90";
-            const handlingMin = p.type === "digital" ? 0 : 1;
-            const handlingMax = p.type === "digital" ? 0 : 2;
-            const transitMin = p.type === "digital" ? 0 : 2;
-            const transitMax = p.type === "digital" ? 0 : 7;
-
-            return {
-              "@type": "ListItem",
-              position: i + 1,
-              item: {
-                "@type": "Product",
-                "@id": productUrl,
-                sku: p.id,
-                mpn,
-                productID: p.id,
-                name: p.name,
-                description: p.description,
-                category: categoryLabel(p.category),
-                brand: { "@type": "Brand", name: brandName },
-                image: [productImage, fallbackImage],
-                url: productUrl,
-                itemCondition: "https://schema.org/NewCondition",
-                aggregateRating: {
-                  "@type": "AggregateRating",
-                  ratingValue: `${ratingValue}`,
-                  reviewCount: `${reviewCount}`,
-                  ratingCount: `${reviewCount}`,
-                  bestRating: "5",
-                  worstRating: "1",
-                },
-                review: [
-                  {
-                    "@type": "Review",
-                    name: `Avis client ${p.name}`,
-                    reviewBody: p.description,
-                    reviewRating: { "@type": "Rating", ratingValue: `${ratingValue}`, bestRating: "5", worstRating: "1" },
-                    author: { "@type": "Organization", name: "Central 20158" },
-                    datePublished: "2026-01-01",
-                  },
-                ],
-                offers: {
-                  "@type": "Offer",
-                  priceCurrency: "EUR",
-                  price: p.price.toFixed(2),
-                  availability,
-                  inventoryLevel: {
-                    "@type": "QuantitativeValue",
-                    value: stockCount,
-                  },
-                  url: productUrl,
-                  seller: { "@type": "Organization", name: "Central 20158" },
-                  itemCondition: "https://schema.org/NewCondition",
-                  shippingDetails: {
-                    "@type": "OfferShippingDetails",
-                    shippingDestination,
-                    deliveryTime: {
-                      "@type": "ShippingDeliveryTime",
-                      handlingTime: {
-                        "@type": "QuantitativeValue",
-                        minValue: handlingMin,
-                        maxValue: handlingMax,
-                        unitCode: "DAY",
-                      },
-                      transitTime: {
-                        "@type": "QuantitativeValue",
-                        minValue: transitMin,
-                        maxValue: transitMax,
-                        unitCode: "DAY",
-                      },
-                    },
-                    shippingRate: {
-                      "@type": "MonetaryAmount",
-                      value: shippingRate,
-                      currency: "EUR",
-                    },
-                  },
-                  hasMerchantReturnPolicy: merchantReturnPolicy,
-                },
-              },
-            };
-          }),
-        },
-      ],
-    };
-  }, [uniqueProducts]);
-
   const addToCart = (p: ShopProduct) => {
     add({ id: p.id, name: p.name, price: p.price, category: localizedCategoryLabel(p.category, locale), image: p.images?.[0], marketplace: p.marketplace, affiliateUrl: p.affiliateUrl });
     incrementEpic("shop_add_cart", 1);
@@ -267,8 +133,7 @@ const Shop = () => {
   return (
     <PageShell>
       <Helmet>
-        <title>{t("shop")} | Central 20158 · animeofficiel</title>
-        <script type="application/ld+json">{JSON.stringify(shopStructuredData)}</script>
+        <title>animeofficiel.com — {t("shop")} | Central 20158</title>
         
       </Helmet>
       <div className="directory-page relative isolate min-h-screen" style={{ backgroundColor: look.bgColor }} data-testid="shop-page-bg">

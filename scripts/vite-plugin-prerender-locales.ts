@@ -16,7 +16,8 @@ import { resolve, join } from "node:path";
 import type { Plugin } from "vite";
 import { organizationNode, shopNodes } from "../src/lib/seoGraph";
 import { MARKETPLACES } from "../src/data/marketplaces";
-import { metaFor, SUPPORTED_LOCALES, DEFAULT_LOCALE, ROUTES, type Locale, type RouteKey } from "../src/lib/seoI18n";
+import { metaFor, SITE_BRAND, SUPPORTED_LOCALES, DEFAULT_LOCALE, ROUTES, type Locale, type RouteKey } from "../src/lib/seoI18n";
+import { SITE_ALIASES } from "../src/lib/siteAliases";
 
 const OG_LOCALE: Record<Locale, string> = {
   fr: "fr_FR", en: "en_US", es: "es_ES", de: "de_DE",
@@ -91,7 +92,7 @@ function renderHead(locale: Locale, route: string, meta: Meta): string {
 }
 
 
-/** Full static JSON-LD graph: organisation (all domains, payments), site, page, breadcrumb and, on /magasin, the stores. */
+/** Full static JSON-LD graph: organisation, site, page, breadcrumb and, on /magasin, the stores. */
 function staticGraph(locale: Locale, route: string, meta: Meta, canonical: string, imageUrl: string) {
   const home = `${SITE}${localizedPath("/", locale)}`;
   const crumbs = [{ name: metaFor(locale, "/").title.split(/\s[|—-]\s/)[0], url: home }];
@@ -100,7 +101,7 @@ function staticGraph(locale: Locale, route: string, meta: Meta, canonical: strin
     "@context": "https://schema.org",
     "@graph": [
       organizationNode(imageUrl),
-      { "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: "Central 20158", inLanguage: locale, publisher: { "@id": `${SITE}/#organization` },
+      { "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: SITE_BRAND, alternateName: [...SITE_ALIASES], inLanguage: locale, publisher: { "@id": `${SITE}/#organization` },
         potentialAction: { "@type": "SearchAction", target: `${SITE}/selection?q={search_term_string}`, "query-input": "required name=search_term_string" } },
       ...navigationElements(locale),
       { "@type": "WebPage", "@id": `${canonical}#webpage`, name: meta.title, headline: meta.title, description: meta.description, url: canonical, inLanguage: locale,
@@ -123,10 +124,8 @@ function noscriptBlock(locale: Locale, route: string, meta: Meta): string {
 export function rewriteHead(html: string, locale: Locale, route: string, meta: Meta): string {
   let out = html;
   const imageUrl = `${SITE}${searchImage.url}`;
-  out = out.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (script, json: string) => {
-    const data = JSON.parse(json) as { "@graph"?: Array<{ "@type"?: string }> };
-    return data["@graph"]?.some((node) => node["@type"] === "SiteNavigationElement") ? "" : script;
-  });
+  out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+  out = out.replace(/<meta\b[^>]*\bname="keywords"[^>]*>/g, "");
   out = out.replace(/(<meta\b[^>]*(?:property="og:image(?::secure_?url)?"|name="twitter:image")[^>]*content=")[^"]*(")/g, `$1${imageUrl}$2`);
   out = out.replace(/(<meta\b[^>]*property="og:image:type"[^>]*content=")[^"]*(")/g, '$1image/png$2');
   out = out.replace(/(<meta\b[^>]*property="og:image:width"[^>]*content=")[^"]*(")/g, '$11792$2');
@@ -154,6 +153,7 @@ export function rewriteHead(html: string, locale: Locale, route: string, meta: M
     [/<meta\b[^>]*\bproperty="og:title"[^>]*>/g, `<meta property="og:title" content="${esc(meta.title)}" />`],
     [/<meta\b[^>]*\bproperty="og:description"[^>]*>/g, `<meta property="og:description" content="${esc(meta.description)}" />`],
     [/<meta\b[^>]*\bproperty="og:url"[^>]*>/g, `<meta property="og:url" content="${canonical}" />`],
+    [/<meta\b[^>]*\bproperty="og:site_name"[^>]*>/g, `<meta property="og:site_name" content="${SITE_BRAND}" />`],
     [/<meta\b[^>]*\bname="twitter:title"[^>]*>/g, `<meta name="twitter:title" content="${esc(meta.title)}" />`],
     [/<meta\b[^>]*\bname="twitter:description"[^>]*>/g, `<meta name="twitter:description" content="${esc(meta.description)}" />`],
   ];
@@ -195,7 +195,9 @@ export default function prerenderLocalesPlugin(): Plugin {
         console.warn("[prerender-locales] dist/index.html not found — skipping");
         return;
       }
-      const html = readFileSync(indexPath, "utf8");
+      const sourceHtml = readFileSync(indexPath, "utf8");
+      const html = rewriteHead(sourceHtml, DEFAULT_LOCALE, "/", metaFor(DEFAULT_LOCALE, "/"));
+      writeFileSync(indexPath, html, "utf8");
       let count = 0;
       // For every locale × every indexable route, emit a static route document
       // so crawlers receive the correct title and description without JS.

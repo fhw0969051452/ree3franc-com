@@ -15,9 +15,9 @@ import { useLocale } from "@/contexts/LocaleContext";
 import { DEFAULT_SEARCH_IMAGE, SEARCH_IMAGE_WIDTH, SEARCH_IMAGE_HEIGHT } from "@/lib/searchMedia";
 import { SITE_ALIASES } from "@/lib/siteAliases";
 import { organizationNode, shopNodes } from "@/lib/seoGraph";
+import { SITE_BRAND } from "@/lib/seoI18n";
 
 const PRIMARY_SITE = getSiteOrigin();
-const ALTERNATE_SITES: string[] = [];
 const SOCIAL_PROFILES = ["https://www.youtube.com/channel/UC0T9pcWA9_lpdB6-ZucZYmw"];
 const HOME_SOCIAL_IMAGE = DEFAULT_SEARCH_IMAGE;
 const DEFAULT_SOCIAL_IMAGE = DEFAULT_SEARCH_IMAGE;
@@ -28,35 +28,20 @@ const YANDEX_SITE_VERIFICATION = (import.meta.env.VITE_YANDEX_SITE_VERIFICATION 
 const BAIDU_SITE_VERIFICATION = (import.meta.env.VITE_BAIDU_SITE_VERIFICATION ?? "");
 const NAVER_SITE_VERIFICATION = (import.meta.env.VITE_NAVER_SITE_VERIFICATION ?? "");
 
-const KEYWORDS = [
-  "anime",
-  ...SITE_ALIASES,
-  "animeofficiel bande annonce", "animeofficiel trailer", "animeofficiel film", "animeofficiel série", "lovanet trailer", "lovanet bande annonce", "lovanet film", "lovanet série",
-  "ree3franc trailer", "ree3franc bande annonce", "ree3franc film", "ree3franc série", "ree3franc anime",
-  "manga animé",
-  "sélection anime",
-  "magasin manga",
-  "Cinéma anime",
-  "actus anime",
-    "Game Station",
-  "poster anime",
-  "figurine anime",
-  "manga",
-].join(", ");
 const FEED_LINKS = [
-  { file: "rss.xml", title: "Central 20158 Actus RSS" },
-  { file: "rss-selection.xml", title: "Central 20158 Sélection RSS" },
-  { file: "rss-cinema.xml", title: "Central 20158 Cinéma RSS" },
-  { file: "rss-prochainement.xml", title: "Central 20158 Prochaines sorties RSS" },
-  { file: "rss-magasin.xml", title: "Central 20158 Magasin RSS" },
-  { file: "rss-magasin-produits.xml", title: "Central 20158 Magasin produits RSS" },
-  { file: "rss-magasin-numerique.xml", title: "Central 20158 Magasin numérique RSS" },
-  { file: "rss-videos-courtes.xml", title: "Central 20158 Shorts et bandes-annonces RSS" },
-  { file: "rss-moments.xml", title: "Central 20158 Moments RSS" },
-  { file: "rss-monde.xml", title: "Central 20158 Monde RSS" },
-  { file: "rss-partenaires.xml", title: "Central 20158 Partenaires RSS" },
-  { file: "rss-contact.xml", title: "Central 20158 Contact RSS" },
-  { file: "rss-centralc20158.xml", title: "Central 20158 Centralc20158 RSS" },
+  { file: "rss.xml", title: "animeofficiel.com — Actualités RSS" },
+  { file: "rss-selection.xml", title: "animeofficiel.com — Sélection RSS" },
+  { file: "rss-cinema.xml", title: "animeofficiel.com — Cinéma RSS" },
+  { file: "rss-prochainement.xml", title: "animeofficiel.com — Prochaines sorties RSS" },
+  { file: "rss-magasin.xml", title: "animeofficiel.com — Magasin RSS" },
+  { file: "rss-magasin-produits.xml", title: "animeofficiel.com — Magasin produits RSS" },
+  { file: "rss-magasin-numerique.xml", title: "animeofficiel.com — Magasin numérique RSS" },
+  { file: "rss-videos-courtes.xml", title: "animeofficiel.com — Bandes-annonces RSS" },
+  { file: "rss-moments.xml", title: "animeofficiel.com — Moments RSS" },
+  { file: "rss-monde.xml", title: "animeofficiel.com — Monde RSS" },
+  { file: "rss-partenaires.xml", title: "animeofficiel.com — Partenaires RSS" },
+  { file: "rss-contact.xml", title: "animeofficiel.com — Contact RSS" },
+  { file: "rss-centralc20158.xml", title: "animeofficiel.com — Centralc20158 RSS" },
 ];
 
 const BASE_OG_LOCALE: Record<string, string> = {
@@ -75,7 +60,7 @@ function localizedPath(route: string, locale: string) {
 
 function breadcrumbFor(route: string, canonical: string) {
   const labels: Record<string, string> = {
-    "/": "Central 20158",
+    "/": SITE_BRAND,
     "/moments": "Moments Anime",
     "/monde": "Monde Central 20158",
     "/magasin": "Magasin",
@@ -138,7 +123,6 @@ export function LocalizedHead() {
   const socialImage = route === "/" ? HOME_SOCIAL_IMAGE : DEFAULT_SOCIAL_IMAGE;
   const canonicalPath = isLoginAlias ? localizedPath("/", locale) : (location.pathname.replace(/\/+$/, "") || "/");
   const canonical = `${PRIMARY_SITE}${canonicalPath}${deepSeoQuery}`;
-  const alternateCanonicals = ALTERNATE_SITES.map((site) => `${site}${canonicalPath}${deepSeoQuery}`);
   const serviceRoutes = ["/", "/monde", "/magasin", "/cinema", "/actus", "/podium", "/thematiques", "/partenaires", "/connexion", "/nous-ecrire", "/legals"] as const;
   const serviceLinks = serviceRoutes.map((serviceRoute) => {
     const serviceMeta = metaFor(locale, serviceRoute);
@@ -168,7 +152,7 @@ export function LocalizedHead() {
         "@type": "WebSite",
         "@id": `${PRIMARY_SITE}/#website`,
         url: PRIMARY_SITE,
-        name: "Central 20158",
+        name: SITE_BRAND,
         alternateName: [...SITE_ALIASES],
         description,
         inLanguage: HREFLANG_MAP[locale],
@@ -223,28 +207,23 @@ export function LocalizedHead() {
       <html lang={HREFLANG_MAP[locale]} dir={locale === "ar" ? "rtl" : "ltr"} />
       <title>{title}</title>
       {!pageOwnsCoreSeo && <meta name="description" key="localized-description" content={description} />}
-      <meta name="keywords" content={KEYWORDS} />
       <meta name="robots" content={robots} />
       <meta name="googlebot" content={robots} />
-      <meta name="author" content="Central 20158" />
-      <meta name="publisher" content="Central 20158" />
-      <meta name="news_keywords" content="anime, manga, Central 20158, Centralc20158, Cinéma anime" />
+      <meta name="author" content={SITE_BRAND} />
+      <meta name="publisher" content={SITE_BRAND} />
       {GOOGLE_SITE_VERIFICATION ? <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} /> : null}
       {BING_SITE_VERIFICATION ? <meta name="msvalidate.01" content={BING_SITE_VERIFICATION} /> : null}
       {YANDEX_SITE_VERIFICATION ? <meta name="yandex-verification" content={YANDEX_SITE_VERIFICATION} /> : null}
       {BAIDU_SITE_VERIFICATION ? <meta name="baidu-site-verification" content={BAIDU_SITE_VERIFICATION} /> : null}
       {NAVER_SITE_VERIFICATION ? <meta name="naver-site-verification" content={NAVER_SITE_VERIFICATION} /> : null}
       {!pageOwnsCoreSeo && <link rel="canonical" href={canonical} />}
-      {alternateCanonicals.map((href) => (
-        <link key={`domain-alt-${href}`} rel="alternate" href={href} />
-      ))}
       {FEED_LINKS.map((feed) => (
         <link key={feed.file} rel="alternate" type="application/rss+xml" title={feed.title} href={`${PRIMARY_SITE}/${feed.file}`} />
       ))}
-      <link rel="alternate" type="application/atom+xml" title="Central 20158 Actus Atom" href={`${PRIMARY_SITE}/atom.xml`} />
-      <link rel="alternate" type="text/x-opml" title="Central 20158 Tous les flux" href={`${PRIMARY_SITE}/feeds.opml`} />
+      <link rel="alternate" type="application/atom+xml" title="animeofficiel.com — Actualités Atom" href={`${PRIMARY_SITE}/atom.xml`} />
+      <link rel="alternate" type="text/x-opml" title="animeofficiel.com — Tous les flux" href={`${PRIMARY_SITE}/feeds.opml`} />
       <link rel="sitemap" type="application/xml" href={`${PRIMARY_SITE}/sitemap.xml`} />
-      <meta property="og:site_name" content="Central 20158" />
+      <meta property="og:site_name" content={SITE_BRAND} />
       <meta property="og:type" content={route === "/actus" ? "article" : "website"} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
