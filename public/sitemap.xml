@@ -12,55 +12,7 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://animeofficiel.com/central-app-512-v29.png</image:loc>
-      <image:caption>Boutique principale Central 20158 et marketplaces partenaires</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.google.com/s2/favicons?domain=aliexpress.com&amp;sz=128</image:loc>
-      <image:caption>Des millions de produits à petit prix, livrés partout</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.google.com/s2/favicons?domain=amazon.fr&amp;sz=128</image:loc>
-      <image:caption>Livraison rapide, large choix, retours faciles</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.google.com/s2/favicons?domain=cdiscount.com&amp;sz=128</image:loc>
-      <image:caption>Les bons plans multimédia, maison et mode</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.google.com/s2/favicons?domain=banggood.com&amp;sz=128</image:loc>
-      <image:caption>Gadgets, high-tech et loisirs créatifs</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.google.com/s2/favicons?domain=fnac.com&amp;sz=128</image:loc>
-      <image:caption>Culture, livres, jeux et high-tech</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.google.com/s2/favicons?domain=eneba.com&amp;sz=128</image:loc>
-      <image:caption>Clés de jeux, cartes cadeaux et logiciels au meilleur prix</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.google.com/s2/favicons?domain=g2a.com&amp;sz=128</image:loc>
-      <image:caption>Jeux PC et consoles, cartes prépayées, abonnements</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.google.com/s2/favicons?domain=kinguin.net&amp;sz=128</image:loc>
-      <image:caption>Clés de jeux numériques et logiciels</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.google.com/s2/favicons?domain=instant-gaming.com&amp;sz=128</image:loc>
-      <image:caption>Jeux vidéo dématérialisés à prix réduits</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.google.com/s2/favicons?domain=gamivo.com&amp;sz=128</image:loc>
-      <image:caption>Clés de jeux, logiciels et cartes cadeaux</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.google.com/s2/favicons?domain=fanatical.com&amp;sz=128</image:loc>
-      <image:caption>Bundles de jeux Steam et offres exclusives</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.google.com/s2/favicons?domain=humblebundle.com&amp;sz=128</image:loc>
-      <image:caption>Jeux, livres et logiciels, au profit d&apos;associations</image:caption>
+      <image:caption>Boutique principale Central 20158</image:caption>
     </image:image>
   </url>
   <url>

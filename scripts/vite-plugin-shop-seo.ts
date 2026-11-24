@@ -1,7 +1,6 @@
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { MARKETPLACES } from "../src/data/marketplaces";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -109,8 +108,7 @@ function generate(videos: Video[]) {
   ];
 
   const shopImages = [
-    { loc: `${BASE_URL}/central-app-512-v29.png`, title: "Boutique Central 20158", caption: "Boutique principale Central 20158 et marketplaces partenaires" },
-    ...MARKETPLACES.map((m) => ({ loc: `https://www.google.com/s2/favicons?domain=${m.domain}&sz=128`, title: `${m.label} — marketplace partenaire`, caption: m.tagline })),
+    { loc: `${BASE_URL}/central-app-512-v29.png`, title: "Boutique Central 20158", caption: "Boutique principale Central 20158" },
   ]
     .map((i) => `    <image:image>
       <image:loc>${escapeXml(i.loc)}</image:loc>
@@ -182,7 +180,7 @@ function parseVideos(): Video[] {
 
 function run() {
   generate(parseVideos());
-  console.log("[shop-seo] wrote sitemap.xml (pages, marketplaces, cinema videos)");
+  console.log("[shop-seo] wrote sitemap.xml (pages and cinema videos)");
 }
 
 export default function shopSeoPlugin() {

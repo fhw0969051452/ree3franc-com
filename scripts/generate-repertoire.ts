@@ -44,15 +44,15 @@ function card(i: Item, r: Rubric) {
 const WEBSITE_LD = { "@context": "https://schema.org", "@type": "WebSite", name: "Central 20158", alternateName: [...SITE_ALIASES], url: BASE + "/", inLanguage: "fr-FR", publisher: { "@type": "Organization", name: "Central 20158", alternateName: ["ree-3", "ree3franc", "Anime Officiel"], url: BASE + "/" } };
 
 function shell(title: string, desc: string, path: string, body: string, ld: object[], extraHead = "", opts: { image?: string; type?: string; keywords?: string } = {}) {
-  title = `${title.replace(/Central 20158/g, "Central20158")} — ree-3`;
-  desc = `${desc.replace(/Central 20158/g, "Central20158")} — ree-3.com.`;
+  title = `${title} | animeofficiel`;
+  desc = `${desc} animeofficiel.com.`;
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${BASE}${path}">
 <meta name="google-adsense-account" content="ca-pub-6377816269623272">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6377816269623272" crossorigin="anonymous"></script>
 ${VERIFY.map((v) => `<meta name="google-site-verification" content="${v}">`).join("")}
 <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
-<meta name="keywords" content="${esc(opts.keywords ?? title)}, bande-annonce, trailer, ${SITE_ALIAS_KEYWORDS}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${path}"><meta property="og:type" content="${opts.type ?? "website"}"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Central20158 — ree-3"><meta property="og:image" content="${esc(opts.image ?? DEFAULT_SEARCH_IMAGE)}"><meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(opts.image ?? DEFAULT_SEARCH_IMAGE)}"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="fr" href="${BASE}${path}"><link rel="alternate" hreflang="x-default" href="${BASE}${path}">${extraHead}
+<meta name="keywords" content="${esc(opts.keywords ?? title)}, bande-annonce, trailer, ${SITE_ALIAS_KEYWORDS}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${path}"><meta property="og:type" content="${opts.type ?? "website"}"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Central 20158 · animeofficiel"><meta property="og:image" content="${esc(opts.image ?? DEFAULT_SEARCH_IMAGE)}"><meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(opts.image ?? DEFAULT_SEARCH_IMAGE)}"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="fr" href="${BASE}${path}"><link rel="alternate" hreflang="x-default" href="${BASE}${path}">${extraHead}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/central-app-32-v29.png"><link rel="apple-touch-icon" sizes="180x180" href="/central-app-180-v29.png">
 <link rel="stylesheet" href="/repertoire-theme.css">
 ${[WEBSITE_LD, ...ld].map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("")}

@@ -6,9 +6,11 @@ describe("Branded route metadata", () => {
     for (const locale of SUPPORTED_LOCALES) {
       for (const route of ROUTES) {
         const meta = metaFor(locale, route);
-        expect(meta.title).toContain("Central20158");
-        expect(meta.title).toContain("ree-3");
-        expect(meta.description).toContain("ree-3.com");
+        expect(meta.title).toContain("Central 20158");
+        expect(meta.title).toContain("animeofficiel");
+        expect(meta.description).toContain("animeofficiel");
+        expect(meta.title).not.toContain("ree-3");
+        expect(meta.description).not.toContain("ree-3.com");
         expect(meta.description.length).toBeGreaterThanOrEqual(30);
       }
     }

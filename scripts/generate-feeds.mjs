@@ -5,9 +5,9 @@
  *  - public/rss.xml + public/atom.xml (agrégateurs, Firefox/Pocket, lecteurs RSS)
  *  - public/sitemap-images.xml      (Google Images, Bing Images, Yandex Images)
  * Les articles proviennent du cache d'actualités (Lovable Cloud).
- * Ne fait jamais échouer le build : en cas d'erreur, les fichiers existants sont conservés.
+ * Les erreurs de récupération des articles conservent les fichiers existants.
  */
-import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 import { writeRubricFeeds, mirrorFeedsPerDomain } from "./rubric-feeds.mjs";
 
@@ -18,9 +18,29 @@ const SUPABASE_KEY = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VI
 
 const esc = (s = "") =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const plainText = (s = "") =>
+  String(s)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+const safeHttpUrl = (value) => {
+  try {
+    const url = new URL(String(value));
+    return url.protocol === "http:" || url.protocol === "https:" ? url.href : "";
+  } catch {
+    return "";
+  }
+};
 
 async function fetchArticles() {
-  if (!SUPABASE_URL || !SUPABASE_KEY) return [];
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    console.warn("[feeds] Supabase credentials missing; preserving existing news pages and feeds");
+    return [];
+  }
   try {
     const r = await fetch(
       `${SUPABASE_URL}/rest/v1/news_cache?key=eq.all&select=payload,updated_at`,
@@ -29,14 +49,21 @@ async function fetchArticles() {
     if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
     const rows = await r.json();
     const items = rows?.[0]?.payload?.items ?? [];
-    return items
-      .filter((i) => i?.slug && i?.title)
+    const uniqueArticles = new Map();
+    for (const item of items) {
+      if (!item?.slug || !/^[a-z0-9-]+$/.test(item.slug) || !item?.title || uniqueArticles.has(item.slug)) continue;
+      uniqueArticles.set(item.slug, item);
+    }
+    return [...uniqueArticles.values()]
       .slice(0, 300)
       .map((i) => ({
         slug: i.slug,
         title: i.title,
         summary: i.excerpt || i.content || i.title,
-        image: i.image || null,
+        content: plainText(i.description || i.content || i.excerpt || i.title),
+        image: safeHttpUrl(i.image) || null,
+        source: i.source_name || i.source || "",
+        sourceUrl: safeHttpUrl(i.url || i.link),
         date: new Date(i.publishedAt || i.published_at || i.date || Date.now()).toISOString(),
       }));
   } catch (e) {
@@ -45,11 +72,71 @@ async function fetchArticles() {
   }
 }
 
+function writeArticlePages(articles) {
+  const validArticles = articles.filter((article) => /^[a-z0-9-]+$/.test(article.slug));
+  const manifestPath = resolve(PUBLIC_DIR, ".generated-news-pages.json");
+  let previousSlugs = [];
+  try {
+    previousSlugs = JSON.parse(readFileSync(manifestPath, "utf8"));
+  } catch {
+    previousSlugs = [];
+  }
+  const currentSlugs = new Set(validArticles.map((article) => article.slug));
+  for (const slug of previousSlugs) {
+    if (/^[a-z0-9-]+$/.test(slug) && !currentSlugs.has(slug)) {
+      rmSync(resolve(PUBLIC_DIR, "actus", slug, "index.html"), { force: true });
+    }
+  }
+
+  for (const article of validArticles) {
+    const articleUrl = `${SITE}/actus/${article.slug}`;
+    const title = `${article.title} | Central 20158 · animeofficiel`;
+    const description = plainText(article.summary).slice(0, 180);
+    const body = article.content
+      .split(/(?<=[.!?])\s+/)
+      .filter(Boolean)
+      .map((paragraph) => `<p>${esc(paragraph)}</p>`)
+      .join("\n");
+    const articleSchema = {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      headline: article.title,
+      description,
+      datePublished: article.date,
+      mainEntityOfPage: articleUrl,
+      ...(article.image ? { image: [article.image] } : {}),
+      ...(article.source ? { author: { "@type": "Organization", name: article.source } } : {}),
+    };
+    const html = `<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(description)}">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="${esc(articleUrl)}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Central 20158 · animeofficiel">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(articleUrl)}">${article.image ? `<meta property="og:image" content="${esc(article.image)}">` : ""}
+<script type="application/ld+json">${JSON.stringify(articleSchema).replace(/</g, "\\u003c")}</script>
+<style>body{margin:0;background:#0b0b14;color:#f5f5fa;font:17px/1.75 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px}nav,p{color:#c8c8d2}a{color:#b7a5ff}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.15}article img{display:block;max-width:100%;height:auto;margin:24px 0;border-radius:16px}article p{margin:1.2em 0}</style></head>
+<body><main><nav><a href="/actus">Actualités Central 20158</a></nav><article>
+<h1>${esc(article.title)}</h1><p><time datetime="${esc(article.date)}">${esc(new Date(article.date).toLocaleDateString("fr-FR"))}</time>${article.source ? ` · ${esc(article.source)}` : ""}</p>
+${article.image ? `<img src="${esc(article.image)}" alt="${esc(article.title)}" width="800" loading="eager">` : ""}
+${body || `<p>${esc(description)}</p>`}
+${article.sourceUrl ? `<p><a href="${esc(article.sourceUrl)}" rel="noopener noreferrer">Lire l'article original</a></p>` : ""}
+</article><p><a href="/actus">Retour aux actualités</a></p></main></body></html>`;
+    const pageDir = resolve(PUBLIC_DIR, "actus", article.slug);
+    mkdirSync(pageDir, { recursive: true });
+    writeFileSync(resolve(pageDir, "index.html"), html);
+  }
+  writeFileSync(manifestPath, JSON.stringify([...currentSlugs]));
+}
+
 function writeNewsSitemap(articles) {
   const now = Date.now();
   // Google News n'accepte que les 2 derniers jours ; on garde une fenêtre de 48 h.
-  const recent = articles.filter((a) => now - Date.parse(a.date) < 48 * 3600 * 1000).slice(0, 1000);
-  const body = (recent.length ? recent : articles.slice(0, 50))
+  const recent = articles.filter((a) => {
+    const age = now - Date.parse(a.date);
+    return age >= 0 && age < 48 * 3600 * 1000;
+  }).slice(0, 1000);
+  const body = recent
     .map(
       (a) => `  <url>
     <loc>${SITE}/actus/${esc(a.slug)}</loc>
@@ -139,21 +226,35 @@ function writeImageSitemap(articles) {
     }
   }
   const entries = [];
-  entries.push({
-    loc: `${SITE}/`,
-    images: [...new Set([...PAGE_IMAGES[0].files, ...localImages])].map((f) => ({
+  const pageUrls = new Set();
+  const addEntry = (loc, images) => {
+    if (pageUrls.has(loc)) return;
+    pageUrls.add(loc);
+    const imageUrls = new Set();
+    const uniqueImages = images.filter((image) => {
+      if (!image.loc || imageUrls.has(image.loc)) return false;
+      imageUrls.add(image.loc);
+      return true;
+    });
+    if (uniqueImages.length) entries.push({ loc, images: uniqueImages });
+  };
+  addEntry(`${SITE}/`, [...new Set([...PAGE_IMAGES[0].files, ...localImages])].map((f) => ({
       loc: `${SITE}${f}`,
       title: "ree3franc — anime, manga, cinéma",
-    })),
-  });
+    })));
   rubricImages(entries, RUBRIC_DATA.catalog, "/selection", 300);
   rubricImages(entries, RUBRIC_DATA.prime, "/cinema", 300);
   rubricImages(entries, RUBRIC_DATA.catalog.slice(0, 120), "/moments", 120);
   rubricImages(entries, RUBRIC_DATA.prime.slice(0, 120), "/prochainement", 120);
   for (const a of articles.filter((a) => a.image).slice(0, 500)) {
-    entries.push({
-      loc: `${SITE}/actus/${a.slug}`,
-      images: [{ loc: a.image, title: a.title }],
+    addEntry(`${SITE}/actus/${a.slug}`, [{ loc: a.image, title: a.title }]);
+  }
+  for (const entry of entries) {
+    const seenImages = new Set();
+    entry.images = entry.images.filter((image) => {
+      if (seenImages.has(image.loc)) return false;
+      seenImages.add(image.loc);
+      return true;
     });
   }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -224,7 +325,10 @@ function rubricImages(entries, list, path, limit) {
     .filter((x) => x.cover || x.banner)
     .slice(0, limit)
     .map((x) => ({ loc: x.banner || x.cover, title: x.title }));
-  if (images.length) entries.push({ loc: `${SITE}${path}`, images });
+  const loc = `${SITE}${path}`;
+  if (!entries.some((entry) => entry.loc === loc) && images.length) {
+    entries.push({ loc, images });
+  }
 }
 
 // Video sitemap: exposes every trailer (catalogue + cinéma) to Google/Bing/Yandex
@@ -246,8 +350,9 @@ function writeVideoSitemap(catalog, prime) {
     ...videoUrl("/selection", catalog, 1500),
     ...videoUrl("/cinema", prime, 500),
   ].filter((v) => v.thumbnail && v.title);
+  const uniqueEntries = [...new Map(entries.map((entry) => [entry.loc, entry])).values()];
 
-  const hostedEntries = entries.map((entry) => ({
+  const hostedEntries = uniqueEntries.map((entry) => ({
     ...entry,
     keywords: ["bande-annonce", "trailer", "anime", "cinéma", "ree-3.com"],
   }));
@@ -278,6 +383,7 @@ ${hostedEntries
 
 const articles = await fetchArticles();
 if (articles.length) {
+  writeArticlePages(articles);
   writeNewsSitemap(articles);
   writeRssAtom(articles);
 }

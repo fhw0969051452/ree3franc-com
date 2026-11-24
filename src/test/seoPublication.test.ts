@@ -51,7 +51,7 @@ describe("Unified public indexing", () => {
     const source = readFileSync("index.html", "utf8");
     const html = rewriteHead(source, "en", "/connexion", metaFor("en", "/connexion"));
     expect(metaFor("en", "/connexion").title).toContain("Sign in or create an account");
-    expect(metaFor("en", "/connexion").description).toContain("create a Central20158 account");
+    expect(metaFor("en", "/connexion").description).toContain("create a Central 20158 account");
     expect(html).toContain('<link rel="canonical" href="https://animeofficiel.com/en/connexion" />');
     expect(html).toContain('hreflang="en" href="https://animeofficiel.com/en/connexion"');
     expect(html).toContain('hreflang="x-default" href="https://animeofficiel.com/connexion"');
@@ -95,5 +95,22 @@ describe("Unified public indexing", () => {
     expect(html.match(/property="og:title"/g)).toHaveLength(1);
     expect(html).not.toContain("Old Lovanet");
     expect(html).toContain('rel="canonical" href="https://animeofficiel.com/magasin"');
+  });
+  it("keeps crawl feeds deduplicated and removes merchant favicons", () => {
+    for (const file of ["news-sitemap.xml", "google-news-sitemap.xml"]) {
+      const xml = readFileSync(`public/${file}`, "utf8");
+      const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+      expect(new Set(locations).size).toBe(locations.length);
+    }
+
+    const rss = readFileSync("public/rss.xml", "utf8");
+    const rssIds = [...rss.matchAll(/<guid[^>]*>(.*?)<\/guid>/g)].map((match) => match[1]);
+    expect(new Set(rssIds).size).toBe(rssIds.length);
+
+    const atom = readFileSync("public/atom.xml", "utf8");
+    const atomIds = [...atom.matchAll(/<entry>[\s\S]*?<id>(.*?)<\/id>[\s\S]*?<\/entry>/g)].map((match) => match[1]);
+    expect(new Set(atomIds).size).toBe(atomIds.length);
+    expect(readFileSync("public/sitemap.xml", "utf8")).not.toContain("google.com/s2/favicons");
+    expect(readFileSync("public/robots.txt", "utf8").match(/^User-agent:/gm)).toHaveLength(1);
   });
 });
