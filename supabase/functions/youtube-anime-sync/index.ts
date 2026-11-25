@@ -189,7 +189,9 @@ Deno.serve(async (req) => {
           }
           if (bl.keywords?.length) {
             for (const k of bl.keywords) {
-              const like = `%${String(k).toLowerCase()}%`;
+              const clean = String(k).toLowerCase().replace(/[^\p{L}\p{N} \-']/gu, '').trim().slice(0, 80);
+              if (!clean) continue;
+              const like = `%${clean}%`;
               await admin
                 .from('youtube_manga_videos')
                 .update({ is_hidden: true })

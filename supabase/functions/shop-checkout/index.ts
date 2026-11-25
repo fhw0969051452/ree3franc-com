@@ -30,9 +30,14 @@ function parseLines(raw: unknown): Line[] {
 }
 
 function safeReturnUrl(req: Request, url: unknown, order: string) {
-  const origin = req.headers.get("origin") ?? "";
-  const u = new URL(String(url || origin));
-  if (!origin || u.origin !== origin) throw new Error("URL de retour refusée");
+  const fallback = "https://animeofficiel.com/";
+  let u: URL;
+  try { u = new URL(String(url || fallback)); } catch { throw new Error("URL de retour refusée"); }
+  const host = u.hostname.toLowerCase();
+  const allowed = ["animeofficiel.com", "lovanet.fr", "ree-3.com", "ree3franc.com"];
+  const ok = (u.protocol === "https:" && (allowed.some((d) => host === d || host === `www.${d}`) || host.endsWith(".lovable.app")))
+    || (u.protocol === "http:" && (host === "localhost" || host === "127.0.0.1"));
+  if (!ok) throw new Error("URL de retour refusée");
   u.searchParams.set("order", order);
   return u;
 }
