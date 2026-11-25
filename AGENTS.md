@@ -35,3 +35,5 @@
 - Scope copy deterrents to media to preserve forms/navigation; OS screenshots cannot be blocked by website code.
 - Merge the device-local Actus archive by each article's original link (slug/id only as fallback), never by title, never storing temporary blob URLs, and never writing fewer entries than before, so archived articles persist indefinitely without being overwritten.
 - Avoid blink-on-load: reveal-on-scroll only for content still below the fold, no route fade-outs, render-blocking shared stylesheets/fonts in index.html, and stable slot keys plus preloaded pictures for rotating menus/cards, so displayed content is never hidden and re-shown.
+- Generate crawlable Actus article HTML and feeds in prebuild from a committed, append-preserving offline archive; use explicit .html self-canonicals and retain legacy article documents, so rotating feeds and unavailable services cannot erase indexed articles.
+- Refresh video discovery from the actual offline trailer watch pages in prebuild, using their real embed URLs and thumbnails in the existing video sitemap and mRSS feed; never label normal trailers as Shorts or invent duration, orientation or Google placement.

@@ -118,7 +118,8 @@ function noscriptBlock(locale: Locale, route: string, meta: Meta): string {
   const shop = route === "/magasin"
     ? `<h2>${esc(meta.title)}</h2><ul>${MARKETPLACES.map((m) => `<li><a href="${SITE}${localizedPath("/magasin", locale)}#${m.id}">${esc(m.label)}</a> — ${esc(m.tagline)}</li>`).join("")}</ul>`
     : "";
-  return `<noscript><main><h1>${esc(meta.title)}</h1><p>${esc(meta.description)}</p>${shop}<nav aria-label="Central 20158"><ul>${links}</ul></nav></main></noscript>`;
+  const news = route === "/actus" ? '<p><a href="/actus.html">Actus — articles et sources</a></p>' : "";
+  return `<noscript><main><h1>${esc(meta.title)}</h1><p>${esc(meta.description)}</p>${shop}${news}<nav aria-label="Central 20158"><ul>${links}</ul></nav></main></noscript>`;
 }
 
 export function rewriteHead(html: string, locale: Locale, route: string, meta: Meta): string {

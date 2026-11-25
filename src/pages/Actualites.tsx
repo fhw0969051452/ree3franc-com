@@ -552,7 +552,7 @@ function collectionJsonLd(items: NewsItem[]) {
       inLanguage: "fr-FR",
       image: [seoImage(item.image)],
       datePublished: item.published_at,
-      url: `${PRIMARY_SITE}/actus/${item.slug}`,
+      url: `${PRIMARY_SITE}/actus/${item.slug}.html`,
       author: { "@type": "Organization", name: item.source_name || item.author || "Central 20158" },
       publisher: { "@type": "Organization", name: "Central 20158", logo: { "@type": "ImageObject", url: `${PRIMARY_SITE}/favicon.png` } },
     })),
@@ -568,8 +568,8 @@ function articleJsonLd(item: NewsItem) {
     image: [seoImage(item.image)],
     datePublished: item.published_at,
     dateModified: item.published_at,
-    url: `${PRIMARY_SITE}/actus/${item.slug}`,
-    mainEntityOfPage: `${PRIMARY_SITE}/actus/${item.slug}`,
+    url: `${PRIMARY_SITE}/actus/${item.slug}.html`,
+    mainEntityOfPage: `${PRIMARY_SITE}/actus/${item.slug}.html`,
     author: { "@type": "Organization", name: item.source_name || item.author || "Central 20158" },
     publisher: {
       "@type": "Organization",
@@ -1042,7 +1042,7 @@ function Actualites() {
     ? `${stripHtml(detail.item.description || detail.item.excerpt || detail.item.content).slice(0, 150)} — animeofficiel.com`
     : "Actus anime, manga, cinéma et séries : toutes les nouveautés sur animeofficiel.com (Central 20158).";
 
-  const canonical = detail?.item ? `${PRIMARY_SITE}/actus/${detail.item.slug}` : `${PRIMARY_SITE}/actus`;
+  const canonical = detail?.item ? `${PRIMARY_SITE}/actus/${detail.item.slug}.html` : `${PRIMARY_SITE}/actus`;
   const detailParagraphs = useMemo(() => articleParagraphs(detail?.item), [detail]);
   const articleKeys = (item: NewsItem) => [
     item.slug ? `s:${item.slug}` : "",

@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Actus : 283 articles uniques en pages HTML complètes, titres/descriptions/OpenGraph, archive durable et plan de site ; parcours sans JavaScript vérifié ordinateur/téléphone ; prochaine publication nécessaire.
+- [x] Vidéos Google : 29 562 pages de bandes-annonces réelles reprises automatiquement dans le sitemap vidéo et le flux mRSS à chaque publication ; vidéos entières, sans découpe ni nouveau crédit IA/Cloud ; rubrique « Vidéos courtes » décidée par Google, non garantie.
+- [x] Blocage des flux corrigé : génération complète des flux vérifiée avec et sans accès aux articles ; compilation automatique OK, 10 tests réussis.
 - [x] Moments Anime : vidéo du haut remplacée par « deux loups à l’oasis » (proportions 1920×832, image d’attente) ; vérifiée en navigateur de test.
 - [x] Scintillements : fond de Connexion plus remélangé à l’ouverture, écran d’accueil sombre sur Connexion, styles et polices chargés d’avance, plus de fondu blanc entre rubriques, contenu visible jamais masqué puis réaffiché, boutons du menu et carte tendance stables, cartes tournantes Actus/Nouveautés stables ; vérifié en navigateur de test.
 - [x] Grand fond : vidéo « deux loups à l’oasis » retirée (19 vidéos), lecture jusqu’à la dernière image puis fondu de la suivante en pause sur sa première image, ordre vaisseau/jet ski/quad… récentes d’abord, loups en fin de cycle ; 6 tests et lecture navigateur vérifiés (copies de test), non publié.

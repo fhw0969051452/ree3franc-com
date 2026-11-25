@@ -7,15 +7,20 @@
  * Les articles proviennent du cache d'actualités (Lovable Cloud).
  * Les erreurs de récupération des articles conservent les fichiers existants.
  */
-import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { writeRubricFeeds, mirrorFeedsPerDomain } from "./rubric-feeds.mjs";
+import { loadEnv } from "vite";
+import { normalizeArticles, writeNewsPages, articlePath } from "./news-pages.mjs";
+import { writeTrailerDiscovery } from "./trailer-discovery.mjs";
+
+const env = { ...loadEnv("production", process.cwd(), "VITE_"), ...process.env };
 
 const SITE = "https://animeofficiel.com";
 const SITE_NAME = "animeofficiel.com";
 const PUBLIC_DIR = resolve(process.cwd(), "public");
-const SUPABASE_URL = process.env.VITE_SUPABASE_URL;
-const SUPABASE_KEY = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+const SUPABASE_URL = env.VITE_SUPABASE_URL;
+const SUPABASE_KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY;
 
 const esc = (s = "") =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -45,93 +50,16 @@ async function fetchArticles() {
   try {
     const r = await fetch(
       `${SUPABASE_URL}/rest/v1/news_cache?key=eq.all&select=payload,updated_at`,
-      { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } },
+      { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }, signal: AbortSignal.timeout(12000) },
     );
     if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
     const rows = await r.json();
     const items = rows?.[0]?.payload?.items ?? [];
-    const uniqueArticles = new Map();
-    for (const item of items) {
-      if (!item?.slug || !/^[a-z0-9-]+$/.test(item.slug) || !item?.title || uniqueArticles.has(item.slug)) continue;
-      uniqueArticles.set(item.slug, item);
-    }
-    return [...uniqueArticles.values()]
-      .slice(0, 300)
-      .flatMap((i) => {
-        const published = Date.parse(i.publishedAt || i.published_at || i.date || "");
-        if (!Number.isFinite(published)) return [];
-        return [{
-          slug: i.slug,
-          title: i.title,
-          summary: i.excerpt || i.content || i.title,
-          content: plainText(i.description || i.content || i.excerpt || i.title),
-          image: safeHttpUrl(i.image) || null,
-          source: i.source_name || i.source || "",
-          sourceUrl: safeHttpUrl(i.url || i.link),
-          date: new Date(published).toISOString(),
-        }];
-      });
+    return normalizeArticles(items);
   } catch (e) {
     console.warn("[feeds] articles indisponibles:", e.message);
     return null;
   }
-}
-
-function writeArticlePages(articles) {
-  const validArticles = articles.filter((article) => /^[a-z0-9-]+$/.test(article.slug));
-  const manifestPath = resolve(PUBLIC_DIR, ".generated-news-pages.json");
-  let previousSlugs = [];
-  try {
-    previousSlugs = JSON.parse(readFileSync(manifestPath, "utf8"));
-  } catch {
-    previousSlugs = [];
-  }
-  const currentSlugs = new Set(validArticles.map((article) => article.slug));
-  for (const slug of previousSlugs) {
-    if (/^[a-z0-9-]+$/.test(slug) && !currentSlugs.has(slug)) {
-      rmSync(resolve(PUBLIC_DIR, "actus", slug, "index.html"), { force: true });
-    }
-  }
-
-  for (const article of validArticles) {
-    const articleUrl = `${SITE}/actus/${article.slug}`;
-    const title = `${article.title} | ${SITE_NAME} · Central 20158`;
-    const description = plainText(article.summary).slice(0, 180);
-    const body = article.content
-      .split(/(?<=[.!?])\s+/)
-      .filter(Boolean)
-      .map((paragraph) => `<p>${esc(paragraph)}</p>`)
-      .join("\n");
-    const articleSchema = {
-      "@context": "https://schema.org",
-      "@type": "NewsArticle",
-      headline: article.title,
-      description,
-      datePublished: article.date,
-      mainEntityOfPage: articleUrl,
-      ...(article.image ? { image: [article.image] } : {}),
-      ...(article.source ? { author: { "@type": "Organization", name: article.source } } : {}),
-    };
-    const html = `<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${esc(description)}">
-<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="${esc(articleUrl)}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="${SITE_NAME}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${esc(articleUrl)}">${article.image ? `<meta property="og:image" content="${esc(article.image)}">` : ""}
-<script type="application/ld+json">${JSON.stringify(articleSchema).replace(/</g, "\\u003c")}</script>
-<style>body{margin:0;background:#0b0b14;color:#f5f5fa;font:17px/1.75 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px}nav,p{color:#c8c8d2}a{color:#b7a5ff}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.15}article img{display:block;max-width:100%;height:auto;margin:24px 0;border-radius:16px}article p{margin:1.2em 0}</style></head>
-<body><main><nav><a href="/actus">Actualités Central 20158</a></nav><article>
-<h1>${esc(article.title)}</h1><p><time datetime="${esc(article.date)}">${esc(new Date(article.date).toLocaleDateString("fr-FR"))}</time>${article.source ? ` · ${esc(article.source)}` : ""}</p>
-${article.image ? `<img src="${esc(article.image)}" alt="${esc(article.title)}" width="800" loading="eager">` : ""}
-${body || `<p>${esc(description)}</p>`}
-${article.sourceUrl ? `<p><a href="${esc(article.sourceUrl)}" rel="noopener noreferrer">Lire l'article original</a></p>` : ""}
-</article><p><a href="/actus">Retour aux actualités</a></p></main></body></html>`;
-    const pageDir = resolve(PUBLIC_DIR, "actus", article.slug);
-    mkdirSync(pageDir, { recursive: true });
-    writeFileSync(resolve(pageDir, "index.html"), html);
-  }
-  writeFileSync(manifestPath, JSON.stringify([...currentSlugs]));
 }
 
 function writeNewsSitemap(articles) {
@@ -144,7 +72,7 @@ function writeNewsSitemap(articles) {
   const body = recent
     .map(
       (a) => `  <url>
-    <loc>${SITE}/actus/${esc(a.slug)}</loc>
+    <loc>${SITE}${articlePath(a.slug)}</loc>
     <news:news>
       <news:publication>
         <news:name>${SITE_NAME}</news:name>
@@ -181,10 +109,10 @@ ${items
   .map(
     (a) => `    <item>
       <title>${esc(a.title)}</title>
-      <link>${SITE}/actus/${esc(a.slug)}</link>
-      <guid isPermaLink="true">${SITE}/actus/${esc(a.slug)}</guid>
+      <link>${SITE}${articlePath(a.slug)}</link>
+      <guid isPermaLink="true">${SITE}${articlePath(a.slug)}</guid>
       <description>${esc(a.summary).slice(0, 500)}</description>
-      <pubDate>${new Date(a.date).toUTCString()}</pubDate>${a.image ? `\n      <enclosure url="${esc(a.image)}" type="image/jpeg" />\n      <media:content url="${esc(a.image)}" medium="image" />` : ""}
+      <pubDate>${a.date ? new Date(a.date).toUTCString() : build}</pubDate>${a.image ? `\n      <enclosure url="${esc(a.image)}" type="image/jpeg" />\n      <media:content url="${esc(a.image)}" medium="image" />` : ""}
     </item>`,
   )
   .join("\n")}
@@ -202,10 +130,9 @@ ${items
   .map(
     (a) => `  <entry>
     <title>${esc(a.title)}</title>
-    <id>${SITE}/actus/${esc(a.slug)}</id>
-    <updated>${a.date}</updated>
-    <published>${a.date}</published>
-    <link href="${SITE}/actus/${esc(a.slug)}" />
+    <id>${SITE}${articlePath(a.slug)}</id>
+    <updated>${a.date || new Date().toISOString()}</updated>${a.date ? `\n    <published>${a.date}</published>` : ""}
+    <link href="${SITE}${articlePath(a.slug)}" />
     <summary>${esc(a.summary).slice(0, 500)}</summary>
   </entry>`,
   )
@@ -221,7 +148,7 @@ const PAGE_IMAGES = [
   { page: "/studio-ia", files: ["/images/aihub-player-bg.jpg", "/images/aihub-player-bottom.png"], caption: "Studio IA et Game Station animeofficiel.com" },
 ];
 
-function writeImageSitemap(articles) {
+function writeImageSitemap(articles, RUBRIC_DATA) {
   const localImages = [];
   for (const dir of ["images", "icons"]) {
     const abs = resolve(PUBLIC_DIR, dir);
@@ -252,7 +179,7 @@ function writeImageSitemap(articles) {
   rubricImages(entries, RUBRIC_DATA.catalog.slice(0, 120), "/moments", 120);
   rubricImages(entries, RUBRIC_DATA.prime.slice(0, 120), "/prochainement", 120);
   for (const a of articles.filter((a) => a.image).slice(0, 500)) {
-    addEntry(`${SITE}/actus/${a.slug}`, [{ loc: a.image, title: a.title }]);
+    addEntry(`${SITE}${articlePath(a.slug)}`, [{ loc: a.image, title: a.title }]);
   }
   for (const entry of entries) {
     const seenImages = new Set();
@@ -280,9 +207,10 @@ ${e.images
 }
 
 async function fetchPrime() {
+  if (!SUPABASE_URL || !SUPABASE_KEY) return [];
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/news_cache?key=eq.prime_catalog&select=payload`, {
-      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }, signal: AbortSignal.timeout(12000),
     });
     const j = await r.json();
     const v = j?.[0]?.payload?.value ?? j?.[0]?.payload ?? [];
@@ -385,12 +313,14 @@ ${hostedEntries
   return hostedEntries;
 }
 
-const articles = await fetchArticles();
-if (articles !== null) {
-  writeArticlePages(articles);
+const incomingArticles = await fetchArticles();
+const articles = writeNewsPages(incomingArticles ?? [], PUBLIC_DIR, resolve("scripts/data/news-articles.json"));
+if (articles.length) {
   writeNewsSitemap(articles);
   writeRssAtom(articles);
 }
+console.log(`[feeds] ${articles.length} pages d'articles conservées et générées`);
+if (!process.argv.includes("--news-only")) {
 const RUBRIC_DATA = { catalog: readCatalog(), prime: await fetchPrime() };
 
 const catItems = RUBRIC_DATA.catalog.slice(0, 200).map((c) => ({
@@ -438,6 +368,8 @@ const shortVideoItems = [
 writeRubricFeeds([], shortVideoItems);
 mirrorFeedsPerDomain();
 
-writeImageSitemap(articles);
+writeImageSitemap(articles, RUBRIC_DATA);
 writeVideoSitemap(RUBRIC_DATA.catalog, RUBRIC_DATA.prime);
+writeTrailerDiscovery(PUBLIC_DIR);
 console.log(`[feeds] ${articles.length} articles — news/rss/atom/images générés`);
+}

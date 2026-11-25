@@ -8,6 +8,7 @@ import { SITE_ALIASES } from "../src/lib/siteAliases";
 import { SITE_BRAND } from "../src/lib/seoI18n";
 import { loadState, saveState, syncState, signature, lastmodDate } from "./lib/trailer-state.mjs";
 import { youtubeVideoId } from "../src/lib/youtubeVideoId";
+import { writeTrailerDiscovery } from "./trailer-discovery.mjs";
 
 const BASE = "https://animeofficiel.com";
 const DEFAULT_SEARCH_IMAGE = `${BASE}${searchImage.url}`;
@@ -262,5 +263,6 @@ function main() {
   writeFileSync(resolve(PUB, "medias.html"), shell("Médias en lecture | Central 20158", "Vidéos d'ambiance de Central 20158, lisibles directement sur cette page de lecture.", "/medias.html", mediasBody,
     bannerVideos.map((f) => ({ "@context": "https://schema.org", "@type": "VideoObject", name: f.replace(/\.(mp4|webm)$/i, ""), contentUrl: `${BASE}/${f}`, description: `Vidéo d'ambiance ${f} de ${SITE_BRAND}, lisible sur cette page.` }))));
   console.log(`[repertoire] ${total} titles (${trailers} trailers), ${staticCount} static play pages, ${trailerUrls.length} trailer URLs, ${sitemapUrls.length + 1 + tFiles.length} sitemap files`);
+  writeTrailerDiscovery(PUB);
 }
 main();

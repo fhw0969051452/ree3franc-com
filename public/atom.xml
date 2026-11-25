@@ -1,738 +1,808 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Central 20158 — Actus anime, manga, cinéma et gaming</title>
+  <title>animeofficiel.com — Actualités anime, manga et cinéma</title>
   <id>https://animeofficiel.com/actus</id>
-  <updated>2026-09-15T09:06:18.484Z</updated>
+  <updated>2026-11-25T04:40:18.728Z</updated>
   <link href="https://animeofficiel.com/atom.xml" rel="self" />
   <link href="https://animeofficiel.com/actus" />
   <entry>
-    <title>Julius Faces Reid Again in Re:ZERO Season 4 Episode 17 Preview</title>
-    <id>https://animeofficiel.com/actus/anime-corner-julius-faces-reid-again-in-re-zero-season-4-episode-17-preview</id>
-    <updated>2026-09-15T08:59:57.000Z</updated>
-    <published>2026-09-15T08:59:57.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-corner-julius-faces-reid-again-in-re-zero-season-4-episode-17-preview" />
-    <summary>Re:ZERO Season 4 has revealed the Episode 17 (Episode 83 overall) preview ahead of its September 16, 2026 premiere.</summary>
-  </entry>
-  <entry>
-    <title>Liam McIntyre, aka Wolverine, n'est pas touché plus que ça par les retours négatifs des joueurs sur le jeu</title>
-    <id>https://animeofficiel.com/actus/ign-fr-liam-mcintyre-aka-wolverine-n-est-pas-touche-plus-que-ca-par-les-retours-negatifs-des-joue</id>
-    <updated>2026-09-15T08:39:05.000Z</updated>
-    <published>2026-09-15T08:39:05.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-fr-liam-mcintyre-aka-wolverine-n-est-pas-touche-plus-que-ca-par-les-retours-negatifs-des-joue" />
-    <summary>&quot;J'espère juste que tout le monde passera un bon moment.&quot;</summary>
-  </entry>
-  <entry>
-    <title>Injustice 3 is seemingly the mysterious, unannounced fighting game that's been hosting playtests in California</title>
-    <id>https://animeofficiel.com/actus/eurogamer-injustice-3-is-seemingly-the-mysterious-unannounced-fighting-game-that-s-been-hosting-play</id>
-    <updated>2026-09-15T08:35:05.000Z</updated>
-    <published>2026-09-15T08:35:05.000Z</published>
-    <link href="https://animeofficiel.com/actus/eurogamer-injustice-3-is-seemingly-the-mysterious-unannounced-fighting-game-that-s-been-hosting-play" />
-    <summary>NetherRealm's next project has yet to be officially announced, but many believe it to be the third entry in the studio's superhero fighting game series Injustice. Now, there are new signs that select few outside the stud</summary>
-  </entry>
-  <entry>
-    <title>5 Near-Perfect PS2 Games Nobody Played</title>
-    <id>https://animeofficiel.com/actus/polygon-5-near-perfect-ps2-games-nobody-played</id>
-    <updated>2026-09-15T08:30:14.000Z</updated>
-    <published>2026-09-15T08:30:14.000Z</published>
-    <link href="https://animeofficiel.com/actus/polygon-5-near-perfect-ps2-games-nobody-played" />
-    <summary>The PlayStation 2 has thousands of games, and many of them are hidden gems that don't get the praise they deserve today.</summary>
-  </entry>
-  <entry>
-    <title>Oppo Find X10 Series : un triple capteur de 200 MP sur la version Pro Max</title>
-    <id>https://animeofficiel.com/actus/ign-fr-oppo-find-x10-series-un-triple-capteur-de-200-mp-sur-la-version-pro-max</id>
-    <updated>2026-09-15T08:27:55.000Z</updated>
-    <published>2026-09-15T08:27:55.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-fr-oppo-find-x10-series-un-triple-capteur-de-200-mp-sur-la-version-pro-max" />
-    <summary>Ça ne rigole plus.</summary>
-  </entry>
-  <entry>
-    <title>The Dangers in My Heart Manga Has Officially Ended After 8 Years of Serialization</title>
-    <id>https://animeofficiel.com/actus/anime-corner-the-dangers-in-my-heart-manga-has-officially-ended-after-8-years-of-serialization</id>
-    <updated>2026-09-15T08:21:34.000Z</updated>
-    <published>2026-09-15T08:21:34.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-corner-the-dangers-in-my-heart-manga-has-officially-ended-after-8-years-of-serialization" />
-    <summary>Norio Sakurai's The Dangers in My Heart (BokuYaba) manga officially ended today, with its final chapter released on Akita Shoten's Champion Cross website.</summary>
-  </entry>
-  <entry>
-    <title>Marathon reporte sa prochaine mise à jour majeure, donne la priorité au PvE et abandonne du contenu saisonnier sur fond de difficultés chez Bungie</title>
-    <id>https://animeofficiel.com/actus/ign-fr-marathon-reporte-sa-prochaine-mise-a-jour-majeure-donne-la-priorite-au-pve-et-abandonne-du</id>
-    <updated>2026-09-15T08:19:05.000Z</updated>
-    <published>2026-09-15T08:19:05.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-fr-marathon-reporte-sa-prochaine-mise-a-jour-majeure-donne-la-priorite-au-pve-et-abandonne-du" />
-    <summary>Je vous salue Marie.</summary>
-  </entry>
-  <entry>
-    <title>Le directeur de Marvel vs. Capcom: Fighting Souls s'excuse pour le lancement difficile du jeu sur PC et présente les prochains ajustements d'équilibrage</title>
-    <id>https://animeofficiel.com/actus/ign-fr-le-directeur-de-marvel-vs-capcom-fighting-souls-s-excuse-pour-le-lancement-difficile-du-je</id>
-    <updated>2026-09-15T08:08:39.000Z</updated>
-    <published>2026-09-15T08:08:39.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-fr-le-directeur-de-marvel-vs-capcom-fighting-souls-s-excuse-pour-le-lancement-difficile-du-je" />
-    <summary>&quot;Nous n'avons jamais eu l'intention d'empêcher les joueurs de profiter du jeu tel que nous l'avions imaginé.&quot;</summary>
-  </entry>
-  <entry>
-    <title>7 Best Classic Noir Movies to Watch if You Loved 'Spider-Noir'</title>
-    <id>https://animeofficiel.com/actus/polygon-7-best-classic-noir-movies-to-watch-if-you-loved-spider-noir</id>
-    <updated>2026-09-15T08:00:14.000Z</updated>
-    <published>2026-09-15T08:00:14.000Z</published>
-    <link href="https://animeofficiel.com/actus/polygon-7-best-classic-noir-movies-to-watch-if-you-loved-spider-noir" />
-    <summary>If you find yourself liking that noir vibe found in Spider-Noir, check out these movies next like Casablanca, Chinatown, The Maltese Falcon, and more.</summary>
-  </entry>
-  <entry>
-    <title>22 Years Later, Jason Momoa's Overlooked Sc-Fi Series Is Officially Free on YouTube</title>
-    <id>https://animeofficiel.com/actus/polygon-22-years-later-jason-momoa-s-overlooked-sc-fi-series-is-officially-free-on-youtube</id>
-    <updated>2026-09-15T08:00:14.000Z</updated>
-    <published>2026-09-15T08:00:14.000Z</published>
-    <link href="https://animeofficiel.com/actus/polygon-22-years-later-jason-momoa-s-overlooked-sc-fi-series-is-officially-free-on-youtube" />
-    <summary>For a spinoff of a spinoff, Stargate Atlantis is a surprisingly easy watch</summary>
-  </entry>
-  <entry>
-    <title>Yuka Ōshima's 'Haru to Gen ~70-sai, Hajimete Kosodate~' Manga Gets Short TV Anime</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-yuka-oshima-s-haru-to-gen-70-sai-hajimete-kosodate-manga-gets-short-tv-anime</id>
-    <updated>2026-09-15T07:57:26.000Z</updated>
-    <published>2026-09-15T07:57:26.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-yuka-oshima-s-haru-to-gen-70-sai-hajimete-kosodate-manga-gets-short-tv-anime" />
-    <summary>Kōdai Satō directs anime about 70-year-old man raising his young granddaughter at Imagica Infos/Imageworks Studio</summary>
-  </entry>
-  <entry>
-    <title>C'est Asha Sharma, la PDG de Xbox elle-même, qui répondrait personnellement à certains tickets de service client</title>
-    <id>https://animeofficiel.com/actus/ign-fr-c-est-asha-sharma-la-pdg-de-xbox-elle-meme-qui-repondrait-personnellement-a-certains-ticke</id>
-    <updated>2026-09-15T07:50:28.000Z</updated>
-    <published>2026-09-15T07:50:28.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-fr-c-est-asha-sharma-la-pdg-de-xbox-elle-meme-qui-repondrait-personnellement-a-certains-ticke" />
-    <summary>Non, ce n'est pas un agent d'IA qui vous assiste. C'est la boss en personne.</summary>
-  </entry>
-  <entry>
-    <title>La législation européenne sur la protection des enfants pourrait obliger les joueurs à prouver leur âge avant de jouer à certains jeux</title>
-    <id>https://animeofficiel.com/actus/ign-fr-la-legislation-europeenne-sur-la-protection-des-enfants-pourrait-obliger-les-joueurs-a-pro</id>
-    <updated>2026-09-15T07:36:22.000Z</updated>
-    <published>2026-09-15T07:36:22.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-fr-la-legislation-europeenne-sur-la-protection-des-enfants-pourrait-obliger-les-joueurs-a-pro" />
-    <summary>Le projet de loi sera présenté au Parlement européen le 17 septembre.</summary>
+    <title>Naruto's Second Hokage Unleashes Devastating New Powers in Brand-New Trailer</title>
+    <id>https://animeofficiel.com/actus/comic-book-resources-anime-naruto-s-second-hokage-unleashes-devastating-new-powers-in-brand-new-trailer.html</id>
+    <updated>2026-11-25T04:10:12.000Z</updated>
+    <published>2026-11-25T04:10:12.000Z</published>
+    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-naruto-s-second-hokage-unleashes-devastating-new-powers-in-brand-new-trailer.html" />
+    <summary>The new trailer has revealed Tobirama's slick swordplay and his ultimate attack based on his new dark avatar.</summary>
+  </entry>
+  <entry>
+    <title>5 Anime Series Where the Hero's Rival Becomes the Villain</title>
+    <id>https://animeofficiel.com/actus/comic-book-resources-anime-5-anime-series-where-the-hero-s-rival-becomes-the-villain.html</id>
+    <updated>2026-11-25T03:30:11.000Z</updated>
+    <published>2026-11-25T03:30:11.000Z</published>
+    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-5-anime-series-where-the-hero-s-rival-becomes-the-villain.html" />
+    <summary>Some anime rivals, like Sasuke, push things beyond friendly challenges, growing into becoming dangerous enemies.</summary>
+  </entry>
+  <entry>
+    <title>'Haru to Gen ~70-sai, Hajimete Kosodate~' Anime's Teaser Reveals More Cast, Ending Song</title>
+    <id>https://animeofficiel.com/actus/anime-news-network-fr-haru-to-gen-70-sai-hajimete-kosodate-anime-s-teaser-reveals-more-cast-ending-song.html</id>
+    <updated>2026-11-25T03:12:53.000Z</updated>
+    <published>2026-11-25T03:12:53.000Z</published>
+    <link href="https://animeofficiel.com/actus/anime-news-network-fr-haru-to-gen-70-sai-hajimete-kosodate-anime-s-teaser-reveals-more-cast-ending-song.html" />
+    <summary>Jin Urayama, HItomi Shogawa, Nao Shiraki, Akiko Seri join cast with music by Kuricorder Quartet</summary>
+  </entry>
+  <entry>
+    <title>Noodle’s 24: Unstaffed make-your-own instant ramen stand is Harajuku’s newest hidden gem</title>
+    <id>https://animeofficiel.com/actus/sora-news-24-noodle-s-24-unstaffed-make-your-own-instant-ramen-stand-is-harajuku-s-newest-hidden-gem.html</id>
+    <updated>2026-11-25T03:00:38.000Z</updated>
+    <published>2026-11-25T03:00:38.000Z</published>
+    <link href="https://animeofficiel.com/actus/sora-news-24-noodle-s-24-unstaffed-make-your-own-instant-ramen-stand-is-harajuku-s-newest-hidden-gem.html" />
+    <summary>How to eat cheap and try new ramen varieties at this “Self Noodle Shop” in Tokyo. If you’re looking to discover the latest trends in Tokyo, Harajuku needs to be at the top of your list. Not only is it a famous hub for te</summary>
+  </entry>
+  <entry>
+    <title>5 Anime Heroes Strong Enough to Stop Sung Jinwoo</title>
+    <id>https://animeofficiel.com/actus/comic-book-resources-anime-5-anime-heroes-strong-enough-to-stop-sung-jinwoo.html</id>
+    <updated>2026-11-25T02:25:11.000Z</updated>
+    <published>2026-11-25T02:25:11.000Z</published>
+    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-5-anime-heroes-strong-enough-to-stop-sung-jinwoo.html" />
+    <summary>Sung Jinwoo from Solo Leveling became the Shadow Monarch, but some anime heroes are powerful enough to stop him.</summary>
+  </entry>
+  <entry>
+    <title>Live-Action 10 Things I Want to Do Before I Turn 40 Film's Trailer Reveals Theme Song</title>
+    <id>https://animeofficiel.com/actus/anime-news-network-fr-live-action-10-things-i-want-to-do-before-i-turn-40-film-s-trailer-reveals-theme-song.html</id>
+    <updated>2026-11-25T02:04:32.000Z</updated>
+    <published>2026-11-25T02:04:32.000Z</published>
+    <link href="https://animeofficiel.com/actus/anime-news-network-fr-live-action-10-things-i-want-to-do-before-i-turn-40-film-s-trailer-reveals-theme-song.html" />
+    <summary>sumika performs theme song &quot;Taisetsu&quot; for January 22 film</summary>
+  </entry>
+  <entry>
+    <title>Frieren: Beyond Journey's End Manga Gets Spinoff Manga Mini-Series</title>
+    <id>https://animeofficiel.com/actus/anime-news-network-fr-frieren-beyond-journey-s-end-manga-gets-spinoff-manga-mini-series.html</id>
+    <updated>2026-11-25T01:50:33.000Z</updated>
+    <published>2026-11-25T01:50:33.000Z</published>
+    <link href="https://animeofficiel.com/actus/anime-news-network-fr-frieren-beyond-journey-s-end-manga-gets-spinoff-manga-mini-series.html" />
+    <summary>Sōsō no Frieren: Betsutan launches on December 2</summary>
+  </entry>
+  <entry>
+    <title>Transformers' G1 Menasor Returns With Major New Combiner Redesign</title>
+    <id>https://animeofficiel.com/actus/comic-book-resources-anime-transformers-g1-menasor-returns-with-major-new-combiner-redesign.html</id>
+    <updated>2026-11-25T01:25:12.000Z</updated>
+    <published>2026-11-25T01:25:12.000Z</published>
+    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-transformers-g1-menasor-returns-with-major-new-combiner-redesign.html" />
+    <summary>A new Transformers figure recreates a classic Generation 1 Combiner while making the finished product closer to the iconic G1 cartoon design.</summary>
+  </entry>
+  <entry>
+    <title>Live-Action 2027 Kaiji Film Unveils Full Trailer, Poster, More Cast</title>
+    <id>https://animeofficiel.com/actus/anime-news-network-fr-live-action-2027-kaiji-film-unveils-full-trailer-poster-more-cast.html</id>
+    <updated>2026-11-25T01:25:00.000Z</updated>
+    <published>2026-11-25T01:25:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/anime-news-network-fr-live-action-2027-kaiji-film-unveils-full-trailer-poster-more-cast.html" />
+    <summary>Katsuhisa Namase, Ken Mitsuishi, Yusuke Onuki, more join cast of January 29 film</summary>
+  </entry>
+  <entry>
+    <title>Space Western Anime That Hit Harder Than Modern Sci-Fi, Ranked</title>
+    <id>https://animeofficiel.com/actus/comic-book-resources-anime-space-western-anime-that-hit-harder-than-modern-sci-fi-ranked.html</id>
+    <updated>2026-11-25T01:15:12.000Z</updated>
+    <published>2026-11-25T01:15:12.000Z</published>
+    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-space-western-anime-that-hit-harder-than-modern-sci-fi-ranked.html" />
+    <summary>These space western anime combine futuristic adventures with gritty storytelling that puts many modern sci-fi series to shame.</summary>
+  </entry>
+  <entry>
+    <title>This bento boxed lunch we got at a Japanese supermarket felt like a scam, but maybe it’s not</title>
+    <id>https://animeofficiel.com/actus/sora-news-24-this-bento-boxed-lunch-we-got-at-a-japanese-supermarket-felt-like-a-scam-but-maybe-it-s-no.html</id>
+    <updated>2026-11-25T01:00:08.000Z</updated>
+    <published>2026-11-25T01:00:08.000Z</published>
+    <link href="https://animeofficiel.com/actus/sora-news-24-this-bento-boxed-lunch-we-got-at-a-japanese-supermarket-felt-like-a-scam-but-maybe-it-s-no.html" />
+    <summary>Can we find it in our hearts and stomachs to forgive this deceptive-looking bento? There’s a type of boxed lunch in Japan called the makunouchi bento, which is a boxed lunch with…well, pretty much whatever the person mak</summary>
+  </entry>
+  <entry>
+    <title>Go To Hell In GTA 6 (And Get A Permanent Health Boost)</title>
+    <id>https://animeofficiel.com/actus/gamespot-go-to-hell-in-gta-6-and-get-a-permanent-health-boost.html</id>
+    <updated>2026-11-25T01:00:00.000Z</updated>
+    <published>2026-11-25T01:00:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/gamespot-go-to-hell-in-gta-6-and-get-a-permanent-health-boost.html" />
+    <summary>A quick trip to hell Grand Theft Auto VI has more perks than you might think. Here’s how to trigger one of the more elaborate encounters in Rockstar’s open world game.</summary>
+  </entry>
+  <entry>
+    <title>Mitei Hattori's Smile! Manga Gets Live-Action Series With Global Release Plans</title>
+    <id>https://animeofficiel.com/actus/anime-news-network-fr-mitei-hattori-s-smile-manga-gets-live-action-series-with-global-release-plans.html</id>
+    <updated>2026-11-25T00:55:04.000Z</updated>
+    <published>2026-11-25T00:55:04.000Z</published>
+    <link href="https://animeofficiel.com/actus/anime-news-network-fr-mitei-hattori-s-smile-manga-gets-live-action-series-with-global-release-plans.html" />
+    <summary>Suzuki=Bakudan's Akira Nagai, Ryohei Kumamoto helm psychological suspense story</summary>
   </entry>
   <entry>
-    <title>Steam Frame – Photos du casque</title>
-    <id>https://animeofficiel.com/actus/ign-fr-steam-frame-photos-du-casque</id>
-    <updated>2026-09-15T07:27:19.000Z</updated>
-    <published>2026-09-15T07:27:19.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-fr-steam-frame-photos-du-casque" />
-    <summary>Steam Frame – Photos du casque</summary>
+    <title>The Actor Behind GTA 6′s Viral NPC Mandy Reacts To All Of The Attention: ‘It’s Sort Of Bittersweet’</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-the-actor-behind-gta-6-s-viral-npc-mandy-reacts-to-all-of-the-attention-it-s-sort-of-bitte.html</id>
+    <updated>2026-11-25T00:30:53.000Z</updated>
+    <published>2026-11-25T00:30:53.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-the-actor-behind-gta-6-s-viral-npc-mandy-reacts-to-all-of-the-attention-it-s-sort-of-bitte.html" />
+    <summary>Lexie Shoaibi recently guested on Hasan Piker's Twitch channel</summary>
   </entry>
   <entry>
-    <title>Valve affirme que la crise de la RAM n'a pas affecté ses plans concernant le Steam Deck 2</title>
-    <id>https://animeofficiel.com/actus/ign-fr-valve-affirme-que-la-crise-de-la-ram-n-a-pas-affecte-ses-plans-concernant-le-steam-deck-2</id>
-    <updated>2026-09-15T07:27:19.000Z</updated>
-    <published>2026-09-15T07:27:19.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-fr-valve-affirme-que-la-crise-de-la-ram-n-a-pas-affecte-ses-plans-concernant-le-steam-deck-2" />
-    <summary>&quot;Nous continuons à suivre le même cap&quot;.</summary>
+    <title>Magical Girl Raising Project restart ‒ Episode 8</title>
+    <id>https://animeofficiel.com/actus/anime-news-network-fr-magical-girl-raising-project-restart-episode-8.html</id>
+    <updated>2026-11-25T00:30:00.000Z</updated>
+    <published>2026-11-25T00:30:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/anime-news-network-fr-magical-girl-raising-project-restart-episode-8.html" />
+    <summary>There's just one problem: Detec Bell isn't actually a very good detective. She's not even the best detective in the death game.</summary>
   </entry>
   <entry>
-    <title>Even a Replica Can Fall in Love Manga Concludes With 7th Volume</title>
-    <id>https://animeofficiel.com/actus/anime-corner-even-a-replica-can-fall-in-love-manga-concludes-with-7th-volume</id>
-    <updated>2026-09-15T07:09:59.000Z</updated>
-    <published>2026-09-15T07:09:59.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-corner-even-a-replica-can-fall-in-love-manga-concludes-with-7th-volume" />
-    <summary>The Even a Replica Can Fall in Love manga is approaching its end. Kadokawa…</summary>
+    <title>GTA 6's Most Heartbreaking Scene Is Exactly Why You Had To Do All Those Chores</title>
+    <id>https://animeofficiel.com/actus/polygon-gta-6-s-most-heartbreaking-scene-is-exactly-why-you-had-to-do-all-those-chores.html</id>
+    <updated>2026-11-25T00:00:17.000Z</updated>
+    <published>2026-11-25T00:00:17.000Z</published>
+    <link href="https://animeofficiel.com/actus/polygon-gta-6-s-most-heartbreaking-scene-is-exactly-why-you-had-to-do-all-those-chores.html" />
+    <summary>Grand Theft Auto 6 features an exhilarating and heartbreaking sequence to end its first chapter as Lucia and Jason start a life on the run.</summary>
   </entry>
   <entry>
-    <title>Walton Goggins's Performance is a Standout in HBO's Overlooked, Near-Perfect Comedy</title>
-    <id>https://animeofficiel.com/actus/polygon-walton-goggins-s-performance-is-a-standout-in-hbo-s-overlooked-near-perfect-comedy</id>
-    <updated>2026-09-15T07:03:14.000Z</updated>
-    <published>2026-09-15T07:03:14.000Z</published>
-    <link href="https://animeofficiel.com/actus/polygon-walton-goggins-s-performance-is-a-standout-in-hbo-s-overlooked-near-perfect-comedy" />
-    <summary>Explore Walton Goggins' standout role as Baby Billy in HBO's The Righteous Gemstones and his impressive acting range.</summary>
+    <title>Tidal Bans AI-Generated Music, Deleting 29 Million Songs From The App</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-tidal-bans-ai-generated-music-deleting-29-million-songs-from-the-app.html</id>
+    <updated>2026-11-25T00:00:12.000Z</updated>
+    <published>2026-11-25T00:00:12.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-tidal-bans-ai-generated-music-deleting-29-million-songs-from-the-app.html" />
+    <summary>Once the policy goes into effect, he app estimates it will reject 80,000 AI-generated songs a day</summary>
   </entry>
   <entry>
-    <title>Funbarus Posture Support Plush Toys Get Short TV Anime</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-funbarus-posture-support-plush-toys-get-short-tv-anime</id>
-    <updated>2026-09-15T07:01:06.000Z</updated>
-    <published>2026-09-15T07:01:06.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-funbarus-posture-support-plush-toys-get-short-tv-anime" />
-    <summary>Anime debuts on October 3; uses &quot;2D x AI hybrid&quot; animation production process</summary>
+    <title>Hisense 55-Inch 4K ULED TV Gets a GTA 6-Ready Black Friday Discount at Amazon</title>
+    <id>https://animeofficiel.com/actus/ign-en-hisense-55-inch-4k-uled-tv-gets-a-gta-6-ready-black-friday-discount-at-amazon.html</id>
+    <updated>2026-11-25T00:00:00.000Z</updated>
+    <published>2026-11-25T00:00:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-hisense-55-inch-4k-uled-tv-gets-a-gta-6-ready-black-friday-discount-at-amazon.html" />
+    <summary>Amazon has discounted a 55-inch Hisense 4K ULED TV for Black Friday, offering a 165Hz display and anti-glare screen ideal for GTA 6.</summary>
   </entry>
   <entry>
-    <title>Fourth Wing Officially Returns in 2 Weeks — But There's a Catch</title>
-    <id>https://animeofficiel.com/actus/polygon-fourth-wing-officially-returns-in-2-weeks-but-there-s-a-catch</id>
-    <updated>2026-09-15T07:00:15.000Z</updated>
-    <published>2026-09-15T07:00:15.000Z</published>
-    <link href="https://animeofficiel.com/actus/polygon-fourth-wing-officially-returns-in-2-weeks-but-there-s-a-catch" />
-    <summary>Rebecca Yarros is adding a new entry to her series of romantasy dragon rider novels.</summary>
+    <title>Max Verstappen Spent 40 Hours Playing GTA 6 and Still Won the Las Vegas Grand Prix</title>
+    <id>https://animeofficiel.com/actus/ign-en-max-verstappen-spent-40-hours-playing-gta-6-and-still-won-the-las-vegas-grand-prix.html</id>
+    <updated>2026-11-24T23:49:50.000Z</updated>
+    <published>2026-11-24T23:49:50.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-max-verstappen-spent-40-hours-playing-gta-6-and-still-won-the-las-vegas-grand-prix.html" />
+    <summary>Famous Dutch-Belgian race driver Max Verstappen revealed that he’d spent the weekend of the Las Vegas Grand Prix locked in to GTA 6, saying he played over 40 hours of the game.</summary>
   </entry>
   <entry>
-    <title>Starbucks and clothing brand Beams team up for launch of second collaborative core collection</title>
-    <id>https://animeofficiel.com/actus/sora-news-24-starbucks-and-clothing-brand-beams-team-up-for-launch-of-second-collaborative-core-collect</id>
-    <updated>2026-09-15T05:00:15.000Z</updated>
-    <published>2026-09-15T05:00:15.000Z</published>
-    <link href="https://animeofficiel.com/actus/sora-news-24-starbucks-and-clothing-brand-beams-team-up-for-launch-of-second-collaborative-core-collect" />
-    <summary>You can wear your love for coffee on your sleeve in this new series of Starbucks Stand by Beams clothing and lifestyle goods–literally, in one case. It’s been a year since Starbucks Japan teamed up with Japanese clothing</summary>
+    <title>My Hero Academia Unleashes Its Next Major Battle With February 6 Release Date</title>
+    <id>https://animeofficiel.com/actus/comic-book-resources-anime-my-hero-academia-unleashes-its-next-major-battle-with-february-6-release-date.html</id>
+    <updated>2026-11-24T23:35:12.000Z</updated>
+    <published>2026-11-24T23:35:12.000Z</published>
+    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-my-hero-academia-unleashes-its-next-major-battle-with-february-6-release-date.html" />
+    <summary>My Hero Academia fans just caught a glimpse of all the action to come in the next highly anticipated release, and it's coming this winter.</summary>
   </entry>
   <entry>
-    <title>27 Years Later, 1 of the Best Detective Thriller Series of All Time is Officially Free on Streaming</title>
-    <id>https://animeofficiel.com/actus/polygon-27-years-later-1-of-the-best-detective-thriller-series-of-all-time-is-officially-free-on-s</id>
-    <updated>2026-09-15T04:41:14.000Z</updated>
-    <published>2026-09-15T04:41:14.000Z</published>
-    <link href="https://animeofficiel.com/actus/polygon-27-years-later-1-of-the-best-detective-thriller-series-of-all-time-is-officially-free-on-s" />
-    <summary>The Buffy: The Vampire Slay spinoff Angel just keeps getting better over five seasons</summary>
+    <title>Fursuit Bans, Furry Hunters, And A Chaotic Rescue: What’s Actually Going On With Furries In GTA 6</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-fursuit-bans-furry-hunters-and-a-chaotic-rescue-what-s-actually-going-on-with-furries-in-g.html</id>
+    <updated>2026-11-24T23:30:02.000Z</updated>
+    <published>2026-11-24T23:30:02.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-fursuit-bans-furry-hunters-and-a-chaotic-rescue-what-s-actually-going-on-with-furries-in-g.html" />
+    <summary>‘All this for the crime of being cute and huggable’</summary>
   </entry>
   <entry>
-    <title>All bosses in Marvel's Wolverine</title>
-    <id>https://animeofficiel.com/actus/polygon-all-bosses-in-marvel-s-wolverine</id>
-    <updated>2026-09-15T04:01:15.000Z</updated>
-    <published>2026-09-15T04:01:15.000Z</published>
-    <link href="https://animeofficiel.com/actus/polygon-all-bosses-in-marvel-s-wolverine" />
-    <summary>Marvel's Wolverine features many bosses and villains from the franchise. Here are all the bosses you'll face off against in order.</summary>
+    <title>A Certain Dark Item ‒ Episode 7</title>
+    <id>https://animeofficiel.com/actus/anime-news-network-fr-a-certain-dark-item-episode-7.html</id>
+    <updated>2026-11-24T23:30:00.000Z</updated>
+    <published>2026-11-24T23:30:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/anime-news-network-fr-a-certain-dark-item-episode-7.html" />
+    <summary>Kaede acts as a dark mirror to Mugino.</summary>
   </entry>
   <entry>
-    <title>Marvel's Wolverine mission list and length, explained</title>
-    <id>https://animeofficiel.com/actus/polygon-marvel-s-wolverine-mission-list-and-length-explained</id>
-    <updated>2026-09-15T04:01:15.000Z</updated>
-    <published>2026-09-15T04:01:15.000Z</published>
-    <link href="https://animeofficiel.com/actus/polygon-marvel-s-wolverine-mission-list-and-length-explained" />
-    <summary>A guide explaining how long Marvel's Wolverine is along with all the missions listed in order.</summary>
+    <title>Black Friday Streaming Deals: Everything You Need to Know Before You Subscribe</title>
+    <id>https://animeofficiel.com/actus/ign-en-black-friday-streaming-deals-everything-you-need-to-know-before-you-subscribe.html</id>
+    <updated>2026-11-24T23:30:00.000Z</updated>
+    <published>2026-11-24T23:30:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-black-friday-streaming-deals-everything-you-need-to-know-before-you-subscribe.html" />
+    <summary>Pretty much every service (other than good ol' Netflix) has announced a Black Friday deal for 2026, offering a rare respite from the onslaught of price hikes.</summary>
   </entry>
   <entry>
-    <title>All whisky bottle locations in Marvel's Wolverine</title>
-    <id>https://animeofficiel.com/actus/polygon-all-whisky-bottle-locations-in-marvel-s-wolverine</id>
-    <updated>2026-09-15T04:01:15.000Z</updated>
-    <published>2026-09-15T04:01:15.000Z</published>
-    <link href="https://animeofficiel.com/actus/polygon-all-whisky-bottle-locations-in-marvel-s-wolverine" />
-    <summary>A guide explaining where to find all 20 whisky bottles and their locations in Marvel's Wolverine.</summary>
+    <title>10 Anime Rivals Who Surpassed the Hero</title>
+    <id>https://animeofficiel.com/actus/comic-book-resources-anime-10-anime-rivals-who-surpassed-the-hero.html</id>
+    <updated>2026-11-24T23:15:12.000Z</updated>
+    <published>2026-11-24T23:15:12.000Z</published>
+    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-10-anime-rivals-who-surpassed-the-hero.html" />
+    <summary>An anime usually has its main protagonist that arrives to save the day, but these rivals managed to surpass the hero of the story through sheer grit.</summary>
   </entry>
   <entry>
-    <title>All suits in Marvel's Wolverine and how to get them</title>
-    <id>https://animeofficiel.com/actus/polygon-all-suits-in-marvel-s-wolverine-and-how-to-get-them</id>
-    <updated>2026-09-15T04:01:15.000Z</updated>
-    <published>2026-09-15T04:01:15.000Z</published>
-    <link href="https://animeofficiel.com/actus/polygon-all-suits-in-marvel-s-wolverine-and-how-to-get-them" />
-    <summary>A list of all suits available for Logan in Marvel's Wolverine, along with how to get each one.</summary>
+    <title>Dragon Age Dev Explains BioWare’s Struggles: ‘EA Doesn’t Shoot You, It Puts A Gun On The Table And Then Comes In Every Day And Asks You If You’ll Shoot Yourself’</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-dragon-age-dev-explains-bioware-s-struggles-ea-doesn-t-shoot-you-it-puts-a-gun-on-the-tabl.html</id>
+    <updated>2026-11-24T23:00:03.000Z</updated>
+    <published>2026-11-24T23:00:03.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-dragon-age-dev-explains-bioware-s-struggles-ea-doesn-t-shoot-you-it-puts-a-gun-on-the-tabl.html" />
+    <summary>No holding back</summary>
   </entry>
   <entry>
-    <title>Marvel’s Wolverine Post-Credits Scene, Explained</title>
-    <id>https://animeofficiel.com/actus/kotaku-anime-marvel-s-wolverine-post-credits-scene-explained</id>
-    <updated>2026-09-15T04:00:27.000Z</updated>
-    <published>2026-09-15T04:00:27.000Z</published>
-    <link href="https://animeofficiel.com/actus/kotaku-anime-marvel-s-wolverine-post-credits-scene-explained" />
-    <summary>It wouldn't be a modern Marvel story without something after the credits</summary>
+    <title>Some GTA 6 Fans Love Chapter 1 for Its Slower Pace and Are Spending Dozens of Hours Roleplaying in It</title>
+    <id>https://animeofficiel.com/actus/ign-en-some-gta-6-fans-love-chapter-1-for-its-slower-pace-and-are-spending-dozens-of-hours-rolepl.html</id>
+    <updated>2026-11-24T22:50:25.000Z</updated>
+    <published>2026-11-24T22:50:25.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-some-gta-6-fans-love-chapter-1-for-its-slower-pace-and-are-spending-dozens-of-hours-rolepl.html" />
+    <summary>GTA 6's first chapter has been somewhat divisive due to its slower pace, but it's also a part of the game that some fans have spent dozens of hours playing due to it highly immersive slice-of-life elements.</summary>
   </entry>
-
   <entry>
-    <title>Every Marvel’s Wolverine Costume and Claw Showcase</title>
-    <id>https://animeofficiel.com/actus/gamespot-every-marvel-s-wolverine-costume-and-claw-showcase</id>
-    <updated>2026-09-15T04:00:00.000Z</updated>
-    <published>2026-09-15T04:00:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/gamespot-every-marvel-s-wolverine-costume-and-claw-showcase" />
-    <summary>Check out all the various costumes for Wolverine from comics, to games, to movies as well as all the claws you can choose from.</summary>
+    <title>Wizards Goes To War With Magic: The Gathering Counterfeiters Over Printing ‘High-Quality, Realistic’ Proxies</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-wizards-goes-to-war-with-magic-the-gathering-counterfeiters-over-printing-high-quality-rea.html</id>
+    <updated>2026-11-24T22:30:04.000Z</updated>
+    <published>2026-11-24T22:30:04.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-wizards-goes-to-war-with-magic-the-gathering-counterfeiters-over-printing-high-quality-rea.html" />
+    <summary>The company is seeking $28 million in damages</summary>
   </entry>
   <entry>
-    <title>Get Your Very Own Pokémon Spam in South Korea</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-get-your-very-own-pokemon-spam-in-south-korea</id>
-    <updated>2026-09-15T03:59:00.000Z</updated>
-    <published>2026-09-15T03:59:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-get-your-very-own-pokemon-spam-in-south-korea" />
-    <summary>Not made from real Pokémon</summary>
+    <title>Devils' Crest ‒ Episode 4</title>
+    <id>https://animeofficiel.com/actus/anime-news-network-fr-devils-crest-episode-4.html</id>
+    <updated>2026-11-24T22:30:00.000Z</updated>
+    <published>2026-11-24T22:30:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/anime-news-network-fr-devils-crest-episode-4.html" />
+    <summary>Lord of the Flies anyone?</summary>
   </entry>
   <entry>
-    <title>Gundam 00 Brings Back Its Transforming Mecha With a Major New Power-Up</title>
-    <id>https://animeofficiel.com/actus/comic-book-resources-anime-gundam-00-brings-back-its-transforming-mecha-with-a-major-new-power-up</id>
-    <updated>2026-09-15T03:05:11.000Z</updated>
-    <published>2026-09-15T03:05:11.000Z</published>
-    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-gundam-00-brings-back-its-transforming-mecha-with-a-major-new-power-up" />
-    <summary>Bandai is set to release another Gundam model kit as an exclusive to Japanese Gundam Base stores, with this one revisiting the Anno Domini timeline.</summary>
+    <title>How to flip your car in GTA 6</title>
+    <id>https://animeofficiel.com/actus/polygon-how-to-flip-your-car-in-gta-6.html</id>
+    <updated>2026-11-24T22:27:23.000Z</updated>
+    <published>2026-11-24T22:27:23.000Z</published>
+    <link href="https://animeofficiel.com/actus/polygon-how-to-flip-your-car-in-gta-6.html" />
+    <summary>Flipping your car in GTA 6 works differently from previous games. Here's how to flip your car so you don't have to pay Scooter Bros for delivery</summary>
   </entry>
   <entry>
-    <title>Ghibli/Kyoto crossover artwork decorates goshuin papers for Zen and Ghibli art exhibition [Pics]</title>
-    <id>https://animeofficiel.com/actus/sora-news-24-ghibli-kyoto-crossover-artwork-decorates-goshuin-papers-for-zen-and-ghibli-art-exhibition-</id>
-    <updated>2026-09-15T03:00:22.000Z</updated>
-    <published>2026-09-15T03:00:22.000Z</published>
-    <link href="https://animeofficiel.com/actus/sora-news-24-ghibli-kyoto-crossover-artwork-decorates-goshuin-papers-for-zen-and-ghibli-art-exhibition-" />
-    <summary>Kyoto museum’s ”Ghibli for grown-ups” event collaborates with three Kyoto Zen temples. Temple architecture and anime artwork are both undeniable expressions of Japanese aesthetic sensibilities. Many would say that some o</summary>
+    <title>Vice City portal Easter egg location in GTA 6</title>
+    <id>https://animeofficiel.com/actus/polygon-vice-city-portal-easter-egg-location-in-gta-6.html</id>
+    <updated>2026-11-24T22:11:43.000Z</updated>
+    <published>2026-11-24T22:11:43.000Z</published>
+    <link href="https://animeofficiel.com/actus/polygon-vice-city-portal-easter-egg-location-in-gta-6.html" />
+    <summary>Here's how to start and complete the Vice City portal easter egg in GTA 6 and the rewards you receive from it.</summary>
   </entry>
   <entry>
-    <title>10 Best Detectives in Anime History, Ranked</title>
-    <id>https://animeofficiel.com/actus/comic-book-resources-anime-10-best-detectives-in-anime-history-ranked</id>
-    <updated>2026-09-15T02:45:11.000Z</updated>
-    <published>2026-09-15T02:45:11.000Z</published>
-    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-10-best-detectives-in-anime-history-ranked" />
-    <summary>Detective characters like Conan Edogawa and L have the sharpest minds in anime.</summary>
+    <title>The Talix 20,000mAh 140W Laptop Power Bank Drops to $36 Ahead of Black Friday</title>
+    <id>https://animeofficiel.com/actus/ign-en-the-talix-20-000mah-140w-laptop-power-bank-drops-to-36-ahead-of-black-friday.html</id>
+    <updated>2026-11-24T22:05:00.000Z</updated>
+    <published>2026-11-24T22:05:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-the-talix-20-000mah-140w-laptop-power-bank-drops-to-36-ahead-of-black-friday.html" />
+    <summary>Fast charges the most powerful handheld gaming PCs or MacBook Pro laptops, with style.</summary>
   </entry>
   <entry>
-    <title>We Are Aliens Film's New Trailer Highlights Heroine Konatsu</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-we-are-aliens-film-s-new-trailer-highlights-heroine-konatsu</id>
-    <updated>2026-09-15T02:11:32.000Z</updated>
-    <published>2026-09-15T02:11:32.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-we-are-aliens-film-s-new-trailer-highlights-heroine-konatsu" />
-    <summary>Film opens in Japan on September 25</summary>
+    <title>How to get your car out of the impound in GTA 6</title>
+    <id>https://animeofficiel.com/actus/polygon-how-to-get-your-car-out-of-the-impound-in-gta-6.html</id>
+    <updated>2026-11-24T22:00:58.000Z</updated>
+    <published>2026-11-24T22:00:58.000Z</published>
+    <link href="https://animeofficiel.com/actus/polygon-how-to-get-your-car-out-of-the-impound-in-gta-6.html" />
+    <summary>In this guide, you learn how to get your car out of the police impound in GTA 6</summary>
   </entry>
   <entry>
-    <title>5 Anime Series Where the Main Character Never Gets a Happy Ending</title>
-    <id>https://animeofficiel.com/actus/comic-book-resources-anime-5-anime-series-where-the-main-character-never-gets-a-happy-ending</id>
-    <updated>2026-09-15T02:00:21.000Z</updated>
-    <published>2026-09-15T02:00:21.000Z</published>
-    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-5-anime-series-where-the-main-character-never-gets-a-happy-ending" />
-    <summary>Not every anime protagonist with a sad ending gets killed, some of them are subjected to debilitating mental torture or grief.</summary>
+    <title>Yes, Despite What Some Say Online, There Are Thunderstorms In GTA 6</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-yes-despite-what-some-say-online-there-are-thunderstorms-in-gta-6.html</id>
+    <updated>2026-11-24T22:00:57.000Z</updated>
+    <published>2026-11-24T22:00:57.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-yes-despite-what-some-say-online-there-are-thunderstorms-in-gta-6.html" />
+    <summary>It seems like things weren't working properly for some people until a recent patch, though</summary>
   </entry>
   <entry>
-    <title>Lycoris Recoil Manga To Conclude in Two Chapters</title>
-    <id>https://animeofficiel.com/actus/anime-corner-lycoris-recoil-manga-to-conclude-in-two-chapters</id>
-    <updated>2026-09-15T01:57:52.000Z</updated>
-    <published>2026-09-15T01:57:52.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-corner-lycoris-recoil-manga-to-conclude-in-two-chapters" />
-    <summary>Monthly Comic Flapper announced that the Lycoris Recoil manga will end in two chapters.…</summary>
+    <title>Best way to reveal the map in GTA 6</title>
+    <id>https://animeofficiel.com/actus/polygon-best-way-to-reveal-the-map-in-gta-6.html</id>
+    <updated>2026-11-24T21:49:24.000Z</updated>
+    <published>2026-11-24T21:49:24.000Z</published>
+    <link href="https://animeofficiel.com/actus/polygon-best-way-to-reveal-the-map-in-gta-6.html" />
+    <summary>Revealing the GTA 6 map takes a very long time. Here's the best method to remove the fog, so you can see the entire map and everything it has to offer</summary>
   </entry>
   <entry>
-    <title>5 Ways Sai Improved Naruto's Team 7</title>
-    <id>https://animeofficiel.com/actus/comic-book-resources-anime-5-ways-sai-improved-naruto-s-team-7</id>
-    <updated>2026-09-15T01:25:11.000Z</updated>
-    <published>2026-09-15T01:25:11.000Z</published>
-    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-5-ways-sai-improved-naruto-s-team-7" />
-    <summary>Sai's addition changed Team 7 in several ways. These five improvements made the group stronger and more capable.</summary>
+    <title>Dragon Ball Brings Back Goku and Bulma's Original Pre-Series Designs for 42nd Anniversary</title>
+    <id>https://animeofficiel.com/actus/comic-book-resources-anime-dragon-ball-brings-back-goku-and-bulma-s-original-pre-series-designs-for-42nd-anniversary.html</id>
+    <updated>2026-11-24T21:40:12.000Z</updated>
+    <published>2026-11-24T21:40:12.000Z</published>
+    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-dragon-ball-brings-back-goku-and-bulma-s-original-pre-series-designs-for-42nd-anniversary.html" />
+    <summary>Dragon Ball fans just got a glimpse of Goku and Bulma's original designs prior to the manga in celebration of the franchise's 42nd anniversary.</summary>
   </entry>
   <entry>
-    <title>Japan’s new delicious dark horse sweet potato dessert drink is waiting at a beef bowl chain</title>
-    <id>https://animeofficiel.com/actus/sora-news-24-japan-s-new-delicious-dark-horse-sweet-potato-dessert-drink-is-waiting-at-a-beef-bowl-chai</id>
-    <updated>2026-09-15T01:00:21.000Z</updated>
-    <published>2026-09-15T01:00:21.000Z</published>
-    <link href="https://animeofficiel.com/actus/sora-news-24-japan-s-new-delicious-dark-horse-sweet-potato-dessert-drink-is-waiting-at-a-beef-bowl-chai" />
-    <summary>A beniharuka shake rolls into Sukiya as sweet potato season gets underway. Japan never met a seasonal sweets flavor it couldn’t find space in its heart for, and with sweet potato season here, it’s an especially sweet tim</summary>
+    <title>The Rings Of Power Will Continue Until Morale Improves</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-the-rings-of-power-will-continue-until-morale-improves.html</id>
+    <updated>2026-11-24T21:30:03.000Z</updated>
+    <published>2026-11-24T21:30:03.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-the-rings-of-power-will-continue-until-morale-improves.html" />
+    <summary>After all, why not? Why shouldn't we renew it for season 4?</summary>
   </entry>
   <entry>
-    <title>Cyberpunk: Edgerunners Joins Overwatch, Fortnite Battle Royale Games</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-cyberpunk-edgerunners-joins-overwatch-fortnite-battle-royale-games</id>
-    <updated>2026-09-15T01:00:00.000Z</updated>
-    <published>2026-09-15T01:00:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-cyberpunk-edgerunners-joins-overwatch-fortnite-battle-royale-games" />
-    <summary>Just don't go cyberpsycho with all that chrome</summary>
+    <title>Save 50% Off This 4,000A Cordless Jump Starter, Tire Inflator, and Power Bank in One for Black Friday</title>
+    <id>https://animeofficiel.com/actus/ign-en-save-50-off-this-4-000a-cordless-jump-starter-tire-inflator-and-power-bank-in-one-for-blac.html</id>
+    <updated>2026-11-24T21:25:00.000Z</updated>
+    <published>2026-11-24T21:25:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-save-50-off-this-4-000a-cordless-jump-starter-tire-inflator-and-power-bank-in-one-for-blac.html" />
+    <summary>An essential all-in-one tool in your car's emergency kit</summary>
   </entry>
   <entry>
-    <title>Marvel's Wolverine Actor Liam McIntyre Isn't Fazed by Players' Brutal Comments About the Game</title>
-    <id>https://animeofficiel.com/actus/ign-en-marvel-s-wolverine-actor-liam-mcintyre-isn-t-fazed-by-players-brutal-comments-about-the-ga</id>
-    <updated>2026-09-15T00:21:43.000Z</updated>
-    <published>2026-09-15T00:21:43.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-marvel-s-wolverine-actor-liam-mcintyre-isn-t-fazed-by-players-brutal-comments-about-the-ga" />
-    <summary>Wolverine actor Liam McIntyre has seen what fans are saying about him and Insomniac's latest superhero game, but it's no skin off his nose.</summary>
+    <title>Diablo 4 Season 16 Fixes One of the Biggest Problems With Helltide</title>
+    <id>https://animeofficiel.com/actus/ign-en-diablo-4-season-16-fixes-one-of-the-biggest-problems-with-helltide.html</id>
+    <updated>2026-11-24T21:20:50.000Z</updated>
+    <published>2026-11-24T21:20:50.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-diablo-4-season-16-fixes-one-of-the-biggest-problems-with-helltide.html" />
+    <summary>Diablo 4 Season 16: Season of Tyrael's Gambit officially kicks off on December 1. We finally know a bit more about what the new season holds in store, and it's going to make one of the biggest activities much less of a p</summary>
   </entry>
   <entry>
-    <title>Transformers Gives Megatron's G1 Movie Design a 40th Anniversary Upgrade</title>
-    <id>https://animeofficiel.com/actus/comic-book-resources-anime-transformers-gives-megatron-s-g1-movie-design-a-40th-anniversary-upgrade</id>
-    <updated>2026-09-15T00:20:11.000Z</updated>
-    <published>2026-09-15T00:20:11.000Z</published>
-    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-transformers-gives-megatron-s-g1-movie-design-a-40th-anniversary-upgrade" />
-    <summary>A new collectible for Decepticon leader Megatron reimagines his Generation 1 design with a shiny anniversary sheen that honors a 40-year-old movie.</summary>
+    <title>The $749 ABS Cyclone RTX 5060 Gaming PC Is More Powerful AND Less Expensive Than the Steam Machine</title>
+    <id>https://animeofficiel.com/actus/ign-en-the-749-abs-cyclone-rtx-5060-gaming-pc-is-more-powerful-and-less-expensive-than-the-steam-.html</id>
+    <updated>2026-11-24T21:20:00.000Z</updated>
+    <published>2026-11-24T21:20:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-the-749-abs-cyclone-rtx-5060-gaming-pc-is-more-powerful-and-less-expensive-than-the-steam-.html" />
+    <summary>Capable 1080p gaming rig with room for future upgrades.</summary>
   </entry>
   <entry>
-    <title>8 New Things We Just Learned About World Of Warcraft: Forever From Its Lead Designers</title>
-    <id>https://animeofficiel.com/actus/kotaku-anime-8-new-things-we-just-learned-about-world-of-warcraft-forever-from-its-lead-designers</id>
-    <updated>2026-09-15T00:18:54.000Z</updated>
-    <published>2026-09-15T00:18:54.000Z</published>
-    <link href="https://animeofficiel.com/actus/kotaku-anime-8-new-things-we-just-learned-about-world-of-warcraft-forever-from-its-lead-designers" />
-    <summary>No shaman tanks at launch, PvP progression, add-on restrictions, and more</summary>
+    <title>The Beats Studio Pro Noise Canceling Headphones Drops Below $100 For the First Time for Black Friday</title>
+    <id>https://animeofficiel.com/actus/ign-en-the-beats-studio-pro-noise-canceling-headphones-drops-below-100-for-the-first-time-for-bla.html</id>
+    <updated>2026-11-24T21:20:00.000Z</updated>
+    <published>2026-11-24T21:20:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-the-beats-studio-pro-noise-canceling-headphones-drops-below-100-for-the-first-time-for-bla.html" />
+    <summary>The best noise canceling headphone deal you can get right now.</summary>
   </entry>
-
-  <entry>
-    <title>10 Best Mecha Anime Like Gundam</title>
-    <id>https://animeofficiel.com/actus/comic-book-resources-anime-10-best-mecha-anime-like-gundam</id>
-    <updated>2026-09-15T00:15:11.000Z</updated>
-    <published>2026-09-15T00:15:11.000Z</published>
-    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-10-best-mecha-anime-like-gundam" />
-    <summary>Mobile Suit Gundam is a legendary anime that went on to inspire a number of equally incredible mecha series.</summary>
+  <entry>
+    <title>The Witcher 4 Will Have a Comparable Leap From GTA 5 to GTA 6, Says CD Projekt Red</title>
+    <id>https://animeofficiel.com/actus/ign-en-the-witcher-4-will-have-a-comparable-leap-from-gta-5-to-gta-6-says-cd-projekt-red.html</id>
+    <updated>2026-11-24T21:15:26.000Z</updated>
+    <published>2026-11-24T21:15:26.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-the-witcher-4-will-have-a-comparable-leap-from-gta-5-to-gta-6-says-cd-projekt-red.html" />
+    <summary>CD Projekt Red expects a leap between The Witcher 3 and 4 that is comparable to the one between GTA 5 and 6.</summary>
+  </entry>
+  <entry>
+    <title>6 Anime That Prove the 1990s Were the Best Decade for Anime</title>
+    <id>https://animeofficiel.com/actus/comic-book-resources-anime-6-anime-that-prove-the-1990s-were-the-best-decade-for-anime.html</id>
+    <updated>2026-11-24T21:15:12.000Z</updated>
+    <published>2026-11-24T21:15:12.000Z</published>
+    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-6-anime-that-prove-the-1990s-were-the-best-decade-for-anime.html" />
+    <summary>The 1990s delivered some of anime's most unforgettable series. These six classics show why the decade remains so highly regarded.</summary>
+  </entry>
+  <entry>
+    <title>Atari Homebrew Awards Canceled Over Torrent Of AI Games: ‘I Saw No Path Forward’</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-atari-homebrew-awards-canceled-over-torrent-of-ai-games-i-saw-no-path-forward.html</id>
+    <updated>2026-11-24T21:00:14.000Z</updated>
+    <published>2026-11-24T21:00:14.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-atari-homebrew-awards-canceled-over-torrent-of-ai-games-i-saw-no-path-forward.html" />
+    <summary>It would have been the event's ninth year</summary>
+  </entry>
+  <entry>
+    <title>Where To Find The Haunted Lighthouse And Ghost Ship In GTA 6</title>
+    <id>https://animeofficiel.com/actus/gamespot-where-to-find-the-haunted-lighthouse-and-ghost-ship-in-gta-6.html</id>
+    <updated>2026-11-24T20:59:04.000Z</updated>
+    <published>2026-11-24T20:59:04.000Z</published>
+    <link href="https://animeofficiel.com/actus/gamespot-where-to-find-the-haunted-lighthouse-and-ghost-ship-in-gta-6.html" />
+    <summary>The cities of Grand Theft Auto 6 are full of mysteries, many of which occur late at night. So, if you’re not planning on clubbing (or cuddling ) with your partner, you might want to head out to explore the wider world. O</summary>
+  </entry>
+  <entry>
+    <title>GTA 6's Staggering Sales Still Might Never Catch GTA 5</title>
+    <id>https://animeofficiel.com/actus/polygon-gta-6-s-staggering-sales-still-might-never-catch-gta-5.html</id>
+    <updated>2026-11-24T20:56:41.000Z</updated>
+    <published>2026-11-24T20:56:41.000Z</published>
+    <link href="https://animeofficiel.com/actus/polygon-gta-6-s-staggering-sales-still-might-never-catch-gta-5.html" />
+    <summary>Grand Theft Auto 6 smashed records for an entertainment launch, but GTA 5's lifetime sales might still be tough to beat</summary>
+  </entry>
+  <entry>
+    <title>How To Find The Truffade Thrax In GTA 6</title>
+    <id>https://animeofficiel.com/actus/gamespot-how-to-find-the-truffade-thrax-in-gta-6.html</id>
+    <updated>2026-11-24T20:54:41.000Z</updated>
+    <published>2026-11-24T20:54:41.000Z</published>
+    <link href="https://animeofficiel.com/actus/gamespot-how-to-find-the-truffade-thrax-in-gta-6.html" />
+    <summary>The Truffade Thrax is the fastest stock car in all of Grand Theft Auto 6 . While other upgraded cars can reach a higher speed rating, the Thrax remains arguably the best car you can obtain during your entire playthrough.</summary>
+  </entry>
+  <entry>
+    <title>Samsung Nintendo Switch 2 MicroSD Express Memory Cards Are on Sale for Black Friday</title>
+    <id>https://animeofficiel.com/actus/ign-en-samsung-nintendo-switch-2-microsd-express-memory-cards-are-on-sale-for-black-friday.html</id>
+    <updated>2026-11-24T20:50:00.000Z</updated>
+    <published>2026-11-24T20:50:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-samsung-nintendo-switch-2-microsd-express-memory-cards-are-on-sale-for-black-friday.html" />
+    <summary>Tested and vetted at IGN.</summary>
+  </entry>
+  <entry>
+    <title>Call Of Duty’s 19-Year Sales Streak Continues</title>
+    <id>https://animeofficiel.com/actus/gamespot-call-of-duty-s-19-year-sales-streak-continues.html</id>
+    <updated>2026-11-24T20:49:53.000Z</updated>
+    <published>2026-11-24T20:49:53.000Z</published>
+    <link href="https://animeofficiel.com/actus/gamespot-call-of-duty-s-19-year-sales-streak-continues.html" />
+    <summary>Circana has released its latest monthly sales report for the US video game industry, and in terms of game sales, Call of Duty: Modern Warfare 4 led the way. It was the No. 1 best-selling game of October 2026, and that's</summary>
+  </entry>
+  <entry>
+    <title>All Race Challenges &amp; Racetrack Locations In GTA 6</title>
+    <id>https://animeofficiel.com/actus/gamespot-all-race-challenges-racetrack-locations-in-gta-6.html</id>
+    <updated>2026-11-24T20:47:30.000Z</updated>
+    <published>2026-11-24T20:47:30.000Z</published>
+    <link href="https://animeofficiel.com/actus/gamespot-all-race-challenges-racetrack-locations-in-gta-6.html" />
+    <summary>For the first time in the Grand Theft Auto franchise, Rockstar Games has created actual racetracks for players to race on in GTA 6 . While you can still compete in street races through the roads and alleys of Vice City a</summary>
+  </entry>
+  <entry>
+    <title>'Crazy Secretive' — GTA 6 Voice Actor Reveals Details of Rockstar's 'Humongous' NDA</title>
+    <id>https://animeofficiel.com/actus/ign-en-crazy-secretive-gta-6-voice-actor-reveals-details-of-rockstar-s-humongous-nda.html</id>
+    <updated>2026-11-24T20:36:14.000Z</updated>
+    <published>2026-11-24T20:36:14.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-crazy-secretive-gta-6-voice-actor-reveals-details-of-rockstar-s-humongous-nda.html" />
+    <summary>A voice actor who appeared in GTA 6 described the wild non-disclosure agreement she had to sign before working on the game, calling the project “crazy secretive.”</summary>
+  </entry>
+  <entry>
+    <title>Best Cars To Get Early In GTA 6</title>
+    <id>https://animeofficiel.com/actus/gamespot-best-cars-to-get-early-in-gta-6.html</id>
+    <updated>2026-11-24T20:32:38.000Z</updated>
+    <published>2026-11-24T20:32:38.000Z</published>
+    <link href="https://animeofficiel.com/actus/gamespot-best-cars-to-get-early-in-gta-6.html" />
+    <summary>During the first part of Grand Theft Auto 6 , you have some looming responsibilities that the game clearly wants you to prioritize. Whether it's fixing up Jason's house in Key Lento or buying Lucia some presents for when</summary>
+  </entry>
+  <entry>
+    <title>Here’s How To Get A Banshee In GTA 6 And Unlock A GTA 3-Inspired Trophy</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-here-s-how-to-get-a-banshee-in-gta-6-and-unlock-a-gta-3-inspired-trophy.html</id>
+    <updated>2026-11-24T20:30:04.000Z</updated>
+    <published>2026-11-24T20:30:04.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-here-s-how-to-get-a-banshee-in-gta-6-and-unlock-a-gta-3-inspired-trophy.html" />
+    <summary>Stealing cars just like you did back in 2001 on the PS2</summary>
+  </entry>
+  <entry>
+    <title>Lords of the Fallen 2 delayed to April 2027, exact release date coming next month</title>
+    <id>https://animeofficiel.com/actus/eurogamer-lords-of-the-fallen-2-delayed-to-april-2027-exact-release-date-coming-next-month.html</id>
+    <updated>2026-11-24T20:30:00.000Z</updated>
+    <published>2026-11-24T20:30:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/eurogamer-lords-of-the-fallen-2-delayed-to-april-2027-exact-release-date-coming-next-month.html" />
+    <summary>Lords of the Fallen 2 will now launch in April 2027, and we'll find out exactly when next month. Read more</summary>
+  </entry>
+  <entry>
+    <title>Cyberpunk 2 Is Still a Ways Out, but CD Projekt Red Says Its RPGs Will Come Out Faster in the Future</title>
+    <id>https://animeofficiel.com/actus/ign-en-cyberpunk-2-is-still-a-ways-out-but-cd-projekt-red-says-its-rpgs-will-come-out-faster-in-t.html</id>
+    <updated>2026-11-24T20:21:54.000Z</updated>
+    <published>2026-11-24T20:21:54.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-cyberpunk-2-is-still-a-ways-out-but-cd-projekt-red-says-its-rpgs-will-come-out-faster-in-t.html" />
+    <summary>We are still two years out from The Witcher 4, but Ciri's big breakout adventure isn't the only massive RPG cooking at CD Projekt Red. It sounds like development on Cyberpunk 2 is carrying on smoothly, though it's still</summary>
+  </entry>
+  <entry>
+    <title>Cowboy Bebop: Space Serenade Gets 1 Final Holiday Surprise for U.S. Fans</title>
+    <id>https://animeofficiel.com/actus/comic-book-resources-anime-cowboy-bebop-space-serenade-gets-1-final-holiday-surprise-for-u-s-fans.html</id>
+    <updated>2026-11-24T20:20:12.000Z</updated>
+    <published>2026-11-24T20:20:12.000Z</published>
+    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-cowboy-bebop-space-serenade-gets-1-final-holiday-surprise-for-u-s-fans.html" />
+    <summary>Cowboy Bebop fans may have one last chance to snag the anime's official board game from MediaOCD, and it's going for half price this Black Friday.</summary>
+  </entry>
+  <entry>
+    <title>Just Like GTA 6, The Witcher 4 Has A PlayStation Deal</title>
+    <id>https://animeofficiel.com/actus/gamespot-just-like-gta-6-the-witcher-4-has-a-playstation-deal.html</id>
+    <updated>2026-11-24T20:11:48.000Z</updated>
+    <published>2026-11-24T20:11:48.000Z</published>
+    <link href="https://animeofficiel.com/actus/gamespot-just-like-gta-6-the-witcher-4-has-a-playstation-deal.html" />
+    <summary>CD Projekt Red has announced that just today, November 24, the Polish studio signed new deals with Sony Interactive Entertainment for The Witcher 4 's upcoming marketing campaign, among other efforts. CFO Piotr Nielubowi</summary>
+  </entry>
+  <entry>
+    <title>The Witcher 4 Will Be a GTA 6-Sized Leap Forward, CD Projekt Red Says</title>
+    <id>https://animeofficiel.com/actus/polygon-the-witcher-4-will-be-a-gta-6-sized-leap-forward-cd-projekt-red-says.html</id>
+    <updated>2026-11-24T20:10:45.000Z</updated>
+    <published>2026-11-24T20:10:45.000Z</published>
+    <link href="https://animeofficiel.com/actus/polygon-the-witcher-4-will-be-a-gta-6-sized-leap-forward-cd-projekt-red-says.html" />
+    <summary>The Witcher 4 will be a generational leap forward, a la Grand Theft Auto 6, CD Projekt Red boss says.</summary>
+  </entry>
+  <entry>
+    <title>Stop Kicking The Dogs In GTA 6–Buy Them Treats Instead</title>
+    <id>https://animeofficiel.com/actus/gamespot-stop-kicking-the-dogs-in-gta-6-buy-them-treats-instead.html</id>
+    <updated>2026-11-24T20:03:41.000Z</updated>
+    <published>2026-11-24T20:03:41.000Z</published>
+    <link href="https://animeofficiel.com/actus/gamespot-stop-kicking-the-dogs-in-gta-6-buy-them-treats-instead.html" />
+    <summary>GTA 6 drops Jason and Lucia into a vast criminal world of rival gangs all across Leonida, and many of those gangs use guard dogs to help fend off trespassers. Inevitably, this has meant players are feeling forced to kick</summary>
+  </entry>
+  <entry>
+    <title>Get Your Mac Running Like New Again With a CleanMyMac Free Trial</title>
+    <id>https://animeofficiel.com/actus/ign-en-get-your-mac-running-like-new-again-with-a-cleanmymac-free-trial.html</id>
+    <updated>2026-11-24T20:02:50.000Z</updated>
+    <published>2026-11-24T20:02:50.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-get-your-mac-running-like-new-again-with-a-cleanmymac-free-trial.html" />
+    <summary>While many products claim to speed up your Mac with a single click, CleanMyMac actually delivers on that promise. It's been downloaded over 29 million times and is notarized by Apple to ensure it's safe to download and r</summary>
+  </entry>
+  <entry>
+    <title>In Defense Of The Legend Of Zelda: Skyward Sword</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-in-defense-of-the-legend-of-zelda-skyward-sword.html</id>
+    <updated>2026-11-24T20:00:55.000Z</updated>
+    <published>2026-11-24T20:00:55.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-in-defense-of-the-legend-of-zelda-skyward-sword.html" />
+    <summary>In hindsight and with an updated Switch version, this game deserves a re-evaluation</summary>
+  </entry>
+  <entry>
+    <title>Rip And Tear Into Doom: The Dark Ages’ Newest Game Mode For A Fraction Of The Price</title>
+    <id>https://animeofficiel.com/actus/gamespot-rip-and-tear-into-doom-the-dark-ages-newest-game-mode-for-a-fraction-of-the-price.html</id>
+    <updated>2026-11-24T20:00:00.000Z</updated>
+    <published>2026-11-24T20:00:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/gamespot-rip-and-tear-into-doom-the-dark-ages-newest-game-mode-for-a-fraction-of-the-price.html" />
+    <summary>Doom Slayer’s arsenal keeps growing, and so does his hatred of demons. After releasing the impressive Revelations expansion earlier this year, Doom: The Dark Ages is giving Doom Slayer, and by extension you, another chan</summary>
+  </entry>
+  <entry>
+    <title>PlayStation Secures Marketing Agreement for The Witcher 4</title>
+    <id>https://animeofficiel.com/actus/ign-en-playstation-secures-marketing-agreement-for-the-witcher-4.html</id>
+    <updated>2026-11-24T19:59:13.000Z</updated>
+    <published>2026-11-24T19:59:13.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-playstation-secures-marketing-agreement-for-the-witcher-4.html" />
+    <summary>CD Projekt Red has signed a marketing deal with PlayStation for The Witcher 4.</summary>
+  </entry>
+  <entry>
+    <title>Over Half of GTA 6 Watch Time Came From Viewers Under 25 Years Old</title>
+    <id>https://animeofficiel.com/actus/ign-en-over-half-of-gta-6-watch-time-came-from-viewers-under-25-years-old.html</id>
+    <updated>2026-11-24T19:51:54.000Z</updated>
+    <published>2026-11-24T19:51:54.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-over-half-of-gta-6-watch-time-came-from-viewers-under-25-years-old.html" />
+    <summary>The bulk of fans watching streams of GTA 6 are under 25 years old, according to recent stats compiled by StreamsCharts.</summary>
+  </entry>
+  <entry>
+    <title>Christmas Movies on 4K Are $9.99 in Amazon’s Black Friday Sale</title>
+    <id>https://animeofficiel.com/actus/ign-en-christmas-movies-on-4k-are-9-99-in-amazon-s-black-friday-sale.html</id>
+    <updated>2026-11-24T19:50:03.000Z</updated>
+    <published>2026-11-24T19:50:03.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-christmas-movies-on-4k-are-9-99-in-amazon-s-black-friday-sale.html" />
+    <summary>Amazon has a whole boatload of 4K and Blu-ray movies and TV shows on sale for Black Friday . Among the deep discounts is a Christmas movie promotion that just went live. Right now, you can get some of the biggest classic</summary>
+  </entry>
+  <entry>
+    <title>The One Thing to Know About Jason and Lucia Before You Play Too Much GTA 6</title>
+    <id>https://animeofficiel.com/actus/polygon-the-one-thing-to-know-about-jason-and-lucia-before-you-play-too-much-gta-6.html</id>
+    <updated>2026-11-24T19:40:05.000Z</updated>
+    <published>2026-11-24T19:40:05.000Z</published>
+    <link href="https://animeofficiel.com/actus/polygon-the-one-thing-to-know-about-jason-and-lucia-before-you-play-too-much-gta-6.html" />
+    <summary>Grand Theft Auto 6 hides some key character details behind moments you'll only see when Jason and Lucia are together.</summary>
+  </entry>
+  <entry>
+    <title>The Newest Apple Watch SE 3 Just Dropped to a New Price Low for Black Friday</title>
+    <id>https://animeofficiel.com/actus/ign-en-the-newest-apple-watch-se-3-just-dropped-to-a-new-price-low-for-black-friday.html</id>
+    <updated>2026-11-24T19:40:00.000Z</updated>
+    <published>2026-11-24T19:40:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-the-newest-apple-watch-se-3-just-dropped-to-a-new-price-low-for-black-friday.html" />
+    <summary>The least expensive Apple Watch is now even cheaper.</summary>
+  </entry>
+  <entry>
+    <title>Switch 2’s Black Friday Bundle With Mario Kart World Is Available Now For $500</title>
+    <id>https://animeofficiel.com/actus/gamespot-switch-2-s-black-friday-bundle-with-mario-kart-world-is-available-now-for-500.html</id>
+    <updated>2026-11-24T19:38:33.000Z</updated>
+    <published>2026-11-24T19:38:33.000Z</published>
+    <link href="https://animeofficiel.com/actus/gamespot-switch-2-s-black-friday-bundle-with-mario-kart-world-is-available-now-for-500.html" />
+    <summary>It's Black Friday week, and one of the best gaming deals is a Switch 2 bundle featuring Mario Kart World and other extras for $50 off the normal price. As announced previously , the $500 bundle comes with a Switch 2 and</summary>
+  </entry>
+  <entry>
+    <title>SO-JI Why Why Japanese SHINJUKU - Trailer d'aperçu officiel</title>
+    <id>https://animeofficiel.com/actus/ign-fr-so-ji-why-why-japanese-shinjuku-trailer-d-apercu-officiel.html</id>
+    <updated>2026-11-24T19:35:06.000Z</updated>
+    <published>2026-11-24T19:35:06.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-fr-so-ji-why-why-japanese-shinjuku-trailer-d-apercu-officiel.html" />
+    <summary>Découvrez la bande-annonce de présentation de SO-JI Why Why Japanese SHINJUKU, un jeu d’action et de nettoyage à la troisième personne développé par Get Wrapped Up Inc. Les joueurs utiliseront un nettoyeur haute pression</summary>
+  </entry>
+  <entry>
+    <title>Trees Hate You - Trailer de lancement officiel</title>
+    <id>https://animeofficiel.com/actus/ign-fr-trees-hate-you-trailer-de-lancement-officiel.html</id>
+    <updated>2026-11-24T19:34:29.000Z</updated>
+    <published>2026-11-24T19:34:29.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-fr-trees-hate-you-trailer-de-lancement-officiel.html" />
+    <summary>Découvrez la bande-annonce de lancement de Trees Hate You, un jeu d'aventure humoristique et exaspérant développé par Tykenn. Les joueurs devront rentrer chez eux depuis la forêt, mais les arbres ne les laisseront pas fa</summary>
+  </entry>
+  <entry>
+    <title>Gothic 3 Classic - Trailer de lancement officiel</title>
+    <id>https://animeofficiel.com/actus/ign-fr-gothic-3-classic-trailer-de-lancement-officiel.html</id>
+    <updated>2026-11-24T19:33:02.000Z</updated>
+    <published>2026-11-24T19:33:02.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-fr-gothic-3-classic-trailer-de-lancement-officiel.html" />
+    <summary>Gothic 3 Classic est désormais disponible sur PlayStation 5 (PS5) et Xbox Series X/S. Découvrez la bande-annonce de lancement de Gothic 3 Classic, une version remastérisée de ce RPG en monde ouvert. Dans Gothic 3 Classic</summary>
+  </entry>
+  <entry>
+    <title>To Kill A God - Trailer officiel de date de sortie en accès anticipé</title>
+    <id>https://animeofficiel.com/actus/ign-fr-to-kill-a-god-trailer-officiel-de-date-de-sortie-en-acces-anticipe.html</id>
+    <updated>2026-11-24T19:32:03.000Z</updated>
+    <published>2026-11-24T19:32:03.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-fr-to-kill-a-god-trailer-officiel-de-date-de-sortie-en-acces-anticipe.html" />
+    <summary>Découvrez des séquences de gameplay de To Kill A God dans cette bande-annonce du prochain jeu d'action de type roguelike. Créez votre arbre de compétences dans ce roguelike d'action où vous devrez faire preuve d'habileté</summary>
+  </entry>
+  <entry>
+    <title>The GTA 6 NPCs Who Crash Out When You Steal From Them Are Some Of The Funniest In The Game</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-the-gta-6-npcs-who-crash-out-when-you-steal-from-them-are-some-of-the-funniest-in-the-game.html</id>
+    <updated>2026-11-24T19:30:39.000Z</updated>
+    <published>2026-11-24T19:30:39.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-the-gta-6-npcs-who-crash-out-when-you-steal-from-them-are-some-of-the-funniest-in-the-game.html" />
+    <summary>Not every potential grand theft auto victim will go quietly into the night</summary>
+  </entry>
+  <entry>
+    <title>Symphony of War 2: Dominion - Trailer d'annonce officiel</title>
+    <id>https://animeofficiel.com/actus/ign-fr-symphony-of-war-2-dominion-trailer-d-annonce-officiel.html</id>
+    <updated>2026-11-24T19:30:21.000Z</updated>
+    <published>2026-11-24T19:30:21.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-fr-symphony-of-war-2-dominion-trailer-d-annonce-officiel.html" />
+    <summary>Voici la bande-annonce de Symphony of War 2 : Dominion, la suite du RPG tactique Symphony of War : The Nephilim Saga, dont la sortie est prévue prochainement. Symphony of War 2 : Dominion sera disponible sur PC (Steam et</summary>
+  </entry>
+  <entry>
+    <title>Select LEGO Mario Sets Are on Sale for Black Friday, Including a New Low Price for the Luigi &amp; Mach 8 Set</title>
+    <id>https://animeofficiel.com/actus/ign-en-select-lego-mario-sets-are-on-sale-for-black-friday-including-a-new-low-price-for-the-luig.html</id>
+    <updated>2026-11-24T19:30:00.000Z</updated>
+    <published>2026-11-24T19:30:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-select-lego-mario-sets-are-on-sale-for-black-friday-including-a-new-low-price-for-the-luig.html" />
+    <summary>Select LEGO Mario sets are seeing some big discounts for Black Friday, including the Luigi &amp; Mach 8 set which has hit a new all-time low price at Walmart.</summary>
+  </entry>
+  <entry>
+    <title>Best XBOX Gifts For 2026: Controllers, Games, and More</title>
+    <id>https://animeofficiel.com/actus/gamespot-best-xbox-gifts-for-2026-controllers-games-and-more.html</id>
+    <updated>2026-11-24T19:29:49.000Z</updated>
+    <published>2026-11-24T19:29:49.000Z</published>
+    <link href="https://animeofficiel.com/actus/gamespot-best-xbox-gifts-for-2026-controllers-games-and-more.html" />
+    <summary>The holidays are once again upon us, and as the shopping season ramps up, there are a lot of decisions that have to be made. One of them is figuring out what to get the gamers in your life, and XBOX has you covered. XBOX</summary>
+  </entry>
+  <entry>
+    <title>Goodbye Seoul - Trailer de gameplay officiel</title>
+    <id>https://animeofficiel.com/actus/ign-fr-goodbye-seoul-trailer-de-gameplay-officiel.html</id>
+    <updated>2026-11-24T19:29:32.000Z</updated>
+    <published>2026-11-24T19:29:32.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-fr-goodbye-seoul-trailer-de-gameplay-officiel.html" />
+    <summary>Découvrez la bande-annonce de gameplay de Goodbye Seoul, un jeu d'action-aventure narratif en graphisme pixelisé développé par JINO Games. Les joueurs vivront les six derniers mois de la Terre alors qu'un astéroïde se pr</summary>
+  </entry>
+  <entry>
+    <title>Kevin Feige and the Russo Brothers are Planning a Special Tribute to Patrick Stewart as Avengers: Doomsday Release Approaches</title>
+    <id>https://animeofficiel.com/actus/ign-en-kevin-feige-and-the-russo-brothers-are-planning-a-special-tribute-to-patrick-stewart-as-av.html</id>
+    <updated>2026-11-24T19:25:55.000Z</updated>
+    <published>2026-11-24T19:25:55.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-en-kevin-feige-and-the-russo-brothers-are-planning-a-special-tribute-to-patrick-stewart-as-av.html" />
+    <summary>Marvel Studios boss Kevin Feige has revealed that he and the Russo brothers are creating a tribute to honor the late great Patrick Stewart in light of his final performance in Avengers: Doomsday.</summary>
+  </entry>
+  <entry>
+    <title>GTA 6 Data Reveals Only 40% of Players Have Cleared Chapter 2</title>
+    <id>https://animeofficiel.com/actus/polygon-gta-6-data-reveals-only-40-of-players-have-cleared-chapter-2.html</id>
+    <updated>2026-11-24T19:08:18.000Z</updated>
+    <published>2026-11-24T19:08:18.000Z</published>
+    <link href="https://animeofficiel.com/actus/polygon-gta-6-data-reveals-only-40-of-players-have-cleared-chapter-2.html" />
+    <summary>Grand Theft Auto 6 achievement data shows that only 40% of players have reached Chapter 3.</summary>
+  </entry>
+  <entry>
+    <title>Amazon Confirms Rings of Power Season 4's Status Ahead of Season 3 Finale</title>
+    <id>https://animeofficiel.com/actus/polygon-amazon-confirms-rings-of-power-season-4-s-status-ahead-of-season-3-finale.html</id>
+    <updated>2026-11-24T19:03:32.000Z</updated>
+    <published>2026-11-24T19:03:32.000Z</published>
+    <link href="https://animeofficiel.com/actus/polygon-amazon-confirms-rings-of-power-season-4-s-status-ahead-of-season-3-finale.html" />
+    <summary>Amazon has officially announced Lord of the Rings: Rings of Power has been renewed for a fourth season</summary>
+  </entry>
+  <entry>
+    <title>Here’s How To Listen To The Radio On Foot In GTA 6 Using Headphones</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-here-s-how-to-listen-to-the-radio-on-foot-in-gta-6-using-headphones.html</id>
+    <updated>2026-11-24T19:00:08.000Z</updated>
+    <published>2026-11-24T19:00:08.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-here-s-how-to-listen-to-the-radio-on-foot-in-gta-6-using-headphones.html" />
+    <summary>This earbud’s for you</summary>
+  </entry>
+  <entry>
+    <title>The Steam Awards turn 10 with throwback categories and a Game of the Year Hall of Fame</title>
+    <id>https://animeofficiel.com/actus/eurogamer-the-steam-awards-turn-10-with-throwback-categories-and-a-game-of-the-year-hall-of-fame.html</id>
+    <updated>2026-11-24T18:38:30.000Z</updated>
+    <published>2026-11-24T18:38:30.000Z</published>
+    <link href="https://animeofficiel.com/actus/eurogamer-the-steam-awards-turn-10-with-throwback-categories-and-a-game-of-the-year-hall-of-fame.html" />
+    <summary>Nominations for the 2026 Steam Awards are now open, and to mark the event's 10th anniversary, Valve has brought back some categories from years past and added a Hall of Fame. Read more</summary>
   </entry>
-  <entry>
-    <title>Silent Hill f Game Gets Manga Based on Fox Mask Character</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-silent-hill-f-game-gets-manga-based-on-fox-mask-character</id>
-    <updated>2026-09-15T00:00:00.000Z</updated>
-    <published>2026-09-15T00:00:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-silent-hill-f-game-gets-manga-based-on-fox-mask-character" />
-    <summary>Manga tells character's origin story</summary>
+  <entry>
+    <title>WoW: Forever’s Best Buffs Now Work As Intended</title>
+    <id>https://animeofficiel.com/actus/gamespot-wow-forever-s-best-buffs-now-work-as-intended.html</id>
+    <updated>2026-11-24T18:32:49.000Z</updated>
+    <published>2026-11-24T18:32:49.000Z</published>
+    <link href="https://animeofficiel.com/actus/gamespot-wow-forever-s-best-buffs-now-work-as-intended.html" />
+    <summary>World of Warcraft: Forever players will now be able to get even more benefit from the game's strongest buffs, as developer Blizzard's latest hotfix has made World Buffs persist across loading screens as intended. World B</summary>
+  </entry>
+  <entry>
+    <title>The Plan Was For Mass Effect: Universe To Tell You What Happened To All Your Favorite Characters</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-the-plan-was-for-mass-effect-universe-to-tell-you-what-happened-to-all-your-favorite-chara.html</id>
+    <updated>2026-11-24T18:30:47.000Z</updated>
+    <published>2026-11-24T18:30:47.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-the-plan-was-for-mass-effect-universe-to-tell-you-what-happened-to-all-your-favorite-chara.html" />
+    <summary>The now-canceled fifth game in the sci-fi series was meant to pick up old threads</summary>
+  </entry>
+  <entry>
+    <title>You can expect a similar leap between The Witcher 3 and The Witcher 4 as there is between GTA 5 and GTA 6, CD Projekt Red says</title>
+    <id>https://animeofficiel.com/actus/eurogamer-you-can-expect-a-similar-leap-between-the-witcher-3-and-the-witcher-4-as-there-is-between-.html</id>
+    <updated>2026-11-24T18:13:30.000Z</updated>
+    <published>2026-11-24T18:13:30.000Z</published>
+    <link href="https://animeofficiel.com/actus/eurogamer-you-can-expect-a-similar-leap-between-the-witcher-3-and-the-witcher-4-as-there-is-between-.html" />
+    <summary>CD Projekt Red has said people can expect a similar qualitative and technological leap from The Witcher 3 to The Witcher 4 as has been witnessed between Grand Theft Auto 5 and Grand Theft Auto 6 . Read more</summary>
+  </entry>
+  <entry>
+    <title>Chatting With People In GTA Online About Why They’re Not Playing GTA 6: ‘$80 Is Too Much For Me, Bro’</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-chatting-with-people-in-gta-online-about-why-they-re-not-playing-gta-6-80-is-too-much-for-.html</id>
+    <updated>2026-11-24T18:03:21.000Z</updated>
+    <published>2026-11-24T18:03:21.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-chatting-with-people-in-gta-online-about-why-they-re-not-playing-gta-6-80-is-too-much-for-.html" />
+    <summary>Some are simply waiting until they can afford the sequel, others are playing both, and some think Rockstar's new game looks boring</summary>
+  </entry>
+  <entry>
+    <title>GTA 6 launch knocked Call of Duty's daily players down 42 percent, Alinea estimates</title>
+    <id>https://animeofficiel.com/actus/eurogamer-gta-6-launch-knocked-call-of-duty-s-daily-players-down-42-percent-alinea-estimates.html</id>
+    <updated>2026-11-24T17:59:50.000Z</updated>
+    <published>2026-11-24T17:59:50.000Z</published>
+    <link href="https://animeofficiel.com/actus/eurogamer-gta-6-launch-knocked-call-of-duty-s-daily-players-down-42-percent-alinea-estimates.html" />
+    <summary>Grand Theft Auto 6 's launch took a big bite out of Call of Duty&amp;rsquo;s player base, according to new estimates from Alinea Analytics, and four days on, it still hasn't recovered. Read more</summary>
+  </entry>
+  <entry>
+    <title>Les joueurs de GTA 6 optimisent à l'extrême une faille pour faire de l'argent facile, au point de générer 100 000 $ en seulement 10 minutes</title>
+    <id>https://animeofficiel.com/actus/ign-fr-les-joueurs-de-gta-6-optimisent-a-l-extreme-une-faille-pour-faire-de-l-argent-facile-au-po.html</id>
+    <updated>2026-11-24T17:42:46.000Z</updated>
+    <published>2026-11-24T17:42:46.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-fr-les-joueurs-de-gta-6-optimisent-a-l-extreme-une-faille-pour-faire-de-l-argent-facile-au-po.html" />
+    <summary>C'est pas la crise pour tout le monde.</summary>
+  </entry>
+  <entry>
+    <title>Mass Effect: Universe Writer Says BioWare Spent A ‘Long And Laborious’ Time On Making Sure It Handled ME3’s Endings In A Way That ‘Wouldn’t Piss Everyone Off’</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-mass-effect-universe-writer-says-bioware-spent-a-long-and-laborious-time-on-making-sure-it.html</id>
+    <updated>2026-11-24T17:10:53.000Z</updated>
+    <published>2026-11-24T17:10:53.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-mass-effect-universe-writer-says-bioware-spent-a-long-and-laborious-time-on-making-sure-it.html" />
+    <summary>‘I know so many people think it’s easy, just make Destroy canon and move on’</summary>
   </entry>
-  <entry>
-    <title>30 Most Disturbing Psychological Horror Anime Of All Time</title>
-    <id>https://animeofficiel.com/actus/comic-book-resources-anime-30-most-disturbing-psychological-horror-anime-of-all-time</id>
-    <updated>2026-09-14T23:30:12.000Z</updated>
-    <published>2026-09-14T23:30:12.000Z</published>
-    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-30-most-disturbing-psychological-horror-anime-of-all-time" />
-    <summary>From Devilman Crybaby to Death Note, the most gripping psychological horror anime know how to craft heart-pounding and disturbing scenes.</summary>
+  <entry>
+    <title>Witcher 4 Has Fewer People Working On It Than It Did 3 Months Ago, But Just Barely</title>
+    <id>https://animeofficiel.com/actus/gamespot-witcher-4-has-fewer-people-working-on-it-than-it-did-3-months-ago-but-just-barely.html</id>
+    <updated>2026-11-24T17:01:21.000Z</updated>
+    <published>2026-11-24T17:01:21.000Z</published>
+    <link href="https://animeofficiel.com/actus/gamespot-witcher-4-has-fewer-people-working-on-it-than-it-did-3-months-ago-but-just-barely.html" />
+    <summary>As part of CD Projekt's latest earnings report, the Polish developer revealed new information about its projects and headcount. For the quarter that ended on October 31, The Witcher 4 was the company's biggest project by</summary>
+  </entry>
+  <entry>
+    <title>Rascal Does Not Dream of a Dear Friend Anime Film Review</title>
+    <id>https://animeofficiel.com/actus/anime-news-network-fr-rascal-does-not-dream-of-a-dear-friend-anime-film-review.html</id>
+    <updated>2026-11-24T17:00:00.000Z</updated>
+    <published>2026-11-24T17:00:00.000Z</published>
+    <link href="https://animeofficiel.com/actus/anime-news-network-fr-rascal-does-not-dream-of-a-dear-friend-anime-film-review.html" />
+    <summary>Not only does this film have to tie up the remaining ongoing mystery from the previous season, but it also needs to put a capstone on the entire franchise as a whole.</summary>
   </entry>
-  <entry>
-    <title>2026 Emmy Award Winners: The Full List</title>
-    <id>https://animeofficiel.com/actus/ign-en-2026-emmy-award-winners-the-full-list</id>
-    <updated>2026-09-14T23:30:00.000Z</updated>
-    <published>2026-09-14T23:30:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-2026-emmy-award-winners-the-full-list" />
-    <summary>That’s another year in the books for the Emmys, this time hosted by Law &amp; Order SVU’s Mariska Hargitay. Widow’s Bay came away as the clear winner of the night, taking six trophies, including closing the night with a win </summary>
+  <entry>
+    <title>Final Fantasy 14 Is Letting Players Travel Between North American And European Servers For The First Time In 16 Years And Fans Are Psyched</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-final-fantasy-14-is-letting-players-travel-between-north-american-and-european-servers-for.html</id>
+    <updated>2026-11-24T16:51:50.000Z</updated>
+    <published>2026-11-24T16:51:50.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-final-fantasy-14-is-letting-players-travel-between-north-american-and-european-servers-for.html" />
+    <summary>Mr. Yoshida, tear down this wall</summary>
+  </entry>
+  <entry>
+    <title>GTA 6 players are discovering, who needs a gun when it's easier to rob a store with a crate of beer?</title>
+    <id>https://animeofficiel.com/actus/eurogamer-gta-6-players-are-discovering-who-needs-a-gun-when-it-s-easier-to-rob-a-store-with-a-crate.html</id>
+    <updated>2026-11-24T16:33:50.000Z</updated>
+    <published>2026-11-24T16:33:50.000Z</published>
+    <link href="https://animeofficiel.com/actus/eurogamer-gta-6-players-are-discovering-who-needs-a-gun-when-it-s-easier-to-rob-a-store-with-a-crate.html" />
+    <summary>Guns might be the weapon of choice for most Grand Theft Auto 6 players, but it turns out some enterprising digital criminals are taking a more inventive approach to robberies. Who needs a gun by their side when you've go</summary>
   </entry>
-  <entry>
-    <title>Save $10 Off the LEGO Nintendo Game Boy Building Set With Walmart's Hidden Coupon Code</title>
-    <id>https://animeofficiel.com/actus/ign-en-save-10-off-the-lego-nintendo-game-boy-building-set-with-walmart-s-hidden-coupon-code</id>
-    <updated>2026-09-14T23:30:00.000Z</updated>
-    <published>2026-09-14T23:30:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-save-10-off-the-lego-nintendo-game-boy-building-set-with-walmart-s-hidden-coupon-code" />
-    <summary>A must own set for any LEGO fan and Nintendo gamer.</summary>
+  <entry>
+    <title>GTA 6 Is Giving Pornhub A Hard Time</title>
+    <id>https://animeofficiel.com/actus/gamespot-gta-6-is-giving-pornhub-a-hard-time.html</id>
+    <updated>2026-11-24T16:31:17.000Z</updated>
+    <published>2026-11-24T16:31:17.000Z</published>
+    <link href="https://animeofficiel.com/actus/gamespot-gta-6-is-giving-pornhub-a-hard-time.html" />
+    <summary>Not even porn is immune to the GTA 6 effect, as it's just one of several forms of entertainment that has seen a decline in viewership since the massive open-world game launched. It's not surprising, given the game's reco</summary>
   </entry>
-  <entry>
-    <title>Arata Aki Launches New Enma Note Demon Idol Manga</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-arata-aki-launches-new-enma-note-demon-idol-manga</id>
-    <updated>2026-09-14T23:00:00.000Z</updated>
-    <published>2026-09-14T23:00:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-arata-aki-launches-new-enma-note-demon-idol-manga" />
-    <summary>Enma Note: Jigoku Idol Project debuts on September 15</summary>
+  <entry>
+    <title>Yoshinori Kitase Wants Final Fantasy VII Revelation Players To Be ‘Curious About What Happens Next,’ Even Though They Know The Ending</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-yoshinori-kitase-wants-final-fantasy-vii-revelation-players-to-be-curious-about-what-happe.html</id>
+    <updated>2026-11-24T16:30:54.000Z</updated>
+    <published>2026-11-24T16:30:54.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-yoshinori-kitase-wants-final-fantasy-vii-revelation-players-to-be-curious-about-what-happe.html" />
+    <summary>The remake producer was giving a lecture at a South Korean games event</summary>
   </entry>
-  <entry>
-    <title>2027 Doraemon Film's Teaser Unveils March 5 Opening in Japan</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-2027-doraemon-film-s-teaser-unveils-march-5-opening-in-japan</id>
-    <updated>2026-09-14T22:51:01.000Z</updated>
-    <published>2026-09-14T22:51:01.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-2027-doraemon-film-s-teaser-unveils-march-5-opening-in-japan" />
-    <summary>Eiga Doraemon: Nobita no Jōki Jikansha film set in 19th century Victorian London</summary>
+  <entry>
+    <title>HIDIVE to Premiere Murciélago Anime at Anime Frontier Event in Texas</title>
+    <id>https://animeofficiel.com/actus/anime-news-network-fr-hidive-to-premiere-murcielago-anime-at-anime-frontier-event-in-texas.html</id>
+    <updated>2026-11-24T16:24:04.000Z</updated>
+    <published>2026-11-24T16:24:04.000Z</published>
+    <link href="https://animeofficiel.com/actus/anime-news-network-fr-hidive-to-premiere-murcielago-anime-at-anime-frontier-event-in-texas.html" />
+    <summary>Fort Worth convention to host world premiere on December 5 before January 2027 TV debut</summary>
   </entry>
-  <entry>
-    <title>Naruto Shippuden Brings the First Hokage Back From the Dead</title>
-    <id>https://animeofficiel.com/actus/comic-book-resources-anime-naruto-shippuden-brings-the-first-hokage-back-from-the-dead</id>
-    <updated>2026-09-14T22:35:11.000Z</updated>
-    <published>2026-09-14T22:35:11.000Z</published>
-    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-naruto-shippuden-brings-the-first-hokage-back-from-the-dead" />
-    <summary>Naruto Shippuden fans have the chance to bring the First Hokage home for themselves, and in what might be his most iconic form.</summary>
+  <entry>
+    <title>Duel Masters Pure PLAY'S Manga Ends on November 30</title>
+    <id>https://animeofficiel.com/actus/anime-news-network-fr-duel-masters-pure-play-s-manga-ends-on-november-30.html</id>
+    <updated>2026-11-24T16:05:03.000Z</updated>
+    <published>2026-11-24T16:05:03.000Z</published>
+    <link href="https://animeofficiel.com/actus/anime-news-network-fr-duel-masters-pure-play-s-manga-ends-on-november-30.html" />
+    <summary>Series debuted on September September 18</summary>
   </entry>
-  <entry>
-    <title>Wardogs Players Are Avoiding One of the Game's Factions Because It Has a Stigma of Attracting the Stupidest Players</title>
-    <id>https://animeofficiel.com/actus/ign-en-wardogs-players-are-avoiding-one-of-the-game-s-factions-because-it-has-a-stigma-of-attract</id>
-    <updated>2026-09-14T22:21:21.000Z</updated>
-    <published>2026-09-14T22:21:21.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-wardogs-players-are-avoiding-one-of-the-game-s-factions-because-it-has-a-stigma-of-attract" />
-    <summary>Wardogs players are avoiding the game's Lonestar faction, as they seemingly attract the worst players and lose the most games.</summary>
+  <entry>
+    <title>Wild Pikachu tree appears in Japan! [Video]</title>
+    <id>https://animeofficiel.com/actus/sora-news-24-wild-pikachu-tree-appears-in-japan-video.html</id>
+    <updated>2026-11-24T16:00:32.000Z</updated>
+    <published>2026-11-24T16:00:32.000Z</published>
+    <link href="https://animeofficiel.com/actus/sora-news-24-wild-pikachu-tree-appears-in-japan-video.html" />
+    <summary>Niigata town suddenly realizes part of its forests can do super-effective Pokémon cosplay. You don’t have to be a catch-‘em-all completionist to see the appeal of the setting of the Pokémon games and anime. The idea that</summary>
   </entry>
-  <entry>
-    <title>8 Greatest Anime Side Characters Who Radiate Main Character Energy</title>
-    <id>https://animeofficiel.com/actus/comic-book-resources-anime-8-greatest-anime-side-characters-who-radiate-main-character-energy</id>
-    <updated>2026-09-14T22:15:11.000Z</updated>
-    <published>2026-09-14T22:15:11.000Z</published>
-    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-8-greatest-anime-side-characters-who-radiate-main-character-energy" />
-    <summary>Anime is filled with great side characters, but only some are so great that they might as well be the main characters of the series they're in.</summary>
+  <entry>
+    <title>Digimon Become Tamagotchi &amp; Tamagotchi Become Digimon!</title>
+    <id>https://animeofficiel.com/actus/anime-news-network-fr-digimon-become-tamagotchi-tamagotchi-become-digimon.html</id>
+    <updated>2026-11-24T15:42:43.000Z</updated>
+    <published>2026-11-24T15:42:43.000Z</published>
+    <link href="https://animeofficiel.com/actus/anime-news-network-fr-digimon-become-tamagotchi-tamagotchi-become-digimon.html" />
+    <summary>Digimon &amp; Tamagotchi franchises both celebrate 30th anniversary with new crossover retro toys</summary>
   </entry>
-  <entry>
-    <title>EU Kids Act Could Require Gamers to Prove Their Age Before Playing Certain Games</title>
-    <id>https://animeofficiel.com/actus/ign-en-eu-kids-act-could-require-gamers-to-prove-their-age-before-playing-certain-games</id>
-    <updated>2026-09-14T22:05:56.000Z</updated>
-    <published>2026-09-14T22:05:56.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-eu-kids-act-could-require-gamers-to-prove-their-age-before-playing-certain-games" />
-    <summary>The EU Kids Act will be presented before the European Parliament on Thursday, and if passed, will have a meaningful impact on gamers of all ages if they want access to certain kinds of games.</summary>
+  <entry>
+    <title>GTA 6 Is PlayStation’s Biggest Launch Of All Time, With Over 39 Million Players</title>
+    <id>https://animeofficiel.com/actus/kotaku-anime-gta-6-is-playstation-s-biggest-launch-of-all-time-with-over-39-million-players.html</id>
+    <updated>2026-11-24T15:33:18.000Z</updated>
+    <published>2026-11-24T15:33:18.000Z</published>
+    <link href="https://animeofficiel.com/actus/kotaku-anime-gta-6-is-playstation-s-biggest-launch-of-all-time-with-over-39-million-players.html" />
+    <summary>It's also set a new record for concurrent players on the PS5</summary>
   </entry>
-  <entry>
-    <title>5 Anime Villains Stronger Than Muzan Kibutsuji</title>
-    <id>https://animeofficiel.com/actus/comic-book-resources-anime-5-anime-villains-stronger-than-muzan-kibutsuji</id>
-    <updated>2026-09-14T22:00:11.000Z</updated>
-    <published>2026-09-14T22:00:11.000Z</published>
-    <link href="https://animeofficiel.com/actus/comic-book-resources-anime-5-anime-villains-stronger-than-muzan-kibutsuji" />
-    <summary>Muzan Kibutsuji is a force to be reckoned with in Demon Slayer, but he's definitely not the strongest anime villain.</summary>
+  <entry>
+    <title>Scott Pilgrim et Ramona Flowers débarquent dans Fortnite cette semaine</title>
+    <id>https://animeofficiel.com/actus/ign-fr-scott-pilgrim-et-ramona-flowers-debarquent-dans-fortnite-cette-semaine.html</id>
+    <updated>2026-11-24T15:09:22.000Z</updated>
+    <published>2026-11-24T15:09:22.000Z</published>
+    <link href="https://animeofficiel.com/actus/ign-fr-scott-pilgrim-et-ramona-flowers-debarquent-dans-fortnite-cette-semaine.html" />
+    <summary>Ex factor. Scott Pilgrim va rejoindre l'univers de Fortnite plus tard cette semaine, à l'occasion du prochain crossover du célèbre battle royale. Des skins à l'effigie de Scott Pilgrim et Ramona Flowers seront proposés d</summary>
   </entry>
-  <entry>
-    <title>Atsushi Kaneko Launches New MISH/MASH Manga</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-atsushi-kaneko-launches-new-mish-mash-manga</id>
-    <updated>2026-09-14T22:00:00.000Z</updated>
-    <published>2026-09-14T22:00:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-atsushi-kaneko-launches-new-mish-mash-manga" />
-    <summary>MISH/MASH debuts on September 28</summary>
-  </entry>
-  <entry>
-    <title>I Need This Fire Emblem: Fortune’s Weave Character To Be Romanceable, For Reasons</title>
-    <id>https://animeofficiel.com/actus/kotaku-anime-i-need-this-fire-emblem-fortune-s-weave-character-to-be-romanceable-for-reasons</id>
-    <updated>2026-09-14T21:42:44.000Z</updated>
-    <published>2026-09-14T21:42:44.000Z</published>
-    <link href="https://animeofficiel.com/actus/kotaku-anime-i-need-this-fire-emblem-fortune-s-weave-character-to-be-romanceable-for-reasons" />
-    <summary>I don't wanna fix him, I want him to make me worse</summary>
-  </entry>
-
-  <entry>
-    <title>Mushoku Tensei: Jobless Reincarnation III ‒ Episode 12</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-mushoku-tensei-jobless-reincarnation-iii-episode-12</id>
-    <updated>2026-09-14T21:30:00.000Z</updated>
-    <published>2026-09-14T21:30:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-mushoku-tensei-jobless-reincarnation-iii-episode-12" />
-    <summary>More than just a simple call to adventure, this episode of Mushoku Tensei feels like the defining moment for the entire rest of the story.</summary>
-  </entry>
-  <entry>
-    <title>The Popular Budget-Friendly Flashforge Adventurer 5M 3D Printer Drops to Just $135 Shipped</title>
-    <id>https://animeofficiel.com/actus/ign-en-the-popular-budget-friendly-flashforge-adventurer-5m-3d-printer-drops-to-just-135-shipped</id>
-    <updated>2026-09-14T21:30:00.000Z</updated>
-    <published>2026-09-14T21:30:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-the-popular-budget-friendly-flashforge-adventurer-5m-3d-printer-drops-to-just-135-shipped" />
-    <summary>The best entry-level 3D printer deal.</summary>
-  </entry>
-  <entry>
-    <title>This Fantasy Party Game Combines Drinking Rules With D&amp;D-Themed Gameplay</title>
-    <id>https://animeofficiel.com/actus/ign-en-this-fantasy-party-game-combines-drinking-rules-with-d-d-themed-gameplay</id>
-    <updated>2026-09-14T21:30:00.000Z</updated>
-    <published>2026-09-14T21:30:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-this-fantasy-party-game-combines-drinking-rules-with-d-d-themed-gameplay" />
-    <summary>Dungeons &amp; Dragons is one of the most popular tabletop games of all time. And while gameplay for the classic tabletop RPG does always pair well with drinking, it's not specifically designed for it. Thankfully there's an </summary>
-  </entry>
-  <entry>
-    <title>Xbox CEO Asha Sharma May Have Personally Responded to Your Customer Support Ticket</title>
-    <id>https://animeofficiel.com/actus/ign-en-xbox-ceo-asha-sharma-may-have-personally-responded-to-your-customer-support-ticket</id>
-    <updated>2026-09-14T21:20:07.000Z</updated>
-    <published>2026-09-14T21:20:07.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-xbox-ceo-asha-sharma-may-have-personally-responded-to-your-customer-support-ticket" />
-    <summary>New-ish Xbox CEO Asha Sharma has had a busy first six months on the job, including killing the divisive &quot;This is Xbox&quot; marketing campaign, slashing Xbox Game Pass Ultimate's subscription price, and unfortunately also ove</summary>
-  </entry>
-  <entry>
-    <title>Valve Says Mystery Plans For Steam Deck 2 Remain Unchanged Despite RAM Crisis</title>
-    <id>https://animeofficiel.com/actus/kotaku-anime-valve-says-mystery-plans-for-steam-deck-2-remain-unchanged-despite-ram-crisis</id>
-    <updated>2026-09-14T21:00:02.000Z</updated>
-    <published>2026-09-14T21:00:02.000Z</published>
-    <link href="https://animeofficiel.com/actus/kotaku-anime-valve-says-mystery-plans-for-steam-deck-2-remain-unchanged-despite-ram-crisis" />
-    <summary>One rumor from a hardware leaker suggests 2028 is when to expect the handheld PC successor</summary>
-  </entry>
-
-  <entry>
-    <title>Suikoden Star Leap Manga Ends</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-suikoden-star-leap-manga-ends</id>
-    <updated>2026-09-14T21:00:00.000Z</updated>
-    <published>2026-09-14T21:00:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-suikoden-star-leap-manga-ends" />
-    <summary>Manga launched in November 2025</summary>
-  </entry>
-  <entry>
-    <title>WoW Forever – More Gameplay Details and Lore | Blizzcon 2026 Interview</title>
-    <id>https://animeofficiel.com/actus/gamespot-wow-forever-more-gameplay-details-and-lore-blizzcon-2026-interview</id>
-    <updated>2026-09-14T21:00:00.000Z</updated>
-    <published>2026-09-14T21:00:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/gamespot-wow-forever-more-gameplay-details-and-lore-blizzcon-2026-interview" />
-    <summary>We learn more about World of Warcraft Forever from the devs at Blizzcon 2026 including more information and lore on the new race the Skyborne, as well as other updates and changes coming to the game.</summary>
-  </entry>
-  <entry>
-    <title>The SteelSeries Arctis Nova Pro Wireless Gaming Headset With Infinite Battery Life Drops to $250</title>
-    <id>https://animeofficiel.com/actus/ign-en-the-steelseries-arctis-nova-pro-wireless-gaming-headset-with-infinite-battery-life-drops-t</id>
-    <updated>2026-09-14T20:35:00.000Z</updated>
-    <published>2026-09-14T20:35:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-the-steelseries-arctis-nova-pro-wireless-gaming-headset-with-infinite-battery-life-drops-t" />
-    <summary>Wireless free with zero downtime.</summary>
-  </entry>
-  <entry>
-    <title>You and I Are Polar Opposites Season 2 ‒ Episode 11</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-you-and-i-are-polar-opposites-season-2-episode-11</id>
-    <updated>2026-09-14T20:30:00.000Z</updated>
-    <published>2026-09-14T20:30:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-you-and-i-are-polar-opposites-season-2-episode-11" />
-    <summary>Under different circumstances, I'd be more than happy to just watch these kids be kids, but now that we're running down to the wire, I'm more than a little concerned as to what all this stalling will actually lead to.</summary>
-  </entry>
-  <entry>
-    <title>Le boycott « PlayStation Blackout » n’a entraîné « aucun changement significatif » en termes de nombre de joueurs ou d’engagement selon un analyste</title>
-    <id>https://animeofficiel.com/actus/ign-fr-le-boycott-playstation-blackout-n-a-entraine-aucun-changement-significatif-en-termes-de-no</id>
-    <updated>2026-09-14T20:25:45.000Z</updated>
-    <published>2026-09-14T20:25:45.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-fr-le-boycott-playstation-blackout-n-a-entraine-aucun-changement-significatif-en-termes-de-no" />
-    <summary>Impact minimal.</summary>
-  </entry>
-  <entry>
-    <title>Sources: Brutal IGN Layoffs Hit Multiple Departments And Long-Time Hosts [Update]</title>
-    <id>https://animeofficiel.com/actus/kotaku-anime-sources-brutal-ign-layoffs-hit-multiple-departments-and-long-time-hosts-update</id>
-    <updated>2026-09-14T20:21:16.000Z</updated>
-    <published>2026-09-14T20:21:16.000Z</published>
-    <link href="https://animeofficiel.com/actus/kotaku-anime-sources-brutal-ign-layoffs-hit-multiple-departments-and-long-time-hosts-update" />
-    <summary>The top video game site keeps cutting</summary>
-  </entry>
-
-  <entry>
-    <title>Dog Breeders Are Offering Puppies in Exchange for Pokemon Cards</title>
-    <id>https://animeofficiel.com/actus/ign-en-dog-breeders-are-offering-puppies-in-exchange-for-pokemon-cards</id>
-    <updated>2026-09-14T20:16:13.000Z</updated>
-    <published>2026-09-14T20:16:13.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-dog-breeders-are-offering-puppies-in-exchange-for-pokemon-cards" />
-    <summary>The card collecting community is in an uproar after two dog breeders were caught offering to trade their French Bulldog puppies in exchange for Pokémon cards, highlighting a growing issue within the space.</summary>
-  </entry>
-  <entry>
-    <title>Save $950 Off the 2.6-Pound Lenovo Yoga 7X Ultra-Slim Laptop With the New Snapdragon X2 Elite Processor</title>
-    <id>https://animeofficiel.com/actus/ign-en-save-950-off-the-2-6-pound-lenovo-yoga-7x-ultra-slim-laptop-with-the-new-snapdragon-x2-eli</id>
-    <updated>2026-09-14T20:15:00.000Z</updated>
-    <published>2026-09-14T20:15:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-save-950-off-the-2-6-pound-lenovo-yoga-7x-ultra-slim-laptop-with-the-new-snapdragon-x2-eli" />
-    <summary>The ultimate ultra-portable laptop for students and professionals on the move.</summary>
-  </entry>
-  <entry>
-    <title>PlayStation Blackout Boycott Had 'No Significant Change' on Player Counts or Engagement, Says Analyst</title>
-    <id>https://animeofficiel.com/actus/ign-en-playstation-blackout-boycott-had-no-significant-change-on-player-counts-or-engagement-says</id>
-    <updated>2026-09-14T20:09:32.000Z</updated>
-    <published>2026-09-14T20:09:32.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-playstation-blackout-boycott-had-no-significant-change-on-player-counts-or-engagement-says" />
-    <summary>The recent PlayStation blackout boycott reportedly had no &quot;significant&quot; change in player engagement with the platform, according to an analyst.</summary>
-  </entry>
-  <entry>
-    <title>Veteran Thief Designer Isn’t Convinced Games Need To Chase After AAA Visuals: ‘Why Do We Need More Graphics?’</title>
-    <id>https://animeofficiel.com/actus/kotaku-anime-veteran-thief-designer-isn-t-convinced-games-need-to-chase-after-aaa-visuals-why-do-we-nee</id>
-    <updated>2026-09-14T20:00:04.000Z</updated>
-    <published>2026-09-14T20:00:04.000Z</published>
-    <link href="https://animeofficiel.com/actus/kotaku-anime-veteran-thief-designer-isn-t-convinced-games-need-to-chase-after-aaa-visuals-why-do-we-nee" />
-    <summary>Randy Smith Evergreen isn't convinced immersive sims need $200+ million budgets to succeed</summary>
-  </entry>
-
-  <entry>
-    <title>Lycoris Recoil Manga Ends in 2 Chapters</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-lycoris-recoil-manga-ends-in-2-chapters</id>
-    <updated>2026-09-14T20:00:00.000Z</updated>
-    <published>2026-09-14T20:00:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-lycoris-recoil-manga-ends-in-2-chapters" />
-    <summary>Manga adaptation debuted in September 2022</summary>
-  </entry>
-  <entry>
-    <title>Crooked TVs, Shelves, and Picture Frames Begone With This $20 Fanttik D2 Pocket Green Laser Level</title>
-    <id>https://animeofficiel.com/actus/ign-en-crooked-tvs-shelves-and-picture-frames-begone-with-this-20-fanttik-d2-pocket-green-laser-l</id>
-    <updated>2026-09-14T19:50:00.000Z</updated>
-    <published>2026-09-14T19:50:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-crooked-tvs-shelves-and-picture-frames-begone-with-this-20-fanttik-d2-pocket-green-laser-l" />
-    <summary>A huge upgrade from the traditional bubble level.</summary>
-  </entry>
-  <entry>
-    <title>Sydney Sweeney Criticized by Female Athletes as Nude Sports Trading App Ad Sparks Backlash</title>
-    <id>https://animeofficiel.com/actus/ign-en-sydney-sweeney-criticized-by-female-athletes-as-nude-sports-trading-app-ad-sparks-backlash</id>
-    <updated>2026-09-14T19:40:24.000Z</updated>
-    <published>2026-09-14T19:40:24.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-sydney-sweeney-criticized-by-female-athletes-as-nude-sports-trading-app-ad-sparks-backlash" />
-    <summary>Euphoria star Sydney Sweeney has sparked yet another backlash for an advert after appearing nude in a series of promotional videos for sports trading app Novig.</summary>
-  </entry>
-  <entry>
-    <title>Sora In Fortnite Wants To Know If You’ve Got Games On Your Phone</title>
-    <id>https://animeofficiel.com/actus/kotaku-anime-sora-in-fortnite-wants-to-know-if-you-ve-got-games-on-your-phone</id>
-    <updated>2026-09-14T19:30:16.000Z</updated>
-    <published>2026-09-14T19:30:16.000Z</published>
-    <link href="https://animeofficiel.com/actus/kotaku-anime-sora-in-fortnite-wants-to-know-if-you-ve-got-games-on-your-phone" />
-    <summary>I wish I could save all the characters I love from the crossover slop</summary>
-  </entry>
-
-  <entry>
-    <title>Draw This, Then Die! ‒ Episode 10</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-draw-this-then-die-episode-10</id>
-    <updated>2026-09-14T19:30:00.000Z</updated>
-    <published>2026-09-14T19:30:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-draw-this-then-die-episode-10" />
-    <summary>Similar to how Hebichika is not the greatest boss, she's arguably not that great of a mother either, instilling Hikaru with this mentality that to be successful, she needs to see herself as above everybody else.</summary>
-  </entry>
-  <entry>
-    <title>Wardogs Is a Hit on Steam, and It’s Already on Sale for $33</title>
-    <id>https://animeofficiel.com/actus/ign-en-wardogs-is-a-hit-on-steam-and-it-s-already-on-sale-for-33</id>
-    <updated>2026-09-14T19:06:10.000Z</updated>
-    <published>2026-09-14T19:06:10.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-wardogs-is-a-hit-on-steam-and-it-s-already-on-sale-for-33" />
-    <summary>Wardogs is a new online first-person shooter that has been riding high on the Steam charts since it came out on September 10. You can get it for $33 right now at Fanatical.</summary>
-  </entry>
-  <entry>
-    <title>GTA 6's first confirmed actor is King of the Hill's Stephen Root: &quot;It's an amazing thing to look at&quot;</title>
-    <id>https://animeofficiel.com/actus/eurogamer-gta-6-s-first-confirmed-actor-is-king-of-the-hill-s-stephen-root-it-s-an-amazing-thing-to-</id>
-    <updated>2026-09-14T19:04:43.000Z</updated>
-    <published>2026-09-14T19:04:43.000Z</published>
-    <link href="https://animeofficiel.com/actus/eurogamer-gta-6-s-first-confirmed-actor-is-king-of-the-hill-s-stephen-root-it-s-an-amazing-thing-to-" />
-    <summary>Rockstar Games hasn't said much about who's voicing the GTA 6 cast, but we now know at least one big-name actor attached to the upcoming crime epic: Stephen Root. Read more</summary>
-  </entry>
-  <entry>
-    <title>Fire Emblem: Fortune's Weave Game's Overview Trailer Previews Story, Gameplay</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-fire-emblem-fortune-s-weave-game-s-overview-trailer-previews-story-gameplay</id>
-    <updated>2026-09-14T19:00:00.000Z</updated>
-    <published>2026-09-14T19:00:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-fire-emblem-fortune-s-weave-game-s-overview-trailer-previews-story-gameplay" />
-    <summary>Game launches for Switch 2 on Thursday</summary>
-  </entry>
-  <entry>
-    <title>One of My Favorite Commander Decks of the Year Just Hit a New Lowest Price</title>
-    <id>https://animeofficiel.com/actus/ign-en-one-of-my-favorite-commander-decks-of-the-year-just-hit-a-new-lowest-price</id>
-    <updated>2026-09-14T19:00:00.000Z</updated>
-    <published>2026-09-14T19:00:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-one-of-my-favorite-commander-decks-of-the-year-just-hit-a-new-lowest-price" />
-    <summary>Save big on Blight Curse and cause your opponents all kinds of headaches.</summary>
-  </entry>
-  <entry>
-    <title>A Pokémon Fan May Have Found A Solution To The End Of Pokémon Bank</title>
-    <id>https://animeofficiel.com/actus/kotaku-anime-a-pokemon-fan-may-have-found-a-solution-to-the-end-of-pokemon-bank</id>
-    <updated>2026-09-14T18:35:17.000Z</updated>
-    <published>2026-09-14T18:35:17.000Z</published>
-    <link href="https://animeofficiel.com/actus/kotaku-anime-a-pokemon-fan-may-have-found-a-solution-to-the-end-of-pokemon-bank" />
-    <summary>The end of the 3DS-based storage system is burning the bridge between old and new generations</summary>
-  </entry>
-
-  <entry>
-    <title>The 100 Girlfriends Who Really, Really, Really, Really, Really Love You Season 3 ‒ Episode 35</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-the-100-girlfriends-who-really-really-really-really-really-love-you-season-3-episode-35</id>
-    <updated>2026-09-14T18:30:00.000Z</updated>
-    <published>2026-09-14T18:30:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-the-100-girlfriends-who-really-really-really-really-really-love-you-season-3-episode-35" />
-    <summary>It reinforces how lethally cute Shizuka is, and propels Nano to go for it…as much as she needs to actively &quot;go for it&quot; with a girl she's already in a polycule with. Is that inefficient? I'm sure Nano has crunched the num</summary>
-  </entry>
-  <entry>
-    <title>The OG Nintendo Switch Pro Controller Drops to $56 During Nintendo's Customer Appreciation Sale</title>
-    <id>https://animeofficiel.com/actus/ign-en-the-og-nintendo-switch-pro-controller-drops-to-56-during-nintendo-s-customer-appreciation-</id>
-    <updated>2026-09-14T18:30:00.000Z</updated>
-    <published>2026-09-14T18:30:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-the-og-nintendo-switch-pro-controller-drops-to-56-during-nintendo-s-customer-appreciation-" />
-    <summary>Switch 2 compatible.</summary>
-  </entry>
-  <entry>
-    <title>Blizzard Says Diablo 5 Was Too Big To Be A Diablo 4 Expansion</title>
-    <id>https://animeofficiel.com/actus/gamespot-blizzard-says-diablo-5-was-too-big-to-be-a-diablo-4-expansion</id>
-    <updated>2026-09-14T18:03:36.000Z</updated>
-    <published>2026-09-14T18:03:36.000Z</published>
-    <link href="https://animeofficiel.com/actus/gamespot-blizzard-says-diablo-5-was-too-big-to-be-a-diablo-4-expansion" />
-    <summary>Diablo 4 is far from dead, but don't expect any new expansions for the game going forward. Instead, Blizzard is preparing to tell the darkest story yet in Diablo 5 , one that required a new numbered game to properly rein</summary>
-  </entry>
-  <entry>
-    <title>Sekiro: No Defeat’s 2-Hour Movie Version Is A Disjointed Disappointment</title>
-    <id>https://animeofficiel.com/actus/kotaku-anime-sekiro-no-defeat-s-2-hour-movie-version-is-a-disjointed-disappointment</id>
-    <updated>2026-09-14T18:00:18.000Z</updated>
-    <published>2026-09-14T18:00:18.000Z</published>
-    <link href="https://animeofficiel.com/actus/kotaku-anime-sekiro-no-defeat-s-2-hour-movie-version-is-a-disjointed-disappointment" />
-    <summary>A longer series is still coming to Crunchyroll, but the two-hour film released in Japanese cinemas is an awkward anime adaptation of Sekiro: Shadows Die Twice</summary>
-  </entry>
-
-  <entry>
-    <title>Live-Action Look Back Film Wins Student Jury's UNIMED Award at Venice Int'l Film Fest</title>
-    <id>https://animeofficiel.com/actus/anime-news-network-fr-live-action-look-back-film-wins-student-jury-s-unimed-award-at-venice-int-l-film-fest</id>
-    <updated>2026-09-14T18:00:00.000Z</updated>
-    <published>2026-09-14T18:00:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-news-network-fr-live-action-look-back-film-wins-student-jury-s-unimed-award-at-venice-int-l-film-fest" />
-    <summary>Film opened in Japan on September 11</summary>
-  </entry>
-  <entry>
-    <title>Walmart Has a 512GB Nintendo Switch 2 Memory Card for $75 With Hidden YMMV Coupon, 256GB for $37</title>
-    <id>https://animeofficiel.com/actus/ign-en-walmart-has-a-512gb-nintendo-switch-2-memory-card-for-75-with-hidden-ymmv-coupon-256gb-for</id>
-    <updated>2026-09-14T18:00:00.000Z</updated>
-    <published>2026-09-14T18:00:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-walmart-has-a-512gb-nintendo-switch-2-memory-card-for-75-with-hidden-ymmv-coupon-256gb-for" />
-    <summary>You'll need to get this sooner or later if you're an avid Switch gamer.</summary>
-  </entry>
-  <entry>
-    <title>Naruto Non-Verbal Live Show Reveals Team 7 Key Visual and Character Visuals Starring Naruto, Sasuke, Sakura and Kakashi</title>
-    <id>https://animeofficiel.com/actus/anime-corner-naruto-non-verbal-live-show-reveals-team-7-key-visual-and-character-visuals-starring-narut</id>
-    <updated>2026-09-14T17:56:49.000Z</updated>
-    <published>2026-09-14T17:56:49.000Z</published>
-    <link href="https://animeofficiel.com/actus/anime-corner-naruto-non-verbal-live-show-reveals-team-7-key-visual-and-character-visuals-starring-narut" />
-    <summary>A new key visual has been revealed for the upcoming NARUTO non-verbal live show,…</summary>
-  </entry>
-  <entry>
-    <title>Wardogs Devs Are Watching Economy Cheaters Like Hawks</title>
-    <id>https://animeofficiel.com/actus/gamespot-wardogs-devs-are-watching-economy-cheaters-like-hawks</id>
-    <updated>2026-09-14T17:56:38.000Z</updated>
-    <published>2026-09-14T17:56:38.000Z</published>
-    <link href="https://animeofficiel.com/actus/gamespot-wardogs-devs-are-watching-economy-cheaters-like-hawks" />
-    <summary>With the FPS Wardogs dominating the Steam charts, developer Bulkhead is paying close attention to the game's various systems. The studio recently dropped a new patch that makes some necessary changes for server stability</summary>
-  </entry>
-  <entry>
-    <title>Marathon's permanent PvE mode and next major update delayed to December days before launch, and Bungie's &quot;moving away from a strict season schedule&quot;</title>
-    <id>https://animeofficiel.com/actus/eurogamer-marathon-s-permanent-pve-mode-and-next-major-update-delayed-to-december-days-before-launch</id>
-    <updated>2026-09-14T17:54:07.000Z</updated>
-    <published>2026-09-14T17:54:07.000Z</published>
-    <link href="https://animeofficiel.com/actus/eurogamer-marathon-s-permanent-pve-mode-and-next-major-update-delayed-to-december-days-before-launch" />
-    <summary>Marathon Season 3 and everything that was due to come alongside it has been delayed, including the sci-fi shooter's long-awaited full PvE mode. Bungie's next major update is now launching in December instead, and the fam</summary>
-  </entry>
-  <entry>
-    <title>The FlashForge AD5X Multi-Color 3D Printer Drops to Just $210 Shipped at AliExpress</title>
-    <id>https://animeofficiel.com/actus/ign-en-the-flashforge-ad5x-multi-color-3d-printer-drops-to-just-210-shipped-at-aliexpress</id>
-    <updated>2026-09-14T17:50:00.000Z</updated>
-    <published>2026-09-14T17:50:00.000Z</published>
-    <link href="https://animeofficiel.com/actus/ign-en-the-flashforge-ad5x-multi-color-3d-printer-drops-to-just-210-shipped-at-aliexpress" />
-    <summary>The same printer is $350 on Amazon.</summary>
-  </entry>
-  <entry>
-    <title>Marathon Looks Like Helldivers In First Peek At The Game’s PVE Future: ‘We Will Be Evolving Marathon Into A More Alien And Dynamic Survival Experience’</title>
-    <id>https://animeofficiel.com/actus/kotaku-anime-marathon-looks-like-helldivers-in-first-peek-at-the-game-s-pve-future-we-will-be-evolving-</id>
-    <updated>2026-09-14T17:48:06.000Z</updated>
-    <published>2026-09-14T17:48:06.000Z</published>
-    <link href="https://animeofficiel.com/actus/kotaku-anime-marathon-looks-like-helldivers-in-first-peek-at-the-game-s-pve-future-we-will-be-evolving-" />
-    <summary>The extraction shooter is banking on a pivot</summary>
-  </entry>
-
 </feed>
