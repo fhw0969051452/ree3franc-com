@@ -35,7 +35,7 @@ describe('generated full-background playlist', () => {
       expect(ordered.slice(0, 5).map(scene => scene.theme)).toEqual(['combat', 'femme', 'vaisseau-mer', 'homme', 'heros']);
       // The 23/11 Drive clips open the cycle: warriors, heroine, spaceship, portal man.
       expect(['uploaded-64', 'uploaded-65']).toContain(ordered[0].id);
-      expect(ordered[1].id).toBe('uploaded-66');
+      expect(['uploaded-62', 'uploaded-63']).toContain(ordered[1].id);
       expect(ordered[2].id).toBe('uploaded-58');
       expect(ordered[3].id).toBe('uploaded-59');
       expect(isFresh(ordered[0])).toBe(true);
@@ -56,9 +56,9 @@ describe('generated full-background playlist', () => {
       const newHeroes = ['uploaded-45', 'uploaded-46', 'uploaded-47', 'uploaded-48'];
       expect(ordered.filter(scene => scene.theme === 'heros').slice(0, 4).map(scene => scene.id).sort()).toEqual(newHeroes);
       expect(newHeroes).toContain(ordered[4].id);
-      // The seven desert cars of 21/11 lead the cars theme.
-      const newCars = ['uploaded-49', 'uploaded-50', 'uploaded-51', 'uploaded-52', 'uploaded-53', 'uploaded-54', 'uploaded-55'];
-      expect(ordered.filter(scene => scene.theme === 'voiture').slice(0, 7).map(scene => scene.id).sort()).toEqual(newCars);
+      // The seven desert cars of 21/11 and the neon race of 25/11 lead the cars theme.
+      const newCars = ['uploaded-49', 'uploaded-50', 'uploaded-51', 'uploaded-52', 'uploaded-53', 'uploaded-54', 'uploaded-55', 'uploaded-66'];
+      expect(ordered.filter(scene => scene.theme === 'voiture').slice(0, 8).map(scene => scene.id).sort()).toEqual(newCars);
       // The three spaceship clips added on 19/11 still lead the spaceship theme.
       expect(ordered.filter(scene => scene.theme === 'vaisseau').slice(0, 3).map(scene => scene.id).sort()).toEqual(['uploaded-27', 'uploaded-28', 'uploaded-29']);
     }
