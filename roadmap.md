@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Diaporama : scène des cinq héros/caverne/robots noirs retirée (63 vidéos) ; fin native réelle obligatoire sur tous les enchaînements, erreurs sans saut et changements de liste entre vidéos ; 16 tests réussis, fin à 30,022993 s puis suivante en lecture vérifiées dans le navigateur ; non publié.
 - [x] Actus : 283 articles uniques en pages HTML complètes, titres/descriptions/OpenGraph, archive durable et plan de site ; parcours sans JavaScript vérifié ordinateur/téléphone ; prochaine publication nécessaire.
 - [x] Vidéos Google : 29 562 pages de bandes-annonces réelles reprises automatiquement dans le sitemap vidéo et le flux mRSS à chaque publication ; vidéos entières, sans découpe ni nouveau crédit IA/Cloud ; rubrique « Vidéos courtes » décidée par Google, non garantie.
 - [x] Blocage des flux corrigé : génération complète des flux vérifiée avec et sans accès aux articles ; compilation automatique OK, 10 tests réussis.

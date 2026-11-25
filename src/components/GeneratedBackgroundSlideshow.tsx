@@ -4,8 +4,11 @@ import { BACKGROUND_SLIDESHOW_EVENT, getConfiguredBackgroundScenes, loadBackgrou
 import { registerSiteVideo, SOUND_PRIORITY } from '@/lib/siteSound';
 
 const FADE_MS = 800;
-/** An `ended` event this far before the real end is a network hiccup, not the end of the clip. */
-const EARLY_END_TOLERANCE_S = 0.6;
+/** Allow only the rounding of the final video frame, never an early transition. */
+const END_FRAME_TOLERANCE_S = 0.05;
+const hasFinished = (video: HTMLVideoElement) => video.ended &&
+  Number.isFinite(video.duration) && video.duration > 0 &&
+  video.currentTime >= video.duration - END_FRAME_TOLERANCE_S;
 
 /**
  * Two decoders only. Each clip plays to its very last frame; the next clip then fades in
@@ -19,34 +22,17 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
   const [active, setActive] = useState(0);
   const [pending, setPending] = useState<number | null>(null);
   const [fading, setFading] = useState(false);
-  const [listVersion, setListVersion] = useState(0);
+  const listChanged = useRef(false);
   const total = scenes.length;
 
   // The admin-managed list (added, sorted or removed clips) is shared with every visitor.
   useEffect(() => {
-    const onChange = () => setListVersion(v => v + 1);
+    const onChange = () => { listChanged.current = true; };
     window.addEventListener(BACKGROUND_SLIDESHOW_EVENT, onChange);
     void loadBackgroundSlideshowConfig();
     return () => window.removeEventListener(BACKGROUND_SLIDESHOW_EVENT, onChange);
   }, []);
 
-  // Apply a new list between clips only, keeping the clip on screen where it is.
-  useEffect(() => {
-    if (listVersion === 0 || pending !== null || fading) return;
-    const next = getConfiguredBackgroundScenes();
-    if (next.map(s => s.id).join('|') === scenes.map(s => s.id).join('|')) return;
-    const playingId = scenes[slots[active]]?.id;
-    const position = Math.max(0, next.findIndex(scene => scene.id === playingId));
-    setScenes(next);
-    if (!next.length) return;
-    setSlots(current => {
-      const updated = [...current];
-      updated[active] = position;
-      updated[1 - active] = nextBackgroundScene(position, next.length);
-      return updated;
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [listVersion, pending, fading]);
   const transitionTimer = useRef<ReturnType<typeof setTimeout>>();
   const recovery = useRef<{ scene: string; time: number } | null>(null);
 
@@ -65,7 +51,7 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
         if (suspended || document.hidden || slot !== active) video.pause();
         else if (!video.ended && pending === null) void video.play().catch(() => {});
         // Finished clip whose successor failed to load: try the next one.
-        else if (video.ended && pending === null) advance(slot);
+        else if (video.ended && pending === null) handleEnded(slot);
       });
     };
     refresh();
@@ -93,11 +79,23 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
     transitionTimer.current = setTimeout(() => {
       const outgoing = active;
       refs.current[outgoing]?.pause();
-      setSlots(current => {
-        const updated = [...current];
-        updated[outgoing] = nextBackgroundScene(current[slot], total);
-        return updated;
-      });
+      const incomingScene = scenes[slots[slot]];
+      if (listChanged.current && incomingScene) {
+        const configured = getConfiguredBackgroundScenes();
+        // A just-starting clip must survive even if an admin removed it during the fade.
+        const next = configured.some(scene => scene.id === incomingScene.id)
+          ? configured : [incomingScene, ...configured];
+        const position = next.findIndex(scene => scene.id === incomingScene.id);
+        setScenes(next);
+        setSlots(current => current.map((_, index) => index === slot ? position : nextBackgroundScene(position, next.length)));
+        listChanged.current = false;
+      } else {
+        setSlots(current => {
+          const updated = [...current];
+          updated[outgoing] = nextBackgroundScene(current[slot], total);
+          return updated;
+        });
+      }
       setActive(slot);
       setPending(null);
       setFading(false);
@@ -109,6 +107,8 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
 
   const advance = (slot: number) => {
     if (slot !== active || pending !== null || suspended || document.hidden) return;
+    const outgoing = refs.current[slot];
+    if (!outgoing || !hasFinished(outgoing)) return;
     const nextSlot = 1 - active;
     const next = refs.current[nextSlot];
     setPending(nextSlot);
@@ -122,10 +122,9 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
   const handleEnded = (slot: number) => {
     const video = refs.current[slot];
     if (!video) return;
-    const { duration, currentTime } = video;
-    if (Number.isFinite(duration) && duration > 0 && currentTime < duration - EARLY_END_TOLERANCE_S) {
+    if (!hasFinished(video)) {
       // Stopped short of the real end: resume instead of skipping the remaining seconds.
-      void video.play().catch(() => {});
+      if (slot === active && !suspended && !document.hidden) void video.play().catch(() => {});
       return;
     }
     advance(slot);
@@ -146,7 +145,8 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
         }, { once: true });
         return;
       }
-      advance(slot);
+      // Never skip an unfinished clip after a second decoding/network failure.
+      video.pause();
     } else if (slot === pending) {
       setPending(null);
       setSlots(current => current.map((index, i) => i === slot ? nextBackgroundScene(index, total) : index));

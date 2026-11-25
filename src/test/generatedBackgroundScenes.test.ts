@@ -25,16 +25,21 @@ describe('generated full-background playlist', () => {
     }
   });
   it('no longer contains the removed two-wolves oasis clip nor the woman jet ski pool clip', () => {
-    expect(TOTAL).toBe(64);
+    expect(TOTAL).toBe(63);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-11')).toBe(false);
+  });
+  it('excludes the five heroes fighting black robots in the cave from every persisted playlist', () => {
+    expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.id === 'uploaded-65')).toBe(false);
+    localStorage.setItem('central:uploaded-background-order:2026-11-25d', JSON.stringify(['uploaded-65', ...GENERATED_BACKGROUND_SCENES.map(scene => scene.id)]));
+    expect(getMixedBackgroundScenes().some(scene => scene.id === 'uploaded-65')).toBe(false);
   });
   it('opens with the 23/11 warriors, snow heroine, spaceship and portal man, alternates themes, newest first per theme, wolves at the end of the cycle', () => {
     for (let seed = 1; seed <= 50; seed++) {
       const ordered = orderBackgroundScenes(GENERATED_BACKGROUND_SCENES, seeded(seed));
       expect(ordered.slice(0, 5).map(scene => scene.theme)).toEqual(['combat', 'femme', 'vaisseau-mer', 'homme', 'heros']);
       // The 23/11 Drive clips open the cycle: warriors, heroine, spaceship, portal man.
-      expect(['uploaded-64', 'uploaded-65']).toContain(ordered[0].id);
+      expect(ordered[0].id).toBe('uploaded-64');
       expect(['uploaded-62', 'uploaded-63']).toContain(ordered[1].id);
       expect(ordered[2].id).toBe('uploaded-58');
       expect(ordered[3].id).toBe('uploaded-59');
