@@ -25,13 +25,21 @@ describe('generated full-background playlist', () => {
     }
   });
   it('no longer contains the removed two-wolves oasis clip nor the woman jet ski pool clip', () => {
-    expect(TOTAL).toBe(63);
+    expect(TOTAL).toBe(57);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-11')).toBe(false);
   });
+  it('no longer contains any quad clip nor the heroes group in the flooded plaza', () => {
+    expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.theme === 'quad')).toBe(false);
+    expect(BACKGROUND_THEME_ROTATION).not.toContain('quad');
+    expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.id === 'uploaded-48')).toBe(false);
+    localStorage.setItem('central:uploaded-background-order:2026-11-25e', JSON.stringify(['uploaded-02', 'uploaded-48', ...GENERATED_BACKGROUND_SCENES.map(scene => scene.id)]));
+    const mixed = getMixedBackgroundScenes();
+    expect(mixed.some(scene => scene.id === 'uploaded-02' || scene.id === 'uploaded-48')).toBe(false);
+  });
   it('excludes the five heroes fighting black robots in the cave from every persisted playlist', () => {
     expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.id === 'uploaded-65')).toBe(false);
-    localStorage.setItem('central:uploaded-background-order:2026-11-25d', JSON.stringify(['uploaded-65', ...GENERATED_BACKGROUND_SCENES.map(scene => scene.id)]));
+    localStorage.setItem('central:uploaded-background-order:2026-11-25e', JSON.stringify(['uploaded-65', ...GENERATED_BACKGROUND_SCENES.map(scene => scene.id)]));
     expect(getMixedBackgroundScenes().some(scene => scene.id === 'uploaded-65')).toBe(false);
   });
   it('opens with the 23/11 warriors, snow heroine, spaceship and portal man, alternates themes, newest first per theme, wolves at the end of the cycle', () => {
@@ -57,9 +65,9 @@ describe('generated full-background playlist', () => {
         const dates = ordered.filter(scene => scene.theme === theme).map(scene => scene.added ?? 0);
         expect(dates).toEqual([...dates].sort((a, b) => b - a));
       }
-      // The four heroes clips of 21/11 lead the heroes theme, the first one fifth in the cycle.
-      const newHeroes = ['uploaded-45', 'uploaded-46', 'uploaded-47', 'uploaded-48'];
-      expect(ordered.filter(scene => scene.theme === 'heros').slice(0, 4).map(scene => scene.id).sort()).toEqual(newHeroes);
+      // The three heroes clips of 21/11 lead the heroes theme, the first one fifth in the cycle.
+      const newHeroes = ['uploaded-45', 'uploaded-46', 'uploaded-47'];
+      expect(ordered.filter(scene => scene.theme === 'heros').slice(0, 3).map(scene => scene.id).sort()).toEqual(newHeroes);
       expect(newHeroes).toContain(ordered[4].id);
       // The seven desert cars of 21/11 and the neon race of 25/11 lead the cars theme.
       const newCars = ['uploaded-49', 'uploaded-50', 'uploaded-51', 'uploaded-52', 'uploaded-53', 'uploaded-54', 'uploaded-55', 'uploaded-66'];

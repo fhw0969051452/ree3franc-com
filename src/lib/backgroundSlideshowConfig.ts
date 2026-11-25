@@ -214,7 +214,7 @@ export const themeChoices = (current: BackgroundSlideshowConfig = config) => {
 
 const THEME_LABELS: Record<string, string> = {
   combat: 'Combat héroïnes', vaisseau: 'Vaisseau', heros: 'Héros', 'vaisseau-mer': 'Vaisseau mer', jetski: 'Jet ski', 'vaisseau-ville': 'Vaisseau ville',
-  quad: 'Quad', 'vaisseau-ciel': 'Vaisseau ciel', voiture: 'Voiture', femme: 'Femme', ville: 'Ville', homme: 'Homme', loup: 'Loups (fin de cycle)',
+  'vaisseau-ciel': 'Vaisseau ciel', voiture: 'Voiture', femme: 'Femme', ville: 'Ville', homme: 'Homme', loup: 'Loups (fin de cycle)',
 };
 export const themeLabel = (theme: string) => THEME_LABELS[theme] ?? theme.charAt(0).toUpperCase() + theme.slice(1);
 
