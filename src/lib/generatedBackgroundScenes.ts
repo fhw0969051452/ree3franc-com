@@ -124,8 +124,8 @@ import clip63 from '@/assets/background-november/combat-guerrieres-cite-01.mp4.a
 import poster63 from '@/assets/background-november/combat-guerrieres-cite-01.jpg.asset.json';
 import clip64 from '@/assets/background-november/combat-guerrieres-ruines-02.mp4.asset.json';
 import poster64 from '@/assets/background-november/combat-guerrieres-ruines-02.jpg.asset.json';
-import clip65 from '@/assets/background-november/voiture-course-neon-01.mp4.asset.json';
-import poster65 from '@/assets/background-november/voiture-course-neon-01.jpg.asset.json';
+import clip65 from '@/assets/background-november/voiture-course-neon-02.mp4.asset.json';
+import poster65 from '@/assets/background-november/voiture-course-neon-02.jpg.asset.json';
 
 /** `added` (YYYYMMDD) ranks recent uploads so the newest batch leads its theme. */
 export type BackgroundScene = { id: string; theme: string; url: string; poster: string; fresh?: boolean; added?: number };
@@ -236,7 +236,7 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-11-25b';
+const ORDER_KEY = 'central:uploaded-background-order:2026-11-25c';
 type Scene = BackgroundScene;
 const recency = (scene: { fresh?: boolean; added?: number }) => scene.added ?? (scene.fresh === true ? 1 : 0);
 
