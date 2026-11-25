@@ -215,7 +215,7 @@ export async function fetchCloudTracks(): Promise<MusicTrack[]> {
     data.map(async (row) => {
       let url = row.url;
       if (!/^https?:/i.test(url)) {
-        const { data: signed } = await supabase.storage.from("music").createSignedUrl(url, 60 * 60 * 6);
+        const { data: signed } = await supabase.storage.from("music").createSignedUrl(url, 60 * 5);
         url = signed?.signedUrl || "";
       }
       return {
