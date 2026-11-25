@@ -124,6 +124,8 @@ import clip63 from '@/assets/background-november/combat-guerrieres-cite-01.mp4.a
 import poster63 from '@/assets/background-november/combat-guerrieres-cite-01.jpg.asset.json';
 import clip64 from '@/assets/background-november/combat-guerrieres-ruines-02.mp4.asset.json';
 import poster64 from '@/assets/background-november/combat-guerrieres-ruines-02.jpg.asset.json';
+import clip65 from '@/assets/background-november/femme-ruelle-neon.mp4.asset.json';
+import poster65 from '@/assets/background-november/femme-ruelle-neon.jpg.asset.json';
 
 /** `added` (YYYYMMDD) ranks recent uploads so the newest batch leads its theme. */
 export type BackgroundScene = { id: string; theme: string; url: string; poster: string; fresh?: boolean; added?: number };
@@ -200,6 +202,7 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-63', theme: 'femme', url: clip62.url, poster: poster62.url, fresh: true, added: 20261123 },
   { id: 'uploaded-64', theme: 'combat', url: clip63.url, poster: poster63.url, fresh: true, added: 20261123 },
   { id: 'uploaded-65', theme: 'combat', url: clip64.url, poster: poster64.url, fresh: true, added: 20261123 },
+  { id: 'uploaded-66', theme: 'femme', url: clip65.url, poster: poster65.url, fresh: true, added: 20261125 },
 ];
 
 /**
@@ -233,7 +236,7 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-11-23a';
+const ORDER_KEY = 'central:uploaded-background-order:2026-11-25a';
 type Scene = BackgroundScene;
 const recency = (scene: { fresh?: boolean; added?: number }) => scene.added ?? (scene.fresh === true ? 1 : 0);
 

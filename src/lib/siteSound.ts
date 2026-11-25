@@ -27,8 +27,20 @@ export const isSiteSoundBlocked = () => blocked;
 
 const activated = () => gesture || (typeof navigator !== "undefined" && (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive === true);
 
+// Exclusion : dès qu'un lecteur de bande-annonce (iframe YouTube/Vimeo/Dailymotion ou <video>
+// non inscrit, non muet) joue, le diaporama et les bannières se taisent.
+const TRAILER_IFRAME = /(youtube(-nocookie)?\.com\/embed|player\.vimeo\.com|dailymotion\.com\/embed)/i;
+export const isTrailerFrame = (src: string | null | undefined) => !!src && TRAILER_IFRAME.test(src);
+let trailerFrames = false;
+const externalVideos = new Set<HTMLMediaElement>();
+const isRegistered = (el: Element) => [...entries].some((e) => e.video === el);
+export const isExternalTrailerPlaying = () => {
+  externalVideos.forEach((v) => { if (!v.isConnected || v.paused || v.ended || v.muted) externalVideos.delete(v); });
+  return trailerFrames || externalVideos.size > 0;
+};
+
 const refresh = () => {
-  const enabled = getSiteSoundEnabled();
+  const enabled = getSiteSoundEnabled() && !isExternalTrailerPlaying();
   const live = [...entries].filter((e) => e.video.isConnected && !e.video.paused && !e.video.ended);
   const winner = live.reduce<Entry | null>((best, e) => (!best || e.priority > best.priority ? e : best), null);
   const allowed = activated();
@@ -88,6 +100,27 @@ export const registerSiteVideo = (video: HTMLVideoElement, priority: number) => 
     emit();
   };
 };
+
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+  const scan = () => {
+    const next = [...document.querySelectorAll("iframe")].some((f) => isTrailerFrame(f.getAttribute("src")));
+    if (next !== trailerFrames) { trailerFrames = next; refresh(); }
+  };
+  const onMedia = (event: Event) => {
+    const el = event.target as HTMLMediaElement | null;
+    if (!el || !(el instanceof HTMLMediaElement) || isRegistered(el)) return;
+    if (event.type === "play" || event.type === "playing" || event.type === "volumechange") {
+      if (!el.paused && !el.muted) externalVideos.add(el); else externalVideos.delete(el);
+    } else externalVideos.delete(el);
+    refresh();
+  };
+  ["play", "playing", "pause", "ended", "volumechange", "emptied"].forEach((n) => document.addEventListener(n, onMedia, true));
+  const start = () => {
+    scan();
+    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
+  };
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start, { once: true });
+}
 
 if (typeof window !== "undefined") {
   const onFirstGesture = (event: Event) => {

@@ -25,7 +25,7 @@ describe('generated full-background playlist', () => {
     }
   });
   it('no longer contains the removed two-wolves oasis clip nor the woman jet ski pool clip', () => {
-    expect(TOTAL).toBe(63);
+    expect(TOTAL).toBe(64);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-11')).toBe(false);
   });
@@ -35,7 +35,7 @@ describe('generated full-background playlist', () => {
       expect(ordered.slice(0, 5).map(scene => scene.theme)).toEqual(['combat', 'femme', 'vaisseau-mer', 'homme', 'heros']);
       // The 23/11 Drive clips open the cycle: warriors, heroine, spaceship, portal man.
       expect(['uploaded-64', 'uploaded-65']).toContain(ordered[0].id);
-      expect(['uploaded-62', 'uploaded-63']).toContain(ordered[1].id);
+      expect(ordered[1].id).toBe('uploaded-66');
       expect(ordered[2].id).toBe('uploaded-58');
       expect(ordered[3].id).toBe('uploaded-59');
       expect(isFresh(ordered[0])).toBe(true);
