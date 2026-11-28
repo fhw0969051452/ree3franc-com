@@ -66,7 +66,7 @@ describe("E2E — footer navigation", () => {
     expect(screen.getByTestId("footer-draggable-video").querySelector("img")?.getAttribute("src")).toBe(playerArtwork.url);
   });
 
-  it("plays the public static playlist and exposes seek, volume, mute, and dismissal controls", () => {
+  it("seeks the public playlist and exposes volume, mute, and dismissal controls", () => {
     render(<AppUnderTest path="/" />);
     const audio = screen.getByTestId("footer-banner-music") as HTMLAudioElement;
     expect(audio.getAttribute("src")).toContain("/audio/banner/");
@@ -75,6 +75,13 @@ describe("E2E — footer navigation", () => {
     expect(screen.getByTestId("footer-banner-audio-seek")).toBeInTheDocument();
     expect(screen.getByTestId("footer-banner-audio-volume")).toBeInTheDocument();
     expect(screen.getByTestId("footer-banner-audio-select")).toBeInTheDocument();
+
+    Object.defineProperty(audio, "duration", { configurable: true, value: 180 });
+    fireEvent.loadedMetadata(audio);
+    const seek = screen.getByTestId("footer-banner-audio-seek") as HTMLInputElement;
+    fireEvent.change(seek, { target: { value: "42" } });
+    expect(audio.currentTime).toBe(42);
+    expect(seek.value).toBe("42");
 
     fireEvent.click(screen.getByTestId("footer-banner-music-mute"));
     expect(audio.muted).toBe(true);
@@ -97,5 +104,18 @@ describe("E2E — footer navigation", () => {
 
     fireEvent.click(screen.getByTestId("footer-banner-music-restore"));
     expect(screen.getByTestId("footer-banner-music-mute")).toBeInTheDocument();
+  });
+
+  it("opens the floating real-time audio console", () => {
+    render(<AppUnderTest path="/" />);
+    fireEvent.click(screen.getByTestId("footer-banner-audio-console-toggle"));
+
+    expect(screen.getByTestId("footer-banner-audio-console")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Égaliseur" })).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(screen.getByRole("tab", { name: "Timbre" }));
+    expect(screen.getByLabelText("Effet de timbre")).toBeInTheDocument();
+    expect(screen.getByLabelText("Intensité du timbre")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "Master" }));
+    expect(screen.getByLabelText("Limiteur anti-saturation")).toBeInTheDocument();
   });
 });

@@ -4,9 +4,11 @@ import playerArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDownToLine, Bot, Compass, Film, Home, Mail, Music2, Newspaper, Pause, Play, ShoppingBag, SkipBack, SkipForward, Trophy, HeartHandshake, Upload, UserRound, Video, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowDownToLine, Bot, Compass, Film, Home, Mail, Music2, Newspaper, Pause, Play, ShoppingBag, SkipBack, SkipForward, SlidersHorizontal, Trophy, HeartHandshake, Upload, UserRound, Video, Volume2, VolumeX, X } from "lucide-react";
 import { BANNER_AUDIO_TRACKS, BANNER_MEDIA_EVENT, countBannerVideos, getBannerMediaState, loadBannerMedia, pickMultiVideos, resolveBannerMediaUrl, stepBannerMedia, peekNextBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
 import { pickNextWithoutRepeats } from "@/lib/bannerPlaylist";
+import { createMixer, type MixerEngine } from "@/lib/studioMixer";
+import { FloatingBannerAudioConsole } from "@/components/FloatingBannerAudioConsole";
 import { CrossfadeMedia } from '@/components/CrossfadeMedia';
 import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
 import { loadSiteTheme } from "@/lib/siteAppearance";
@@ -97,7 +99,11 @@ export const Footer = () => {
   const audioHistory = useRef<string[]>([]);
   const loadedAudioId = useRef("");
   const bannerAudioRef = useRef<HTMLAudioElement | null>(null);
+  const bannerAudioEngineRef = useRef<MixerEngine | null>(null);
+  const bannerAudioContextRef = useRef<AudioContext | null>(null);
+  const bannerAudioScrubbingRef = useRef(false);
   const [bannerAudioVisible, setBannerAudioVisible] = useState(true);
+  const [bannerAudioConsoleOpen, setBannerAudioConsoleOpen] = useState(false);
   const [bannerAudioMuted, setBannerAudioMuted] = useState(false);
   const [bannerAudioVolume, setBannerAudioVolume] = useState(0.7);
   const bannerAudioMutedRef = useRef(false);
@@ -112,6 +118,56 @@ export const Footer = () => {
   const audioFileInputRef = useRef<HTMLInputElement>(null);
   const importedAudioUrlRef = useRef<string | null>(null);
   const bannerAudioTrack = BANNER_AUDIO_TRACKS.find((track) => track.id === bannerAudioTrackId);
+
+  const getBannerAudioEngine = useCallback(() => {
+    const player = bannerAudioRef.current;
+    if (!player) return null;
+    const existing = bannerAudioEngineRef.current;
+    if (existing) {
+      void existing.ctx.resume();
+      return existing;
+    }
+
+    const browserWindow = window as Window & { webkitAudioContext?: typeof AudioContext };
+    const Context = window.AudioContext ?? browserWindow.webkitAudioContext;
+    if (!Context) return null;
+
+    try {
+      const context = new Context();
+      const source = context.createMediaElementSource(player);
+      const engine = createMixer(context, source, context.destination);
+      bannerAudioContextRef.current = context;
+      bannerAudioEngineRef.current = engine;
+      void context.resume();
+      return engine;
+    } catch (error) {
+      console.error("La console audio du lecteur flottant n’a pas pu démarrer.", error);
+      return null;
+    }
+  }, []);
+
+  useEffect(() => () => {
+    const context = bannerAudioContextRef.current;
+    bannerAudioContextRef.current = null;
+    bannerAudioEngineRef.current = null;
+    if (context && context.state !== "closed") void context.close();
+  }, []);
+
+  const seekBannerAudio = useCallback((requestedTime: number) => {
+    const player = bannerAudioRef.current;
+    if (!player || !Number.isFinite(requestedTime)) return;
+    const duration = Number.isFinite(player.duration) ? player.duration : bannerAudioDuration;
+    if (!Number.isFinite(duration) || duration <= 0) return;
+    const target = Math.min(duration, Math.max(0, requestedTime));
+    try {
+      player.currentTime = target;
+      setBannerAudioTime(target);
+      setBannerAudioError("");
+    } catch (error) {
+      console.error("La position de lecture n’a pas pu être déplacée.", error);
+      setBannerAudioError("Déplacement impossible avant le chargement de la piste.");
+    }
+  }, [bannerAudioDuration]);
 
   const startBannerAudio = useCallback((player = bannerAudioRef.current) => {
     if (!player || isVideoDismissed) return;
@@ -672,7 +728,17 @@ export const Footer = () => {
             onPause={() => setBannerAudioStatus("paused")}
             onWaiting={() => setBannerAudioStatus("loading")}
             onLoadedMetadata={(event) => setBannerAudioDuration(event.currentTarget.duration)}
-            onTimeUpdate={(event) => setBannerAudioTime(event.currentTarget.currentTime)}
+            onDurationChange={(event) => setBannerAudioDuration(event.currentTarget.duration)}
+            onTimeUpdate={(event) => {
+              if (!bannerAudioScrubbingRef.current) setBannerAudioTime(event.currentTarget.currentTime);
+            }}
+            onSeeking={(event) => {
+              if (!bannerAudioScrubbingRef.current) setBannerAudioTime(event.currentTarget.currentTime);
+            }}
+            onSeeked={(event) => {
+              bannerAudioScrubbingRef.current = false;
+              setBannerAudioTime(event.currentTarget.currentTime);
+            }}
             onEnded={nextBannerAudio}
             onError={() => {
               const code = bannerAudioRef.current?.error?.code;
@@ -735,11 +801,14 @@ export const Footer = () => {
                     max={bannerAudioDuration || 1}
                     step={0.1}
                     value={Math.min(bannerAudioTime, bannerAudioDuration || 1)}
-                    onChange={(event) => {
-                      const time = Number(event.currentTarget.value);
-                      setBannerAudioTime(time);
-                      if (bannerAudioRef.current) bannerAudioRef.current.currentTime = time;
+                    onPointerDown={() => { bannerAudioScrubbingRef.current = true; }}
+                    onPointerUp={() => {
+                      const player = bannerAudioRef.current;
+                      if (player) seekBannerAudio(player.currentTime);
+                      bannerAudioScrubbingRef.current = false;
                     }}
+                    onPointerCancel={() => { bannerAudioScrubbingRef.current = false; }}
+                    onChange={(event) => seekBannerAudio(Number(event.currentTarget.value))}
                     aria-label="Position de lecture"
                     className="h-1 min-w-0 flex-1 cursor-pointer accent-white"
                     data-testid="footer-banner-audio-seek"
@@ -857,6 +926,30 @@ export const Footer = () => {
           >
             <Upload className="h-4 w-4" />
           </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            type="button"
+            onClick={() => {
+              if (!bannerAudioConsoleOpen) void getBannerAudioEngine();
+              setBannerAudioConsoleOpen((open) => !open);
+            }}
+            className="floating-player-neon absolute right-[6.5rem] top-2 z-[7] h-10 w-10"
+            aria-label="Ouvrir la console audio"
+            title="Console audio en direct"
+            aria-expanded={bannerAudioConsoleOpen}
+            aria-controls="footer-banner-audio-console"
+            data-testid="footer-banner-audio-console-toggle"
+          >
+            <SlidersHorizontal className="h-4 w-4" />
+          </Button>
+          {bannerAudioConsoleOpen && (
+            <FloatingBannerAudioConsole
+              getEngine={getBannerAudioEngine}
+              audio={bannerAudioRef.current}
+              onClose={() => setBannerAudioConsoleOpen(false)}
+            />
+          )}
           {musicImportOpen && (
             <section
               className="floating-player-import absolute right-2 top-14 z-[8] flex w-[min(320px,calc(100%-1rem))] items-center gap-2 rounded-xl border border-border bg-popover p-3 text-popover-foreground shadow-2xl"

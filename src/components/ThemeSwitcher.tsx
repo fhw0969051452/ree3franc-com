@@ -20,7 +20,7 @@ type ThemeDef = {
 };
 
 const THEMES: ThemeDef[] = [
-  { id: "menthe-vibrant-cypher", label: "#00FF9D", bg: "#06120d", preview: ["#00ff9d", "#22d3ee", "#10b981"] },
+  { id: "menthe-vibrant-cypher", label: "#F5D6A8", bg: "#F5D6A8", preview: ["#F5D6A8", "#22d3ee", "#10b981"] },
   { id: "default-blue", label: "#38BDF8", bg: "#020617", preview: ["#38bdf8", "#f472b6", "#8b5cf6"] },
   { id: "cyberpunk", label: "#22C55E", bg: "#09090b", preview: ["#22c55e", "#facc15", "#ef4444"] },
   { id: "kawaii", label: "#FF69B4", bg: "#fff0f5", preview: ["#ff69b4", "#ff1493", "#ba55d3"] },
@@ -56,7 +56,7 @@ function applyClasses(effectiveId: string) {
   if (recovered) { applyLegacyAmbience(recovered); return; }
   const theme = ALL_THEMES.find((item) => item.id === effectiveId) ?? THEMES[0];
   if (!theme) return;
-  const lightTheme = effectiveId === "kawaii" || effectiveId === "pearl-rgb";
+  const lightTheme = effectiveId === "kawaii" || effectiveId === "pearl-rgb" || effectiveId === "menthe-vibrant-cypher";
   root.classList.add(`theme-${effectiveId}`);
   root.dataset.menuTheme = effectiveId;
   root.style.setProperty("--menu-theme-background", theme.bg);
