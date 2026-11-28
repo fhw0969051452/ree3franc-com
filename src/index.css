@@ -587,11 +587,6 @@ body[data-hide-decors] [data-animated-bg] {
     66%  { box-shadow: inset 0 0 0 1px hsl(var(--neon-purple) / 0.45),  0 0 12px hsl(var(--neon-purple) / 0.28),  0 0 22px hsl(var(--neon-magenta) / 0.16); }
     100% { box-shadow: inset 0 0 0 1px hsl(var(--neon-magenta) / 0.45), 0 0 12px hsl(var(--neon-magenta) / 0.28), 0 0 22px hsl(var(--neon-purple) / 0.16); }
   }
-  @keyframes banner-ken-burns {
-    0% { opacity: 0; transform: scale(1.04) translate3d(-1%, 0, 0); }
-    8% { opacity: 1; }
-    100% { opacity: 1; transform: scale(1.12) translate3d(1%, -1%, 0); }
-  }
   .neon-rgb-text {
     color: #fff;
     -webkit-text-stroke: 0.5px rgba(0,0,0,0.55);
@@ -608,12 +603,8 @@ body[data-hide-decors] [data-animated-bg] {
   .neon-rgb-border {
     animation: neon-rgb-border-cycle 6s ease-in-out infinite;
   }
-  .banner-ken-burns {
-    animation: banner-ken-burns 8s ease-in-out forwards;
-  }
   @media (prefers-reduced-motion: reduce) {
     .neon-rgb-text, .neon-rgb-text-soft, .neon-rgb-icon, .neon-rgb-border { animation: none; }
-    .banner-ken-burns { animation: none; }
     .neon-rgb-text, .neon-rgb-text-soft {
       text-shadow: 0 0 8px hsl(var(--neon-magenta) / 0.72), 0 0 16px hsl(var(--neon-cyan) / 0.44);
     }

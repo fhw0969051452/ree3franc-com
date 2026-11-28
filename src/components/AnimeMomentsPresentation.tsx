@@ -23,7 +23,6 @@ import { useEffect, useRef, useState } from "react";
 import MiniCatalogOrb from "@/components/MiniCatalogOrb";
 import blingBling from "@/assets/bling-bling.jpg.asset.json";
 import { videos } from "@/data/videos";
-import BannerMediaDeck from "@/components/BannerMediaDeck";
 
 const tags = [
   "Central 20158",
@@ -106,8 +105,6 @@ const loadYTApi = (): Promise<any> => {
 export const AnimeMomentsPresentation = () => {
   const [copied, setCopied] = useState(false);
   const [muted, setMuted] = useState(true);
-  const [driveMediaEnabled, setDriveMediaEnabled] = useState(true);
-  const driveMediaEnabledRef = useRef(true);
 
   // Rotating banner playlist: AnimeMomentsOfficiel site videos + catalogue trailers.
   const PLAYED_KEY = "lovanet.banner.played.v1";
@@ -223,7 +220,7 @@ export const AnimeMomentsPresentation = () => {
         width: "100%",
         height: "100%",
         playerVars: {
-          autoplay: 0,
+          autoplay: 1,
           mute: 1,
           controls: 0,
           modestbranding: 1,
@@ -232,16 +229,8 @@ export const AnimeMomentsPresentation = () => {
           origin: window.location.origin,
         },
         events: {
-          onReady: (e: any) => {
-            try {
-              muted ? e.target.mute() : e.target.unMute();
-              driveMediaEnabledRef.current ? e.target.pauseVideo() : e.target.playVideo();
-            } catch (error) {
-              console.error("YouTube banner player could not start.", error);
-            }
-          },
+          onReady: (e: any) => { try { muted ? e.target.mute() : e.target.unMute(); e.target.playVideo(); } catch {} },
           onStateChange: (e: any) => {
-            if (driveMediaEnabledRef.current) return;
             // Keep bannerId in sync with the actually playing video (so the
             // "Voir l'épisode" link always points to what's on screen).
             try {
@@ -249,26 +238,17 @@ export const AnimeMomentsPresentation = () => {
               if (vid && vid !== bannerId) setBannerId(vid);
             } catch {}
             // If the player gets paused by the browser, resume it.
-            if (e.data === 2) {
-              try { e.target.playVideo(); } catch (error) {
-                console.error("YouTube banner playback was interrupted.", error);
-              }
-            }
+            if (e.data === 2) { try { e.target.playVideo(); } catch {} }
             if (e.data === 0) {
               const nxt = pickNext();
               setBannerId(nxt);
-              try { playerRef.current?.loadVideoById(nxt); } catch (error) {
-                console.error("YouTube banner could not load its next video.", error);
-              }
+              try { playerRef.current?.loadVideoById(nxt); } catch {}
             }
           },
           onError: () => {
-            if (driveMediaEnabledRef.current) return;
             const nxt = pickNext();
             setBannerId(nxt);
-            try { playerRef.current?.loadVideoById(nxt); } catch (error) {
-              console.error("YouTube banner could not load its next video.", error);
-            }
+            try { playerRef.current?.loadVideoById(nxt); } catch {}
           },
         },
       });
@@ -282,26 +262,8 @@ export const AnimeMomentsPresentation = () => {
     try {
       if (!playerRef.current) return;
       muted ? playerRef.current.mute() : playerRef.current.unMute();
-    } catch (error) {
-      console.error("YouTube banner mute state could not be updated.", error);
-    }
+    } catch {}
   }, [muted]);
-
-  useEffect(() => {
-    driveMediaEnabledRef.current = driveMediaEnabled;
-    if (!playerRef.current) return;
-    try {
-      driveMediaEnabled ? playerRef.current.pauseVideo() : playerRef.current.playVideo();
-    } catch (error) {
-      console.error("The banner source could not be changed.", error);
-    }
-  }, [driveMediaEnabled]);
-
-  const toggleBannerSource = () => {
-    const next = !driveMediaEnabled;
-    driveMediaEnabledRef.current = next;
-    setDriveMediaEnabled(next);
-  };
 
   const activeVideo = videos.find((v) => v.id === bannerId) ?? videos[0];
 
@@ -350,14 +312,8 @@ export const AnimeMomentsPresentation = () => {
 
           {/* YT player host — controlled via IFrame API */}
           <div className="absolute inset-0 z-20 w-full h-full scale-[1.35] pointer-events-none">
-            <div
-              ref={playerHostRef}
-              className={`w-full h-full transition-opacity duration-500 ${
-                driveMediaEnabled ? "opacity-0" : "opacity-100"
-              }`}
-            />
+            <div ref={playerHostRef} className="w-full h-full" />
           </div>
-          <BannerMediaDeck isActive={driveMediaEnabled} />
 
           {/* Interactive spotlights */}
           {[
@@ -503,15 +459,6 @@ export const AnimeMomentsPresentation = () => {
             <span className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/[0.08] backdrop-blur border border-white/10 text-white/90 text-[10px] font-bold tracking-widest uppercase">
               Officiel Central 20158
             </span>
-            <button
-              type="button"
-              onClick={toggleBannerSource}
-              aria-pressed={driveMediaEnabled}
-              aria-label={driveMediaEnabled ? "Passer aux vidéos YouTube" : "Passer au diaporama"}
-              className="rounded-full border border-white/15 bg-black/50 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur hover:bg-white/15"
-            >
-              {driveMediaEnabled ? "Diaporama" : "YouTube"}
-            </button>
           </div>
 
           <button
