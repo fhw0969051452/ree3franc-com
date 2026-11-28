@@ -1,9 +1,14 @@
 // Lovanet API edge function: translation, news feeds, multilingual trailers.
+import bannerMedia from "../_shared/bannerMedia.json" with { type: "json" };
+import { createBannerMediaProxy } from "../_shared/bannerMediaProxy.ts";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, range",
+  "Access-Control-Allow-Methods": "GET, HEAD, POST, OPTIONS",
+  "Access-Control-Expose-Headers": "Accept-Ranges, Content-Length, Content-Range, Content-Type, ETag, Last-Modified",
 };
+const bannerMediaProxy = createBannerMediaProxy(bannerMedia);
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -1766,6 +1771,9 @@ Deno.serve(async (req) => {
       // publiés par un administrateur reçoivent un lien.
       if (!requirePublicClientKey(req)) return json({ error: "unauthorized" }, 401);
       return await handleBannerMediaUrl(req);
+    }
+    if (route.startsWith("banner-media/") && (req.method === "GET" || req.method === "HEAD")) {
+      return await bannerMediaProxy(req);
     }
     if (route === "banner-media/cleanup" && req.method === "POST") {
       if (!(await requireSyncSecret(req))) return json({ error: "unauthorized" }, 401);

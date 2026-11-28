@@ -42,8 +42,9 @@ export const PLAYER_CLIPS: BannerMedia[] = [
   { id: "player-heroine-ville", kind: "video", name: "heroine-ville-energie.mp4", url: heroineClip.url },
   { id: "player-ecureuil-neon", kind: "video", name: "ecureuil-ville-neon.mp4", url: squirrelClip.url },
 ];
-const bannerMediaProxy = `${API_BASE.replace(/\/api\/?$/, "")}/banner-media`;
-export const getBannerMediaProxyUrl = (id: string) => `${bannerMediaProxy}/${encodeURIComponent(id)}`;
+export const getBannerMediaProxyUrl = (id: string) => {
+  return `${API_BASE}/banner-media/${encodeURIComponent(id)}`;
+};
 
 export const DRIVE_BANNER_MEDIA: BannerMedia[] = bannerMedia.media.map((asset) => {
   if (asset.kind !== "image" && asset.kind !== "video") {

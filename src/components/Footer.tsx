@@ -126,8 +126,9 @@ export const Footer = () => {
           setBannerAudioStatus("blocked");
           return;
         }
+        if (error instanceof DOMException && error.name === "AbortError") return;
         console.error("La musique de la bannière flottante n’a pas pu démarrer.", error);
-        setBannerAudioError("Lecture impossible. Vérifiez la connexion puis réessayez.");
+        setBannerAudioError("La lecture de cette piste a échoué. Vérifiez l’accès au fichier puis réessayez.");
         setBannerAudioStatus("error");
       },
     );
@@ -676,7 +677,11 @@ export const Footer = () => {
             onError={() => {
               const code = bannerAudioRef.current?.error?.code;
               console.error(`La piste MP3 n’a pas pu être lue (erreur média ${code ?? "inconnue"}).`);
-              setBannerAudioError("Cette piste est indisponible pour le moment. Réessayez ou choisissez-en une autre.");
+              setBannerAudioError(code === 2
+                ? "La piste n’a pas pu être chargée (réseau ou accès refusé)."
+                : code === 3
+                  ? "Le navigateur n’a pas pu décoder cette piste."
+                  : "Cette piste est inaccessible ou dans un format non pris en charge.");
               setBannerAudioStatus("error");
             }}
             data-testid="footer-banner-music"
