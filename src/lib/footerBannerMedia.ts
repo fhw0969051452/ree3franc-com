@@ -42,25 +42,25 @@ export const PLAYER_CLIPS: BannerMedia[] = [
   { id: "player-heroine-ville", kind: "video", name: "heroine-ville-energie.mp4", url: heroineClip.url },
   { id: "player-ecureuil-neon", kind: "video", name: "ecureuil-ville-neon.mp4", url: squirrelClip.url },
 ];
-export const getBannerMediaProxyUrl = (id: string) => {
-  return `${API_BASE}/banner-media/${encodeURIComponent(id)}`;
-};
+export const getBannerMediaStaticUrl = (file: string) => `/media/banner/${encodeURIComponent(file)}`;
+export const getBannerAudioStaticUrl = (id: string) => `/audio/banner/${encodeURIComponent(id)}.mp3`;
 
 export const DRIVE_BANNER_MEDIA: BannerMedia[] = bannerMedia.media.map((asset) => {
   if (asset.kind !== "image" && asset.kind !== "video") {
     throw new Error(`Unsupported banner media kind: ${asset.kind}`);
   }
+  if (!asset.publicFile) throw new Error(`Missing public file for banner media: ${asset.id}`);
   return {
     id: `banner-drive-${asset.id}`,
     kind: asset.kind,
     name: asset.title,
-    url: getBannerMediaProxyUrl(asset.id),
+    url: getBannerMediaStaticUrl(asset.publicFile),
   };
 });
 
 export const BANNER_AUDIO_TRACKS = bannerMedia.audio.map((track) => ({
   ...track,
-  url: `/audio/banner/${encodeURIComponent(track.id)}.mp3`,
+  url: getBannerAudioStaticUrl(track.id),
 }));
 
 /**

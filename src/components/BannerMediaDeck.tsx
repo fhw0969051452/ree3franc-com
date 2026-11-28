@@ -2,19 +2,26 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Music2, Play, Volume2, VolumeX, X } from "lucide-react";
 import bannerMedia from "../../supabase/functions/_shared/bannerMedia.json";
 import { pickNextWithoutRepeats } from "@/lib/bannerPlaylist";
-import { getBannerMediaProxyUrl } from "@/lib/footerBannerMedia";
+import { getBannerAudioStaticUrl, getBannerMediaStaticUrl } from "@/lib/footerBannerMedia";
 
 type BannerMedia = {
   kind: "image" | "video";
   id: string;
   title: string;
+  url: string;
 };
 
 const MEDIA: BannerMedia[] = bannerMedia.media.map((asset) => {
   if (asset.kind !== "image" && asset.kind !== "video") {
     throw new Error(`Unsupported banner media kind: ${asset.kind}`);
   }
-  return { kind: asset.kind, id: asset.id, title: asset.title };
+  if (!asset.publicFile) throw new Error(`Missing public file for banner media: ${asset.id}`);
+  return {
+    kind: asset.kind,
+    id: asset.id,
+    title: asset.title,
+    url: getBannerMediaStaticUrl(asset.publicFile),
+  };
 });
 
 const AUDIO = bannerMedia.audio;
@@ -132,7 +139,7 @@ export function BannerMediaDeck({ isActive }: { isActive: boolean }) {
           <video
             key={media.id}
             ref={videoRef}
-            src={getBannerMediaProxyUrl(media.id)}
+            src={media.url}
             autoPlay={isActive}
             muted
             playsInline
@@ -151,7 +158,7 @@ export function BannerMediaDeck({ isActive }: { isActive: boolean }) {
         ) : (
           <img
             key={media.id}
-            src={getBannerMediaProxyUrl(media.id)}
+            src={media.url}
             alt=""
             aria-hidden="true"
             className="banner-ken-burns absolute inset-0 h-full w-full object-cover"
@@ -169,7 +176,7 @@ export function BannerMediaDeck({ isActive }: { isActive: boolean }) {
 
       <audio
         ref={audioRef}
-        src={getBannerMediaProxyUrl(audio.id)}
+        src={getBannerAudioStaticUrl(audio.id)}
         autoPlay={audioVisible}
         muted={audioMuted}
         preload="auto"

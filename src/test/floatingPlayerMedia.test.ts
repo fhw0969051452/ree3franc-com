@@ -23,7 +23,9 @@ describe("médias du lecteur flottant", () => {
     ]);
     expect(items[0]).toMatchObject({ kind: "image", name: "Loups nacrés" });
     expect(items.slice(4).map(({ kind }) => kind)).toEqual(bannerMedia.media.map(({ kind }) => kind));
-    expect(items.slice(4).every(({ url, id }) => url?.includes(`/banner-media/${id.replace("banner-drive-", "")}`))).toBe(true);
+    expect(items.slice(4).every(({ url }, index) =>
+      url === `/media/banner/${bannerMedia.media[index].publicFile}`,
+    )).toBe(true);
 
     const { BANNER_AUDIO_TRACKS } = await import("@/lib/footerBannerMedia");
     expect(BANNER_AUDIO_TRACKS.every(({ url, id }) => url === `/audio/banner/${id}.mp3`)).toBe(true);
