@@ -1,3 +1,21 @@
+import clip67 from '@/assets/background-november/scene-nov28-67.mp4.asset.json';
+import poster67 from '@/assets/background-november/scene-nov28-67.jpg.asset.json';
+import clip68 from '@/assets/background-november/scene-nov28-68.mp4.asset.json';
+import poster68 from '@/assets/background-november/scene-nov28-68.jpg.asset.json';
+import clip69 from '@/assets/background-november/scene-nov28-69.mp4.asset.json';
+import poster69 from '@/assets/background-november/scene-nov28-69.jpg.asset.json';
+import clip70 from '@/assets/background-november/scene-nov28-70.mp4.asset.json';
+import poster70 from '@/assets/background-november/scene-nov28-70.jpg.asset.json';
+import clip71 from '@/assets/background-november/scene-nov28-71.mp4.asset.json';
+import poster71 from '@/assets/background-november/scene-nov28-71.jpg.asset.json';
+import clip72 from '@/assets/background-november/scene-nov28-72.mp4.asset.json';
+import poster72 from '@/assets/background-november/scene-nov28-72.jpg.asset.json';
+import clip73 from '@/assets/background-november/scene-nov28-73.mp4.asset.json';
+import poster73 from '@/assets/background-november/scene-nov28-73.jpg.asset.json';
+import clip74 from '@/assets/background-november/scene-nov28-74.mp4.asset.json';
+import poster74 from '@/assets/background-november/scene-nov28-74.jpg.asset.json';
+import clip75 from '@/assets/background-november/scene-nov28-75.mp4.asset.json';
+import poster75 from '@/assets/background-november/scene-nov28-75.jpg.asset.json';
 import clip0 from '@/assets/background-november/WpOn87fM5525X8wWyPav.mp4.asset.json';
 import poster0 from '@/assets/background-november/WpOn87fM5525X8wWyPav.jpg.asset.json';
 import clip3 from '@/assets/background-november/WpOn87fMX2358wWyPav.mp4.asset.json';
@@ -182,6 +200,16 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-63', theme: 'femme', url: clip62.url, poster: poster62.url, fresh: true, added: 20261123 },
   { id: 'uploaded-64', theme: 'combat', url: clip63.url, poster: poster63.url, fresh: true, added: 20261123 },
   { id: 'uploaded-66', theme: 'voiture', url: clip65.url, poster: poster65.url, fresh: true, added: 20261125 },
+  // Drive folder of 28/11: spaceships over cities, neon dancers, hologram heroine.
+  { id: 'uploaded-67', theme: 'vaisseau-ville', url: clip67.url, poster: poster67.url, fresh: true, added: 20261128 },
+  { id: 'uploaded-68', theme: 'vaisseau-ville', url: clip68.url, poster: poster68.url, fresh: true, added: 20261128 },
+  { id: 'uploaded-69', theme: 'vaisseau-ville', url: clip69.url, poster: poster69.url, fresh: true, added: 20261128 },
+  { id: 'uploaded-70', theme: 'vaisseau-ville', url: clip70.url, poster: poster70.url, fresh: true, added: 20261128 },
+  { id: 'uploaded-71', theme: 'vaisseau-mer', url: clip71.url, poster: poster71.url, fresh: true, added: 20261128 },
+  { id: 'uploaded-72', theme: 'femme', url: clip72.url, poster: poster72.url, fresh: true, added: 20261128 },
+  { id: 'uploaded-73', theme: 'ville', url: clip73.url, poster: poster73.url, fresh: true, added: 20261128 },
+  { id: 'uploaded-74', theme: 'vaisseau-ville', url: clip74.url, poster: poster74.url, fresh: true, added: 20261128 },
+  { id: 'uploaded-75', theme: 'ville', url: clip75.url, poster: poster75.url, fresh: true, added: 20261128 },
 ];
 
 /**
@@ -215,7 +243,7 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-11-25e';
+const ORDER_KEY = 'central:uploaded-background-order:2026-11-28a';
 type Scene = BackgroundScene;
 const recency = (scene: { fresh?: boolean; added?: number }) => scene.added ?? (scene.fresh === true ? 1 : 0);
 

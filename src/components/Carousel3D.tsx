@@ -30,7 +30,19 @@ const itemTitle = (item: AnyItem) =>
  * Using <Html transform> avoids WebGL texture CORS/rate-limit issues that
  * previously left the carousel showing blank plates.
  */
-export const Carousel3D = ({ items = [], onSelect, activeId, spacing = 0.42, paused = false, showLabels = true }: { items: AnyItem[]; onSelect?: (item: AnyItem) => void; activeId?: any; spacing?: number; paused?: boolean; showLabels?: boolean }) => {
+/** Shuffle the cards once per set of titles so every visit shows a different mix. */
+const useShuffledCards = (source: AnyItem[]) => {
+  const signature = source.map((item, i) => item?.id ?? item?.slug ?? item?.title ?? i).join("|");
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  return React.useMemo(() => {
+    const out = [...source];
+    for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+    return out;
+  }, [signature]);
+};
+
+export const Carousel3D = ({ items: sourceItems = [], onSelect, activeId, spacing = 0.42, paused = false, showLabels = true }: { items: AnyItem[]; onSelect?: (item: AnyItem) => void; activeId?: any; spacing?: number; paused?: boolean; showLabels?: boolean }) => {
+  const items = useShuffledCards(sourceItems);
   const groupRef = useRef<any>(null);
   const [hovered, setHovered] = useState<any>(null);
 

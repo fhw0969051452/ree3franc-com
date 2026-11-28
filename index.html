@@ -14,15 +14,15 @@
     <link rel="preconnect" href="https://www.youtube.com" />
     <link rel="dns-prefetch" href="https://www.youtube.com" />
     <link rel="preconnect" href="https://graphql.anilist.co" crossorigin />
-    <link rel="icon" type="image/png" href="/central-app-64-v29.png">
-    <link rel="shortcut icon" type="image/png" href="/central-app-32-v29.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/central-app-16-v29.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/central-app-32-v29.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/central-app-192-v29.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="/central-app-512-v29.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/central-app-180-v29.png" />
+    <link rel="icon" type="image/png" href="/central-app-64-v30.png">
+    <link rel="shortcut icon" type="image/png" href="/central-app-32-v30.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/central-app-16-v30.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/central-app-32-v30.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/central-app-192-v30.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/central-app-512-v30.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/central-app-180-v30.png" />
     <meta name="msapplication-TileColor" content="#f6f3ee" />
-    <meta name="msapplication-TileImage" content="/central-app-192-v29.png" />
+    <meta name="msapplication-TileImage" content="/central-app-192-v30.png" />
     <meta name="msapplication-config" content="none" />
     <link rel="manifest" href="/manifest.json?v=29" />
     <script>
@@ -151,7 +151,7 @@
     "alternateName": ["Central 20158", "Central20158", "Centralc20158", "ree-3", "ree3franc", "Lovanet", "Anime Officiel", "animeofficiel", "anime officiel", "anime-officiel"],
     "description": "animeofficiel.com (Central 20158) rassemble cinéma, répertoire de films, séries et anime, sélection, actualités, magasin et espace membre.",
     "url": "https://animeofficiel.com/",
-    "logo": "https://animeofficiel.com/central-app-512-v29.png",
+    "logo": "https://animeofficiel.com/central-app-512-v30.png",
     "brand": "animeofficiel.com"
   }
   </script>
@@ -184,11 +184,11 @@
 
   <body>
     <script>if(/\/connexion\/?$/.test(location.pathname))document.documentElement.classList.add("ls-dark")</script>
-    <div id="launch-splash" aria-hidden="true"><img src="/central-app-512-v29.png" alt="" width="132" height="132"></div>
+    <div id="launch-splash" aria-hidden="true"><img src="/central-app-512-v30.png" alt="" width="132" height="132"></div><script>(function(){try{var v=[["#ff9a3c","#ff3cac","#fff3e6"],["#00ff9d","#22d3ee","#eafff6"],["#f72585","#ffd60a","#fff0f7"],["#9b5de5","#f15bb5","#f8efff"],["#ff6b35","#2ec4b6","#fff5ee"],["#fee440","#00f5d4","#fffde8"],["#ef476f","#06d6a0","#fff0f3"],["#ffbe0b","#fb5607","#fff8e6"]];var k="launch-splash-cycle",n=(parseInt(localStorage.getItem(k)||"-1",10)+1)%v.length;localStorage.setItem(k,n);var c=v[n],e=document.getElementById("launch-splash");if(e){e.style.setProperty("--ls-a",c[0]);e.style.setProperty("--ls-b",c[1]);e.style.setProperty("--ls-bg",c[2]);e.dataset.variant=n%3}}catch(_){}})()</script>
     <style>
-      #launch-splash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(246,243,238,.92));backdrop-filter:blur(14px);transition:opacity .35s ease,visibility .35s}
-      #launch-splash img{width:min(34vw,148px);height:auto;border-radius:22.5%;box-shadow:0 14px 40px rgba(0,0,0,.18),0 0 0 1.5px rgba(255,255,255,.9) inset;animation:ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both}
-      #launch-splash.done{opacity:0;visibility:hidden}
+      #launch-splash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--ls-a,#fff) 38%,transparent),transparent 42%),linear-gradient(160deg,var(--ls-bg,#fff),color-mix(in srgb,var(--ls-b,#f6f3ee) 22%,#fff));backdrop-filter:blur(14px);transition:opacity .35s ease,visibility .35s}
+      #launch-splash img{width:min(34vw,148px);height:auto;border-radius:22.5%;box-shadow:0 14px 40px rgba(0,0,0,.18),0 0 0 3px var(--ls-a,#fff),0 0 38px 6px color-mix(in srgb,var(--ls-b,#fff) 70%,transparent);animation:ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+      #launch-splash[data-variant="1"] img{border-radius:50%}#launch-splash[data-variant="2"] img{border-radius:12%;transform:rotate(-4deg)}#launch-splash.done{opacity:0;visibility:hidden}
       .ls-dark #launch-splash{background:#080c12}
       @keyframes ls-pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
     </style>
