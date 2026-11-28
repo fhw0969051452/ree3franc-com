@@ -66,10 +66,10 @@ describe("E2E — footer navigation", () => {
     expect(screen.getByTestId("footer-draggable-video").querySelector("img")?.getAttribute("src")).toBe(playerArtwork.url);
   });
 
-  it("plays the proxied playlist and exposes seek, volume, mute, and dismissal controls", () => {
+  it("plays the public static playlist and exposes seek, volume, mute, and dismissal controls", () => {
     render(<AppUnderTest path="/" />);
     const audio = screen.getByTestId("footer-banner-music") as HTMLAudioElement;
-    expect(audio.getAttribute("src")).toContain("/banner-media/");
+    expect(audio.getAttribute("src")).toContain("/audio/banner/");
     expect(audio).toHaveAttribute("controlsList", "nodownload");
     expect(audio.muted).toBe(false);
     expect(screen.getByTestId("footer-banner-audio-seek")).toBeInTheDocument();
@@ -85,7 +85,7 @@ describe("E2E — footer navigation", () => {
     const nextTrackId = Array.from(select.options).find((option) => option.value !== select.value)?.value;
     expect(nextTrackId).toBeDefined();
     fireEvent.change(select, { target: { value: nextTrackId } });
-    expect(audio.getAttribute("src")).toContain(`/banner-media/${nextTrackId}`);
+    expect(audio.getAttribute("src")).toContain(`/audio/banner/${nextTrackId}.mp3`);
 
     const activeTrackId = select.value;
     fireEvent.error(audio);

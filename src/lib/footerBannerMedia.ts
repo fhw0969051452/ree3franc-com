@@ -60,7 +60,7 @@ export const DRIVE_BANNER_MEDIA: BannerMedia[] = bannerMedia.media.map((asset) =
 
 export const BANNER_AUDIO_TRACKS = bannerMedia.audio.map((track) => ({
   ...track,
-  url: getBannerMediaProxyUrl(track.id),
+  url: `/audio/banner/${encodeURIComponent(track.id)}.mp3`,
 }));
 
 /**

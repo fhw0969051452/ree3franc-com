@@ -26,8 +26,8 @@ describe("médias du lecteur flottant", () => {
     expect(items.slice(4).every(({ url, id }) => url?.includes(`/banner-media/${id.replace("banner-drive-", "")}`))).toBe(true);
 
     const { BANNER_AUDIO_TRACKS } = await import("@/lib/footerBannerMedia");
-    expect(BANNER_AUDIO_TRACKS.every(({ url, id }) => url.includes(`/banner-media/${id}`))).toBe(true);
-    expect(BANNER_AUDIO_TRACKS.every(({ url }) => !url.includes("drive.google.com"))).toBe(true);
+    expect(BANNER_AUDIO_TRACKS.every(({ url, id }) => url === `/audio/banner/${id}.mp3`)).toBe(true);
+    expect(BANNER_AUDIO_TRACKS.every(({ url }) => url.startsWith("/audio/banner/"))).toBe(true);
   });
 
   it("retire les anciennes vidéos d'un appareil qui les avait en mémoire, sans toucher aux envois admin", async () => {
