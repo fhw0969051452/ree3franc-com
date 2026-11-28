@@ -14,6 +14,7 @@ import playerArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
 import lionClip from "@/assets/player/lion-samourai-marche.mp4.asset.json";
 import heroineClip from "@/assets/player/heroine-ville-energie.mp4.asset.json";
 import squirrelClip from "@/assets/player/ecureuil-ville-neon.mp4.asset.json";
+import bannerMedia from "@/data/bannerMedia.json";
 
 export type BannerMediaKind = "video" | "image";
 export type BannerMedia = { id: string; kind: BannerMediaKind; name: string; url?: string; path?: string };
@@ -41,6 +42,26 @@ export const PLAYER_CLIPS: BannerMedia[] = [
   { id: "player-heroine-ville", kind: "video", name: "heroine-ville-energie.mp4", url: heroineClip.url },
   { id: "player-ecureuil-neon", kind: "video", name: "ecureuil-ville-neon.mp4", url: squirrelClip.url },
 ];
+const driveFileUrl = (id: string) =>
+  `https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`;
+
+export const DRIVE_BANNER_MEDIA: BannerMedia[] = bannerMedia.media.map((asset) => {
+  if (asset.kind !== "image" && asset.kind !== "video") {
+    throw new Error(`Unsupported banner media kind: ${asset.kind}`);
+  }
+  return {
+    id: `banner-drive-${asset.id}`,
+    kind: asset.kind,
+    name: asset.title,
+    url: driveFileUrl(asset.id),
+  };
+});
+
+export const BANNER_AUDIO_TRACKS = bannerMedia.audio.map((track) => ({
+  ...track,
+  url: driveFileUrl(track.id),
+}));
+
 /**
  * Anciens médias intégrés retirés du lecteur flottant (aucun ne montre de loup) :
  * ils restent proposés dans le panneau des fonds, mais disparaissent aussi du
@@ -55,14 +76,21 @@ const RETIRED_FROM_PLAYER = [
 ];
 const retiredIds = new Set([...RETIRED_BANNER_IDS, ...RETIRED_FROM_PLAYER.map(item => item.id)]);
 const retiredUrls = new Set(RETIRED_FROM_PLAYER.map(item => item.url).filter(Boolean));
-const fallback: Shared = { items: [DEFAULT_BANNER_MEDIA, ...PLAYER_CLIPS], auto: true };
+const BUILT_IN_MEDIA = [...PLAYER_CLIPS, ...DRIVE_BANNER_MEDIA];
+const builtInIds = new Set(BUILT_IN_MEDIA.map((item) => item.id));
+const builtInUrls = new Set(BUILT_IN_MEDIA.map((item) => item.url));
+const fallback: Shared = { items: [DEFAULT_BANNER_MEDIA, ...BUILT_IN_MEDIA], auto: true };
 
 const reconcileBuiltIns = (state: Shared): Shared => {
   const kept = state.items
     .filter((item) => !retiredIds.has(item.id) && !(item.url && retiredUrls.has(item.url)))
-    .filter((item) => item.id !== "default-video" && !item.url?.startsWith("/footer-banner-background."));
-  const clips = PLAYER_CLIPS.filter(clip => !kept.some(item => item.id === clip.id || item.url === clip.url));
-  return { ...state, items: [{ ...DEFAULT_BANNER_MEDIA }, ...clips, ...kept] };
+    .filter((item) =>
+      item.id !== "default-video"
+      && !item.url?.startsWith("/footer-banner-background.")
+      && !builtInIds.has(item.id)
+      && !builtInUrls.has(item.url),
+    );
+  return { ...state, items: [{ ...DEFAULT_BANNER_MEDIA }, ...BUILT_IN_MEDIA, ...kept] };
 };
 
 let shared: Shared = (() => {

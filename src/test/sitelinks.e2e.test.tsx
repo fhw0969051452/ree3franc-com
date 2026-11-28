@@ -1,9 +1,14 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { Footer } from "@/components/Footer";
 import { LocaleProvider } from "@/contexts/LocaleContext";
 import playerArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
+
+vi.mock("@/lib/siteAppearance", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/siteAppearance")>();
+  return { ...actual, loadSiteTheme: vi.fn().mockResolvedValue(undefined) };
+});
 
 // Minimal in-memory routing harness — simulates a click on each footer link
 // and asserts the router lands on the exact internal URL.
@@ -59,5 +64,22 @@ describe("E2E — footer navigation", () => {
     const restore = screen.queryByTestId("footer-video-restore");
     if (restore) fireEvent.click(restore);
     expect(screen.getByTestId("footer-draggable-video").querySelector("img")?.getAttribute("src")).toBe(playerArtwork.url);
+  });
+
+  it("can mute, remove, and restore the floating banner music player", () => {
+    render(<AppUnderTest path="/" />);
+    const audio = screen.getByTestId("footer-banner-music") as HTMLAudioElement;
+    expect(audio).toHaveAttribute("src");
+    expect(audio).toHaveAttribute("controlsList", "nodownload");
+    expect(audio.muted).toBe(true);
+
+    fireEvent.click(screen.getByTestId("footer-banner-music-mute"));
+    expect(audio.muted).toBe(false);
+
+    fireEvent.click(screen.getByTestId("footer-banner-music-dismiss"));
+    expect(screen.getByTestId("footer-banner-music-restore")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("footer-banner-music-restore"));
+    expect(screen.getByTestId("footer-banner-music-mute")).toBeInTheDocument();
   });
 });

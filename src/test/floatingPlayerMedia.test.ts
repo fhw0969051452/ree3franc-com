@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import bannerMedia from "@/data/bannerMedia.json";
 
 /**
  * Lecteur flottant : seulement l'image des loups et les 3 vidéos fournies.
@@ -10,11 +11,18 @@ describe("médias du lecteur flottant", () => {
     localStorage.clear();
   });
 
-  it("garde l'image des loups et ajoute les 3 nouvelles vidéos, rien d'autre", async () => {
+  it("garde l'image des loups en tête puis place les clips et les médias Drive dans la bannière", async () => {
     const lib = await import("@/lib/footerBannerMedia");
     const items = lib.getBannerMediaState().items;
-    expect(items.map(item => item.id)).toEqual(["default-video", "player-lion-samourai", "player-heroine-ville", "player-ecureuil-neon"]);
+    expect(items.map(item => item.id)).toEqual([
+      "default-video",
+      "player-lion-samourai",
+      "player-heroine-ville",
+      "player-ecureuil-neon",
+      ...bannerMedia.media.map(({ id }) => `banner-drive-${id}`),
+    ]);
     expect(items[0]).toMatchObject({ kind: "image", name: "Loups nacrés" });
+    expect(items.slice(4).map(({ kind }) => kind)).toEqual(bannerMedia.media.map(({ kind }) => kind));
   });
 
   it("retire les anciennes vidéos d'un appareil qui les avait en mémoire, sans toucher aux envois admin", async () => {
@@ -30,7 +38,14 @@ describe("médias du lecteur flottant", () => {
     }));
     const lib = await import("@/lib/footerBannerMedia");
     const ids = lib.getBannerMediaState().items.map(item => item.id);
-    expect(ids).toEqual(["default-video", "player-lion-samourai", "player-heroine-ville", "player-ecureuil-neon", "123-abc.mp4"]);
+    expect(ids).toEqual([
+      "default-video",
+      "player-lion-samourai",
+      "player-heroine-ville",
+      "player-ecureuil-neon",
+      ...bannerMedia.media.map(({ id }) => `banner-drive-${id}`),
+      "123-abc.mp4",
+    ]);
   });
 
   it("conserve les anciennes vidéos du lecteur dans le panneau des fonds", async () => {
