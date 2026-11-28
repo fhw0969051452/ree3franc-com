@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import bannerMedia from "@/data/bannerMedia.json";
+import bannerMedia from "../../supabase/functions/_shared/bannerMedia.json";
 
 /**
- * Lecteur flottant : seulement l'image des loups et les 3 vidéos fournies.
- * Les anciennes vidéos quittent le lecteur mais restent dans le panneau des fonds.
+ * La bannière garde son image d'ouverture, puis lit ses clips intégrés et les médias Drive.
+ * Les anciens clips retirés restent disponibles dans le panneau des fonds.
  */
 describe("médias du lecteur flottant", () => {
   beforeEach(() => {
@@ -23,6 +23,11 @@ describe("médias du lecteur flottant", () => {
     ]);
     expect(items[0]).toMatchObject({ kind: "image", name: "Loups nacrés" });
     expect(items.slice(4).map(({ kind }) => kind)).toEqual(bannerMedia.media.map(({ kind }) => kind));
+    expect(items.slice(4).every(({ url, id }) => url?.includes(`/banner-media/${id.replace("banner-drive-", "")}`))).toBe(true);
+
+    const { BANNER_AUDIO_TRACKS } = await import("@/lib/footerBannerMedia");
+    expect(BANNER_AUDIO_TRACKS.every(({ url, id }) => url.includes(`/banner-media/${id}`))).toBe(true);
+    expect(BANNER_AUDIO_TRACKS.every(({ url }) => !url.includes("drive.google.com"))).toBe(true);
   });
 
   it("retire les anciennes vidéos d'un appareil qui les avait en mémoire, sans toucher aux envois admin", async () => {

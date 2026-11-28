@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Music2, Play, Volume2, VolumeX, X } from "lucide-react";
-import bannerMedia from "@/data/bannerMedia.json";
+import bannerMedia from "../../supabase/functions/_shared/bannerMedia.json";
 import { pickNextWithoutRepeats } from "@/lib/bannerPlaylist";
+import { getBannerMediaProxyUrl } from "@/lib/footerBannerMedia";
 
 type BannerMedia = {
   kind: "image" | "video";
@@ -23,9 +24,6 @@ const AUDIO_IDS = AUDIO.map(({ id }) => id);
 if (MEDIA.length === 0 || AUDIO.length === 0) {
   throw new Error("The banner media playlist must not be empty.");
 }
-
-const driveFileUrl = (id: string) =>
-  `https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`;
 
 const randomItem = (ids: string[]) => ids[Math.floor(Math.random() * ids.length)];
 
@@ -134,7 +132,7 @@ export function BannerMediaDeck({ isActive }: { isActive: boolean }) {
           <video
             key={media.id}
             ref={videoRef}
-            src={driveFileUrl(media.id)}
+            src={getBannerMediaProxyUrl(media.id)}
             autoPlay={isActive}
             muted
             playsInline
@@ -153,7 +151,7 @@ export function BannerMediaDeck({ isActive }: { isActive: boolean }) {
         ) : (
           <img
             key={media.id}
-            src={driveFileUrl(media.id)}
+            src={getBannerMediaProxyUrl(media.id)}
             alt=""
             aria-hidden="true"
             className="banner-ken-burns absolute inset-0 h-full w-full object-cover"
@@ -171,7 +169,7 @@ export function BannerMediaDeck({ isActive }: { isActive: boolean }) {
 
       <audio
         ref={audioRef}
-        src={driveFileUrl(audio.id)}
+        src={getBannerMediaProxyUrl(audio.id)}
         autoPlay={audioVisible}
         muted={audioMuted}
         preload="auto"

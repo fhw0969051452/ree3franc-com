@@ -23,3 +23,8 @@ Object.defineProperty(HTMLMediaElement.prototype, "pause", {
   configurable: true,
   value: () => {},
 });
+
+Object.defineProperty(HTMLMediaElement.prototype, "load", {
+  configurable: true,
+  value: () => {},
+});

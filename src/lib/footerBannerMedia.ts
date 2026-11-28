@@ -14,7 +14,7 @@ import playerArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
 import lionClip from "@/assets/player/lion-samourai-marche.mp4.asset.json";
 import heroineClip from "@/assets/player/heroine-ville-energie.mp4.asset.json";
 import squirrelClip from "@/assets/player/ecureuil-ville-neon.mp4.asset.json";
-import bannerMedia from "@/data/bannerMedia.json";
+import bannerMedia from "../../supabase/functions/_shared/bannerMedia.json";
 
 export type BannerMediaKind = "video" | "image";
 export type BannerMedia = { id: string; kind: BannerMediaKind; name: string; url?: string; path?: string };
@@ -42,8 +42,8 @@ export const PLAYER_CLIPS: BannerMedia[] = [
   { id: "player-heroine-ville", kind: "video", name: "heroine-ville-energie.mp4", url: heroineClip.url },
   { id: "player-ecureuil-neon", kind: "video", name: "ecureuil-ville-neon.mp4", url: squirrelClip.url },
 ];
-const driveFileUrl = (id: string) =>
-  `https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`;
+const bannerMediaProxy = `${API_BASE.replace(/\/api\/?$/, "")}/banner-media`;
+export const getBannerMediaProxyUrl = (id: string) => `${bannerMediaProxy}/${encodeURIComponent(id)}`;
 
 export const DRIVE_BANNER_MEDIA: BannerMedia[] = bannerMedia.media.map((asset) => {
   if (asset.kind !== "image" && asset.kind !== "video") {
@@ -53,13 +53,13 @@ export const DRIVE_BANNER_MEDIA: BannerMedia[] = bannerMedia.media.map((asset) =
     id: `banner-drive-${asset.id}`,
     kind: asset.kind,
     name: asset.title,
-    url: driveFileUrl(asset.id),
+    url: getBannerMediaProxyUrl(asset.id),
   };
 });
 
 export const BANNER_AUDIO_TRACKS = bannerMedia.audio.map((track) => ({
   ...track,
-  url: driveFileUrl(track.id),
+  url: getBannerMediaProxyUrl(track.id),
 }));
 
 /**

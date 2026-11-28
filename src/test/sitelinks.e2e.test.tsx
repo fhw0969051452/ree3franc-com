@@ -66,15 +66,31 @@ describe("E2E — footer navigation", () => {
     expect(screen.getByTestId("footer-draggable-video").querySelector("img")?.getAttribute("src")).toBe(playerArtwork.url);
   });
 
-  it("can mute, remove, and restore the floating banner music player", () => {
+  it("plays the proxied playlist and exposes seek, volume, mute, and dismissal controls", () => {
     render(<AppUnderTest path="/" />);
     const audio = screen.getByTestId("footer-banner-music") as HTMLAudioElement;
-    expect(audio).toHaveAttribute("src");
+    expect(audio.getAttribute("src")).toContain("/banner-media/");
     expect(audio).toHaveAttribute("controlsList", "nodownload");
-    expect(audio.muted).toBe(true);
+    expect(audio.muted).toBe(false);
+    expect(screen.getByTestId("footer-banner-audio-seek")).toBeInTheDocument();
+    expect(screen.getByTestId("footer-banner-audio-volume")).toBeInTheDocument();
+    expect(screen.getByTestId("footer-banner-audio-select")).toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId("footer-banner-music-mute"));
+    expect(audio.muted).toBe(true);
+    fireEvent.click(screen.getByTestId("footer-banner-music-mute"));
     expect(audio.muted).toBe(false);
+
+    const select = screen.getByTestId("footer-banner-audio-select") as HTMLSelectElement;
+    const nextTrackId = Array.from(select.options).find((option) => option.value !== select.value)?.value;
+    expect(nextTrackId).toBeDefined();
+    fireEvent.change(select, { target: { value: nextTrackId } });
+    expect(audio.getAttribute("src")).toContain(`/banner-media/${nextTrackId}`);
+
+    const activeTrackId = select.value;
+    fireEvent.error(audio);
+    expect(screen.getByTestId("footer-banner-audio-error")).toBeInTheDocument();
+    expect(select.value).toBe(activeTrackId);
 
     fireEvent.click(screen.getByTestId("footer-banner-music-dismiss"));
     expect(screen.getByTestId("footer-banner-music-restore")).toBeInTheDocument();

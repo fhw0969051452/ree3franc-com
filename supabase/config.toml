@@ -1,6 +1,9 @@
 project_id = "pvgfxzzwuhjhfqsiylpr"
 
 [functions]
+  [functions.banner-media]
+    verify_jwt = false
+
   [functions.auth-email-hook]
     verify_jwt = false
 

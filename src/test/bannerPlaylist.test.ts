@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import bannerMedia from "../data/bannerMedia.json";
+import bannerMedia from "../../supabase/functions/_shared/bannerMedia.json";
 import { pickNextWithoutRepeats } from "../lib/bannerPlaylist";
 
 describe("banner playlist", () => {
