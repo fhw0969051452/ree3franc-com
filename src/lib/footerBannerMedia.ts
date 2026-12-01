@@ -14,6 +14,13 @@ import playerArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
 import lionClip from "@/assets/player/lion-samourai-marche.mp4.asset.json";
 import heroineClip from "@/assets/player/heroine-ville-energie.mp4.asset.json";
 import squirrelClip from "@/assets/player/ecureuil-ville-neon.mp4.asset.json";
+import decClip2 from "@/assets/player/player-clip-dec-2.mp4.asset.json";
+import decClip3 from "@/assets/player/player-clip-dec-3.mp4.asset.json";
+import decClip4 from "@/assets/player/player-clip-dec-4.mp4.asset.json";
+import decClip5 from "@/assets/player/player-clip-dec-5.mp4.asset.json";
+import decClip6 from "@/assets/player/player-clip-dec-6.mp4.asset.json";
+import decClip7 from "@/assets/player/player-clip-dec-7.mp4.asset.json";
+import decClip8 from "@/assets/player/player-clip-dec-8.mp4.asset.json";
 import bannerMedia from "../../supabase/functions/_shared/bannerMedia.json";
 
 export type BannerMediaKind = "video" | "image";
@@ -38,9 +45,19 @@ export const DEFAULT_BANNER_MEDIA: BannerMedia = {
 type Shared = { items: BannerMedia[]; auto: boolean };
 /** Vidéos du lecteur flottant, de la plus récente à la plus ancienne (l'image des loups reste en tête). */
 export const PLAYER_CLIPS: BannerMedia[] = [
-  { id: "player-lion-samourai", kind: "video", name: "lion-samourai-marche.mp4", url: lionClip.url },
-  { id: "player-heroine-ville", kind: "video", name: "heroine-ville-energie.mp4", url: heroineClip.url },
-  { id: "player-ecureuil-neon", kind: "video", name: "ecureuil-ville-neon.mp4", url: squirrelClip.url },
+  { id: "player-dec-2", kind: "video", name: "Clip 01", url: decClip2.url },
+  { id: "player-dec-3", kind: "video", name: "Clip 02", url: decClip3.url },
+  { id: "player-dec-4", kind: "video", name: "Clip 03", url: decClip4.url },
+  { id: "player-dec-5", kind: "video", name: "Clip 04", url: decClip5.url },
+  { id: "player-dec-6", kind: "video", name: "Clip 05", url: decClip6.url },
+  { id: "player-dec-7", kind: "video", name: "Clip 06", url: decClip7.url },
+  { id: "player-dec-8", kind: "video", name: "Clip 07", url: decClip8.url },
+];
+/** Vidéos et clips retirés du lecteur le 1er décembre : gardés dans le panneau des fonds. */
+export const RETIRED_PLAYER_CLIPS = [
+  { id: "player-lion-samourai", name: "Lion samouraï", url: lionClip.url },
+  { id: "player-heroine-ville", name: "Héroïne ville", url: heroineClip.url },
+  { id: "player-ecureuil-neon", name: "Écureuil néon", url: squirrelClip.url },
 ];
 export const getBannerMediaStaticUrl = (file: string) => `/media/banner/${encodeURIComponent(file)}`;
 export const getBannerAudioStaticUrl = (id: string) => `/audio/banner/${encodeURIComponent(id)}.mp3`;
@@ -58,6 +75,9 @@ export const DRIVE_BANNER_MEDIA: BannerMedia[] = bannerMedia.media.map((asset) =
   };
 });
 
+/** Vidéos Drive retirées du lecteur (les images restent) ; gardées dans le panneau des fonds. */
+export const RETIRED_DRIVE_BANNER_VIDEOS = DRIVE_BANNER_MEDIA.filter((item) => item.kind === "video");
+
 export const BANNER_AUDIO_TRACKS = bannerMedia.audio.map((track) => ({
   ...track,
   url: getBannerAudioStaticUrl(track.id),
@@ -74,10 +94,11 @@ const RETIRED_FROM_PLAYER = [
   { id: "banner-7856586868", url: undefined },
   { id: "banner-455555223", url: undefined },
   { id: "banner-896829f9", url: undefined },
+  ...[...RETIRED_PLAYER_CLIPS, ...RETIRED_DRIVE_BANNER_VIDEOS].map(clip => ({ id: clip.id, url: clip.url })),
 ];
 const retiredIds = new Set([...RETIRED_BANNER_IDS, ...RETIRED_FROM_PLAYER.map(item => item.id)]);
 const retiredUrls = new Set(RETIRED_FROM_PLAYER.map(item => item.url).filter(Boolean));
-const BUILT_IN_MEDIA = [...PLAYER_CLIPS, ...DRIVE_BANNER_MEDIA];
+const BUILT_IN_MEDIA = [...PLAYER_CLIPS, ...DRIVE_BANNER_MEDIA.filter((item) => item.kind === "image")];
 const builtInIds = new Set(BUILT_IN_MEDIA.map((item) => item.id));
 const builtInUrls = new Set(BUILT_IN_MEDIA.map((item) => item.url));
 const fallback: Shared = { items: [DEFAULT_BANNER_MEDIA, ...BUILT_IN_MEDIA], auto: true };
@@ -111,7 +132,8 @@ let shared: Shared = (() => {
   } catch { /* ignore */ }
   return reconcileBuiltIns(fallback);
 })();
-let index = (() => { try { return Number(localStorage.getItem(INDEX_KEY)) || 0; } catch { return 0; } })();
+// Nouveau départ aléatoire à chaque chargement de page, pour ne pas toujours commencer par le même média.
+let index = shared.items.length ? Math.floor(Math.random() * shared.items.length) : 0;
 
 /**
  * Ordre de lecture aléatoire non répétitif : chaque média passe une fois avant
@@ -145,11 +167,7 @@ const loadPlayOrder = (): string[] => {
   const ids = shared.items.map(m => m.id);
   if (!playOrderLoaded) {
     playOrderLoaded = true;
-    try {
-      const raw = localStorage.getItem(ORDER_KEY);
-      const parsed = raw ? JSON.parse(raw) : null;
-      if (Array.isArray(parsed)) playOrder = parsed.filter((x: unknown): x is string => typeof x === "string" && ids.includes(x));
-    } catch { /* ignore */ }
+    // Nouveau tirage mélangé à chaque chargement de page (l'ordre précédent n'est pas repris).
   }
   const kept = (playOrder ?? []).filter(id => ids.includes(id));
   const missing = shuffleIds(ids.filter(id => !kept.includes(id)));

@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import bannerMedia from "../../supabase/functions/_shared/bannerMedia.json";
 
+const images = bannerMedia.media.filter(({ kind }) => kind === "image");
+
 /**
  * La bannière garde son image d'ouverture, puis lit ses clips intégrés et les médias Drive.
  * Les anciens clips retirés restent disponibles dans le panneau des fonds.
@@ -16,15 +18,12 @@ describe("médias du lecteur flottant", () => {
     const items = lib.getBannerMediaState().items;
     expect(items.map(item => item.id)).toEqual([
       "default-video",
-      "player-lion-samourai",
-      "player-heroine-ville",
-      "player-ecureuil-neon",
-      ...bannerMedia.media.map(({ id }) => `banner-drive-${id}`),
+      ...[2, 3, 4, 5, 6, 7, 8].map(n => `player-dec-${n}`),
+      ...images.map(({ id }) => `banner-drive-${id}`),
     ]);
     expect(items[0]).toMatchObject({ kind: "image", name: "Loups nacrés" });
-    expect(items.slice(4).map(({ kind }) => kind)).toEqual(bannerMedia.media.map(({ kind }) => kind));
-    expect(items.slice(4).every(({ url }, index) =>
-      url === `/media/banner/${bannerMedia.media[index].publicFile}`,
+    expect(items.slice(8).every(({ url }, index) =>
+      url === `/media/banner/${images[index].publicFile}`,
     )).toBe(true);
 
     const { BANNER_AUDIO_TRACKS } = await import("@/lib/footerBannerMedia");
@@ -47,12 +46,21 @@ describe("médias du lecteur flottant", () => {
     const ids = lib.getBannerMediaState().items.map(item => item.id);
     expect(ids).toEqual([
       "default-video",
-      "player-lion-samourai",
-      "player-heroine-ville",
-      "player-ecureuil-neon",
-      ...bannerMedia.media.map(({ id }) => `banner-drive-${id}`),
+      ...[2, 3, 4, 5, 6, 7, 8].map(n => `player-dec-${n}`),
+      ...images.map(({ id }) => `banner-drive-${id}`),
       "123-abc.mp4",
     ]);
+  });
+
+  it("déplace les vidéos retirées le 1er décembre dans le panneau des fonds", async () => {
+    const { BACKGROUND_VIDEOS } = await import("@/lib/backgroundVideos");
+    const lib = await import("@/lib/footerBannerMedia");
+    const urls = new Set(BACKGROUND_VIDEOS.map(v => v.url));
+    const playerUrls = new Set(lib.getBannerMediaState().items.map(i => i.url));
+    for (const clip of [...lib.RETIRED_PLAYER_CLIPS, ...lib.RETIRED_DRIVE_BANNER_VIDEOS]) {
+      expect(urls.has(clip.url!)).toBe(true);
+      expect(playerUrls.has(clip.url)).toBe(false);
+    }
   });
 
   it("conserve les anciennes vidéos du lecteur dans le panneau des fonds", async () => {

@@ -4,7 +4,7 @@ import playerArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDownToLine, Bot, Compass, Film, Home, Mail, Music2, Newspaper, Pause, Play, ShoppingBag, SkipBack, SkipForward, SlidersHorizontal, Trophy, HeartHandshake, Upload, UserRound, Video, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowDownToLine, Eye, EyeOff, Bot, Compass, Film, Home, Mail, Music2, Newspaper, Pause, Play, ShoppingBag, SkipBack, SkipForward, SlidersHorizontal, Trophy, HeartHandshake, Upload, UserRound, Video, Volume2, VolumeX, X } from "lucide-react";
 import { BANNER_AUDIO_TRACKS, BANNER_MEDIA_EVENT, countBannerVideos, getBannerMediaState, loadBannerMedia, pickMultiVideos, resolveBannerMediaUrl, stepBannerMedia, peekNextBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
 import { pickNextWithoutRepeats } from "@/lib/bannerPlaylist";
 import { createMixer, type MixerEngine } from "@/lib/studioMixer";
@@ -113,6 +113,7 @@ export const Footer = () => {
   const [bannerAudioTime, setBannerAudioTime] = useState(0);
   const [bannerAudioDuration, setBannerAudioDuration] = useState(0);
   const [musicImportOpen, setMusicImportOpen] = useState(false);
+  const [bannerMediaHidden, setBannerMediaHidden] = useState(false);
   const [uploadedAudio, setUploadedAudio] = useState<{ url: string } | null>(null);
   const [uploadedAudioError, setUploadedAudioError] = useState("");
   const audioFileInputRef = useRef<HTMLInputElement>(null);
@@ -753,7 +754,9 @@ export const Footer = () => {
             data-testid="footer-banner-music"
           />
           <div className="absolute inset-0 overflow-hidden rounded-2xl" data-banner-depth>
-            <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} id={resolvedMedia?.media.id || 'fallback'} src={resolvedMedia?.url || FOOTER_BACKGROUND_IMAGE} kind={resolvedMedia?.media.kind || 'image'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} preloadSrc={mediaState.auto && currentMedia?.kind === 'video' ? peekNextBannerMedia()?.url : undefined} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={!resolvedMedia || resolvedMedia.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
+            {!bannerMediaHidden && (
+              <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} id={resolvedMedia?.media.id || 'fallback'} src={resolvedMedia?.url || FOOTER_BACKGROUND_IMAGE} kind={resolvedMedia?.media.kind || 'image'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} preloadSrc={mediaState.auto && currentMedia?.kind === 'video' ? peekNextBannerMedia()?.url : undefined} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={!resolvedMedia || resolvedMedia.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
+            )}
             {bannerAudioVisible ? (
               <section
                 className="glass3d-panel absolute inset-x-2 bottom-2 z-[7] rounded-xl border border-white/40 bg-black/55 p-3 text-white shadow-2xl backdrop-blur-xl"
@@ -915,6 +918,19 @@ export const Footer = () => {
               </div>
             </div>
           </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            type="button"
+            onClick={() => setBannerMediaHidden((hidden) => !hidden)}
+            className="floating-player-neon absolute right-[9rem] top-2 z-[7] h-10 w-10"
+            aria-label={bannerMediaHidden ? "Afficher les vidéos et images" : "Masquer les vidéos et images"}
+            title={bannerMediaHidden ? "Afficher les vidéos et images" : "Masquer les vidéos et images"}
+            aria-pressed={bannerMediaHidden}
+            data-testid="footer-media-hide-toggle"
+          >
+            {bannerMediaHidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+          </Button>
           <Button variant="ghost" size="icon"
             type="button"
             onClick={() => setMusicImportOpen((open) => !open)}

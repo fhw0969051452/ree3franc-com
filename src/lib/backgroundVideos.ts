@@ -29,6 +29,7 @@ import { importedBackgroundVideos } from "@/lib/importedBackgroundVideos";
 import { DRIVE_MIX_VIDEOS } from "@/lib/driveMixVideos";
 import { MIX_BANNER } from "@/lib/mixedVideos";
 import { additionalFloatingVideos } from "@/lib/additionalFloatingVideos";
+import { RETIRED_PLAYER_CLIPS, RETIRED_DRIVE_BANNER_VIDEOS } from "@/lib/footerBannerMedia";
 import playerClip from "@/assets/banner-5865856868638.webm.asset.json";
 import playerGroup from "@/assets/7856586868.webp.asset.json";
 import playerTerrace from "@/assets/455555223.webp.asset.json";
@@ -56,6 +57,9 @@ export const PLAYER_ARCHIVE_MEDIA: BackgroundVideoOption[] = [
   { id: "bg-player-clip", label: "Fond lecteur 01", url: playerClip.url, mediaType: "video" },
   ...[...additionalFloatingVideos, ...MIX_BANNER].map((clip, i) => ({
     id: `bg-player-${clip.id}`, label: `Fond lecteur ${String(i + 2).padStart(2, "0")}`, url: clip.url, mediaType: "video" as const,
+  })),
+  ...[...RETIRED_PLAYER_CLIPS, ...RETIRED_DRIVE_BANNER_VIDEOS].filter((clip): clip is typeof clip & { url: string } => Boolean(clip.url)).map((clip) => ({
+    id: `bg-player-${clip.id}`, label: `Lecteur · ${clip.name}`, url: clip.url, mediaType: "video" as const,
   })),
   { id: "bg-player-img-group", label: "Image lecteur 1", url: playerGroup.url, mediaType: "image" },
   { id: "bg-player-img-terrace", label: "Image lecteur 2", url: playerTerrace.url, mediaType: "image" },
