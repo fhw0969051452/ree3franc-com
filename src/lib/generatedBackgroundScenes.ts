@@ -44,8 +44,6 @@ import clip25 from '@/assets/background-november/heros-vaisseau-fleuve.mp4.asset
 import poster25 from '@/assets/background-november/heros-vaisseau-fleuve.jpg.asset.json';
 import clip26 from '@/assets/background-november/vaisseau-ocean-autoroute.mp4.asset.json';
 import poster26 from '@/assets/background-november/vaisseau-ocean-autoroute.jpg.asset.json';
-import clip27 from '@/assets/background-november/vaisseau-ciel-tours.mp4.asset.json';
-import poster27 from '@/assets/background-november/vaisseau-ciel-tours.jpg.asset.json';
 import clip29 from '@/assets/background-november/vaisseau-ciel-drive-04.mp4.asset.json';
 import poster29 from '@/assets/background-november/vaisseau-ciel-drive-04.jpg.asset.json';
 import clip30 from '@/assets/background-november/vaisseau-mer-drive-05.mp4.asset.json';
@@ -102,8 +100,6 @@ import clip58 from '@/assets/background-november/homme-portail-cite-verte-01.mp4
 import poster58 from '@/assets/background-november/homme-portail-cite-verte-01.jpg.asset.json';
 import clip61 from '@/assets/background-november/femme-cite-verte-01.mp4.asset.json';
 import poster61 from '@/assets/background-november/femme-cite-verte-01.jpg.asset.json';
-import clip63 from '@/assets/background-november/combat-guerrieres-cite-01.mp4.asset.json';
-import poster63 from '@/assets/background-november/combat-guerrieres-cite-01.jpg.asset.json';
 import clip65 from '@/assets/background-november/voiture-course-neon-02.mp4.asset.json';
 import poster65 from '@/assets/background-november/voiture-course-neon-02.jpg.asset.json';
 import clip2612_1 from '@/assets/background-november/bg-2612-01.mp4.asset.json';
@@ -122,6 +118,10 @@ import clip2612_7 from '@/assets/background-november/bg-2612-07.mp4.asset.json';
 import poster2612_7 from '@/assets/background-november/bg-2612-07.jpg.asset.json';
 import clip2612_8 from '@/assets/background-november/bg-2612-08.mp4.asset.json';
 import poster2612_8 from '@/assets/background-november/bg-2612-08.jpg.asset.json';
+import clip2612_9 from '@/assets/background-november/bg-2612-09.mp4.asset.json';
+import poster2612_9 from '@/assets/background-november/bg-2612-09.jpg.asset.json';
+import clip2612_10 from '@/assets/background-november/bg-2612-10.mp4.asset.json';
+import poster2612_10 from '@/assets/background-november/bg-2612-10.jpg.asset.json';
 
 /** `added` (YYYYMMDD) ranks recent uploads so the newest batch leads its theme. */
 export type BackgroundScene = { id: string; theme: string; url: string; poster: string; fresh?: boolean; added?: number };
@@ -145,7 +145,6 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-26', theme: 'heros', url: clip25.url, poster: poster25.url, fresh: true, added: 20261116 },
   // Vidéos ajoutées le 19/11/2026 : trois vaisseaux, en tête de leur thème.
   { id: 'uploaded-27', theme: 'vaisseau', url: clip26.url, poster: poster26.url, fresh: true, added: 20261119 },
-  { id: 'uploaded-28', theme: 'vaisseau', url: clip27.url, poster: poster27.url, fresh: true, added: 20261119 },
   // Vidéos ajoutées le 20/11/2026 (dossier Drive) : vaisseaux mer/ville/ciel et héros, en tête de leur thème.
   { id: 'uploaded-30', theme: 'vaisseau-ciel', url: clip29.url, poster: poster29.url, fresh: true, added: 20261120 },
   { id: 'uploaded-31', theme: 'vaisseau-mer', url: clip30.url, poster: poster30.url, fresh: true, added: 20261120 },
@@ -178,7 +177,6 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-58', theme: 'vaisseau-mer', url: clip57.url, poster: poster57.url, fresh: true, added: 20261123 },
   { id: 'uploaded-59', theme: 'homme', url: clip58.url, poster: poster58.url, fresh: true, added: 20261123 },
   { id: 'uploaded-62', theme: 'femme', url: clip61.url, poster: poster61.url, fresh: true, added: 20261123 },
-  { id: 'uploaded-64', theme: 'combat', url: clip63.url, poster: poster63.url, fresh: true, added: 20261123 },
   { id: 'uploaded-66', theme: 'voiture', url: clip65.url, poster: poster65.url, fresh: true, added: 20261125 },
   // Drive folder of 28/11: spaceships over cities, neon dancers, hologram heroine.
   { id: 'uploaded-67', theme: 'vaisseau-ville', url: clip67.url, poster: poster67.url, fresh: true, added: 20261128 },
@@ -199,6 +197,8 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-81', theme: 'voiture', url: clip2612_6.url, poster: poster2612_6.url, fresh: true, added: 20261204 },
   { id: 'uploaded-82', theme: 'voiture', url: clip2612_7.url, poster: poster2612_7.url, fresh: true, added: 20261204 },
   { id: 'uploaded-83', theme: 'vaisseau-ciel', url: clip2612_8.url, poster: poster2612_8.url, fresh: true, added: 20261204 },
+  { id: 'uploaded-84', theme: 'combat', url: clip2612_9.url, poster: poster2612_9.url, fresh: true, added: 20261204 },
+  { id: 'uploaded-85', theme: 'vaisseau-ville', url: clip2612_10.url, poster: poster2612_10.url, fresh: true, added: 20261204 },
 ];
 
 /**
@@ -232,7 +232,7 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-12-04b';
+const ORDER_KEY = 'central:uploaded-background-order:2026-12-04d';
 type Scene = BackgroundScene;
 const recency = (scene: { fresh?: boolean; added?: number }) => scene.added ?? (scene.fresh === true ? 1 : 0);
 

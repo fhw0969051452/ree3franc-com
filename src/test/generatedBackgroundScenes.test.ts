@@ -42,12 +42,12 @@ describe('generated full-background playlist', () => {
     localStorage.setItem('central:uploaded-background-order:2026-11-25e', JSON.stringify(['uploaded-65', ...GENERATED_BACKGROUND_SCENES.map(scene => scene.id)]));
     expect(getMixedBackgroundScenes().some(scene => scene.id === 'uploaded-65')).toBe(false);
   });
-  it('opens with the 23/11 warriors, snow heroine, spaceship and portal man, alternates themes, newest first per theme, wolves at the end of the cycle', () => {
+  it('alternates themes, puts the newest clips first per theme and keeps wolves at the end of the cycle', () => {
     for (let seed = 1; seed <= 50; seed++) {
       const ordered = orderBackgroundScenes(GENERATED_BACKGROUND_SCENES, seeded(seed));
       expect(ordered.slice(0, 5).map(scene => scene.theme)).toEqual(['combat', 'femme', 'vaisseau-mer', 'homme', 'heros']);
-      // The 23/11 Drive clips open the cycle: warriors, heroine, spaceship, portal man.
-      expect(ordered[0].id).toBe('uploaded-64');
+      // The new Anubis battle, heroine, spaceship and portal man open the cycle.
+      expect(ordered[0].id).toBe('uploaded-84');
       expect(ordered[1].id).toBe('uploaded-72');
       expect(ordered[2].id).toBe('uploaded-71');
       expect(ordered[3].id).toBe('uploaded-59');
@@ -72,8 +72,8 @@ describe('generated full-background playlist', () => {
       expect(ordered.filter(scene => scene.theme === 'voiture').slice(0, 4).map(scene => scene.id).sort()).toEqual(newCars);
       const olderCars = ['uploaded-49', 'uploaded-50', 'uploaded-51', 'uploaded-52', 'uploaded-53', 'uploaded-54', 'uploaded-55', 'uploaded-66'];
       expect(ordered.filter(scene => scene.theme === 'voiture').slice(4, 12).map(scene => scene.id).sort()).toEqual(olderCars);
-      // The two spaceship clips of 19/11 still lead the spaceship theme.
-      expect(ordered.filter(scene => scene.theme === 'vaisseau').slice(0, 2).map(scene => scene.id).sort()).toEqual(['uploaded-27', 'uploaded-28']);
+      // The remaining 19/11 spaceship still leads that theme.
+      expect(ordered.filter(scene => scene.theme === 'vaisseau')[0].id).toBe('uploaded-27');
     }
   });
   it('removes the warrior women with the black wolf and the spaceship racing over the water', () => {
@@ -84,10 +84,26 @@ describe('generated full-background playlist', () => {
       expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.url.includes(file))).toBe(false);
     }
   });
+  it('removes the bearded man with the forehead ship and the blonde hologram warrior', () => {
+    for (const id of ['uploaded-28', 'uploaded-64']) {
+      expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.id === id)).toBe(false);
+    }
+    for (const file of ['vaisseau-ciel-tours', 'combat-guerrieres-cite-01']) {
+      expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.url.includes(file))).toBe(false);
+    }
+  });
   it('removes the white tracksuit man, white-boot women, caped heroes on ships and the man with the wolf', () => {
     for (const id of ['uploaded-01', 'uploaded-05', 'uploaded-08', 'uploaded-10', 'uploaded-12', 'uploaded-63', 'uploaded-25', 'uploaded-45', 'uploaded-46', 'uploaded-61']) {
       expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.id === id)).toBe(false);
     }
+  });
+  it('includes the Anubis battle and the night-city ship once, with numbered source-free filenames', () => {
+    const additions = GENERATED_BACKGROUND_SCENES.filter(scene => scene.id === 'uploaded-84' || scene.id === 'uploaded-85');
+    expect(additions.map(scene => scene.id).sort()).toEqual(['uploaded-84', 'uploaded-85']);
+    expect(additions.find(scene => scene.id === 'uploaded-84')?.theme).toBe('combat');
+    expect(additions.find(scene => scene.id === 'uploaded-85')?.theme).toBe('vaisseau-ville');
+    expect(additions.find(scene => scene.id === 'uploaded-84')?.url).toContain('bg-2612-09.mp4');
+    expect(additions.find(scene => scene.id === 'uploaded-85')?.url).toContain('bg-2612-10.mp4');
   });
   it('keeps the order across reloads', () => {
     const first = getMixedBackgroundScenes().map(scene => scene.id);

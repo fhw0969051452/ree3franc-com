@@ -265,3 +265,8 @@
 
 ## Demande du 20 nov 2026
 - [x] Page admin du diaporama de fond (/admin/diaporama) : ajouter, trier, supprimer/remettre les vidéos sans passer par le chat.
+
+## Retraits du 4 déc. 2026 — fond du site
+- [x] Retirer la vidéo de l’homme barbu avec un petit vaisseau holographique au front : uploaded-28 / vaisseau-ciel-tours.
+- [x] Retirer aussi la vidéo des nouvelles captures de cité futuriste verte et de guerrière blonde à l’écran holographique : uploaded-64 / combat-guerrieres-cite-01.
+- [x] Ajouter les deux vidéos reçues à 17:52 au diaporama : uploaded-84 / combat Anubis (bg-2612-09) et uploaded-85 / vaisseau en ville nocturne (bg-2612-10), uniques, durée intacte et plus récentes en tête de leur thème.
