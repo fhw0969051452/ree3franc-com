@@ -16,20 +16,10 @@ import clip74 from '@/assets/background-november/scene-nov28-74.mp4.asset.json';
 import poster74 from '@/assets/background-november/scene-nov28-74.jpg.asset.json';
 import clip75 from '@/assets/background-november/scene-nov28-75.mp4.asset.json';
 import poster75 from '@/assets/background-november/scene-nov28-75.jpg.asset.json';
-import clip0 from '@/assets/background-november/WpOn87fM5525X8wWyPav.mp4.asset.json';
-import poster0 from '@/assets/background-november/WpOn87fM5525X8wWyPav.jpg.asset.json';
 import clip3 from '@/assets/background-november/WpOn87fMX2358wWyPav.mp4.asset.json';
 import poster3 from '@/assets/background-november/WpOn87fMX2358wWyPav.jpg.asset.json';
-import clip4 from '@/assets/background-november/WpOn87fMX844wWyPav.mp4.asset.json';
-import poster4 from '@/assets/background-november/WpOn87fMX844wWyPav.jpg.asset.json';
-import clip7 from '@/assets/background-november/WpOn87fMX8558888888458wWyPav.mp4.asset.json';
-import poster7 from '@/assets/background-november/WpOn87fMX8558888888458wWyPav.jpg.asset.json';
 import clip8 from '@/assets/background-november/WpOn87fMX8w4477WyPav.mp4.asset.json';
 import poster8 from '@/assets/background-november/WpOn87fMX8w4477WyPav.jpg.asset.json';
-import clip9 from '@/assets/background-november/WpOn87fMX8w5252WyPav.mp4.asset.json';
-import poster9 from '@/assets/background-november/WpOn87fMX8w5252WyPav.jpg.asset.json';
-import clip11 from '@/assets/background-november/WpOn87fMX8w74458WyPav.mp4.asset.json';
-import poster11 from '@/assets/background-november/WpOn87fMX8w74458WyPav.jpg.asset.json';
 import clip13 from '@/assets/background-november/WpOn87fM55522X02258wWyPav.mp4.asset.json';
 import poster13 from '@/assets/background-november/WpOn87fM55522X02258wWyPav.jpg.asset.json';
 import clip14 from '@/assets/background-november/WpOn871214521M55522X8wWyPav.mp4.asset.json';
@@ -50,8 +40,6 @@ import clip22 from '@/assets/background-november/WpOn87fM5552411442X8wWyPav.mp4.
 import poster22 from '@/assets/background-november/WpOn87fM5552411442X8wWyPav.jpg.asset.json';
 import clip23 from '@/assets/background-november/WpOn87fM5515241442X8wWyPav.mp4.asset.json';
 import poster23 from '@/assets/background-november/WpOn87fM5515241442X8wWyPav.jpg.asset.json';
-import clip24 from '@/assets/background-november/heros-vaisseau-ville.mp4.asset.json';
-import poster24 from '@/assets/background-november/heros-vaisseau-ville.jpg.asset.json';
 import clip25 from '@/assets/background-november/heros-vaisseau-fleuve.mp4.asset.json';
 import poster25 from '@/assets/background-november/heros-vaisseau-fleuve.jpg.asset.json';
 import clip26 from '@/assets/background-november/vaisseau-ocean-autoroute.mp4.asset.json';
@@ -90,10 +78,6 @@ import clip42 from '@/assets/background-november/vaisseau-mer-drive-17.mp4.asset
 import poster42 from '@/assets/background-november/vaisseau-mer-drive-17.jpg.asset.json';
 import clip43 from '@/assets/background-november/vaisseau-ville-drive-18.mp4.asset.json';
 import poster43 from '@/assets/background-november/vaisseau-ville-drive-18.jpg.asset.json';
-import clip44 from '@/assets/background-november/heros-jetboat-ville-01.mp4.asset.json';
-import poster44 from '@/assets/background-november/heros-jetboat-ville-01.jpg.asset.json';
-import clip45 from '@/assets/background-november/heros-jetboat-ocean-02.mp4.asset.json';
-import poster45 from '@/assets/background-november/heros-jetboat-ocean-02.jpg.asset.json';
 import clip46 from '@/assets/background-november/heros-espace-ville-03.mp4.asset.json';
 import poster46 from '@/assets/background-november/heros-espace-ville-03.jpg.asset.json';
 import clip48 from '@/assets/background-november/voiture-desert-05.mp4.asset.json';
@@ -120,28 +104,35 @@ import clip58 from '@/assets/background-november/homme-portail-cite-verte-01.mp4
 import poster58 from '@/assets/background-november/homme-portail-cite-verte-01.jpg.asset.json';
 import clip59 from '@/assets/background-november/ville-loup-cite-verte-01.mp4.asset.json';
 import poster59 from '@/assets/background-november/ville-loup-cite-verte-01.jpg.asset.json';
-import clip60 from '@/assets/background-november/loup-noir-ruines-01.mp4.asset.json';
-import poster60 from '@/assets/background-november/loup-noir-ruines-01.jpg.asset.json';
 import clip61 from '@/assets/background-november/femme-cite-verte-01.mp4.asset.json';
 import poster61 from '@/assets/background-november/femme-cite-verte-01.jpg.asset.json';
-import clip62 from '@/assets/background-november/femme-portail-neige-01.mp4.asset.json';
-import poster62 from '@/assets/background-november/femme-portail-neige-01.jpg.asset.json';
 import clip63 from '@/assets/background-november/combat-guerrieres-cite-01.mp4.asset.json';
 import poster63 from '@/assets/background-november/combat-guerrieres-cite-01.jpg.asset.json';
 import clip65 from '@/assets/background-november/voiture-course-neon-02.mp4.asset.json';
 import poster65 from '@/assets/background-november/voiture-course-neon-02.jpg.asset.json';
+import clip2612_1 from '@/assets/background-november/bg-2612-01.mp4.asset.json';
+import poster2612_1 from '@/assets/background-november/bg-2612-01.jpg.asset.json';
+import clip2612_2 from '@/assets/background-november/bg-2612-02.mp4.asset.json';
+import poster2612_2 from '@/assets/background-november/bg-2612-02.jpg.asset.json';
+import clip2612_3 from '@/assets/background-november/bg-2612-03.mp4.asset.json';
+import poster2612_3 from '@/assets/background-november/bg-2612-03.jpg.asset.json';
+import clip2612_4 from '@/assets/background-november/bg-2612-04.mp4.asset.json';
+import poster2612_4 from '@/assets/background-november/bg-2612-04.jpg.asset.json';
+import clip2612_5 from '@/assets/background-november/bg-2612-05.mp4.asset.json';
+import poster2612_5 from '@/assets/background-november/bg-2612-05.jpg.asset.json';
+import clip2612_6 from '@/assets/background-november/bg-2612-06.mp4.asset.json';
+import poster2612_6 from '@/assets/background-november/bg-2612-06.jpg.asset.json';
+import clip2612_7 from '@/assets/background-november/bg-2612-07.mp4.asset.json';
+import poster2612_7 from '@/assets/background-november/bg-2612-07.jpg.asset.json';
+import clip2612_8 from '@/assets/background-november/bg-2612-08.mp4.asset.json';
+import poster2612_8 from '@/assets/background-november/bg-2612-08.jpg.asset.json';
 
 /** `added` (YYYYMMDD) ranks recent uploads so the newest batch leads its theme. */
 export type BackgroundScene = { id: string; theme: string; url: string; poster: string; fresh?: boolean; added?: number };
 
 export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
-  { id: 'uploaded-01', theme: 'homme', url: clip0.url, poster: poster0.url },
   { id: 'uploaded-04', theme: 'ville', url: clip3.url, poster: poster3.url },
-  { id: 'uploaded-05', theme: 'femme', url: clip4.url, poster: poster4.url },
-  { id: 'uploaded-08', theme: 'femme', url: clip7.url, poster: poster7.url },
   { id: 'uploaded-09', theme: 'jetski', url: clip8.url, poster: poster8.url },
-  { id: 'uploaded-10', theme: 'femme', url: clip9.url, poster: poster9.url },
-  { id: 'uploaded-12', theme: 'femme', url: clip11.url, poster: poster11.url },
   // Vidéos ajoutées le 10/11/2026 : elles passent en tête du diaporama, avant les anciennes.
   { id: 'uploaded-14', theme: 'vaisseau', url: clip13.url, poster: poster13.url, fresh: true, added: 20261110 },
   { id: 'uploaded-15', theme: 'vaisseau', url: clip14.url, poster: poster14.url, fresh: true, added: 20261110 },
@@ -155,7 +146,6 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-23', theme: 'vaisseau', url: clip22.url, poster: poster22.url, fresh: true, added: 20261113 },
   { id: 'uploaded-24', theme: 'heros', url: clip23.url, poster: poster23.url, fresh: true, added: 20261113 },
   // Vidéos ajoutées le 16/11/2026 : héros capés et vaisseau, en tête de leur thème.
-  { id: 'uploaded-25', theme: 'heros', url: clip24.url, poster: poster24.url, fresh: true, added: 20261116 },
   { id: 'uploaded-26', theme: 'heros', url: clip25.url, poster: poster25.url, fresh: true, added: 20261116 },
   // Vidéos ajoutées le 19/11/2026 : trois vaisseaux, en tête de leur thème.
   { id: 'uploaded-27', theme: 'vaisseau', url: clip26.url, poster: poster26.url, fresh: true, added: 20261119 },
@@ -178,8 +168,6 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-43', theme: 'vaisseau-mer', url: clip42.url, poster: poster42.url, fresh: true, added: 20261120 },
   { id: 'uploaded-44', theme: 'vaisseau-ville', url: clip43.url, poster: poster43.url, fresh: true, added: 20261120 },
   // Drive folder of 21/11: heroes on spacecraft and desert supercars.
-  { id: 'uploaded-45', theme: 'heros', url: clip44.url, poster: poster44.url, fresh: true, added: 20261121 },
-  { id: 'uploaded-46', theme: 'heros', url: clip45.url, poster: poster45.url, fresh: true, added: 20261121 },
   { id: 'uploaded-47', theme: 'heros', url: clip46.url, poster: poster46.url, fresh: true, added: 20261121 },
   { id: 'uploaded-49', theme: 'voiture', url: clip48.url, poster: poster48.url, fresh: true, added: 20261121 },
   { id: 'uploaded-50', theme: 'voiture', url: clip49.url, poster: poster49.url, fresh: true, added: 20261121 },
@@ -195,9 +183,7 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-58', theme: 'vaisseau-mer', url: clip57.url, poster: poster57.url, fresh: true, added: 20261123 },
   { id: 'uploaded-59', theme: 'homme', url: clip58.url, poster: poster58.url, fresh: true, added: 20261123 },
   { id: 'uploaded-60', theme: 'ville', url: clip59.url, poster: poster59.url, fresh: true, added: 20261123 },
-  { id: 'uploaded-61', theme: 'loup', url: clip60.url, poster: poster60.url, fresh: true, added: 20261123 },
   { id: 'uploaded-62', theme: 'femme', url: clip61.url, poster: poster61.url, fresh: true, added: 20261123 },
-  { id: 'uploaded-63', theme: 'femme', url: clip62.url, poster: poster62.url, fresh: true, added: 20261123 },
   { id: 'uploaded-64', theme: 'combat', url: clip63.url, poster: poster63.url, fresh: true, added: 20261123 },
   { id: 'uploaded-66', theme: 'voiture', url: clip65.url, poster: poster65.url, fresh: true, added: 20261125 },
   // Drive folder of 28/11: spaceships over cities, neon dancers, hologram heroine.
@@ -210,6 +196,15 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-73', theme: 'ville', url: clip73.url, poster: poster73.url, fresh: true, added: 20261128 },
   { id: 'uploaded-74', theme: 'vaisseau-ville', url: clip74.url, poster: poster74.url, fresh: true, added: 20261128 },
   { id: 'uploaded-75', theme: 'ville', url: clip75.url, poster: poster75.url, fresh: true, added: 20261128 },
+  // Lot du 04/12 : noms numérotés, sans texte de source.
+  { id: 'uploaded-76', theme: 'ville', url: clip2612_1.url, poster: poster2612_1.url, fresh: true, added: 20261204 },
+  { id: 'uploaded-77', theme: 'ville', url: clip2612_2.url, poster: poster2612_2.url, fresh: true, added: 20261204 },
+  { id: 'uploaded-78', theme: 'ville', url: clip2612_3.url, poster: poster2612_3.url, fresh: true, added: 20261204 },
+  { id: 'uploaded-79', theme: 'voiture', url: clip2612_4.url, poster: poster2612_4.url, fresh: true, added: 20261204 },
+  { id: 'uploaded-80', theme: 'voiture', url: clip2612_5.url, poster: poster2612_5.url, fresh: true, added: 20261204 },
+  { id: 'uploaded-81', theme: 'voiture', url: clip2612_6.url, poster: poster2612_6.url, fresh: true, added: 20261204 },
+  { id: 'uploaded-82', theme: 'voiture', url: clip2612_7.url, poster: poster2612_7.url, fresh: true, added: 20261204 },
+  { id: 'uploaded-83', theme: 'vaisseau-ciel', url: clip2612_8.url, poster: poster2612_8.url, fresh: true, added: 20261204 },
 ];
 
 /**
@@ -243,7 +238,7 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-11-28a';
+const ORDER_KEY = 'central:uploaded-background-order:2026-12-04a';
 type Scene = BackgroundScene;
 const recency = (scene: { fresh?: boolean; added?: number }) => scene.added ?? (scene.fresh === true ? 1 : 0);
 

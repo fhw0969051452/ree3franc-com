@@ -10,9 +10,9 @@ describe('diaporama géré depuis la page admin', () => {
   });
 
   it('une vidéo d’origine supprimée ne joue plus mais reste remettable', () => {
-    const config = { ...EMPTY_BACKGROUND_CONFIG, hidden: ['uploaded-01'] };
-    expect(buildBackgroundScenes(config, {}).some(s => s.id === 'uploaded-01')).toBe(false);
-    expect(listBackgroundEntries(config, {}).find(s => s.id === 'uploaded-01')?.hidden).toBe(true);
+    const config = { ...EMPTY_BACKGROUND_CONFIG, hidden: ['uploaded-04'] };
+    expect(buildBackgroundScenes(config, {}).some(s => s.id === 'uploaded-04')).toBe(false);
+    expect(listBackgroundEntries(config, {}).find(s => s.id === 'uploaded-04')?.hidden).toBe(true);
   });
 
   it('une vidéo envoyée joue dès que son lien de lecture existe', () => {
@@ -24,8 +24,8 @@ describe('diaporama géré depuis la page admin', () => {
   });
 
   it('le thème choisi par l’administrateur remplace celui d’origine', () => {
-    const config = { ...EMPTY_BACKGROUND_CONFIG, themes: { 'uploaded-01': 'loup' } };
-    expect(buildBackgroundScenes(config, {}).find(s => s.id === 'uploaded-01')?.theme).toBe('loup');
+    const config = { ...EMPTY_BACKGROUND_CONFIG, themes: { 'uploaded-04': 'loup' } };
+    expect(buildBackgroundScenes(config, {}).find(s => s.id === 'uploaded-04')?.theme).toBe('loup');
   });
 
   it('en ordre manuel, l’ordre de l’administrateur est respecté', () => {

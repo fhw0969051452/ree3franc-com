@@ -25,7 +25,7 @@ describe('generated full-background playlist', () => {
     }
   });
   it('no longer contains the removed two-wolves oasis clip nor the woman jet ski pool clip', () => {
-    expect(TOTAL).toBe(66);
+    expect(TOTAL).toBe(64);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-11')).toBe(false);
   });
@@ -53,9 +53,7 @@ describe('generated full-background playlist', () => {
       expect(ordered[3].id).toBe('uploaded-59');
       expect(isFresh(ordered[0])).toBe(true);
       const wolfPositions = ordered.flatMap((scene, index) => scene.theme === 'loup' ? [index] : []);
-      expect(wolfPositions).toEqual([TOTAL - 5, TOTAL - 3, TOTAL - 1]);
-      // The new black wolf opens the wolves block.
-      expect(ordered[TOTAL - 5].id).toBe('uploaded-61');
+      expect(wolfPositions).toEqual([TOTAL - 3, TOTAL - 1]);
       expect(new Set(ordered.map(scene => scene.id)).size).toBe(TOTAL);
       ordered.forEach((scene, index) => expect(scene.theme).not.toBe(ordered[(index + 1) % ordered.length]?.theme));
       // Within a theme, every newer clip plays before any older one.
@@ -66,14 +64,21 @@ describe('generated full-background playlist', () => {
         expect(dates).toEqual([...dates].sort((a, b) => b - a));
       }
       // The three heroes clips of 21/11 lead the heroes theme, the first one fifth in the cycle.
-      const newHeroes = ['uploaded-45', 'uploaded-46', 'uploaded-47'];
-      expect(ordered.filter(scene => scene.theme === 'heros').slice(0, 3).map(scene => scene.id).sort()).toEqual(newHeroes);
+      const newHeroes = ['uploaded-47'];
+      expect(ordered.filter(scene => scene.theme === 'heros').slice(0, 1).map(scene => scene.id).sort()).toEqual(newHeroes);
       expect(newHeroes).toContain(ordered[4].id);
       // The seven desert cars of 21/11 and the neon race of 25/11 lead the cars theme.
-      const newCars = ['uploaded-49', 'uploaded-50', 'uploaded-51', 'uploaded-52', 'uploaded-53', 'uploaded-54', 'uploaded-55', 'uploaded-66'];
-      expect(ordered.filter(scene => scene.theme === 'voiture').slice(0, 8).map(scene => scene.id).sort()).toEqual(newCars);
+      const newCars = ['uploaded-79', 'uploaded-80', 'uploaded-81', 'uploaded-82'];
+      expect(ordered.filter(scene => scene.theme === 'voiture').slice(0, 4).map(scene => scene.id).sort()).toEqual(newCars);
+      const olderCars = ['uploaded-49', 'uploaded-50', 'uploaded-51', 'uploaded-52', 'uploaded-53', 'uploaded-54', 'uploaded-55', 'uploaded-66'];
+      expect(ordered.filter(scene => scene.theme === 'voiture').slice(4, 12).map(scene => scene.id).sort()).toEqual(olderCars);
       // The three spaceship clips added on 19/11 still lead the spaceship theme.
       expect(ordered.filter(scene => scene.theme === 'vaisseau').slice(0, 3).map(scene => scene.id).sort()).toEqual(['uploaded-27', 'uploaded-28', 'uploaded-29']);
+    }
+  });
+  it('removes the white tracksuit man, white-boot women, caped heroes on ships and the man with the wolf', () => {
+    for (const id of ['uploaded-01', 'uploaded-05', 'uploaded-08', 'uploaded-10', 'uploaded-12', 'uploaded-63', 'uploaded-25', 'uploaded-45', 'uploaded-46', 'uploaded-61']) {
+      expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.id === id)).toBe(false);
     }
   });
   it('keeps the order across reloads', () => {
