@@ -25,7 +25,7 @@ describe('generated full-background playlist', () => {
     }
   });
   it('no longer contains the removed two-wolves oasis clip nor the woman jet ski pool clip', () => {
-    expect(TOTAL).toBe(64);
+    expect(TOTAL).toBe(62);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-11')).toBe(false);
   });
@@ -72,8 +72,16 @@ describe('generated full-background playlist', () => {
       expect(ordered.filter(scene => scene.theme === 'voiture').slice(0, 4).map(scene => scene.id).sort()).toEqual(newCars);
       const olderCars = ['uploaded-49', 'uploaded-50', 'uploaded-51', 'uploaded-52', 'uploaded-53', 'uploaded-54', 'uploaded-55', 'uploaded-66'];
       expect(ordered.filter(scene => scene.theme === 'voiture').slice(4, 12).map(scene => scene.id).sort()).toEqual(olderCars);
-      // The three spaceship clips added on 19/11 still lead the spaceship theme.
-      expect(ordered.filter(scene => scene.theme === 'vaisseau').slice(0, 3).map(scene => scene.id).sort()).toEqual(['uploaded-27', 'uploaded-28', 'uploaded-29']);
+      // The two spaceship clips of 19/11 still lead the spaceship theme.
+      expect(ordered.filter(scene => scene.theme === 'vaisseau').slice(0, 2).map(scene => scene.id).sort()).toEqual(['uploaded-27', 'uploaded-28']);
+    }
+  });
+  it('removes the warrior women with the black wolf and the spaceship racing over the water', () => {
+    for (const id of ['uploaded-60', 'uploaded-29']) {
+      expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.id === id)).toBe(false);
+    }
+    for (const file of ['ville-loup-cite-verte-01', 'vaisseau-bolide-mer']) {
+      expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.url.includes(file))).toBe(false);
     }
   });
   it('removes the white tracksuit man, white-boot women, caped heroes on ships and the man with the wolf', () => {

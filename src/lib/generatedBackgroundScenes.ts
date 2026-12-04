@@ -46,8 +46,6 @@ import clip26 from '@/assets/background-november/vaisseau-ocean-autoroute.mp4.as
 import poster26 from '@/assets/background-november/vaisseau-ocean-autoroute.jpg.asset.json';
 import clip27 from '@/assets/background-november/vaisseau-ciel-tours.mp4.asset.json';
 import poster27 from '@/assets/background-november/vaisseau-ciel-tours.jpg.asset.json';
-import clip28 from '@/assets/background-november/vaisseau-bolide-mer.mp4.asset.json';
-import poster28 from '@/assets/background-november/vaisseau-bolide-mer.jpg.asset.json';
 import clip29 from '@/assets/background-november/vaisseau-ciel-drive-04.mp4.asset.json';
 import poster29 from '@/assets/background-november/vaisseau-ciel-drive-04.jpg.asset.json';
 import clip30 from '@/assets/background-november/vaisseau-mer-drive-05.mp4.asset.json';
@@ -102,8 +100,6 @@ import clip57 from '@/assets/background-november/vaisseau-mer-terre-ville-19.mp4
 import poster57 from '@/assets/background-november/vaisseau-mer-terre-ville-19.jpg.asset.json';
 import clip58 from '@/assets/background-november/homme-portail-cite-verte-01.mp4.asset.json';
 import poster58 from '@/assets/background-november/homme-portail-cite-verte-01.jpg.asset.json';
-import clip59 from '@/assets/background-november/ville-loup-cite-verte-01.mp4.asset.json';
-import poster59 from '@/assets/background-november/ville-loup-cite-verte-01.jpg.asset.json';
 import clip61 from '@/assets/background-november/femme-cite-verte-01.mp4.asset.json';
 import poster61 from '@/assets/background-november/femme-cite-verte-01.jpg.asset.json';
 import clip63 from '@/assets/background-november/combat-guerrieres-cite-01.mp4.asset.json';
@@ -150,7 +146,6 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   // Vidéos ajoutées le 19/11/2026 : trois vaisseaux, en tête de leur thème.
   { id: 'uploaded-27', theme: 'vaisseau', url: clip26.url, poster: poster26.url, fresh: true, added: 20261119 },
   { id: 'uploaded-28', theme: 'vaisseau', url: clip27.url, poster: poster27.url, fresh: true, added: 20261119 },
-  { id: 'uploaded-29', theme: 'vaisseau', url: clip28.url, poster: poster28.url, fresh: true, added: 20261119 },
   // Vidéos ajoutées le 20/11/2026 (dossier Drive) : vaisseaux mer/ville/ciel et héros, en tête de leur thème.
   { id: 'uploaded-30', theme: 'vaisseau-ciel', url: clip29.url, poster: poster29.url, fresh: true, added: 20261120 },
   { id: 'uploaded-31', theme: 'vaisseau-mer', url: clip30.url, poster: poster30.url, fresh: true, added: 20261120 },
@@ -182,7 +177,6 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   // Drive folder of 23/11: green future city, snow portal, warrior women and a black wolf.
   { id: 'uploaded-58', theme: 'vaisseau-mer', url: clip57.url, poster: poster57.url, fresh: true, added: 20261123 },
   { id: 'uploaded-59', theme: 'homme', url: clip58.url, poster: poster58.url, fresh: true, added: 20261123 },
-  { id: 'uploaded-60', theme: 'ville', url: clip59.url, poster: poster59.url, fresh: true, added: 20261123 },
   { id: 'uploaded-62', theme: 'femme', url: clip61.url, poster: poster61.url, fresh: true, added: 20261123 },
   { id: 'uploaded-64', theme: 'combat', url: clip63.url, poster: poster63.url, fresh: true, added: 20261123 },
   { id: 'uploaded-66', theme: 'voiture', url: clip65.url, poster: poster65.url, fresh: true, added: 20261125 },
@@ -238,7 +232,7 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-12-04a';
+const ORDER_KEY = 'central:uploaded-background-order:2026-12-04b';
 type Scene = BackgroundScene;
 const recency = (scene: { fresh?: boolean; added?: number }) => scene.added ?? (scene.fresh === true ? 1 : 0);
 
