@@ -770,7 +770,7 @@ export const Footer = () => {
                       {bannerAudioTrack?.title ?? "Aucune piste disponible"}
                     </p>
                     <p className="text-[10px] text-white/70">
-                      {BANNER_AUDIO_TRACKS.length} titres · {bannerAudioStatus === "playing" ? "Lecture en cours" : bannerAudioStatus === "loading" ? "Chargement…" : bannerAudioStatus === "blocked" ? "Appuyez sur lecture pour démarrer" : bannerAudioStatus === "error" ? "Lecture indisponible" : "En pause"}
+                      Piste {BANNER_AUDIO_TRACKS.findIndex((track) => track.id === bannerAudioTrackId) + 1}/{BANNER_AUDIO_TRACKS.length}{bannerAudioTrack?.durationSeconds ? ` · ${formatAudioTime(bannerAudioTrack.durationSeconds)}` : ""} · {bannerAudioStatus === "playing" ? "Lecture en cours" : bannerAudioStatus === "loading" ? "Chargement…" : bannerAudioStatus === "blocked" ? "Appuyez sur lecture pour démarrer" : bannerAudioStatus === "error" ? "Lecture indisponible" : "En pause"}
                     </p>
                   </div>
                   <select
