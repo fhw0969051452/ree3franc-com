@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import bannerMedia from "../../supabase/functions/_shared/bannerMedia.json";
 
 const images = bannerMedia.media.filter(({ kind }) => kind === "image");
+const newImages = [1, 2, 3, 4, 5].map(n => `player-image-2612-${n}`);
 
 /**
  * La bannière garde son image d'ouverture, puis lit ses clips intégrés et les médias Drive.
@@ -19,12 +20,12 @@ describe("médias du lecteur flottant", () => {
     expect(items.map(item => item.id)).toEqual([
       "default-video",
       ...[2, 3, 4, 5, 6, 7, 8].map(n => `player-dec-${n}`),
-      ...images.map(({ id }) => `banner-drive-${id}`),
+      ...newImages,
     ]);
     expect(items[0]).toMatchObject({ kind: "image", name: "Loups nacrés" });
-    expect(items.slice(8).every(({ url }, index) =>
-      url === `/media/banner/${images[index].publicFile}`,
-    )).toBe(true);
+    expect(items.slice(8).every(({ kind }) => kind === "image")).toBe(true);
+    // Les images titrées « yinwinwlo / Tokyo Squad » ne reviennent jamais dans la bannière.
+    expect(items.some(({ url }) => url?.startsWith("/media/banner/"))).toBe(false);
 
     const { BANNER_AUDIO_TRACKS } = await import("@/lib/footerBannerMedia");
     expect(BANNER_AUDIO_TRACKS.every(({ url, id }) => url === `/audio/banner/${id}.mp3`)).toBe(true);
@@ -32,8 +33,9 @@ describe("médias du lecteur flottant", () => {
   });
 
   it("retire les anciennes vidéos d'un appareil qui les avait en mémoire, sans toucher aux envois admin", async () => {
-    localStorage.setItem("central20158.banner-media.shared.v7", JSON.stringify({
+    localStorage.setItem("central20158.banner-media.shared.v8", JSON.stringify({
       items: [
+        { id: `banner-drive-${images[0].id}`, kind: "image", name: "old", url: `/media/banner/${images[0].publicFile}` },
         { id: "default-video", kind: "image", name: "Loups nacrés", url: "/x.jpg" },
         { id: "banner-drive-d001", kind: "video", name: "d001.mp4", url: "/media/drive-mix/d001.mp4" },
         { id: "banner-import-20", kind: "video", name: "old.webm", url: "/old.webm" },
@@ -47,7 +49,7 @@ describe("médias du lecteur flottant", () => {
     expect(ids).toEqual([
       "default-video",
       ...[2, 3, 4, 5, 6, 7, 8].map(n => `player-dec-${n}`),
-      ...images.map(({ id }) => `banner-drive-${id}`),
+      ...newImages,
       "123-abc.mp4",
     ]);
   });
