@@ -10,7 +10,7 @@ import { THEME_CATALOG } from "@/lib/legacyThemeCatalog";
 import { SITE_AMBIENCES, SITE_AMBIENCE_EVENT, applyLegacyAmbience, clearAmbienceTokens } from "@/lib/siteAmbiences";
 import { saveButtonAppearance } from "@/lib/buttonAppearance";
 import { Switch } from "@/components/ui/switch";
-import { GLASS_FINISH_EVENT, readButtonGlass, readGlassFinish, saveButtonGlass, saveGlassFinish } from "@/lib/glassFinish";
+import { GLASS_FINISH_EVENT, POLISHED_MENU_CODE, readButtonGlass, readGlassFinish, saveButtonGlass, saveGlassFinish, savePolishedMenu } from "@/lib/glassFinish";
 import { MENU_BAR_POSTERS_EVENT, readMenuBarPosters, saveMenuBarPosters } from "@/lib/menuBarPosters";
 import "./SiteAmbiences.css";
 
@@ -252,6 +252,20 @@ export function ThemeSwitcher({ className }: { className?: string }) {
           data-testid="site-ambience-options"
         >
           <h2 className="mb-2 px-3 pt-1 text-xs font-bold uppercase tracking-[.14em] text-foreground">{menuText(locale, "appearance")}</h2>
+          <Button
+            variant="ghost"
+            type="button"
+            className="ambience-choice w-full justify-between min-h-11 rounded-lg px-3 py-2"
+            aria-pressed={glassFinish === "glossy" && buttonGlass === "colored"}
+            data-testid="theme-option-polished-metal"
+            onClick={() => { savePolishedMenu(); setOpen(false); }}
+          >
+            <span className="flex items-center gap-2.5">
+              <span className="ambience-swatch polished-menu-swatch h-6 w-10 shrink-0 rounded border border-border" aria-hidden="true" />
+              <span className="ambience-label">{POLISHED_MENU_CODE}</span>
+            </span>
+            {glassFinish === "glossy" && buttonGlass === "colored" && <Check className="h-4 w-4" />}
+          </Button>
           <div className="flex items-center justify-between gap-3 px-3 pt-3">
             <label htmlFor="bulb-button-glass" className="text-sm font-semibold text-foreground">Boutons bulle de verre</label>
             <Switch id="bulb-button-glass" data-no-glass data-testid="bulb-button-glass" checked={buttonGlass === "bulb"} onCheckedChange={(checked) => saveButtonGlass(checked ? "bulb" : "colored")} />

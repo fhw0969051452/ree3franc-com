@@ -45,3 +45,6 @@
 - [x] Page personnelle /magasin/<boutique> par enseigne, blocs ordonnables, apparence et publication
 - [x] Alertes sécurité : lecture publique des chaînes/réactions/commentaires (voulue)
 - [x] Miroir gris fer brillant, icônes/textes centrés dans les rubriques, repli du menu après 3 min, grip habituel à points blancs après le repli
+
+- [x] Enregistrer le métal poli actuel dans le panneau couleur avec un code et le conserver par défaut
+- [x] Convertir la vidéo fournie entière en GIF et remplacer la plaque fixe de chaque rubrique, profil inchangé

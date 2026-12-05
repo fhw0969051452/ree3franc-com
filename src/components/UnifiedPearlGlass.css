@@ -12,6 +12,7 @@ html:root:not([data-glass-finish="legacy"]) {
   --pearl-letter-relief: 0 -1px 0 hsl(var(--rubric-neon-white) / .8), 0 1px 0 hsl(var(--pearl-letter-bevel) / .8), 0 2px 0 hsl(var(--rubric-neon-core) / .48);
   --pearl-form-relief: 0 -1px 0 hsl(var(--auth-white) / .85), 0 1px 0 hsl(var(--auth-accent-blue) / .16);
   --rubric-mirror-mask: hsl(var(--rubric-neon-white));
+  --rubric-polished-media: url("/__l5e/assets-v1/4c17bfd1-39a5-4a6b-a2f1-d6a525974f39/polished-menu.gif");
   /* Real-mirror grey chrome: bright sky band, dark horizon, light floor reflection. */
   --rubric-mirror-deep: 218 16% 14%;
   /* Polished silver chrome (as before), with stronger gloss: bright top sheen, crisp dark horizon, luminous floor. */
@@ -359,8 +360,8 @@ html:root:not([data-glass-finish="legacy"]):not(#mirror-paint):not(#mirror-rim):
     var(--rubric-mirror-glint),
     radial-gradient(120% 45% at 50% 2%, hsl(0 0% 100% / .55) 0%, transparent 60%),
     radial-gradient(140% 100% at 50% 50%, transparent 62%, hsl(var(--rubric-mirror-deep) / .35) 100%),
-    url("/textures/rubric-hematite-plate.webp") center / cover no-repeat !important;
-  background-size: 260% 100%, 100% 100%, 100% 100%, cover !important;
+    var(--rubric-polished-media) center / 100% 100% no-repeat !important;
+  background-size: 260% 100%, 100% 100%, 100% 100%, 100% 100% !important;
   background-position: 130% 0, 0 0, 0 0, center !important;
   background-blend-mode: screen, screen, multiply, normal;
   box-shadow:
