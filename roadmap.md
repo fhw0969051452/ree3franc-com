@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Finition partagée des boutons, icônes, textes, lecteurs, carrousels, réglages et panneaux ; ancien aspect conservé, médias nets et états de formulaire conservés ; Cinéma/Sélection/Connexion, panneau rubriques, MP3 et Répertoire statique vérifiés, mobile sans débordement et aucune erreur, 26 tests réussis ; non publié.
+- [x] Homme en manteau noir identifié dans homme-portail-cite-verte-01 et retiré du diaporama (uploaded-59) ; 61 vidéos, anciens cycles ne le restaurent pas, transitions natives intactes.
 - [x] Rubriques principales et capsule tournante harmonisées : même relief blanc patiné clair, lettres renforcées, ancien halo noir retiré à la source ; 11 libellés et capture Cinéma vérifiés, 12 tests réussis, compilation OK ; non publié.
 - [x] Même verre patiné brillant sur chaque rubrique à gauche et ses textes blancs en relief ; 11 libellés vérifiés sur Monde, rendu partagé avec le panneau rapide.
 - [x] Ambiance : ancien aspect activable et mémorisé sans changer palette/médias ; surfaces antérieures restaurées, nouveau verre patiné blanc brillant et lettres en relief sans halo noir ; ordinateur/téléphone et rechargement vérifiés, 15 tests réussis ; non publié.

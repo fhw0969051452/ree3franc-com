@@ -9,6 +9,7 @@ import "./components/BannerDepth.css";
 import "./components/PremiumMedia.css";
 import "./components/SiteClearGlass.css";
 import "./components/LuxuryGlass.css";
+import "./components/UnifiedPearlGlass.css";
 import { initTilt3D } from "./lib/tilt3d";
 import { initNavSkin } from "./lib/navSkins";
 import { initInteractivity } from "./lib/interactivity";

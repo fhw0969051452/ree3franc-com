@@ -1,0 +1,112 @@
+/* One finish for native/design-system controls, regardless of page-specific
+   skins. Geometry, transforms, media, colour previews and gesture edges remain
+   owned by their components. Legacy mode restores the previous cascade. */
+html:root:not([data-glass-finish="legacy"]) {
+  --pearl-control-rim: conic-gradient(from var(--luxury-patina-angle),
+    hsl(var(--rubric-neon-white)), var(--luxury-b), var(--luxury-c),
+    hsl(var(--rubric-neon-white)), var(--luxury-a), var(--luxury-b));
+  --pearl-reading-relief: 0 -1px 0 hsl(var(--rubric-neon-white) / .18);
+  --pearl-field-surface: linear-gradient(160deg,
+    color-mix(in srgb, var(--luxury-a) 24%, hsl(var(--rubric-neon-core) / .84)),
+    color-mix(in srgb, var(--luxury-b) 20%, hsl(var(--rubric-neon-core) / .9)));
+}
+
+html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):not(#pearl-depth):not(#pearl-ink):not(#pearl-finish) body :is(
+  button, a[role="button"], input[type="button"], input[type="submit"],
+  .capture-pill, .nav-theme-chip, .cinema-chrome-pill, .chrome-rgb-pill,
+  .shop-rgb-button, .site-rgb-control, .rubrics-grid a,
+  .rubrics-3d-stage a, .nav-primary-links a, .quicknav-card,
+  .floating-dock-panel a, .mnav-item, .mnav-chip-slim, .mnav-tile-slim,
+  .mnav-drawer-row, .mnav-drawer-card
+):not([data-no-glass]):not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not([role="slider"]):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) {
+  background-color: transparent !important;
+  background-image: var(--rubric-neon-surface), var(--pearl-control-rim) !important;
+  background-origin: padding-box, padding-box, padding-box, padding-box, border-box !important;
+  background-clip: padding-box, padding-box, padding-box, padding-box, border-box !important;
+  border: 2px solid transparent !important;
+  box-shadow: var(--rubric-neon-depth) !important;
+  color: hsl(var(--rubric-neon-white)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: var(--rubric-pearl-letter-relief) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+}
+
+html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):not(#pearl-depth):not(#pearl-ink):not(#pearl-finish) body :is(
+  button, a[role="button"], .capture-pill, .nav-theme-chip,
+  .cinema-chrome-pill, .chrome-rgb-pill, .shop-rgb-button,
+  .site-rgb-control, .rubrics-grid a, .rubrics-3d-stage a,
+  .nav-primary-links a, .quicknav-card, .floating-dock-panel a
+):not([data-no-glass]):not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not([role="slider"]):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]):not(.rgb-color-exclusion):not([data-rgb-exclude="true"])
+  :is(span:not([class*="swatch"]), strong, em, p, svg.lucide) {
+  color: hsl(var(--rubric-neon-white)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  -webkit-text-stroke: 0 !important;
+  background: none !important;
+  text-shadow: var(--rubric-pearl-letter-relief) !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+/* Native fields retain native behaviour and explicit focus/invalid feedback. */
+html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):not(#pearl-depth):not(#pearl-ink):not(#pearl-finish) body :is(
+  select, textarea, input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]):not([type="color"]):not([type="button"]):not([type="submit"])
+) {
+  background: var(--pearl-field-surface) !important;
+  color: hsl(var(--rubric-neon-white)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: var(--pearl-reading-relief) !important;
+  border-color: var(--luxury-glass-rim) !important;
+  box-shadow: inset 0 2px 2px hsl(var(--rubric-neon-white) / .65), inset 0 -2px 2px hsl(var(--rubric-neon-white) / .3), 0 3px 0 hsl(var(--rubric-neon-core) / .4) !important;
+}
+html:root:not([data-glass-finish="legacy"]) body select option {
+  background: hsl(var(--rubric-neon-core));
+  color: hsl(var(--rubric-neon-white));
+}
+html:root:not([data-glass-finish="legacy"]) body :is(input, textarea)::placeholder {
+  color: hsl(var(--rubric-neon-white) / .72);
+  -webkit-text-fill-color: currentColor;
+}
+html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):not(#pearl-depth):not(#pearl-ink):not(#pearl-finish) body :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid hsl(var(--rubric-neon-white)) !important;
+  outline-offset: 3px;
+}
+html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):not(#pearl-depth):not(#pearl-ink):not(#pearl-finish) body :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: hsl(var(--destructive)) !important;
+}
+html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):not(#pearl-depth):not(#pearl-ink):not(#pearl-finish) body :is(button, a):is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"]) {
+  border-color: hsl(var(--rubric-neon-white)) !important;
+  outline: 1px solid var(--luxury-b);
+  outline-offset: 2px;
+}
+
+/* Reading text stays crisp and stationary. Do not emboss every paragraph like
+   a button or recolour validation/status messages and visitor text palettes. */
+html:root:not([data-glass-finish="legacy"]):not(#pearl-ink):not(#pearl-text) body :is(h1, h2, h3, h4, p, label, legend, li, dt, dd, span):not([role="alert"]):not([class*="swatch"]):not(.sr-only):not([class*="destructive"]):not([class*="success"]):not([data-rgb-exclude="true"]) {
+  text-shadow: var(--pearl-reading-relief) !important;
+  -webkit-text-stroke: 0 !important;
+  animation: none !important;
+}
+html:root:not([data-glass-finish="legacy"]):not(#pearl-ink):not(#pearl-text) body svg.lucide {
+  filter: drop-shadow(0 -1px 0 hsl(var(--rubric-neon-white) / .75));
+}
+
+html:root:not([data-glass-finish="legacy"]):not(#pearl-panel):not(#pearl-surface):not(#pearl-rim):not(#pearl-depth):not(#pearl-finish) body :is(
+  .glass3d-panel, .glass3d-surface, .glass-panel, .site-glass-card,
+  .theme-panel-surface, .theme-subpanel, .global-language-panel,
+  .site-mode-pearl-panel, .rubrics-dialog, .floating-dock-panel,
+  [role="dialog"], [data-testid="footer-banner-audio-player"]
+) {
+  background-color: color-mix(in srgb, var(--menu-theme-background) 26%, transparent) !important;
+  background-image: var(--luxury-glass-surface) !important;
+  border-color: var(--luxury-glass-rim) !important;
+  box-shadow: var(--luxury-glass-depth) !important;
+}
+/* Metadata sits on a light nacre panel, unlike the saturated control capsules. */
+html:root:not([data-glass-finish="legacy"]):not(#pearl-panel):not(#pearl-surface):not(#pearl-rim):not(#pearl-depth):not(#pearl-finish) body [data-testid="footer-banner-audio-player"] :is(p, span):not(button span) {
+  color: hsl(var(--rubric-neon-core)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: 0 1px 0 hsl(var(--rubric-neon-white) / .82) !important;
+}

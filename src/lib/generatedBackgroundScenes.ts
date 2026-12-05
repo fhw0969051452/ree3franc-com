@@ -96,8 +96,6 @@ import clip56 from '@/assets/background-november/combat-heroines-ville-02.mp4.as
 import poster56 from '@/assets/background-november/combat-heroines-ville-02.jpg.asset.json';
 import clip57 from '@/assets/background-november/vaisseau-mer-terre-ville-19.mp4.asset.json';
 import poster57 from '@/assets/background-november/vaisseau-mer-terre-ville-19.jpg.asset.json';
-import clip58 from '@/assets/background-november/homme-portail-cite-verte-01.mp4.asset.json';
-import poster58 from '@/assets/background-november/homme-portail-cite-verte-01.jpg.asset.json';
 import clip61 from '@/assets/background-november/femme-cite-verte-01.mp4.asset.json';
 import poster61 from '@/assets/background-november/femme-cite-verte-01.jpg.asset.json';
 import clip65 from '@/assets/background-november/voiture-course-neon-02.mp4.asset.json';
@@ -175,7 +173,6 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-57', theme: 'combat', url: clip56.url, poster: poster56.url, fresh: true, added: 20261122 },
   // Drive folder of 23/11: green future city, snow portal, warrior women and a black wolf.
   { id: 'uploaded-58', theme: 'vaisseau-mer', url: clip57.url, poster: poster57.url, fresh: true, added: 20261123 },
-  { id: 'uploaded-59', theme: 'homme', url: clip58.url, poster: poster58.url, fresh: true, added: 20261123 },
   { id: 'uploaded-62', theme: 'femme', url: clip61.url, poster: poster61.url, fresh: true, added: 20261123 },
   { id: 'uploaded-66', theme: 'voiture', url: clip65.url, poster: poster65.url, fresh: true, added: 20261125 },
   // Drive folder of 28/11: spaceships over cities, neon dancers, hologram heroine.
@@ -205,7 +202,7 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
  * Theme rotation requested by the owner: the themes of the latest batch open the cycle,
  * spaceship groups stay separated by other themes (jet ski, city…).
  */
-export const BACKGROUND_THEME_ROTATION = ['combat', 'femme', 'vaisseau-mer', 'homme', 'heros', 'ville', 'vaisseau', 'voiture', 'jetski', 'vaisseau-ville', 'vaisseau-ciel'] as const;
+export const BACKGROUND_THEME_ROTATION = ['combat', 'femme', 'vaisseau-mer', 'heros', 'ville', 'vaisseau', 'voiture', 'jetski', 'vaisseau-ville', 'vaisseau-ciel'] as const;
 /** Themes the owner wants played after all the others, at the end of each cycle. */
 export const BACKGROUND_DEFERRED_THEMES = ['loup'] as const;
 
@@ -232,7 +229,7 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-12-04d';
+const ORDER_KEY = 'central:uploaded-background-order:2026-12-05a';
 type Scene = BackgroundScene;
 const recency = (scene: { fresh?: boolean; added?: number }) => scene.added ?? (scene.fresh === true ? 1 : 0);
 

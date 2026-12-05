@@ -1,5 +1,6 @@
 # Project architecture rules
 - Scope enhanced glass styles by a startup-applied device-local finish attribute, restoring pre-enhancement surfaces in legacy mode; keep this preference independent of palettes and media to preserve older appearances without reloads.
+- Apply the unified pearl finish through shared CSS tokens and native-control selectors with explicit media, swatch, gesture and state exclusions; keep reading text stationary and preserve geometry so global skin changes cannot break interactions.
 - Share the recovered offline theme catalogue between ambience and background palettes; select diverse colour combinations by distance and apply semantic tokens with local persistence, keeping media and finish preferences independent.
 - Share account-field feedback and input validation across signup/login/reset; route PASSWORD_RECOVERY to the lightweight reset screen and require the current password for ordinary signed-in changes, so recovery tokens cannot be confused with normal sessions.
 - Serve the interactive Répertoire from full offline directory manifests at /repertoire; keep JavaScript-free .html directory pages and sitemaps, sharing semantic pearl theme tokens, so search covers titles with and without trailers without runtime catalogue services.

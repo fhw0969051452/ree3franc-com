@@ -23,3 +23,31 @@ html body .theme-main-content .directory-page .directory-inner .directory-card b
 .directory-static .pg b{color:hsl(var(--directory-pearl));background:hsl(var(--directory-jade))}
 
 .directory-page .directory-pill[aria-current=true]{color:hsl(var(--directory-rose))!important;border-color:hsl(var(--directory-rose))}.directory-page .directory-version-link{color:hsl(var(--directory-jade))!important}
+
+/* Static directory controls share the optical pearl finish without requiring
+   JavaScript; posters and reading text keep their clear, inspectable treatment. */
+:root {
+  --directory-glass-a: 162 82% 48%;
+  --directory-glass-b: 184 78% 58%;
+  --directory-glass-c: 320 75% 78%;
+  --directory-glass-white: 0 0% 100%;
+  --directory-glass-surface: radial-gradient(ellipse 15% 85% at 6% 42%, hsl(var(--directory-glass-white)/.88), transparent 82%), radial-gradient(ellipse 16% 78% at 94% 65%, hsl(var(--directory-glass-white)/.58), transparent 85%), linear-gradient(180deg, hsl(var(--directory-glass-white)/.82), hsl(var(--directory-glass-white)/.32) 15%, transparent 38%, transparent 63%, hsl(var(--directory-glass-white)/.16) 80%, hsl(var(--directory-glass-white)/.7)), linear-gradient(155deg, hsl(var(--directory-glass-a)/.8), hsl(var(--directory-glass-b)/.68) 55%, hsl(var(--directory-glass-c)/.72));
+  --directory-glass-rim: conic-gradient(from 115deg, hsl(var(--directory-glass-white)), hsl(var(--directory-glass-b)), hsl(var(--directory-glass-c)), hsl(var(--directory-glass-white)), hsl(var(--directory-glass-a)));
+  --directory-glass-depth: inset 0 2px 1px hsl(var(--directory-glass-white)/.96), inset 0 6px 9px hsl(var(--directory-glass-white)/.26), inset 0 -3px 2px hsl(var(--directory-glass-white)/.8), 0 3px 0 hsl(var(--directory-jade)/.7), 0 5px 0 -1px hsl(var(--directory-glass-white)/.68), 0 9px 12px hsl(var(--directory-ink)/.18);
+}
+.directory-static nav a, .directory-static .pg a, .directory-static .pg b, .directory-static .directory-static-search button {
+  background-image: var(--directory-glass-surface), var(--directory-glass-rim);
+  background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
+  border: 2px solid transparent;
+  box-shadow: var(--directory-glass-depth);
+  color: hsl(var(--directory-glass-white));
+  text-shadow: 0 -1px 0 hsl(var(--directory-glass-white)/.95), 0 1px 0 hsl(var(--directory-glass-a)), 0 2px 0 hsl(var(--directory-glass-b));
+  text-decoration: none;
+  font-weight: 700;
+}
+.directory-static .directory-static-search input {
+  border-color: hsl(var(--directory-glass-b)/.65);
+  box-shadow: inset 0 2px 2px hsl(var(--directory-glass-white)/.75), 0 3px 0 hsl(var(--directory-jade)/.2);
+}
+.directory-static :is(nav a, .pg a, button, input):focus-visible { outline: 2px solid hsl(var(--directory-jade)); outline-offset: 3px; }
