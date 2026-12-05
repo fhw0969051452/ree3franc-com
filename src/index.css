@@ -7813,6 +7813,22 @@ body .site-mode-panel .site-mode-card-art { text-shadow: var(--mode-panel-text-s
   .nav-float-grip { display: none; }
 }
 
+/* Decorative lettering stays white independently of surface palettes/finishes. */
+:root { --site-decorative-ink: 0 0% 100%; }
+html:root:not(#text-palette):not(#text-finish):not(#text-spectrum):not(#text-face):not(#text-skin):not(#text-contrast):not(#text-white):not(#text-stable) body :is(
+  .gradient-text, .shop-pearl-text, .capture-pill-text, .nav-rubric-label,
+  [class*="rgb-text"], [class*="rainbow-text"], .text-neon-white, .text-3d
+):not([role="alert"]):not([class*="swatch"]):not(.auth-field-notice) {
+  color: hsl(var(--site-decorative-ink)) !important;
+  -webkit-text-fill-color: hsl(var(--site-decorative-ink)) !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-stroke: 0 !important;
+  filter: none !important;
+  animation: none !important;
+}
+
 /* Share the site-mode white glass with the background picker and Magasin panels. */
 html:root body :is(.background-picker-panel, .shop-login-glass, .shop-frame-clear) { background: var(--mode-panel-glass) !important; border-color: var(--mode-panel-border) !important; box-shadow: var(--mode-panel-shadow); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 html:root body :is(.background-picker-panel, .shop-login-glass) :is(h2,h3,p,label) { color: var(--mode-panel-text) !important; -webkit-text-fill-color: var(--mode-panel-text) !important; text-shadow: var(--mode-panel-text-shadow); }
