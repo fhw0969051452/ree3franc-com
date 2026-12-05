@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Supprimer entièrement la marge noire ajoutée : boutique, icônes installables et favicons ; logo précédent rétabli et vérifié
 - [x] Ajouter la vidéo de danse au Magasin, nouvelle vidéo en tête puis les trois vidéos conservées
 - [x] Agrandir encore la hauteur de la bannière vidéo du Magasin (560 px), vérifiée sur ordinateur et téléphone
 - [x] Vidéos 1 et 2 dans la bannière du Magasin, fichiers numérotés et hauteur agrandie

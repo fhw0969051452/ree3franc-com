@@ -1,31 +1,22 @@
-"""Bake the shop's luminous rim into icons from a pristine glass-logo source."""
+"""Restore the intact glass-logo icons without adding any dark border."""
 import argparse
 import re
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageOps
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--source', required=True, help='Pristine glass logo, before luminous rim')
 args = parser.parse_args()
 source = Image.open(args.source).convert('RGBA')
 public = Path('public')
-size = 1024
-canvas = Image.new('RGBA', (size, size), (14, 24, 32, 255))
-for color, inset, radius in [((124, 58, 237, 160), 32, 34), ((45, 212, 191, 220), 46, 18)]:
-    glow = Image.new('RGBA', (size, size))
-    ImageDraw.Draw(glow).rounded_rectangle((inset, inset, size-inset-1, size-inset-1), radius=238, outline=color, width=20)
-    canvas = Image.alpha_composite(canvas, glow.filter(ImageFilter.GaussianBlur(radius)))
-tile = ImageOps.contain(source, (912, 912), Image.Resampling.LANCZOS)
-mask = Image.new('L', tile.size)
-ImageDraw.Draw(mask).rounded_rectangle((0, 0, tile.width-1, tile.height-1), radius=220, fill=255)
-canvas.paste(tile, ((size-tile.width)//2, (size-tile.height)//2), mask)
-draw = ImageDraw.Draw(canvas)
-draw.rounded_rectangle((55, 55, 968, 968), radius=222, outline=(255, 255, 255, 235), width=5)
-master = canvas.convert('RGB')
+master = source.convert('RGB')
 
 def icon(n, maskable=False):
     if not maskable:
-        return master.resize((n, n), Image.Resampling.LANCZOS)
+        fitted = ImageOps.contain(master, (n, n), Image.Resampling.LANCZOS)
+        canvas = Image.new('RGB', (n, n), master.getpixel((0, 0)))
+        canvas.paste(fitted, ((n-fitted.width)//2, (n-fitted.height)//2))
+        return canvas
     padded = Image.new('RGB', (n, n), master.getpixel((0, 0)))
     inner = master.resize((round(n*.8),)*2, Image.Resampling.LANCZOS)
     padded.paste(inner, ((n-inner.width)//2,)*2)
