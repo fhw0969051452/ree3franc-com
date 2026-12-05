@@ -2125,7 +2125,7 @@ export default function AnimeCatalog() {
         </Dialog>
 
         <NeonFooterBar />
-        <ServicePromotions />
+        <ServicePromotions videoBackdrop />
       </PageShell>
     </>
   );

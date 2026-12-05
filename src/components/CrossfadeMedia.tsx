@@ -55,14 +55,14 @@ function CrossfadeVideo({ media, state, playing, muted, loop, poster, onReady, o
     const video = ref.current;
     if (!video) return;
     const sync = () => {
-      if (state === 'pending' || !playing || document.hidden) video.pause();
-      else void video.play().catch(() => undefined);
+      if (state !== 'current' || !playing || document.hidden) video.pause();
+      else if (!video.ended || loop) void video.play().catch(() => undefined);
     };
     sync();
     video.addEventListener('canplay', sync);
     document.addEventListener('visibilitychange', sync);
     return () => { video.removeEventListener('canplay', sync); document.removeEventListener('visibilitychange', sync); };
-  }, [state, playing]);
+  }, [state, playing, loop]);
   const early = useRef(false);
   const nearEnd = useRef(onNearEnd);
   nearEnd.current = onNearEnd;

@@ -21,6 +21,7 @@
 - Keep upcoming-card text preferences browser-local and apply semantic CSS palette tokens through a scoped wrapper so visitor choices require no service and do not recolor other pages.
 - Keep every built-in background image in one numbered foreground slideshow, deduplicated by asset URL, so each image appears once per complete cycle before repetition.
 - Serve imported banner clips via CDN without runtime searches; preserve local pause and other media.
+- Scope the Selection service-banner backdrop to an opt-in prop, using a silent CDN playlist and shared decoded-frame crossfades triggered only by native ended events; never restart an ended non-looping decoder on canplay, so foreground service media and clip endings stay intact.
 - Keep the garden ribbon mounted behind a transparent PremiumBorders layer in PageShell, importing framing styles directly from PremiumBorders, so slideshow planes and frames survive navigation and refreshes.
 - Store site-wide appearance and banner media lists in the `site_appearance` table (admin-write, public-read) with files in the private `banner-media` bucket served via signed URLs.
 - Use manifest-based home-screen installation with stable identity/start URL and versioned app icons; retire old app-shell workers using scoped kill switches and register the dedicated notification-only worker without fetch caching; keep installation inside the site-mode chooser via the browser's captured install event — publishing remains an editor action.
