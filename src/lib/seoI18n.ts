@@ -83,7 +83,7 @@ const HOME_DESCRIPTION: Partial<Record<Locale, string>> = {
 const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare" | "/reset-password">, string>> = {
   fr: {
     "/": "Central 20158",
-    "/moments": "Retrouvez les Moments Anime de Central 20158 : sélections, scènes marquantes, nouveautés et découvertes autour de vos univers préférés.",
+    "/moments": "Retrouvez les ^^=^^ de Central 20158 : sélections, scènes marquantes, nouveautés et découvertes autour de vos univers préférés.",
     "/monde": "Explorez le Monde Central 20158 : vidéos anime, formats courts, catalogue et boutique réunis dans un seul univers.",
     "/magasin": "Magasin Central 20158 : affiches anime, objets de collection et vêtements pour les fans d'anime et de manga.",
     "/selection": "Parcourez la Sélection Central 20158 : fiches, bandes-annonces et recherche de séries et films anime à découvrir.",
@@ -115,7 +115,7 @@ const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiq
   },
   es: {
     "/": "Central 20158",
-    "/moments": "Descubre los Moments Anime de Central 20158: selecciones, escenas destacadas, novedades y descubrimientos de tus mundos favoritos.",
+    "/moments": "Descubre los ^^=^^ de Central 20158: selecciones, escenas destacadas, novedades y descubrimientos de tus mundos favoritos.",
     "/monde": "Descubre el mundo de Central 20158.",
     "/magasin": "Compra pósteres, coleccionables y ropa anime en Central 20158.",
     "/selection": "Explora la selección anime de Central 20158 con fichas, tráilers y búsqueda de series y películas.",
@@ -147,7 +147,7 @@ const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiq
   },
   it: {
     "/": "Centrale 20158",
-    "/moments": "Scopri i Moments Anime di Central 20158: selezioni, scene memorabili, novità e scoperte dai tuoi mondi preferiti.",
+    "/moments": "Scopri i ^^=^^ di Central 20158: selezioni, scene memorabili, novità e scoperte dai tuoi mondi preferiti.",
     "/monde": "Scopri il mondo di Central 20158.",
     "/magasin": "Acquista poster, articoli da collezione e abbigliamento anime su Central 20158.",
     "/selection": "Esplora la selezione anime di Central 20158 con schede, trailer e ricerca di serie e film.",
@@ -163,7 +163,7 @@ const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiq
   },
   pt: {
     "/": "Central 20158",
-    "/moments": "Descubra os Moments Anime da Central 20158: seleções, cenas marcantes, novidades e descobertas dos seus universos favoritos.",
+    "/moments": "Descubra os ^^=^^ da Central 20158: seleções, cenas marcantes, novidades e descobertas dos seus universos favoritos.",
     "/monde": "Descubra o mundo da Central 20158.",
     "/magasin": "Compre pôsteres, colecionáveis e roupas anime na Central 20158.",
     "/selection": "Explore a seleção de anime da Central 20158 com fichas, trailers e pesquisa de séries e filmes.",
@@ -216,7 +216,7 @@ const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiq
 const TITLES: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare" | "/reset-password">, string>> = {
   fr: {
 "/": "Central 20158 | Central 20158",
-    "/moments": "Moments Anime : sélections et nouveautés | Central 20158",
+    "/moments": "^^=^^ : sélections et nouveautés | Central 20158",
     "/monde": "Monde Central 20158",
     "/magasin": "Magasin Central 20158",
     "/selection": "Sélection anime : séries et films | Central 20158",

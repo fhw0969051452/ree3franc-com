@@ -15,7 +15,7 @@ vi.mock("@/lib/siteAppearance", async (importOriginal) => {
 
 const InternalSitelinks: Array<[RegExp, string]> = [
   [/^Central$/i, "/"],
-  [/^Moments Anime$/i, "/moments"],
+  [/^\^\^=\^\^$/i, "/moments"],
   [/^Monde$/i, "/monde"],
   [/^Cinéma$/i, "/cinema"],
   [/^Bientôt -o- Nouveautés$/i, "/prochainement"],

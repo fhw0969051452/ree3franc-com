@@ -307,7 +307,7 @@ export const AnimeMomentsPresentation = () => {
 
   const shareUrl =
     typeof window !== "undefined" ? window.location.href : "https://animeofficiel.com";
-  const shareText = "Central 20158 — Moments Anime, catalogue & shop";
+  const shareText = "Central 20158 — ^^=^^, catalogue & shop";
 
   const copyLink = async () => {
     try {

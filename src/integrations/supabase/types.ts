@@ -14,6 +14,123 @@ export type Database = {
   }
   public: {
     Tables: {
+      channel_comments: {
+        Row: {
+          attachment_kind: string | null
+          attachment_url: string | null
+          author_name: string | null
+          body: string
+          created_at: string
+          id: string
+          item_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attachment_kind?: string | null
+          attachment_url?: string | null
+          author_name?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          item_id: string
+          user_id: string
+        }
+        Update: {
+          attachment_kind?: string | null
+          attachment_url?: string | null
+          author_name?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          item_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "channel_comments_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "channel_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      channel_items: {
+        Row: {
+          channel_id: string | null
+          created_at: string
+          description: string | null
+          id: string
+          kind: string
+          media_url: string
+          poster_url: string | null
+          published_at: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel_id?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          kind?: string
+          media_url: string
+          poster_url?: string | null
+          published_at?: string
+          title: string
+        }
+        Update: {
+          channel_id?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          kind?: string
+          media_url?: string
+          poster_url?: string | null
+          published_at?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "channel_items_channel_id_fkey"
+            columns: ["channel_id"]
+            isOneToOne: false
+            referencedRelation: "social_channels"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      channel_reactions: {
+        Row: {
+          created_at: string
+          item_id: string
+          user_id: string
+          value: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          item_id: string
+          user_id: string
+          value: number
+        }
+        Update: {
+          created_at?: string
+          item_id?: string
+          user_id?: string
+          value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "channel_reactions_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "channel_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       email_send_log: {
         Row: {
           created_at: string
@@ -807,6 +924,40 @@ export type Database = {
           id?: string
           updated_at?: string
           value?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      social_channels: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          platform: string
+          position: number
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          platform?: string
+          position?: number
+          url: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          platform?: string
+          position?: number
+          url?: string
         }
         Relationships: []
       }

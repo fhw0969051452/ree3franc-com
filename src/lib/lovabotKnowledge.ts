@@ -35,7 +35,7 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     keywords: ["moments", "moments anime", "trailers", "extraits"],
     answer:
       "Moments Anime rassemble les trailers et extraits marquants, avec lecture en plein écran.",
-    link: { label: "Ouvrir Moments Anime", to: "/moments" },
+    link: { label: "Ouvrir ^^=^^", to: "/moments" },
   },
   {
     id: "prime",

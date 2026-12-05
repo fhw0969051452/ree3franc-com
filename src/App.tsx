@@ -32,6 +32,7 @@ import HubFerryStandalone from "./pages/HubFerryStandalone";
 import Profile from "./pages/Profile";
 import ResetPassword from "./pages/ResetPassword";
 import Login from "./pages/Login";
+import Channels from "./pages/Channels";
 import { CartProvider } from "./context/CartContext";
 import { CartDrawer } from "./components/CartDrawer";
 import { LocalizedHead } from "./components/LocalizedHead";
@@ -82,6 +83,7 @@ const APP_ROUTES: Array<{ path: string; element: JSX.Element }> = [
   { path: "/admin/magasin", element: <ShopAdmin /> },
   { path: "/hub-gare", element: <HubGare /> },
   { path: "/partenaires", element: <Partners /> },
+  { path: "/chaines", element: <Channels /> },
   { path: "/nous-ecrire", element: <Contact /> },
   { path: "/profil", element: <Profile /> },
   { path: "/legals", element: <Legals /> },

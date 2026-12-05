@@ -119,7 +119,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
     window.addEventListener(GLASS_FINISH_EVENT, sync);
     return () => window.removeEventListener(GLASS_FINISH_EVENT, sync);
   }, []);
-  const [activeTheme, setActiveTheme] = useState("menthe-vibrant-cypher");
+  const [activeTheme, setActiveTheme] = useState("aurora");
   const [hovered, setHovered] = useState<ThemeDef | null>(null);
   const [panelPosition, setPanelPosition] = useState<{ top: number; left: number } | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -134,9 +134,9 @@ export function ThemeSwitcher({ className }: { className?: string }) {
   };
 
   useEffect(() => {
-    // Défaut Menthe Vibrant Cypher ; respecte la préférence sauvegardée si elle existe.
+    // Défaut Aurora #2DD4BF ; respecte la préférence sauvegardée si elle existe.
     const stored = localStorage.getItem("lovanet.theme");
-    const saved = stored && (ALL_THEMES.some((theme) => theme.id === stored) || THEME_CATALOG.some((theme) => theme.id === stored)) ? stored : "menthe-vibrant-cypher";
+    const saved = stored && (ALL_THEMES.some((theme) => theme.id === stored) || THEME_CATALOG.some((theme) => theme.id === stored)) ? stored : "aurora";
     setActiveTheme(saved);
     currentEffective = "__init__"; // force premi\u00e8re application (sans animation)
     setEffective(resolveEffective(saved), false);

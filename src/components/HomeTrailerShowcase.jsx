@@ -19,7 +19,7 @@ import { motion } from "framer-motion";
 
 
 const rotatingPortalDestinations = [
-  { to: "/moments", label: "Moments Anime", icon: Film },
+  { to: "/moments", label: "^^=^^", icon: Film },
   { to: "/monde", label: "Monde Central 20158", icon: Compass },
   { to: "/actus", label: "Actus", icon: Newspaper },
   { to: "/magasin", label: "Magasin", icon: ShoppingBag },

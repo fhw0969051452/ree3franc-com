@@ -1012,6 +1012,9 @@ body[data-hide-decors] [data-animated-bg] {
     --theme-glow: 0 0 18px rgba(45, 212, 191, 0.4), 0 0 44px rgba(34, 211, 238, 0.3);
     --theme-glow-2: 0 0 12px rgba(45, 212, 191, 0.2), 0 0 28px rgba(129, 140, 248, 0.2);
     --theme-ring: #2dd4bf;
+    --primary: 172 66% 50%;
+    --ring: 172 66% 50%;
+    --accent: 187 85% 53%;
     --theme-neon-a: #2dd4bf;
     --theme-neon-b: #22d3ee;
     --theme-neon-c: #818cf8;
