@@ -13,9 +13,14 @@
 }
 
 :root:not([data-glass-finish="legacy"]) {
-  --rubric-pearl-letter-relief: 0 -1px 0 hsl(var(--rubric-neon-white) / .95),
-    0 1px 0 color-mix(in srgb, var(--luxury-c) 68%, hsl(var(--rubric-neon-white)) 32%),
-    0 2px 0 color-mix(in srgb, var(--luxury-b) 76%, var(--luxury-a) 24%);
+  /* Crisp white 3D lettering: hairline coloured-dark outline + stepped extrusion, no blur. */
+  --rubric-pearl-letter-relief:
+    -1px 0 0 color-mix(in srgb, var(--luxury-c) 45%, hsl(var(--rubric-neon-core))),
+    1px 0 0 color-mix(in srgb, var(--luxury-c) 45%, hsl(var(--rubric-neon-core))),
+    0 -1px 0 color-mix(in srgb, var(--luxury-c) 45%, hsl(var(--rubric-neon-core))),
+    0 1px 0 color-mix(in srgb, var(--luxury-c) 45%, hsl(var(--rubric-neon-core))),
+    0 2px 0 color-mix(in srgb, var(--luxury-b) 40%, hsl(var(--rubric-neon-core))),
+    0 3px 0 color-mix(in srgb, var(--luxury-b) 30%, hsl(var(--rubric-neon-core) / .8));
   --rubric-neon-surface:
     radial-gradient(ellipse 15% 85% at 6% 42%, hsl(var(--rubric-neon-white) / .88), transparent 82%),
     radial-gradient(ellipse 16% 78% at 94% 65%, hsl(var(--rubric-neon-white) / .58), transparent 85%),
