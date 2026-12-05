@@ -314,6 +314,9 @@ export function permanentlyExcludeBackgroundScene(current: BackgroundSlideshowCo
     uploads: current.uploads.filter(value => value.id !== id) };
 }
 
+export const isBackgroundMediaDeleted = (url: string) => config.deleted?.includes(`media-url:${url}`) === true;
+export const permanentlyDeleteBackgroundMedia = (url: string) => permanentlyDeleteBackgroundScene(`media-url:${url}`);
+
 /** Uses the same admin-write policy as the slideshow editor; no anonymous bypass. */
 export async function permanentlyDeleteBackgroundScene(id: string): Promise<string | null> {
   await loadBackgroundSlideshowConfig(true);

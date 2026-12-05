@@ -396,7 +396,7 @@ export const Footer = () => {
     return () => { alive = false; };
   }, [currentMedia?.id]);
   useEffect(() => {
-    if (!pageVisible || isVideoDismissed || mediaPreferences.tranquil || !mediaState.auto || mediaState.items.length < 2 || currentMedia?.kind !== "image" || readyMediaId !== currentMedia.id) return;
+    if (!pageVisible || !mediaState.playing || isVideoDismissed || mediaPreferences.tranquil || !mediaState.auto || mediaState.items.length < 2 || currentMedia?.kind !== "image" || readyMediaId !== currentMedia.id) return;
     const timer = window.setTimeout(() => stepBannerMedia(1), 8000);
     return () => window.clearTimeout(timer);
   }, [mediaState, currentMedia?.kind, mediaPreferences.tranquil, isVideoDismissed, pageVisible, readyMediaId]);
@@ -756,7 +756,7 @@ export const Footer = () => {
           />
           <div className="absolute inset-0 overflow-hidden rounded-2xl" data-banner-depth>
             {!bannerMediaHidden && (
-              <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} id={resolvedMedia?.media.id || 'fallback'} src={resolvedMedia?.url || FOOTER_BACKGROUND_IMAGE} kind={resolvedMedia?.media.kind || 'image'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} preloadSrc={mediaState.auto && currentMedia?.kind === 'video' ? peekNextBannerMedia()?.url : undefined} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={!resolvedMedia || resolvedMedia.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
+              <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} id={resolvedMedia?.media.id || 'fallback'} src={resolvedMedia?.url || FOOTER_BACKGROUND_IMAGE} kind={resolvedMedia?.media.kind || 'image'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed && mediaState.playing} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} preloadSrc={mediaState.auto && currentMedia?.kind === 'video' ? peekNextBannerMedia()?.url : undefined} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={!resolvedMedia || resolvedMedia.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
             )}
             {bannerAudioVisible ? (
               <section

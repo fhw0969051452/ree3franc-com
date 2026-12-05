@@ -10,6 +10,9 @@ import "./SettingsPearlPanels.css";
 import BannerMediaManager from "@/components/BannerMediaManager";
 import BackgroundSceneRemoval from "@/components/BackgroundSceneRemoval";
 import BackgroundMediaPreview from "@/components/BackgroundMediaPreview";
+import { useAuth } from "@/contexts/AuthContext";
+import { BACKGROUND_SLIDESHOW_EVENT, permanentlyDeleteBackgroundMedia } from "@/lib/backgroundSlideshowConfig";
+import { saveBorderSettings } from "@/lib/borderBackgrounds";
 import { BorderModeButtons } from "@/components/BorderBackground";
 import { useLocale } from "@/contexts/LocaleContext";
 import { menuText } from "@/lib/menuI18n";
@@ -69,6 +72,8 @@ const shrinkImage = (file: File): Promise<string> =>
   });
 
 export const BackgroundVideoPicker = () => {
+  const { user } = useAuth();
+  const canRemove = user?.role === "admin";
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -131,7 +136,8 @@ export const BackgroundVideoPicker = () => {
     sync();
     setScope(hasPageBackgroundVideo(pathname) ? "page" : "site");
     window.addEventListener(BACKGROUND_VIDEO_EVENT, sync as EventListener);
-    return () => window.removeEventListener(BACKGROUND_VIDEO_EVENT, sync as EventListener);
+    window.addEventListener(BACKGROUND_SLIDESHOW_EVENT, sync);
+    return () => { window.removeEventListener(BACKGROUND_VIDEO_EVENT, sync as EventListener); window.removeEventListener(BACKGROUND_SLIDESHOW_EVENT, sync); };
   }, [pathname, locale]);
 
   useEffect(() => {
@@ -224,6 +230,7 @@ export const BackgroundVideoPicker = () => {
   const togglePlayback = () => {
     const next = !playing;
     setBackgroundVideoPlaying(next, pathname);
+    saveBorderSettings(locale, { playing: next });
     setPlaying(next);
   };
 
@@ -231,6 +238,11 @@ export const BackgroundVideoPicker = () => {
     setScope(next);
     if (next === "site") clearPageBackgroundVideo(pathname);
     else setBackgroundVideoId(current, "page", pathname);
+  };
+  const removeMedia = async (url: string) => {
+    if (!canRemove || !window.confirm("Retirer définitivement ce média du panneau et des fonds pour tous les visiteurs ?")) return;
+    const error = await permanentlyDeleteBackgroundMedia(url);
+    setNotice(error ?? "Média retiré définitivement des fonds.");
   };
 
   const [lightPanel, setLightPanel] = useState(() => {
@@ -471,6 +483,7 @@ export const BackgroundVideoPicker = () => {
                         </div>
                         <p className="truncate px-2 pt-1 text-[0.65rem] text-foreground" title={item.label}>{item.label}</p>
                         <div className="flex items-center justify-between gap-1 p-1">
+                          {canRemove && <Button variant="ghost" size="icon" className="h-7 w-7" aria-label="Retirer définitivement cette image" title="Retirer définitivement" onClick={() => void removeMedia(item.url)}><Trash2 className="h-3 w-3" /></Button>}
                           <button
                             type="button"
                              onClick={() => toggleSlideshowId(item.id, locale)}
@@ -518,7 +531,7 @@ export const BackgroundVideoPicker = () => {
               </div>
 
               <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2">
-                {BACKGROUND_VIDEOS.map((video) => {
+                {allBackgrounds.filter(video => !video.id.startsWith("custom-")).map((video) => {
                   const active = video.id === current;
                   return (
                     <div
@@ -537,6 +550,7 @@ export const BackgroundVideoPicker = () => {
                         {video.label}
                         {active && <Check className="h-3.5 w-3.5 text-emerald-300" />}
                       </Button>
+                      {canRemove && <Button variant="ghost" size="icon" className="absolute left-1 top-1 h-7 w-7" aria-label="Retirer définitivement ce fond" title="Retirer définitivement" onClick={() => void removeMedia(video.url)}><Trash2 className="h-3 w-3" /></Button>}
                     </div>
                   );
                 })}

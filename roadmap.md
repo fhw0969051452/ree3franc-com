@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Bannière flottante : aperçus, pause/reprise réelle et retraits permanents réservés au compte autorisé ; exclusions conservées au rechargement
+- [x] Pause/reprise réelle du grand diaporama vérifiée ; retraits globaux des images/vidéos propagés aux fonds et au ruban
 - [x] Panneau des fonds : 62 scènes réelles avec aperçus, molette vérifiée et toucher natif, verre transparent sans beige
 - [x] Clip fourni déjà présent : scène musicale uploaded-86, aucune duplication
 - [x] Retrait permanent dans le panneau, réservé au compte autorisé ; confirmation vérifiée sans effacer les vidéos existantes

@@ -8,6 +8,8 @@ import {
   getBannerMediaState,
   loadBannerMedia,
   removeBannerMedia,
+  resolveBannerMediaUrl,
+  setBannerPlaying,
   setBannerMediaIndex,
   setBannerMediaShared,
   stepBannerMedia,
@@ -17,7 +19,9 @@ import { SITE_THEME_EVENT, getSiteTheme, saveSiteTheme } from "@/lib/siteAppeara
 
 import { MediaPreferenceControls } from '@/components/MediaPreferenceControls';
 import { Link } from "react-router-dom";
-import { useIsAdmin } from "@/hooks/use-is-admin";
+import { useAuth } from "@/contexts/AuthContext";
+import { Button } from "@/components/ui/button";
+import BackgroundMediaPreview from "./BackgroundMediaPreview";
 
 const chip = "nav-theme-chip inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.65rem] uppercase tracking-[0.12em]";
 
@@ -50,7 +54,16 @@ export default function BannerMediaManager() {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<SaveResult>({ message: null, localOnly: false });
   const inputRef = useRef<HTMLInputElement>(null);
-  const isAdmin = useIsAdmin();
+  const { user } = useAuth();
+  const isAdmin = user?.role === "admin";
+  const [urls, setUrls] = useState<Record<string, string>>({});
+  useEffect(() => {
+    let alive = true;
+    void Promise.all(state.items.map(async item => [item.id, await resolveBannerMediaUrl(item)] as const)).then(values => {
+      if (alive) setUrls(Object.fromEntries(values.filter((entry): entry is readonly [string, string] => typeof entry[1] === "string")));
+    });
+    return () => { alive = false; };
+  }, [state.items]);
 
   useEffect(() => {
     const sync = () => setState(getBannerMediaState());
@@ -93,6 +106,7 @@ export default function BannerMediaManager() {
       <div className="mb-4 rounded-2xl border border-white/15 p-3" data-testid="banner-media-manager">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <p className="mr-auto text-xs uppercase tracking-[0.16em]">Vidéos et images de la bannière ({state.items.length})</p>
+          <Button variant="ghost" size="icon" onClick={() => setBannerPlaying(!state.playing)} aria-label={state.playing ? "Mettre la bannière en pause" : "Reprendre la bannière"} title={state.playing ? "Pause" : "Reprendre"}>{state.playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}</Button>
           <button type="button" className={chip} onClick={() => stepBannerMedia(-1)} aria-label="Précédent"><ChevronLeft className="h-3.5 w-3.5" /></button>
           <button type="button" className={chip} onClick={() => stepBannerMedia(1)} aria-label="Suivant"><ChevronRight className="h-3.5 w-3.5" /></button>
           <button type="button" className={cn(chip, state.auto && "ring-1 ring-emerald-400")} onClick={async () => setNote(await setBannerMediaShared({ auto: !state.auto }))} aria-pressed={state.auto}>
@@ -116,15 +130,16 @@ export default function BannerMediaManager() {
           </p>
         )}
         {state.items.length === 0 && <p className="text-xs opacity-80">Aucun média : la bannière affiche son image de fond.</p>}
-        <ul className="space-y-1.5">
+        <ul className="flex gap-3 overflow-x-auto pb-3">
           {state.items.map((m, i) => (
-            <li key={m.id} className={cn("flex items-center gap-2 rounded-xl border border-white/10 px-2 py-1.5", i === state.index && "ring-1 ring-emerald-400")}>
+            <li key={m.id} className={cn("flex w-44 shrink-0 flex-wrap items-center gap-2 rounded-lg border border-border p-2", i === state.index && "ring-1 ring-primary")}>
+              <div className="w-full"><BackgroundMediaPreview url={urls[m.id] ?? m.url ?? ""} image={m.kind === "image"} /></div>
               <span className="w-5 text-center text-[0.65rem] tabular-nums">{i + 1}</span>
               {m.kind === "video" ? <Film className="h-4 w-4 shrink-0" /> : <ImageIcon className="h-4 w-4 shrink-0" />}
               <button type="button" className="min-w-0 flex-1 truncate text-left text-xs" onClick={() => setBannerMediaIndex(i)} title="Afficher maintenant">{m.name}</button>
               <button type="button" className={chip} onClick={() => move(i, -1)} aria-label="Monter"><ArrowUp className="h-3 w-3" /></button>
               <button type="button" className={chip} onClick={() => move(i, 1)} aria-label="Descendre"><ArrowDown className="h-3 w-3" /></button>
-              <button type="button" className={chip} onClick={async () => setNote(await removeBannerMedia(m.id))} aria-label="Retirer"><Trash2 className="h-3 w-3" /></button>
+              {isAdmin && <Button variant="ghost" size="icon" title="Retirer définitivement" aria-label="Retirer définitivement de la bannière" onClick={async () => { if (window.confirm("Retirer définitivement ce média de la bannière pour tous les visiteurs ?")) setNote(await removeBannerMedia(m.id)); }}><Trash2 className="h-3 w-3" /></Button>}
             </li>
           ))}
         </ul>

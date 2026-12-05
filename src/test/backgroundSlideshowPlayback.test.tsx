@@ -37,6 +37,18 @@ function setup() {
 }
 
 describe('Background clips play to completion', () => {
+  it('pauses the current decoder and resumes the same video when suspended changes', () => {
+    const { active, rerender } = setup();
+    const time = active.currentTime;
+    vi.mocked(active.pause).mockClear();
+    rerender(<GeneratedBackgroundSlideshow suspended={true} />);
+    expect(active.pause).toHaveBeenCalled();
+    expect(active.currentTime).toBe(time);
+    vi.mocked(active.play).mockClear();
+    rerender(<GeneratedBackgroundSlideshow suspended={false} />);
+    expect(active.play).toHaveBeenCalled();
+    expect(active.currentTime).toBe(time);
+  });
   it('does not cut the last half-second even on an early ended event or watchdog tick', () => {
     const { active, getByTestId } = setup();
     Object.defineProperty(active, 'ended', { value: true, configurable: true });

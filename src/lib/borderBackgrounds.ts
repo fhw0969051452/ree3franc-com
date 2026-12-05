@@ -1,4 +1,5 @@
 import { MIX_BACKGROUND } from '@/lib/mixedVideos';
+import { isBackgroundMediaDeleted } from '@/lib/backgroundSlideshowConfig';
 
 export type BorderImage = { id: string; url: string; label: string; mediaType?: 'image' | 'video' };
 export const BORDER_EVENT = 'central:border-background-change';
@@ -22,7 +23,7 @@ export function getBorderSettings(locale: string): Settings {
   } catch { /* use defaults */ }
   return { images: [], removed: [], playing: true, mode: 'hidden', pinned: false };
 }
-export const getBorderImages = (locale: string) => [...defaults, ...getBorderSettings(locale).images];
+export const getBorderImages = (locale: string) => [...defaults, ...getBorderSettings(locale).images].filter(item => !isBackgroundMediaDeleted(item.url));
 export function saveBorderSettings(locale: string, changes: Partial<Settings>): boolean {
   try {
     localStorage.setItem(key(locale), JSON.stringify({ ...getBorderSettings(locale), ...changes }));

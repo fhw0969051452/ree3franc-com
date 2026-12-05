@@ -31,6 +31,7 @@ import { useLocale } from '@/contexts/LocaleContext';
 import './BorderBackground.css';
 import { useMediaPreferences, getMediaPreferences } from '@/lib/premiumMediaPrefs';
 import { GeneratedBackgroundSlideshow } from './GeneratedBackgroundSlideshow';
+import { BACKGROUND_SLIDESHOW_EVENT } from '@/lib/backgroundSlideshowConfig';
 
 const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
 const BACKGROUND_IMAGE_DISPLAY_MS = 8000;
@@ -69,7 +70,7 @@ export const PremiumBorders = () => {
   const [playing, setPlaying] = useState(() => isBackgroundVideoPlaying(pathname));
   const [resting, setResting] = useState(false);
   const backgroundVideoSequence = getBackgroundVideoSequence(backgroundVideoId, locale);
-  const activeBackgroundVideo = backgroundVideoSequence[sequenceIndex] ?? backgroundVideoSequence[0];
+  const activeBackgroundVideo = backgroundVideoSequence[sequenceIndex] ?? backgroundVideoSequence[0] ?? getPausedStillBackground();
   const backgroundVideoUrl = activeBackgroundVideo.url;
   const isBackgroundImage = activeBackgroundVideo.mediaType === 'image';
   // Bannière encadrée : seulement pour le diaporama par défaut, pas pour un fond choisi à la main.
@@ -241,7 +242,8 @@ export const PremiumBorders = () => {
     };
     sync();
     window.addEventListener(BACKGROUND_VIDEO_EVENT, sync);
-    return () => window.removeEventListener(BACKGROUND_VIDEO_EVENT, sync);
+    window.addEventListener(BACKGROUND_SLIDESHOW_EVENT, sync);
+    return () => { window.removeEventListener(BACKGROUND_VIDEO_EVENT, sync); window.removeEventListener(BACKGROUND_SLIDESHOW_EVENT, sync); };
   }, [pathname]);
 
   // Appliquer lecture / pause + anti-freeze : si la vidéo s'arrête sur une image
@@ -344,7 +346,7 @@ export const PremiumBorders = () => {
           aria-hidden="true"
           data-testid="paused-still-background"
         />
-        <GeneratedBackgroundSlideshow suspended={isHubBandwidthRoute || mediaPreferences.tranquil || centerHidden} />
+        <GeneratedBackgroundSlideshow suspended={!playing || isHubBandwidthRoute || mediaPreferences.tranquil || centerHidden} />
         </>
       ) : bannerHidden ? null : isBackgroundImage ? (
         <div ref={frameRef} className="central-slideshow-image soft-interior-frame"

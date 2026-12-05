@@ -30,7 +30,7 @@ import bannerMedia from "../../supabase/functions/_shared/bannerMedia.json";
 
 export type BannerMediaKind = "video" | "image";
 export type BannerMedia = { id: string; kind: BannerMediaKind; name: string; url?: string; path?: string };
-export type BannerMediaState = { items: BannerMedia[]; index: number; auto: boolean };
+export type BannerMediaState = { items: BannerMedia[]; index: number; auto: boolean; playing: boolean };
 
 export const BANNER_MEDIA_EVENT = "central20158:banner-media";
 const CACHE_KEY = "central20158.banner-media.shared.v8";
@@ -47,7 +47,7 @@ export const DEFAULT_BANNER_MEDIA: BannerMedia = {
   url: playerArtwork.url,
 };
 
-type Shared = { items: BannerMedia[]; auto: boolean };
+type Shared = { items: BannerMedia[]; auto: boolean; deleted?: string[] };
 /** Vidéos du lecteur flottant, de la plus récente à la plus ancienne (l'image des loups reste en tête). */
 export const PLAYER_CLIPS: BannerMedia[] = [
   { id: "player-dec-2", kind: "video", name: "Clip 01", url: decClip2.url },
@@ -114,7 +114,7 @@ const builtInIds = new Set(BUILT_IN_MEDIA.map((item) => item.id));
 const builtInUrls = new Set(BUILT_IN_MEDIA.map((item) => item.url));
 const fallback: Shared = { items: [DEFAULT_BANNER_MEDIA, ...BUILT_IN_MEDIA], auto: true };
 
-const reconcileBuiltIns = (state: Shared): Shared => {
+export const reconcileBuiltIns = (state: Shared): Shared => {
   const kept = state.items
     .filter((item) => !retiredIds.has(item.id) && !(item.url && retiredUrls.has(item.url)))
     .filter((item) =>
@@ -123,7 +123,7 @@ const reconcileBuiltIns = (state: Shared): Shared => {
       && !builtInIds.has(item.id)
       && !builtInUrls.has(item.url),
     );
-  return { ...state, items: [{ ...DEFAULT_BANNER_MEDIA }, ...BUILT_IN_MEDIA, ...kept] };
+  return { ...state, items: [{ ...DEFAULT_BANNER_MEDIA }, ...BUILT_IN_MEDIA, ...kept].filter(item => !state.deleted?.includes(item.id)) };
 };
 
 let shared: Shared = (() => {
@@ -197,7 +197,9 @@ const savePlayOrder = () => {
 const emit = () => window.dispatchEvent(new Event(BANNER_MEDIA_EVENT));
 const norm = (i: number) => (shared.items.length ? ((i % shared.items.length) + shared.items.length) % shared.items.length : 0);
 
-export const getBannerMediaState = (): BannerMediaState => ({ items: shared.items, auto: shared.auto, index: norm(index) });
+const PLAYING_KEY = "central20158.banner-playing.v1";
+export const getBannerMediaState = (): BannerMediaState => ({ items: shared.items, auto: shared.auto, index: norm(index), playing: localStorage.getItem(PLAYING_KEY) !== "paused" });
+export const setBannerPlaying = (playing: boolean) => { localStorage.setItem(PLAYING_KEY, playing ? "playing" : "paused"); window.dispatchEvent(new Event(BANNER_MEDIA_EVENT)); };
 
 const applyShared = (next: Shared) => {
   shared = next;
@@ -315,7 +317,11 @@ export const addBannerFile = async (file: File): Promise<SaveResult> => {
 
 export const removeBannerMedia = async (id: string): Promise<SaveResult> => {
   const item = shared.items.find((m) => m.id === id);
-  const result = await saveShared({ ...shared, items: shared.items.filter((m) => m.id !== id) });
+  const next = { ...shared, deleted: [...new Set([...(shared.deleted ?? []), id])], items: shared.items.filter((m) => m.id !== id) };
+  const { error } = await supabase.from("site_appearance").upsert({ id: ROW, value: next as never, updated_at: new Date().toISOString() });
+  if (error) return { message: "Retrait refusé : connectez-vous avec votre compte autorisé.", localOnly: false };
+  applyShared(next);
+  const result = { message: null, localOnly: false };
   if (!result.localOnly && item?.path) await supabase.storage.from(BUCKET).remove([item.path]);
   return result;
 };

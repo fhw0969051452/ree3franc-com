@@ -1,4 +1,5 @@
 import latestVideo from "@/assets/9cb502619925524560_1.mp4.asset.json";
+import { isBackgroundMediaDeleted } from "@/lib/backgroundSlideshowConfig";
 import legacyVideo from "@/assets/background-video-premier.mp4.asset.json";
 import newDefaultVideo from "@/assets/9cb5026199254560_1.mp4.asset.json";
 import video1 from "@/assets/9cb5026160_1.mp4.asset.json";
@@ -185,7 +186,7 @@ export const getGlobalBackgroundVideoId = (): string => {
         return DEFAULT_BACKGROUND_VIDEO_ID;
       }
     }
-    if (stored && BACKGROUND_VIDEOS.some((video) => video.id === stored)) return stored;
+    if (stored && getAllBackgrounds().some((video) => video.id === stored)) return stored;
   } catch {
     /* ignore */
   }
@@ -195,7 +196,7 @@ export const getGlobalBackgroundVideoId = (): string => {
 /** Vidéo retenue pour la page demandée. */
 export const getStoredBackgroundVideoId = (pathname?: string): string => {
   const perPage = readMap(BACKGROUND_VIDEO_PAGES_KEY)[getPageKey(pathname)];
-  if (perPage && BACKGROUND_VIDEOS.some((video) => video.id === perPage)) return perPage;
+  if (perPage && getAllBackgrounds().some((video) => video.id === perPage)) return perPage;
   return getGlobalBackgroundVideoId();
 };
 
@@ -238,7 +239,7 @@ export const getCustomBackgrounds = (locale?: string): BackgroundVideoOption[] =
 export const getAllBackgrounds = (locale?: string): BackgroundVideoOption[] => [
   ...getCustomBackgrounds(locale),
   ...BACKGROUND_VIDEOS,
-];
+].filter(item => !isBackgroundMediaDeleted(item.url));
 
 export const getSlideshowIds = (locale?: string): string[] => {
   const normalized = normalizeBackgroundLocale(locale);
@@ -249,7 +250,7 @@ export const getSlideshowIds = (locale?: string): string[] => {
       const ids = [...DEFAULT_BACKGROUND_VIDEO_SEQUENCE, ...getCustomBackgrounds(normalized).map(item => item.id)];
       localStorage.setItem(localizedStorageKey(SLIDESHOW_KEY, normalized), JSON.stringify(ids));
       localStorage.setItem(restartKey, 'true');
-      return ids;
+      return ids.filter(id => all.some(item => item.id === id));
     } catch { /* keep the saved selection when storage is unavailable */ }
   }
   const localized = readJson<string[] | null>(localizedStorageKey(SLIDESHOW_KEY, normalized), null);
@@ -305,13 +306,13 @@ export const removeCustomBackground = (id: string, locale?: string) => {
 };
 
 export const getBackgroundVideoById = (id: string, locale?: string): BackgroundVideoOption =>
-  getAllBackgrounds(locale).find((video) => video.id === id) ?? BACKGROUND_VIDEOS[0];
+  getAllBackgrounds(locale).find((video) => video.id === id) ?? getAllBackgrounds(locale)[0] ?? getPausedStillBackground();
 
 /** Le fond par défaut lance le diaporama choisi par le visiteur. */
 export const getBackgroundVideoSequence = (id: string, locale?: string): BackgroundVideoOption[] => {
   if (id !== DEFAULT_BACKGROUND_VIDEO_ID) return [getBackgroundVideoById(id, locale)];
   const ids = getSlideshowIds(locale);
-  return (ids.length ? ids : defaultSequenceForLocale(locale)).map((itemId) => getBackgroundVideoById(itemId, locale));
+  return (ids.length ? ids : defaultSequenceForLocale(locale)).filter(itemId => getAllBackgrounds(locale).some(item => item.id === itemId)).map((itemId) => getBackgroundVideoById(itemId, locale));
 };
 
 /** scope "page" = uniquement la page courante, "site" = tout le site. */

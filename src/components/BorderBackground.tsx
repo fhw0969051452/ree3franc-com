@@ -11,6 +11,7 @@ import { getForegroundTakeoverStart, setForegroundCursor, useForegroundBanner } 
 import { SOUND_PRIORITY, useSiteVideoRef } from '@/lib/siteSound';
 import './BorderBackground.css';
 import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
+import { BACKGROUND_SLIDESHOW_EVENT } from '@/lib/backgroundSlideshowConfig';
 
 export function BorderBackground() {
   const videoRef = useSiteVideoRef(SOUND_PRIORITY.ribbon);
@@ -44,7 +45,8 @@ export function BorderBackground() {
   useEffect(() => {
     const sync = () => setRevision(value => value + 1);
     window.addEventListener(BORDER_EVENT, sync);
-    return () => window.removeEventListener(BORDER_EVENT, sync);
+    window.addEventListener(BACKGROUND_SLIDESHOW_EVENT, sync);
+    return () => { window.removeEventListener(BORDER_EVENT, sync); window.removeEventListener(BACKGROUND_SLIDESHOW_EVENT, sync); };
   }, []);
   useEffect(() => { setIndex(0); }, [locale]);
   useEffect(() => { if (!takeOver) setHandedOver(false); }, [takeOver]);

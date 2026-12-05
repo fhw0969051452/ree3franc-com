@@ -17,6 +17,11 @@ describe('diaporama géré depuis la page admin', () => {
     expect(config.uploads).toEqual([]);
     expect(config.deleted).toEqual(['admin-1']);
   });
+  it('preserves permanent image and video URL exclusions after reload normalization', () => {
+    const config = permanentlyExcludeBackgroundScene(EMPTY_BACKGROUND_CONFIG, 'media-url:/image.jpg');
+    const next = permanentlyExcludeBackgroundScene(config, 'media-url:/video.mp4');
+    expect(normalizeBackgroundConfig(JSON.parse(JSON.stringify(next))).deleted).toEqual(['media-url:/image.jpg', 'media-url:/video.mp4']);
+  });
   it('sans réglage, toutes les vidéos d’origine sont jouées', () => {
     expect(buildBackgroundScenes(EMPTY_BACKGROUND_CONFIG, {})).toHaveLength(GENERATED_BACKGROUND_SCENES.length);
   });
