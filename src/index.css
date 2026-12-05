@@ -5186,7 +5186,7 @@ html[data-menu-bar-posters="on"] .nav-primary-links {
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
+  scrollbar-width: none;
   touch-action: pan-x;
   justify-content: flex-start;
   align-items: flex-end;
@@ -5199,8 +5199,8 @@ html[data-menu-bar-posters="on"] .nav-primary-links {
 
 html[data-menu-bar-posters="on"] :is(.nav-primary-links, .nav-secondary-links) .nav-theme-chip {
   flex: 0 0 auto;
-  width: 86px;
-  height: 122px;
+  width: 68px;
+  height: 96px;
   min-height: 0;
   aspect-ratio: 2 / 3;
   border-radius: 18px;
@@ -5208,7 +5208,7 @@ html[data-menu-bar-posters="on"] :is(.nav-primary-links, .nav-secondary-links) .
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  padding: 12px 8px;
+  padding: 8px 5px;
   scroll-snap-align: start;
 }
 
@@ -5233,6 +5233,22 @@ html[data-menu-bar-posters="on"] .site-navbar .nav-bar-shell {
 }
 
 .nav-poster-tools { display: contents; }
+/* A dismissed floating banner must not intercept the menu underneath. */
+html:root body [data-testid="footer-draggable-video"].pointer-events-none,
+html:root body [data-testid="footer-draggable-video"].pointer-events-none * { pointer-events: none !important; }
+html[data-menu-bar-posters="on"] .site-navbar :is(.nav-primary-links, .nav-poster-tools)::-webkit-scrollbar { display: none; width: 0; height: 0; }
+html[data-menu-bar-posters="on"] .site-navbar :is(.nav-primary-links, .nav-poster-tools, .nav-secondary-links) {
+  isolation: isolate;
+  contain: paint;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+html[data-menu-bar-posters="on"] .site-navbar .nav-primary-links {
+  overflow-x: auto;
+  flex: 1 1 0;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
 @media (min-width: 768px) {
   html[data-menu-bar-posters="on"] .nav-poster-tools {
     display: flex;
@@ -5243,7 +5259,9 @@ html[data-menu-bar-posters="on"] .site-navbar .nav-bar-shell {
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x proximity;
-    scrollbar-width: thin;
+    scrollbar-width: none;
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
     padding: 6px 4px 10px;
   }
   html[data-menu-bar-posters="on"] .nav-poster-tools > :is(.nav-ambience-tools, .nav-desktop-tools, div:last-child) { display: contents; }
@@ -5253,11 +5271,11 @@ html[data-menu-bar-posters="on"] .site-navbar .nav-bar-shell {
     [data-testid="background-video-toggle"], [data-testid="site-mode-toggle"],
     [data-testid="menu-cart-link"], .nav-position-control > button, label.nav-theme-chip
   ) {
-    width: 64px !important;
-    min-width: 64px !important;
-    height: 122px !important;
-    min-height: 122px !important;
-    flex: 0 0 64px;
+    width: 52px !important;
+    min-width: 52px !important;
+    height: 96px !important;
+    min-height: 96px !important;
+    flex: 0 0 52px;
     border-radius: 18px !important;
     flex-direction: column;
     scroll-snap-align: start;

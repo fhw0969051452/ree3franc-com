@@ -306,8 +306,10 @@ export const Navbar = () => {
       const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
       if (!delta) return;
       if (navPosition === "top" || navPosition === "bottom") {
-        if (links.scrollWidth <= links.clientWidth + 1) return;
-        links.scrollLeft += delta;
+        const tools = event.target instanceof Element ? event.target.closest<HTMLElement>(".nav-poster-tools") : null;
+        const scroller = tools && getComputedStyle(tools).display !== "contents" ? tools : links;
+        if (scroller.scrollWidth <= scroller.clientWidth + 1) return;
+        scroller.scrollLeft += delta * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? scroller.clientWidth : 1);
       } else {
         if (shell.scrollHeight <= shell.clientHeight + 1) return;
         shell.scrollTop += delta;
@@ -315,7 +317,7 @@ export const Navbar = () => {
       event.preventDefault();
     };
     const target = navPosition === "top" || navPosition === "bottom" ? links : shell;
-    target.addEventListener("wheel", onWheel, { passive: false });
+    shell.addEventListener("wheel", onWheel, { passive: false });
     // Glisser à la souris (le toucher défile nativement) ; un vrai glissé n'ouvre pas le lien.
     const horizontal = navPosition === "top" || navPosition === "bottom";
     let down = false;
@@ -356,7 +358,7 @@ export const Navbar = () => {
     target.addEventListener("click", onClick, true);
     target.addEventListener("dragstart", onDragStart);
     return () => {
-      target.removeEventListener("wheel", onWheel);
+      shell.removeEventListener("wheel", onWheel);
       target.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);

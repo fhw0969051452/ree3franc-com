@@ -15,3 +15,5 @@
 - [x] Exposer Nos chaînes comme rubrique indépendante dans les menus, sans l’intégrer à une autre rubrique
 - [x] Estomper et mettre en retrait le panneau de la dernière capture lorsqu’il n’est pas utilisé
 - [x] Faire varier le néon des rubriques du panneau de bannière entre les couleurs du menu
+- [x] Menu affiches : masquer les barres de défilement, roulette/toucher fonctionnels, aucune superposition entre groupes
+- [x] Réduire les boutons affiches de la barre de menu
