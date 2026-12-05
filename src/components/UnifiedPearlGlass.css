@@ -10,11 +10,24 @@ html:root:not([data-glass-finish="legacy"]) {
   --pearl-glass-over:
     linear-gradient(180deg, hsl(var(--rubric-neon-white) / .55), hsl(var(--rubric-neon-white) / .14) 22%, transparent 46%, transparent 74%, hsl(var(--rubric-neon-white) / .22)),
     linear-gradient(90deg, hsl(var(--rubric-neon-white) / .2), transparent 14%, transparent 86%, hsl(var(--rubric-neon-white) / .16));
+  /* Glass bulb: clear pale body, colour only as a faint iridescent edge, bright end caps. */
+  --pearl-bulb-surface:
+    radial-gradient(ellipse 9% 55% at 7% 50%, hsl(var(--rubric-neon-white) / .95), transparent 100%),
+    radial-gradient(ellipse 9% 55% at 93% 50%, hsl(var(--rubric-neon-white) / .8), transparent 100%),
+    radial-gradient(ellipse 60% 38% at 50% 8%, hsl(var(--rubric-neon-white) / .75), transparent 100%),
+    radial-gradient(ellipse 120% 160% at 50% 50%, transparent 52%, color-mix(in srgb, var(--luxury-a) 22%, transparent) 72%, color-mix(in srgb, var(--luxury-b) 28%, transparent) 88%, color-mix(in srgb, var(--luxury-c) 22%, transparent)),
+    linear-gradient(180deg, hsl(var(--rubric-neon-white) / .5), hsl(var(--rubric-neon-white) / .22) 50%, hsl(var(--rubric-neon-white) / .4));
   --pearl-glass-depth:
     inset 0 0 0 1px hsl(var(--rubric-neon-white) / .55),
     inset 0 2px 1px hsl(var(--rubric-neon-white) / .85),
     inset 0 -2px 2px hsl(var(--rubric-neon-white) / .3),
-    0 3px 0 -1px hsl(var(--rubric-neon-core) / .45),
+    inset 0 -6px 9px -3px hsl(var(--rubric-neon-core) / .22),
+    inset 0 7px 10px -5px hsl(var(--rubric-neon-white) / .9),
+    -1px 0 0 color-mix(in srgb, var(--luxury-a) 70%, transparent),
+    1px 0 0 color-mix(in srgb, var(--luxury-b) 70%, transparent),
+    0 1px 0 color-mix(in srgb, var(--luxury-c) 70%, transparent),
+    0 0 6px color-mix(in srgb, var(--luxury-b) 45%, transparent),
+    0 3px 0 -1px hsl(var(--rubric-neon-core) / .35),
     0 6px 8px -4px color-mix(in srgb, var(--luxury-b) 60%, transparent),
     0 8px 12px -7px color-mix(in srgb, var(--luxury-a) 50%, transparent);
   --pearl-field-surface: linear-gradient(160deg,
@@ -29,13 +42,16 @@ html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):
   .shop-rgb-button, .site-rgb-control, .rubrics-grid a,
   .rubrics-3d-stage a, .nav-primary-links a, .quicknav-card,
   .floating-dock-panel a, .mnav-item, .mnav-chip-slim, .mnav-tile-slim,
-  .mnav-drawer-row, .mnav-drawer-card
+  .mnav-drawer-row, .mnav-drawer-card, .floating-player-neon,
+  .detached-bubble-panel--quick-access a, [data-testid="footer-video-restore"],
+  .site-navbar [data-testid="menu-cart-link"]
 ):not([data-no-glass]):not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not([role="slider"]):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) {
   background-color: transparent !important;
-  background-image: var(--pearl-glass-over), var(--rubric-neon-surface), var(--pearl-control-rim) !important;
-  background-origin: padding-box, padding-box, padding-box, padding-box, padding-box, padding-box, border-box !important;
-  background-clip: padding-box, padding-box, padding-box, padding-box, padding-box, padding-box, border-box !important;
-  border: 1.5px solid transparent !important;
+  /* No full-area rim layer: it would show through the clear bulb as a fill. */
+  background-image: var(--pearl-glass-over), var(--pearl-bulb-surface) !important;
+  background-origin: padding-box !important;
+  background-clip: padding-box !important;
+  border: 1.5px solid hsl(var(--rubric-neon-white) / .85) !important;
   box-shadow: var(--pearl-glass-depth), var(--rubric-neon-depth) !important;
   color: hsl(var(--rubric-neon-white)) !important;
   -webkit-text-fill-color: currentColor !important;

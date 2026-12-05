@@ -108,7 +108,7 @@ function generate(videos: Video[]) {
   ];
 
   const shopImages = [
-    { loc: `${BASE_URL}/central-app-512-v30.png`, title: "Boutique Central 20158", caption: "Boutique principale Central 20158" },
+    { loc: `${BASE_URL}/central-app-512-v31.png`, title: "Boutique Central 20158", caption: "Boutique principale Central 20158" },
   ]
     .map((i) => `    <image:image>
       <image:loc>${escapeXml(i.loc)}</image:loc>

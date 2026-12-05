@@ -50,7 +50,7 @@ function documentHead(title, description, url, type = "website", date) {
 <meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(url)}">
 ${date ? `<meta property="article:published_time" content="${escapeHtml(date)}">` : ""}
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="${escapeHtml(title)}"><meta name="twitter:description" content="${escapeHtml(description)}">
-<link rel="icon" href="/central-app-512-v30.png"><link rel="stylesheet" href="/news-pages.css">`;
+<link rel="icon" href="/central-app-512-v31.png"><link rel="stylesheet" href="/news-pages.css">`;
 }
 
 export function renderArticle(article, related = []) {

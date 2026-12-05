@@ -510,7 +510,7 @@ export const Navbar = () => {
           src={siteLogoAsset.url}
           onError={(event) => {
             event.currentTarget.onerror = null;
-            event.currentTarget.src = "/central-app-512-v30.png";
+            event.currentTarget.src = "/central-app-512-v31.png";
           }}
           alt="Central 20158"
           width={48}

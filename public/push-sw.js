@@ -22,8 +22,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(title, {
       body: payload.body || 'Nouveau contenu disponible sur Central 20158.',
-      icon: payload.icon || '/central-app-192-v30.png',
-      badge: payload.badge || '/central-app-192-v30.png',
+      icon: payload.icon || '/central-app-192-v31.png',
+      badge: payload.badge || '/central-app-192-v31.png',
       data: { url: payload.url || '/' },
       tag: payload.tag || 'lovanet-push',
       renotify: true,

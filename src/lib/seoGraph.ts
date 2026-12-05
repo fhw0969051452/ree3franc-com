@@ -4,7 +4,7 @@ import { SITE_BRAND } from "./seoI18n";
 
 /** Pure JSON-LD builders shared by the runtime head (LocalizedHead) and the static prerender. */
 export const SITE_URL = "https://animeofficiel.com";
-export const BRAND_LOGO = `${SITE_URL}/central-app-512-v30.png`;
+export const BRAND_LOGO = `${SITE_URL}/central-app-512-v31.png`;
 
 export const PAYMENT_METHODS = [
   "Visa", "Mastercard", "American Express", "Carte Bancaire (CB)", "PayPal", "Stripe",

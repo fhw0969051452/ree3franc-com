@@ -155,8 +155,8 @@ export const InstallAppPrompt = () => {
         const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null;
         const options = {
           body: "Vous recevrez les alertes Central 20158 : nouveautés, sorties et actus.",
-           icon: "/central-app-192-v30.png",
-           badge: "/central-app-192-v30.png",
+           icon: "/central-app-192-v31.png",
+           badge: "/central-app-192-v31.png",
           tag: "lovanet-welcome",
         };
         if (reg) await reg.showNotification("Alertes Central 20158 activées", options);
@@ -197,7 +197,7 @@ export const InstallAppPrompt = () => {
         <div className="relative mx-auto flex h-28 w-28 items-center justify-center rounded-full border border-white/25 bg-white/[0.07] shadow-[0_10px_40px_-10px_rgba(255,255,255,0.35)] backdrop-blur-xl sm:h-36 sm:w-36">
           <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_35%,rgba(255,255,255,0.28),transparent_65%)]" />
           <img
-            src="/central-app-512-v30.png"
+            src="/central-app-512-v31.png"
             alt="Logo Central 20158"
             width={192}
             height={192}
