@@ -253,7 +253,7 @@ export default function Channels() {
 
   return (
     <PageShell>
-      <div className="mx-auto max-w-7xl space-y-8 px-4 py-8">
+      <div className="mx-auto mt-28 mb-8 max-w-7xl space-y-8 rounded-3xl border border-border bg-[var(--theme-overlay-strong)] px-4 py-8 text-[var(--theme-fg-on-overlay)] shadow-2xl backdrop-blur-xl md:px-8">
         <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div><h1 className="text-3xl font-black md:text-4xl">Nos chaînes</h1>
             <p className="text-muted-foreground">Vidéos, films et musiques de toutes nos chaînes, au même endroit.</p></div>
