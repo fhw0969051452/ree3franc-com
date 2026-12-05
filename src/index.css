@@ -7800,3 +7800,8 @@ body .site-mode-panel .site-mode-card-art { text-shadow: var(--mode-panel-text-s
 @media (max-width: 767px) {
   .nav-float-grip { display: none; }
 }
+
+/* Share the site-mode white glass with the background picker and Magasin panels. */
+html:root body :is(.background-picker-panel, .shop-login-glass, .shop-frame-clear) { background: var(--mode-panel-glass) !important; border-color: var(--mode-panel-border) !important; box-shadow: var(--mode-panel-shadow); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+html:root body :is(.background-picker-panel, .shop-login-glass) :is(h2,h3,p,label) { color: var(--mode-panel-text) !important; -webkit-text-fill-color: var(--mode-panel-text) !important; text-shadow: var(--mode-panel-text-shadow); }
+html:root body .background-picker-panel button:not(:has(img,video)) { background: var(--mode-panel-surface) !important; border-color: var(--mode-panel-border) !important; }

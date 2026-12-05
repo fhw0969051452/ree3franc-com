@@ -260,7 +260,7 @@ export const BackgroundVideoPicker = () => {
             >
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <h2 className="background-picker-heading text-base font-bold tracking-wide">Fond du site et visuels</h2>
+                  <h2 className="background-picker-heading text-base font-bold tracking-wide">Décors et scènes</h2>
                   <p className="mt-1 text-xs opacity-75">Choisissez les images et vidéos qui accompagnent votre navigation.</p>
                 </div>
                 <button
