@@ -13,10 +13,13 @@ html:root:not([data-glass-finish="legacy"]) {
   --pearl-form-relief: 0 -1px 0 hsl(var(--auth-white) / .85), 0 1px 0 hsl(var(--auth-accent-blue) / .16);
   --rubric-mirror-mask: hsl(var(--rubric-neon-white));
   /* Real-mirror grey chrome: bright sky band, dark horizon, light floor reflection. */
-  --rubric-mirror-deep: 215 12% 22%;
-  --rubric-mirror-chrome: linear-gradient(180deg,
-    hsl(210 14% 96%) 0%, hsl(210 10% 84%) 18%, hsl(212 9% 64%) 40%,
-    hsl(214 12% 38%) 50%, hsl(212 9% 58%) 58%, hsl(210 10% 80%) 78%, hsl(210 14% 94%) 100%);
+  --rubric-mirror-deep: 218 16% 14%;
+  /* Polished iron: cool steel highlights, dark iron horizon, faint brushed grain. */
+  --rubric-mirror-chrome:
+    repeating-linear-gradient(90deg, hsl(var(--rubric-neon-white) / .05) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg,
+      hsl(210 10% 88%) 0%, hsl(212 9% 70%) 16%, hsl(214 10% 50%) 36%,
+      hsl(218 16% 24%) 49%, hsl(216 12% 38%) 56%, hsl(213 9% 60%) 76%, hsl(210 10% 82%) 100%);
   --rubric-mirror-glint: linear-gradient(110deg,
     transparent 38%, hsl(var(--rubric-neon-white) / .15) 43%, hsl(var(--rubric-neon-white) / .92) 47%,
     hsl(var(--rubric-neon-white) / .3) 50%, transparent 53%, hsl(var(--rubric-neon-white) / .55) 56%, transparent 60%);
@@ -309,7 +312,7 @@ html:root:not([data-glass-finish="legacy"]):not(#mirror-paint):not(#mirror-rim):
 html:root:not([data-glass-finish="legacy"]):not(#mirror-paint):not(#mirror-rim):not(#mirror-motion):not(#mirror-depth):not(#mirror-scope):not(#mirror-finish) body :is(.site-navbar .nav-theme-chip, .site-navbar .nav-primary-links a, .site-navbar .mobile-suggestion-chip, .rubrics-3d-stage a, .rubrics-grid a, .quicknav-card, .mnav-item, .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card, .detached-bubble-panel--quick-access a, [data-testid="footer-banner-menu"] a.floating-player-neon):not(:has(video, img, canvas)):not([data-no-glass]):not(.login-orb-btn):not(.profile-pill)::after {
   content: "" !important;
   position: absolute !important;
-  inset: 8px 7px !important;
+  inset: clamp(3px, 11%, 8px) clamp(4px, 9%, 7px) !important;
   width: auto !important;
   height: auto !important;
   translate: none !important;
@@ -319,9 +322,9 @@ html:root:not([data-glass-finish="legacy"]):not(#mirror-paint):not(#mirror-rim):
   border: 0 !important;
   border-radius: inherit !important;
   background: var(--rubric-mirror-glint), var(--rubric-mirror-chrome) !important;
-  background-size: 260% 100%, 100% 100% !important;
+  background-size: 260% 100%, 100% 100%, 100% 100% !important;
   background-repeat: no-repeat !important;
-  background-position: 130% 0, 0 0 !important;
+  background-position: 130% 0, 0 0, 0 0 !important;
   -webkit-mask: none !important;
   mask: none !important;
   pointer-events: none !important;
@@ -333,8 +336,8 @@ html:root:not([data-glass-finish="legacy"]):not(#mirror-paint):not(#mirror-rim):
   animation: rubric-mirror-sweep 5.5s ease-in-out infinite !important;
 }
 @keyframes rubric-mirror-sweep {
-  0% { background-position: 130% 0, 0 0; }
-  55%, 100% { background-position: -30% 0, 0 0; }
+  0% { background-position: 130% 0, 0 0, 0 0; }
+  55%, 100% { background-position: -30% 0, 0 0, 0 0; }
 }
 html:root:not([data-glass-finish="legacy"]):not(#mirror-paint):not(#mirror-rim):not(#mirror-motion):not(#mirror-depth):not(#mirror-scope):not(#mirror-finish) body .site-navbar[data-nav-visible="false"] .nav-theme-chip::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {

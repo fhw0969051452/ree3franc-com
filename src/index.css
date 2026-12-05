@@ -5212,16 +5212,15 @@ html[data-menu-bar-posters="on"] :is(.nav-primary-links, .nav-secondary-links) .
   border-radius: 18px;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 4px;
   padding: 6px 4px;
   scroll-snap-align: start;
 }
 
-/* L'icône se place en haut de l'affiche, le libellé en bas, sur deux lignes au plus. */
+/* Icône et libellé groupés au centre de l'affiche, sur deux lignes au plus. */
 html[data-menu-bar-posters="on"] .nav-primary-links .nav-theme-chip > div:first-child {
-  margin-bottom: auto;
-  margin-top: 2px;
+  margin: 0;
 }
 
 html[data-menu-bar-posters="on"] :is(.nav-primary-links, .nav-secondary-links) .nav-theme-chip .nav-rubric-label {
@@ -7769,6 +7768,7 @@ body .site-mode-panel .site-mode-card-art { text-shadow: var(--mode-panel-text-s
 .magnifier-lens--active::after { opacity: 1; }
 
 /* ===== Barre de menu libre : glissable et ajustable en largeur ===== */
+:root { --nav-grip-surface: hsl(215 14% 30% / .78); --nav-grip-dots: hsl(0 0% 100%); }
 .nav-float-grip {
   position: absolute;
   left: 50%;
@@ -7781,8 +7781,8 @@ body .site-mode-panel .site-mode-card-art { text-shadow: var(--mode-panel-text-s
   transform: translateX(-50%);
   border-radius: 999px;
   border: 1px solid hsl(0 0% 100% / .7);
-  background: hsl(0 0% 100% / .85);
-  color: hsl(0 0% 12%);
+  background: var(--nav-grip-surface);
+  color: var(--nav-grip-dots);
   cursor: grab;
   touch-action: none;
   opacity: .55;

@@ -44,3 +44,4 @@
 - [x] Réduire les boutons affiches de la barre de menu
 - [x] Page personnelle /magasin/<boutique> par enseigne, blocs ordonnables, apparence et publication
 - [x] Alertes sécurité : lecture publique des chaînes/réactions/commentaires (voulue)
+- [x] Miroir gris fer brillant, icônes/textes centrés dans les rubriques, repli du menu après 3 min, grip habituel à points blancs après le repli

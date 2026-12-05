@@ -1,6 +1,6 @@
 import { Rubrics3DCarousel } from "./Rubrics3DCarousel";
 import { useMenuGlassCycle } from "@/hooks/useMenuGlassCycle";
-import { useMenuRetraction } from "@/hooks/useMenuRetraction";
+import { MENU_RETRACT_DELAY_MS, useMenuRetraction } from "@/hooks/useMenuRetraction";
 import { clampNavFloat, loadNavFloat, saveNavFloat, resizeNavFloat, type NavFloat, type NavResizeEdge } from "@/lib/navFloat";
 import {
   MENU_MIRROR_EVENT,
@@ -16,9 +16,6 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { Slider } from "@/components/ui/slider";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
-  ChevronDown,
-  ChevronUp,
-  ChevronLeft,
   ChevronRight,
   Compass,
   Film,
@@ -193,7 +190,7 @@ export const Navbar = () => {
     const grip = headerRef.current?.querySelector('[data-testid="nav-float-grip"]')?.getBoundingClientRect();
     if (grip) setGripAnchor({ x: Math.max(24, Math.min(window.innerWidth - 24, grip.left + grip.width / 2)), y: Math.max(24, Math.min(window.innerHeight - 24, grip.top + grip.height / 2)) });
     return true;
-  });
+  }, MENU_RETRACT_DELAY_MS);
   const startFloat = (mode: "move" | "resize", edge: NavResizeEdge = "se") => (event: ReactPointerEvent<HTMLElement>) => {
     event.preventDefault();
     event.stopPropagation();
@@ -474,7 +471,6 @@ export const Navbar = () => {
   const navigate = useNavigate();
   const isActivePath = (to: string) => (to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`));
   const PositionIcon = navPosition === "top" ? PanelTop : navPosition === "bottom" ? PanelBottom : navPosition === "right" ? PanelRight : PanelLeft;
-  const RevealIcon = navPosition === "top" ? ChevronDown : navPosition === "bottom" ? ChevronUp : navPosition === "right" ? ChevronLeft : ChevronRight;
   const nextNavPositionLabel = menuText(locale, "layout");
 
   const rotatingNavItems = Array.from({ length: desktopSlotCount }, (_, index) => getRotatingDestination(index, menuRotationIndex));
@@ -536,7 +532,7 @@ export const Navbar = () => {
         tabIndex={navVisible ? -1 : 0}
         data-testid="nav-auto-reveal-trigger"
       >
-        <RevealIcon className="h-5 w-5" />
+        <GripHorizontal className="h-4 w-4" aria-hidden="true" />
       </Button>
 
       <header data-nosnippet ref={headerRef}

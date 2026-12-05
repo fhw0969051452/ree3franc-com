@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useMenuRetraction } from "@/hooks/useMenuRetraction";
+import { MENU_RETRACT_DELAY_MS, useMenuRetraction } from "@/hooks/useMenuRetraction";
 
 describe("menu retraction", () => {
   beforeEach(() => vi.useFakeTimers());
@@ -30,6 +30,13 @@ describe("menu retraction", () => {
     expect(result.current.visible).toBe(true);
     busy = false;
     act(() => vi.advanceTimersByTime(5000));
+    expect(result.current.visible).toBe(false);
+  });
+  it("waits three idle minutes in the site menu", () => {
+    const { result } = renderHook(() => useMenuRetraction(() => true, MENU_RETRACT_DELAY_MS));
+    act(() => vi.advanceTimersByTime(179_000));
+    expect(result.current.visible).toBe(true);
+    act(() => vi.advanceTimersByTime(1_000));
     expect(result.current.visible).toBe(false);
   });
 });
