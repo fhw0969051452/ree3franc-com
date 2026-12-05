@@ -16,3 +16,20 @@ export function saveGlassFinish(finish: GlassFinish) {
   applyGlassFinish(finish);
   window.dispatchEvent(new Event(GLASS_FINISH_EVENT));
 }
+export const BUTTON_GLASS_KEY = "central20158.button-glass.v1";
+export type ButtonGlass = "colored" | "bulb";
+
+export function readButtonGlass(): ButtonGlass {
+  try { return localStorage.getItem(BUTTON_GLASS_KEY) === "bulb" ? "bulb" : "colored"; }
+  catch { return "colored"; }
+}
+
+export function applyButtonGlass(look = readButtonGlass()) {
+  document.documentElement.dataset.buttonGlass = look;
+}
+
+export function saveButtonGlass(look: ButtonGlass) {
+  try { localStorage.setItem(BUTTON_GLASS_KEY, look); } catch { /* Session-only when storage is unavailable. */ }
+  applyButtonGlass(look);
+  window.dispatchEvent(new Event(GLASS_FINISH_EVENT));
+}

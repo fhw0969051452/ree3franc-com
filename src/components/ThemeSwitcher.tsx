@@ -10,7 +10,7 @@ import { THEME_CATALOG } from "@/lib/legacyThemeCatalog";
 import { SITE_AMBIENCES, SITE_AMBIENCE_EVENT, applyLegacyAmbience, clearAmbienceTokens } from "@/lib/siteAmbiences";
 import { saveButtonAppearance } from "@/lib/buttonAppearance";
 import { Switch } from "@/components/ui/switch";
-import { GLASS_FINISH_EVENT, readGlassFinish, saveGlassFinish } from "@/lib/glassFinish";
+import { GLASS_FINISH_EVENT, readButtonGlass, readGlassFinish, saveButtonGlass, saveGlassFinish } from "@/lib/glassFinish";
 import "./SiteAmbiences.css";
 
 type ThemeDef = {
@@ -113,8 +113,9 @@ export function ThemeSwitcher({ className }: { className?: string }) {
   const { locale } = useLocale();
   const [open, setOpen] = useState(false);
   const [glassFinish, setGlassFinish] = useState(readGlassFinish);
+  const [buttonGlass, setButtonGlass] = useState(readButtonGlass);
   useEffect(() => {
-    const sync = () => setGlassFinish(readGlassFinish());
+    const sync = () => { setGlassFinish(readGlassFinish()); setButtonGlass(readButtonGlass()); };
     window.addEventListener(GLASS_FINISH_EVENT, sync);
     return () => window.removeEventListener(GLASS_FINISH_EVENT, sync);
   }, []);
@@ -248,6 +249,10 @@ export function ThemeSwitcher({ className }: { className?: string }) {
           data-testid="site-ambience-options"
         >
           <h2 className="mb-2 px-3 pt-1 text-xs font-bold uppercase tracking-[.14em] text-foreground">{menuText(locale, "appearance")}</h2>
+          <div className="flex items-center justify-between gap-3 px-3 pt-3">
+            <label htmlFor="bulb-button-glass" className="text-sm font-semibold text-foreground">Boutons bulle de verre</label>
+            <Switch id="bulb-button-glass" data-no-glass data-testid="bulb-button-glass" checked={buttonGlass === "bulb"} onCheckedChange={(checked) => saveButtonGlass(checked ? "bulb" : "colored")} />
+          </div>
           <div className="mb-2 flex items-center justify-between gap-3 border-b border-border px-3 py-3">
             <label htmlFor="legacy-glass-finish" className="text-sm font-semibold text-foreground">Ancien aspect</label>
             <Switch id="legacy-glass-finish" data-no-glass data-testid="legacy-glass-finish" checked={glassFinish === "legacy"} onCheckedChange={(checked) => saveGlassFinish(checked ? "legacy" : "glossy")} />

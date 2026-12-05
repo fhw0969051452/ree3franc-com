@@ -1,6 +1,7 @@
 # Roadmap
+- [x] Style de la capture (capsule colorée brillante sous verre bombé) remis par défaut ; bulle de verre translucide gardée comme choix « Boutons bulle de verre » en haut du panneau Ambiance, mémorisé par appareil ; vérifié, 3 tests réussis, non publié.
 - [x] Icône de l’application v31 : logo original entier sous une bulle de verre bombée transparente ; favicons et anciennes adresses v30 mises à jour ; publication nécessaire pour les domaines en ligne.
-- [x] Boutons de tout le site en bulle de verre : centre clair translucide, couleur seulement en fin liseré irisé, bombé renforcé ; menu, panneau rapide et lecteur vérifiés, non publié.
+- [x] (Désormais en option) Boutons en bulle de verre : centre clair translucide, couleur seulement en fin liseré irisé, bombé renforcé ; menu, panneau rapide et lecteur vérifiés, non publié.
 - [x] Texte des boutons comme les captures : lettres blanches nettes, fin contour foncé aux teintes de l’ambiance et relief 3D en escalier ; vérifié en gros plan, non publié.
 - [x] Chaque bouton : ancien style coloré conservé dessous, verre bombé transparent en trompe-l’œil par-dessus comme le logo, liseré néon affiné et lueur sous le bouton ; vérifié dans l’aperçu, 8 tests réussis, non publié.
 - [x] Vidéo de profil reçue remplacée et allégée, silencieuse avec aperçu ; rubriques espacées de 8 px en horizontal et 12 px en vertical ; logo original entier dans un verre carré arrondi bombé neutre sans liseré coloré ni texte de la référence ; lecture et vues ordinateur/téléphone vérifiées, 12 tests réussis, non publié.

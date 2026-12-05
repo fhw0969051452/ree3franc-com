@@ -17,6 +17,10 @@ html:root:not([data-glass-finish="legacy"]) {
     radial-gradient(ellipse 60% 38% at 50% 8%, hsl(var(--rubric-neon-white) / .75), transparent 100%),
     radial-gradient(ellipse 120% 160% at 50% 50%, transparent 52%, color-mix(in srgb, var(--luxury-a) 22%, transparent) 72%, color-mix(in srgb, var(--luxury-b) 28%, transparent) 88%, color-mix(in srgb, var(--luxury-c) 22%, transparent)),
     linear-gradient(180deg, hsl(var(--rubric-neon-white) / .5), hsl(var(--rubric-neon-white) / .22) 50%, hsl(var(--rubric-neon-white) / .4));
+  /* Default (owner's chosen look): coloured glossy capsule under a clear glass slab. */
+  --pearl-button-paint: var(--pearl-glass-over), var(--rubric-neon-surface), var(--pearl-control-rim);
+  --pearl-button-box: padding-box, padding-box, padding-box, padding-box, padding-box, padding-box, border-box;
+  --pearl-button-border: 1.5px solid transparent;
   --pearl-glass-depth:
     inset 0 0 0 1px hsl(var(--rubric-neon-white) / .55),
     inset 0 2px 1px hsl(var(--rubric-neon-white) / .85),
@@ -48,10 +52,10 @@ html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):
 ):not([data-no-glass]):not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not([role="slider"]):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) {
   background-color: transparent !important;
   /* No full-area rim layer: it would show through the clear bulb as a fill. */
-  background-image: var(--pearl-glass-over), var(--pearl-bulb-surface) !important;
-  background-origin: padding-box !important;
-  background-clip: padding-box !important;
-  border: 1.5px solid hsl(var(--rubric-neon-white) / .85) !important;
+  background-image: var(--pearl-button-paint) !important;
+  background-origin: var(--pearl-button-box) !important;
+  background-clip: var(--pearl-button-box) !important;
+  border: var(--pearl-button-border) !important;
   box-shadow: var(--pearl-glass-depth), var(--rubric-neon-depth) !important;
   color: hsl(var(--rubric-neon-white)) !important;
   -webkit-text-fill-color: currentColor !important;
@@ -137,4 +141,10 @@ html:root:not([data-glass-finish="legacy"]):not(#pearl-panel):not(#pearl-surface
   color: hsl(var(--rubric-neon-core)) !important;
   -webkit-text-fill-color: currentColor !important;
   text-shadow: 0 1px 0 hsl(var(--rubric-neon-white) / .82) !important;
+}
+/* Optional "bulle de verre" look chosen in Ambiance: clear body, colour only at the edge. */
+html:root[data-button-glass="bulb"]:not([data-glass-finish="legacy"]) {
+  --pearl-button-paint: var(--pearl-glass-over), var(--pearl-bulb-surface);
+  --pearl-button-box: padding-box;
+  --pearl-button-border: 1.5px solid hsl(var(--rubric-neon-white) / .85);
 }

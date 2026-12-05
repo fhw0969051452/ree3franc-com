@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { applyGlassFinish, GLASS_FINISH_KEY, readGlassFinish, saveGlassFinish } from "@/lib/glassFinish";
+import { applyButtonGlass, applyGlassFinish, GLASS_FINISH_KEY, readButtonGlass, readGlassFinish, saveButtonGlass, saveGlassFinish } from "@/lib/glassFinish";
 
 describe("independent ambience finish preference", () => {
   beforeEach(() => localStorage.clear());
@@ -19,5 +19,13 @@ describe("independent ambience finish preference", () => {
     expect(document.documentElement.dataset.glassFinish).toBe("glossy");
     expect(localStorage.getItem("lovanet.theme")).toBe("aurora");
     expect(localStorage.getItem("site_disable_videos")).toBe("false");
+  });
+  it("keeps the coloured capsule by default and remembers the optional glass bulb", () => {
+    expect(readButtonGlass()).toBe("colored");
+    saveButtonGlass("bulb");
+    document.documentElement.removeAttribute("data-button-glass");
+    applyButtonGlass();
+    expect(document.documentElement.dataset.buttonGlass).toBe("bulb");
+    expect(readGlassFinish()).toBe("glossy");
   });
 });
