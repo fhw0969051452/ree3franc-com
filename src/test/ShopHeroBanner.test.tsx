@@ -15,10 +15,11 @@ vi.mock('@/components/CrossfadeMedia', () => ({
 
 describe('bannière vidéo du magasin', () => {
   it('adds videos 1 and 2, preserves the previous clip, and excludes video 3', () => {
-    expect(SHOP_BANNER_MEDIA).toHaveLength(3);
-    expect(SHOP_BANNER_MEDIA[0].src).toContain('261205-001.mp4');
-    expect(SHOP_BANNER_MEDIA[1].src).toContain('261205-002.mp4');
-    expect(SHOP_BANNER_MEDIA[2].src).toContain('shop-hero-banner.mp4');
+    expect(SHOP_BANNER_MEDIA).toHaveLength(4);
+    expect(SHOP_BANNER_MEDIA[0].src).toContain('261205-004.mp4');
+    expect(SHOP_BANNER_MEDIA[1].src).toContain('261205-001.mp4');
+    expect(SHOP_BANNER_MEDIA[2].src).toContain('261205-002.mp4');
+    expect(SHOP_BANNER_MEDIA[3].src).toContain('shop-hero-banner.mp4');
     expect(SHOP_BANNER_MEDIA.some(clip => clip.src.includes('261205-003.mp4'))).toBe(false);
   });
   it('advances only when the current video ends and loops after the complete playlist', () => {
@@ -32,6 +33,8 @@ describe('bannière vidéo du magasin', () => {
     expect(video).toHaveAttribute('src', SHOP_BANNER_MEDIA[1].src);
     fireEvent.ended(video);
     expect(video).toHaveAttribute('src', SHOP_BANNER_MEDIA[2].src);
+    fireEvent.ended(video);
+    expect(video).toHaveAttribute('src', SHOP_BANNER_MEDIA[3].src);
     fireEvent.ended(video);
     expect(video).toHaveAttribute('src', SHOP_BANNER_MEDIA[0].src);
   });

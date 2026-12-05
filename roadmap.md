@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Ajouter la vidéo de danse au Magasin, nouvelle vidéo en tête puis les trois vidéos conservées
+- [x] Agrandir encore la hauteur de la bannière vidéo du Magasin (560 px), vérifiée sur ordinateur et téléphone
 - [x] Vidéos 1 et 2 dans la bannière du Magasin, fichiers numérotés et hauteur agrandie
 - [x] Vidéo 3 seulement dans le diaporama du site, fichier numéroté
 - [x] Logo lumineux Boutique Central 20158 sur toutes les versions des icônes installables et favicons, sans changer le reste

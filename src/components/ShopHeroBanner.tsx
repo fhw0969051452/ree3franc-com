@@ -3,7 +3,7 @@ import { CrossfadeMedia } from "@/components/CrossfadeMedia";
 import { SHOP_BANNER_MEDIA } from "@/lib/shopBannerMedia";
 
 /** Bandeau du magasin : la vidéo fournie remplit toute la hauteur et toute la largeur. */
-export const ShopHeroBanner = ({ height = 420, radius = 20 }: { height?: number; radius?: number }) => {
+export const ShopHeroBanner = ({ height = 560, radius = 20 }: { height?: number; radius?: number }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
   const [index, setIndex] = useState(0);
@@ -23,7 +23,7 @@ export const ShopHeroBanner = ({ height = 420, radius = 20 }: { height?: number;
       className="relative w-full overflow-hidden bg-background"
       role="img"
       aria-label="Bandeau vidéo Central 20158"
-      style={{ height: Math.max(420, height), borderRadius: radius }}
+      style={{ height: Math.max(560, height), borderRadius: radius }}
     >
       <CrossfadeMedia
         id={clip.id}
