@@ -1,0 +1,187 @@
+/* Shared nacre finish: every ambience keeps its own three catalogue colours.
+   Motion lives only in decorative surface tokens, never in labels or media. */
+@property --luxury-patina-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 115deg;
+}
+
+@property --luxury-sheen-position {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 18%;
+}
+
+:root {
+  --luxury-a: var(--menu-theme-accent, var(--theme-neon-a));
+  --luxury-b: var(--menu-theme-accent-2, var(--theme-neon-b));
+  --luxury-c: var(--menu-theme-accent-3, var(--theme-neon-c));
+  --luxury-pearl: hsl(var(--menu-glass-light));
+  --luxury-glass-surface:
+    radial-gradient(ellipse 82% 92% at var(--luxury-sheen-position) -12%, hsl(var(--menu-glass-light) / .7), transparent 54%),
+    radial-gradient(ellipse 65% 110% at 100% 110%, color-mix(in srgb, var(--luxury-c) 26%, transparent), transparent 64%),
+    conic-gradient(from var(--luxury-patina-angle) at 50% 0%,
+      color-mix(in srgb, var(--luxury-a) 28%, transparent),
+      color-mix(in srgb, var(--luxury-b) 20%, transparent) 28%,
+      color-mix(in srgb, var(--luxury-c) 26%, transparent) 55%,
+      hsl(var(--menu-glass-light) / .12) 76%,
+      color-mix(in srgb, var(--luxury-a) 28%, transparent)),
+    linear-gradient(145deg,
+      color-mix(in srgb, var(--menu-theme-background, var(--theme-card)) 48%, transparent),
+      color-mix(in srgb, var(--menu-theme-background, var(--theme-bg)) 32%, transparent));
+  --luxury-glass-rim: color-mix(in srgb, var(--luxury-a) 30%, hsl(var(--menu-glass-light) / .9));
+  --luxury-glass-depth:
+    inset 0 2px 2px hsl(var(--menu-glass-light) / .92),
+    inset 0 9px 18px hsl(var(--menu-glass-light) / .18),
+    inset 0 -3px 5px hsl(var(--menu-glass-light) / .52),
+    inset 0 -18px 30px color-mix(in srgb, var(--luxury-c) 18%, transparent),
+    inset 4px 0 10px color-mix(in srgb, var(--luxury-a) 18%, transparent),
+    inset -4px 0 10px color-mix(in srgb, var(--luxury-b) 16%, transparent),
+    0 3px 0 hsl(var(--menu-glass-shade) / .26),
+    0 8px 0 -3px hsl(var(--menu-glass-light) / .48),
+    0 18px 30px -14px hsl(var(--menu-glass-shade) / .68),
+    0 0 24px color-mix(in srgb, var(--luxury-a) 16%, transparent);
+  animation: luxury-patina 18s ease-in-out infinite, luxury-sheen 13s ease-in-out infinite;
+}
+
+@keyframes luxury-patina {
+  0%, 100% { --luxury-patina-angle: 105deg; }
+  50% { --luxury-patina-angle: 265deg; }
+}
+
+@keyframes luxury-sheen {
+  0%, 100% { --luxury-sheen-position: 16%; }
+  50% { --luxury-sheen-position: 84%; }
+}
+
+html:root body :is(
+  .glass3d-panel,
+  .glass3d-surface,
+  .site-glass-card,
+  .glass-panel,
+  .audio-shell,
+  .rgb-card,
+  .holo-card
+) {
+  background-color: color-mix(in srgb, var(--theme-bg) 18%, transparent) !important;
+  background-image: var(--luxury-glass-surface) !important;
+  border-color: var(--luxury-glass-rim) !important;
+  box-shadow: var(--luxury-glass-depth) !important;
+}
+
+/* The navigation keeps its independent 40-palette cycle, with a finer gloss. */
+html:root body .site-navbar .nav-bar-shell {
+  background-image:
+    radial-gradient(ellipse 70% 115% at var(--luxury-sheen-position) -30%, hsl(var(--menu-glass-light) / .62), transparent 58%),
+    var(--menu-glass-surface) !important;
+  box-shadow:
+    var(--menu-glass-depth),
+    0 0 22px color-mix(in srgb, var(--menu-cycle-c) 18%, transparent) !important;
+}
+
+/* Floating MP3 player: champagne-like reflections over a dark translucent
+   centre keep the existing white metadata readable above the underlying art. */
+html:root[data-menu-theme] body [data-testid="footer-banner-audio-player"] {
+  background-color: hsl(var(--rubric-neon-core) / .68) !important;
+  background-image:
+    radial-gradient(ellipse 76% 100% at var(--luxury-sheen-position) -35%, hsl(var(--menu-glass-light) / .56), transparent 56%),
+    radial-gradient(ellipse 60% 95% at 0% 110%, color-mix(in srgb, var(--luxury-a) 42%, transparent), transparent 66%),
+    radial-gradient(ellipse 60% 95% at 100% 110%, color-mix(in srgb, var(--luxury-b) 36%, transparent), transparent 66%),
+    conic-gradient(from var(--luxury-patina-angle) at 50% 115%,
+      color-mix(in srgb, var(--luxury-a) 24%, transparent),
+      color-mix(in srgb, var(--luxury-b) 20%, transparent),
+      color-mix(in srgb, var(--luxury-c) 24%, transparent),
+      color-mix(in srgb, var(--luxury-a) 24%, transparent)),
+    linear-gradient(160deg, hsl(var(--rubric-neon-core) / .44), hsl(var(--rubric-neon-core) / .76)) !important;
+  border: 1.5px solid hsl(var(--menu-glass-light) / .74) !important;
+  box-shadow:
+    var(--luxury-glass-depth),
+    0 0 32px color-mix(in srgb, var(--luxury-b) 22%, transparent) !important;
+  color: hsl(var(--rubric-neon-ink)) !important;
+  backdrop-filter: blur(18px) saturate(1.55) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.55) !important;
+}
+
+html:root[data-menu-theme] body [data-testid="footer-banner-audio-player"] :is(button, select) {
+  background-color: hsl(var(--rubric-neon-core) / .58) !important;
+  background-image:
+    radial-gradient(circle at 32% 0%, hsl(var(--menu-glass-light) / .5), transparent 58%),
+    linear-gradient(145deg,
+      color-mix(in srgb, var(--luxury-a) 24%, hsl(var(--rubric-neon-core) / .7)),
+      color-mix(in srgb, var(--luxury-b) 18%, hsl(var(--rubric-neon-core) / .82))) !important;
+  border: 1px solid color-mix(in srgb, var(--luxury-a) 24%, hsl(var(--menu-glass-light) / .82)) !important;
+  box-shadow:
+    inset 0 1px 1px hsl(var(--menu-glass-light) / .78),
+    inset 0 -2px 4px hsl(var(--menu-glass-shade) / .38),
+    0 3px 0 hsl(var(--menu-glass-shade) / .34),
+    0 0 10px color-mix(in srgb, var(--luxury-a) 18%, transparent) !important;
+  color: hsl(var(--rubric-neon-ink)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+
+html:root[data-menu-theme] body [data-testid="footer-banner-audio-player"] button:is(:hover, :focus-visible) {
+  background-image:
+    radial-gradient(circle at var(--luxury-sheen-position) 0%, hsl(var(--menu-glass-light) / .68), transparent 60%),
+    linear-gradient(145deg,
+      color-mix(in srgb, var(--luxury-a) 38%, hsl(var(--rubric-neon-core) / .66)),
+      color-mix(in srgb, var(--luxury-b) 30%, hsl(var(--rubric-neon-core) / .72))) !important;
+  border-color: hsl(var(--menu-glass-light) / .96) !important;
+  box-shadow:
+    inset 0 1px 2px hsl(var(--menu-glass-light) / .9),
+    0 0 16px color-mix(in srgb, var(--luxury-b) 38%, transparent) !important;
+}
+
+html:root[data-menu-theme] body [data-testid="footer-banner-audio-player"] [data-testid="footer-banner-audio-play"] {
+  background-image:
+    radial-gradient(circle at var(--luxury-sheen-position) -20%, hsl(var(--menu-glass-light) / .68), transparent 58%),
+    conic-gradient(from var(--luxury-patina-angle), var(--luxury-a), var(--luxury-b), var(--luxury-c), var(--luxury-a)) !important;
+  color: hsl(var(--rubric-neon-core)) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+html:root body [data-testid="footer-banner-audio-player"] input[type="range"] {
+  accent-color: var(--luxury-a);
+}
+
+html:root body [data-testid="footer-banner-audio-player"] select option {
+  background: hsl(var(--rubric-neon-core));
+  color: hsl(var(--rubric-neon-ink));
+}
+
+html:root[data-menu-theme] body [data-testid="footer-banner-audio-player"] :is(p, span):not([role="alert"]) {
+  color: hsl(var(--rubric-neon-ink)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+
+html:root[data-menu-theme] body .site-ambience-menu .ambience-choice {
+  background-color: color-mix(in srgb, var(--menu-theme-background) 62%, transparent) !important;
+  background-image:
+    radial-gradient(ellipse 80% 110% at var(--luxury-sheen-position) -40%, hsl(var(--menu-glass-light) / .46), transparent 58%),
+    linear-gradient(145deg,
+      color-mix(in srgb, var(--menu-theme-accent) 16%, transparent),
+      color-mix(in srgb, var(--menu-theme-accent-2) 10%, transparent)) !important;
+  border-color: hsl(var(--menu-glass-light) / .58) !important;
+  box-shadow:
+    inset 0 1px 1px hsl(var(--menu-glass-light) / .66),
+    inset 0 -2px 4px hsl(var(--menu-glass-shade) / .18),
+    0 4px 10px hsl(var(--menu-glass-shade) / .16) !important;
+}
+
+/* Palette previews receive the same polished nacre without animating labels. */
+html:root body .ambience-choice .ambience-swatch:not(#palette-colour-preview):not(#unpainted-media-control) {
+  background-image:
+    radial-gradient(ellipse 80% 100% at var(--luxury-sheen-position) -30%, hsl(var(--menu-glass-light) / .72), transparent 58%),
+    conic-gradient(from var(--luxury-patina-angle), hsl(var(--menu-glass-light) / .08), transparent 35%, hsl(var(--menu-glass-light) / .3) 52%, transparent 72%),
+    var(--ambience-swatch) !important;
+  border-color: hsl(var(--menu-glass-light) / .78) !important;
+  box-shadow:
+    inset 0 1px 1px hsl(var(--menu-glass-light) / .88),
+    inset 0 -2px 3px hsl(var(--menu-glass-shade) / .3),
+    0 3px 8px hsl(var(--menu-glass-shade) / .28) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { animation: none; }
+}

@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Ambiances et lecteur : enrichir les 40 palettes avec un verre translucent glossy, des couleurs vibrantes patinées et des reflets animés luxueux ; textes fixes, contraste et préférences de mouvement préservés, vérification ordinateur/téléphone.
 - [x] Sélection : uniquement les trois vidéos confirmées, noms numérotés, ordre homme → femme en noir → femme en blanc, derrière le bandeau Partenaires et services en pleine largeur et lecture successive silencieuse ; quatre médias/liens conservés, ordinateur/téléphone vérifiés sans débordement, fins natives à 53,333 / 25,900 / 9,458 s puis retour au début, 6 tests réussis ; non publié.
 - [x] Diaporama : scène des cinq héros/caverne/robots noirs retirée (63 vidéos) ; fin native réelle obligatoire sur tous les enchaînements, erreurs sans saut et changements de liste entre vidéos ; 16 tests réussis, fin à 30,022993 s puis suivante en lecture vérifiées dans le navigateur ; non publié.
 - [x] Actus : 283 articles uniques en pages HTML complètes, titres/descriptions/OpenGraph, archive durable et plan de site ; parcours sans JavaScript vérifié ordinateur/téléphone ; prochaine publication nécessaire.

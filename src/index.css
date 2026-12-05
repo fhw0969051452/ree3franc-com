@@ -4359,18 +4359,11 @@ html:root[data-menu-theme] body :is(
   .rubrics-dialog,
   .floating-dock-panel
 ) {
-  border-color: color-mix(in srgb, var(--menu-theme-accent) 55%, white 45%) !important;
-  background:
-    linear-gradient(
-      150deg,
-      color-mix(in srgb, var(--menu-theme-background) 92%, white 8%),
-      color-mix(in srgb, var(--menu-theme-background) 94%, var(--menu-theme-accent) 6%)
-    ) !important;
+  border-color: var(--luxury-glass-rim) !important;
+  background-color: color-mix(in srgb, var(--menu-theme-background) 18%, transparent) !important;
+  background-image: var(--luxury-glass-surface) !important;
   color: var(--menu-theme-ink) !important;
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, white 45%, transparent),
-    0 16px 42px color-mix(in srgb, var(--menu-theme-background) 65%, transparent),
-    0 0 22px color-mix(in srgb, var(--menu-theme-accent) 24%, transparent) !important;
+  box-shadow: var(--luxury-glass-depth) !important;
   backdrop-filter: blur(22px) saturate(1.35) !important;
   -webkit-backdrop-filter: blur(22px) saturate(1.35) !important;
 }
