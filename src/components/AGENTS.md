@@ -4,5 +4,5 @@
 - Keep phone menu gestures device-local and separate phone layout preferences from desktop preferences; native scroll cancellation must not suppress the next link tap.
 - Do not animate inherited glass paint tokens on the document root; use local swatch or rail animation so all page controls are not repainted every frame.
 - Render polished lettering with static CSS tokens and no word overlays; preserve native form entry, error colours, legacy finishes and control geometry.
-- Paint rubric plates and their appearance swatch from one CDN GIF token under CSS gloss layers; preserve the full clip in an inset face behind stationary labels on non-media navigation controls, keeping coloured margins and profile artwork intact.
+- Paint rubric plates and their appearance swatch from one CDN GIF token under CSS gloss layers; preserve the full clip in an inset face behind stationary labels on site controls except MP3/floating-banner descendants, swatches and gesture/state controls; keep coloured margins and profile artwork intact.
 - Render the retracted-menu reveal control with the same grip icon and tokens as the in-bar grip; one shared delay constant governs retraction.

@@ -10,7 +10,7 @@ import { THEME_CATALOG } from "@/lib/legacyThemeCatalog";
 import { SITE_AMBIENCES, SITE_AMBIENCE_EVENT, applyLegacyAmbience, clearAmbienceTokens } from "@/lib/siteAmbiences";
 import { saveButtonAppearance } from "@/lib/buttonAppearance";
 import { Switch } from "@/components/ui/switch";
-import { GLASS_FINISH_EVENT, POLISHED_MENU_CODE, readButtonGlass, readGlassFinish, saveButtonGlass, saveGlassFinish, savePolishedMenu } from "@/lib/glassFinish";
+import { GLASS_FINISH_EVENT, POLISHED_MENU_CODE, newestAppearanceFirst, readButtonGlass, readGlassFinish, saveButtonGlass, saveGlassFinish, savePolishedMenu } from "@/lib/glassFinish";
 import { MENU_BAR_POSTERS_EVENT, readMenuBarPosters, saveMenuBarPosters } from "@/lib/menuBarPosters";
 import "./SiteAmbiences.css";
 
@@ -35,6 +35,7 @@ const THEMES: ThemeDef[] = [
 const PEARL_THEME: ThemeDef = { id: "pearl-rgb", label: "#F6F8FC", bg: "#f6f8fc", preview: ["#d9266e", "#1675ad", "#299345"] };
 const AMBIENCE_THEMES: ThemeDef[] = SITE_AMBIENCES.map((theme) => ({ id: theme.id, label: theme.primaryHex.toUpperCase(), bg: theme.backgroundHex, preview: [theme.primaryHex, theme.accentHex, theme.tertiaryHex] }));
 const ALL_THEMES = [...THEMES, PEARL_THEME, ...AMBIENCE_THEMES];
+const ORDERED_THEMES = newestAppearanceFirst(ALL_THEMES);
 
 const REAL_THEME_IDS = ["dark", "cyberpunk", "kawaii", "samurai", "aurora", "menthe-vibrant-cypher"];
 const DEFAULT_THEME_ID = "default-blue";
@@ -278,7 +279,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
             <label htmlFor="menu-bar-posters" className="text-sm font-semibold text-foreground">Boutons en affiches</label>
             <Switch id="menu-bar-posters" data-no-glass data-testid="menu-bar-posters" checked={menuBarPosters === "on"} onCheckedChange={(checked) => saveMenuBarPosters(checked ? "on" : "off")} />
           </div>
-          {ALL_THEMES.map((t) => {
+          {ORDERED_THEMES.map((t) => {
             const active = activeTheme === t.id;
             return (
               <Button

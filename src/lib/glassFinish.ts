@@ -40,3 +40,8 @@ export function savePolishedMenu() {
   saveGlassFinish("glossy");
   saveButtonGlass("colored");
 }
+
+/** Appearance catalogues are append-only: display the newest additions first. */
+export function newestAppearanceFirst<T>(appearances: readonly T[]): T[] {
+  return [...appearances].reverse();
+}

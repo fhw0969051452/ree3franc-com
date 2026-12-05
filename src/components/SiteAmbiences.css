@@ -1,11 +1,14 @@
 /* Palette values come only from the shared offline catalogue and global tokens. */
 .ambience-choice { color: var(--menu-theme-ink); }
 .polished-menu-swatch {
-  --ambience-swatch: var(--rubric-polished-media) center / 100% 100% no-repeat;
+  --ambience-swatch: var(--rubric-polished-media);
 }
 html:root body .ambience-choice .ambience-swatch:not(#palette-colour-preview):not(#unpainted-media-control) {
   background: var(--ambience-swatch) !important;
   background-image: var(--ambience-swatch) !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
   background-clip: border-box !important;
   -webkit-background-clip: border-box !important;
   flex: 0 0 2.5rem;

@@ -48,3 +48,8 @@
 
 - [x] Enregistrer le métal poli actuel dans le panneau couleur avec un code et le conserver par défaut
 - [x] Convertir la vidéo fournie entière en GIF et remplacer la plaque fixe de chaque rubrique, profil inchangé
+
+- [x] Harmoniser les trois commandes et étendre les plaques aux boutons du site sauf MP3/bannière flottante
+- [x] Classer les styles récents en tête et corriger la miniature animée du métal
+
+- [x] Appliquer le style aux commandes du panneau montré et des autres panneaux du site

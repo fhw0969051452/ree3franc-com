@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { applyButtonGlass, applyGlassFinish, GLASS_FINISH_KEY, readButtonGlass, readGlassFinish, saveButtonGlass, saveGlassFinish, savePolishedMenu } from "@/lib/glassFinish";
+import { applyButtonGlass, applyGlassFinish, GLASS_FINISH_KEY, newestAppearanceFirst, readButtonGlass, readGlassFinish, saveButtonGlass, saveGlassFinish, savePolishedMenu } from "@/lib/glassFinish";
 
 describe("independent ambience finish preference", () => {
   beforeEach(() => localStorage.clear());
@@ -46,5 +46,13 @@ describe("independent ambience finish preference", () => {
     applyButtonGlass();
     expect(document.documentElement.dataset.buttonGlass).toBe("bulb");
     expect(readGlassFinish()).toBe("glossy");
+  });
+});
+
+describe("appearance catalogue ordering", () => {
+  it("shows the latest saved style before older styles without changing the catalogue", () => {
+    const styles = ["oldest", "previous", "#8C9298"];
+    expect(newestAppearanceFirst(styles)).toEqual(["#8C9298", "previous", "oldest"]);
+    expect(styles).toEqual(["oldest", "previous", "#8C9298"]);
   });
 });
