@@ -45,10 +45,10 @@ export const MarketplaceStorefront = ({ meta, products, config, look, isAdmin, o
         <header className="relative overflow-hidden text-white" style={{ background: meta.gradient }}>
           {config.banner && <img src={config.banner} alt="" className="absolute inset-0 h-full w-full object-cover" />}
           <div className="absolute inset-0 bg-gradient-to-r from-black/55 to-transparent" />
-          <div className="relative flex flex-wrap items-center gap-4 p-4 sm:p-6">
-            <MarketplaceLogo m={meta} size={64} />
+          <div className="relative flex min-h-[220px] flex-wrap items-center gap-5 p-5 sm:min-h-[320px] sm:p-10">
+            <MarketplaceLogo m={meta} size={104} />
             <div className="min-w-0 flex-1">
-              <h3 className="font-display text-2xl font-extrabold drop-shadow sm:text-3xl">{meta.label}</h3>
+              <h3 className="font-display text-3xl font-extrabold drop-shadow sm:text-5xl">{meta.label}</h3>
               <p className="text-sm text-white/90 drop-shadow">{config.tagline || meta.tagline}</p>
               <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-black/40 px-2 py-0.5 text-[11px] font-semibold">
                 {digital && <Zap className="h-3 w-3" />}{digital ? "Clés & contenus numériques · livraison instantanée" : "Produits livrés par le marchand"}

@@ -35,11 +35,11 @@ export const CentralStorefront = ({ products, look, isAdmin, onOpen, onAdd, onAd
 
   return (
     <section id="own" className="space-y-6 px-3 py-4 sm:px-5" data-testid="storefront-own" style={{ ["--shop-accent" as string]: look.accent }}>
-      <header className="shop-pearl flex flex-wrap items-center gap-3 rounded-xl p-3">
-        <span className="grid h-12 w-12 place-items-center rounded-xl text-xl font-black text-white" style={{ background: look.accent }}>C</span>
+      <header className="shop-pearl flex min-h-[180px] flex-wrap items-center gap-5 rounded-2xl p-5 sm:min-h-[240px] sm:p-8">
+        <img src="/central-app-512-v31.png" alt="Logo Central 20158" width={112} height={112} className="h-20 w-20 rounded-[26%] shadow-lg sm:h-28 sm:w-28" />
         <div className="min-w-0 flex-1">
-          <h2 className="shop-pearl-text text-xl sm:text-2xl">{look.storeTitle}</h2>
-          <p className="text-xs text-neutral-700">{look.storeSubtitle}</p>
+          <h2 className="shop-pearl-text text-2xl sm:text-4xl">{look.storeTitle}</h2>
+          <p className="text-sm text-neutral-700">{look.storeSubtitle}</p>
         </div>
         {isAdmin && (
           <div className="flex gap-2">
