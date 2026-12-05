@@ -118,7 +118,7 @@ const HelpBubble = ({
             style={{ top: coords.top, left: coords.left }}
           >
             <span className="help-bubble-label">{label}</span>
-            {hint && <span className="help-bubble-hint">{hint}</span>}
+            {hint && hint.trim() !== label.trim() && <span className="help-bubble-hint">{hint}</span>}
           </div>,
           document.body,
         )}

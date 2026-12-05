@@ -188,7 +188,7 @@ html:root:not([data-button-style="pearl"]):not([data-button-style="white"]) body
   .capture-pill-text, .nav-theme-chip span:not(:has(svg)),
   .nav-primary-links a > span, .shop-rgb-text, .chrome-rgb-text,
   .neon-rgb-text, .neon-rgb-text-soft, .neon-rgb-text-mini,
-  .neon-rainbow-text, .help-bubble-label, .help-bubble-hint,
+  .neon-rainbow-text,
   [class*="rgb-text"], [class*="rainbow-text"],
   .shop-rgb-button span:not(:has(svg)), .cinema-chrome-pill span:not(:has(svg)),
   [data-testid="home-platforms-pill-row"] a p
