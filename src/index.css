@@ -7805,3 +7805,9 @@ body .site-mode-panel .site-mode-card-art { text-shadow: var(--mode-panel-text-s
 html:root body :is(.background-picker-panel, .shop-login-glass, .shop-frame-clear) { background: var(--mode-panel-glass) !important; border-color: var(--mode-panel-border) !important; box-shadow: var(--mode-panel-shadow); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 html:root body :is(.background-picker-panel, .shop-login-glass) :is(h2,h3,p,label) { color: var(--mode-panel-text) !important; -webkit-text-fill-color: var(--mode-panel-text) !important; text-shadow: var(--mode-panel-text-shadow); }
 html:root body .background-picker-panel button:not(:has(img,video)) { background: var(--mode-panel-surface) !important; border-color: var(--mode-panel-border) !important; }
+
+/* Freeze blinking highlights on the navbar logo and poster chips; keep geometry and colours stable. */
+html:root body .nav-logo-pin-sparkles i { animation: none !important; opacity: .55; }
+html:root body .site-navbar :is(.nav-theme-chip, .nav-poster-tools a, .nav-poster-tools button),
+html:root body .site-navbar :is(.nav-theme-chip, .nav-poster-tools a, .nav-poster-tools button)::before,
+html:root body .site-navbar :is(.nav-theme-chip, .nav-poster-tools a, .nav-poster-tools button)::after { animation: none !important; transition-property: transform, box-shadow !important; }
