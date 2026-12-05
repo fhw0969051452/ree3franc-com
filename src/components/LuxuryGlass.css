@@ -12,7 +12,22 @@
   initial-value: 18%;
 }
 
-:root {
+:root:not([data-glass-finish="legacy"]) {
+  --rubric-neon-surface:
+    radial-gradient(ellipse 15% 85% at 6% 42%, hsl(var(--rubric-neon-white) / .88), transparent 82%),
+    radial-gradient(ellipse 16% 78% at 94% 65%, hsl(var(--rubric-neon-white) / .58), transparent 85%),
+    linear-gradient(180deg, hsl(var(--rubric-neon-white) / .82), hsl(var(--rubric-neon-white) / .32) 15%, transparent 38%, transparent 63%, hsl(var(--rubric-neon-white) / .16) 80%, hsl(var(--rubric-neon-white) / .7)),
+    linear-gradient(155deg, color-mix(in srgb, var(--luxury-a) 66%, transparent), color-mix(in srgb, var(--luxury-c) 48%, transparent) 55%, color-mix(in srgb, var(--luxury-b) 64%, transparent));
+  --rubric-neon-depth:
+    inset 0 2px 1px hsl(var(--rubric-neon-white) / .96),
+    inset 0 6px 9px hsl(var(--rubric-neon-white) / .26),
+    inset 0 -3px 2px hsl(var(--rubric-neon-white) / .8),
+    inset 4px 0 6px hsl(var(--rubric-neon-white) / .4),
+    inset -4px 0 7px color-mix(in srgb, var(--luxury-b) 38%, transparent),
+    0 3px 0 color-mix(in srgb, var(--luxury-c) 60%, hsl(var(--rubric-neon-core))),
+    0 5px 0 -1px hsl(var(--rubric-neon-white) / .68),
+    0 9px 12px hsl(var(--rubric-neon-core) / .32),
+    0 0 12px color-mix(in srgb, var(--luxury-a) 30%, transparent);
   --luxury-a: var(--menu-theme-accent, var(--theme-neon-a));
   --luxury-b: var(--menu-theme-accent-2, var(--theme-neon-b));
   --luxury-c: var(--menu-theme-accent-3, var(--theme-neon-c));
@@ -54,7 +69,7 @@
   50% { --luxury-sheen-position: 84%; }
 }
 
-html:root body :is(
+html:root:not([data-glass-finish="legacy"]) body :is(
   .glass3d-panel,
   .glass3d-surface,
   .site-glass-card,
@@ -70,7 +85,7 @@ html:root body :is(
 }
 
 /* The navigation keeps its independent 40-palette cycle, with a finer gloss. */
-html:root body .site-navbar .nav-bar-shell {
+html:root:not([data-glass-finish="legacy"]) body .site-navbar .nav-bar-shell {
   background-image:
     radial-gradient(ellipse 70% 115% at var(--luxury-sheen-position) -30%, hsl(var(--menu-glass-light) / .62), transparent 58%),
     var(--menu-glass-surface) !important;
@@ -81,7 +96,7 @@ html:root body .site-navbar .nav-bar-shell {
 
 /* Floating MP3 player: champagne-like reflections over a dark translucent
    centre keep the existing white metadata readable above the underlying art. */
-html:root[data-menu-theme] body [data-testid="footer-banner-audio-player"] {
+html:root:not([data-glass-finish="legacy"])[data-menu-theme] body [data-testid="footer-banner-audio-player"] {
   background-color: hsl(var(--rubric-neon-core) / .68) !important;
   background-image:
     radial-gradient(ellipse 76% 100% at var(--luxury-sheen-position) -35%, hsl(var(--menu-glass-light) / .56), transparent 56%),
@@ -102,7 +117,7 @@ html:root[data-menu-theme] body [data-testid="footer-banner-audio-player"] {
   -webkit-backdrop-filter: blur(18px) saturate(1.55) !important;
 }
 
-html:root[data-menu-theme] body [data-testid="footer-banner-audio-player"] :is(button, select) {
+html:root:not([data-glass-finish="legacy"])[data-menu-theme] body [data-testid="footer-banner-audio-player"] :is(button, select) {
   background-color: hsl(var(--rubric-neon-core) / .58) !important;
   background-image:
     radial-gradient(circle at 32% 0%, hsl(var(--menu-glass-light) / .5), transparent 58%),
@@ -120,7 +135,7 @@ html:root[data-menu-theme] body [data-testid="footer-banner-audio-player"] :is(b
   text-shadow: none !important;
 }
 
-html:root[data-menu-theme] body [data-testid="footer-banner-audio-player"] button:is(:hover, :focus-visible) {
+html:root:not([data-glass-finish="legacy"])[data-menu-theme] body [data-testid="footer-banner-audio-player"] button:is(:hover, :focus-visible) {
   background-image:
     radial-gradient(circle at var(--luxury-sheen-position) 0%, hsl(var(--menu-glass-light) / .68), transparent 60%),
     linear-gradient(145deg,
@@ -132,7 +147,7 @@ html:root[data-menu-theme] body [data-testid="footer-banner-audio-player"] butto
     0 0 16px color-mix(in srgb, var(--luxury-b) 38%, transparent) !important;
 }
 
-html:root[data-menu-theme] body [data-testid="footer-banner-audio-player"] [data-testid="footer-banner-audio-play"] {
+html:root:not([data-glass-finish="legacy"])[data-menu-theme] body [data-testid="footer-banner-audio-player"] [data-testid="footer-banner-audio-play"] {
   background-image:
     radial-gradient(circle at var(--luxury-sheen-position) -20%, hsl(var(--menu-glass-light) / .68), transparent 58%),
     conic-gradient(from var(--luxury-patina-angle), var(--luxury-a), var(--luxury-b), var(--luxury-c), var(--luxury-a)) !important;
@@ -140,22 +155,22 @@ html:root[data-menu-theme] body [data-testid="footer-banner-audio-player"] [data
   -webkit-text-fill-color: currentColor !important;
 }
 
-html:root body [data-testid="footer-banner-audio-player"] input[type="range"] {
+html:root:not([data-glass-finish="legacy"]) body [data-testid="footer-banner-audio-player"] input[type="range"] {
   accent-color: var(--luxury-a);
 }
 
-html:root body [data-testid="footer-banner-audio-player"] select option {
+html:root:not([data-glass-finish="legacy"]) body [data-testid="footer-banner-audio-player"] select option {
   background: hsl(var(--rubric-neon-core));
   color: hsl(var(--rubric-neon-ink));
 }
 
-html:root[data-menu-theme] body [data-testid="footer-banner-audio-player"] :is(p, span):not([role="alert"]) {
+html:root:not([data-glass-finish="legacy"])[data-menu-theme] body [data-testid="footer-banner-audio-player"] :is(p, span):not([role="alert"]) {
   color: hsl(var(--rubric-neon-ink)) !important;
   -webkit-text-fill-color: currentColor !important;
   text-shadow: none !important;
 }
 
-html:root[data-menu-theme] body .site-ambience-menu .ambience-choice {
+html:root:not([data-glass-finish="legacy"])[data-menu-theme] body .site-ambience-menu .ambience-choice {
   background-color: color-mix(in srgb, var(--menu-theme-background) 62%, transparent) !important;
   background-image:
     radial-gradient(ellipse 80% 110% at var(--luxury-sheen-position) -40%, hsl(var(--menu-glass-light) / .46), transparent 58%),
@@ -170,7 +185,7 @@ html:root[data-menu-theme] body .site-ambience-menu .ambience-choice {
 }
 
 /* Palette previews receive the same polished nacre without animating labels. */
-html:root body .ambience-choice .ambience-swatch:not(#palette-colour-preview):not(#unpainted-media-control) {
+html:root:not([data-glass-finish="legacy"]) body .ambience-choice .ambience-swatch:not(#palette-colour-preview):not(#unpainted-media-control) {
   background-image:
     radial-gradient(ellipse 80% 100% at var(--luxury-sheen-position) -30%, hsl(var(--menu-glass-light) / .72), transparent 58%),
     conic-gradient(from var(--luxury-patina-angle), hsl(var(--menu-glass-light) / .08), transparent 35%, hsl(var(--menu-glass-light) / .3) 52%, transparent 72%),
@@ -183,5 +198,26 @@ html:root body .ambience-choice .ambience-swatch:not(#palette-colour-preview):no
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { animation: none; }
+  :root:not([data-glass-finish="legacy"]) { animation: none; }
+}
+
+/* Original finish before the glossy and translucent-menu updates. */
+html:root[data-glass-finish="legacy"] {
+  --rubric-neon-surface: radial-gradient(ellipse 12% 78% at 5% 50%, hsl(var(--rubric-neon-white) / .65), transparent 85%), radial-gradient(ellipse 12% 78% at 95% 50%, hsl(var(--rubric-neon-cyan) / .48), transparent 85%), linear-gradient(180deg, hsl(var(--rubric-neon-white) / .46), transparent 32%, transparent 65%, hsl(var(--rubric-neon-white) / .23)), linear-gradient(hsl(var(--rubric-neon-core)), hsl(var(--rubric-neon-core)));
+}
+html:root[data-glass-finish="legacy"][data-menu-theme] body :is(
+  .nav-bar-shell, .site-ambience-menu, .glass3d-panel, .theme-panel-surface,
+  .theme-subpanel, .global-language-panel, .site-mode-pearl-panel,
+  .rubrics-dialog, .floating-dock-panel
+) {
+  color: var(--menu-theme-ink) !important;
+  backdrop-filter: blur(22px) saturate(1.35) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.35) !important;
+  border-color: color-mix(in srgb, var(--menu-theme-accent) 55%, hsl(var(--menu-glass-light)) 45%) !important;
+  background: linear-gradient(150deg,
+    color-mix(in srgb, var(--menu-theme-background) 92%, hsl(var(--menu-glass-light)) 8%),
+    color-mix(in srgb, var(--menu-theme-background) 94%, var(--menu-theme-accent) 6%)) !important;
+  box-shadow: inset 0 1px 0 hsl(var(--menu-glass-light) / .45),
+    0 16px 42px color-mix(in srgb, var(--menu-theme-background) 65%, transparent),
+    0 0 22px color-mix(in srgb, var(--menu-theme-accent) 24%, transparent) !important;
 }

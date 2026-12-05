@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { THEME_CATALOG } from "@/lib/legacyThemeCatalog";
 import { SITE_AMBIENCES, SITE_AMBIENCE_EVENT, applyLegacyAmbience, clearAmbienceTokens } from "@/lib/siteAmbiences";
 import { saveButtonAppearance } from "@/lib/buttonAppearance";
+import { Switch } from "@/components/ui/switch";
+import { GLASS_FINISH_EVENT, readGlassFinish, saveGlassFinish } from "@/lib/glassFinish";
 import "./SiteAmbiences.css";
 
 type ThemeDef = {
@@ -110,6 +112,12 @@ function setEffective(effectiveId: string, animate: boolean) {
 export function ThemeSwitcher({ className }: { className?: string }) {
   const { locale } = useLocale();
   const [open, setOpen] = useState(false);
+  const [glassFinish, setGlassFinish] = useState(readGlassFinish);
+  useEffect(() => {
+    const sync = () => setGlassFinish(readGlassFinish());
+    window.addEventListener(GLASS_FINISH_EVENT, sync);
+    return () => window.removeEventListener(GLASS_FINISH_EVENT, sync);
+  }, []);
   const [activeTheme, setActiveTheme] = useState("menthe-vibrant-cypher");
   const [hovered, setHovered] = useState<ThemeDef | null>(null);
   const [panelPosition, setPanelPosition] = useState<{ top: number; left: number } | null>(null);
@@ -240,6 +248,10 @@ export function ThemeSwitcher({ className }: { className?: string }) {
           data-testid="site-ambience-options"
         >
           <h2 className="mb-2 px-3 pt-1 text-xs font-bold uppercase tracking-[.14em] text-foreground">{menuText(locale, "appearance")}</h2>
+          <div className="mb-2 flex items-center justify-between gap-3 border-b border-border px-3 py-3">
+            <label htmlFor="legacy-glass-finish" className="text-sm font-semibold text-foreground">Ancien aspect</label>
+            <Switch id="legacy-glass-finish" data-no-glass data-testid="legacy-glass-finish" checked={glassFinish === "legacy"} onCheckedChange={(checked) => saveGlassFinish(checked ? "legacy" : "glossy")} />
+          </div>
           {ALL_THEMES.map((t) => {
             const active = activeTheme === t.id;
             return (

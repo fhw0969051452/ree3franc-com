@@ -16,7 +16,9 @@ import { initBannerDepth } from "./lib/bannerDepth";
 import { registerServiceWorker } from "./lib/registerServiceWorker";
 import { installSiteMirror } from "./lib/siteMirror";
 import { applyButtonAppearance } from "./lib/buttonAppearance";
+import { applyGlassFinish } from "./lib/glassFinish";
 
+applyGlassFinish();
 installSiteMirror();
 applyButtonAppearance();
 initNavSkin();

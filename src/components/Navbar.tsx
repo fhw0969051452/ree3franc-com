@@ -673,7 +673,7 @@ export const Navbar = () => {
                   {UI_LANGUAGES.map((language) => <option key={language.code} value={language.code}>{language.label}</option>)}
                 </select>
               </label>
-              <div className="nav-desktop-tools hidden md:flex gap-2 items-center">
+              <div className="nav-ambience-tools flex shrink-0 gap-2 items-center">
                 <HelpBubble label={menuText(locale, "appearance")} hint={menuText(locale, "appearance")}>
                   <ThemeSwitcher />
                 </HelpBubble>

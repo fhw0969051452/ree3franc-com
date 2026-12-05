@@ -4348,7 +4348,7 @@ body,
 
 /* Theme Switcher: a selected palette changes the actual menu chrome and
    settings surfaces, with an opaque-enough finish to keep labels legible. */
-html:root[data-menu-theme] body :is(
+html:root[data-menu-theme]:not([data-glass-finish="legacy"]) body :is(
   .nav-bar-shell,
   .site-ambience-menu,
   .glass3d-panel,

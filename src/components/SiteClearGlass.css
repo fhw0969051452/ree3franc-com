@@ -611,9 +611,8 @@ html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(
   text-shadow: none !important;
   animation: none !important;
 }
-/* The rubric surface is translucent coloured glass, so the white labels sit on
-   pastel tints: a dark shadow keeps them readable without any solid fill. */
-html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(#neon-menu-depth) body :is(
+/* Crisp pearl lettering: tight coloured extrusion, never a blurred black halo. */
+html:root:not([data-glass-finish="legacy"]):not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(#neon-menu-depth) body :is(
   .site-navbar .nav-primary-links a, .site-navbar .nav-theme-chip-active,
   .site-navbar .nav-theme-chip, .site-navbar .site-mode-toggle,
   .site-navbar [data-testid="menu-cart-link"], .site-navbar .nav-position-control > button,
@@ -622,10 +621,13 @@ html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(
   .rubrics-3d-stage a.capture-pill, .rubrics-grid a,
   .quicknav-floating a.quicknav-card, .detached-bubble-panel--quick-access a,
   .mnav-item, .mnav-chip-slim, .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card
-) span:not(.capture-pill-text) {
-  text-shadow: 0 1px 2px hsl(var(--rubric-neon-core) / .95), 0 0 6px hsl(var(--rubric-neon-core) / .8), 0 2px 10px hsl(var(--rubric-neon-core) / .6) !important;
+) :is(span, .capture-pill-text) {
+  color: hsl(var(--rubric-neon-white)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  -webkit-text-stroke: .25px color-mix(in srgb, var(--luxury-c) 64%, hsl(var(--rubric-neon-core)));
+  text-shadow: 0 -1px 0 hsl(var(--rubric-neon-white) / .95), 0 1px 0 color-mix(in srgb, var(--luxury-a) 55%, hsl(var(--rubric-neon-core))), 0 2px 0 color-mix(in srgb, var(--luxury-b) 55%, hsl(var(--rubric-neon-core))) !important;
 }
-html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(#neon-menu-depth) body :is(
+html:root:not([data-glass-finish="legacy"]):not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(#neon-menu-depth) body :is(
   .site-navbar .nav-primary-links a, .site-navbar .nav-theme-chip-active,
   .site-navbar .nav-theme-chip, .site-navbar .site-mode-toggle,
   .site-navbar [data-testid="menu-cart-link"], .site-navbar .nav-position-control > button,
@@ -635,7 +637,7 @@ html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(
   .quicknav-floating a.quicknav-card, .detached-bubble-panel--quick-access a,
   .mnav-item, .mnav-chip-slim, .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card
 ) svg {
-  filter: drop-shadow(0 1px 2px hsl(var(--rubric-neon-core) / .95)) drop-shadow(0 0 5px hsl(var(--rubric-neon-core) / .75));
+  filter: drop-shadow(0 -1px 0 hsl(var(--rubric-neon-white) / .85)) drop-shadow(0 1px 0 color-mix(in srgb, var(--luxury-c) 65%, hsl(var(--rubric-neon-core)))) !important;
 }
 html:root body .quicknav-floating a.quicknav-card > .absolute { display: none; }
 html:root:not(#floating-player-glass):not(#floating-player-depth) body [data-testid="footer-draggable-video"] {
