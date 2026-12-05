@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 import { ArrowDownToLine, Eye, EyeOff, Bot, Compass, Film, Home, Mail, Music2, Newspaper, Pause, Play, ShoppingBag, SkipBack, SkipForward, SlidersHorizontal, Trophy, HeartHandshake, Upload, UserRound, Video, Volume2, VolumeX, X } from "lucide-react";
 import { BANNER_AUDIO_TRACKS, BANNER_MEDIA_EVENT, countBannerVideos, getBannerMediaState, loadBannerMedia, pickMultiVideos, resolveBannerMediaUrl, stepBannerMedia, peekNextBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
 import { pickNextWithoutRepeats } from "@/lib/bannerPlaylist";
+import { bannerAboveProjections, bannerMultiLayout } from "@/lib/bannerMultiLayout";
 import { createMixer, type MixerEngine } from "@/lib/studioMixer";
 import { FloatingBannerAudioConsole } from "@/components/FloatingBannerAudioConsole";
 import { CrossfadeMedia } from '@/components/CrossfadeMedia';
@@ -676,6 +677,9 @@ export const Footer = () => {
   }, [multiActive, closeMultiPlayers]);
 
   const showDismissHint = dragDismiss && !isVideoDismissed && dismissProgress > 0.05;
+  const projectedBanner = typeof window !== "undefined" && floatingVideoPosition
+    ? bannerAboveProjections(window.innerWidth, window.innerHeight, multiPlayers.length, box.height, floatingVideoPosition.top)
+    : { height: box.height, top: floatingVideoPosition?.top };
 
   return (
     <footer className="mt-24 h-20 px-4 pb-10 sm:px-6 lg:px-8" data-testid="site-footer-shell">
@@ -710,10 +714,10 @@ export const Footer = () => {
           className={`glass3d-panel fixed z-[100] rounded-2xl border border-white/30 bg-white/10 shadow-2xl transition-[opacity,transform] duration-150 ${isDraggingVideo ? "cursor-grabbing" : "cursor-grab"} ${isVideoDismissed ? "pointer-events-none scale-95 opacity-0" : "opacity-100"}`}
           style={{
             width: box.width,
-            height: box.height,
+            height: projectedBanner.height,
             touchAction: "none",
             ...(dismissProgress > 0 ? { opacity: 1 - dismissProgress * 0.6, borderColor: dismissProgress >= DRAG_DISMISS_ARM ? "rgba(248,113,113,0.85)" : undefined } : {}),
-            ...(floatingVideoPosition ? { left: floatingVideoPosition.left, top: floatingVideoPosition.top } : {}),
+            ...(floatingVideoPosition ? { left: floatingVideoPosition.left, top: projectedBanner.top } : {}),
           }}
           onPointerDown={handleVideoPointerDown}
           data-testid="footer-draggable-video"
@@ -1058,19 +1062,12 @@ export const Footer = () => {
       )}
       {typeof document !== "undefined" && createPortal(
         multiPlayers.map((player, i) => {
-          const total = multiPlayers.length;
-          const vw = window.innerWidth;
-          const w = Math.max(200, Math.min(340, Math.floor((vw - (total + 1) * 12) / total)));
-          const h = Math.round((w * 9) / 16);
-          const gap = 12;
-          const totalW = total * w + (total - 1) * gap;
-          const bottom = vw < 768 ? 112 : 24;
-          const left = Math.max(8, Math.min(vw - w - 8, Math.round((vw - totalW) / 2) + i * (w + gap)));
+          const layout = bannerMultiLayout(window.innerWidth, multiPlayers.length, i);
           return (
             <div
               key={player.media.id}
               className="glass3d-panel fixed z-[98] overflow-hidden rounded-2xl border border-white/30 bg-white/10 shadow-2xl"
-              style={{ width: w, height: h, left, bottom, top: "auto" }}
+              style={{ ...layout, top: "auto" }}
               data-testid={`banner-multi-player-${i}`}
             >
               <video

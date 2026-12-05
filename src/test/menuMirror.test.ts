@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   applyMenuMirror,
+  advanceMirrorTap,
   MENU_MIRROR_KEY,
   readMenuMirror,
   saveMenuMirror,
@@ -8,6 +9,14 @@ import {
 } from "@/lib/menuMirror";
 
 describe("flipped menu bar preference", () => {
+  it("recognizes a rapid second tap but not a slow pair", () => {
+    expect(advanceMirrorTap(100, 300)).toEqual({ double: true, lastTap: null });
+    expect(advanceMirrorTap(100, 800)).toEqual({ double: false, lastTap: 800 });
+  });
+  it("consumes the pair so a third tap cannot flip back immediately", () => {
+    const pair = advanceMirrorTap(100, 200);
+    expect(advanceMirrorTap(pair.lastTap, 300)).toEqual({ double: false, lastTap: 300 });
+  });
   beforeEach(() => {
     localStorage.clear();
     document.documentElement.removeAttribute("data-menu-mirror");

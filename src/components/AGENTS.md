@@ -1,0 +1,6 @@
+# Presentation rules
+- Keep shared help time-bounded and dismiss it on page interaction; touch-generated focus must not leave sticky labels.
+- Fit the entire projected video row before positioning players and reserve a temporary strip below the phone banner; restore saved banner geometry when projections close.
+- Keep phone menu gestures device-local and separate phone layout preferences from desktop preferences; native scroll cancellation must not suppress the next link tap.
+- Do not animate inherited glass paint tokens on the document root; use local swatch or rail animation so all page controls are not repainted every frame.
+- Render polished lettering with static CSS tokens and no word overlays; preserve native form entry, error colours, legacy finishes and control geometry.

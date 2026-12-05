@@ -57,9 +57,14 @@
 .auth-form-scope input {
   color: hsl(var(--auth-field-text)) !important;
   -webkit-text-fill-color: currentColor !important;
-  background: hsl(var(--auth-input-surface) / .95) !important;
+  background: var(--auth-input-paint) !important;
+  border: 1px solid hsl(var(--auth-accent-blue) / .45) !important;
+  box-shadow: var(--auth-field-shadow) !important;
   text-shadow: none !important;
 }
+.auth-form-scope input:focus-visible { border-color: hsl(var(--auth-accent-blue)) !important; }
+.auth-form-scope input[aria-invalid="true"] { border-color: hsl(var(--auth-accent-red)) !important; }
+.auth-form-scope input::placeholder { color: hsl(var(--auth-field-text) / .7); }
 .auth-form-scope .auth-field-notice {
   color: hsl(var(--auth-notice-text)) !important;
   -webkit-text-fill-color: currentColor !important;
@@ -70,7 +75,10 @@
 }
 .auth-form-scope .auth-field-notice[role="alert"] {
   color: hsl(var(--auth-notice-error)) !important;
-  border-color: hsl(var(--auth-notice-error));
+  border: 2px solid transparent;
+  background: linear-gradient(hsl(var(--auth-notice-surface)), hsl(var(--auth-notice-surface))) padding-box, var(--auth-tricolor-rim) border-box !important;
+  box-shadow: inset 4px 0 0 hsl(var(--auth-accent-blue)), inset -4px 0 0 hsl(var(--auth-accent-red)), var(--auth-field-shadow);
+  padding-inline: 14px;
 }
 .auth-form-scope button {
   min-height: 2.5rem;

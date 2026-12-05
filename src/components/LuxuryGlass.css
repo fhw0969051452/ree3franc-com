@@ -64,7 +64,9 @@
     0 8px 0 -3px hsl(var(--menu-glass-light) / .48),
     0 18px 30px -14px hsl(var(--menu-glass-shade) / .68),
     0 0 24px color-mix(in srgb, var(--luxury-a) 16%, transparent);
-  animation: luxury-patina 18s ease-in-out infinite, luxury-sheen 13s ease-in-out infinite;
+  /* Do not animate inherited paint tokens on the root: that repaints every
+     glass surface and control on every frame, especially costly on phones. */
+  animation: none;
 }
 
 @keyframes luxury-patina {
@@ -194,6 +196,7 @@ html:root:not([data-glass-finish="legacy"])[data-menu-theme] body .site-ambience
 
 /* Palette previews receive the same polished nacre without animating labels. */
 html:root:not([data-glass-finish="legacy"]) body .ambience-choice .ambience-swatch:not(#palette-colour-preview):not(#unpainted-media-control) {
+  animation: luxury-patina 30s ease-in-out infinite, luxury-sheen 20s ease-in-out infinite;
   background-image:
     radial-gradient(ellipse 80% 100% at var(--luxury-sheen-position) -30%, hsl(var(--menu-glass-light) / .72), transparent 58%),
     conic-gradient(from var(--luxury-patina-angle), hsl(var(--menu-glass-light) / .08), transparent 35%, hsl(var(--menu-glass-light) / .3) 52%, transparent 72%),
@@ -232,6 +235,7 @@ html:root body .site-navbar .nav-theme-chip::after {
 
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-glass-finish="legacy"]) { animation: none; }
+  .ambience-choice .ambience-swatch { animation: none !important; }
 }
 
 /* Original finish before the glossy and translucent-menu updates. */

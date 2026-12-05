@@ -1,12 +1,18 @@
 
 :root {
   --auth-notice-surface: 0 0% 100%;
-  --auth-notice-text: 155 30% 12%;
-  --auth-notice-error: 350 75% 35%;
-  --auth-notice-border: 155 25% 65%;
-  --auth-input-surface: 0 0% 100%;
-  --auth-field-text: 155 35% 16%;
-  --auth-label-text: 155 35% 94%;
+  --auth-notice-text: 211 92% 24%;
+  --auth-notice-error: 211 92% 24%;
+  --auth-notice-border: 211 92% 38%;
+  --auth-input-surface: 212 80% 96%;
+  --auth-field-text: 211 92% 24%;
+  --auth-label-text: 0 0% 98%;
+  --auth-accent-blue: 211 92% 38%;
+  --auth-accent-red: 359 100% 58%;
+  --auth-white: 0 0% 100%;
+  --auth-input-paint: linear-gradient(160deg, hsl(var(--auth-white) / .98), hsl(var(--auth-input-surface) / .96));
+  --auth-tricolor-rim: linear-gradient(135deg, hsl(var(--auth-accent-blue)) 0%, hsl(var(--auth-accent-blue)) 32%, hsl(var(--auth-white)) 38%, hsl(var(--auth-white)) 62%, hsl(var(--auth-accent-red)) 68%, hsl(var(--auth-accent-red)) 100%);
+  --auth-field-shadow: inset 0 2px 3px hsl(var(--auth-white) / .9), inset 0 -2px 4px hsl(var(--auth-accent-blue) / .15), 0 3px 0 hsl(var(--auth-accent-blue) / .18);
   --pill-top: 0 0% 100%;
   --pill-bottom: 180 16% 87%;
   --pill-edge: 0 0% 100%;

@@ -1,0 +1,24 @@
+import { describe, expect, it } from "vitest";
+import { bannerAboveProjections, bannerMultiLayout } from "@/lib/bannerMultiLayout";
+
+describe("projected banner videos", () => {
+  it.each([[390, 844, 450], [320, 740, 350], [320, 568, 700]])("keeps the phone banner above the videos at %ipx", (width, height, bannerHeight) => {
+    const banner = bannerAboveProjections(width, height, 2, bannerHeight, height - bannerHeight - 100);
+    const row = bannerMultiLayout(width, 2, 0);
+    expect(height - row.bottom - row.height - banner.top - banner.height).toBeGreaterThanOrEqual(16);
+    expect(banner.top).toBeGreaterThanOrEqual(8);
+  });
+  it("restores the chosen geometry when projections close", () => {
+    expect(bannerAboveProjections(390, 844, 0, 450, 294)).toEqual({ height: 450, top: 294 });
+  });
+  it.each([320, 360, 390, 430, 768, 1280])("keeps players separated inside a %ipx viewport", viewport => {
+    const count = viewport < 768 ? 2 : 4;
+    const players = Array.from({ length: count }, (_, index) => bannerMultiLayout(viewport, count, index));
+    expect(players[0].left).toBeGreaterThanOrEqual(12);
+    for (let i = 1; i < count; i++) {
+      expect(players[i].left - (players[i - 1].left + players[i - 1].width)).toBe(16);
+    }
+    const last = players[count - 1];
+    expect(last.left + last.width).toBeLessThanOrEqual(viewport - 12);
+  });
+});

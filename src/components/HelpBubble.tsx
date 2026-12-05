@@ -30,6 +30,7 @@ const HelpBubble = ({
   className,
 }: HelpBubbleProps) => {
   const anchorRef = useRef<HTMLSpanElement | null>(null);
+  const hideTimer = useRef<number | null>(null);
   const [open, setOpen] = useState(false);
   const [coords, setCoords] = useState<{ top: number; left: number } | null>(null);
 
@@ -55,20 +56,37 @@ const HelpBubble = ({
   const show = useCallback(() => {
     measure();
     setOpen(true);
-  }, [measure]);
+    if (hideTimer.current !== null) window.clearTimeout(hideTimer.current);
+    hideTimer.current = window.setTimeout(() => setOpen(false), autoShowDurationMs);
+  }, [measure, autoShowDurationMs]);
 
-  const hide = useCallback(() => setOpen(false), []);
+  const hide = useCallback(() => {
+    if (hideTimer.current !== null) window.clearTimeout(hideTimer.current);
+    hideTimer.current = null;
+    setOpen(false);
+  }, []);
+
+  useEffect(() => () => {
+    if (hideTimer.current !== null) window.clearTimeout(hideTimer.current);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
-    const onScrollOrResize = () => measure();
-    window.addEventListener("scroll", onScrollOrResize, true);
-    window.addEventListener("resize", onScrollOrResize);
-    return () => {
-      window.removeEventListener("scroll", onScrollOrResize, true);
-      window.removeEventListener("resize", onScrollOrResize);
+    const onOutsidePointer = (event: PointerEvent) => {
+      if (event.target instanceof Node && anchorRef.current?.contains(event.target)) return;
+      hide();
     };
-  }, [open, measure]);
+    window.addEventListener("scroll", hide, true);
+    window.addEventListener("touchmove", hide, { passive: true });
+    window.addEventListener("pointerdown", onOutsidePointer, true);
+    window.addEventListener("resize", measure);
+    return () => {
+      window.removeEventListener("scroll", hide, true);
+      window.removeEventListener("touchmove", hide);
+      window.removeEventListener("pointerdown", onOutsidePointer, true);
+      window.removeEventListener("resize", measure);
+    };
+  }, [open, measure, hide]);
 
   useEffect(() => {
     if (!autoShowKey) return;
@@ -99,11 +117,12 @@ const HelpBubble = ({
       <span
         ref={anchorRef}
         className={className ? `help-bubble-anchor ${className}` : "help-bubble-anchor"}
-        onMouseEnter={show}
-        onMouseLeave={hide}
-        onFocusCapture={show}
+        onPointerEnter={(event) => { if (event.pointerType === "mouse") show(); }}
+        onPointerLeave={hide}
+        onFocusCapture={(event) => { if (event.target.matches(":focus-visible")) show(); }}
         onBlurCapture={hide}
         onPointerDown={hide}
+        onClickCapture={hide}
       >
         {children}
       </span>

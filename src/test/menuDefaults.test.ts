@@ -5,3 +5,6 @@ it('defaults to vertical poster carousel', () => { expect(readMenuLayout(null)).
 it('keeps radial preference', () => { expect(readMenuLayout('radial')).toBe('radial'); });
 it('keeps independent finishes', () => { expect(readMenuFinishes('{"buttons":"dark","carousel":"pearl"}')).toEqual({buttons:'dark',carousel:'pearl'}); });
 it('keeps ring preference', () => { expect(readMenuLayout('ring')).toBe('ring'); });
+it('defaults phones to posters too', () => { expect(readMenuLayout(null)).toBe('poster'); });
+it('keeps the chosen phone poster layout', () => { expect(readMenuLayout('poster')).toBe('poster'); });
+it('retains the grid preference', () => { expect(readMenuLayout('grid')).toBe('grid'); });

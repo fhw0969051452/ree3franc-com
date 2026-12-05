@@ -9,8 +9,8 @@ export type NavResizeEdge = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
 export const clampNavFloat = (f: NavFloat, height = 64): NavFloat => {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const width = Math.round(Math.min(Math.max(NAV_FLOAT_MIN_WIDTH, f.width), vw - 8));
-  const fittedHeight = Math.round(Math.min(Math.max(88, f.height ?? height), Math.min(240, vh - 8)));
+  const width = Math.round(Math.min(Math.max(vw < 768 ? 240 : NAV_FLOAT_MIN_WIDTH, f.width), vw - 8));
+  const fittedHeight = Math.round(Math.min(Math.max(vw < 768 ? 64 : 88, f.height ?? height), Math.min(240, vh - 8)));
   return {
     width,
     ...(f.height !== undefined ? { height: fittedHeight } : {}),

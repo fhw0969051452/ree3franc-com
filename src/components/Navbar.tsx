@@ -3,6 +3,7 @@ import { useMenuGlassCycle } from "@/hooks/useMenuGlassCycle";
 import { clampNavFloat, loadNavFloat, saveNavFloat, resizeNavFloat, type NavFloat, type NavResizeEdge } from "@/lib/navFloat";
 import {
   MENU_MIRROR_EVENT,
+  advanceMirrorTap,
   readMenuMirror,
   saveMenuMirror,
   type MenuMirror,
@@ -10,6 +11,8 @@ import {
 import { rubricAriaName } from "@/lib/rubricNames";
 import { MediaPreferenceControls } from './MediaPreferenceControls';
 import { MenuFinishControl } from "./MenuFinishControl";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { Slider } from "@/components/ui/slider";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ChevronDown,
@@ -19,6 +22,7 @@ import {
   Compass,
   Film,
   Video,
+  UserRound,
   Home,
   Mail,
   Play,
@@ -124,7 +128,7 @@ type PanelRect = { x: number; y: number; width: number; height: number };
 const defaultPanelRect = (): PanelRect => {
   // Compact opening size chosen by the owner to limit movement; content scales to fit.
   const width = Math.min(400, window.innerWidth - 32);
-  const height = Math.min(320, window.innerHeight - 128);
+  const height = Math.min(window.innerWidth < 768 ? 640 : 320, window.innerHeight - 128);
   return clampPanelRect({ x: (window.innerWidth - width) / 2, y: (window.innerHeight - height - 60) / 2, width, height });
 };
 const clampPanelRect = (rect: PanelRect): PanelRect => {
@@ -160,6 +164,7 @@ const getStoredNavPosition = (): NavPosition => {
 
 export const Navbar = () => {
   const { locale, setLocale, t } = useLocale();
+  const isMobile = useIsMobile();
   const rotatingDestinations = [
     ...DESTINATIONS.map(d => ({ ...d, label: t(d.key) })),
     { to: "/hub-gare", key: "hub", icon: Compass, label: "" },
@@ -183,7 +188,8 @@ export const Navbar = () => {
   const panelGestureRef = useRef<{ mode: "move" | "resize"; edge?: string; startX: number; startY: number; start: PanelRect } | null>(null);
   const [navVisible, setNavVisible] = useState(true);
   const [navFloat, setNavFloat] = useState<NavFloat | null>(loadNavFloat);
-  const floatGesture = useRef<{ mode: "move" | "resize"; edge: NavResizeEdge; sx: number; sy: number; start: NavFloat } | null>(null);
+  const floatGesture = useRef<{ mode: "move" | "resize"; edge: NavResizeEdge; sx: number; sy: number; start: NavFloat; moved: boolean } | null>(null);
+  const gripTapRef = useRef<{ time: number; pointerType: string } | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const startFloat = (mode: "move" | "resize", edge: NavResizeEdge = "se") => (event: ReactPointerEvent<HTMLElement>) => {
     event.preventDefault();
@@ -192,23 +198,33 @@ export const Navbar = () => {
     const rect = headerRef.current?.getBoundingClientRect();
     const startWidth = Math.min(rect?.width ?? 960, window.innerWidth - 8);
     const start = { ...(navFloat ?? { x: rect?.left ?? 4, y: rect?.top ?? 8, width: startWidth }), height: navFloat?.height ?? rect?.height ?? 102 };
-    floatGesture.current = { mode, edge, sx: event.clientX, sy: event.clientY, start };
-    setNavFloat(clampNavFloat(start, rect?.height));
+    floatGesture.current = { mode, edge, sx: event.clientX, sy: event.clientY, start, moved: false };
   };
   const moveFloat = (event: ReactPointerEvent<HTMLElement>) => {
     const g = floatGesture.current;
     if (!g) return;
     const dx = event.clientX - g.sx;
     const dy = event.clientY - g.sy;
+    if (!g.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
+    g.moved = true;
     const h = headerRef.current?.getBoundingClientRect().height;
     setNavFloat(g.mode === "move" ? clampNavFloat({ ...g.start, x: g.start.x + dx, y: g.start.y + dy }, h) : resizeNavFloat(g.start, g.edge, dx, dy));
   };
   const endFloat = () => {
     if (!floatGesture.current) return;
+    const moved = floatGesture.current.moved;
     floatGesture.current = null;
+    if (!moved) return;
     setNavFloat((current) => { saveNavFloat(current); return current; });
   };
   const resetFloat = () => { setNavFloat(null); saveNavFloat(null); };
+  const setBarDimension = (dimension: "width" | "height", value: number) => {
+    const rect = headerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const next = clampNavFloat({ x: navFloat?.x ?? rect.left, y: navFloat?.y ?? rect.top, width: navFloat?.width ?? rect.width, height: navFloat?.height ?? rect.height, [dimension]: value });
+    setNavFloat(next);
+    saveNavFloat(next);
+  };
   useEffect(() => {
     if (!navFloat) return;
     const fit = () => setNavFloat((c) => (c ? clampNavFloat(c, headerRef.current?.getBoundingClientRect().height) : c));
@@ -581,7 +597,7 @@ export const Navbar = () => {
         className={cn("site-navbar fixed z-50 px-2 pt-2 sm:px-3 lg:px-4", !navVisible && !navFloat && "site-navbar--idle-hidden")}
         data-nav-position={navFloat ? "top" : navPosition}
         data-nav-free={navFloat ? "true" : undefined}
-        style={navFloat ? { left: navFloat.x, top: navFloat.y, width: navFloat.width, right: "auto", bottom: "auto", "--nav-poster-height": `${Math.max(50, (navFloat.height ?? 114) - 38)}px` } as React.CSSProperties : undefined}
+        style={navFloat ? { left: navFloat.x, top: navFloat.y, width: navFloat.width, right: "auto", bottom: "auto", "--nav-float-x": `${navFloat.x}px`, "--nav-float-y": `${navFloat.y}px`, "--nav-float-width": `${navFloat.width}px`, "--nav-float-height": `${navFloat.height ?? 70}px`, "--nav-poster-height": `${Math.max(50, (navFloat.height ?? 114) - 38)}px` } as React.CSSProperties : undefined}
         data-nav-visible={navVisible || navFloat ? "true" : "false"}
         onPointerEnter={onNavPointerEnter}
         onPointerLeave={onNavPointerLeave}
@@ -597,15 +613,22 @@ export const Navbar = () => {
             <Button
               variant="ghost" size="icon"
               className="nav-float-grip"
-              data-tr-force aria-label="Déplacer la barre de menu (double-clic : position d'origine)"
-              title="Glisser pour déplacer la barre · double-clic pour la remettre en place"
+              data-tr-force aria-label={menuText(locale, "mirror")}
+              title={menuText(locale, "mirror")}
               data-testid="nav-float-grip"
               data-no-glass
               onPointerDown={startFloat("move")}
               onPointerMove={moveFloat}
-              onPointerUp={endFloat}
-              onPointerCancel={endFloat}
-              onDoubleClick={resetFloat}
+              onPointerUp={(event) => {
+                const moved = floatGesture.current?.moved;
+                endFloat();
+                if (moved) { gripTapRef.current = null; return; }
+                const previous = gripTapRef.current;
+                const tap = advanceMirrorTap(previous?.pointerType === event.pointerType ? previous.time : null, event.timeStamp);
+                gripTapRef.current = tap.lastTap === null ? null : { time: tap.lastTap, pointerType: event.pointerType };
+                if (tap.double) flipMenuMirror();
+              }}
+              onPointerCancel={() => { gripTapRef.current = null; endFloat(); }}
             ><GripHorizontal className="h-4 w-4" aria-hidden="true" /></Button>
             {(["n", "s", "e", "w", "ne", "nw", "se", "sw"] as NavResizeEdge[]).map(edge => (
               <div
@@ -628,7 +651,7 @@ export const Navbar = () => {
               <div className="flex items-center gap-2">
                 {renderLogo()}
               </div>
-              <Button variant="ghost" size="icon" className="nav-theme-chip nav-rubrics-trigger" aria-label={t("categories")} title={t("categories")} data-testid="nav-all-rubrics" onClick={() => setRubricsOpen(true)}>
+              <Button variant="ghost" size="icon" className="nav-theme-chip nav-rubrics-trigger" aria-label={menuText(locale, "menu")} title={menuText(locale, "menu")} data-testid="nav-all-rubrics" onClick={() => setRubricsOpen(true)}>
                 <LayoutGrid className="h-6 w-6" />
               </Button>
               <div className="nav-top-only nav-suggestions-zone flex min-w-0 flex-1 items-center gap-2">
@@ -831,6 +854,19 @@ export const Navbar = () => {
           <div className="rubrics-panel-body">
           <Rubrics3DCarousel items={[...rotatingDestinations, ...REPERTOIRE_LINKS.map((l) => ({ ...l, label: menuText(locale, l.label as "films") }))]} onPick={() => setRubricsOpen(false)} isActive={isActivePath} />
           <div className="rubrics-panel-settings">
+          {isMobile && <>
+            <div className="mobile-menu-quick-tools" aria-label={menuText(locale, "menu")}>
+              <ThemeSwitcher />
+              <BackgroundVideoPicker />
+              <SiteModePicker />
+              <Button asChild variant="ghost" size="icon" className="capture-pill" title={menuText(locale, "profile")}><Link to="/connexion" aria-label={menuText(locale, "profile")} onClick={() => setRubricsOpen(false)}><UserRound className="h-5 w-5" /></Link></Button>
+            </div>
+            <div className="mobile-menu-dimensions" role="group" aria-label={menuText(locale, "resizeBar")}>
+              <label>{menuText(locale, "width")}<Slider aria-label={menuText(locale, "width")} value={[navFloat?.width ?? window.innerWidth - 8]} min={Math.min(240, window.innerWidth - 8)} max={window.innerWidth - 8} step={1} onValueChange={([value]) => { if (value !== undefined) setBarDimension("width", value); }} /></label>
+              <label>{menuText(locale, "height")}<Slider aria-label={menuText(locale, "height")} value={[navFloat?.height ?? 70]} min={64} max={200} step={1} onValueChange={([value]) => { if (value !== undefined) setBarDimension("height", value); }} /></label>
+              <Button type="button" variant="ghost" size="icon" className="capture-pill" title={menuText(locale, "restorePanel")} aria-label={menuText(locale, "restorePanel")} data-testid="mobile-menu-size-reset" onClick={resetFloat}><RotateCcw className="h-4 w-4" /></Button>
+            </div>
+          </>}
           <nav className="rubrics-grid hidden" aria-label={t("categories")}>
             {rotatingDestinations.map((item) => {
               const Icon = item.icon;

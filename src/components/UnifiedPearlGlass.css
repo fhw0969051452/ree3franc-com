@@ -6,6 +6,11 @@ html:root:not([data-glass-finish="legacy"]) {
     hsl(var(--rubric-neon-white)), var(--luxury-b), var(--luxury-c),
     hsl(var(--rubric-neon-white)), var(--luxury-a), var(--luxury-b));
   --pearl-reading-relief: 0 -1px 0 hsl(var(--rubric-neon-white) / .18);
+  --pearl-letter-silver: 210 22% 86%;
+  --pearl-letter-bevel: 204 28% 64%;
+  --pearl-letter-gloss: linear-gradient(180deg, hsl(var(--rubric-neon-white)) 0%, hsl(var(--rubric-neon-white)) 35%, hsl(var(--pearl-letter-silver)) 48%, hsl(var(--rubric-neon-white)) 56%, hsl(var(--pearl-letter-silver)) 78%, hsl(var(--rubric-neon-white)) 100%);
+  --pearl-letter-relief: 0 -1px 0 hsl(var(--rubric-neon-white) / .8), 0 1px 0 hsl(var(--pearl-letter-bevel) / .8), 0 2px 0 hsl(var(--rubric-neon-core) / .48);
+  --pearl-form-relief: 0 -1px 0 hsl(var(--auth-white) / .85), 0 1px 0 hsl(var(--auth-accent-blue) / .16);
   /* Clear protective slab laid over the existing coloured capsule. */
   --pearl-glass-over:
     linear-gradient(180deg, hsl(var(--rubric-neon-white) / .55), hsl(var(--rubric-neon-white) / .14) 22%, transparent 46%, transparent 74%, hsl(var(--rubric-neon-white) / .22)),
@@ -85,7 +90,7 @@ html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):
 /* Native fields retain native behaviour and explicit focus/invalid feedback. */
 html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):not(#pearl-depth):not(#pearl-ink):not(#pearl-finish) body :is(
   select, textarea, input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]):not([type="color"]):not([type="button"]):not([type="submit"])
-) {
+):not(.auth-form-scope input) {
   background: var(--pearl-field-surface) !important;
   color: hsl(var(--rubric-neon-white)) !important;
   -webkit-text-fill-color: currentColor !important;
@@ -97,7 +102,7 @@ html:root:not([data-glass-finish="legacy"]) body select option {
   background: hsl(var(--rubric-neon-core));
   color: hsl(var(--rubric-neon-white));
 }
-html:root:not([data-glass-finish="legacy"]) body :is(input, textarea)::placeholder {
+html:root:not([data-glass-finish="legacy"]) body :is(input, textarea):not(.auth-form-scope input)::placeholder {
   color: hsl(var(--rubric-neon-white) / .72);
   -webkit-text-fill-color: currentColor;
 }
@@ -105,7 +110,7 @@ html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):
   outline: 2px solid hsl(var(--rubric-neon-white)) !important;
   outline-offset: 3px;
 }
-html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):not(#pearl-depth):not(#pearl-ink):not(#pearl-finish) body :is(input, select, textarea)[aria-invalid="true"] {
+html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):not(#pearl-depth):not(#pearl-ink):not(#pearl-finish) body :is(input, select, textarea)[aria-invalid="true"]:not(.auth-form-scope input) {
   border-color: hsl(var(--destructive)) !important;
 }
 html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):not(#pearl-depth):not(#pearl-ink):not(#pearl-finish) body :is(button, a):is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"]) {
@@ -251,4 +256,30 @@ html:root body .audio-shell .audio-transport > button:nth-child(3) { width: 42px
 @media (prefers-reduced-motion: reduce) {
   .footer-banner-rubrics { animation-duration: 1ms; }
   @keyframes banner-rubrics-recede { from { opacity: 1; } to { opacity: .24; } }
+}
+
+/* Stationary polished lettering: optical bevels only, no overlays over words
+   or fields, and no animated white sweeps. Keep native values/selects intact. */
+html:root:not([data-glass-finish="legacy"]):not(#pearl-ink):not(#pearl-text):not(#pearl-letter-skin) body :is(button, a[role="button"], .capture-pill, .nav-theme-chip):not([data-no-glass]):not(.rgb-color-exclusion):not([role="switch"]):not([role="checkbox"]):not([role="radio"]) {
+  text-shadow: var(--pearl-letter-relief) !important;
+  -webkit-font-smoothing: antialiased;
+}
+html:root:not([data-glass-finish="legacy"]):not(#pearl-ink):not(#pearl-text):not(#pearl-letter-skin) body :is(.nav-rubric-label, .capture-pill-text, button > span:not(:has(*)), a[role="button"] > span:not(:has(*))) {
+  background-image: var(--pearl-letter-gloss) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: 0 1px 0 hsl(var(--pearl-letter-bevel) / .2) !important;
+  filter: drop-shadow(0 1px 0 hsl(var(--rubric-neon-core) / .38)) !important;
+  font-weight: 650;
+  animation: none !important;
+}
+html:root:not([data-glass-finish="legacy"]):not(#pearl-ink):not(#pearl-text):not(#pearl-letter-skin) body .auth-form-scope :is(input, label, .auth-field-notice) {
+  text-shadow: var(--pearl-form-relief) !important;
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  background-clip: initial;
+  -webkit-text-fill-color: currentColor !important;
 }

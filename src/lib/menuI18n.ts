@@ -3,6 +3,10 @@ import type { Locale } from "@/lib/seoI18n";
 const ORDER = ["fr", "en", "es", "de", "it", "pt", "ja", "zh", "ko", "ar", "hi", "ru", "tr", "nl", "pl", "id", "th", "vi"] as const;
 
 const D = {
+  grid: ["Grille", "Grid", "Cuadrícula", "Raster", "Griglia", "Grade", "グリッド", "网格", "격자", "شبكة", "ग्रिड", "Сетка", "Izgara", "Raster", "Siatka", "Kisi", "ตาราง", "Lưới"],
+  width: ["Largeur", "Width", "Ancho", "Breite", "Larghezza", "Largura", "幅", "宽度", "너비", "العرض", "चौड़ाई", "Ширина", "Genişlik", "Breedte", "Szerokość", "Lebar", "ความกว้าง", "Chiều rộng"],
+  height: ["Hauteur", "Height", "Alto", "Höhe", "Altezza", "Altura", "高さ", "高度", "높이", "الارتفاع", "ऊँचाई", "Высота", "Yükseklik", "Hoogte", "Wysokość", "Tinggi", "ความสูง", "Chiều cao"],
+  resizeBar: ["Redimensionner la barre", "Resize the bar", "Redimensionar la barra", "Leiste skalieren", "Ridimensiona la barra", "Redimensionar a barra", "バーのサイズ変更", "调整栏大小", "바 크기 조절", "تغيير حجم الشريط", "बार का आकार बदलें", "Размер панели", "Çubuğu boyutlandır", "Balk vergroten", "Zmień rozmiar paska", "Ubah ukuran bilah", "ปรับขนาดแถบ", "Đổi kích thước thanh"],
   profile: ["Profil", "Profile", "Perfil", "Profil", "Profilo", "Perfil", "プロフィール", "个人资料", "프로필", "الملف الشخصي", "प्रोफ़ाइल", "Профиль", "Profil", "Profiel", "Profil", "Profil", "โปรไฟล์", "Hồ sơ"],
   appearance: ["Ambiance du site", "Site appearance", "Aspecto del sitio", "Website-Design", "Aspetto del sito", "Aparência do site", "サイトの外観", "网站外观", "사이트 테마", "مظهر الموقع", "साइट का रूप", "Оформление сайта", "Site görünümü", "Website-uiterlijk", "Wygląd strony", "Tampilan situs", "รูปแบบเว็บไซต์", "Giao diện trang"],
   backgroundMedia: ["Fonds et défilement", "Backgrounds and slideshow", "Fondos y presentación", "Hintergründe und Diashow", "Sfondi e presentazione", "Fundos e apresentação", "背景とスライドショー", "背景和幻灯片", "배경 및 슬라이드쇼", "الخلفيات وعرض الشرائح", "पृष्ठभूमि और स्लाइड शो", "Фоны и слайд-шоу", "Arka plan ve slayt", "Achtergronden en diavoorstelling", "Tła i pokaz slajdów", "Latar dan tayangan", "พื้นหลังและสไลด์", "Nền và trình chiếu"],

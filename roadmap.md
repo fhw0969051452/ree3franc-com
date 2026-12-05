@@ -1,4 +1,11 @@
 # Roadmap
+- [x] Téléphone : espacer les vidéos projetées sous la bannière et faire disparaître l’aide Ambiance après utilisation
+- [x] Smartphone : rendre le menu redimensionnable au doigt et offrir un accès en grille avec commandes et panneaux adaptés
+- [x] Compte : remplacer le fond vert des champs et harmoniser les messages d’erreur en bleu, blanc et rouge selon les captures
+- [x] Barre de menu : inverser le côté du logo et le sens par double-clic ou double toucher du grip central
+- [x] Menu : affiches par défaut sur tous les appareils, grille conservée au choix
+- [x] Affichage : supprimer les reflets animés hérités sur toute la page ; menu stable contrôlé sur Accueil, Cinéma, Sélection et Bientôt, Répertoire/Magasin sans erreur observée
+- [x] Textes : finition lisse et brillante en verre suivant les trois références, sans animation ni obstruction des formulaires
 - [x] Bannière flottante : aperçus, pause/reprise réelle et retraits permanents réservés au compte autorisé ; exclusions conservées au rechargement
 - [x] Pause/reprise réelle du grand diaporama vérifiée ; retraits globaux des images/vidéos propagés aux fonds et au ruban
 - [x] Panneau des fonds : 62 scènes réelles avec aperçus, molette vérifiée et toucher natif, verre transparent sans beige

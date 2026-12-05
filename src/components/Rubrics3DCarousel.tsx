@@ -1,19 +1,26 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { CircleDot, GalleryHorizontal, Orbit, type LucideIcon } from 'lucide-react';
+import { CircleDot, GalleryHorizontal, LayoutGrid, Orbit, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLocale } from '@/contexts/LocaleContext';
 import { premiumText } from '@/lib/premiumUiI18n';
 import { decayVelocity, normalizedWheel } from '@/lib/carouselMotion';
+import { useIsMobile } from '@/hooks/use-mobile';
+import { menuText } from '@/lib/menuI18n';
 
 type Item = { to: string; label: string; icon: LucideIcon };
-import { MENU_LAYOUT_KEY, readMenuLayout, type MenuLayout } from '@/lib/menuDefaults';
+import { MENU_LAYOUT_KEY, MOBILE_MENU_LAYOUT_KEY, readMenuLayout, type MenuLayout } from '@/lib/menuDefaults';
 import { ICON_ONLY_RUBRIC_NAMES } from '@/lib/rubricNames';
-const LAYOUT_KEY = MENU_LAYOUT_KEY;
 export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; onPick: () => void; isActive: (to: string) => boolean }) {
   const { locale } = useLocale();
+  const mobile = useIsMobile();
+  const layoutKey = mobile ? MOBILE_MENU_LAYOUT_KEY : MENU_LAYOUT_KEY;
   const rtl = locale === 'ar';
-  const [layout, setLayout] = useState<MenuLayout>(() => { try { return readMenuLayout(localStorage.getItem(LAYOUT_KEY)); } catch { return 'poster'; } });
+  const [layout, setLayout] = useState<MenuLayout>(() => { try { return readMenuLayout(localStorage.getItem(layoutKey)); } catch { return 'poster'; } });
+  useEffect(() => {
+    try { setLayout(readMenuLayout(localStorage.getItem(layoutKey))); }
+    catch { setLayout('poster'); }
+  }, [layoutKey, mobile]);
   const [angle, setAngle] = useState(0);
   const angleRef = useRef(0);
   const [tilt, setTilt] = useState(0);
@@ -53,7 +60,7 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
     const wheel = (event: WheelEvent) => {
       event.preventDefault(); event.stopPropagation();
       if (layout === 'poster') { const d = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX; stage.scrollLeft += normalizedWheel(d, event.deltaMode, stage.clientWidth) * (rtl ? -1 : 1); return; }
-      if (layout === 'radial') { stage.scrollTop += normalizedWheel(event.deltaY, event.deltaMode, stage.clientHeight); return; }
+      if (layout === 'radial' || layout === 'grid') { stage.scrollTop += normalizedWheel(event.deltaY, event.deltaMode, stage.clientHeight); return; }
       const raw = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
       const delta = normalizedWheel(raw, event.deltaMode, stage.clientHeight) * (rtl ? -1 : 1);
       if (!delta) return;
@@ -64,7 +71,7 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
     stage.addEventListener('wheel', wheel, { passive: false });
     return () => { observer.disconnect(); stop(); stage.removeEventListener('wheel', wheel); };
   }, [layout, rtl, step]);
-  const chooseLayout = (next: MenuLayout) => { stop(); setLayout(next); try { localStorage.setItem(LAYOUT_KEY, next); } catch { /* optional */ } };
+  const chooseLayout = (next: MenuLayout) => { stop(); setLayout(next); try { localStorage.setItem(layoutKey, next); } catch { /* optional */ } };
   const focusItem = (index: number) => {
     if (!items.length) return;
     stop();
@@ -77,14 +84,16 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
   const finishDrag = () => { const d = drag.current; drag.current = null; if (d?.moved) { suppressClick.current = true; glide(d.velocity); window.setTimeout(() => { suppressClick.current = false; }, 300); } };
   return <>
     <div className="rubrics-layout-options" role="group">
-      {(['poster','ring','radial'] as const).map(value => <Button key={value} variant="ghost" size="icon" className="capture-pill" title={value === 'poster' ? 'Affiches' : premiumText(locale, value)} aria-label={value === 'poster' ? 'Affiches' : premiumText(locale, value)} aria-pressed={layout === value} onClick={() => chooseLayout(value)} data-testid={`rubrics-layout-${value}`}>{value === 'poster' ? <GalleryHorizontal className="h-5 w-5" /> : value === 'ring' ? <Orbit className="h-5 w-5" /> : <CircleDot className="h-5 w-5" />}</Button>)}
+      {(['grid','poster','ring','radial'] as const).map(value => <Button key={value} variant="ghost" size="icon" className="capture-pill" title={value === 'grid' ? menuText(locale, 'grid') : value === 'poster' ? 'Affiches' : premiumText(locale, value)} aria-label={value === 'grid' ? menuText(locale, 'grid') : value === 'poster' ? 'Affiches' : premiumText(locale, value)} aria-pressed={layout === value} onClick={() => chooseLayout(value)} data-testid={`rubrics-layout-${value}`}>{value === 'grid' ? <LayoutGrid className="h-5 w-5" /> : value === 'poster' ? <GalleryHorizontal className="h-5 w-5" /> : value === 'ring' ? <Orbit className="h-5 w-5" /> : <CircleDot className="h-5 w-5" />}</Button>)}
     </div>
-    <div ref={stageRef} className={`rubrics-3d-stage ${layout === 'radial' ? 'rubrics-radial-stage' : layout === 'poster' ? 'rubrics-poster-stage' : ''}`} data-testid="rubrics-3d-carousel" data-layout={layout} dir={rtl ? 'rtl' : 'ltr'}
+    <div ref={stageRef} className={`rubrics-3d-stage ${layout === 'grid' ? 'rubrics-app-stage' : layout === 'radial' ? 'rubrics-radial-stage' : layout === 'poster' ? 'rubrics-poster-stage' : ''}`} data-testid="rubrics-3d-carousel" data-layout={layout} dir={rtl ? 'rtl' : 'ltr'}
       onKeyDown={event => {
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End'].includes(event.key)) {
           event.preventDefault();
-          focusItem(event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : focused + (event.key === 'ArrowLeft' ? (rtl ? 1 : -1) : event.key === 'ArrowRight' ? (rtl ? -1 : 1) : event.key === 'ArrowUp' ? -1 : 1));
+          const grid = stageRef.current?.querySelector('.rubrics-app-grid');
+          const columns = layout === 'grid' && grid ? Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(' ').length) : 1;
+          focusItem(event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : focused + (event.key === 'ArrowLeft' ? (rtl ? 1 : -1) : event.key === 'ArrowRight' ? (rtl ? -1 : 1) : event.key === 'ArrowUp' ? -columns : columns));
         }
       }}
       onPointerDown={event => {
@@ -105,17 +114,17 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
         setTilt(Math.max(-8, Math.min(8, d.t - dy * .1)));
       }}
       onPointerUp={finishDrag}
-      onPointerCancel={() => { drag.current = null; stop(); suppressClick.current = true; }}
+      onPointerCancel={() => { if (layout !== 'ring') return; drag.current = null; stop(); suppressClick.current = true; }}
       onPointerLeave={event => { if (!event.currentTarget.hasPointerCapture(event.pointerId)) finishDrag(); }}
       onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
-      <nav aria-label={layout === 'poster' ? 'Affiches' : premiumText(locale, layout)} className={layout === 'poster' ? 'rubrics-poster-row' : layout === 'radial' ? 'rubrics-radial-list' : 'rubrics-3d-ring'} style={layout === 'poster' ? undefined : layout === 'ring' ? { transform: `scale(${scale}) translateZ(-${radius}px) rotateX(${tilt}deg) rotateY(${angle}deg)` } : { height: Math.ceil(items.length / 8) * 350, transform: `scale(${Math.min(1, Math.max(.5, stageWidth / 700))})`, transformOrigin: 'top center' }}>
+      <nav aria-label={layout === 'grid' ? menuText(locale, 'grid') : layout === 'poster' ? 'Affiches' : premiumText(locale, layout)} className={layout === 'grid' ? 'rubrics-app-grid' : layout === 'poster' ? 'rubrics-poster-row' : layout === 'radial' ? 'rubrics-radial-list' : 'rubrics-3d-ring'} style={layout === 'poster' || layout === 'grid' ? undefined : layout === 'ring' ? { transform: `scale(${scale}) translateZ(-${radius}px) rotateX(${tilt}deg) rotateY(${angle}deg)` } : { height: Math.ceil(items.length / 8) * 350, transform: `scale(${Math.min(1, Math.max(.5, stageWidth / 700))})`, transformOrigin: 'top center' }}>
         {items.map((item, i) => {
           const Icon = item.icon;
           const radialAngle = (i % 8 * 45 - 90) * Math.PI / 180;
           const radialRadius = Math.min(132, Math.max(98, stageWidth / 2 - 52));
-          const style: CSSProperties = layout === 'poster' ? {} : layout === 'ring' ? { transform: `rotateY(${i * step * (rtl ? -1 : 1)}deg) translateZ(${radius}px)` } : { top: Math.floor(i / 8) * 350 + 170, transform: `translate(-50%, -50%) translate(${Math.cos(radialAngle) * radialRadius * (rtl ? -1 : 1)}px, ${Math.sin(radialAngle) * radialRadius}px)` };
-          const props = { ref: (el: HTMLAnchorElement | null) => { links.current[i] = el; }, draggable: false, onClick: onPick, onFocus: () => { setFocused(i); if (!drag.current) { stop(); updateAngle(-i * step * (rtl ? -1 : 1)); } }, 'aria-current': isActive(item.to) ? 'page' as const : undefined, 'aria-label': item.label || ICON_ONLY_RUBRIC_NAMES[item.to], className: `capture-pill ${layout === 'poster' ? 'rubrics-poster-card' : layout === 'ring' ? 'rubrics-3d-card' : 'rubrics-radial-card'}`, style };
-          const content = <><Icon aria-hidden="true" className={layout === 'poster' ? 'rubrics-poster-icon shrink-0' : 'h-5 w-5 shrink-0'} />{item.label ? <span className="capture-pill-text">{item.label}</span> : null}</>;
+          const style: CSSProperties = layout === 'poster' || layout === 'grid' ? {} : layout === 'ring' ? { transform: `rotateY(${i * step * (rtl ? -1 : 1)}deg) translateZ(${radius}px)` } : { top: Math.floor(i / 8) * 350 + 170, transform: `translate(-50%, -50%) translate(${Math.cos(radialAngle) * radialRadius * (rtl ? -1 : 1)}px, ${Math.sin(radialAngle) * radialRadius}px)` };
+          const props = { ref: (el: HTMLAnchorElement | null) => { links.current[i] = el; }, draggable: false, onClick: onPick, onFocus: () => { setFocused(i); if (!drag.current) { stop(); updateAngle(-i * step * (rtl ? -1 : 1)); } }, 'aria-current': isActive(item.to) ? 'page' as const : undefined, 'aria-label': item.label || ICON_ONLY_RUBRIC_NAMES[item.to], className: `capture-pill ${layout === 'grid' ? 'rubrics-app-card' : layout === 'poster' ? 'rubrics-poster-card' : layout === 'ring' ? 'rubrics-3d-card' : 'rubrics-radial-card'}`, style };
+          const content = <><Icon aria-hidden="true" className={layout === 'grid' ? 'rubrics-app-icon' : layout === 'poster' ? 'rubrics-poster-icon shrink-0' : 'h-5 w-5 shrink-0'} />{item.label || layout === 'grid' ? <span className="capture-pill-text">{item.label || ICON_ONLY_RUBRIC_NAMES[item.to]}</span> : null}</>;
           return item.to.endsWith('.html') ? <a key={item.to} href={item.to} {...props}>{content}</a> : <Link key={item.to} to={item.to} {...props}>{content}</Link>;
         })}
       </nav>

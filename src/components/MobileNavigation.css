@@ -206,3 +206,34 @@ html:root body .rubrics-dialog.rubrics-dialog > button:not(#rx1):not(#rx2):not(#
 html:root body .rubrics-dialog .rubrics-poster-card { position: relative !important; inset: auto !important; transform: none !important; flex: 0 0 auto; width: 92px !important; height: 138px !important; min-height: 0 !important; aspect-ratio: 2 / 3; border-radius: 18px !important; clip-path: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-end !important; gap: 10px; padding: 14px 8px !important; scroll-snap-align: start; white-space: normal !important; }
 .rubrics-poster-card .rubrics-poster-icon { width: 34px; height: 34px; margin-bottom: auto; margin-top: 18px; }
 .rubrics-poster-card .capture-pill-text { font-size: 12px !important; line-height: 1.15; text-align: center; overflow-wrap: anywhere; max-width: 100%; }
+
+/* App-style grid shares the existing finish without moving its labels. */
+.rubrics-app-stage { perspective: none; overflow-x: hidden; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; scrollbar-width: none; min-height: 150px; }
+.rubrics-app-stage::-webkit-scrollbar { display: none; }
+.rubrics-app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 12px; padding: 8px 6px 16px; align-content: start; }
+html:root body .rubrics-dialog .rubrics-app-card:not(#app-grid-rim):not(#app-grid-depth):not(#app-grid-shape) { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 0; min-height: 96px; height: auto; padding: 10px 4px !important; gap: 10px; border-radius: 8px !important; white-space: normal; transform: none !important; }
+.rubrics-app-icon { width: 30px; height: 30px; flex-shrink: 0; }
+.rubrics-app-card .capture-pill-text { max-width: 100%; text-align: center; font-size: 11px; line-height: 1.25; overflow-wrap: anywhere; }
+.mobile-menu-quick-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px; }
+.mobile-menu-dimensions { display: grid; grid-template-columns: minmax(0,1fr) 44px; gap: 12px; align-items: center; padding: 4px; }
+.mobile-menu-dimensions label { grid-column: 1; display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 8px; align-items: center; min-height: 36px; font-size: 12px; font-weight: 600; }
+.mobile-menu-dimensions > button { grid-column: 2; grid-row: 1 / 3; }
+.mobile-menu-dimensions [role="slider"] { min-width: 24px; min-height: 24px; }
+.site-navbar .nav-float-grip { z-index: 8; }
+html:root[data-menu-mirror="on"] body .site-navbar:is([data-nav-position="top"], [data-nav-position="bottom"]) .nav-bar-shell { flex-direction: row-reverse !important; }
+@media (max-width: 767px) {
+  html:root body .site-navbar[data-nav-position] .nav-bar-shell { flex-wrap: nowrap !important; gap: 8px !important; padding: 6px !important; overflow: visible !important; min-height: 60px !important; }
+  html:root body .site-navbar .nav-poster-tools { display: flex; flex: 1 1 0; min-width: 0; gap: 8px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: 4px 2px; touch-action: pan-x; }
+  html:root body .site-navbar .nav-poster-tools::-webkit-scrollbar { display: none; }
+  html:root body .site-navbar .nav-poster-tools > * { flex-shrink: 0; }
+  html:root body .site-navbar .nav-rubrics-trigger { width: 44px; min-width: 44px !important; }
+  html:root body .site-navbar[data-nav-free="true"] { left: var(--nav-float-x) !important; right: auto !important; top: var(--nav-float-y) !important; bottom: auto !important; width: var(--nav-float-width) !important; padding: 0 4px !important; transform: none !important; }
+  html:root body .site-navbar[data-nav-free="true"] .nav-bar-shell { height: var(--nav-float-height) !important; }
+  html:root body .site-navbar .nav-float-grip { display: grid; min-height: 18px; height: 18px; touch-action: none; }
+  html:root body .site-navbar .nav-float-resize-e, html:root body .site-navbar .nav-float-resize-w { width: 20px; }
+  html:root body .site-navbar .nav-float-resize-n, html:root body .site-navbar .nav-float-resize-s { height: 20px; }
+  html:root body .site-navbar :is(.nav-float-resize-ne, .nav-float-resize-nw, .nav-float-resize-se, .nav-float-resize-sw) { width: 30px; height: 30px; }
+  html:root body .rubrics-dialog .rubrics-layout-options button { min-width: 44px; min-height: 44px; }
+  html:root body .rubrics-dialog .rubrics-panel-settings { max-height: 44%; flex-shrink: 0; scrollbar-width: none; }
+  html:root body .rubrics-dialog .rubrics-panel-body > .rubrics-app-stage { flex: 1 1 auto; height: auto; min-height: 120px; }
+}
