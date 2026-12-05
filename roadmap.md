@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Vidéos 1 et 2 dans la bannière du Magasin, fichiers numérotés et hauteur agrandie
+- [x] Vidéo 3 seulement dans le diaporama du site, fichier numéroté
+- [x] Logo lumineux Boutique Central 20158 sur toutes les versions des icônes installables et favicons, sans changer le reste
 - [x] Renommer « Moments Anime » en « ^^=^^ »
 - [x] Page /chaines : chaînes sociales, carrousels, recherche, lecteur, flux daté, likes/dislikes, commentaires texte/image/GIF/emoji
 - [x] Teinte #2DD4BF par défaut

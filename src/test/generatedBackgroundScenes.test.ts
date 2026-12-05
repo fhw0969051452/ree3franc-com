@@ -25,7 +25,7 @@ describe('generated full-background playlist', () => {
     }
   });
   it('no longer contains the removed two-wolves oasis clip nor the woman jet ski pool clip', () => {
-    expect(TOTAL).toBe(61);
+    expect(TOTAL).toBe(62);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-11')).toBe(false);
   });
@@ -112,6 +112,10 @@ describe('generated full-background playlist', () => {
   it('keeps the order across reloads', () => {
     const first = getMixedBackgroundScenes().map(scene => scene.id);
     expect(getMixedBackgroundScenes().map(scene => scene.id)).toEqual(first);
+  });
+  it('adds video 3 only to the site slideshow, never shop videos 1 and 2', () => {
+    expect(GENERATED_BACKGROUND_SCENES.filter(scene => scene.url.includes('261205-003.mp4'))).toHaveLength(1);
+    expect(GENERATED_BACKGROUND_SCENES.some(scene => /261205-00[12]\.mp4/.test(scene.url))).toBe(false);
   });
   it('returns to the first scene only after the full cycle', () => {
     expect(nextBackgroundScene(TOTAL - 2)).toBe(TOTAL - 1);

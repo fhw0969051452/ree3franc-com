@@ -120,6 +120,8 @@ import clip2612_9 from '@/assets/background-november/bg-2612-09.mp4.asset.json';
 import poster2612_9 from '@/assets/background-november/bg-2612-09.jpg.asset.json';
 import clip2612_10 from '@/assets/background-november/bg-2612-10.mp4.asset.json';
 import poster2612_10 from '@/assets/background-november/bg-2612-10.jpg.asset.json';
+import clip261205_3 from '@/assets/background-november/261205-003.mp4.asset.json';
+import poster261205_3 from '@/assets/background-november/261205-003.jpg.asset.json';
 
 /** `added` (YYYYMMDD) ranks recent uploads so the newest batch leads its theme. */
 export type BackgroundScene = { id: string; theme: string; url: string; poster: string; fresh?: boolean; added?: number };
@@ -196,6 +198,7 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-83', theme: 'vaisseau-ciel', url: clip2612_8.url, poster: poster2612_8.url, fresh: true, added: 20261204 },
   { id: 'uploaded-84', theme: 'combat', url: clip2612_9.url, poster: poster2612_9.url, fresh: true, added: 20261204 },
   { id: 'uploaded-85', theme: 'vaisseau-ville', url: clip2612_10.url, poster: poster2612_10.url, fresh: true, added: 20261204 },
+  { id: 'uploaded-86', theme: 'musique', url: clip261205_3.url, poster: poster261205_3.url, fresh: true, added: 20261205 },
 ];
 
 /**

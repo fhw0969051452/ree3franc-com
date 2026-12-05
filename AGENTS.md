@@ -46,3 +46,5 @@
 - Paint-contain each poster-menu scrolling group and delegate non-passive wheel events to the hovered group; retain native touch scrolling and hide scrollbars so moving cards cannot overlap adjacent controls.
 - Recede only the banner rubric overlay after inactivity using opacity and individual translation; hover and keyboard focus restore it without remounting links or interrupting media.
 - Build each store page at /magasin/:storeId from ordered blocks: code defaults in src/lib/storeLayout.ts (chat-editable), admin-published overrides in site_appearance row store_layout:<id>, so pages are editable without new tables.
+- Keep the shop hero playlist separate from the full-site slideshow and reuse decoded-frame crossfades with native ended advancement, so imported clips stay in their requested destination without flashes or truncated endings.
+- Regenerate luminous install/favicon variants from a pristine logo source with the offline icon script; refresh versioned references and old compatibility files together, so highlights never accumulate and cached icons can update.

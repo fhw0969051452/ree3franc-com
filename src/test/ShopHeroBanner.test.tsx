@@ -1,29 +1,38 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
-import { ShopHeroBanner } from "@/components/ShopHeroBanner";
-import heroBannerVideo from "@/assets/shop-hero-banner.mp4.asset.json";
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { ShopHeroBanner } from '@/components/ShopHeroBanner';
+import { SHOP_BANNER_MEDIA } from '@/lib/shopBannerMedia';
 
-describe("bannière vidéo du magasin", () => {
-  it("lit la vidéo fournie en boucle, sans texte ni commandes superposés", () => {
-    render(<ShopHeroBanner />);
+vi.stubGlobal('IntersectionObserver', class {
+  observe() {}
+  disconnect() {}
+});
 
-    const banner = screen.getByRole("img", { name: "Bandeau vidéo Central 20158" });
-    const video = screen.getByTestId("shop-hero-banner-video");
+vi.mock('@/components/CrossfadeMedia', () => ({
+  CrossfadeMedia: ({ src, onEnded, muted, testId }: { src: string; onEnded: () => void; muted: boolean; testId: string }) =>
+    <video src={src} onEnded={onEnded} muted={muted} data-testid={testId} />,
+}));
 
-    expect(banner).toBeInTheDocument();
-    expect(video).toBeInTheDocument();
-    expect(video.tagName).toBe("VIDEO");
-    expect(video).toHaveAttribute("src", heroBannerVideo.url);
-    expect((video as HTMLVideoElement).muted).toBe(true);
-    expect(video).toHaveAttribute("loop");
-    expect(video).toHaveAttribute("autoplay");
-    expect(video).toHaveClass("absolute", "inset-0", "h-full", "w-full", "object-cover");
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
-    expect(screen.queryByText(/soldes|livraison|anime|central market/i)).not.toBeInTheDocument();
+describe('bannière vidéo du magasin', () => {
+  it('adds videos 1 and 2, preserves the previous clip, and excludes video 3', () => {
+    expect(SHOP_BANNER_MEDIA).toHaveLength(3);
+    expect(SHOP_BANNER_MEDIA[0].src).toContain('261205-001.mp4');
+    expect(SHOP_BANNER_MEDIA[1].src).toContain('261205-002.mp4');
+    expect(SHOP_BANNER_MEDIA[2].src).toContain('shop-hero-banner.mp4');
+    expect(SHOP_BANNER_MEDIA.some(clip => clip.src.includes('261205-003.mp4'))).toBe(false);
   });
-
-  it("ne réaffiche plus les anciens bandeaux SVG en rotation", () => {
+  it('advances only when the current video ends and loops after the complete playlist', () => {
     render(<ShopHeroBanner />);
-    expect(document.querySelector("img[data-testid='shop-hero-banner-image']")).not.toBeInTheDocument();
+    const video = screen.getByTestId('shop-hero-banner-video');
+    expect((video as HTMLVideoElement).muted).toBe(true);
+    expect(video).toHaveAttribute('src', SHOP_BANNER_MEDIA[0].src);
+    fireEvent.timeUpdate(video);
+    expect(video).toHaveAttribute('src', SHOP_BANNER_MEDIA[0].src);
+    fireEvent.ended(video);
+    expect(video).toHaveAttribute('src', SHOP_BANNER_MEDIA[1].src);
+    fireEvent.ended(video);
+    expect(video).toHaveAttribute('src', SHOP_BANNER_MEDIA[2].src);
+    fireEvent.ended(video);
+    expect(video).toHaveAttribute('src', SHOP_BANNER_MEDIA[0].src);
   });
 });
