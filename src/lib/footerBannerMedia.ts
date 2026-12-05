@@ -176,17 +176,24 @@ const shuffleIds = (ids: string[]) => {
 
 const loadPlayOrder = (): string[] => {
   const ids = shared.items.map(m => m.id);
-  if (!playOrderLoaded) {
+  const initializing = !playOrderLoaded;
+  if (initializing) {
     playOrderLoaded = true;
-    // Nouveau tirage mélangé à chaque chargement de page (l'ordre précédent n'est pas repris).
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem(ORDER_KEY) ?? 'null');
+      if (Array.isArray(saved)) playOrder = [...new Set(saved.filter((id): id is string => typeof id === 'string'))];
+    } catch { /* Session-only order if storage is unavailable. */ }
   }
   const kept = (playOrder ?? []).filter(id => ids.includes(id));
   const missing = shuffleIds(ids.filter(id => !kept.includes(id)));
   playOrder = [...kept, ...missing];
-  // Le cycle démarre sur le média courant : chaque média passe une fois avant le nouveau tirage.
-  const currentId = shared.items[norm(index)]?.id;
-  const at = playOrder.indexOf(currentId);
-  if (at > 0) playOrder = [...playOrder.slice(at), ...playOrder.slice(0, at)];
+  // Rotate once at startup, never on each peek/step: otherwise the cursor never reaches the cycle end.
+  if (initializing) {
+    const currentId = shared.items[norm(index)]?.id;
+    const at = playOrder.indexOf(currentId);
+    if (at > 0) playOrder = [...playOrder.slice(at), ...playOrder.slice(0, at)];
+  }
+  savePlayOrder();
   return playOrder;
 };
 
@@ -278,7 +285,7 @@ export const countBannerVideos = () => shared.items.filter(m => m.kind === "vide
  * reprenne ensuite — les vidéos projetées « reviennent » dans la bannière.
  */
 export const pickMultiVideos = (count: number): BannerMedia[] => {
-  const ids = loadPlayOrder();
+  let ids = loadPlayOrder();
   const currentId = shared.items[norm(index)]?.id;
   let pos = ids.indexOf(currentId);
   if (pos < 0) pos = 0;
@@ -294,6 +301,7 @@ export const pickMultiVideos = (count: number): BannerMedia[] => {
         [next[0], next[swap]] = [next[swap], next[0]];
       }
       playOrder = next;
+      ids = next;
       savePlayOrder();
       pos = 0;
     }

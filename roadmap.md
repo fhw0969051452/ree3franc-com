@@ -53,3 +53,6 @@
 - [x] Classer les styles récents en tête et corriger la miniature animée du métal
 
 - [x] Appliquer le style aux commandes du panneau montré et des autres panneaux du site
+
+- [x] Fond vidéo : démarrer par la plus récente et renouveler le mélange après chaque cycle complet
+- [x] Bannière : réparer le renouvellement automatique sans répétition ni coupure de vidéo

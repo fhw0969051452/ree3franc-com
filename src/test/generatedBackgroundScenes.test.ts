@@ -45,11 +45,12 @@ describe('generated full-background playlist', () => {
   it('alternates themes, puts the newest clips first per theme and keeps wolves at the end of the cycle', () => {
     for (let seed = 1; seed <= 50; seed++) {
       const ordered = orderBackgroundScenes(GENERATED_BACKGROUND_SCENES, seeded(seed));
-      expect(ordered.slice(0, 4).map(scene => scene.theme)).toEqual(['combat', 'femme', 'vaisseau-mer', 'heros']);
+      expect(ordered.slice(0, 5).map(scene => scene.theme)).toEqual(['musique', 'combat', 'femme', 'vaisseau-mer', 'heros']);
       // The new Anubis battle, heroine, spaceship and heroes open the cycle.
-      expect(ordered[0].id).toBe('uploaded-84');
-      expect(ordered[1].id).toBe('uploaded-72');
-      expect(ordered[2].id).toBe('uploaded-71');
+      expect(ordered[0].id).toBe('uploaded-86');
+      expect(ordered[1].id).toBe('uploaded-84');
+      expect(ordered[2].id).toBe('uploaded-72');
+      expect(ordered[3].id).toBe('uploaded-71');
       expect(isFresh(ordered[0])).toBe(true);
       const wolfPositions = ordered.flatMap((scene, index) => scene.theme === 'loup' ? [index] : []);
       expect(wolfPositions).toEqual([TOTAL - 3, TOTAL - 1]);
@@ -65,7 +66,7 @@ describe('generated full-background playlist', () => {
       // The three heroes clips of 21/11 lead the heroes theme, the first one fifth in the cycle.
       const newHeroes = ['uploaded-47'];
       expect(ordered.filter(scene => scene.theme === 'heros').slice(0, 1).map(scene => scene.id).sort()).toEqual(newHeroes);
-      expect(newHeroes).toContain(ordered[3].id);
+      expect(newHeroes).toContain(ordered[4].id);
       // The seven desert cars of 21/11 and the neon race of 25/11 lead the cars theme.
       const newCars = ['uploaded-79', 'uploaded-80', 'uploaded-81', 'uploaded-82'];
       expect(ordered.filter(scene => scene.theme === 'voiture').slice(0, 4).map(scene => scene.id).sort()).toEqual(newCars);

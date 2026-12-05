@@ -232,7 +232,7 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-12-05a';
+const ORDER_KEY = 'central:uploaded-background-order:2026-12-05b';
 type Scene = BackgroundScene;
 const recency = (scene: { fresh?: boolean; added?: number }) => scene.added ?? (scene.fresh === true ? 1 : 0);
 
@@ -250,7 +250,8 @@ export function orderBackgroundScenes<T extends { id: string; theme: string; fre
     .sort((a, b) => recency(b.scene) - recency(a.scene) || a.tie - b.tie)
     .map(({ scene }) => scene);
   const main = scenes.filter(scene => !deferredThemes.includes(scene.theme));
-  const rotation: string[] = [...BACKGROUND_THEME_ROTATION];
+  const newest = [...main].sort((a, b) => recency(b) - recency(a))[0];
+  const rotation: string[] = newest ? [newest.theme, ...BACKGROUND_THEME_ROTATION.filter(theme => theme !== newest.theme)] : [...BACKGROUND_THEME_ROTATION];
   main.forEach(scene => { if (!rotation.includes(scene.theme)) rotation.push(scene.theme); });
   const queues = new Map<string, T[]>();
   for (const theme of rotation) {
@@ -271,10 +272,11 @@ export function orderBackgroundScenes<T extends { id: string; theme: string; fre
     if (!available.length) break;
     // A theme holding more than half of what is left must go now, or it would end up back to back.
     // The opening theme cannot take the final slot either (the cycle loops), so it gets one slot less.
-    const urgent = available.find(theme => (queues.get(theme)!.length) * 2 > remaining - (theme === first ? 1 : 0));
+    const urgent = available.find(theme => (queues.get(theme)?.length ?? 0) * 2 > remaining - (theme === first ? 1 : 0));
     const theme = urgent ?? available.find(candidate => rotation.indexOf(candidate) > pointer) ?? available[0];
     pointer = rotation.indexOf(theme);
-    ordered.push(queues.get(theme)!.shift()!);
+    const scene = queues.get(theme)?.shift();
+    if (scene) ordered.push(scene);
   }
   if (ordered.length !== main.length) return mixBackgroundScenes(scenes, random);
   // Deferred clips close the cycle, each followed by one other clip so they never touch.
@@ -291,12 +293,15 @@ const validOrder = (ordered: Scene[]) => !adjacentRepeat(ordered);
  * Device-persisted mixed order for the given scenes. The stored order is reused only while
  * it covers exactly the same clips, so adding or removing a clip reshuffles once.
  */
-export function getMixedBackgroundScenes<T extends Scene>(scenes: readonly T[] = GENERATED_BACKGROUND_SCENES as readonly T[]): T[] {
+export function getMixedBackgroundScenes<T extends Scene>(scenes: readonly T[] = GENERATED_BACKGROUND_SCENES as readonly T[], renew = false): T[] {
   try {
     const stored: unknown = JSON.parse(localStorage.getItem(ORDER_KEY) ?? 'null');
-    if (Array.isArray(stored) && stored.length === scenes.length && new Set(stored).size === stored.length) {
+    if (!renew && Array.isArray(stored) && stored.length === scenes.length && new Set(stored).size === stored.length) {
       const ordered = stored.map(id => scenes.find(scene => scene.id === id));
-      if (ordered.every((scene): scene is T => !!scene) && validOrder(ordered)) return ordered;
+      if (ordered.every((scene): scene is T => !!scene) && validOrder(ordered)) {
+        const newest = [...scenes].filter(scene => !BACKGROUND_DEFERRED_THEMES.some(theme => theme === scene.theme)).sort((a, b) => recency(b) - recency(a))[0];
+        if (!newest || recency(ordered[0]) === recency(newest)) return ordered;
+      }
     }
   } catch { /* optional local storage */ }
   const ordered = orderBackgroundScenes<T>(scenes);

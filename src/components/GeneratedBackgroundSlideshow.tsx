@@ -17,7 +17,7 @@ const hasFinished = (video: HTMLVideoElement) => video.ended &&
  */
 export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean }) {
   const refs = useRef<(HTMLVideoElement | null)[]>([null, null]);
-  const [scenes, setScenes] = useState(getConfiguredBackgroundScenes);
+  const [scenes, setScenes] = useState(() => getConfiguredBackgroundScenes());
   const [slots, setSlots] = useState([0, 1]);
   const [active, setActive] = useState(0);
   const [pending, setPending] = useState<number | null>(null);
@@ -89,6 +89,14 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
         setScenes(next);
         setSlots(current => current.map((_, index) => index === slot ? position : nextBackgroundScene(position, next.length)));
         listChanged.current = false;
+      } else if (slots[slot] === total - 1 && incomingScene) {
+        // Renew only after a full cycle; the last incoming clip keeps its decoded frames.
+        const next = getConfiguredBackgroundScenes(true);
+        const position = next.findIndex(scene => scene.id === incomingScene.id);
+        if (position >= 0) {
+          setScenes(next);
+          setSlots(current => current.map((_, index) => index === slot ? position : 0));
+        }
       } else {
         setSlots(current => {
           const updated = [...current];

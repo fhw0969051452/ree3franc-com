@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { GeneratedBackgroundSlideshow } from '@/components/GeneratedBackgroundSlideshow';
+import { getConfiguredBackgroundScenes } from '@/lib/backgroundSlideshowConfig';
 
 const state = vi.hoisted(() => ({ scenes: [
   { id: 'a', url: '/a.mp4', poster: '', theme: 'voiture' },
@@ -9,12 +10,13 @@ const state = vi.hoisted(() => ({ scenes: [
 ] }));
 vi.mock('@/lib/backgroundSlideshowConfig', () => ({
   BACKGROUND_SLIDESHOW_EVENT: 'test-list-change',
-  getConfiguredBackgroundScenes: () => state.scenes,
+  getConfiguredBackgroundScenes: vi.fn(() => state.scenes),
   loadBackgroundSlideshowConfig: vi.fn(),
 }));
 vi.mock('@/lib/siteSound', () => ({ registerSiteVideo: () => () => {}, SOUND_PRIORITY: { background: 1 } }));
 
 beforeEach(() => {
+  vi.clearAllMocks();
   vi.useFakeTimers();
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
   vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
@@ -37,6 +39,24 @@ function setup() {
 }
 
 describe('Background clips play to completion', () => {
+  it('renews the order at the complete cycle boundary while retaining the last decoded clip', () => {
+    const { active, incoming, getByTestId } = setup();
+    active.currentTime = 270;
+    Object.defineProperty(active, 'ended', { value: true });
+    fireEvent.ended(active);
+    act(() => vi.advanceTimersByTime(800));
+    expect(getConfiguredBackgroundScenes).not.toHaveBeenCalledWith(true);
+    const last = getByTestId('next-full-background') as HTMLVideoElement;
+    Object.defineProperty(last, 'readyState', { value: 2 });
+    Object.defineProperties(incoming, { duration: { value: 15 }, currentTime: { value: 15 }, ended: { value: true } });
+    state.scenes = [state.scenes[0], state.scenes[2], state.scenes[1]];
+    fireEvent.ended(incoming);
+    act(() => vi.advanceTimersByTime(800));
+    expect(getConfiguredBackgroundScenes).toHaveBeenCalledWith(true);
+    expect(getByTestId('animated-full-background')).toBe(last);
+    expect(getByTestId('animated-full-background').getAttribute('data-scene')).toBe('c');
+    expect(getByTestId('next-full-background').getAttribute('data-scene')).toBe('a');
+  });
   it('pauses the current decoder and resumes the same video when suspended changes', () => {
     const { active, rerender } = setup();
     const time = active.currentTime;

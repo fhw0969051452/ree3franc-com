@@ -194,9 +194,9 @@ export const loadBackgroundSlideshowConfig = (force = false) => {
 };
 
 /** Vidéos à jouer chez ce visiteur, dans l'ordre choisi (manuel) ou mélangé par thème (auto). */
-export function getConfiguredBackgroundScenes(): BackgroundSlideshowEntry[] {
+export function getConfiguredBackgroundScenes(renew = false): BackgroundSlideshowEntry[] {
   const scenes = buildBackgroundScenes(config, urlMap());
-  return config.mode === 'manual' ? applyManualOrder(scenes, config.order) : getMixedBackgroundScenes(scenes);
+  return config.mode === 'manual' ? applyManualOrder(scenes, config.order) : getMixedBackgroundScenes(scenes, renew);
 }
 
 const ADMIN_ONLY = "Enregistrement refusé : connectez-vous avec un compte administrateur.";

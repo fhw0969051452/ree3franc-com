@@ -6,3 +6,4 @@
 - Render polished lettering with static CSS tokens and no word overlays; preserve native form entry, error colours, legacy finishes and control geometry.
 - Paint rubric plates and their appearance swatch from one CDN GIF token under CSS gloss layers; preserve the full clip in an inset face behind stationary labels on site controls except MP3/floating-banner descendants, swatches and gesture/state controls; keep coloured margins and profile artwork intact.
 - Render the retracted-menu reveal control with the same grip icon and tokens as the in-bar grip; one shared delay constant governs retraction.
+- Renew media ordering only at complete cycle boundaries, preserving the incoming decoded clip; banner preloading must never rotate its order, so automatic advancement can reach the cycle end.
