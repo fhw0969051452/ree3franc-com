@@ -49,7 +49,7 @@ const StorePage = () => {
   return (
     <PageShell>
       <Helmet><title>{meta.label} — Magasin | Central 20158</title><link rel="canonical" href={`https://animeofficiel.com/magasin/${storeId}`} /></Helmet>
-      <div className="mx-auto max-w-6xl space-y-4 px-3 py-4 sm:px-5" data-testid={`store-page-${storeId}`} style={{ ["--store-accent" as string]: accent }}>
+      <div className="shop-neon-scope mx-auto max-w-6xl space-y-4 px-3 py-4 sm:px-5" data-testid={`store-page-${storeId}`} style={{ ["--store-accent" as string]: accent }}>
         <div className="flex flex-wrap items-center gap-2">
           <Link to="/magasin" className="shop-login-glass inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold"><ArrowLeft className="h-4 w-4" />Magasin</Link>
           {isAdmin && <Button size="sm" variant="outline" className="ml-auto" onClick={() => setEditing(v => !v)}><Settings2 className="mr-1 h-4 w-4" />Interface de la boutique</Button>}

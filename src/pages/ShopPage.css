@@ -330,3 +330,30 @@ html:root body [data-testid="shop-page-bg"] [data-testid="shop-tabs"] .shop-pear
 .central-store-logo { box-shadow: 0 0 0 2px rgb(255 255 255 / .85), 0 0 18px 4px #2dd4bfcc, 0 0 36px 8px #7c3aed99; }
 html:root body .central-store-title { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 2px 0 #4c1d95, 0 0 12px #2dd4bf, 0 0 26px #7c3aed; }
 html:root body .central-store-subtitle { color: #f0fdfa !important; -webkit-text-fill-color: #f0fdfa !important; text-shadow: 0 1px 3px rgb(0 0 0 / .7); }
+
+/* Magasin et pages de boutiques : fond lumineux et sections néon (bannières exclues). */
+html:root body [data-testid="shop-page-bg"] {
+  background:
+    radial-gradient(circle at 15% 10%, #7c3aed55, transparent 40%),
+    radial-gradient(circle at 85% 30%, #2dd4bf4d, transparent 45%),
+    radial-gradient(circle at 40% 90%, #f472b640, transparent 45%),
+    linear-gradient(160deg, #0b0620, #071a1f 55%, #1a0a24) !important;
+}
+html:root body [data-testid="shop-page-bg"] .shop-frame-clear { background: rgb(255 255 255 / .04) !important; border-color: #2dd4bf88 !important; box-shadow: 0 0 30px -6px #2dd4bf88, 0 0 60px -20px #7c3aedaa; }
+html:root body :is([data-testid="shop-page-bg"], .shop-neon-scope) :is(.shop-login-glass, .shop-pearl):not(.central-store-hero) {
+  background: linear-gradient(150deg, rgb(124 58 237 / .22), rgb(45 212 191 / .14) 60%, rgb(244 114 182 / .16)) !important;
+  border: 1.5px solid #2dd4bfaa !important;
+  box-shadow: 0 0 0 1px #7c3aed44, 0 0 18px -4px #2dd4bfaa, 0 10px 26px -14px #7c3aed, inset 0 1px 0 rgb(255 255 255 / .35) !important;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+html:root body :is([data-testid="shop-page-bg"], .shop-neon-scope) :is(h2, h3, .shop-pearl-text, .shop-rgb-text):not(.central-store-title) {
+  color: #fff !important; -webkit-text-fill-color: #fff !important; font-weight: 900; letter-spacing: .02em;
+  text-shadow: 0 0 8px #2dd4bf, 0 0 18px #7c3aed99;
+}
+html:root body :is([data-testid="shop-page-bg"], .shop-neon-scope) :is(p, label, span, .text-muted-foreground, .text-neutral-700, .text-neutral-800):not(.central-store-subtitle) {
+  color: #ecfeff !important; -webkit-text-fill-color: #ecfeff !important;
+}
+html:root body :is([data-testid="shop-page-bg"], .shop-neon-scope) .shop-rgb-button { border-color: #2dd4bf !important; box-shadow: 0 0 12px -2px #2dd4bf, inset 0 1px 0 rgb(255 255 255 / .4); font-weight: 800; }
+html:root body :is([data-testid="shop-page-bg"], .shop-neon-scope) .shop-pearl-active { box-shadow: 0 0 0 2px #f472b6, 0 0 16px #f472b6 !important; }
+html:root body :is([data-testid="shop-page-bg"], .shop-neon-scope) :is(input, select) { background: rgb(255 255 255 / .1) !important; color: #fff !important; border-color: #2dd4bf99 !important; }
+html:root body :is([data-testid="shop-page-bg"], .shop-neon-scope) [data-testid^="storefront-"] > div:first-child:not(:has(header)) { box-shadow: 0 0 20px -4px #2dd4bf; }
