@@ -36,7 +36,7 @@
   --rubric-neon-white: 0 0% 100%;
   --rubric-neon-core: 190 18% 7%;
   --rubric-neon-ink: 0 0% 98%;
-  --rubric-neon-surface: radial-gradient(ellipse 12% 78% at 5% 50%, hsl(var(--rubric-neon-white) / .65), transparent 85%), radial-gradient(ellipse 12% 78% at 95% 50%, hsl(var(--rubric-neon-cyan) / .48), transparent 85%), linear-gradient(180deg, hsl(var(--rubric-neon-white) / .46), transparent 32%, transparent 65%, hsl(var(--rubric-neon-white) / .23)), linear-gradient(hsl(var(--rubric-neon-core)), hsl(var(--rubric-neon-core)));
+  --rubric-neon-surface: radial-gradient(ellipse 12% 78% at 5% 50%, hsl(var(--rubric-neon-white) / .65), transparent 85%), radial-gradient(ellipse 12% 78% at 95% 50%, color-mix(in srgb, var(--luxury-b, var(--theme-neon-b, #22d3ee)) 62%, transparent), transparent 85%), linear-gradient(180deg, hsl(var(--rubric-neon-white) / .46), transparent 32%, transparent 65%, hsl(var(--rubric-neon-white) / .23)), linear-gradient(155deg, color-mix(in srgb, var(--luxury-a, var(--theme-neon-a, #00ff9d)) 62%, transparent), color-mix(in srgb, var(--luxury-c, var(--theme-neon-c, #10b981)) 48%, transparent) 55%, color-mix(in srgb, var(--luxury-b, var(--theme-neon-b, #22d3ee)) 58%, transparent));
   --rubric-neon-depth: inset 0 2px 3px hsl(var(--rubric-neon-white) / .8), inset 0 -3px 4px hsl(var(--rubric-neon-white) / .4), inset 3px 0 7px hsl(var(--rubric-neon-cyan) / .28), inset -3px 0 7px hsl(var(--rubric-neon-rose) / .25), 0 3px 0 hsl(var(--rubric-neon-core) / .8), 0 7px 12px hsl(var(--rubric-neon-core) / .5), 0 0 9px hsl(var(--rubric-neon-cyan) / .36), 0 0 14px hsl(var(--rubric-neon-rose) / .22);
 }
 
@@ -5326,9 +5326,13 @@ body[data-panel-tint="on"] .glass3d-surface a:not(.glass3d-plain):not([style*="b
 /* ===== Logo : badge pins bombé, verre épais et clair (effet loupe) ===== */
 .nav-logo-pin {
   isolation: isolate;
+  /* no black slab: translucent ambience glass, the page shows through */
   background:
     radial-gradient(circle at 42% 32%, rgba(255,255,255,0.20), transparent 34%),
-    linear-gradient(155deg, rgba(5,34,32,0.96), rgba(2,15,20,0.98));
+    linear-gradient(155deg,
+      color-mix(in srgb, var(--luxury-a, var(--theme-neon-a, #00ff9d)) 30%, transparent),
+      color-mix(in srgb, var(--luxury-c, var(--theme-neon-c, #10b981)) 22%, transparent) 55%,
+      color-mix(in srgb, var(--luxury-b, var(--theme-neon-b, #22d3ee)) 26%, transparent));
   border: 1px solid rgba(255,255,255,0.75);
   padding: 4px;
   transform: none !important;
