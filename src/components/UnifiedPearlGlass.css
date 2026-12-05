@@ -14,12 +14,14 @@ html:root:not([data-glass-finish="legacy"]) {
   --rubric-mirror-mask: hsl(var(--rubric-neon-white));
   /* Real-mirror grey chrome: bright sky band, dark horizon, light floor reflection. */
   --rubric-mirror-deep: 218 16% 14%;
-  /* Polished iron: cool steel highlights, dark iron horizon, faint brushed grain. */
+  /* Bright polished chrome: white sky, crisp dark horizon, glossy floor reflection. */
   --rubric-mirror-chrome:
-    repeating-linear-gradient(90deg, hsl(var(--rubric-neon-white) / .05) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, hsl(0 0% 100% / .75) 0%, hsl(0 0% 100% / .12) 22%, transparent 46%),
     linear-gradient(180deg,
-      hsl(210 10% 88%) 0%, hsl(212 9% 70%) 16%, hsl(214 10% 50%) 36%,
-      hsl(218 16% 24%) 49%, hsl(216 12% 38%) 56%, hsl(213 9% 60%) 76%, hsl(210 10% 82%) 100%);
+      hsl(210 20% 99%) 0%, hsl(210 14% 90%) 18%, hsl(212 12% 72%) 38%,
+      hsl(216 14% 34%) 49%, hsl(214 10% 58%) 54%, hsl(210 14% 86%) 78%, hsl(0 0% 100%) 100%);
+  --rubric-mirror-tint: linear-gradient(120deg,
+    hsl(var(--luxury-a, 330 90% 70%) / .32), transparent 30%, hsl(var(--luxury-b, 180 90% 60%) / .3) 55%, transparent 75%, hsl(45 100% 70% / .3));
   --rubric-mirror-glint: linear-gradient(110deg,
     transparent 38%, hsl(var(--rubric-neon-white) / .15) 43%, hsl(var(--rubric-neon-white) / .92) 47%,
     hsl(var(--rubric-neon-white) / .3) 50%, transparent 53%, hsl(var(--rubric-neon-white) / .55) 56%, transparent 60%);
@@ -321,23 +323,28 @@ html:root:not([data-glass-finish="legacy"]):not(#mirror-paint):not(#mirror-rim):
   padding: 0 !important;
   border: 0 !important;
   border-radius: inherit !important;
-  background: var(--rubric-mirror-glint), var(--rubric-mirror-chrome) !important;
-  background-size: 260% 100%, 100% 100%, 100% 100% !important;
+  background: var(--rubric-mirror-glint), var(--rubric-mirror-tint), var(--rubric-mirror-chrome) !important;
+  background-size: 260% 100%, 300% 100%, 100% 100%, 100% 100% !important;
+  background-blend-mode: screen, soft-light, normal, normal;
   background-repeat: no-repeat !important;
-  background-position: 130% 0, 0 0, 0 0 !important;
+  background-position: 130% 0, 0 0, 0 0, 0 0 !important;
   -webkit-mask: none !important;
   mask: none !important;
   pointer-events: none !important;
   z-index: -1 !important;
   opacity: 1 !important;
   transform: none !important;
-  filter: none !important;
   box-shadow: inset 0 1px 1px hsl(var(--rubric-neon-white) / .95), inset 0 -1px 2px hsl(var(--rubric-mirror-deep) / .55), 0 0 0 1px hsl(var(--rubric-mirror-deep) / .35), 0 1px 3px hsl(var(--rubric-mirror-deep) / .35) !important;
-  animation: rubric-mirror-sweep 5.5s ease-in-out infinite !important;
+  animation: rubric-mirror-sweep 5.5s ease-in-out infinite, rubric-mirror-gloss 9s ease-in-out infinite alternate !important;
 }
 @keyframes rubric-mirror-sweep {
-  0% { background-position: 130% 0, 0 0, 0 0; }
-  55%, 100% { background-position: -30% 0, 0 0, 0 0; }
+  0% { background-position: 130% 0, 0 0, 0 0, 0 0; }
+  55%, 100% { background-position: -30% 0, 100% 0, 0 0, 0 0; }
+}
+@keyframes rubric-mirror-gloss {
+  0% { filter: brightness(1.05) contrast(1.1) saturate(1); }
+  50% { filter: brightness(1.28) contrast(1.22) saturate(1.5); }
+  100% { filter: brightness(1.12) contrast(1.15) saturate(1.2) hue-rotate(25deg); }
 }
 html:root:not([data-glass-finish="legacy"]):not(#mirror-paint):not(#mirror-rim):not(#mirror-motion):not(#mirror-depth):not(#mirror-scope):not(#mirror-finish) body .site-navbar[data-nav-visible="false"] .nav-theme-chip::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
