@@ -318,3 +318,15 @@ html:root body [data-testid="shop-page-bg"] [data-testid="shop-tabs"] .shop-pear
     transition: none;
   }
 }
+
+/* Bannière de la boutique principale : couleurs vives, néon et logo lumineux comme les enseignes. */
+.central-store-hero {
+  background: linear-gradient(120deg, #4c1d95, #7c3aed 45%, #2dd4bf 80%, #f472b6);
+  border: 3px solid #2dd4bf;
+  box-shadow: 0 0 0 1px #2dd4bf55, 0 0 22px -2px #2dd4bfaa, 0 12px 34px -12px #7c3aedcc, inset 0 1px 0 rgb(255 255 255 / .45);
+}
+.central-store-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .45), transparent 70%); pointer-events: none; }
+.central-store-hero > * { position: relative; }
+.central-store-logo { box-shadow: 0 0 0 2px rgb(255 255 255 / .85), 0 0 18px 4px #2dd4bfcc, 0 0 36px 8px #7c3aed99; }
+html:root body .central-store-title { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 2px 0 #4c1d95, 0 0 12px #2dd4bf, 0 0 26px #7c3aed; }
+html:root body .central-store-subtitle { color: #f0fdfa !important; -webkit-text-fill-color: #f0fdfa !important; text-shadow: 0 1px 3px rgb(0 0 0 / .7); }
