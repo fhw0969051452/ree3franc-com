@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { CircleDot, Orbit, type LucideIcon } from 'lucide-react';
+import { CircleDot, GalleryHorizontal, Orbit, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLocale } from '@/contexts/LocaleContext';
 import { premiumText } from '@/lib/premiumUiI18n';
 import { decayVelocity, normalizedWheel } from '@/lib/carouselMotion';
 
 type Item = { to: string; label: string; icon: LucideIcon };
-import { MENU_LAYOUT_KEY, readMenuLayout } from '@/lib/menuDefaults';
+import { MENU_LAYOUT_KEY, readMenuLayout, type MenuLayout } from '@/lib/menuDefaults';
 import { ICON_ONLY_RUBRIC_NAMES } from '@/lib/rubricNames';
 const LAYOUT_KEY = MENU_LAYOUT_KEY;
 export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; onPick: () => void; isActive: (to: string) => boolean }) {
   const { locale } = useLocale();
   const rtl = locale === 'ar';
-  const [layout, setLayout] = useState<'ring' | 'radial'>(() => { try { return readMenuLayout(localStorage.getItem(LAYOUT_KEY)); } catch { return 'radial'; } });
+  const [layout, setLayout] = useState<MenuLayout>(() => { try { return readMenuLayout(localStorage.getItem(LAYOUT_KEY)); } catch { return 'poster'; } });
   const [angle, setAngle] = useState(0);
   const angleRef = useRef(0);
   const [tilt, setTilt] = useState(0);
@@ -28,7 +28,7 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
   const step = 360 / Math.max(items.length, 1);
   const baseRadius = Math.max(220, Math.round(items.length * 210 / (2 * Math.PI)));
   const radius = Math.max(baseRadius, stageWidth * .44);
-  const scale = Math.min(1.2, Math.max(.86, stageWidth / 780));
+  const scale = Math.min(1.2, Math.max(.55, stageWidth / 780));
   const updateAngle = (value: number) => { angleRef.current = value; setAngle(value); };
   const stop = () => { cancelAnimationFrame(raf.current); raf.current = 0; velocity.current = 0; };
   const glide = (speed: number) => {
@@ -52,6 +52,7 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
     observer.observe(stage);
     const wheel = (event: WheelEvent) => {
       event.preventDefault(); event.stopPropagation();
+      if (layout === 'poster') { const d = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX; stage.scrollLeft += normalizedWheel(d, event.deltaMode, stage.clientWidth) * (rtl ? -1 : 1); return; }
       if (layout === 'radial') { stage.scrollTop += normalizedWheel(event.deltaY, event.deltaMode, stage.clientHeight); return; }
       const raw = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
       const delta = normalizedWheel(raw, event.deltaMode, stage.clientHeight) * (rtl ? -1 : 1);
@@ -63,7 +64,7 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
     stage.addEventListener('wheel', wheel, { passive: false });
     return () => { observer.disconnect(); stop(); stage.removeEventListener('wheel', wheel); };
   }, [layout, rtl, step]);
-  const chooseLayout = (next: 'ring' | 'radial') => { stop(); setLayout(next); try { localStorage.setItem(LAYOUT_KEY, next); } catch { /* optional */ } };
+  const chooseLayout = (next: MenuLayout) => { stop(); setLayout(next); try { localStorage.setItem(LAYOUT_KEY, next); } catch { /* optional */ } };
   const focusItem = (index: number) => {
     if (!items.length) return;
     stop();
@@ -71,14 +72,14 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
     setFocused(next);
     updateAngle(-(rtl ? -1 : 1) * next * step);
     links.current[next]?.focus({ preventScroll: true });
-    if (layout === 'radial') links.current[next]?.scrollIntoView({ block: 'nearest' });
+    if (layout !== 'ring') links.current[next]?.scrollIntoView({ block: 'nearest', inline: 'center' });
   };
   const finishDrag = () => { const d = drag.current; drag.current = null; if (d?.moved) { suppressClick.current = true; glide(d.velocity); window.setTimeout(() => { suppressClick.current = false; }, 300); } };
   return <>
     <div className="rubrics-layout-options" role="group">
-      {(['ring','radial'] as const).map(value => <Button key={value} variant="ghost" size="icon" className="capture-pill" title={premiumText(locale, value)} aria-label={premiumText(locale, value)} aria-pressed={layout === value} onClick={() => chooseLayout(value)} data-testid={`rubrics-layout-${value}`}>{value === 'ring' ? <Orbit className="h-5 w-5" /> : <CircleDot className="h-5 w-5" />}</Button>)}
+      {(['poster','ring','radial'] as const).map(value => <Button key={value} variant="ghost" size="icon" className="capture-pill" title={value === 'poster' ? 'Affiches' : premiumText(locale, value)} aria-label={value === 'poster' ? 'Affiches' : premiumText(locale, value)} aria-pressed={layout === value} onClick={() => chooseLayout(value)} data-testid={`rubrics-layout-${value}`}>{value === 'poster' ? <GalleryHorizontal className="h-5 w-5" /> : value === 'ring' ? <Orbit className="h-5 w-5" /> : <CircleDot className="h-5 w-5" />}</Button>)}
     </div>
-    <div ref={stageRef} className={`rubrics-3d-stage ${layout === 'radial' ? 'rubrics-radial-stage' : ''}`} data-testid="rubrics-3d-carousel" data-layout={layout} dir={rtl ? 'rtl' : 'ltr'}
+    <div ref={stageRef} className={`rubrics-3d-stage ${layout === 'radial' ? 'rubrics-radial-stage' : layout === 'poster' ? 'rubrics-poster-stage' : ''}`} data-testid="rubrics-3d-carousel" data-layout={layout} dir={rtl ? 'rtl' : 'ltr'}
       onKeyDown={event => {
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End'].includes(event.key)) {
@@ -87,7 +88,7 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
         }
       }}
       onPointerDown={event => {
-        if (layout === 'radial' || event.button !== 0) return;
+        if (layout !== 'ring' || event.button !== 0) return;
         stop(); suppressClick.current = false;
         drag.current = { x: event.clientX, y: event.clientY, a: angleRef.current, t: tilt, moved: false, velocity: 0, last: event.clientX, time: performance.now() };
       }}
@@ -107,14 +108,14 @@ export function Rubrics3DCarousel({ items, onPick, isActive }: { items: Item[]; 
       onPointerCancel={() => { drag.current = null; stop(); suppressClick.current = true; }}
       onPointerLeave={event => { if (!event.currentTarget.hasPointerCapture(event.pointerId)) finishDrag(); }}
       onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
-      <nav aria-label={premiumText(locale, layout)} className={layout === 'radial' ? 'rubrics-radial-list' : 'rubrics-3d-ring'} style={layout === 'ring' ? { transform: `scale(${scale}) translateZ(-${radius}px) rotateX(${tilt}deg) rotateY(${angle}deg)` } : { height: Math.ceil(items.length / 8) * 350 }}>
+      <nav aria-label={layout === 'poster' ? 'Affiches' : premiumText(locale, layout)} className={layout === 'poster' ? 'rubrics-poster-row' : layout === 'radial' ? 'rubrics-radial-list' : 'rubrics-3d-ring'} style={layout === 'poster' ? undefined : layout === 'ring' ? { transform: `scale(${scale}) translateZ(-${radius}px) rotateX(${tilt}deg) rotateY(${angle}deg)` } : { height: Math.ceil(items.length / 8) * 350, transform: `scale(${Math.min(1, Math.max(.5, stageWidth / 700))})`, transformOrigin: 'top center' }}>
         {items.map((item, i) => {
           const Icon = item.icon;
           const radialAngle = (i % 8 * 45 - 90) * Math.PI / 180;
           const radialRadius = Math.min(132, Math.max(98, stageWidth / 2 - 52));
-          const style: CSSProperties = layout === 'ring' ? { transform: `rotateY(${i * step * (rtl ? -1 : 1)}deg) translateZ(${radius}px)` } : { top: Math.floor(i / 8) * 350 + 170, transform: `translate(-50%, -50%) translate(${Math.cos(radialAngle) * radialRadius * (rtl ? -1 : 1)}px, ${Math.sin(radialAngle) * radialRadius}px)` };
-          const props = { ref: (el: HTMLAnchorElement | null) => { links.current[i] = el; }, draggable: false, onClick: onPick, onFocus: () => { setFocused(i); if (!drag.current) { stop(); updateAngle(-i * step * (rtl ? -1 : 1)); } }, 'aria-current': isActive(item.to) ? 'page' as const : undefined, 'aria-label': item.label || ICON_ONLY_RUBRIC_NAMES[item.to], className: `capture-pill ${layout === 'ring' ? 'rubrics-3d-card' : 'rubrics-radial-card'}`, style };
-          const content = <><Icon aria-hidden="true" className="h-5 w-5 shrink-0" />{item.label ? <span className="capture-pill-text">{item.label}</span> : null}</>;
+          const style: CSSProperties = layout === 'poster' ? {} : layout === 'ring' ? { transform: `rotateY(${i * step * (rtl ? -1 : 1)}deg) translateZ(${radius}px)` } : { top: Math.floor(i / 8) * 350 + 170, transform: `translate(-50%, -50%) translate(${Math.cos(radialAngle) * radialRadius * (rtl ? -1 : 1)}px, ${Math.sin(radialAngle) * radialRadius}px)` };
+          const props = { ref: (el: HTMLAnchorElement | null) => { links.current[i] = el; }, draggable: false, onClick: onPick, onFocus: () => { setFocused(i); if (!drag.current) { stop(); updateAngle(-i * step * (rtl ? -1 : 1)); } }, 'aria-current': isActive(item.to) ? 'page' as const : undefined, 'aria-label': item.label || ICON_ONLY_RUBRIC_NAMES[item.to], className: `capture-pill ${layout === 'poster' ? 'rubrics-poster-card' : layout === 'ring' ? 'rubrics-3d-card' : 'rubrics-radial-card'}`, style };
+          const content = <><Icon aria-hidden="true" className={layout === 'poster' ? 'rubrics-poster-icon shrink-0' : 'h-5 w-5 shrink-0'} />{item.label ? <span className="capture-pill-text">{item.label}</span> : null}</>;
           return item.to.endsWith('.html') ? <a key={item.to} href={item.to} {...props}>{content}</a> : <Link key={item.to} to={item.to} {...props}>{content}</Link>;
         })}
       </nav>

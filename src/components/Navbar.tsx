@@ -113,8 +113,9 @@ const RUBRICS_PANEL_KEY = "central20158.rubrics-panel.v2";
 
 type PanelRect = { x: number; y: number; width: number; height: number };
 const defaultPanelRect = (): PanelRect => {
-  const width = Math.min(940, window.innerWidth - 32);
-  const height = Math.min(820, window.innerHeight - 128);
+  // Compact opening size chosen by the owner to limit movement; content scales to fit.
+  const width = Math.min(400, window.innerWidth - 32);
+  const height = Math.min(320, window.innerHeight - 128);
   return clampPanelRect({ x: (window.innerWidth - width) / 2, y: (window.innerHeight - height - 60) / 2, width, height });
 };
 const clampPanelRect = (rect: PanelRect): PanelRect => {
@@ -457,6 +458,10 @@ export const Navbar = () => {
     };
   }, []);
 
+  useEffect(() => {
+    if (rubricsOpen) { setRubricsMinimized(false); setRubricsPanel(defaultPanelRect()); }
+  }, [rubricsOpen]);
+
   const startPanelGesture = (event: ReactPointerEvent, mode: "move" | "resize", edge?: string) => {
     event.preventDefault();
     event.stopPropagation();
@@ -764,6 +769,7 @@ export const Navbar = () => {
           className={cn("rubrics-dialog glass-clear-panel", rubricsMinimized && "is-minimized")}
           aria-describedby={undefined}
           closeLabel={catalogText(locale, "close")}
+          plainClose
           style={{ left: rubricsPanel.x, top: rubricsPanel.y, width: rubricsPanel.width, height: rubricsMinimized ? 72 : rubricsPanel.height, maxWidth: "none", transform: "none" }}
           data-testid="rubrics-movable-panel"
         >

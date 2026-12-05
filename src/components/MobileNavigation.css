@@ -1,5 +1,5 @@
 .rubrics-dialog { width: min(60rem, calc(100vw - 2rem)); max-height: calc(100dvh - 6rem); overflow: visible !important; border-radius: 28px !important; overscroll-behavior: contain; z-index: 10010 !important; display: flex !important; flex-direction: column; min-width: 280px; min-height: 72px; padding: 12px 18px 18px; }
-.rubrics-dialog > button { position: absolute !important; z-index: 6; min-width: 44px; min-height: 44px; top: 8px !important; right: 8px !important; bottom: auto !important; left: auto !important; border-radius: 999px; }
+.rubrics-dialog > button { position: absolute !important; z-index: 6; width: 36px; height: 36px; min-width: 36px; min-height: 36px; display: inline-flex !important; align-items: center; justify-content: center; padding: 0 !important; opacity: 1 !important; top: -12px !important; right: -12px !important; bottom: auto !important; left: auto !important; border-radius: 999px; }
 .rubrics-panel-toolbar { display: flex; min-height: 48px; align-items: center; justify-content: center; margin: -12px -18px 0; border-radius: 28px 28px 0 0; padding: 4px 50px; cursor: grab; touch-action: none; user-select: none; }
 .rubrics-panel-grip { width: 72px; height: 5px; border-radius: 999px; background: hsl(var(--pill-edge) / .6); }
 .rubrics-panel-external-controls { position: absolute; top: calc(100% + 12px); right: 0; display: flex; gap: 12px; }
@@ -188,3 +188,21 @@ div:has(+ .rubrics-dialog) { background: transparent !important; backdrop-filter
   .rubrics-resize-e, .rubrics-resize-w { width: 30px; }
   .rubrics-resize-ne, .rubrics-resize-nw, .rubrics-resize-se, .rubrics-resize-sw { width: 44px; height: 44px; }
 }
+
+.rubrics-dialog > button > svg { width: 16px !important; height: 16px !important; margin: auto; stroke-width: 1.6 !important; }
+/* Close cross: clear grey glass bubble with dark icon, like the mute button the owner chose. */
+html:root body .rubrics-dialog.rubrics-dialog > button:not(#rx1):not(#rx2):not(#rx3) {
+  background: radial-gradient(circle at 35% 25%, rgba(255,255,255,.85), rgba(235,238,242,.55) 45%, rgba(200,205,212,.45)) !important;
+  border: 1px solid rgba(255,255,255,.75) !important;
+  box-shadow: inset 0 3px 4px rgba(255,255,255,.95), inset 0 -5px 8px rgba(0,0,0,.18), inset 0 0 0 1px rgba(255,255,255,.35), 0 6px 14px rgba(0,0,0,.28), 0 1px 2px rgba(0,0,0,.2) !important;
+  border-radius: 999px !important;
+  color: #3a3f47 !important;
+  backdrop-filter: blur(10px) saturate(1.2);
+}
+html:root body .rubrics-dialog.rubrics-dialog > button:not(#rx1):not(#rx2):not(#rx3) > svg { color: #3a3f47 !important; stroke: currentColor !important; filter: none !important; }
+/* Default quick-menu layout: native horizontally scrolling vertical "poster" buttons. */
+.rubrics-poster-stage { overflow-x: auto !important; overflow-y: hidden !important; scroll-snap-type: x mandatory; scrollbar-width: thin; perspective: none !important; height: 166px !important; min-height: 166px !important; flex: 0 0 166px !important; touch-action: pan-x; }
+.rubrics-poster-row { display: flex; gap: 12px; padding: 8px 6px 12px; width: max-content; transform: none !important; position: static !important; height: auto !important; }
+html:root body .rubrics-dialog .rubrics-poster-card { position: relative !important; inset: auto !important; transform: none !important; flex: 0 0 auto; width: 92px !important; height: 138px !important; min-height: 0 !important; aspect-ratio: 2 / 3; border-radius: 18px !important; clip-path: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-end !important; gap: 10px; padding: 14px 8px !important; scroll-snap-align: start; white-space: normal !important; }
+.rubrics-poster-card .rubrics-poster-icon { width: 34px; height: 34px; margin-bottom: auto; margin-top: 18px; }
+.rubrics-poster-card .capture-pill-text { font-size: 12px !important; line-height: 1.15; text-align: center; overflow-wrap: anywhere; max-width: 100%; }
