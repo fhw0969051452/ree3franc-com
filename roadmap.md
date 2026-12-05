@@ -68,3 +68,6 @@
 
 - [x] Retirer le texte de connexion administrateur sans modifier les protections
 - [x] Identifier et retirer les vidéos demandées par leurs noms actuels, vérifier la persistance
+- [x] Retirer Clip 01 et les anciens héros sur vaisseau, vérifier après rechargement
+- [x] Retirer les 17 vidéos du diaporama datées d’avant le 21 novembre, vérifier après rechargement
+- [ ] Retirer les autres vidéos anciennes : délai d’une ou deux semaines à confirmer ; dates absentes des anciens fonds archivés
