@@ -148,3 +148,107 @@ html:root[data-button-glass="bulb"]:not([data-glass-finish="legacy"]) {
   --pearl-button-box: padding-box;
   --pearl-button-border: 1.5px solid hsl(var(--rubric-neon-white) / .85);
 }
+
+/* Media commands: the same optical dome, with colour below, not in the body.
+   Local paint/depth tokens override global skins without changing gestures. */
+@property --media-underlight {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: hsl(165 66% 50%);
+}
+@keyframes media-underlight-cycle {
+  0%, 100% { --media-underlight: var(--luxury-a); }
+  33% { --media-underlight: var(--luxury-b); }
+  66% { --media-underlight: var(--luxury-c); }
+}
+html:root:not([data-glass-finish="legacy"]) body :is([data-testid="footer-draggable-video"], .audio-shell) {
+  --pearl-button-paint:
+    radial-gradient(ellipse 80% 48% at 40% 0%, hsl(var(--rubric-neon-white) / .58), transparent 85%),
+    linear-gradient(180deg, hsl(var(--rubric-neon-white) / .18), transparent 48%, hsl(var(--rubric-neon-white) / .06) 75%, hsl(var(--rubric-neon-white) / .26));
+  --pearl-button-box: padding-box;
+  --pearl-button-border: 1px solid hsl(var(--rubric-neon-white) / .68);
+  --pearl-glass-depth:
+    inset 0 2px 1px hsl(var(--rubric-neon-white) / .88),
+    inset 2px 0 4px hsl(var(--rubric-neon-white) / .22),
+    inset -2px 0 4px hsl(var(--rubric-neon-white) / .18),
+    inset 0 -2px 2px hsl(var(--rubric-neon-white) / .48),
+    inset 0 -5px 8px hsl(var(--rubric-neon-core) / .22),
+    0 3px 0 -1px hsl(var(--rubric-neon-white) / .38),
+    0 6px 2px -3px var(--media-underlight),
+    0 9px 12px -5px var(--media-underlight),
+    0 13px 22px -9px color-mix(in srgb, var(--media-underlight) 80%, transparent);
+  --rubric-neon-depth: 0 0 0 transparent;
+  animation: media-underlight-cycle 15s linear infinite;
+}
+html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):not(#pearl-depth):not(#pearl-ink):not(#pearl-finish) body :is([data-testid="footer-draggable-video"], .audio-shell) label.glass3d-btn {
+  background: var(--pearl-button-paint) !important;
+  border: var(--pearl-button-border) !important;
+  box-shadow: var(--pearl-glass-depth) !important;
+}
+html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):not(#pearl-depth):not(#pearl-ink):not(#pearl-finish) body [data-testid="footer-banner-audio-player"] select {
+  background: var(--pearl-button-paint) !important;
+  border: var(--pearl-button-border) !important;
+  box-shadow: var(--pearl-glass-depth) !important;
+}
+html:root body [data-testid="footer-draggable-video"] :is(.floating-player-neon:not(a), [data-testid="footer-banner-audio-player"] button, [data-testid="footer-banner-music-restore"]) {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+}
+html:root body [data-testid="footer-draggable-video"] [data-testid="footer-banner-audio-play"] {
+  width: 32px !important;
+  height: 32px !important;
+}
+html:root body [data-testid="footer-banner-menu"] a.floating-player-neon {
+  min-height: 30px !important;
+  padding: 3px 6px !important;
+  gap: 4px;
+  font-size: 10px;
+}
+html:root body [data-testid="footer-banner-menu"] a.floating-player-neon > span:first-child { width: 18px; height: 18px; }
+html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):not(#pearl-depth):not(#pearl-ink):not(#pearl-finish):not(#media-panel-neon) body [data-testid="footer-banner-menu"] a.floating-player-neon {
+  animation: media-underlight-cycle 15s linear var(--media-neon-delay, 0s) infinite !important;
+  box-shadow:
+    inset 0 2px 1px hsl(var(--rubric-neon-white) / .88),
+    inset 0 -2px 2px hsl(var(--rubric-neon-white) / .48),
+    inset 0 -5px 8px hsl(var(--rubric-neon-core) / .22),
+    0 3px 0 -1px hsl(var(--rubric-neon-white) / .38),
+    0 6px 2px -3px var(--media-underlight),
+    0 9px 12px -5px var(--media-underlight),
+    0 13px 22px -9px color-mix(in srgb, var(--media-underlight) 80%, transparent) !important;
+}
+html:root body [data-testid="footer-banner-menu"] a.floating-player-neon:nth-child(3n + 2) { --media-neon-delay: -5s; }
+html:root body [data-testid="footer-banner-menu"] a.floating-player-neon:nth-child(3n) { --media-neon-delay: -10s; }
+html:root body .audio-shell :is(.audio-player-header, .audio-transport, .audio-visual) :is(button, label.glass3d-btn) {
+  min-width: 28px !important;
+  width: 28px !important;
+  min-height: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+}
+html:root body .audio-shell .audio-transport > button:nth-child(3) { width: 42px !important; height: 42px !important; }
+@media (prefers-reduced-motion: reduce) {
+  html:root:not([data-glass-finish="legacy"]) body :is([data-testid="footer-draggable-video"], .audio-shell) { animation: none; }
+  html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):not(#pearl-depth):not(#pearl-ink):not(#pearl-finish):not(#media-panel-neon) body [data-testid="footer-banner-menu"] a.floating-player-neon { animation: none !important; }
+}
+
+/* Only the overlaid rubric panel recedes; playback and controls stay intact.
+   Hover/focus restarts the grace period, without remounting or hiding links. */
+@keyframes banner-rubrics-recede {
+  from { opacity: 1; translate: 0 0; }
+  to { opacity: .24; translate: 0 -8px; }
+}
+.footer-banner-rubrics {
+  animation: banner-rubrics-recede 700ms ease 5s forwards;
+}
+.footer-banner-rubrics:is(:hover, :focus-within, :active) {
+  animation: none;
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-banner-rubrics { animation-duration: 1ms; }
+  @keyframes banner-rubrics-recede { from { opacity: 1; } to { opacity: .24; } }
+}

@@ -10,3 +10,8 @@
 - [x] Bannière flottante : import unique acceptant tout format audio/vidéo (jusqu'à UHD), lu dans le lecteur et traité comme les autres dans la playlist, sans le mentionner
 - [x] Bannière : supprimer les scintillements blancs qui clignotent
 - [x] Panneau Ambiance : mode qui passe les boutons rubriques du menu en barre d'affiches verticales (comme le menu rapide)
+- [x] Réduire les commandes haut/bas de la bannière et du lecteur ; verre bombé 3D translucide avec néon fort progressif dessous
+- [x] Supprimer le clignotement de la barre et adapter ses commandes droites au mode affiches
+- [x] Exposer Nos chaînes comme rubrique indépendante dans les menus, sans l’intégrer à une autre rubrique
+- [x] Estomper et mettre en retrait le panneau de la dernière capture lorsqu’il n’est pas utilisé
+- [x] Faire varier le néon des rubriques du panneau de bannière entre les couleurs du menu

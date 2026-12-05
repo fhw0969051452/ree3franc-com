@@ -5197,7 +5197,7 @@ html[data-menu-bar-posters="on"] .nav-primary-links {
   flex: 1 1 auto;
 }
 
-html[data-menu-bar-posters="on"] .nav-primary-links .nav-theme-chip {
+html[data-menu-bar-posters="on"] :is(.nav-primary-links, .nav-secondary-links) .nav-theme-chip {
   flex: 0 0 auto;
   width: 86px;
   height: 122px;
@@ -5218,7 +5218,7 @@ html[data-menu-bar-posters="on"] .nav-primary-links .nav-theme-chip > div:first-
   margin-top: 8px;
 }
 
-html[data-menu-bar-posters="on"] .nav-primary-links .nav-theme-chip .nav-rubric-label {
+html[data-menu-bar-posters="on"] :is(.nav-primary-links, .nav-secondary-links) .nav-theme-chip .nav-rubric-label {
   white-space: normal;
   overflow-wrap: anywhere;
   text-align: center;
@@ -5230,6 +5230,42 @@ html[data-menu-bar-posters="on"] .nav-primary-links .nav-theme-chip .nav-rubric-
 /* La barre garde sa hauteur : les affiches ne poussent pas le contenu du site. */
 html[data-menu-bar-posters="on"] .site-navbar .nav-bar-shell {
   align-items: stretch;
+}
+
+.nav-poster-tools { display: contents; }
+@media (min-width: 768px) {
+  html[data-menu-bar-posters="on"] .nav-poster-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 30%;
+    min-width: 74px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    padding: 6px 4px 10px;
+  }
+  html[data-menu-bar-posters="on"] .nav-poster-tools > :is(.nav-ambience-tools, .nav-desktop-tools, div:last-child) { display: contents; }
+  html[data-menu-bar-posters="on"] .nav-poster-tools :is(.help-bubble-anchor, .nav-position-control) { flex: 0 0 auto; }
+  html[data-menu-bar-posters="on"] .site-navbar .nav-poster-tools :is(
+    [data-testid="navbar-login-orb-button"], [data-testid="theme-switcher-button"],
+    [data-testid="background-video-toggle"], [data-testid="site-mode-toggle"],
+    [data-testid="menu-cart-link"], .nav-position-control > button, label.nav-theme-chip
+  ) {
+    width: 64px !important;
+    min-width: 64px !important;
+    height: 122px !important;
+    min-height: 122px !important;
+    flex: 0 0 64px;
+    border-radius: 18px !important;
+    flex-direction: column;
+    scroll-snap-align: start;
+  }
+  html[data-menu-bar-posters="on"] .nav-poster-tools .login-orb-glow { border-radius: inherit; }
+  html[data-menu-bar-posters="on"] .nav-secondary-links { flex: 0 0 auto; }
+  html[data-menu-bar-posters="on"] .nav-primary-links { width: auto; }
+  html[data-menu-bar-posters="on"] .nav-suggestions-zone { display: none; }
 }
 
 .nav-position-toggle {

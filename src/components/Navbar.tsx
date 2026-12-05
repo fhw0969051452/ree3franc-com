@@ -18,6 +18,7 @@ import {
   ChevronRight,
   Compass,
   Film,
+  Video,
   Home,
   Mail,
   Play,
@@ -75,6 +76,7 @@ const navTestIds: Record<string, string> = {
 const DESTINATIONS = [
   { to: "/", key: "central", icon: Home, color: "#4ade80" },
   { to: "/moments", key: "moments", icon: Film, color: "#f472b6" },
+  { to: "/chaines", key: "channels", icon: Video, color: "var(--theme-neon-a)" },
   { to: "/cinema", key: "cinema", icon: Play, color: "#f87171" },
   { to: "/prochainement", key: "upcoming", icon: Play, color: "#fb923c" },
   { to: "/selection", key: "selection", icon: Film, color: "#a78bfa" },
@@ -667,7 +669,7 @@ export const Navbar = () => {
                   );
                 })}
               </nav>
-              <div className="ml-auto hidden items-center gap-2 md:flex">
+              <div className="nav-secondary-links ml-auto hidden items-center gap-2 md:flex">
                 <button
                   type="button"
                   onClick={() => navigate(rotatingCta.to)}
@@ -684,6 +686,7 @@ export const Navbar = () => {
                   </span>
                 </button>
               </div>
+              <div className="nav-poster-tools">
               <HelpBubble label={menuText(locale, "profile")} hint={t("favorites")}>
                 <UserProfileWidget />
               </HelpBubble>
@@ -795,6 +798,7 @@ export const Navbar = () => {
                     document.body
                   )}
                 </div>
+              </div>
               </div>
             </div>
           </div>

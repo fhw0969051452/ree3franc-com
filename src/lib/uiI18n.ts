@@ -21,10 +21,11 @@ export type UiKey =
   | "genre" | "allGenres" | "status" | "allStatuses" | "releasing" | "finished" | "paused" | "cancelled" | "score" | "allScores" | "year" | "everyYear"
   | "sort" | "trending" | "newest" | "bestScores" | "resetFilters" | "recommended" | "noResults" | "noAnime" | "changeSearch" | "loading" | "catalogEnd"
   | "play" | "pause" | "next" | "previous" | "soundOn" | "soundOff" | "details" | "favorites" | "addFavorites" | "removeFavorites" | "translation" | "chooseLanguage"
-  | "language" | "openBanner" | "moveBanner" | "closeBanner" | "growBanner" | "shrinkBanner" | "bannerTitle" | "dragToClose" | "account" | "music";
+  | "language" | "openBanner" | "moveBanner" | "closeBanner" | "growBanner" | "shrinkBanner" | "bannerTitle" | "dragToClose" | "account" | "music" | "channels";
 
 type Pack = Record<UiKey, string>;
 const fr: Pack = {
+  channels: "Nos chaînes",
   central:"Central", moments:"^^=^^", cinema:"Cinéma", upcoming:"Bientôt -o- Nouveautés", selection:"Sélection", studio:"Centralc20158", world:"Monde", news:"Actus", shop:"Magasin", contact:"Contact", podium:"Classement", support:"Soutenir",
   categories:"Catégories", products:"Produits", cart:"Panier", search:"Trouver", priceAsc:"Prix croissant", priceDesc:"Prix décroissant", digital:"Numérique", description:"Description", specs:"Caractéristiques", shipping:"Livraison", reviews:"avis", sold:"vendus", addCart:"Ajouter au panier", partner:"Voir chez le partenaire", hide:"Masquer", reference:"Référence", brand:"Marque", category:"Catégorie", tag:"Tag", dispatch:"Expédition", returns:"Retour", stock:"Stock", available:"disponibles",
   emptyCart:"Votre panier est vide.", total:"Total", clear:"Vider", checkout:"Commander", orderDone:"Commande validée !", orderPreparing:"Vos articles sont en cours de préparation.", item:"article", items:"articles",
@@ -53,6 +54,7 @@ const rows: Record<Exclude<Locale, "fr">, string[]> = {
 };
 
 const extraKeys: Partial<Record<UiKey, Partial<Record<Locale, string>>>> = {
+  channels: { fr: "Nos chaînes", en: "Our channels", es: "Nuestros canales", de: "Unsere Kanäle", it: "I nostri canali", pt: "Nossos canais", ja: "私たちのチャンネル", zh: "我们的频道", ko: "우리 채널", ar: "قنواتنا", hi: "हमारे चैनल", ru: "Наши каналы", tr: "Kanallarımız", nl: "Onze kanalen", pl: "Nasze kanały", id: "Kanal kami", th: "ช่องของเรา", vi: "Kênh của chúng tôi" },
   account: { fr: "Compte", en: "Account", es: "Cuenta", de: "Konto", it: "Account", pt: "Conta", ja: "アカウント", zh: "账户", ko: "계정", ar: "الحساب", hi: "खाता", ru: "Аккаунт", tr: "Hesap", nl: "Account", pl: "Konto", id: "Akun", th: "บัญชี", vi: "Tài khoản" },
   music: { fr: "Musique", en: "Music", es: "Música", de: "Musik", it: "Musica", pt: "Música", ja: "音楽", zh: "音乐", ko: "음악", ar: "موسيقى", hi: "संगीत", ru: "Музыка", tr: "Müzik", nl: "Muziek", pl: "Muzyka", id: "Musik", th: "ดนตรี", vi: "Âm nhạc" },
 };

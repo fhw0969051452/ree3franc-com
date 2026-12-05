@@ -211,9 +211,23 @@ html:root:not([data-glass-finish="legacy"]) body :is(
   [data-testid="footer-draggable-video"],
   [data-banner-depth],
   [data-testid^="banner-multi-player"],
-  [data-testid="footer-banner-audio-player"]
+  [data-testid="footer-banner-audio-player"],
+  .site-navbar
 ) {
   --luxury-sheen-position: 50%;
+}
+
+/* Fixed optical highlights; the independent rail palette keeps moving smoothly. */
+html:root body .site-navbar {
+  --luxury-patina-angle: 115deg;
+}
+html:root body .site-navbar .nav-theme-shell::after {
+  animation: none !important;
+  opacity: .18 !important;
+  transform: none !important;
+}
+html:root body .site-navbar .nav-theme-chip::after {
+  animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -31,6 +31,7 @@ const FOOTER_BACKGROUND_IMAGE = playerArtwork.url;
 
 const ALL_DESTINATIONS = [
   { to: "/", key: "central", icon: Home }, { to: "/moments", key: "moments", icon: Film },
+  { to: "/chaines", key: "channels", icon: Video },
   { to: "/cinema", key: "cinema", icon: Play }, { to: "/prochainement", key: "upcoming", icon: Play },
   { to: "/selection", key: "selection", icon: Film }, { to: "/studio-ia", key: "studio", icon: Bot },
   { to: "/monde", key: "world", icon: Compass }, { to: "/actus", key: "news", icon: Newspaper },
@@ -893,7 +894,7 @@ export const Footer = () => {
                 <Music2 className="h-4 w-4" />
               </button>
             )}
-            <div className="absolute inset-x-0 top-0 z-[2] p-3 sm:p-5">
+            <div className="footer-banner-rubrics absolute inset-x-0 top-0 z-[2] p-3 sm:p-5">
               <div
                 className="overflow-hidden"
                 style={{
