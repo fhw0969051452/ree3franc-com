@@ -9,4 +9,5 @@
 - Renew media ordering only at complete cycle boundaries, preserving the incoming decoded clip; banner preloading must never rotate its order, so automatic advancement can reach the cycle end.
 
 - Keep bulk media removal in a paginated vertical poster-only list using existing protected writes; preview decoders mount only on demand and unmount offscreen, so settings scrolling does not trigger simultaneous video loading.
+- Show visitors without the admin role a sign-in pointer to the account page where the removal controls would be, instead of hiding the option, so protected writes remain the only gate.
 - Share visible-only missing video thumbnails through one serialized transient decoder and an in-memory cache; reuse supplied posters first, so all media panels show real frames without concurrent decoding or paid services.

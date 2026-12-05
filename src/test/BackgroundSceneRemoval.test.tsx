@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import BackgroundSceneRemoval from "@/components/BackgroundSceneRemoval";
 
 const state = vi.hoisted(() => ({ role: "admin" as string | null, removed: false, imageRemoved: false, bannerRemoved: false }));
@@ -22,18 +23,30 @@ vi.mock("@/lib/backgroundSlideshowConfig", () => ({
 }));
 const backgrounds = [{ id: "img-1", label: "Image jardin", mediaType: "image" as const, url: "/image.jpg" }];
 
+const renderPanel = (items = backgrounds) => render(
+  <MemoryRouter><BackgroundSceneRemoval backgrounds={items} /></MemoryRouter>,
+);
+
 beforeEach(() => { cleanup(); state.role = "admin"; state.removed = false; state.imageRemoved = false; state.bannerRemoved = false; remove.mockReset(); removeImage.mockReset(); removeBanner.mockReset(); });
 describe("private slideshow bulk removal", () => {
-  it.each([null, "user", "moderator"])("does not expose removal selection to %s", async role => {
+  it("shows administrators the selection controls and no sign-in hint", async () => {
+    renderPanel();
+    await screen.findByRole("checkbox", { name: /Vidéo 1/ });
+    expect(screen.getByTestId("remove-selected-media")).toBeTruthy();
+    expect(screen.queryByTestId("admin-removal-hint")).toBeNull();
+  });
+  it.each([null, "user", "moderator"])("points %s to the admin sign-in instead of hiding the option", async role => {
     state.role = role;
-    render(<BackgroundSceneRemoval backgrounds={backgrounds} />);
+    renderPanel();
     await waitFor(() => expect(screen.getByTestId("media-removal-list").children.length).toBe(3));
     expect(screen.queryByRole("checkbox")).toBeNull();
     expect(screen.queryByTestId("remove-selected-media")).toBeNull();
+    expect(screen.getByTestId("admin-removal-hint").textContent).toContain("administrateurs");
+    expect(screen.getByTestId("admin-removal-signin").getAttribute("href")).toBe("/connexion");
   });
   it("requires confirmation before permanently removing checked media", async () => {
     vi.spyOn(window, "confirm").mockReturnValue(false);
-    render(<BackgroundSceneRemoval backgrounds={backgrounds} />);
+    renderPanel();
     fireEvent.click(await screen.findByRole("checkbox", { name: /Vidéo 1/ }));
     fireEvent.click(screen.getByTestId("remove-selected-media"));
     expect(remove).not.toHaveBeenCalled();
@@ -43,7 +56,7 @@ describe("private slideshow bulk removal", () => {
     remove.mockImplementation(async () => { state.removed = true; window.dispatchEvent(new Event("test-background-change")); return null; });
     removeImage.mockResolvedValue(null);
     removeBanner.mockImplementation(async () => { state.bannerRemoved = true; window.dispatchEvent(new Event("test-banner-change")); return { message: null, localOnly: false }; });
-    const result = render(<BackgroundSceneRemoval backgrounds={backgrounds} />);
+    const result = renderPanel();
     fireEvent.click(await screen.findByRole("checkbox", { name: /Vidéo 1/ }));
     fireEvent.click(screen.getByRole("checkbox", { name: /Image jardin/ }));
     fireEvent.click(screen.getByRole("checkbox", { name: /Clip bannière/ }));
@@ -51,11 +64,11 @@ describe("private slideshow bulk removal", () => {
     await waitFor(() => expect(remove).toHaveBeenCalledWith("uploaded-86"));
     await waitFor(() => expect(removeImage).toHaveBeenCalledWith("/image.jpg"));
     await waitFor(() => expect(removeBanner).toHaveBeenCalledWith("banner-1"));
-    result.rerender(<BackgroundSceneRemoval backgrounds={[]} />);
+    result.rerender(<MemoryRouter><BackgroundSceneRemoval backgrounds={[]} /></MemoryRouter>);
     await waitFor(() => expect(screen.queryByRole("checkbox")).toBeNull());
   });
   it("mounts no video decoders in the removal list", async () => {
-    const result = render(<BackgroundSceneRemoval backgrounds={backgrounds} />);
+    const result = renderPanel();
     await screen.findByRole("checkbox", { name: /Vidéo 1/ });
     expect(result.container.querySelectorAll("video").length).toBe(0);
   });

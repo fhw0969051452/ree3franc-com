@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Trash2 } from "lucide-react";
 import MediaThumbnail from "./MediaThumbnail";
 import { toast } from "sonner";
@@ -81,11 +82,13 @@ export default function BackgroundSceneRemoval({ backgrounds = [] }: { backgroun
   return <section className="mb-4 space-y-3 border-b border-border pb-4" data-testid={authorized ? "private-background-removal" : "background-scenes-gallery"}>
     <h3 className="text-sm font-bold text-foreground">Vidéos et images · fonds et bannière ({rows.length})</h3>
     <Input value={query} onChange={event => { setQuery(event.target.value); setPage(0); }} placeholder="Rechercher un média" aria-label="Rechercher un média" />
-    {authorized && <div className="flex flex-wrap items-center gap-2">
+    {authorized ? <div className="flex flex-wrap items-center gap-2">
       <Button variant="ghost" size="sm" disabled={busy || !visible.length} onClick={() => setSelected(previous => new Set([...previous, ...visible.map(row => row.key)]))}>Cocher cette page</Button>
       <Button variant="ghost" size="sm" disabled={busy || !selected.size} onClick={() => setSelected(new Set())}>Décocher</Button>
       <Button variant="destructive" size="sm" disabled={busy || !chosen.length} onClick={() => void remove()} data-testid="remove-selected-media"><Trash2 className="h-4 w-4" />{busy ? "Retrait…" : `Retirer la sélection (${chosen.length})`}</Button>
-    </div>}
+    </div> : <p className="text-xs text-muted-foreground" data-testid="admin-removal-hint">
+      Retirer définitivement une vidéo ou une image est réservé aux administrateurs. <Link className="font-semibold underline" to="/connexion" data-testid="admin-removal-signin">Se connecter en administrateur</Link>
+    </p>}
     <ul className="media-removal-list max-h-80 overflow-y-auto overscroll-contain" data-testid="media-removal-list">
       {visible.map(row => <li key={row.key} data-scene={row.id} className="flex min-h-16 items-center gap-3 border-b border-border py-2">
         {authorized && <Checkbox data-no-glass aria-label={`Sélectionner ${row.name}`} checked={selected.has(row.key)} disabled={busy} onCheckedChange={checked => toggle(row.key, checked === true)} />}
