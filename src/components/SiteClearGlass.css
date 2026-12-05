@@ -565,7 +565,6 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 }
 html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(#neon-menu-depth) body :is(
   .site-navbar .nav-primary-links a,
-  .site-navbar .nav-logo-pin,
   .site-navbar .nav-rubrics-trigger,
   .site-navbar .nav-theme-chip-active,
   .site-navbar .nav-theme-chip,
@@ -594,6 +593,61 @@ html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(
   filter: none !important;
   animation: rubric-rim-orbit 8s linear infinite !important;
   transition: box-shadow .2s ease !important;
+}
+
+/* The branding tile has its own neutral optical casing, not the rubric neon rim. */
+:root {
+  --logo-optical-surface: linear-gradient(145deg, hsl(var(--menu-glass-light) / .18), transparent 48%, hsl(var(--menu-glass-light) / .07));
+  --logo-optical-depth: inset 0 2px 3px hsl(var(--menu-glass-light) / .85), inset 2px 0 3px hsl(var(--menu-glass-light) / .35), inset -2px -3px 5px hsl(var(--menu-glass-light) / .4), inset 0 0 0 2px hsl(var(--menu-glass-light) / .14), 0 3px 0 hsl(var(--rubric-neon-core) / .3), 0 7px 12px hsl(var(--rubric-neon-core) / .3);
+  --logo-optical-dome: radial-gradient(ellipse at 50% 50%, transparent 69%, hsl(var(--menu-glass-light) / .32) 90%, hsl(var(--menu-glass-light) / .75) 100%);
+  --logo-optical-highlight: linear-gradient(160deg, hsl(var(--menu-glass-light) / .72), hsl(var(--menu-glass-light) / .1) 45%, transparent 65%);
+}
+html:root body .site-navbar .nav-logo-pin {
+  width: 3.5rem !important;
+  height: 3.5rem !important;
+  flex-shrink: 0;
+  border: 1px solid hsl(var(--menu-glass-light) / .65) !important;
+  border-radius: 1rem !important;
+  padding: 5px !important;
+  background: var(--logo-optical-surface) !important;
+  box-shadow: var(--logo-optical-depth) !important;
+  animation: none !important;
+}
+html:root body .site-navbar .nav-logo-pin::before { display: none !important; }
+html:root body .site-navbar .nav-logo-pin::after {
+  border-radius: inherit;
+  background: var(--logo-optical-dome);
+  box-shadow: inset 0 -2px 3px hsl(var(--menu-glass-light) / .35);
+}
+html:root body .site-navbar .nav-logo-pin > img {
+  width: 100%;
+  height: 100%;
+  border-radius: .65rem;
+  object-fit: contain;
+}
+html:root body .site-navbar .nav-logo-pin-gloss {
+  left: 8%;
+  top: 6%;
+  width: 74%;
+  height: 20%;
+  border-radius: 80% 25% 70% 20%;
+  background: var(--logo-optical-highlight);
+  filter: none;
+}
+/* Give raised capsules breathing room above/below and inside side rails. */
+html:root body .site-navbar .nav-bar-shell { padding-block: .8rem; }
+html:root body .site-navbar:is([data-nav-position="top"], [data-nav-position="bottom"]) .nav-primary-links {
+  padding-block: .5rem;
+  gap: .5rem;
+}
+html:root body .site-navbar:is([data-nav-position="left"], [data-nav-position="right"]) .nav-bar-shell {
+  padding: 1rem .7rem;
+  gap: .75rem;
+}
+html:root body .site-navbar:is([data-nav-position="left"], [data-nav-position="right"]) .nav-primary-links { gap: .75rem; }
+@media (max-width: 767px) {
+  html:root body .site-navbar .nav-logo-pin { width: 3rem !important; height: 3rem !important; }
+  html:root body .site-navbar .nav-bar-shell { padding-block: .65rem; }
 }
 html:root:not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(#neon-menu-depth) body :is(
   .site-navbar .nav-primary-links a, .site-navbar .nav-theme-chip-active,

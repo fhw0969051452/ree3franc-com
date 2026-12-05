@@ -505,7 +505,7 @@ export const Navbar = () => {
       aria-label={`Central 20158 — ${t("central")}`}
       data-testid="header-home-logo-link"
     >
-      <span className="nav-logo-pin relative inline-flex h-11 w-24 items-center justify-center overflow-hidden rounded-full p-[3px] sm:h-12 sm:w-28">
+      <span className="nav-logo-pin relative inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl p-1 sm:h-14 sm:w-14">
         <img
           src={siteLogoAsset.url}
           onError={(event) => {
@@ -520,12 +520,6 @@ export const Navbar = () => {
           className="relative z-10 h-full w-auto max-w-full object-contain object-center"
         />
         <span className="nav-logo-pin-gloss" aria-hidden="true" />
-        <span className="nav-logo-pin-sparkles" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-        </span>
       </span>
     </Link>
   );

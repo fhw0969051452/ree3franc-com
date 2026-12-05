@@ -3,7 +3,8 @@ import { User, Coins } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useGamification } from "@/contexts/GamificationContext";
-import connexionOrbVideo from "@/assets/search/central-connection-icon.mp4.asset.json";
+import connexionOrbVideo from "@/assets/menu/profile-01.mp4.asset.json";
+import connexionOrbPoster from "@/assets/menu/profile-01.jpg.asset.json";
 
 export function UserProfileWidget() {
   const { user } = useAuth();
@@ -24,6 +25,7 @@ export function UserProfileWidget() {
       >
         <video
           src={connexionOrbVideo.url}
+          poster={connexionOrbPoster.url}
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           autoPlay
           loop
