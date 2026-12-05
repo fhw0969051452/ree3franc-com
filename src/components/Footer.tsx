@@ -923,7 +923,7 @@ export const Footer = () => {
             size="icon"
             type="button"
             onClick={() => setBannerMediaHidden((hidden) => !hidden)}
-            className="floating-player-neon absolute right-[9rem] top-2 z-[7] h-10 w-10"
+            className="floating-player-neon absolute right-[9rem] top-2 z-[7] h-8 w-8"
             aria-label={bannerMediaHidden ? "Afficher les vidéos et images" : "Masquer les vidéos et images"}
             title={bannerMediaHidden ? "Afficher les vidéos et images" : "Masquer les vidéos et images"}
             aria-pressed={bannerMediaHidden}
@@ -934,7 +934,7 @@ export const Footer = () => {
           <Button variant="ghost" size="icon"
             type="button"
             onClick={() => setMusicImportOpen((open) => !open)}
-            className="floating-player-neon absolute right-14 top-2 z-[7] h-10 w-10"
+            className="floating-player-neon absolute right-14 top-2 z-[7] h-8 w-8"
             aria-label={t("music")}
             title={t("music")}
             aria-expanded={musicImportOpen}
@@ -950,7 +950,7 @@ export const Footer = () => {
               if (!bannerAudioConsoleOpen) void getBannerAudioEngine();
               setBannerAudioConsoleOpen((open) => !open);
             }}
-            className="floating-player-neon absolute right-[6.5rem] top-2 z-[7] h-10 w-10"
+            className="floating-player-neon absolute right-[6.5rem] top-2 z-[7] h-8 w-8"
             aria-label="Ouvrir la console audio"
             title="Console audio en direct"
             aria-expanded={bannerAudioConsoleOpen}
@@ -975,7 +975,7 @@ export const Footer = () => {
               <input
                 ref={audioFileInputRef}
                 type="file"
-                accept="audio/*,.mp3,.m4a,.ogg,.opus,.wav,.flac"
+                accept="audio/*,video/*,.mp3,.m4a,.ogg,.opus,.wav,.flac,.aac,.mp4,.m4v,.mov,.webm,.mkv,.avi,.ts"
                 className="sr-only"
                 onChange={async (event) => {
                   const file = event.currentTarget.files?.[0];
@@ -997,7 +997,7 @@ export const Footer = () => {
               <Button variant="ghost" size="icon"
                 type="button"
                 onClick={() => audioFileInputRef.current?.click()}
-                className="floating-player-neon h-10 w-10 shrink-0"
+                className="floating-player-neon h-8 w-8 shrink-0"
                 aria-label={t("music")}
                 data-testid="footer-music-file-choose"
               >
@@ -1005,7 +1005,7 @@ export const Footer = () => {
               </Button>
               {uploadedAudio && (
                 <div className="flex min-w-0 flex-1 items-center gap-2">
-                  <audio key={uploadedAudio.url} src={uploadedAudio.url} controls preload="metadata" className="min-w-0 flex-1" data-testid="footer-imported-music-player" />
+                  <video key={uploadedAudio.url} src={uploadedAudio.url} controls preload="metadata" playsInline className="max-h-40 min-w-0 flex-1 rounded-lg bg-black" data-testid="footer-imported-music-player" />
                   <Button variant="ghost" size="icon"
                     type="button"
                     onClick={async () => {
@@ -1019,7 +1019,7 @@ export const Footer = () => {
                         setUploadedAudioError(error instanceof Error ? error.message : "Impossible de supprimer la piste audio.");
                       }
                     }}
-                    className="floating-player-neon h-10 w-10 shrink-0"
+                    className="floating-player-neon h-8 w-8 shrink-0"
                     aria-label={t("closeBanner")}
                     data-testid="footer-music-file-remove"
                   >
@@ -1045,7 +1045,7 @@ export const Footer = () => {
           <Button variant="ghost" size="icon"
             type="button"
             onClick={dismissVideo}
-            className="floating-player-neon absolute right-2 top-2 z-[7] h-10 w-10"
+            className="floating-player-neon absolute right-2 top-2 z-[7] h-8 w-8"
             aria-label={t("closeBanner")}
             title={t("closeBanner")}
             data-testid="footer-video-dismiss"

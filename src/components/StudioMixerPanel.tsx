@@ -20,7 +20,7 @@ const EQ_PRESETS: Record<string, number[]> = {
 const WHITE = [-9, -7, -5, -4, -2, 0, 2, 3, 5, 7, 8, 10, 12];
 const LABELS = ["Do", "Ré", "Mi", "Fa", "Sol", "La", "Si", "Do", "Ré", "Mi", "Fa", "Sol", "La"];
 
-export default function StudioMixerPanel({ getEngine, audio }: { getEngine: () => MixerEngine | null; audio: HTMLAudioElement | null }) {
+export default function StudioMixerPanel({ getEngine, audio }: { getEngine: () => MixerEngine | null; audio: HTMLMediaElement | null }) {
   const [tab, setTab] = useState<Tab>("eq");
   const [eq, setEq] = useState<number[]>(EQ_PRESETS.Plat);
   const [bass, setBass] = useState(0);

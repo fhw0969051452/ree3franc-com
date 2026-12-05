@@ -78,7 +78,7 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
   const [playlistOrder, setPlaylistOrder] = useState<string[]>([]);
   const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(0);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const shellRef = useRef<HTMLDivElement | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
@@ -360,7 +360,9 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
 
   const onVisitorFiles = (files: FileList | null) => {
     if (!files?.length) return;
-    const added = Array.from(files).filter((f) => f.type.startsWith("audio/")).map(makeLocalTrack);
+    const added = Array.from(files)
+      .filter((f) => f.type.startsWith("audio/") || f.type.startsWith("video/"))
+      .map(makeLocalTrack);
     if (!added.length) return;
     setLocal((prev) => [...added.filter((a) => !prev.some((p) => p.id === a.id)), ...prev]);
     toast({ title: "Ajouté à votre lecture", description: `${added.length} fichier(s) prêt(s) — lecture locale uniquement.` });
@@ -512,9 +514,9 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
             }}
             aria-label={floating ? "Déplacer le lecteur (glisser) — cliquer pour le ranger" : "Détacher et déplacer le lecteur"}
             title={floating ? "Glisser pour déplacer — cliquer pour ranger" : "Déplacer le lecteur"}
-            className={`chrome-rgb-pill flex h-12 w-12 cursor-grab touch-none items-center justify-center rounded-full active:cursor-grabbing ${floating ? "is-active" : ""}`}
+            className={`chrome-rgb-pill flex h-9 w-9 cursor-grab touch-none items-center justify-center rounded-full active:cursor-grabbing ${floating ? "is-active" : ""}`}
           >
-            <Move className="h-5 w-5" />
+            <Move className="h-4 w-4" />
           </button>
           <button
             type="button"
@@ -524,20 +526,20 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
             aria-label="Personnaliser le style et la disposition du lecteur"
             title="Personnaliser le lecteur"
             data-testid="studio-player-appearance-toggle"
-            className={`chrome-rgb-pill flex h-12 w-12 items-center justify-center rounded-full ${appearanceOpen ? "is-active" : ""}`}
+            className={`chrome-rgb-pill flex h-9 w-9 items-center justify-center rounded-full ${appearanceOpen ? "is-active" : ""}`}
           >
-            <Settings2 className="h-5 w-5" />
+            <Settings2 className="h-4 w-4" />
           </button>
           <label
-            className="glass3d-btn inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-white"
+            className="glass3d-btn inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-white"
             aria-label="Ajouter mes musiques"
             title="Ajouter mes musiques"
           >
-            <Disc3 className="h-5 w-5" />
-            <input type="file" accept="audio/*" multiple hidden onChange={(e) => onVisitorFiles(e.target.files)} />
+            <Disc3 className="h-4 w-4" />
+            <input type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.ogg,.opus,.flac,.aac,.mp4,.m4v,.mov,.webm,.mkv,.avi,.ts" multiple hidden onChange={(e) => onVisitorFiles(e.target.files)} />
           </label>
           {isAdmin && (
-            <label className="glass3d-btn inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-white">
+            <label className="glass3d-btn inline-flex cursor-pointer items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-bold text-white">
               {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />} Publier (admin)
               <input type="file" accept="audio/*" multiple hidden onChange={(e) => onAdminFiles(e.target.files)} />
             </label>
@@ -640,13 +642,13 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
       </div>
 
       <div className="audio-transport relative mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-        <button type="button" onClick={() => setShuffle((v) => !v)} aria-label="Lecture aléatoire" className={`chrome-rgb-pill h-11 w-11 rounded-full ${shuffle ? "is-active" : ""}`}><Shuffle className="mx-auto h-4 w-4" /></button>
-        <button type="button" onClick={goPrev} aria-label="Précédent" className="chrome-rgb-pill h-12 w-12 rounded-full"><SkipBack className="mx-auto h-5 w-5" /></button>
-        <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Lecture"} className="chrome-rgb-pill h-[4.5rem] w-[4.5rem] rounded-full">
-          {playing ? <Pause className="mx-auto h-8 w-8" /> : <Play className="mx-auto h-8 w-8" />}
+        <button type="button" onClick={() => setShuffle((v) => !v)} aria-label="Lecture aléatoire" className={`chrome-rgb-pill h-8 w-8 rounded-full ${shuffle ? "is-active" : ""}`}><Shuffle className="mx-auto h-3.5 w-3.5" /></button>
+        <button type="button" onClick={goPrev} aria-label="Précédent" className="chrome-rgb-pill h-9 w-9 rounded-full"><SkipBack className="mx-auto h-4 w-4" /></button>
+        <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Lecture"} className="chrome-rgb-pill h-14 w-14 rounded-full">
+          {playing ? <Pause className="mx-auto h-6 w-6" /> : <Play className="mx-auto h-6 w-6" />}
         </button>
-        <button type="button" onClick={goNext} aria-label="Suivant" className="chrome-rgb-pill h-12 w-12 rounded-full"><SkipForward className="mx-auto h-5 w-5" /></button>
-        <button type="button" onClick={() => setRepeat((v) => !v)} aria-label="Répéter" className={`chrome-rgb-pill h-11 w-11 rounded-full ${repeat ? "is-active" : ""}`}><Repeat className="mx-auto h-4 w-4" /></button>
+        <button type="button" onClick={goNext} aria-label="Suivant" className="chrome-rgb-pill h-9 w-9 rounded-full"><SkipForward className="mx-auto h-4 w-4" /></button>
+        <button type="button" onClick={() => setRepeat((v) => !v)} aria-label="Répéter" className={`chrome-rgb-pill h-8 w-8 rounded-full ${repeat ? "is-active" : ""}`}><Repeat className="mx-auto h-3.5 w-3.5" /></button>
         <div className="chrome-rgb-pill ml-1 flex items-center gap-2 rounded-full px-3 py-2">
           <button type="button" onClick={() => setMuted((v) => !v)} aria-label="Son" className="sound-orb-btn h-8 w-8 text-white">
             {muted ? <VolumeX className="h-4 w-4" /> : <AudioLines className="h-4 w-4" />}
@@ -754,17 +756,20 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
         </div>
       </div>
 
-      <audio
-        ref={audioRef}
-        crossOrigin="anonymous"
-        preload="metadata"
-        onTimeUpdate={(e) => setCurrent(e.currentTarget.currentTime)}
-        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
-        onEnded={() => { if (repeat) { playTrack(index); } else { goNext(); } }}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        hidden
-      />
+      <div className={track?.kind === "video" ? "audio-video-stage mt-4 overflow-hidden rounded-2xl border border-white/15 bg-black" : "hidden"}>
+        <video
+          ref={audioRef}
+          crossOrigin="anonymous"
+          preload="metadata"
+          playsInline
+          onTimeUpdate={(e) => setCurrent(e.currentTarget.currentTime)}
+          onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
+          onEnded={() => { if (repeat) { playTrack(index); } else { goNext(); } }}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          className="max-h-[46vh] w-full bg-black object-contain"
+        />
+      </div>
       {floating && <button
         type="button"
         onPointerDown={onResizeStart}

@@ -11,6 +11,7 @@ import { SITE_AMBIENCES, SITE_AMBIENCE_EVENT, applyLegacyAmbience, clearAmbience
 import { saveButtonAppearance } from "@/lib/buttonAppearance";
 import { Switch } from "@/components/ui/switch";
 import { GLASS_FINISH_EVENT, readButtonGlass, readGlassFinish, saveButtonGlass, saveGlassFinish } from "@/lib/glassFinish";
+import { MENU_BAR_POSTERS_EVENT, readMenuBarPosters, saveMenuBarPosters } from "@/lib/menuBarPosters";
 import "./SiteAmbiences.css";
 
 type ThemeDef = {
@@ -114,10 +115,12 @@ export function ThemeSwitcher({ className }: { className?: string }) {
   const [open, setOpen] = useState(false);
   const [glassFinish, setGlassFinish] = useState(readGlassFinish);
   const [buttonGlass, setButtonGlass] = useState(readButtonGlass);
+  const [menuBarPosters, setMenuBarPosters] = useState(readMenuBarPosters);
   useEffect(() => {
-    const sync = () => { setGlassFinish(readGlassFinish()); setButtonGlass(readButtonGlass()); };
+    const sync = () => { setGlassFinish(readGlassFinish()); setButtonGlass(readButtonGlass()); setMenuBarPosters(readMenuBarPosters()); };
     window.addEventListener(GLASS_FINISH_EVENT, sync);
-    return () => window.removeEventListener(GLASS_FINISH_EVENT, sync);
+    window.addEventListener(MENU_BAR_POSTERS_EVENT, sync);
+    return () => { window.removeEventListener(GLASS_FINISH_EVENT, sync); window.removeEventListener(MENU_BAR_POSTERS_EVENT, sync); };
   }, []);
   const [activeTheme, setActiveTheme] = useState("aurora");
   const [hovered, setHovered] = useState<ThemeDef | null>(null);
@@ -256,6 +259,10 @@ export function ThemeSwitcher({ className }: { className?: string }) {
           <div className="mb-2 flex items-center justify-between gap-3 border-b border-border px-3 py-3">
             <label htmlFor="legacy-glass-finish" className="text-sm font-semibold text-foreground">Ancien aspect</label>
             <Switch id="legacy-glass-finish" data-no-glass data-testid="legacy-glass-finish" checked={glassFinish === "legacy"} onCheckedChange={(checked) => saveGlassFinish(checked ? "legacy" : "glossy")} />
+          </div>
+          <div className="mb-2 flex items-center justify-between gap-3 border-b border-border px-3 py-3">
+            <label htmlFor="menu-bar-posters" className="text-sm font-semibold text-foreground">Boutons en affiches</label>
+            <Switch id="menu-bar-posters" data-no-glass data-testid="menu-bar-posters" checked={menuBarPosters === "on"} onCheckedChange={(checked) => saveMenuBarPosters(checked ? "on" : "off")} />
           </div>
           {ALL_THEMES.map((t) => {
             const active = activeTheme === t.id;

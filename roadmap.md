@@ -5,3 +5,8 @@
 - [x] Menu rapide : taille d'ouverture fixe comme la capture, icônes/textes adaptés
 - [x] Menu rapide : croix réduite, bombée 3D, au bord droit du panneau, trait fin
 - [x] Menu rapide : mode carrousel d'affiches verticales défilant, par défaut
+- [x] Barre de menu inversable (logo de l'autre côté, rubriques dans l'autre sens) : vérifié dans l'aperçu
+- [ ] Bannière flottante + lecteur : boutons réduits
+- [ ] Bannière flottante : import unique acceptant tout format audio/vidéo (jusqu'à UHD), lu dans le lecteur et traité comme les autres dans la playlist, sans le mentionner
+- [ ] Bannière : supprimer les scintillements blancs qui clignotent
+- [ ] Panneau Ambiance : mode qui passe les boutons rubriques du menu en barre d'affiches verticales (comme le menu rapide)

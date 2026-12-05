@@ -205,6 +205,17 @@ html:root:not([data-glass-finish="legacy"]) body .ambience-choice .ambience-swat
     0 3px 8px hsl(var(--menu-glass-shade) / .28) !important;
 }
 
+/* Media panels keep the nacre gloss but never sweep a white band across a
+   playing clip: the sheen position is pinned there, so nothing blinks. */
+html:root:not([data-glass-finish="legacy"]) body :is(
+  [data-testid="footer-draggable-video"],
+  [data-banner-depth],
+  [data-testid^="banner-multi-player"],
+  [data-testid="footer-banner-audio-player"]
+) {
+  --luxury-sheen-position: 50%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-glass-finish="legacy"]) { animation: none; }
 }

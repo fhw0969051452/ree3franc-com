@@ -1,6 +1,12 @@
 import { Rubrics3DCarousel } from "./Rubrics3DCarousel";
 import { useMenuGlassCycle } from "@/hooks/useMenuGlassCycle";
 import { clampNavFloat, loadNavFloat, saveNavFloat, type NavFloat } from "@/lib/navFloat";
+import {
+  MENU_MIRROR_EVENT,
+  readMenuMirror,
+  saveMenuMirror,
+  type MenuMirror,
+} from "@/lib/menuMirror";
 import { rubricAriaName } from "@/lib/rubricNames";
 import { MediaPreferenceControls } from './MediaPreferenceControls';
 import { MenuFinishControl } from "./MenuFinishControl";
@@ -32,6 +38,7 @@ import {
   Maximize2,
   Minimize2,
   RotateCcw,
+  FlipHorizontal2,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
@@ -208,6 +215,13 @@ export const Navbar = () => {
   }, [!!navFloat]);
   const [navPosition, setNavPosition] = useState<NavPosition>(getStoredNavPosition);
   const [navPinned, setNavPinned] = useState<boolean>(getStoredNavPinned);
+  // Barre inversée (logo de l'autre côté) : réglage local à l'appareil, indépendant des ambiances.
+  const [menuMirror, setMenuMirror] = useState<MenuMirror>(() => readMenuMirror());
+  useEffect(() => {
+    const sync = () => setMenuMirror(readMenuMirror());
+    window.addEventListener(MENU_MIRROR_EVENT, sync);
+    return () => window.removeEventListener(MENU_MIRROR_EVENT, sync);
+  }, []);
   const navPinnedRef = useRef(navPinned);
   useEffect(() => {
     navPinnedRef.current = navPinned;
@@ -242,6 +256,12 @@ export const Navbar = () => {
     setNavVisible(true);
     scheduleNavCollapse(navHoverRef.current || !prefersHover() ? NAV_IDLE_MS : NAV_HOVER_COLLAPSE_MS);
   }, [scheduleNavCollapse]);
+
+  // Barre inversée : réglage local à l'appareil, indépendant des ambiances et des médias.
+  const flipMenuMirror = useCallback(() => {
+    saveMenuMirror(readMenuMirror() === "on" ? "off" : "on");
+    revealNav();
+  }, [revealNav]);
 
   const onNavPointerEnter = useCallback(() => {
     navHoverRef.current = true;
@@ -489,6 +509,8 @@ export const Navbar = () => {
   const nextNavPositionLabel = menuText(locale, "layout");
 
   const rotatingNavItems = Array.from({ length: desktopSlotCount }, (_, index) => getRotatingDestination(index, menuRotationIndex));
+  // Barre inversée : les rubriques sont rendues dans l'autre sens (le conteneur de défilement garde son comportement).
+  const displayedNavItems = menuMirror === "on" ? [...rotatingNavItems].reverse() : rotatingNavItems;
   const rotatingCta = getRotatingDestination(desktopSlotCount, menuRotationIndex);
   const CtaIcon = rotatingCta.icon;
   useEffect(() => {
@@ -608,7 +630,7 @@ export const Navbar = () => {
                 <NavSuggestionsBar />
               </div>
               <nav ref={navLinksRef} className="nav-primary-links mx-auto hidden flex-1 items-center justify-center gap-1 md:flex">
-                {rotatingNavItems.map((item, index) => {
+                {displayedNavItems.map((item, index) => {
                   const active = isActivePath(item.to);
                   const Icon = item.icon;
                   return (
@@ -754,6 +776,20 @@ export const Navbar = () => {
                             <span>{navPinned ? menuText(locale, "unpin") : menuText(locale, "pin")}</span>
                           </button>
                         </div>
+                        <div className="mt-2 border-t border-white/10 pt-2">
+                          <button
+                            onClick={flipMenuMirror}
+                            aria-pressed={menuMirror === "on"}
+                            data-testid="nav-mirror-toggle"
+                            className={cn(
+                              "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all hover:bg-white/10",
+                              menuMirror === "on" ? "text-cyan-300" : "text-white/60"
+                            )}
+                          >
+                            <FlipHorizontal2 className="h-4 w-4" />
+                            <span>{menuMirror === "on" ? menuText(locale, "mirrorOn") : menuText(locale, "mirrorOff")}</span>
+                          </button>
+                        </div>
                       </div>
                     </div>,
                     document.body
@@ -804,6 +840,19 @@ export const Navbar = () => {
               </Button>
             ))}
             <MenuFinishControl />
+            <Button
+              type="button"
+              variant="ghost"
+              className="capture-pill"
+              aria-pressed={menuMirror === "on"}
+              aria-label={menuText(locale, "mirror")}
+              title={menuText(locale, "mirror")}
+              data-testid="menu-mirror-toggle"
+              onClick={flipMenuMirror}
+            >
+              <FlipHorizontal2 className="h-4 w-4" />
+              <span className="capture-pill-text">{menuMirror === "on" ? menuText(locale, "mirrorOn") : menuText(locale, "mirrorOff")}</span>
+            </Button>
           </div>
           <MediaPreferenceControls />
           <label className="flex items-center gap-3 text-sm"><Languages className="h-5 w-5" />{t("language")}

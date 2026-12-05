@@ -5166,6 +5166,72 @@ body[data-panel-tint="on"] .glass3d-surface a:not(.glass3d-plain):not([style*="b
   opacity: 0;
   pointer-events: none;
 }
+/* ===== Barre inversée : logo de l'autre côté, rubriques dans l'autre sens ===== */
+/* Préférence locale (data-menu-mirror) : seule la disposition change, jamais les styles.
+   Les barres verticales gardent leur ordre : le miroir concerne le sens gauche/droite. */
+html[data-menu-mirror="on"] .site-navbar[data-nav-position="top"] .nav-bar-shell,
+html[data-menu-mirror="on"] .site-navbar[data-nav-position="bottom"] .nav-bar-shell {
+  flex-direction: row-reverse;
+}
+/* Le groupe collé à droite (bouton principal) se colle à gauche une fois la barre inversée. */
+html[data-menu-mirror="on"] .site-navbar .nav-bar-shell > .ml-auto {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+/* ===== Barre d'affiches verticales (préférence locale data-menu-bar-posters) =====
+   Les rubriques de la barre prennent la forme des affiches du menu rapide :
+   cartes verticales qui défilent. Seule la géométrie change, jamais les couleurs. */
+html[data-menu-bar-posters="on"] .nav-primary-links {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  touch-action: pan-x;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 6px 4px 10px;
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+html[data-menu-bar-posters="on"] .nav-primary-links .nav-theme-chip {
+  flex: 0 0 auto;
+  width: 86px;
+  height: 122px;
+  min-height: 0;
+  aspect-ratio: 2 / 3;
+  border-radius: 18px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 8px;
+  scroll-snap-align: start;
+}
+
+/* L'icône se place en haut de l'affiche, le libellé en bas, sur deux lignes au plus. */
+html[data-menu-bar-posters="on"] .nav-primary-links .nav-theme-chip > div:first-child {
+  margin-bottom: auto;
+  margin-top: 8px;
+}
+
+html[data-menu-bar-posters="on"] .nav-primary-links .nav-theme-chip .nav-rubric-label {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.15;
+  max-width: 100%;
+}
+
+/* La barre garde sa hauteur : les affiches ne poussent pas le contenu du site. */
+html[data-menu-bar-posters="on"] .site-navbar .nav-bar-shell {
+  align-items: stretch;
+}
+
 .nav-position-toggle {
   color: var(--theme-fg-on-card);
 }

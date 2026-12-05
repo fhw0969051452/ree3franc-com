@@ -5,7 +5,8 @@ const TRACK_KEY = "current";
 type StoredTrack = { blob: Blob; name: string; type: string };
 
 export function isSupportedAudioFile(file: File): boolean {
-  return file.type.startsWith("audio/") || /\.(aac|flac|m4a|mp3|oga|ogg|opus|wav|weba|webm)$/i.test(file.name);
+  return file.type.startsWith("audio/") || file.type.startsWith("video/")
+    || /\.(aac|flac|m4a|mp3|oga|ogg|opus|wav|weba|webm|mp4|m4v|mov|mkv|avi|ts)$/i.test(file.name);
 }
 
 function openDatabase(): Promise<IDBDatabase> {
@@ -21,7 +22,7 @@ function openDatabase(): Promise<IDBDatabase> {
 }
 
 export async function saveFloatingBannerAudio(file: File): Promise<void> {
-  if (!isSupportedAudioFile(file)) throw new Error("Choisissez un fichier audio reconnu (MP3, M4A, OGG, WAV ou autre format audio du navigateur).");
+  if (!isSupportedAudioFile(file)) throw new Error("Choisissez un fichier reconnu (MP3, M4A, OGG, WAV, MP4 ou autre format lu par le navigateur).");
   const database = await openDatabase();
   await new Promise<void>((resolve, reject) => {
     const transaction = database.transaction(STORE_NAME, "readwrite");

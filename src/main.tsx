@@ -18,9 +18,13 @@ import { registerServiceWorker } from "./lib/registerServiceWorker";
 import { installSiteMirror } from "./lib/siteMirror";
 import { applyButtonAppearance } from "./lib/buttonAppearance";
 import { applyButtonGlass, applyGlassFinish } from "./lib/glassFinish";
+import { applyMenuMirror } from "./lib/menuMirror";
+import { applyMenuBarPosters } from "./lib/menuBarPosters";
 
 applyGlassFinish();
 applyButtonGlass();
+applyMenuMirror();
+applyMenuBarPosters();
 installSiteMirror();
 applyButtonAppearance();
 initNavSkin();

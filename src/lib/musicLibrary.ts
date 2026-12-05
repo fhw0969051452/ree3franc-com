@@ -8,6 +8,8 @@ export type MusicTrack = {
   genre: string;
   url: string;
   source: "archive" | "cloud" | "local";
+  /** Format du fichier : les fichiers vidéo sont lus dans le même lecteur que les musiques. */
+  kind?: "audio" | "video";
 };
 
 export type MusicGenre = {
@@ -269,5 +271,6 @@ export function makeLocalTrack(file: File): MusicTrack {
     genre: "local",
     url: URL.createObjectURL(file),
     source: "local",
+    kind: file.type.startsWith("video/") ? "video" : "audio",
   };
 }
