@@ -29,10 +29,10 @@ const THEMES: ThemeDef[] = [
   { id: "kawaii", label: "#FF69B4", bg: "#fff0f5", preview: ["#ff69b4", "#ff1493", "#ba55d3"] },
   { id: "samurai", label: "#DC2626", bg: "#1a0f14", preview: ["#dc2626", "#b91c1c", "#eab308"] },
   { id: "aurora", label: "#2DD4BF", bg: "#071a1c", preview: ["#2dd4bf", "#22d3ee", "#818cf8"] },
-  { id: "auto", label: "Auto Jour / Nuit", bg: "#0a1020", preview: ["#fcd34d", "#38bdf8", "#0f172a"], auto: true },
+  { id: "auto", label: "#0A1020", bg: "#0a1020", preview: ["#fcd34d", "#38bdf8", "#0f172a"], auto: true },
 ];
 
-const PEARL_THEME: ThemeDef = { id: "pearl-rgb", label: "Blanc nacré · RGB", bg: "#f6f8fc", preview: ["#d9266e", "#1675ad", "#299345"] };
+const PEARL_THEME: ThemeDef = { id: "pearl-rgb", label: "#F6F8FC", bg: "#f6f8fc", preview: ["#d9266e", "#1675ad", "#299345"] };
 const AMBIENCE_THEMES: ThemeDef[] = SITE_AMBIENCES.map((theme) => ({ id: theme.id, label: theme.primaryHex.toUpperCase(), bg: theme.backgroundHex, preview: [theme.primaryHex, theme.accentHex, theme.tertiaryHex] }));
 const ALL_THEMES = [...THEMES, PEARL_THEME, ...AMBIENCE_THEMES];
 
@@ -291,11 +291,6 @@ export function ThemeSwitcher({ className }: { className?: string }) {
                   />
                   <span className="flex flex-col items-start leading-tight">
                     <span className="ambience-label text-start">{t.label}</span>
-                    {t.auto && (
-                      <span className="text-[10px] text-muted-foreground">
-                        {isDaytime() ? "Jour \u00b7 Aurora" : "Nuit \u00b7 Deep Space"}
-                      </span>
-                    )}
                   </span>
                 </span>
                 {active && <Check className="h-4 w-4" />}

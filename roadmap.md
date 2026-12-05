@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Panneau couleur : remplacer Auto/Jour/Nuit/Aurora/Blanc nacré RGB par des codes courts sans changer les modes
+- [x] Rubriques : miroir argenté plein au centre, petite marge colorée et reflet des couleurs sur les bords intérieurs, textes fixes, bords néon ; bouton profil vidéo inchangé
+- [x] Chevron de retrait : beaucoup plus petit, rectangle à coins carrés
 - [x] Menu : repli après inactivité au grip accessible, réouverture sur ordinateur et téléphone
 - [x] Conserver le bouton du grip précédent et rétablir l’aspect précédent du chevron
 - [x] Téléphone : espacer les vidéos projetées sous la bannière et faire disparaître l’aide Ambiance après utilisation
