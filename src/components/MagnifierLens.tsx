@@ -108,7 +108,9 @@ const MagnifierLens = () => {
 
       const node = (e.target as HTMLElement | null)?.closest?.(TARGET_SELECTOR) as HTMLElement | null;
       const excluded = (e.target as HTMLElement | null)?.closest?.(EXCLUDE_SELECTOR);
-      const next = node && !excluded ? node : null;
+      const posterMenu = document.documentElement.dataset.menuBarPosters === "on"
+        && (e.target as HTMLElement | null)?.closest?.(".site-navbar");
+      const next = node && !excluded && !posterMenu ? node : null;
 
       if (next !== targetRef.current) {
         resetTarget();
@@ -119,6 +121,8 @@ const MagnifierLens = () => {
     };
 
     const onWheel = (e: WheelEvent) => {
+      if (document.documentElement.dataset.menuBarPosters === "on"
+        && (e.target as HTMLElement | null)?.closest?.(".site-navbar")) return;
       const el = targetRef.current;
       if (!el) return;
       e.preventDefault();
