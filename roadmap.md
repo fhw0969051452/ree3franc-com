@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Écran de chargement : contour de verre bombé comme le menu rapide autour de l’icône, reflet dessus et lueur colorée dessous ; vérifié dans le navigateur, non publié.
 - [x] Style de la capture (capsule colorée brillante sous verre bombé) remis par défaut ; bulle de verre translucide gardée comme choix « Boutons bulle de verre » en haut du panneau Ambiance, mémorisé par appareil ; vérifié, 3 tests réussis, non publié.
 - [x] Icône de l’application v31 : logo original entier sous une bulle de verre bombée transparente ; favicons et anciennes adresses v30 mises à jour ; publication nécessaire pour les domaines en ligne.
 - [x] (Désormais en option) Boutons en bulle de verre : centre clair translucide, couleur seulement en fin liseré irisé, bombé renforcé ; menu, panneau rapide et lecteur vérifiés, non publié.
