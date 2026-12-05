@@ -359,9 +359,9 @@ html:root:not([data-glass-finish="legacy"]):not(#mirror-paint):not(#mirror-rim):
     var(--rubric-mirror-glint),
     radial-gradient(120% 55% at 50% 4%, hsl(0 0% 100% / .95) 0%, hsl(0 0% 100% / .35) 38%, transparent 62%),
     radial-gradient(90% 40% at 50% 104%, hsl(0 0% 100% / .7) 0%, transparent 70%),
-    radial-gradient(140% 100% at 50% 50%, transparent 52%, hsl(var(--rubric-mirror-deep) / .55) 100%),
+    radial-gradient(140% 100% at 50% 50%, transparent 60%, hsl(var(--rubric-mirror-deep) / .3) 100%),
     linear-gradient(90deg, hsl(var(--rubric-mirror-deep) / .45) 0%, transparent 22%, hsl(0 0% 100% / .25) 50%, transparent 78%, hsl(var(--rubric-mirror-deep) / .45) 100%),
-    linear-gradient(180deg, hsl(210 14% 96%) 0%, hsl(210 10% 82%) 20%, hsl(214 10% 60%) 40%, hsl(218 20% 18%) 50%, hsl(215 12% 46%) 57%, hsl(212 10% 74%) 80%, hsl(210 14% 94%) 100%) !important;
+    linear-gradient(180deg, hsl(210 14% 96%) 0%, hsl(210 10% 84%) 20%, hsl(212 8% 68%) 40%, hsl(214 8% 46%) 50%, hsl(212 8% 60%) 57%, hsl(212 10% 74%) 80%, hsl(210 14% 94%) 100%) !important;
   background-size: 260% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
   background-position: 130% 0, 0 0, 0 0, 0 0, 0 0, 0 0 !important;
   background-blend-mode: screen, screen, screen, multiply, normal, normal;
