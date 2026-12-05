@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Panneau des fonds : 62 scènes réelles avec aperçus, molette vérifiée et toucher natif, verre transparent sans beige
+- [x] Clip fourni déjà présent : scène musicale uploaded-86, aucune duplication
+- [x] Retrait permanent dans le panneau, réservé au compte autorisé ; confirmation vérifiée sans effacer les vidéos existantes
 - [x] Réduire la barre et ses affiches, activer ce rendu par défaut et redimensionner par les bords comme la bannière
 - [x] Améliorer luminosité, contraste et couleurs des vidéos natives sans changer la résolution source ; lecteurs externes contrôlés par leur plateforme
 - [x] Supprimer entièrement la marge noire ajoutée : boutique, icônes installables et favicons ; logo précédent rétabli et vérifié

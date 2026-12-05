@@ -1,3 +1,5 @@
+- Expose slideshow permanent removal in the background picker only to authenticated admins, using existing protected appearance writes and persistent exclusion IDs so built-ins cannot be restored by panels; retain CDN objects referenced by older deployments.
+- Show the configured slideshow gallery publicly with on-demand muted previews and visible-only metadata loading; delegate wheel scrolling inside the background panel and reuse transparent panel tokens to avoid decoder overload and opaque interiors.
 - Keep navbar dimensions device-local and resize from all edges using clamped geometry; derive poster height from the chosen bar height so controls fit without scaling text or interrupting media.
 - Grade native video display through shared brightness/contrast/saturation tokens only; keep sources and playback untouched because display grading cannot increase source resolution.
 # Project architecture rules

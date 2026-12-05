@@ -32,6 +32,8 @@ export type BackgroundSlideshowConfig = {
   order: string[];
   /** Vidéos d'origine retirées du diaporama (elles peuvent être remises). */
   hidden: string[];
+  /** Permanent exclusions: never offered for restoration. */
+  deleted?: string[];
   /** Thème modifié d'une vidéo d'origine. */
   themes: Record<string, string>;
   uploads: UploadedBackgroundScene[];
@@ -78,6 +80,7 @@ export function normalizeBackgroundConfig(raw: unknown): BackgroundSlideshowConf
     mode: value.mode === 'manual' ? 'manual' : 'auto',
     order: strings(value.order),
     hidden: strings(value.hidden),
+    ...(Array.isArray(value.deleted) ? { deleted: strings(value.deleted) } : {}),
     themes,
     uploads,
   };
@@ -113,7 +116,7 @@ export function listBackgroundEntries(
     name: upload.name,
     hidden: false,
   }));
-  return [...fromCode, ...uploaded];
+  return [...fromCode, ...uploaded].filter(scene => !config.deleted?.includes(scene.id));
 }
 
 /** Vidéos réellement jouables : non retirées et avec une adresse. */
@@ -302,7 +305,26 @@ export async function deleteBackgroundScene(id: string): Promise<string | null> 
 }
 
 export const restoreBackgroundScene = (id: string) =>
-  saveBackgroundSlideshowConfig({ ...config, hidden: config.hidden.filter(h => h !== id) });
+  config.deleted?.includes(id) ? Promise.resolve("Cette vidéo a été retirée définitivement.") :
+    saveBackgroundSlideshowConfig({ ...config, hidden: config.hidden.filter(h => h !== id) });
+
+export function permanentlyExcludeBackgroundScene(current: BackgroundSlideshowConfig, id: string): BackgroundSlideshowConfig {
+  return { ...current, deleted: [...new Set([...(current.deleted ?? []), id])],
+    hidden: current.hidden.filter(value => value !== id), order: current.order.filter(value => value !== id),
+    uploads: current.uploads.filter(value => value.id !== id) };
+}
+
+/** Uses the same admin-write policy as the slideshow editor; no anonymous bypass. */
+export async function permanentlyDeleteBackgroundScene(id: string): Promise<string | null> {
+  await loadBackgroundSlideshowConfig(true);
+  const upload = config.uploads.find(value => value.id === id);
+  const error = await saveBackgroundSlideshowConfig(permanentlyExcludeBackgroundScene(config, id));
+  if (error || !upload) return error;
+  const { error: storageError } = await supabase.storage.from(BACKGROUND_BUCKET).remove([upload.path, ...(upload.posterPath ? [upload.posterPath] : [])]);
+  delete signed[upload.path];
+  if (upload.posterPath) delete signed[upload.posterPath];
+  return storageError ? "Vidéo retirée du site ; le fichier n’a pas pu être effacé du stockage." : null;
+}
 
 export function setBackgroundSceneTheme(id: string, theme: string) {
   const isUpload = config.uploads.some(u => u.id === id);

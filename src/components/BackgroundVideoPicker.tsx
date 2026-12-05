@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ChangeEvent, type DragEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus, Trash2, GripVertical, ArrowLeft, ArrowRight, ArrowDownToLine, Gem, Sparkles } from "lucide-react";
@@ -8,6 +8,8 @@ import { LegacyAmbiencePalette } from "@/components/LegacyAmbiencePalette";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import "./SettingsPearlPanels.css";
 import BannerMediaManager from "@/components/BannerMediaManager";
+import BackgroundSceneRemoval from "@/components/BackgroundSceneRemoval";
+import BackgroundMediaPreview from "@/components/BackgroundMediaPreview";
 import { BorderModeButtons } from "@/components/BorderBackground";
 import { useLocale } from "@/contexts/LocaleContext";
 import { menuText } from "@/lib/menuI18n";
@@ -68,6 +70,26 @@ const shrinkImage = (file: File): Promise<string> =>
 
 export const BackgroundVideoPicker = () => {
   const [open, setOpen] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const panel = panelRef.current;
+    if (!panel) return;
+    const wheel = (event: WheelEvent) => {
+      let element = event.target instanceof Element ? event.target.parentElement : null;
+      while (element && element !== panel) {
+        if (getComputedStyle(element).overflowX === "auto" && element.scrollWidth > element.clientWidth + 1) {
+          const delta = (Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY) * (event.deltaMode === 1 ? 16 : 1);
+          element.scrollLeft += delta;
+          event.preventDefault(); event.stopPropagation(); return;
+        }
+        element = element.parentElement;
+      }
+      event.stopPropagation();
+    };
+    panel.addEventListener("wheel", wheel, { passive: false });
+    return () => panel.removeEventListener("wheel", wheel);
+  }, [open]);
   const { locale } = useLocale();
   const languageLabel = UI_LANGUAGES.find((language) => language.code === locale)?.label ?? locale.toUpperCase();
   const location = useLocation();
@@ -254,6 +276,7 @@ export const BackgroundVideoPicker = () => {
             data-testid="background-video-carousel"
           >
             <div
+              ref={panelRef}
               className="background-picker-panel glass-clear-panel glass-tilt w-full max-w-2xl max-h-[72vh] overflow-y-auto rounded-3xl p-4"
               data-panel-mode={lightPanel ? "light" : "dark"}
               onClick={(event) => event.stopPropagation()}
@@ -403,6 +426,7 @@ export const BackgroundVideoPicker = () => {
                 </button>
               </div>
 
+              <BackgroundSceneRemoval />
               <BannerMediaManager />
 
               <div className="mb-4 rounded-2xl border border-white/15 p-3" data-testid="background-slideshow-manager">
@@ -497,10 +521,8 @@ export const BackgroundVideoPicker = () => {
                 {BACKGROUND_VIDEOS.map((video) => {
                   const active = video.id === current;
                   return (
-                    <button
+                    <div
                       key={video.id}
-                      type="button"
-                      onClick={() => choose(video.id)}
                       className={cn(
                         "background-picker-video-card group relative w-56 shrink-0 snap-start overflow-hidden rounded-2xl border transition",
                         active
@@ -508,26 +530,14 @@ export const BackgroundVideoPicker = () => {
                           : "border-white/15 hover:border-emerald-300/60",
                       )}
                       data-testid={`background-video-option-${video.id}`}
-                      aria-pressed={active}
+                      data-active={active}
                     >
-                      {video.mediaType === "image" ? (
-                        <img src={video.url} className="aspect-video w-full object-cover" alt="" />
-                      ) : (
-                        <video
-                          src={video.url}
-                          className="aspect-video w-full object-cover"
-                          muted
-                          loop
-                          playsInline
-                          autoPlay
-                          preload="metadata"
-                        />
-                      )}
-                      <span className="flex items-center justify-between gap-2 px-3 py-2 text-left font-orbitron text-[0.65rem] uppercase tracking-[0.14em] text-emerald-100">
+                      <BackgroundMediaPreview url={video.url} image={video.mediaType === "image"} />
+                      <Button variant="ghost" onClick={() => choose(video.id)} aria-pressed={active} className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs">
                         {video.label}
                         {active && <Check className="h-3.5 w-3.5 text-emerald-300" />}
-                      </span>
-                    </button>
+                      </Button>
+                    </div>
                   );
                 })}
               </div>

@@ -1,10 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { applyManualOrder, buildBackgroundScenes, listBackgroundEntries, normalizeBackgroundConfig, EMPTY_BACKGROUND_CONFIG } from '@/lib/backgroundSlideshowConfig';
+import { applyManualOrder, buildBackgroundScenes, listBackgroundEntries, normalizeBackgroundConfig, permanentlyExcludeBackgroundScene, EMPTY_BACKGROUND_CONFIG } from '@/lib/backgroundSlideshowConfig';
 import { GENERATED_BACKGROUND_SCENES } from '@/lib/generatedBackgroundScenes';
 
 const upload = { id: 'admin-1', path: '1.mp4', posterPath: '1.jpg', name: 'nouvelle.mp4', theme: 'vaisseau', added: 20261121 };
 
 describe('diaporama géré depuis la page admin', () => {
+  it('permanent removal excludes built-ins from playback and restoration lists', () => {
+    const config = permanentlyExcludeBackgroundScene({ ...EMPTY_BACKGROUND_CONFIG, order: ['uploaded-04'], hidden: ['uploaded-04'] }, 'uploaded-04');
+    expect(config.deleted).toEqual(['uploaded-04']);
+    expect(config.order).toEqual([]);
+    expect(listBackgroundEntries(config, {}).some(s => s.id === 'uploaded-04')).toBe(false);
+    expect(buildBackgroundScenes(normalizeBackgroundConfig(config), {}).some(s => s.id === 'uploaded-04')).toBe(false);
+  });
+  it('permanent removal drops uploaded files from the published list', () => {
+    const config = permanentlyExcludeBackgroundScene({ ...EMPTY_BACKGROUND_CONFIG, uploads: [upload] }, 'admin-1');
+    expect(config.uploads).toEqual([]);
+    expect(config.deleted).toEqual(['admin-1']);
+  });
   it('sans réglage, toutes les vidéos d’origine sont jouées', () => {
     expect(buildBackgroundScenes(EMPTY_BACKGROUND_CONFIG, {})).toHaveLength(GENERATED_BACKGROUND_SCENES.length);
   });

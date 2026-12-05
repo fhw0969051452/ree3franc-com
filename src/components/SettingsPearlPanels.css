@@ -1,14 +1,13 @@
-html:root body .background-picker-panel[data-panel-mode="light"] {
-  border: 1px solid rgba(255, 255, 255, 0.72) !important;
-  background:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.48) 48%, rgba(226, 239, 255, 0.4)) !important;
-  color: #182534 !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.34),
-    0 18px 54px -28px rgba(7, 16, 30, 0.72) !important;
-  backdrop-filter: blur(28px) saturate(1.42) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(1.42) !important;
+html:root body .background-picker-panel.background-picker-panel[data-panel-mode] {
+  border: 1px solid var(--mode-panel-border) !important;
+  background: var(--mode-panel-glass) !important;
+  color: var(--mode-panel-text) !important;
+  box-shadow: var(--mode-panel-shadow) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
 html:root body .background-picker-panel[data-panel-mode="light"] :is(p, label):not(.shop-rgb-text) {
@@ -134,3 +133,14 @@ html:root body .site-mode-pearl-panel .site-mode-card-art {
     transition: none !important;
   }
 }
+
+/* Match the quick-menu glass all the way through, without opaque inner bands. */
+html:root body .background-picker-panel[data-panel-mode] :is(section, [data-testid="background-slideshow-manager"], [data-testid="background-border-section"], [data-testid="background-panel-mode"], [data-testid="footer-banner-options"]) {
+  background: transparent !important;
+  border-color: var(--mode-panel-border) !important;
+  box-shadow: none !important;
+}
+html:root body .background-picker-panel[data-panel-mode] :is(h2,h3,p,label,span) { color: var(--mode-panel-text) !important; -webkit-text-fill-color: var(--mode-panel-text) !important; }
+html:root body .background-picker-panel[data-panel-mode] :is(.background-picker-image-card,.background-picker-video-card,article) { background: var(--mode-panel-surface) !important; border-color: var(--mode-panel-border) !important; }
+.background-picker-panel::-webkit-scrollbar, .background-picker-panel *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.background-picker-panel .overflow-x-auto { scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x; contain: paint; }
