@@ -60,3 +60,5 @@
 - [x] Panneau des fonds : liste verticale légère à cocher pour retirer vidéos et images
 - [x] Inclure les médias de la bannière flottante dans la sélection de retrait
 - [x] Vérifier défilement fluide et retrait réservé aux administrateurs
+
+- [x] Ajouter les miniatures vidéo manquantes sans bloquer le panneau

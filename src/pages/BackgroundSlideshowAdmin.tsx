@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { PageShell } from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import MediaThumbnail from "@/components/MediaThumbnail";
 import { useAuth } from "@/contexts/AuthContext";
 import { cn } from "@/lib/utils";
 import {
@@ -170,7 +171,7 @@ export default function BackgroundSlideshowAdmin() {
                 <div className="flex min-w-0 w-full items-center gap-2 sm:w-auto sm:flex-1">
                   <span className="w-7 text-center text-sm tabular-nums text-muted-foreground">{index + 1}</span>
                   <button type="button" onClick={() => setPreviewId(previewId === entry.id ? null : entry.id)} className="relative h-12 w-20 shrink-0 overflow-hidden rounded-md bg-muted" aria-label={`Aperçu de ${entry.name}`}>
-                    {entry.poster ? <img src={entry.poster} alt="" loading="lazy" className="h-full w-full object-cover" /> : <Film className="m-auto h-5 w-5 text-muted-foreground" />}
+                    <MediaThumbnail url={entry.url} poster={entry.poster} />
                     <Eye className="absolute bottom-1 right-1 h-3.5 w-3.5 text-foreground drop-shadow" />
                   </button>
                   <div className="min-w-0 flex-1">

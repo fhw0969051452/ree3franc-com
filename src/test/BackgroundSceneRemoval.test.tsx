@@ -8,8 +8,9 @@ const removeImage = vi.hoisted(() => vi.fn());
 const removeBanner = vi.hoisted(() => vi.fn());
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => ({ user: state.role ? { role: state.role } : null }) }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+vi.mock("@/components/MediaThumbnail", () => ({ default: () => null }));
 vi.mock("@/lib/footerBannerMedia", () => ({
-  BANNER_MEDIA_EVENT: "test-banner-change", loadBannerMedia: async () => {}, removeBannerMedia: removeBanner,
+  BANNER_MEDIA_EVENT: "test-banner-change", loadBannerMedia: async () => {}, removeBannerMedia: removeBanner, resolveBannerMediaUrl: async () => undefined,
   getBannerMediaState: () => ({ items: state.bannerRemoved ? [] : [{ id: "banner-1", kind: "video", name: "Clip bannière", url: "/banner.mp4" }] }),
 }));
 vi.mock("@/lib/backgroundSlideshowConfig", () => ({

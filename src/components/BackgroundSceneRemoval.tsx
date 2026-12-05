@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Film, ImageIcon, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Trash2 } from "lucide-react";
+import MediaThumbnail from "./MediaThumbnail";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { BACKGROUND_SLIDESHOW_EVENT, getBackgroundSlideshowConfig, getBackgroundMediaUrls, listBackgroundEntries, loadBackgroundSlideshowConfig, permanentlyDeleteBackgroundScene, permanentlyDeleteBackgroundMedia, themeLabel, type BackgroundSlideshowEntry } from "@/lib/backgroundSlideshowConfig";
-import { BANNER_MEDIA_EVENT, getBannerMediaState, loadBannerMedia, removeBannerMedia } from "@/lib/footerBannerMedia";
+import { BANNER_MEDIA_EVENT, getBannerMediaState, loadBannerMedia, removeBannerMedia, resolveBannerMediaUrl } from "@/lib/footerBannerMedia";
 import type { BackgroundVideoOption } from "@/lib/backgroundVideos";
 
 type MediaRow = { key: string; id: string; name: string; kind: "video" | "image"; group: "scene" | "background" | "banner"; url?: string; poster?: string };
@@ -17,6 +18,7 @@ export default function BackgroundSceneRemoval({ backgrounds = [] }: { backgroun
   const authorized = user?.role === "admin";
   const [entries, setEntries] = useState<BackgroundSlideshowEntry[]>([]);
   const [banner, setBanner] = useState(getBannerMediaState);
+  const [bannerUrls, setBannerUrls] = useState<Record<string, string>>({});
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
   const [query, setQuery] = useState("");
@@ -39,13 +41,23 @@ export default function BackgroundSceneRemoval({ backgrounds = [] }: { backgroun
       seen.add(item.url);
       return true;
     }).map(item => ({ key: `background:${item.id}`, id: item.id, name: item.label, kind: item.mediaType === "image" ? "image" : "video", group: "background", url: item.url }));
-    const banners: MediaRow[] = banner.items.map(item => ({ key: `banner:${item.id}`, id: item.id, name: item.name, kind: item.kind, group: "banner", url: item.url }));
+    const banners: MediaRow[] = banner.items.map(item => ({ key: `banner:${item.id}`, id: item.id, name: item.name, kind: item.kind, group: "banner", url: item.url || bannerUrls[item.id] }));
     return [...scenes, ...others, ...banners];
-  }, [entries, backgrounds, banner.items]);
+  }, [entries, backgrounds, banner.items, bannerUrls]);
   const filtered = rows.filter(row => `${row.name} ${row.id} ${row.kind === "image" ? "image" : "vidéo"} ${row.group === "banner" ? "bannière" : "fond"}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, pages - 1);
   const visible = filtered.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
+  const visibleBannerIds = visible.filter(row => row.group === "banner" && !row.url).map(row => row.id).join(",");
+  useEffect(() => {
+    let alive = true;
+    const ids = visibleBannerIds.split(",");
+    void Promise.all(banner.items.filter(item => ids.includes(item.id)).map(async item => ({ id: item.id, url: await resolveBannerMediaUrl(item) }))).then(results => {
+      if (!alive) return;
+      setBannerUrls(previous => ({ ...previous, ...Object.fromEntries(results.filter(item => item.url).map(item => [item.id, item.url])) }));
+    });
+    return () => { alive = false; };
+  }, [visibleBannerIds, banner.items]);
   const chosen = rows.filter(row => selected.has(row.key));
   const toggle = (key: string, checked: boolean) => setSelected(previous => { const next = new Set(previous); if (checked) next.add(key); else next.delete(key); return next; });
   const remove = async () => {
@@ -78,7 +90,7 @@ export default function BackgroundSceneRemoval({ backgrounds = [] }: { backgroun
       {visible.map(row => <li key={row.key} data-scene={row.id} className="flex min-h-16 items-center gap-3 border-b border-border py-2">
         {authorized && <Checkbox data-no-glass aria-label={`Sélectionner ${row.name}`} checked={selected.has(row.key)} disabled={busy} onCheckedChange={checked => toggle(row.key, checked === true)} />}
         <div className="flex h-12 w-16 shrink-0 items-center justify-center overflow-hidden rounded bg-muted">
-          {row.poster || (row.kind === "image" && row.url) ? <img src={row.poster || row.url} alt="" loading="lazy" className="h-full w-full object-contain" /> : row.kind === "video" ? <Film className="h-5 w-5 text-muted-foreground" /> : <ImageIcon className="h-5 w-5 text-muted-foreground" />}
+          <MediaThumbnail url={row.url} poster={row.poster} image={row.kind === "image"} />
         </div>
         <div className="min-w-0 flex-1"><p className="break-words text-xs font-semibold">{row.name}</p><p className="text-xs text-muted-foreground">{row.group === "banner" ? "Bannière flottante" : row.group === "scene" ? "Diaporama vidéo" : "Fond du site"} · {row.kind === "image" ? "Image" : "Vidéo"}</p></div>
       </li>)}
