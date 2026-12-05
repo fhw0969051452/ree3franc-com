@@ -25,7 +25,7 @@ describe('generated full-background playlist', () => {
     }
   });
   it('no longer contains the removed two-wolves oasis clip nor the woman jet ski pool clip', () => {
-    expect(TOTAL).toBe(62);
+    expect(TOTAL).toBe(61);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-11')).toBe(false);
   });
@@ -45,9 +45,9 @@ describe('generated full-background playlist', () => {
   it('alternates themes, puts the newest clips first per theme and keeps wolves at the end of the cycle', () => {
     for (let seed = 1; seed <= 50; seed++) {
       const ordered = orderBackgroundScenes(GENERATED_BACKGROUND_SCENES, seeded(seed));
-      expect(ordered.slice(0, 5).map(scene => scene.theme)).toEqual(['musique', 'combat', 'femme', 'vaisseau-mer', 'heros']);
+      expect(ordered.slice(0, 5).map(scene => scene.theme)).toEqual(['ville', 'combat', 'femme', 'vaisseau-mer', 'heros']);
       // The new Anubis battle, heroine, spaceship and heroes open the cycle.
-      expect(ordered[0].id).toBe('uploaded-86');
+      expect(['uploaded-76', 'uploaded-77', 'uploaded-78']).toContain(ordered[0].id);
       expect(ordered[1].id).toBe('uploaded-84');
       expect(ordered[2].id).toBe('uploaded-72');
       expect(ordered[3].id).toBe('uploaded-71');
@@ -114,8 +114,10 @@ describe('generated full-background playlist', () => {
     const first = getMixedBackgroundScenes().map(scene => scene.id);
     expect(getMixedBackgroundScenes().map(scene => scene.id)).toEqual(first);
   });
-  it('adds video 3 only to the site slideshow, never shop videos 1 and 2', () => {
-    expect(GENERATED_BACKGROUND_SCENES.filter(scene => scene.url.includes('261205-003.mp4'))).toHaveLength(1);
+  it('excludes the removed luminous-pad musician even from a saved cycle', () => {
+    localStorage.setItem('central:uploaded-background-order:2026-12-05b', JSON.stringify(['uploaded-86', ...GENERATED_BACKGROUND_SCENES.map(scene => scene.id)]));
+    expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.id === 'uploaded-86')).toBe(false);
+    expect(getMixedBackgroundScenes().some(scene => scene.url.includes('261205-003.mp4'))).toBe(false);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => /261205-00[12]\.mp4/.test(scene.url))).toBe(false);
   });
   it('returns to the first scene only after the full cycle', () => {

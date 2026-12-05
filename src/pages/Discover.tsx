@@ -1,18 +1,6 @@
 import { useEffect } from "react";
-import "./Discover.css";
 import { PageShell } from "@/components/PageShell";
-import { Carousel3DSection } from "@/components/Carousel3DSection";
 import { getSiteOrigin } from "@/lib/siteOrigin";
-import shopLeftVideo from "@/assets/shop-left-video.mp4.asset.json";
-import shopCenterVideo from "@/assets/shop-center-video.mp4.asset.json";
-import magasinBordDroitHaut from "@/assets/magasin-bord-droit-haut.mp4.asset.json";
-
-const MONDE_VIDEOS = [
-  { id: "monde-video-1", title: "Monde 01", video: shopLeftVideo.url },
-  { id: "monde-video-2", title: "Monde 02", video: shopCenterVideo.url },
-  { id: "monde-video-3", title: "Monde 03", video: magasinBordDroitHaut.url },
-];
-
 /**
  * /monde — Page Monde.
  * Contenu retiré pour refonte ultérieure : seule la rubrique
@@ -52,14 +40,6 @@ const Discover = () => {
   return (
     <PageShell>
       <main className="min-h-[60vh]" data-testid="monde-page">
-        <section className="relative mx-auto w-full max-w-[1600px] px-4 pt-8 lg:px-8" data-testid="monde-video-carousel">
-          <Carousel3DSection
-            items={MONDE_VIDEOS}
-            className="h-[440px] sm:h-[560px]"
-            hint="Faites glisser pour tourner"
-            showLabels={false}
-          />
-        </section>
       </main>
     </PageShell>
   );

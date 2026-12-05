@@ -62,3 +62,6 @@
 - [x] Vérifier défilement fluide et retrait réservé aux administrateurs
 
 - [x] Ajouter les miniatures vidéo manquantes sans bloquer le panneau
+
+- [x] Retirer les trois vidéos de Monde et le musicien au pad lumineux du diaporama, vérifier les listes et la page
+- [x] Retirer le texte Android · iPhone · iPad du panneau Mode site

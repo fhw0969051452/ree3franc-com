@@ -4,9 +4,9 @@ beforeEach(() => { vi.resetModules(); localStorage.clear(); });
 afterEach(() => vi.restoreAllMocks());
 
 describe('automatic video cycle renewal', () => {
-  it('starts the background on the latest video, uploaded-86 from December 5', async () => {
+  it('starts the background on the newest remaining batch after the musician removal', async () => {
     const lib = await import('@/lib/generatedBackgroundScenes');
-    expect(lib.getMixedBackgroundScenes()[0]?.id).toBe('uploaded-86');
+    expect(lib.getMixedBackgroundScenes()[0]?.added).toBe(20261204);
   });
   it('draws a new banner order after the complete cycle rather than rotating it forever', async () => {
     const random = vi.spyOn(Math, 'random').mockReturnValue(0.42);
