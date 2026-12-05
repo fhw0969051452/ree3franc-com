@@ -624,8 +624,13 @@ html:root:not([data-glass-finish="legacy"]):not(#neon-menu-scope):not(#neon-menu
 ) :is(span, .capture-pill-text) {
   color: hsl(var(--rubric-neon-white)) !important;
   -webkit-text-fill-color: currentColor !important;
-  -webkit-text-stroke: .25px color-mix(in srgb, var(--luxury-c) 64%, hsl(var(--rubric-neon-core)));
-  text-shadow: 0 -1px 0 hsl(var(--rubric-neon-white) / .95), 0 1px 0 color-mix(in srgb, var(--luxury-a) 55%, hsl(var(--rubric-neon-core))), 0 2px 0 color-mix(in srgb, var(--luxury-b) 55%, hsl(var(--rubric-neon-core))) !important;
+  -webkit-text-stroke: 0 !important;
+  background: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  filter: none !important;
+  font-weight: 700 !important;
+  text-shadow: var(--rubric-pearl-letter-relief) !important;
 }
 html:root:not([data-glass-finish="legacy"]):not(#neon-menu-scope):not(#neon-menu-surface):not(#neon-menu-rim):not(#neon-menu-depth) body :is(
   .site-navbar .nav-primary-links a, .site-navbar .nav-theme-chip-active,

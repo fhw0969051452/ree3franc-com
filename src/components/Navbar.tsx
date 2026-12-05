@@ -634,8 +634,8 @@ export const Navbar = () => {
                       {item.label ? (
                         <span
                           key={`desktop-label-${index}`}
-                          className="inline-block whitespace-nowrap text-xs font-semibold"
-                          style={{ color: DESTINATION_COLORS[item.to] ?? FALLBACK_RUBRIC_COLOR, textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
+                          className="nav-rubric-label inline-block whitespace-nowrap text-xs font-semibold"
+                          style={{ color: DESTINATION_COLORS[item.to] ?? FALLBACK_RUBRIC_COLOR }}
                         >
                           {item.label}
                         </span>
@@ -655,8 +655,8 @@ export const Navbar = () => {
                 >
                   <span
                     key="desktop-cta"
-                    className="inline-flex items-center gap-2 text-xs font-semibold"
-                    style={{ color: DESTINATION_COLORS[rotatingCta.to] ?? FALLBACK_RUBRIC_COLOR, textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}
+                    className="nav-rubric-label inline-flex items-center gap-2 text-xs font-semibold"
+                    style={{ color: DESTINATION_COLORS[rotatingCta.to] ?? FALLBACK_RUBRIC_COLOR }}
                   >
                     {rotatingCta.label || <CtaIcon className="h-4 w-4" aria-hidden="true" />}
                     <ChevronRight className="h-4 w-4" />

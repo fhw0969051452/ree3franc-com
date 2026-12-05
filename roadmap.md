@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Rubriques principales et capsule tournante harmonisées : même relief blanc patiné clair, lettres renforcées, ancien halo noir retiré à la source ; 11 libellés et capture Cinéma vérifiés, 12 tests réussis, compilation OK ; non publié.
 - [x] Même verre patiné brillant sur chaque rubrique à gauche et ses textes blancs en relief ; 11 libellés vérifiés sur Monde, rendu partagé avec le panneau rapide.
 - [x] Ambiance : ancien aspect activable et mémorisé sans changer palette/médias ; surfaces antérieures restaurées, nouveau verre patiné blanc brillant et lettres en relief sans halo noir ; ordinateur/téléphone et rechargement vérifiés, 15 tests réussis ; non publié.
 - [x] Autres boutons du menu et du panneau de menu rapide : même finition sans fond noir, teintes de l'ambiance en verre translucide sans remplissage opaque, liseré animé et relief conservés ; textes blancs rendus lisibles par une ombre sombre ; 10 types de boutons contrôlés (aucun fond noir), panneau des rubriques ouvert et 13 liens vérifiés, 16 tests réussis, compilation OK ; non publié.
