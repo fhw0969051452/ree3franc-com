@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Réduire la barre et ses affiches, activer ce rendu par défaut et redimensionner par les bords comme la bannière
+- [x] Améliorer luminosité, contraste et couleurs des vidéos natives sans changer la résolution source ; lecteurs externes contrôlés par leur plateforme
 - [x] Supprimer entièrement la marge noire ajoutée : boutique, icônes installables et favicons ; logo précédent rétabli et vérifié
 - [x] Ajouter la vidéo de danse au Magasin, nouvelle vidéo en tête puis les trois vidéos conservées
 - [x] Agrandir encore la hauteur de la bannière vidéo du Magasin (560 px), vérifiée sur ordinateur et téléphone

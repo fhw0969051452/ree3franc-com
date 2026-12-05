@@ -1,6 +1,6 @@
 import { Rubrics3DCarousel } from "./Rubrics3DCarousel";
 import { useMenuGlassCycle } from "@/hooks/useMenuGlassCycle";
-import { clampNavFloat, loadNavFloat, saveNavFloat, type NavFloat } from "@/lib/navFloat";
+import { clampNavFloat, loadNavFloat, saveNavFloat, resizeNavFloat, type NavFloat, type NavResizeEdge } from "@/lib/navFloat";
 import {
   MENU_MIRROR_EVENT,
   readMenuMirror,
@@ -183,16 +183,16 @@ export const Navbar = () => {
   const panelGestureRef = useRef<{ mode: "move" | "resize"; edge?: string; startX: number; startY: number; start: PanelRect } | null>(null);
   const [navVisible, setNavVisible] = useState(true);
   const [navFloat, setNavFloat] = useState<NavFloat | null>(loadNavFloat);
-  const floatGesture = useRef<{ mode: "move" | "resize"; sx: number; sy: number; start: NavFloat } | null>(null);
+  const floatGesture = useRef<{ mode: "move" | "resize"; edge: NavResizeEdge; sx: number; sy: number; start: NavFloat } | null>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const startFloat = (mode: "move" | "resize") => (event: ReactPointerEvent<HTMLElement>) => {
+  const startFloat = (mode: "move" | "resize", edge: NavResizeEdge = "se") => (event: ReactPointerEvent<HTMLElement>) => {
     event.preventDefault();
     event.stopPropagation();
     event.currentTarget.setPointerCapture(event.pointerId);
     const rect = headerRef.current?.getBoundingClientRect();
-    const startWidth = Math.min(rect?.width ?? 960, 1000, window.innerWidth - 8);
-    const start = navFloat ?? { x: Math.round((window.innerWidth - startWidth) / 2), y: rect?.top ?? 8, width: startWidth };
-    floatGesture.current = { mode, sx: event.clientX, sy: event.clientY, start };
+    const startWidth = Math.min(rect?.width ?? 960, window.innerWidth - 8);
+    const start = { ...(navFloat ?? { x: rect?.left ?? 4, y: rect?.top ?? 8, width: startWidth }), height: navFloat?.height ?? rect?.height ?? 102 };
+    floatGesture.current = { mode, edge, sx: event.clientX, sy: event.clientY, start };
     setNavFloat(clampNavFloat(start, rect?.height));
   };
   const moveFloat = (event: ReactPointerEvent<HTMLElement>) => {
@@ -201,7 +201,7 @@ export const Navbar = () => {
     const dx = event.clientX - g.sx;
     const dy = event.clientY - g.sy;
     const h = headerRef.current?.getBoundingClientRect().height;
-    setNavFloat(clampNavFloat(g.mode === "move" ? { ...g.start, x: g.start.x + dx, y: g.start.y + dy } : { ...g.start, width: g.start.width + dx }, h));
+    setNavFloat(g.mode === "move" ? clampNavFloat({ ...g.start, x: g.start.x + dx, y: g.start.y + dy }, h) : resizeNavFloat(g.start, g.edge, dx, dy));
   };
   const endFloat = () => {
     if (!floatGesture.current) return;
@@ -581,7 +581,7 @@ export const Navbar = () => {
         className={cn("site-navbar fixed z-50 px-2 pt-2 sm:px-3 lg:px-4", !navVisible && !navFloat && "site-navbar--idle-hidden")}
         data-nav-position={navFloat ? "top" : navPosition}
         data-nav-free={navFloat ? "true" : undefined}
-        style={navFloat ? { left: navFloat.x, top: navFloat.y, width: navFloat.width, right: "auto", bottom: "auto" } : undefined}
+        style={navFloat ? { left: navFloat.x, top: navFloat.y, width: navFloat.width, right: "auto", bottom: "auto", "--nav-poster-height": `${Math.max(50, (navFloat.height ?? 114) - 38)}px` } as React.CSSProperties : undefined}
         data-nav-visible={navVisible || navFloat ? "true" : "false"}
         onPointerEnter={onNavPointerEnter}
         onPointerLeave={onNavPointerLeave}
@@ -594,8 +594,8 @@ export const Navbar = () => {
       >
         <div className="mx-auto w-full max-w-[95vw] sm:max-w-[98vw] lg:max-w-[1600px] xl:max-w-[1800px] 2xl:max-w-[1920px]">
           <div className="relative">
-            <button
-              type="button"
+            <Button
+              variant="ghost" size="icon"
               className="nav-float-grip"
               data-tr-force aria-label="Déplacer la barre de menu (double-clic : position d'origine)"
               title="Glisser pour déplacer la barre · double-clic pour la remettre en place"
@@ -606,20 +606,21 @@ export const Navbar = () => {
               onPointerUp={endFloat}
               onPointerCancel={endFloat}
               onDoubleClick={resetFloat}
-            ><GripHorizontal className="h-4 w-4" aria-hidden="true" /></button>
-            {navFloat && (
+            ><GripHorizontal className="h-4 w-4" aria-hidden="true" /></Button>
+            {(["n", "s", "e", "w", "ne", "nw", "se", "sw"] as NavResizeEdge[]).map(edge => (
               <div
+                key={edge}
                 role="separator"
-                aria-orientation="vertical"
-                aria-label="Ajuster la largeur de la barre de menu"
-                className="nav-float-resize"
-                data-testid="nav-float-resize"
-                onPointerDown={startFloat("resize")}
+                aria-orientation={edge === "n" || edge === "s" ? "horizontal" : "vertical"}
+                aria-label="Redimensionner la barre de menu"
+                className={`nav-float-resize nav-float-resize-${edge}`}
+                data-testid={`nav-float-resize-${edge}`}
+                onPointerDown={startFloat("resize", edge)}
                 onPointerMove={moveFloat}
                 onPointerUp={endFloat}
                 onPointerCancel={endFloat}
               />
-            )}
+            ))}
             <div ref={navShellRef} className="nav-theme-shell nav-bar-shell flex min-h-[56px] items-center gap-2 rounded-[1.35rem] px-3 py-2 sm:min-h-[64px] sm:px-4 lg:px-5 xl:px-6">
               <span className="nav-cloud nav-cloud-1" aria-hidden="true" />
               <span className="nav-cloud nav-cloud-2" aria-hidden="true" />

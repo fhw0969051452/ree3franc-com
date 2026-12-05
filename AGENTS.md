@@ -1,3 +1,5 @@
+- Keep navbar dimensions device-local and resize from all edges using clamped geometry; derive poster height from the chosen bar height so controls fit without scaling text or interrupting media.
+- Grade native video display through shared brightness/contrast/saturation tokens only; keep sources and playback untouched because display grading cannot increase source resolution.
 # Project architecture rules
 - Scope enhanced glass styles by a startup-applied device-local finish attribute, restoring pre-enhancement surfaces in legacy mode; keep this preference independent of palettes and media to preserve older appearances without reloads.
 - Apply the unified pearl finish (default coloured capsule; optional device-local data-button-glass="bulb") through shared CSS tokens and native-control selectors with explicit media, swatch, gesture and state exclusions; keep reading text stationary and preserve geometry so global skin changes cannot break interactions.

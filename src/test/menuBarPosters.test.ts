@@ -12,10 +12,10 @@ describe("menu bar poster layout preference", () => {
     document.documentElement.removeAttribute("data-menu-bar-posters");
   });
 
-  it("keeps the usual pill buttons by default", () => {
-    expect(readMenuBarPosters()).toBe("off");
+  it("uses compact posters by default", () => {
+    expect(readMenuBarPosters()).toBe("on");
     applyMenuBarPosters();
-    expect(document.documentElement.dataset.menuBarPosters).toBe("off");
+    expect(document.documentElement.dataset.menuBarPosters).toBe("on");
   });
 
   it("remembers the poster bar after reloading the preference", () => {
@@ -41,6 +41,6 @@ describe("menu bar poster layout preference", () => {
 
   it("ignores an unknown stored value", () => {
     localStorage.setItem(MENU_BAR_POSTERS_KEY, "sideways");
-    expect(readMenuBarPosters()).toBe("off");
+    expect(readMenuBarPosters()).toBe("on");
   });
 });

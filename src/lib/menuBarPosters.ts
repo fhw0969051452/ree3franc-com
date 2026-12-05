@@ -3,8 +3,8 @@ export const MENU_BAR_POSTERS_EVENT = "site-menu-bar-posters-change";
 export type MenuBarPosters = "off" | "on";
 
 export function readMenuBarPosters(): MenuBarPosters {
-  try { return localStorage.getItem(MENU_BAR_POSTERS_KEY) === "on" ? "on" : "off"; }
-  catch { return "off"; }
+  try { return localStorage.getItem(MENU_BAR_POSTERS_KEY) === "off" ? "off" : "on"; }
+  catch { return "on"; }
 }
 
 export function applyMenuBarPosters(value = readMenuBarPosters()) {
