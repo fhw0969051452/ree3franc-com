@@ -1,5 +1,6 @@
 import { Rubrics3DCarousel } from "./Rubrics3DCarousel";
 import { useMenuGlassCycle } from "@/hooks/useMenuGlassCycle";
+import { useMenuRetraction } from "@/hooks/useMenuRetraction";
 import { clampNavFloat, loadNavFloat, saveNavFloat, resizeNavFloat, type NavFloat, type NavResizeEdge } from "@/lib/navFloat";
 import {
   MENU_MIRROR_EVENT,
@@ -99,11 +100,6 @@ const FALLBACK_RUBRIC_COLOR = "#60a5fa";
 
 const desktopSlotCount = 10;
 const menuRotationIntervalMs = 10000;
-const NAV_IDLE_MS = 60000;
-const NAV_HOVER_COLLAPSE_MS = 2500;
-const HOVER_MEDIA_QUERY = "(hover: hover) and (pointer: fine)";
-const prefersHover = () =>
-  typeof window !== "undefined" && window.matchMedia?.(HOVER_MEDIA_QUERY)?.matches === true;
 const NAV_POSITION_KEY = "lovanet.nav.position";
 const NAV_POSITION_DEFAULT_VERSION_KEY = "ree3franc.nav.position-default-version";
 const NAV_POSITION_DEFAULT_VERSION = "top-v2";
@@ -186,11 +182,18 @@ export const Navbar = () => {
     return defaultPanelRect();
   });
   const panelGestureRef = useRef<{ mode: "move" | "resize"; edge?: string; startX: number; startY: number; start: PanelRect } | null>(null);
-  const [navVisible, setNavVisible] = useState(true);
   const [navFloat, setNavFloat] = useState<NavFloat | null>(loadNavFloat);
   const floatGesture = useRef<{ mode: "move" | "resize"; edge: NavResizeEdge; sx: number; sy: number; start: NavFloat; moved: boolean } | null>(null);
   const gripTapRef = useRef<{ time: number; pointerType: string } | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const [gripAnchor, setGripAnchor] = useState({ x: 24, y: 24 });
+  const { visible: navVisible, reveal: revealNav, schedule: scheduleNavCollapse } = useMenuRetraction(() => {
+    if (floatGesture.current || panelGestureRef.current || rubricsOpen || floatingMenuOpen) return false;
+    if (headerRef.current?.querySelector(":focus-visible") || document.querySelector('[role="dialog"][data-state="open"], [role="menu"][data-state="open"], [data-nav-position-panel]')) return false;
+    const grip = headerRef.current?.querySelector('[data-testid="nav-float-grip"]')?.getBoundingClientRect();
+    if (grip) setGripAnchor({ x: Math.max(24, Math.min(window.innerWidth - 24, grip.left + grip.width / 2)), y: Math.max(24, Math.min(window.innerHeight - 24, grip.top + grip.height / 2)) });
+    return true;
+  });
   const startFloat = (mode: "move" | "resize", edge: NavResizeEdge = "se") => (event: ReactPointerEvent<HTMLElement>) => {
     event.preventDefault();
     event.stopPropagation();
@@ -240,40 +243,9 @@ export const Navbar = () => {
     window.addEventListener(MENU_MIRROR_EVENT, sync);
     return () => window.removeEventListener(MENU_MIRROR_EVENT, sync);
   }, []);
-  const navPinnedRef = useRef(navPinned);
   useEffect(() => {
-    navPinnedRef.current = navPinned;
     localStorage.setItem(NAV_PINNED_KEY, navPinned ? "1" : "0");
-    if (navPinned) setNavVisible(true);
   }, [navPinned]);
-  const navHoverRef = useRef(false);
-  const navCollapseTimerRef = useRef<number | null>(null);
-
-  const clearNavCollapseTimer = useCallback(() => {
-    if (navCollapseTimerRef.current !== null) {
-      window.clearTimeout(navCollapseTimerRef.current);
-      navCollapseTimerRef.current = null;
-    }
-  }, []);
-
-  const scheduleNavCollapse = useCallback(
-    (delay: number) => {
-      clearNavCollapseTimer();
-      if (window.matchMedia("(max-width: 767px)").matches) {
-        setNavVisible(true);
-        return;
-      }
-      navCollapseTimerRef.current = window.setTimeout(() => {
-        if (!navPinnedRef.current) setNavVisible(false);
-      }, delay);
-    },
-    [clearNavCollapseTimer],
-  );
-
-  const revealNav = useCallback(() => {
-    setNavVisible(true);
-    scheduleNavCollapse(navHoverRef.current || !prefersHover() ? NAV_IDLE_MS : NAV_HOVER_COLLAPSE_MS);
-  }, [scheduleNavCollapse]);
 
   // Barre inversée : réglage local à l'appareil, indépendant des ambiances et des médias.
   const flipMenuMirror = useCallback(() => {
@@ -281,20 +253,6 @@ export const Navbar = () => {
     revealNav();
   }, [revealNav]);
 
-  const onNavPointerEnter = useCallback(() => {
-    navHoverRef.current = true;
-    if (prefersHover()) {
-      clearNavCollapseTimer();
-      setNavVisible(true);
-    }
-  }, [clearNavCollapseTimer]);
-
-  const onNavPointerLeave = useCallback(() => {
-    navHoverRef.current = false;
-    if (prefersHover()) {
-      scheduleNavCollapse(NAV_HOVER_COLLAPSE_MS);
-    }
-  }, [scheduleNavCollapse]);
 
   const [positionMenuOpen, setPositionMenuOpen] = useState(false);
   const positionToggleRef = useRef<HTMLButtonElement | null>(null);
@@ -510,15 +468,6 @@ export const Navbar = () => {
     document.body.classList.add("is-resizing-rubrics");
   };
 
-  useEffect(() => {
-    const activityEvents: Array<keyof WindowEventMap> = ["pointerdown", "keydown", "scroll", "touchstart", "wheel"];
-    activityEvents.forEach((eventName) => window.addEventListener(eventName, revealNav, { passive: true }));
-    revealNav();
-    return () => {
-      activityEvents.forEach((eventName) => window.removeEventListener(eventName, revealNav));
-      clearNavCollapseTimer();
-    };
-  }, [revealNav, clearNavCollapseTimer]);
 
   const { count } = useCart();
   const { pathname } = useLocation();
@@ -573,40 +522,38 @@ export const Navbar = () => {
 
   return (
     <>
-      <button
-        type="button"
+      <Button
+        variant="ghost" size="icon"
         onClick={revealNav}
-        onPointerEnter={() => {
-          navHoverRef.current = true;
-          onNavPointerEnter();
-        }}
-        onPointerLeave={() => {
-          navHoverRef.current = false;
-          onNavPointerLeave();
-        }}
-        className={cn("nav-auto-reveal-trigger", navVisible && "nav-auto-reveal-trigger--hidden")}
-        data-nav-position={navPosition}
+        onPointerEnter={(event) => { if (event.pointerType === "mouse") revealNav(); }}
+        onFocus={revealNav}
+        className={cn("nav-auto-reveal-trigger nav-grip-reveal", navVisible && "nav-grip-reveal--hidden")}
+        style={{ left: gripAnchor.x, top: gripAnchor.y }}
+        data-no-glass
         aria-label={menuText(locale, "showNavigation")}
         aria-hidden={navVisible}
+        aria-expanded={navVisible}
+        tabIndex={navVisible ? -1 : 0}
         data-testid="nav-auto-reveal-trigger"
       >
         <RevealIcon className="h-5 w-5" />
-      </button>
+      </Button>
 
       <header data-nosnippet ref={headerRef}
-        className={cn("site-navbar fixed z-50 px-2 pt-2 sm:px-3 lg:px-4", !navVisible && !navFloat && "site-navbar--idle-hidden")}
+        className={cn("site-navbar fixed z-50 px-2 pt-2 sm:px-3 lg:px-4", !navVisible && "site-navbar--grip-retracted")}
         data-nav-position={navFloat ? "top" : navPosition}
         data-nav-free={navFloat ? "true" : undefined}
         style={navFloat ? { left: navFloat.x, top: navFloat.y, width: navFloat.width, right: "auto", bottom: "auto", "--nav-float-x": `${navFloat.x}px`, "--nav-float-y": `${navFloat.y}px`, "--nav-float-width": `${navFloat.width}px`, "--nav-float-height": `${navFloat.height ?? 70}px`, "--nav-poster-height": `${Math.max(50, (navFloat.height ?? 114) - 38)}px` } as React.CSSProperties : undefined}
-        data-nav-visible={navVisible || navFloat ? "true" : "false"}
-        onPointerEnter={onNavPointerEnter}
-        onPointerLeave={onNavPointerLeave}
-        onFocusCapture={clearNavCollapseTimer}
-        onBlurCapture={() => {
-          if (prefersHover() && !navHoverRef.current) {
-            scheduleNavCollapse(NAV_HOVER_COLLAPSE_MS);
-          }
-        }}
+        data-nav-visible={navVisible ? "true" : "false"}
+        aria-hidden={!navVisible}
+        onPointerEnter={revealNav}
+        onPointerMove={revealNav}
+        onPointerDownCapture={revealNav}
+        onWheelCapture={revealNav}
+        onKeyDownCapture={revealNav}
+        onPointerLeave={scheduleNavCollapse}
+        onFocusCapture={revealNav}
+        onBlurCapture={scheduleNavCollapse}
       >
         <div className="mx-auto w-full max-w-[95vw] sm:max-w-[98vw] lg:max-w-[1600px] xl:max-w-[1800px] 2xl:max-w-[1920px]">
           <div className="relative">
@@ -769,6 +716,7 @@ export const Navbar = () => {
                   {positionMenuOpen && positionMenuStyle && createPortal(
                     <div
                       ref={positionMenuRef}
+                      data-nav-position-panel
                       className="glass3d-panel fixed z-[100] w-[190px] overflow-hidden rounded-2xl border border-white/25 bg-black/60 shadow-2xl backdrop-blur-xl animate-in fade-in zoom-in-95 duration-200"
                       style={{ top: positionMenuStyle.top, left: positionMenuStyle.left }}
                     >

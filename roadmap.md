@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Menu : repli après inactivité au grip accessible, réouverture sur ordinateur et téléphone
+- [x] Conserver le bouton du grip précédent et rétablir l’aspect précédent du chevron
 - [x] Téléphone : espacer les vidéos projetées sous la bannière et faire disparaître l’aide Ambiance après utilisation
 - [x] Smartphone : rendre le menu redimensionnable au doigt et offrir un accès en grille avec commandes et panneaux adaptés
 - [x] Compte : remplacer le fond vert des champs et harmoniser les messages d’erreur en bleu, blanc et rouge selon les captures
