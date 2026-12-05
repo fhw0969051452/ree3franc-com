@@ -1,34 +1,29 @@
-import { act, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 import { ShopHeroBanner } from "@/components/ShopHeroBanner";
+import heroBannerVideo from "@/assets/shop-hero-banner.mp4.asset.json";
 
-describe("bannière multimarket du magasin", () => {
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
-  it("présente un visuel multimarket sans vidéo, ancien texte ni commandes", () => {
+describe("bannière vidéo du magasin", () => {
+  it("lit la vidéo fournie en boucle, sans texte ni commandes superposés", () => {
     render(<ShopHeroBanner />);
 
-    const banner = screen.getByRole("img", { name: "Visuels multimarket originaux de Central 20158" });
-    const image = screen.getByTestId("shop-hero-banner-image");
+    const banner = screen.getByRole("img", { name: "Bandeau vidéo Central 20158" });
+    const video = screen.getByTestId("shop-hero-banner-video");
 
     expect(banner).toBeInTheDocument();
-    expect(image).toHaveAttribute("src", "/multimarket-banner-image-01.svg");
-    expect(document.querySelector("video")).not.toBeInTheDocument();
+    expect(video).toBeInTheDocument();
+    expect(video.tagName).toBe("VIDEO");
+    expect(video).toHaveAttribute("src", heroBannerVideo.url);
+    expect((video as HTMLVideoElement).muted).toBe(true);
+    expect(video).toHaveAttribute("loop");
+    expect(video).toHaveAttribute("autoplay");
+    expect(video).toHaveClass("absolute", "inset-0", "h-full", "w-full", "object-cover");
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
     expect(screen.queryByText(/soldes|livraison|anime|central market/i)).not.toBeInTheDocument();
   });
 
-  it("alterne uniquement les images multimarket sans contrôles de navigation", () => {
-    vi.useFakeTimers();
+  it("ne réaffiche plus les anciens bandeaux SVG en rotation", () => {
     render(<ShopHeroBanner />);
-
-    act(() => vi.advanceTimersByTime(7200));
-    expect(screen.getByTestId("shop-hero-banner-image")).toHaveAttribute("src", "/multimarket-banner-image-02.svg");
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
-
-    act(() => vi.advanceTimersByTime(7200));
-    expect(screen.getByTestId("shop-hero-banner-image")).toHaveAttribute("src", "/multimarket-banner-image-03.svg");
+    expect(document.querySelector("img[data-testid='shop-hero-banner-image']")).not.toBeInTheDocument();
   });
 });
