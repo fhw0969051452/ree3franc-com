@@ -144,3 +144,8 @@ html:root body .background-picker-panel[data-panel-mode] :is(h2,h3,p,label,span)
 html:root body .background-picker-panel[data-panel-mode] :is(.background-picker-image-card,.background-picker-video-card,article) { background: var(--mode-panel-surface) !important; border-color: var(--mode-panel-border) !important; }
 .background-picker-panel::-webkit-scrollbar, .background-picker-panel *::-webkit-scrollbar { display: none; width: 0; height: 0; }
 .background-picker-panel .overflow-x-auto { scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x; contain: paint; }
+
+.background-picker-panel .media-removal-list { touch-action: pan-y; contain: paint; scrollbar-width: thin; }
+.background-picker-panel .media-removal-list [role="checkbox"] { width: 24px; height: 24px; min-width: 24px; transform: none !important; translate: none !important; scale: none !important; transition: none !important; }
+.background-picker-panel .media-removal-list::-webkit-scrollbar { display: block; width: 6px; }
+.background-picker-panel .media-removal-list::-webkit-scrollbar-thumb { background: hsl(var(--muted-foreground)); border-radius: var(--radius); }

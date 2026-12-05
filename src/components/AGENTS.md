@@ -7,3 +7,5 @@
 - Paint rubric plates and their appearance swatch from one CDN GIF token under CSS gloss layers; preserve the full clip in an inset face behind stationary labels on site controls except MP3/floating-banner descendants, swatches and gesture/state controls; keep coloured margins and profile artwork intact.
 - Render the retracted-menu reveal control with the same grip icon and tokens as the in-bar grip; one shared delay constant governs retraction.
 - Renew media ordering only at complete cycle boundaries, preserving the incoming decoded clip; banner preloading must never rotate its order, so automatic advancement can reach the cycle end.
+
+- Keep bulk media removal in a paginated vertical poster-only list using existing protected writes; preview decoders mount only on demand and unmount offscreen, so settings scrolling does not trigger simultaneous video loading.

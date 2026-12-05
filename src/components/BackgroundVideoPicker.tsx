@@ -75,13 +75,24 @@ export const BackgroundVideoPicker = () => {
   const { user } = useAuth();
   const canRemove = user?.role === "admin";
   const [open, setOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
     const panel = panelRef.current;
     if (!panel) return;
     const wheel = (event: WheelEvent) => {
-      let element = event.target instanceof Element ? event.target.parentElement : null;
+      const target = event.target instanceof Element ? event.target : null;
+      const vertical = target?.closest<HTMLElement>(".media-removal-list");
+      if (vertical) {
+        const delta = event.deltaY * (event.deltaMode === 1 ? 16 : 1);
+        const before = vertical.scrollTop;
+        vertical.scrollTop += delta;
+        if (vertical.scrollTop !== before) { event.preventDefault(); event.stopPropagation(); return; }
+        panel.scrollTop += delta;
+        event.preventDefault(); event.stopPropagation(); return;
+      }
+      let element = target?.parentElement ?? null;
       while (element && element !== panel) {
         if (getComputedStyle(element).overflowX === "auto" && element.scrollWidth > element.clientWidth + 1) {
           const delta = (Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY) * (event.deltaMode === 1 ? 16 : 1);
@@ -289,7 +300,7 @@ export const BackgroundVideoPicker = () => {
           >
             <div
               ref={panelRef}
-              className="background-picker-panel glass-clear-panel glass-tilt w-full max-w-2xl max-h-[72vh] overflow-y-auto rounded-3xl p-4"
+              className="background-picker-panel glass-clear-panel w-full max-w-2xl max-h-[72vh] overflow-y-auto rounded-3xl p-4"
               data-panel-mode={lightPanel ? "light" : "dark"}
               onClick={(event) => event.stopPropagation()}
             >
@@ -308,6 +319,10 @@ export const BackgroundVideoPicker = () => {
                 </button>
               </div>
 
+              <BackgroundSceneRemoval backgrounds={allBackgrounds} />
+
+              <Button variant="ghost" className="mb-3 w-full" aria-expanded={settingsOpen} onClick={() => setSettingsOpen(value => !value)}>Autres réglages et aperçus</Button>
+              {settingsOpen && <>
               <div className="mb-4 flex flex-wrap items-center gap-2">
                 <button
                   type="button"
@@ -438,7 +453,6 @@ export const BackgroundVideoPicker = () => {
                 </button>
               </div>
 
-              <BackgroundSceneRemoval />
               <BannerMediaManager />
 
               <div className="mb-4 rounded-2xl border border-white/15 p-3" data-testid="background-slideshow-manager">
@@ -555,6 +569,7 @@ export const BackgroundVideoPicker = () => {
                   );
                 })}
               </div>
+              </>}
             </div>
           </div>,
           document.body,

@@ -56,3 +56,7 @@
 
 - [x] Fond vidéo : démarrer par la plus récente et renouveler le mélange après chaque cycle complet
 - [x] Bannière : réparer le renouvellement automatique sans répétition ni coupure de vidéo
+
+- [x] Panneau des fonds : liste verticale légère à cocher pour retirer vidéos et images
+- [x] Inclure les médias de la bannière flottante dans la sélection de retrait
+- [x] Vérifier défilement fluide et retrait réservé aux administrateurs

@@ -1,42 +1,93 @@
-import { useEffect, useState } from "react";
-import { Trash2 } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ChevronLeft, ChevronRight, Film, ImageIcon, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
-import BackgroundMediaPreview from "./BackgroundMediaPreview";
-import { BACKGROUND_SLIDESHOW_EVENT, getBackgroundSlideshowConfig, getBackgroundMediaUrls, listBackgroundEntries, loadBackgroundSlideshowConfig, permanentlyDeleteBackgroundScene, themeLabel, type BackgroundSlideshowEntry } from "@/lib/backgroundSlideshowConfig";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { BACKGROUND_SLIDESHOW_EVENT, getBackgroundSlideshowConfig, getBackgroundMediaUrls, listBackgroundEntries, loadBackgroundSlideshowConfig, permanentlyDeleteBackgroundScene, permanentlyDeleteBackgroundMedia, themeLabel, type BackgroundSlideshowEntry } from "@/lib/backgroundSlideshowConfig";
+import { BANNER_MEDIA_EVENT, getBannerMediaState, loadBannerMedia, removeBannerMedia } from "@/lib/footerBannerMedia";
+import type { BackgroundVideoOption } from "@/lib/backgroundVideos";
 
-export default function BackgroundSceneRemoval() {
+type MediaRow = { key: string; id: string; name: string; kind: "video" | "image"; group: "scene" | "background" | "banner"; url?: string; poster?: string };
+const PAGE_SIZE = 12;
+
+export default function BackgroundSceneRemoval({ backgrounds = [] }: { backgrounds?: BackgroundVideoOption[] }) {
   const { user } = useAuth();
-  const [entries, setEntries] = useState<BackgroundSlideshowEntry[]>([]);
-  const [busy, setBusy] = useState<string | null>(null);
   const authorized = user?.role === "admin";
+  const [entries, setEntries] = useState<BackgroundSlideshowEntry[]>([]);
+  const [banner, setBanner] = useState(getBannerMediaState);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [busy, setBusy] = useState(false);
+  const [query, setQuery] = useState("");
+  const [page, setPage] = useState(0);
   useEffect(() => {
     const sync = () => setEntries(listBackgroundEntries(getBackgroundSlideshowConfig(), getBackgroundMediaUrls()));
+    const syncBanner = () => setBanner(getBannerMediaState());
     sync();
     void loadBackgroundSlideshowConfig(true).then(sync);
+    void loadBannerMedia().then(syncBanner);
     window.addEventListener(BACKGROUND_SLIDESHOW_EVENT, sync);
-    return () => window.removeEventListener(BACKGROUND_SLIDESHOW_EVENT, sync);
-  }, [authorized]);
-  const remove = async (entry: BackgroundSlideshowEntry) => {
-    if (!window.confirm(`Retirer définitivement cette vidéo du diaporama pour tous les visiteurs ? Elle ne sera plus proposée dans la liste. Cette action est irréversible depuis les panneaux.`)) return;
-    setBusy(entry.id);
+    window.addEventListener(BANNER_MEDIA_EVENT, syncBanner);
+    return () => { window.removeEventListener(BACKGROUND_SLIDESHOW_EVENT, sync); window.removeEventListener(BANNER_MEDIA_EVENT, syncBanner); };
+  }, []);
+  const rows = useMemo(() => {
+    const scenes: MediaRow[] = [...entries].sort((a, b) => (b.added ?? 0) - (a.added ?? 0)).map((entry, index) => ({ key: `scene:${entry.id}`, id: entry.id, name: `Vidéo ${index + 1} · ${themeLabel(entry.theme)}`, kind: "video", group: "scene", url: entry.url, poster: entry.poster }));
+    const seen = new Set(scenes.map(row => row.url).filter(Boolean));
+    const others: MediaRow[] = backgrounds.filter(item => {
+      if (seen.has(item.url)) return false;
+      seen.add(item.url);
+      return true;
+    }).map(item => ({ key: `background:${item.id}`, id: item.id, name: item.label, kind: item.mediaType === "image" ? "image" : "video", group: "background", url: item.url }));
+    const banners: MediaRow[] = banner.items.map(item => ({ key: `banner:${item.id}`, id: item.id, name: item.name, kind: item.kind, group: "banner", url: item.url }));
+    return [...scenes, ...others, ...banners];
+  }, [entries, backgrounds, banner.items]);
+  const filtered = rows.filter(row => `${row.name} ${row.id} ${row.kind === "image" ? "image" : "vidéo"} ${row.group === "banner" ? "bannière" : "fond"}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
+  const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pages - 1);
+  const visible = filtered.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
+  const chosen = rows.filter(row => selected.has(row.key));
+  const toggle = (key: string, checked: boolean) => setSelected(previous => { const next = new Set(previous); if (checked) next.add(key); else next.delete(key); return next; });
+  const remove = async () => {
+    if (!authorized || !chosen.length || busy) return;
+    if (!window.confirm(`Retirer définitivement les ${chosen.length} médias sélectionnés pour tous les visiteurs ? Cette action est irréversible depuis les panneaux.`)) return;
+    setBusy(true);
+    const removed = new Set<string>();
     try {
-      const error = await permanentlyDeleteBackgroundScene(entry.id);
-      if (error) toast.error(error); else toast.success("Vidéo retirée définitivement du diaporama.");
+      for (const row of chosen) {
+        const error = row.group === "scene" ? await permanentlyDeleteBackgroundScene(row.id)
+          : row.group === "banner" ? (await removeBannerMedia(row.id)).message
+          : row.url ? await permanentlyDeleteBackgroundMedia(row.url) : "Adresse du média indisponible.";
+        if (error) { toast.error(error); break; }
+        removed.add(row.key);
+      }
+      setSelected(previous => new Set([...previous].filter(key => !removed.has(key))));
+      if (removed.size) toast.success(`${removed.size} média(s) retiré(s).`);
     } catch { toast.error("Retrait non enregistré. Réessayez."); }
-    finally { setBusy(null); }
+    finally { setBusy(false); }
   };
-  return <section className="mt-6 space-y-3 border-t border-border pt-4" data-testid={authorized ? "private-background-removal" : "background-scenes-gallery"}>
-    <h3 className="text-sm font-bold text-foreground">Vidéos du diaporama ({entries.length})</h3>
-    <div className="flex gap-3 overflow-x-auto pb-3">
-      {entries.map((entry, index) => <article key={entry.id} className="w-40 shrink-0 overflow-hidden rounded-lg border border-border bg-card text-card-foreground" data-scene={entry.id}>
-        <BackgroundMediaPreview url={entry.url} poster={entry.poster} />
-        <div className="flex items-center gap-2 p-2">
-          <span className="min-w-0 flex-1 text-xs">Vidéo {index + 1}<br />{themeLabel(entry.theme)}</span>
-          {authorized && <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0" aria-label={`Retirer définitivement la vidéo ${index + 1}`} title="Retirer définitivement" disabled={busy !== null} onClick={() => void remove(entry)}><Trash2 className="h-4 w-4" /></Button>}
+  return <section className="mb-4 space-y-3 border-b border-border pb-4" data-testid={authorized ? "private-background-removal" : "background-scenes-gallery"}>
+    <h3 className="text-sm font-bold text-foreground">Vidéos et images · fonds et bannière ({rows.length})</h3>
+    <Input value={query} onChange={event => { setQuery(event.target.value); setPage(0); }} placeholder="Rechercher un média" aria-label="Rechercher un média" />
+    {authorized && <div className="flex flex-wrap items-center gap-2">
+      <Button variant="ghost" size="sm" disabled={busy || !visible.length} onClick={() => setSelected(previous => new Set([...previous, ...visible.map(row => row.key)]))}>Cocher cette page</Button>
+      <Button variant="ghost" size="sm" disabled={busy || !selected.size} onClick={() => setSelected(new Set())}>Décocher</Button>
+      <Button variant="destructive" size="sm" disabled={busy || !chosen.length} onClick={() => void remove()} data-testid="remove-selected-media"><Trash2 className="h-4 w-4" />{busy ? "Retrait…" : `Retirer la sélection (${chosen.length})`}</Button>
+    </div>}
+    <ul className="media-removal-list max-h-80 overflow-y-auto overscroll-contain" data-testid="media-removal-list">
+      {visible.map(row => <li key={row.key} data-scene={row.id} className="flex min-h-16 items-center gap-3 border-b border-border py-2">
+        {authorized && <Checkbox data-no-glass aria-label={`Sélectionner ${row.name}`} checked={selected.has(row.key)} disabled={busy} onCheckedChange={checked => toggle(row.key, checked === true)} />}
+        <div className="flex h-12 w-16 shrink-0 items-center justify-center overflow-hidden rounded bg-muted">
+          {row.poster || (row.kind === "image" && row.url) ? <img src={row.poster || row.url} alt="" loading="lazy" className="h-full w-full object-contain" /> : row.kind === "video" ? <Film className="h-5 w-5 text-muted-foreground" /> : <ImageIcon className="h-5 w-5 text-muted-foreground" />}
         </div>
-      </article>)}
+        <div className="min-w-0 flex-1"><p className="break-words text-xs font-semibold">{row.name}</p><p className="text-xs text-muted-foreground">{row.group === "banner" ? "Bannière flottante" : row.group === "scene" ? "Diaporama vidéo" : "Fond du site"} · {row.kind === "image" ? "Image" : "Vidéo"}</p></div>
+      </li>)}
+    </ul>
+    {!filtered.length && <p className="text-xs text-muted-foreground">Aucun média.</p>}
+    <div className="flex items-center justify-between gap-2">
+      <Button variant="ghost" size="icon" aria-label="Page précédente des médias" disabled={currentPage === 0 || busy} onClick={() => setPage(currentPage - 1)}><ChevronLeft className="h-4 w-4" /></Button>
+      <span className="text-xs tabular-nums">{currentPage + 1} / {pages} · {filtered.length} médias</span>
+      <Button variant="ghost" size="icon" aria-label="Page suivante des médias" disabled={currentPage + 1 >= pages || busy} onClick={() => setPage(currentPage + 1)}><ChevronRight className="h-4 w-4" /></Button>
     </div>
   </section>;
 }

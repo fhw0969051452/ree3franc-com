@@ -1,39 +1,61 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, fireEvent, waitFor } from "@testing-library/react";
 import BackgroundSceneRemoval from "@/components/BackgroundSceneRemoval";
 
-const state = vi.hoisted(() => ({ role: "admin" as string | null, removed: false }));
+const state = vi.hoisted(() => ({ role: "admin" as string | null, removed: false, imageRemoved: false, bannerRemoved: false }));
 const remove = vi.hoisted(() => vi.fn());
+const removeImage = vi.hoisted(() => vi.fn());
+const removeBanner = vi.hoisted(() => vi.fn());
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => ({ user: state.role ? { role: state.role } : null }) }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
-vi.mock("@/components/BackgroundMediaPreview", () => ({ default: () => null }));
+vi.mock("@/lib/footerBannerMedia", () => ({
+  BANNER_MEDIA_EVENT: "test-banner-change", loadBannerMedia: async () => {}, removeBannerMedia: removeBanner,
+  getBannerMediaState: () => ({ items: state.bannerRemoved ? [] : [{ id: "banner-1", kind: "video", name: "Clip bannière", url: "/banner.mp4" }] }),
+}));
 vi.mock("@/lib/backgroundSlideshowConfig", () => ({
   BACKGROUND_SLIDESHOW_EVENT: "test-background-change",
   getBackgroundSlideshowConfig: () => ({}), getBackgroundMediaUrls: () => ({}),
   loadBackgroundSlideshowConfig: async () => {}, themeLabel: () => "Musique",
-  listBackgroundEntries: () => state.removed ? [] : [{ id: "uploaded-86", theme: "musique", poster: "", source: "built-in" }],
-  permanentlyDeleteBackgroundScene: remove,
+  listBackgroundEntries: () => state.removed ? [] : [{ id: "uploaded-86", theme: "musique", url: "/scene.mp4", poster: "", source: "built-in" }],
+  permanentlyDeleteBackgroundScene: remove, permanentlyDeleteBackgroundMedia: removeImage,
 }));
+const backgrounds = [{ id: "img-1", label: "Image jardin", mediaType: "image" as const, url: "/image.jpg" }];
 
-describe("private slideshow removal", () => {
-  beforeEach(() => { state.role = "admin"; state.removed = false; remove.mockReset(); });
-  it.each([null, "user", "moderator"])("does not expose destructive controls to %s", role => {
+beforeEach(() => { cleanup(); state.role = "admin"; state.removed = false; state.imageRemoved = false; state.bannerRemoved = false; remove.mockReset(); removeImage.mockReset(); removeBanner.mockReset(); });
+describe("private slideshow bulk removal", () => {
+  it.each([null, "user", "moderator"])("does not expose removal selection to %s", async role => {
     state.role = role;
-    render(<BackgroundSceneRemoval />);
-    expect(screen.queryByRole("button", { name: /Retirer définitivement/ })).toBeNull();
+    render(<BackgroundSceneRemoval backgrounds={backgrounds} />);
+    await waitFor(() => expect(screen.getByTestId("media-removal-list").children.length).toBe(3));
+    expect(screen.queryByRole("checkbox")).toBeNull();
+    expect(screen.queryByTestId("remove-selected-media")).toBeNull();
   });
-  it("requires confirmation before permanently removing a video", async () => {
+  it("requires confirmation before permanently removing checked media", async () => {
     vi.spyOn(window, "confirm").mockReturnValue(false);
-    render(<BackgroundSceneRemoval />);
-    fireEvent.click(await screen.findByRole("button", { name: /Retirer définitivement/ }));
+    render(<BackgroundSceneRemoval backgrounds={backgrounds} />);
+    fireEvent.click(await screen.findByRole("checkbox", { name: /Vidéo 1/ }));
+    fireEvent.click(screen.getByTestId("remove-selected-media"));
     expect(remove).not.toHaveBeenCalled();
   });
-  it("removes the confirmed video and reads back the updated list", async () => {
+  it("removes checked video, image and floating banner media and reads back the list", async () => {
     vi.spyOn(window, "confirm").mockReturnValue(true);
     remove.mockImplementation(async () => { state.removed = true; window.dispatchEvent(new Event("test-background-change")); return null; });
-    render(<BackgroundSceneRemoval />);
-    fireEvent.click(await screen.findByRole("button", { name: /Retirer définitivement/ }));
+    removeImage.mockResolvedValue(null);
+    removeBanner.mockImplementation(async () => { state.bannerRemoved = true; window.dispatchEvent(new Event("test-banner-change")); return { message: null, localOnly: false }; });
+    const result = render(<BackgroundSceneRemoval backgrounds={backgrounds} />);
+    fireEvent.click(await screen.findByRole("checkbox", { name: /Vidéo 1/ }));
+    fireEvent.click(screen.getByRole("checkbox", { name: /Image jardin/ }));
+    fireEvent.click(screen.getByRole("checkbox", { name: /Clip bannière/ }));
+    fireEvent.click(screen.getByTestId("remove-selected-media"));
     await waitFor(() => expect(remove).toHaveBeenCalledWith("uploaded-86"));
-    await waitFor(() => expect(screen.queryByRole("button", { name: /Retirer définitivement/ })).toBeNull());
+    await waitFor(() => expect(removeImage).toHaveBeenCalledWith("/image.jpg"));
+    await waitFor(() => expect(removeBanner).toHaveBeenCalledWith("banner-1"));
+    result.rerender(<BackgroundSceneRemoval backgrounds={[]} />);
+    await waitFor(() => expect(screen.queryByRole("checkbox")).toBeNull());
+  });
+  it("mounts no video decoders in the removal list", async () => {
+    const result = render(<BackgroundSceneRemoval backgrounds={backgrounds} />);
+    await screen.findByRole("checkbox", { name: /Vidéo 1/ });
+    expect(result.container.querySelectorAll("video").length).toBe(0);
   });
 });
