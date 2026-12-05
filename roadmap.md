@@ -65,3 +65,6 @@
 
 - [x] Retirer les trois vidéos de Monde et le musicien au pad lumineux du diaporama, vérifier les listes et la page
 - [x] Retirer le texte Android · iPhone · iPad du panneau Mode site
+
+- [x] Retirer le texte de connexion administrateur sans modifier les protections
+- [x] Identifier et retirer les vidéos demandées par leurs noms actuels, vérifier la persistance

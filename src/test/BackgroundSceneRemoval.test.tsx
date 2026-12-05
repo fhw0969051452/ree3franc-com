@@ -35,14 +35,12 @@ describe("private slideshow bulk removal", () => {
     expect(screen.getByTestId("remove-selected-media")).toBeTruthy();
     expect(screen.queryByTestId("admin-removal-hint")).toBeNull();
   });
-  it.each([null, "user", "moderator"])("points %s to the admin sign-in instead of hiding the option", async role => {
+  it.each([null, "user", "moderator"])("keeps removal controls unavailable for %s", async role => {
     state.role = role;
     renderPanel();
     await waitFor(() => expect(screen.getByTestId("media-removal-list").children.length).toBe(3));
     expect(screen.queryByRole("checkbox")).toBeNull();
     expect(screen.queryByTestId("remove-selected-media")).toBeNull();
-    expect(screen.getByTestId("admin-removal-hint").textContent).toContain("administrateurs");
-    expect(screen.getByTestId("admin-removal-signin").getAttribute("href")).toBe("/connexion");
   });
   it("requires confirmation before permanently removing checked media", async () => {
     vi.spyOn(window, "confirm").mockReturnValue(false);
