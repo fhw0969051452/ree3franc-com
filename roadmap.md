@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Rubriques puis chaque bouton du site : verre bombé transparent, couleur équilibrée placée dessous et néon fin autour, sans contour coloré épais.
 - [x] Vidéo de profil reçue remplacée et allégée, silencieuse avec aperçu ; rubriques espacées de 8 px en horizontal et 12 px en vertical ; logo original entier dans un verre carré arrondi bombé neutre sans liseré coloré ni texte de la référence ; lecture et vues ordinateur/téléphone vérifiées, 12 tests réussis, non publié.
 - [x] Finition partagée des boutons, icônes, textes, lecteurs, carrousels, réglages et panneaux ; ancien aspect conservé, médias nets et états de formulaire conservés ; Cinéma/Sélection/Connexion, panneau rubriques, MP3 et Répertoire statique vérifiés, mobile sans débordement et aucune erreur, 26 tests réussis ; non publié.
 - [x] Homme en manteau noir identifié dans homme-portail-cite-verte-01 et retiré du diaporama (uploaded-59) ; 61 vidéos, anciens cycles ne le restaurent pas, transitions natives intactes.

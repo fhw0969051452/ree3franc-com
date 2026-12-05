@@ -6,9 +6,42 @@ html:root:not([data-glass-finish="legacy"]) {
     hsl(var(--rubric-neon-white)), var(--luxury-b), var(--luxury-c),
     hsl(var(--rubric-neon-white)), var(--luxury-a), var(--luxury-b));
   --pearl-reading-relief: 0 -1px 0 hsl(var(--rubric-neon-white) / .18);
+  --rubric-clear-surface:
+    radial-gradient(ellipse 12% 75% at 5% 42%, hsl(var(--rubric-neon-white) / .4), transparent 85%),
+    radial-gradient(ellipse 12% 75% at 95% 62%, hsl(var(--rubric-neon-white) / .24), transparent 85%),
+    linear-gradient(180deg, hsl(var(--rubric-neon-white) / .32), hsl(var(--rubric-neon-white) / .1) 18%, transparent 40%, transparent 70%, hsl(var(--rubric-neon-white) / .16)),
+    linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--luxury-c) 8%, transparent) 76%, color-mix(in srgb, var(--luxury-b) 16%, transparent));
+  --rubric-underlight-depth:
+    inset 0 1px 1px hsl(var(--rubric-neon-white) / .8),
+    inset 2px 0 3px hsl(var(--rubric-neon-white) / .18),
+    inset 0 -2px 2px hsl(var(--rubric-neon-white) / .34),
+    0 2px 0 color-mix(in srgb, var(--luxury-c) 24%, transparent),
+    0 5px 7px -4px color-mix(in srgb, var(--luxury-b) 70%, transparent),
+    -3px 7px 10px -6px color-mix(in srgb, var(--luxury-a) 54%, transparent),
+    3px 8px 12px -7px color-mix(in srgb, var(--luxury-c) 50%, transparent),
+    0 7px 10px -6px hsl(var(--rubric-neon-core) / .3);
   --pearl-field-surface: linear-gradient(160deg,
     color-mix(in srgb, var(--luxury-a) 24%, hsl(var(--rubric-neon-core) / .84)),
     color-mix(in srgb, var(--luxury-b) 20%, hsl(var(--rubric-neon-core) / .9)));
+}
+
+/* A transparent face must not sit over a full, opaque conic rim layer:
+   colour belongs beneath the optical capsule, with only a hairline at its edge. */
+html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):not(#pearl-depth):not(#pearl-ink):not(#pearl-finish) body :is(
+  .site-navbar .nav-theme-chip, .site-navbar .nav-primary-links a,
+  .site-navbar .site-mode-toggle, .site-navbar [data-testid="menu-cart-link"],
+  .site-navbar .nav-position-control > button,
+  .capture-pill, .rubrics-grid a, .rubrics-3d-stage a,
+  .quicknav-card, .floating-dock-panel a,
+  .detached-bubble-panel--quick-access a,
+  .mnav-item, .mnav-chip-slim, .mnav-tile-slim,
+  .mnav-drawer-row, .mnav-drawer-card
+) {
+  background-image: var(--rubric-clear-surface) !important;
+  background-clip: padding-box !important;
+  background-origin: padding-box !important;
+  border: 1px solid color-mix(in srgb, var(--luxury-b) 24%, hsl(var(--rubric-neon-white) / .65)) !important;
+  box-shadow: var(--rubric-underlight-depth) !important;
 }
 
 html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):not(#pearl-depth):not(#pearl-ink):not(#pearl-finish) body :is(
@@ -20,11 +53,11 @@ html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):
   .mnav-drawer-row, .mnav-drawer-card
 ):not([data-no-glass]):not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not([role="slider"]):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) {
   background-color: transparent !important;
-  background-image: var(--rubric-neon-surface), var(--pearl-control-rim) !important;
-  background-origin: padding-box, padding-box, padding-box, padding-box, border-box !important;
-  background-clip: padding-box, padding-box, padding-box, padding-box, border-box !important;
-  border: 2px solid transparent !important;
-  box-shadow: var(--rubric-neon-depth) !important;
+  background-image: var(--rubric-clear-surface) !important;
+  background-origin: padding-box !important;
+  background-clip: padding-box !important;
+  border: 1px solid color-mix(in srgb, var(--luxury-b) 24%, hsl(var(--rubric-neon-white) / .65)) !important;
+  box-shadow: var(--rubric-underlight-depth) !important;
   color: hsl(var(--rubric-neon-white)) !important;
   -webkit-text-fill-color: currentColor !important;
   -webkit-text-stroke: 0 !important;
