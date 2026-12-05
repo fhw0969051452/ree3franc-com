@@ -351,3 +351,43 @@ html:root:not([data-glass-finish="legacy"]):not(#mirror-paint):not(#mirror-rim):
 @media (prefers-reduced-motion: reduce) {
   html:root:not([data-glass-finish="legacy"]):not(#mirror-paint):not(#mirror-rim):not(#mirror-motion):not(#mirror-depth):not(#mirror-scope):not(#mirror-finish) body :is(.site-navbar .nav-theme-chip, .site-navbar .nav-primary-links a, .site-navbar .mobile-suggestion-chip, .rubrics-3d-stage a, .rubrics-grid a, .quicknav-card, .mnav-item, .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card, .detached-bubble-panel--quick-access a, [data-testid="footer-banner-menu"] a.floating-player-neon):not(:has(video, img, canvas)):not([data-no-glass]):not(.login-orb-btn):not(.profile-pill)::after { animation: none !important; }
 }
+
+/* Domed polished metal plate: every layer is sized in % of the plate, so the
+   curvature and highlights stay smooth however far the button is stretched. */
+html:root:not([data-glass-finish="legacy"]):not(#mirror-paint):not(#mirror-rim):not(#mirror-motion):not(#mirror-depth):not(#mirror-scope):not(#mirror-finish) body :is(.site-navbar .nav-theme-chip, .site-navbar .nav-primary-links a, .site-navbar .mobile-suggestion-chip, .rubrics-3d-stage a, .rubrics-grid a, .quicknav-card, .mnav-item, .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card, .detached-bubble-panel--quick-access a, [data-testid="footer-banner-menu"] a.floating-player-neon):not(:has(video, img, canvas)):not([data-no-glass]):not(.login-orb-btn):not(.profile-pill)::after {
+  background:
+    var(--rubric-mirror-glint),
+    radial-gradient(120% 55% at 50% 4%, hsl(0 0% 100% / .95) 0%, hsl(0 0% 100% / .35) 38%, transparent 62%),
+    radial-gradient(90% 40% at 50% 104%, hsl(0 0% 100% / .7) 0%, transparent 70%),
+    radial-gradient(140% 100% at 50% 50%, transparent 52%, hsl(var(--rubric-mirror-deep) / .55) 100%),
+    linear-gradient(90deg, hsl(var(--rubric-mirror-deep) / .45) 0%, transparent 22%, hsl(0 0% 100% / .25) 50%, transparent 78%, hsl(var(--rubric-mirror-deep) / .45) 100%),
+    linear-gradient(180deg, hsl(210 14% 96%) 0%, hsl(212 10% 76%) 22%, hsl(214 10% 54%) 42%, hsl(218 18% 24%) 50%, hsl(215 12% 46%) 57%, hsl(212 10% 74%) 80%, hsl(210 14% 94%) 100%) !important;
+  background-size: 260% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
+  background-position: 130% 0, 0 0, 0 0, 0 0, 0 0, 0 0 !important;
+  background-blend-mode: screen, screen, screen, multiply, normal, normal;
+  box-shadow:
+    inset 0 2px 1px hsl(0 0% 100% / .95),
+    inset 0 -3px 4px hsl(var(--rubric-mirror-deep) / .6),
+    inset 3px 0 5px hsl(var(--rubric-mirror-deep) / .35),
+    inset -3px 0 5px hsl(var(--rubric-mirror-deep) / .35),
+    0 0 0 1px hsl(var(--rubric-mirror-deep) / .45),
+    0 3px 6px hsl(var(--rubric-mirror-deep) / .5) !important;
+  animation: rubric-plate-sweep 5.5s ease-in-out infinite, rubric-mirror-gloss 9s ease-in-out infinite alternate !important;
+}
+@keyframes rubric-plate-sweep {
+  0% { background-position: 130% 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  55%, 100% { background-position: -30% 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+}
+/* Extruded glossy white lettering and icons (white face, steel-blue bevel, soft drop). */
+html:root:not([data-glass-finish="legacy"]):not(#mirror-paint):not(#mirror-rim):not(#mirror-motion):not(#mirror-depth):not(#mirror-scope):not(#mirror-finish) body :is(.site-navbar .nav-theme-chip, .site-navbar .nav-primary-links a, .site-navbar .mobile-suggestion-chip, .rubrics-3d-stage a, .rubrics-grid a, .quicknav-card, .mnav-item, .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card, .detached-bubble-panel--quick-access a, [data-testid="footer-banner-menu"] a.floating-player-neon):not(:has(video, img, canvas)):not([data-no-glass]):not(.login-orb-btn):not(.profile-pill) :is(.nav-rubric-label, span:not(:has(*))) {
+  background-image: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(0 0% 100%) 48%, hsl(210 20% 88%) 52%, hsl(0 0% 100%) 100%) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 1px 0 hsl(212 20% 70%)) drop-shadow(0 1px 0 hsl(214 22% 50%)) drop-shadow(0 1px 0 hsl(218 26% 30%)) drop-shadow(0 2px 2px hsl(220 30% 6% / .7));
+  text-shadow: none !important;
+  font-weight: 800 !important;
+}
+html:root:not([data-glass-finish="legacy"]):not(#mirror-paint):not(#mirror-rim):not(#mirror-motion):not(#mirror-depth):not(#mirror-scope):not(#mirror-finish) body :is(.site-navbar .nav-theme-chip, .site-navbar .nav-primary-links a, .site-navbar .mobile-suggestion-chip, .rubrics-3d-stage a, .rubrics-grid a, .quicknav-card, .mnav-item, .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card, .detached-bubble-panel--quick-access a, [data-testid="footer-banner-menu"] a.floating-player-neon):not(:has(video, img, canvas)):not([data-no-glass]):not(.login-orb-btn):not(.profile-pill) svg {
+  color: hsl(0 0% 100%) !important;
+  filter: drop-shadow(0 1px 0 hsl(212 20% 70%)) drop-shadow(0 1px 0 hsl(218 26% 34%)) drop-shadow(0 2px 2px hsl(220 30% 6% / .7));
+}
