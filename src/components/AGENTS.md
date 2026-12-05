@@ -4,4 +4,4 @@
 - Keep phone menu gestures device-local and separate phone layout preferences from desktop preferences; native scroll cancellation must not suppress the next link tap.
 - Do not animate inherited glass paint tokens on the document root; use local swatch or rail animation so all page controls are not repainted every frame.
 - Render polished lettering with static CSS tokens and no word overlays; preserve native form entry, error colours, legacy finishes and control geometry.
-- Scope the animated silver mirror to an inset face on non-media navigation controls; keep coloured margins, profile artwork and stationary labels intact.
+- Scope the animated grey chrome mirror to an inset face behind labels on non-media navigation controls, never touching the capsule edges; keep coloured margins, profile artwork and stationary labels intact.
