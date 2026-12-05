@@ -17,3 +17,5 @@
 - [x] Faire varier le néon des rubriques du panneau de bannière entre les couleurs du menu
 - [x] Menu affiches : masquer les barres de défilement, roulette/toucher fonctionnels, aucune superposition entre groupes
 - [x] Réduire les boutons affiches de la barre de menu
+- [x] Page personnelle /magasin/<boutique> par enseigne, blocs ordonnables, apparence et publication
+- [x] Alertes sécurité : lecture publique des chaînes/réactions/commentaires (voulue)

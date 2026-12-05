@@ -45,3 +45,4 @@
 - Scope media-command dome and underlight tokens to media players; animate only the underlight colour, keeping highlight intensity fixed to avoid flashes. Extend the local poster layout to a separately scrollable tools group so controls remain reachable without crowding rubrics.
 - Paint-contain each poster-menu scrolling group and delegate non-passive wheel events to the hovered group; retain native touch scrolling and hide scrollbars so moving cards cannot overlap adjacent controls.
 - Recede only the banner rubric overlay after inactivity using opacity and individual translation; hover and keyboard focus restore it without remounting links or interrupting media.
+- Build each store page at /magasin/:storeId from ordered blocks: code defaults in src/lib/storeLayout.ts (chat-editable), admin-published overrides in site_appearance row store_layout:<id>, so pages are editable without new tables.

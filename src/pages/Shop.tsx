@@ -197,6 +197,7 @@ const Shop = () => {
         ))}
       </div>
 
+      <div className="px-3 pt-3 sm:px-5"><Link to={`/magasin/${tab}`} className="shop-login-glass inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold" data-testid="store-page-link">Ouvrir la page {tab === "own" ? "Central 20158" : marketplaceMeta(tab as Marketplace).label}<ExternalLink className="h-3.5 w-3.5" /></Link></div>
       {tab === "own" ? (
         <CentralStorefront products={filtered.filter((p) => !p.marketplace || p.marketplace === "own")} look={look} isAdmin={isAdmin}
           onOpen={openProduct} onAdd={addToCart} onAddProduct={() => openStudioFor("own")} onOpenStudio={() => openStudioFor()} onRemoveProduct={removeProduct} />
