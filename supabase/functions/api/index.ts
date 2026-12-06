@@ -1000,7 +1000,12 @@ async function fetchRemoteImage(parsed: URL): Promise<{ body: ArrayBuffer; conte
   if (!res) return json({ error: "too-many-redirects" }, 502);
   if (!res.ok) {
     await res.body?.cancel();
-    return json({ error: "upstream-error" }, 502);
+    // Some picture sites refuse server requests; let the visitor's browser load
+    // the approved original directly instead of showing a broken image.
+    return new Response(null, {
+      status: 302,
+      headers: { ...corsHeaders, Location: current.toString(), "Cache-Control": "public, max-age=3600" },
+    });
   }
 
   const contentType = String(res.headers.get("content-type") || "").toLowerCase();
