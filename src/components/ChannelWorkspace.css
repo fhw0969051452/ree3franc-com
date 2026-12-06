@@ -1,11 +1,48 @@
-/* Stationary source titles stay readable under global decorative button skins. */
+/* Shared panel finish; no filters or overlays on the official media itself. */
 [data-testid="channels-public-page"] {
-  --channel-reading-ink: var(--theme-fg-on-overlay);
+  --channel-reading-ink: hsl(var(--rubric-neon-white));
 }
-[data-testid="channels-public-page"] :is(aside button, #decouvertes button, [aria-label="Flux suivi"] button) span {
+html:root body [data-testid="channels-public-page"] :is(h1, h2, h3, p, span, a, button, input, summary) {
+  color: var(--channel-reading-ink) !important;
+  -webkit-text-fill-color: var(--channel-reading-ink) !important;
+}
+html:root body [data-testid="channels-public-page"] :is(aside button, #decouvertes button) span {
   background: none !important;
   color: var(--channel-reading-ink) !important;
   -webkit-text-fill-color: var(--channel-reading-ink) !important;
   animation: none !important;
   text-shadow: none !important;
+}
+
+.channel-free-scroll {
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  contain: paint;
+  cursor: grab;
+}
+.channel-free-scroll:active { cursor: grabbing; }
+.channel-free-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.channel-free-scroll img { -webkit-user-drag: none; user-select: none; }
+.channel-horizontal-scroll {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  touch-action: pan-x pan-y;
+  padding: .5rem .25rem 1rem;
+}
+.channel-horizontal-scroll > article { flex: 0 0 min(360px, 86%); }
+.channel-vertical-scroll {
+  max-height: min(620px, 72dvh);
+  overflow-y: auto;
+  touch-action: pan-y;
+  padding: .5rem;
+}
+html:root body [data-testid="channels-public-page"] .channel-suggestion {
+  border: 1px solid var(--luxury-glass-rim) !important;
+  background: var(--luxury-glass-surface) !important;
+  box-shadow: var(--luxury-glass-depth) !important;
+}
+html:root body [data-testid="channels-public-page"] .channel-suggestion[aria-pressed="true"] {
+  outline: 1px solid var(--channel-reading-ink);
+  outline-offset: -3px;
 }

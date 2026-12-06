@@ -3,6 +3,7 @@ import { ExternalLink, ListMusic, MessageCircle, Music2, Play, Search, ThumbsUp,
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { mediaKind, posterFor, youtubeId, channelSourceUrl } from '@/lib/channelMedia';
+import { useChannelScroll } from '@/hooks/useChannelScroll';
 import './ChannelWorkspace.css';
 
 export type PublicChannel = { id: string; name: string; platform: string; url: string; avatar_url: string | null; banner_url: string | null; description: string | null; audience: 'owned' | 'discovery'; content_kind: string; import_enabled: boolean; last_import_at: string | null };
@@ -32,15 +33,16 @@ export function OfficialChannelPlayer({ item, playing, onPlay }: { item: PublicC
 export function SourceActions({ item, music = false }: { item: PublicChannelItem; music?: boolean }) {
   const href = channelSourceUrl(item.media_url, music);
   return <div className="flex flex-wrap gap-2">
-    <Button asChild variant="outline"><a href={href} target="_blank" rel="noopener noreferrer"><ThumbsUp className="mr-2 h-4 w-4" />J’aime</a></Button>
-    <Button asChild variant="outline"><a href={href} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-4 w-4" />Commenter</a></Button>
-    <Button asChild variant="ghost"><a href={href} target="_blank" rel="noopener noreferrer"><ExternalLink className="mr-2 h-4 w-4" />{music ? 'Ouvrir dans YouTube Music' : 'Voir la source'}</a></Button>
+    <Button asChild className="nav-theme-chip" variant="outline"><a href={href} target="_blank" rel="noopener noreferrer"><ThumbsUp className="mr-2 h-4 w-4" />J’aime</a></Button>
+    <Button asChild className="nav-theme-chip" variant="outline"><a href={href} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-4 w-4" />Commenter</a></Button>
+    <Button asChild className="nav-theme-chip" variant="ghost"><a href={href} target="_blank" rel="noopener noreferrer"><ExternalLink className="mr-2 h-4 w-4" />{music ? 'Ouvrir dans YouTube Music' : 'Voir la source'}</a></Button>
   </div>;
 }
 
 /** Official visible player, independent local search and scrollable suggestions. */
 export function ChannelWorkspace({ id, title, music = false, items, channels, selectedId, activeId, onSelect }: { id: string; title: string; music?: boolean; items: PublicChannelItem[]; channels: PublicChannel[]; selectedId: string | null; activeId: string | null; onSelect: (item: PublicChannelItem) => void }) {
   const [query, setQuery] = useState('');
+  const suggestionsRef = useChannelScroll('vertical');
   const list = useMemo(() => items.filter(item => `${item.title} ${channels.find(channel => channel.id === item.channel_id)?.name ?? ''}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())), [items, channels, query]);
   const selected = items.find(item => item.id === selectedId) ?? list[0];
   const channel = channels.find(value => value.id === selected?.channel_id);
@@ -61,8 +63,8 @@ export function ChannelWorkspace({ id, title, music = false, items, channels, se
       </div>
       <aside aria-label={`Liste ${title}`} className="min-w-0 space-y-3">
         <h3 className="flex items-center gap-2 font-bold"><ListMusic className="h-4 w-4" />À découvrir · {list.length}</h3>
-        <div className="max-h-[620px] space-y-3 overflow-y-auto overscroll-contain pr-2">
-          {list.map(item => <Button key={item.id} data-no-glass variant="ghost" aria-label={`Choisir ${item.title}`} onClick={() => onSelect(item)} className={`flex h-auto w-full items-start justify-start gap-3 whitespace-normal rounded-lg p-2 text-left ${selected?.id === item.id ? 'bg-muted' : ''}`}>
+        <div ref={suggestionsRef} tabIndex={0} aria-label={`Suggestions ${title}`} className="channel-free-scroll channel-vertical-scroll space-y-3">
+          {list.map(item => <Button key={item.id} data-no-glass variant="ghost" aria-pressed={selected?.id === item.id} aria-label={`Choisir ${item.title}`} onClick={() => onSelect(item)} className="channel-suggestion flex h-auto w-full items-start justify-start gap-3 whitespace-normal rounded-lg p-2 text-left">
             <img src={posterFor(item.media_url, item.poster_url) ?? undefined} alt="" loading="lazy" className="aspect-video w-28 shrink-0 rounded object-cover" />
             <span className="min-w-0 space-y-1"><span className="block break-words text-sm font-semibold [overflow-wrap:anywhere]">{item.title}</span><span className="block break-words text-xs text-muted-foreground">{channels.find(channel => channel.id === item.channel_id)?.name}</span></span>
           </Button>)}

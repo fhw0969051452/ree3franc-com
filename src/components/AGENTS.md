@@ -11,4 +11,4 @@
 - Keep bulk media removal in a paginated vertical poster-only list using existing protected writes; preview decoders mount only on demand and unmount offscreen, so settings scrolling does not trigger simultaneous video loading.
 - Keep the public media gallery free of admin sign-in notices; selection and permanent writes remain admin-only so presentation never weakens access control.
 - Share visible-only missing video thumbnails through one serialized transient decoder and an in-memory cache; reuse supplied posters first, so all media panels show real frames without concurrent decoding or paid services.
-- Present social channels with official visible players, local per-section search and a right suggestion list; route likes/comments to the source and keep site sign-in off /chaines so public discovery collects no account data.
+- Present social channels with official visible players, local search and axis-specific native-touch/wheel/drag lists with hidden scrollbars; reuse shared panel finish tokens, route likes/comments to the source and keep site sign-in off /chaines so public discovery collects no account data.

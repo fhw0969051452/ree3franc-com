@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Nos chaînes : retirer le flux suivi et les vidéos indisponibles de la chaîne indiquée, défilement libre horizontal/vertical sans barres grises, finition des panneaux et textes blancs ; vérifié ordinateur et téléphone
 - [x] Varier les affiches de départ et les découvertes entre Répertoire, fiches de trailers et rubriques, sans modifier la recherche ni la pagination
 - [x] Import quotidien Cloud borné via la tâche existante : 24 nouveaux titres maximum, 33 chaînes vérifiées, versions régionales et descriptions, dates connues et jusqu’à huit images réelles ; premier lot importé et lecture publique vérifiée
 - [x] Remplacer le GIF des boutons et de la barre par la vidéo entière fournie ; conserver l'ancien #8C9298 et ajouter le nouveau #C4C9CC en tête avec leurs miniatures et choix persistants
