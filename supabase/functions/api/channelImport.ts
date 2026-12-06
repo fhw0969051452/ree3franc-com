@@ -1,4 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { fetchChannelPosts } from './channelPosts.ts';
 import { CHANNEL_IMPORT_LIMITS, channelLookup, playableYouTubeVideo } from './channelImportRules.ts';
 
 type Video = { id: string; snippet: { channelId: string; categoryId?: string; title: string; description: string; publishedAt: string; thumbnails?: Record<string, { url: string }> }; status: { privacyStatus: string; embeddable: boolean }; contentDetails?: { duration?: string } };
@@ -64,7 +65,9 @@ export async function runChannelImport() {
           const data = await api('playlists', { part: 'snippet,contentDetails', channelId: source.id, maxResults: '12' });
           playlists = (data.items ?? []).map((p: { id: string; snippet: { title: string; thumbnails?: Record<string, { url: string }> }; contentDetails?: { itemCount?: number } }) => ({ id: p.id, title: p.snippet.title, thumbnail: p.snippet.thumbnails?.high?.url ?? p.snippet.thumbnails?.medium?.url ?? null, count: p.contentDetails?.itemCount ?? 0 }));
         } catch (error) { report.warnings.push(`${channel.name} playlists: ${String(error)}`); }
-        const profile = { ...(channel.profile ?? {}), handle: source.snippet.customUrl ?? null, subscribers: source.statistics?.hiddenSubscriberCount ? null : Number(source.statistics?.subscriberCount ?? 0), videos: Number(source.statistics?.videoCount ?? 0), views: Number(source.statistics?.viewCount ?? 0), country: source.snippet.country ?? null, playlists };
+        let posts = channel.profile?.posts ?? [];
+        try { posts = await fetchChannelPosts(source.id); } catch (error) { report.warnings.push(`${channel.name} posts: ${String(error)}`); }
+        const profile = { ...(channel.profile ?? {}), posts, handle: source.snippet.customUrl ?? null, subscribers: source.statistics?.hiddenSubscriberCount ? null : Number(source.statistics?.subscriberCount ?? 0), videos: Number(source.statistics?.videoCount ?? 0), views: Number(source.statistics?.viewCount ?? 0), country: source.snippet.country ?? null, playlists };
         const { error: channelError } = await db.from('social_channels').update({ profile, name: source.snippet.title, description: source.snippet.description, avatar_url: source.snippet.thumbnails?.high?.url ?? source.snippet.thumbnails?.default?.url ?? null, banner_url: channel.profile?.custom_banner ?? (source.brandingSettings?.image?.bannerExternalUrl ? `${source.brandingSettings.image.bannerExternalUrl}=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj` : null), last_import_at: now }).eq('id', channel.id);
         if (channelError) throw channelError;
         report.channels++; report.imported += retained.length;

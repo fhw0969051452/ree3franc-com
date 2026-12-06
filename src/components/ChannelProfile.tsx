@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { posterFor } from '@/lib/channelMedia';
 import { ChannelWorkspace, type PublicChannel, type PublicChannelItem } from '@/components/ChannelWorkspace';
+import { CHANNEL_GALLERY, ChannelGallery, ChannelShowcase } from '@/components/ChannelShowcase';
 import { channelHandle, channelTabs, isShort, type ChannelTab } from '@/lib/channelProfile';
 
 const ICONS: Record<ChannelTab, typeof Home> = { home: Home, videos: Youtube, shorts: Zap, music: Music2, playlists: ListVideo, community: MessagesSquare };
@@ -34,7 +35,7 @@ export function ChannelProfile({ channel, items, onOpen }: { channel: PublicChan
   </div> : <p className="text-sm">Aucune publication dans cet onglet pour le moment.</p>;
 
   return <article className="channel-profile space-y-5" aria-label={`Chaîne ${channel.name}`} data-testid="channel-profile">
-    {channel.banner_url ? <img src={channel.banner_url} alt={`Bannière de ${channel.name}`} className="aspect-[3/1] w-full rounded-xl object-cover" /> : <div className="channel-banner-fallback aspect-[3/1] w-full rounded-xl" aria-hidden="true" />}
+    {channel.banner_url ? <ChannelShowcase image={{ src: channel.banner_url, alt: `Bannière de ${channel.name}`, size: 'large' }} items={own} onOpen={onOpen} /> : <div className="channel-banner-fallback aspect-[3/1] w-full rounded-xl" aria-hidden="true" />}
     <header className="flex flex-col gap-4 sm:flex-row sm:items-center">
       {channel.avatar_url ? <img src={channel.avatar_url} alt="" className="h-24 w-24 shrink-0 rounded-full object-cover sm:h-32 sm:w-32" /> : <Youtube className="h-20 w-20" />}
       <div className="min-w-0 space-y-2">
@@ -56,12 +57,18 @@ export function ChannelProfile({ channel, items, onOpen }: { channel: PublicChan
       <div className="relative ml-auto w-full py-2 sm:w-64"><Search className="absolute left-3 top-5 h-4 w-4" /><Input aria-label={`Rechercher dans ${channel.name}`} placeholder="Rechercher sur la chaîne…" value={query} onChange={e => setQuery(e.target.value)} className="pl-9" /></div>
     </nav>
     {current === 'home' && (own.length ? <ChannelWorkspace id={`chaine-${channel.id}`} title="À la une" items={own} channels={[channel]} selectedId={selected} activeId={active} onSelect={pick} /> : <p>Cette chaîne n’a pas encore de publication publique.</p>)}
+    {current === 'home' && own.length > 0 && <ChannelGallery images={CHANNEL_GALLERY.slice(3)} items={own} onOpen={onOpen} />}
     {current === 'videos' && grid(videos)}
     {current === 'shorts' && grid(shorts, true)}
     {current === 'music' && <ChannelWorkspace id={`musique-${channel.id}`} title="Musiques" music items={music} channels={[channel]} selectedId={selected} activeId={active} onSelect={pick} />}
     {current === 'playlists' && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{playlists.map(p => <a key={p.id} href={`https://www.youtube.com/playlist?list=${p.id}`} target="_blank" rel="noopener noreferrer" className="channel-suggestion block overflow-hidden rounded-lg">
       <span className="relative block">{p.thumbnail && <img src={p.thumbnail} alt="" loading="lazy" className="aspect-video w-full object-cover" />}<span className="absolute bottom-1 right-1 inline-flex items-center gap-1 rounded bg-background/85 px-2 text-xs"><Play className="h-3 w-3" />{p.count} vidéos</span></span>
       <span className="block p-2 text-sm font-semibold">{p.title}</span></a>)}</div>}
-    {current === 'community' && <div className="space-y-3 p-2"><p className="text-sm">Les posts de la communauté se lisent directement sur YouTube.</p><Button asChild variant="outline"><a href={`${channel.url}/posts`} target="_blank" rel="noopener noreferrer"><MessagesSquare className="mr-2 h-4 w-4" />Voir les posts<ExternalLink className="ml-2 h-4 w-4" /></a></Button></div>}
+    {current === 'community' && <div className="mx-auto max-w-3xl space-y-4" data-testid="channel-posts">{(profile.posts ?? []).length ? (profile.posts ?? []).map(post => <article key={post.id} className="channel-suggestion space-y-3 rounded-xl p-4">
+      <header className="flex items-center gap-3">{channel.avatar_url && <img src={channel.avatar_url} alt="" className="h-10 w-10 rounded-full object-cover" />}<span className="font-semibold">{channel.name}</span>{post.published && <span className="text-xs">{post.published}</span>}</header>
+      {post.text && <p className="whitespace-pre-wrap break-words text-sm">{post.text}</p>}
+      {post.images.length > 0 && <div className={`grid gap-2 ${post.images.length > 1 ? 'grid-cols-2' : ''}`}>{post.images.map(src => <img key={src} src={src} alt="" loading="lazy" referrerPolicy="no-referrer" className="w-full rounded-lg object-cover" />)}</div>}
+      {post.likes && <p className="text-xs">{post.likes} j’aime</p>}
+    </article>) : <p className="p-2 text-sm">Aucun post de communauté publié pour l’instant. Les nouveaux posts apparaîtront ici chaque jour.</p>}</div>}
   </article>;
 }

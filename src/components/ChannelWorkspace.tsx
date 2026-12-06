@@ -8,7 +8,7 @@ import './ChannelWorkspace.css';
 import { isShort } from '@/lib/channelProfile';
 
 export type PublicChannel = { id: string; name: string; platform: string; url: string; avatar_url: string | null; banner_url: string | null; description: string | null; audience: 'owned' | 'discovery'; content_kind: string; import_enabled: boolean; last_import_at: string | null; profile?: ChannelProfileData | null };
-export type ChannelProfileData = { handle?: string | null; subscribers?: number | null; videos?: number | null; verified?: 'music' | 'standard' | null; playlists?: { id: string; title: string; thumbnail: string | null; count: number }[] };
+export type ChannelProfileData = { handle?: string | null; subscribers?: number | null; videos?: number | null; verified?: 'music' | 'standard' | null; posts?: { id: string; text: string; published: string | null; images: string[]; likes: string | null }[]; playlists?: { id: string; title: string; thumbnail: string | null; count: number }[] };
 export type PublicChannelItem = { id: string; channel_id: string | null; kind: string; title: string; description: string | null; poster_url: string | null; media_url: string; published_at: string; duration_sec?: number | null };
 
 export function ChannelIdentity({ channel }: { channel: PublicChannel }) {

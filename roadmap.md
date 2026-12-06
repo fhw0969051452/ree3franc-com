@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Nos chaînes : galerie des 6 images + bannières avec carrousel de cartes dessous
+- [x] Nos chaînes : posts de communauté lus sur la page (import quotidien)
 - [x] Nos chaînes : retirer le flux suivi et les vidéos indisponibles de la chaîne indiquée, défilement libre horizontal/vertical sans barres grises, finition des panneaux et textes blancs ; vérifié ordinateur et téléphone
 - [x] Varier les affiches de départ et les découvertes entre Répertoire, fiches de trailers et rubriques, sans modifier la recherche ni la pagination
 - [x] Import quotidien Cloud borné via la tâche existante : 24 nouveaux titres maximum, 33 chaînes vérifiées, versions régionales et descriptions, dates connues et jusqu’à huit images réelles ; premier lot importé et lecture publique vérifiée

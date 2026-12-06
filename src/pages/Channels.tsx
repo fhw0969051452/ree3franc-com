@@ -10,6 +10,7 @@ import { isVisibleChannelPublication } from "@/lib/channelVisibility";
 import { useChannelScroll } from "@/hooks/useChannelScroll";
 import "@/components/SettingsPearlPanels.css";
 import { ChannelProfile } from "@/components/ChannelProfile";
+import { CHANNEL_GALLERY, ChannelGallery } from "@/components/ChannelShowcase";
 import { ChannelIdentity, OfficialChannelPlayer, SourceActions, type PublicChannel as Channel, type PublicChannelItem as Item } from "@/components/ChannelWorkspace";
 import { toast } from "sonner";
 import { FunctionsHttpError } from "@supabase/supabase-js";
@@ -100,6 +101,7 @@ export default function Channels() {
     </section>
     {loadError && <div role="alert" className="flex flex-wrap gap-3"><p>Les publications sont indisponibles pour le moment.</p><Button onClick={load} variant="outline">Réessayer</Button></div>}
     {loading && <p>Chargement…</p>}
+    {items.length > 0 && <section aria-label="Galerie" className="space-y-3"><h2 className="text-lg font-bold">Galerie</h2><ChannelGallery images={CHANNEL_GALLERY.slice(0, 3)} items={items} onOpen={setOpen} /></section>}
     {selected && <ChannelProfile key={selected.id} channel={selected} items={items} onOpen={setOpen} />}
     {isAdmin && <><AdminForms channels={channels} onDone={load} /><Button disabled={importing} onClick={importChannels}><RefreshCw className={`mr-2 h-4 w-4 ${importing ? "animate-spin" : ""}`} />Synchroniser les chaînes</Button></>}
   </div>
