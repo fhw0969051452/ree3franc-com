@@ -3,6 +3,32 @@ export const GLASS_FINISH_EVENT = "site-glass-finish-change";
 export type GlassFinish = "legacy" | "glossy";
 export const POLISHED_MENU_CODE = "#8C9298";
 export const SILVER_MENU_CODE = "#C4C9CC";
+export const SAVED_SITE_STYLE_CODE = "#D8E1E8";
+export const SAVED_SITE_STYLE_KEY = "central20158.saved-site-style.v1";
+export type SavedSiteStyle = { theme: string; finish: GlassFinish; glass: ButtonGlass; plate: MenuPlate };
+
+export function captureSiteStyle(): SavedSiteStyle {
+  return { theme: localStorage.getItem("lovanet.theme") || "aurora", finish: readGlassFinish(), glass: readButtonGlass(), plate: readMenuPlate() };
+}
+
+export function readSavedSiteStyle(): SavedSiteStyle | undefined {
+  try {
+    const value = JSON.parse(localStorage.getItem(SAVED_SITE_STYLE_KEY) || "null");
+    if (value && typeof value.theme === "string" && ["legacy", "glossy"].includes(value.finish) && ["colored", "bulb"].includes(value.glass) && ["original", "silver"].includes(value.plate)) return value;
+  } catch { /* No saved style on this device. */ }
+}
+
+export function saveCurrentSiteStyle(): SavedSiteStyle {
+  const style = captureSiteStyle();
+  try { localStorage.setItem(SAVED_SITE_STYLE_KEY, JSON.stringify(style)); } catch { /* Session-only. */ }
+  return style;
+}
+
+export function restoreSiteStyle(style: SavedSiteStyle) {
+  try { localStorage.setItem(MENU_PLATE_KEY, style.plate); } catch { /* Session-only. */ }
+  saveGlassFinish(style.finish);
+  saveButtonGlass(style.glass);
+}
 export const MENU_PLATE_KEY = "central20158.menu-plate.v1";
 export type MenuPlate = "original" | "silver";
 

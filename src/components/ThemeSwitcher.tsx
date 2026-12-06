@@ -1,6 +1,6 @@
 import { useState, useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { Wand2, Check } from "lucide-react";
+import { Wand2, Check, Save } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { useLocale } from "@/contexts/LocaleContext";
@@ -10,7 +10,7 @@ import { THEME_CATALOG } from "@/lib/legacyThemeCatalog";
 import { SITE_AMBIENCES, SITE_AMBIENCE_EVENT, applyLegacyAmbience, clearAmbienceTokens } from "@/lib/siteAmbiences";
 import { saveButtonAppearance } from "@/lib/buttonAppearance";
 import { Switch } from "@/components/ui/switch";
-import { GLASS_FINISH_EVENT, POLISHED_MENU_CODE, SILVER_MENU_CODE, newestAppearanceFirst, readButtonGlass, readGlassFinish, readMenuPlate, saveButtonGlass, saveGlassFinish, savePolishedMenu } from "@/lib/glassFinish";
+import { GLASS_FINISH_EVENT, POLISHED_MENU_CODE, SILVER_MENU_CODE, SAVED_SITE_STYLE_CODE, captureSiteStyle, readSavedSiteStyle, restoreSiteStyle, saveCurrentSiteStyle, newestAppearanceFirst, readButtonGlass, readGlassFinish, readMenuPlate, saveButtonGlass, saveGlassFinish, savePolishedMenu } from "@/lib/glassFinish";
 import { MENU_BAR_POSTERS_EVENT, readMenuBarPosters, saveMenuBarPosters } from "@/lib/menuBarPosters";
 import "./SiteAmbiences.css";
 
@@ -118,6 +118,10 @@ export function ThemeSwitcher({ className }: { className?: string }) {
   const [buttonGlass, setButtonGlass] = useState(readButtonGlass);
   const [menuPlate, setMenuPlate] = useState(readMenuPlate);
   const [menuBarPosters, setMenuBarPosters] = useState(readMenuBarPosters);
+  const [savedStyle, setSavedStyle] = useState(() => readSavedSiteStyle() ?? captureSiteStyle());
+  useEffect(() => {
+    if (open && !readSavedSiteStyle()) setSavedStyle(saveCurrentSiteStyle());
+  }, [open]);
   useEffect(() => {
     const sync = () => { setGlassFinish(readGlassFinish()); setButtonGlass(readButtonGlass()); setMenuPlate(readMenuPlate()); setMenuBarPosters(readMenuBarPosters()); };
     window.addEventListener(GLASS_FINISH_EVENT, sync);
@@ -254,6 +258,15 @@ export function ThemeSwitcher({ className }: { className?: string }) {
           data-testid="site-ambience-options"
         >
           <h2 className="mb-2 px-3 pt-1 text-xs font-bold uppercase tracking-[.14em] text-foreground">{menuText(locale, "appearance")}</h2>
+          <div className="flex items-center gap-1">
+            <Button variant="ghost" type="button" data-testid="theme-option-saved-site-style" className="ambience-choice min-h-11 min-w-0 flex-1 justify-between rounded-lg px-3 py-2" aria-pressed={activeTheme === savedStyle.theme && glassFinish === savedStyle.finish && buttonGlass === savedStyle.glass && menuPlate === savedStyle.plate} onClick={() => { restoreSiteStyle(savedStyle); selectTheme(savedStyle.theme); setOpen(false); }}>
+              <span className="flex items-center gap-2.5">
+                <span className={cn("ambience-swatch h-6 w-10 shrink-0 rounded border border-border", savedStyle.plate === "silver" ? "silver-menu-swatch" : "polished-menu-swatch")} aria-hidden="true" />
+                <span className="ambience-label">{SAVED_SITE_STYLE_CODE}</span>
+              </span>
+            </Button>
+            <Button variant="ghost" size="icon" type="button" data-no-glass data-testid="save-current-site-style" title="Enregistrer le style actuel" aria-label="Enregistrer le style actuel" onClick={() => setSavedStyle(saveCurrentSiteStyle())}><Save className="h-4 w-4" /></Button>
+          </div>
           <Button
             variant="ghost"
             type="button"

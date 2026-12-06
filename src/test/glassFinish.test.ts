@@ -1,8 +1,25 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { applyButtonGlass, applyGlassFinish, GLASS_FINISH_KEY, newestAppearanceFirst, readButtonGlass, readGlassFinish, readMenuPlate, saveButtonGlass, saveGlassFinish, savePolishedMenu } from "@/lib/glassFinish";
+import { readSavedSiteStyle, restoreSiteStyle, saveCurrentSiteStyle } from "@/lib/glassFinish";
 
 describe("independent ambience finish preference", () => {
   beforeEach(() => localStorage.clear());
+  it("saves the current style and restores its finish without changing media", () => {
+    localStorage.setItem("lovanet.theme", "kawaii");
+    localStorage.setItem("site_disable_videos", "false");
+    savePolishedMenu("silver");
+    saveButtonGlass("bulb");
+    saveCurrentSiteStyle();
+    expect(readSavedSiteStyle()).toEqual({ theme: "kawaii", finish: "glossy", glass: "bulb", plate: "silver" });
+    saveGlassFinish("legacy");
+    saveButtonGlass("colored");
+    const saved = readSavedSiteStyle();
+    if (!saved) throw new Error("Saved style missing");
+    restoreSiteStyle(saved);
+    expect(readGlassFinish()).toBe("glossy");
+    expect(readButtonGlass()).toBe("bulb");
+    expect(localStorage.getItem("site_disable_videos")).toBe("false");
+  });
   it("uses the polished coloured menu by default", () => {
     expect(readGlassFinish()).toBe("glossy");
     expect(readButtonGlass()).toBe("colored");
