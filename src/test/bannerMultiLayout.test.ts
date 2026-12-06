@@ -22,3 +22,17 @@ describe("projected banner videos", () => {
     expect(last.left + last.width).toBeLessThanOrEqual(viewport - 12);
   });
 });
+import { bannerScatterLayout as scatter } from "@/lib/bannerMultiLayout";
+describe("bannerScatterLayout", () => {
+  for (const shape of ["circle", "rectangle", "triangle"] as const) {
+    it(`keeps phone players apart in ${shape}`, () => {
+      const boxes = [0, 1, 2, 3].map((i) => scatter(390, 844, 4, i, shape));
+      for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) {
+        const A = boxes[a], B = boxes[b];
+        const overlapX = A.left < B.left + B.width + 8 && B.left < A.left + A.width + 8;
+        const overlapY = A.bottom < B.bottom + B.height + 8 && B.bottom < A.bottom + A.height + 8;
+        expect(overlapX && overlapY).toBe(false);
+      }
+    });
+  }
+});

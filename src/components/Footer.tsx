@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { ArrowDownToLine, Eye, EyeOff, Bot, Compass, Film, Home, Mail, Music2, Newspaper, Pause, Play, ShoppingBag, SkipBack, SkipForward, SlidersHorizontal, Trophy, HeartHandshake, Upload, UserRound, Video, Volume2, VolumeX, X } from "lucide-react";
 import { setBannerPlaying, BANNER_AUDIO_TRACKS, BANNER_MEDIA_EVENT, countBannerVideos, getBannerMediaState, loadBannerMedia, pickMultiVideos, resolveBannerMediaUrl, stepBannerMedia, peekNextBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
 import { pickNextWithoutRepeats } from "@/lib/bannerPlaylist";
-import { bannerAboveProjections, bannerMultiLayout } from "@/lib/bannerMultiLayout";
+import { bannerAboveProjections, bannerMultiLayout , bannerScatterLayout, BANNER_SCATTER_SHAPES, type BannerScatterShape } from "@/lib/bannerMultiLayout";
 import { createMixer, type MixerEngine } from "@/lib/studioMixer";
 import { FloatingBannerAudioConsole } from "@/components/FloatingBannerAudioConsole";
 import { CrossfadeMedia } from '@/components/CrossfadeMedia';
@@ -624,6 +624,8 @@ export const Footer = () => {
   const MULTI_SAFETY_MS = 90000;
   const [multiPlayers, setMultiPlayers] = useState<Array<{ media: BannerMedia; url: string }>>([]);
   const [multiActive, setMultiActive] = useState(false);
+  const [scatterShape, setScatterShape] = useState<BannerScatterShape>(() => { try { const v = localStorage.getItem("central20158.banner-scatter-shape") as BannerScatterShape; return BANNER_SCATTER_SHAPES.includes(v) ? v : "circle"; } catch { return "circle"; } });
+  const cycleScatterShape = () => setScatterShape((cur) => { const next = BANNER_SCATTER_SHAPES[(BANNER_SCATTER_SHAPES.indexOf(cur) + 1) % BANNER_SCATTER_SHAPES.length]; try { localStorage.setItem("central20158.banner-scatter-shape", next); } catch { /* stockage indisponible */ } return next; });
   const [multiDue, setMultiDue] = useState<number>(() => Date.now() + MULTI_FIRST_DELAY_MS);
   const multiEndedCount = useRef(0);
   const multiPlayersRef = useRef<Array<{ media: BannerMedia; url: string }>>([]);
@@ -680,7 +682,7 @@ export const Footer = () => {
 
   const showDismissHint = dragDismiss && !isVideoDismissed && dismissProgress > 0.05;
   const projectedBanner = typeof window !== "undefined" && floatingVideoPosition
-    ? bannerAboveProjections(window.innerWidth, window.innerHeight, multiPlayers.length, box.height, floatingVideoPosition.top)
+    ? bannerAboveProjections(window.innerWidth, window.innerHeight, scatterShape === "row" ? multiPlayers.length : 0, box.height, floatingVideoPosition.top)
     : { height: box.height, top: floatingVideoPosition?.top };
 
   return (
@@ -779,7 +781,7 @@ export const Footer = () => {
             )}
             {bannerAudioVisible ? (
               <section
-                className="glass3d-panel absolute inset-x-2 bottom-2 z-[7] rounded-xl border border-white/40 bg-[hsl(var(--primary)/0.35)] p-3 text-white shadow-2xl backdrop-blur-xl"
+                className="absolute inset-x-2 bottom-2 z-[7] rounded-xl border border-white/30 bg-gradient-to-r from-[hsl(var(--primary)/0.55)] to-[hsl(var(--accent)/0.45)] p-3 text-white shadow-lg backdrop-blur-md"
                 aria-label="Lecteur de musique de la bannière"
                 data-testid="footer-banner-audio-player"
               >
@@ -797,7 +799,7 @@ export const Footer = () => {
                     value={bannerAudioTrackId}
                     onChange={(event) => selectBannerAudio(event.currentTarget.value)}
                     aria-label="Choisir une piste musicale"
-                    className="max-w-[36%] rounded-lg border border-white/25 bg-[hsl(var(--primary)/0.4)] px-2 py-1 text-[10px] text-white"
+                    className="max-w-[36%] rounded-lg border border-white/25 bg-[hsl(var(--primary)/0.5)] px-2 py-1 text-[10px] text-white"
                     data-testid="footer-banner-audio-select"
                   >
                     {BANNER_AUDIO_TRACKS.map((track) => (
@@ -1076,9 +1078,15 @@ export const Footer = () => {
         </div>,
         document.body,
       )}
+      {typeof document !== "undefined" && multiPlayers.length > 0 && createPortal(
+        <button type="button" onClick={cycleScatterShape} className="fixed left-1/2 top-3 z-[99] -translate-x-1/2 rounded-full border border-white/50 bg-black/50 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md" aria-label="Changer la disposition des vidéos" data-testid="banner-scatter-shape">
+          Disposition : {{ row: "Ligne", circle: "Cercle", rectangle: "Rectangle", triangle: "Triangle" }[scatterShape]}
+        </button>,
+        document.body,
+      )}
       {typeof document !== "undefined" && createPortal(
         multiPlayers.map((player, i) => {
-          const layout = bannerMultiLayout(window.innerWidth, multiPlayers.length, i);
+          const layout = bannerScatterLayout(window.innerWidth, window.innerHeight, multiPlayers.length, i, scatterShape);
           return (
             <div
               key={player.media.id}
