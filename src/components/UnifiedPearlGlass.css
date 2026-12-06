@@ -453,3 +453,14 @@ html:root[data-button-glass="colored"]:not([data-glass-finish="legacy"]):not(#mi
   color: hsl(0 0% 100%) !important;
   filter: drop-shadow(0 1px 0 hsl(212 20% 70%)) drop-shadow(0 1px 0 hsl(218 26% 34%)) drop-shadow(0 2px 2px hsl(220 30% 6% / .7));
 }
+/* Floating banner metadata: visitor-chosen black/white text over a theme-tinted band (no grey). */
+html:root:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body [data-testid="footer-banner-audio-player"][data-text-tone] {
+  background-color: color-mix(in srgb, hsl(var(--primary)) 45%, transparent) !important;
+  background-image: linear-gradient(90deg, color-mix(in srgb, hsl(var(--primary)) 35%, transparent), color-mix(in srgb, hsl(var(--accent)) 30%, transparent)) !important;
+}
+html:root:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body [data-testid="footer-banner-audio-player"][data-text-tone] :is(p, span):not([role="alert"]):not(button span) {
+  color: var(--audio-text) !important;
+  -webkit-text-fill-color: var(--audio-text) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}

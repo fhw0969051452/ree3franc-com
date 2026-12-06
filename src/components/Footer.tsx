@@ -762,27 +762,30 @@ export const Footer = () => {
             }}
             data-testid="footer-banner-music"
           />
-          <button type="button" onClick={() => chooseAudioTextColor(audioTextColor === "#000000" ? "#ffffff" : "#000000")} aria-label={audioTextColor === "#000000" ? "Texte en blanc" : "Texte en noir"} title="Couleur du texte : noir ou blanc" className="absolute -top-11 left-0 z-[9] flex h-9 items-center gap-1 rounded-full border border-white/40 bg-black/45 px-3 text-xs font-semibold text-white backdrop-blur-md" data-testid="footer-banner-text-toggle"><span className="h-3 w-3 rounded-full border border-white/60" style={{ background: audioTextColor === "#000000" ? "#000" : "#fff" }} />Aa</button>
-          <div className="absolute inset-0 overflow-hidden rounded-2xl" data-banner-depth>
-            {!bannerMediaHidden && (
-              <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} id={resolvedMedia?.media.id || 'fallback'} src={resolvedMedia?.url || FOOTER_BACKGROUND_IMAGE} kind={resolvedMedia?.media.kind || 'image'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed && mediaState.playing} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} preloadSrc={mediaState.auto && currentMedia?.kind === 'video' ? peekNextBannerMedia()?.url : undefined} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={!resolvedMedia || resolvedMedia.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
-            )}
-            {!bannerMediaHidden && !isVideoDismissed && (
+          {!bannerMediaHidden && !isVideoDismissed && (
               <button
                 type="button"
                 onClick={() => setBannerPlaying(!mediaState.playing)}
                 aria-label={mediaState.playing ? "Mettre la vidéo en pause" : "Reprendre la lecture de la vidéo"}
                 title={mediaState.playing ? "Pause" : "Lecture"}
-                className="absolute left-2 top-2 z-[8] flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-black/45 text-white backdrop-blur-md hover:bg-black/60"
+                className="absolute -left-9 top-0 z-[9] flex h-7 w-7 items-center justify-center rounded-full border border-white/40 bg-black/45 text-white backdrop-blur-md hover:bg-black/60"
                 data-testid="footer-banner-media-toggle"
               >
-                {mediaState.playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                {mediaState.playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
               </button>
             )}
+          <button type="button" onClick={() => chooseAudioTextColor(audioTextColor === "#000000" ? "#ffffff" : "#000000")} aria-label={audioTextColor === "#000000" ? "Texte des titres en blanc" : "Texte des titres en noir"} title="Texte noir ou blanc" className="absolute -left-10 top-9 z-[9] flex h-6 w-6 items-center justify-center rounded-full border border-white/50 bg-black/45 backdrop-blur-md" data-testid="footer-banner-text-toggle"><span className="h-3 w-3 rounded-full border border-white/70" style={{ background: audioTextColor === "#000000" ? "#000" : "#fff" }} /></button>
+          <div className="absolute inset-0 overflow-hidden rounded-2xl" data-banner-depth>
+            {!bannerMediaHidden && (
+              <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} id={resolvedMedia?.media.id || 'fallback'} src={resolvedMedia?.url || FOOTER_BACKGROUND_IMAGE} kind={resolvedMedia?.media.kind || 'image'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed && mediaState.playing} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} preloadSrc={mediaState.auto && currentMedia?.kind === 'video' ? peekNextBannerMedia()?.url : undefined} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={!resolvedMedia || resolvedMedia.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
+            )}
+            
             {bannerAudioVisible ? (
               <section
                 className="absolute inset-x-2 bottom-2 z-[7] rounded-xl border border-white/30 bg-gradient-to-r from-[hsl(var(--primary)/0.55)] to-[hsl(var(--accent)/0.45)] p-3 text-white shadow-lg backdrop-blur-md"
                 aria-label="Lecteur de musique de la bannière"
+                data-text-tone
+                style={{ ["--audio-text" as string]: audioTextColor }}
                 data-testid="footer-banner-audio-player"
               >
                 <div className="flex min-w-0 items-center gap-2">
