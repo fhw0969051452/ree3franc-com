@@ -471,3 +471,42 @@ html:root:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7):not(#u8
   --media-underlight: color-mix(in srgb, hsl(var(--primary)) 85%, transparent);
   border-color: color-mix(in srgb, hsl(var(--primary)) 55%, white) !important;
 }
+/* Round banner commands: same colour fade as the MP3 player, no hue cycling. */
+html:root:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7):not(#u8) body [data-testid="footer-draggable-video"] :is(.floating-player-neon:not(a), [data-testid="footer-banner-media-toggle"], [data-testid="footer-banner-text-toggle"]) {
+  animation: none !important;
+  --media-underlight: color-mix(in srgb, hsl(var(--primary)) 55%, hsl(var(--accent)));
+}
+/* Inside the player, the track picker and the sliders drop their grey for the player's own fade.
+   The id-gap selectors out-rank the shared native-field paint without touching other fields. */
+html:root:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6) body [data-testid="footer-banner-audio-player"] select {
+  background: linear-gradient(90deg, hsl(var(--primary) / .8), hsl(var(--accent) / .65)) !important;
+  border-color: hsl(var(--rubric-neon-white) / .55) !important;
+  color: hsl(var(--rubric-neon-white)) !important;
+}
+/* The two player sliders keep the player's fade across the whole rail, never a neutral grey. */
+html:root body [data-testid="footer-banner-audio-player"] input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(90deg, hsl(var(--primary) / .85), hsl(var(--accent) / .7)) !important;
+  border: 1px solid hsl(var(--rubric-neon-white) / .45);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 1px hsl(var(--rubric-neon-core) / .45);
+}
+html:root body [data-testid="footer-banner-audio-player"] input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: hsl(var(--rubric-neon-white));
+  border: 1px solid hsl(var(--primary));
+  box-shadow: 0 1px 3px hsl(var(--rubric-neon-core) / .65);
+}
+html:root body [data-testid="footer-banner-audio-player"] input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: hsl(var(--rubric-neon-white));
+  border: 1px solid hsl(var(--primary));
+  box-shadow: 0 1px 3px hsl(var(--rubric-neon-core) / .65);
+}

@@ -88,3 +88,6 @@
 - [x] Ajouter les trois chaînes fournies : Coasscc Londona Squad, PRADOO AQUANDË et Tokyo Squad ; vérifier leur résolution et premier import
 - [x] Placer les trois chaînes 愛 supplémentaires sous les chaînes principales et inclure leur import quotidien
 - [x] Noms et titres complets, icônes et bannières officielles ; recherche et liste droite pour interfaces musique/vidéo ; aucun accès connexion sur la page, aimer/commenter redirige sur YouTube
+
+- [x] Bannière : déplacer le bouton « Fermer la bannière » dans l’espace vide entre Masquer et Console
+- [x] Bannière : accorder les néons sous les boutons et la barre grise intérieure du lecteur à la couleur du lecteur MP3
