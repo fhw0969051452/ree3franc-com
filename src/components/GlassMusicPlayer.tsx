@@ -51,7 +51,7 @@ function shuffledIds(ids: string[]) {
   return result;
 }
 
-export default function GlassMusicPlayer({ className = "", ambienceCategory }: { className?: string; ambienceCategory?: string }) {
+export default function GlassMusicPlayer({ className = "", ambienceCategory, defaultLayout }: { className?: string; ambienceCategory?: string; defaultLayout?: PlayerLayout }) {
   const isAdmin = useIsAdmin();
   const { toast } = useToast();
 
@@ -72,7 +72,10 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory }: {
   const [muted, setMuted] = useState(false);
   const [visualizerPaused, setVisualizerPaused] = useState(false);
   const [appearanceOpen, setAppearanceOpen] = useState(false);
-  const [appearance, setAppearance] = useState<PlayerAppearance>(() => readPlayerAppearance());
+  const [appearance, setAppearance] = useState<PlayerAppearance>(() => {
+    const saved = readPlayerAppearance();
+    return defaultLayout ? { ...saved, layout: defaultLayout } : saved;
+  });
   const [tone, setTone] = useState<MusicTone | null>(null);
   const [mixedPlaylist, setMixedPlaylist] = useState(false);
   const [playlistOrder, setPlaylistOrder] = useState<string[]>([]);

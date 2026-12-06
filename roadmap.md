@@ -1,4 +1,9 @@
 # Roadmap
+- [ ] Studio : dégager routes et stationnements des arbres, pierres et bancs ; aligner les assis dans le bon sens
+- [ ] Studio : alléger les chaussures montantes et rendre la course plus naturelle avec enjambées et corps coordonnés
+- [ ] Studio : faire sortir le personnage central pour jeter un déchet, s’asseoir, courir, faire du vélo et changer de tenue
+- [ ] Connexion : vérifier la rotation complète des vidéos, blanchir logo/textes et ajouter la barre de menu repliable avec Ambiance
+- [ ] Studio : centrer le lecteur inférieur, le passer à l’horizontale et réduire sa taille de 60 %
 - [x] Nos chaînes : galerie des 6 images + bannières avec carrousel de cartes dessous
 - [x] Nos chaînes : posts de communauté lus sur la page (import quotidien)
 - [x] Nos chaînes : retirer le flux suivi et les vidéos indisponibles de la chaîne indiquée, défilement libre horizontal/vertical sans barres grises, finition des panneaux et textes blancs ; vérifié ordinateur et téléphone

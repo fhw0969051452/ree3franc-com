@@ -7718,6 +7718,30 @@ body .site-mode-panel .site-mode-card-art { text-shadow: var(--mode-panel-text-s
   .audio-shell[data-player-layout="horizontal"] .audio-playlist { max-height: 22rem; }
 }
 
+/* Studio uniquement : lecteur horizontal centré à 40 % de sa taille précédente. */
+[data-testid="centralc20158-player"] {
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: .75rem;
+  zoom: .4;
+}
+[data-testid="centralc20158-player"] .audio-shell[data-player-layout="horizontal"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-content: start;
+  column-gap: 1rem;
+  row-gap: .2rem;
+}
+[data-testid="centralc20158-player"] .audio-shell[data-player-layout="horizontal"] .audio-player-header,
+[data-testid="centralc20158-player"] .audio-shell[data-player-layout="horizontal"] .audio-player-appearance { grid-column: 1 / -1; }
+[data-testid="centralc20158-player"] .audio-shell[data-player-layout="horizontal"] .audio-visual,
+[data-testid="centralc20158-player"] .audio-shell[data-player-layout="horizontal"] .audio-seek,
+[data-testid="centralc20158-player"] .audio-shell[data-player-layout="horizontal"] .audio-transport,
+[data-testid="centralc20158-player"] .audio-shell[data-player-layout="horizontal"] .audio-search { grid-column: 1; }
+[data-testid="centralc20158-player"] .audio-shell[data-player-layout="horizontal"] [data-testid="studio-mixer"],
+[data-testid="centralc20158-player"] .audio-shell[data-player-layout="horizontal"] .audio-playlist { grid-column: 2; min-width: 0; }
+
 /* Interrupteurs de visibilité des défilements : verre clair, texte blanc fort */
 .slideshow-glass-toggle {
   color: hsl(0 0% 100%);

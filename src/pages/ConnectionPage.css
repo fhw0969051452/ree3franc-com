@@ -5,7 +5,7 @@
   place-items: center;
   overflow-x: hidden;
   overflow-y: auto;
-  padding: clamp(1.25rem, 4vw, 4rem);
+  padding: clamp(7.5rem, 13vh, 9rem) clamp(1.25rem, 4vw, 4rem) clamp(1.25rem, 4vw, 4rem);
   isolation: isolate;
   background: #080c12 !important;
 }
@@ -31,8 +31,30 @@
   text-shadow: 0 2px 18px rgb(0 0 0 / 75%);
 }
 
-.connection-brand .directory-title {
-  color: white;
+.connection-brand .directory-title,
+.connection-brand .directory-kicker {
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+
+.connection-brand-mark {
+  filter: grayscale(1) brightness(0) invert(1);
+}
+
+.connection-page .auth-form-scope {
+  --auth-label-text: 0 0% 100%;
+}
+
+.connection-page .auth-form-scope :is(h2, label, p, span, button) {
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 45%);
+}
+
+.connection-page .auth-form-scope .auth-field-notice,
+.connection-page .auth-form-scope .auth-field-notice * {
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
 }
 
 .connection-video-background {
@@ -89,7 +111,7 @@
 
 @media (max-width: 640px) {
   .connection-page {
-    padding: 1rem;
+    padding: 8.5rem 1rem 1rem;
   }
 
   .connection-brand {

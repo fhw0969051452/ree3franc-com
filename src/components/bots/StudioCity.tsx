@@ -132,10 +132,11 @@ export function StudioCity({ palette }: { palette: StudioPalette }) {
     for (let i = 0; i < 22; i++) {
       const side = i % 2 ? -1 : 1, x = side * (20.5 + (i % 3) * 1.6), z = -16 + Math.floor(i / 2) * 2.7;
       trees.push({ p: [x, 1.1, z], s: [.22, 2.2, .22] }); foliage.push({ p: [x, 2.9 + (i % 3) * .2, z], s: [1.2 + i % 2 * .3, 1.4, 1.2] });
-      flowers.push({ p: [x + .9, .15, z + .5], s: [.35, .25, .35] });
+      flowers.push({ p: [x + side * .9, .15, z + .5], s: [.35, .25, .35] });
     }
-    for (const side of [-1, 1]) for (let k = 0; k < 5; k++) hedges.push({ p: [side * 19.3, .35, -14 + k * 4.8], s: [.6, .7, 3.6] });
-    for (let k = 0; k < 9; k++) for (const side of [-1, 1]) lamps.push({ p: [side * 17.8, 2.1, -14 + k * 3.2], s: [.07, 4.2, .07] });
+    // The north/south street occupies x ±17.4…19.8: keep planting and lamps clear of it.
+    for (const side of [-1, 1]) for (let k = 0; k < 5; k++) hedges.push({ p: [side * 24.8, .35, -14 + k * 4.8], s: [.6, .7, 3.6] });
+    for (let k = 0; k < 9; k++) for (const side of [-1, 1]) lamps.push({ p: [side * 16.7, 2.1, -14 + k * 3.2], s: [.07, 4.2, .07] });
     return { towers, trees, foliage, hedges, lamps, flowers };
   }, []);
   const neon = [palette.rose, palette.gold, palette.mint];
@@ -204,6 +205,12 @@ export function StudioCity({ palette }: { palette: StudioPalette }) {
       <mesh position={[-.7, 2.3, -.6]} rotation-z={Math.PI / 2}><cylinderGeometry args={[.025, .025, 1.6, 8]} /><meshStandardMaterial color={palette.metal} metalness={.9} /></mesh>
       {[0, 1, 2, 3, 4].map(k => <mesh key={k} position={[-1.35 + k * .17, 1.85, -.6]}><boxGeometry args={[.08, .8, .5]} /><meshStandardMaterial color={[palette.rose, palette.gold, palette.mint, palette.ink, palette.white][k]} roughness={.8} /></mesh>)}
       <Sign text="VESTIAIRE" at={[0, 3.25, .1]} color={palette.rose} width={2.4} />
+    </group>
+    {/* Street bin used by the lead dancer's everyday route. */}
+    <group position={[CITY_SPOTS.bin.x, 0, CITY_SPOTS.bin.z]}>
+      <mesh position-y={.46} castShadow><cylinderGeometry args={[.28, .24, .9, 18]} /><meshStandardMaterial color={palette.metal} metalness={.7} roughness={.3} /></mesh>
+      <mesh position-y={.93}><cylinderGeometry args={[.31, .31, .09, 18]} /><meshStandardMaterial color={palette.ink} roughness={.45} /></mesh>
+      <mesh position={[0, .76, .255]}><boxGeometry args={[.24, .16, .025]} /><meshStandardMaterial color={palette.mint} emissive={palette.mint} emissiveIntensity={.35} /></mesh>
     </group>
     <Traffic palette={palette} />
   </group>;

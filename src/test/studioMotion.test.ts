@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { actionPose, dancePose, DANCE_DURATION, solveLeg, steerVisitor, visitorRoute } from "@/components/bots/studioMotion";
+import { actionPose, BENCH_SPOTS, dancePose, DANCE_DURATION, leaderRoute, solveLeg, steerVisitor, visitorRoute } from "@/components/bots/studioMotion";
 
 describe("human Studio motion", () => {
   it("authors a finite three-minute programme with diverse poses and a seamless neutral ending", () => {
@@ -22,6 +22,27 @@ describe("human Studio motion", () => {
     expect(actionPose("crouch", 3).hips).toBeLessThan(.7);
     expect(actionPose("sit", 3).footLZ).toBeGreaterThan(.4);
     expect(actionPose("drink", 3).elbowR).toBeLessThan(-1.8);
+  });
+  it("uses long opposite strides and a lowered, coordinated body while running", () => {
+    const pose = actionPose("run", .2, 1.9);
+    expect(pose.footLZ).toBeGreaterThan(.35);
+    expect(pose.footRZ).toBeLessThan(-.35);
+    expect(pose.hips).toBeLessThan(.92);
+    expect(Math.sign(pose.armL)).toBe(-Math.sign(pose.footLZ));
+    expect(pose.lean).toBeGreaterThan(.12);
+  });
+  it("gives the lead character a recurring route with litter, sitting, cycling, running and wardrobe", () => {
+    const route = leaderRoute();
+    expect(route[0]).toMatchObject({ x: 0, z: .5, action: "dance", duration: 32 });
+    expect(route.map(stop => stop.action)).toEqual(expect.arrayContaining(["dispose", "sit", "cycle", "change"]));
+    expect(route.some(stop => stop.travel === "cycle")).toBe(true);
+    expect(route.some(stop => stop.travel === "run")).toBe(true);
+    expect(route.some(stop => stop.action === "sit" && stop.x === BENCH_SPOTS[0].x && stop.z === BENCH_SPOTS[0].z && stop.facing === 0)).toBe(true);
+  });
+  it("animates pedalling and a litter-disposal gesture", () => {
+    expect(actionPose("cycle", .35).lean).toBeGreaterThan(.25);
+    expect(actionPose("cycle", .35).footLZ).not.toBe(actionPose("cycle", .35).footRZ);
+    expect(actionPose("dispose", 1.2).armR).toBeLessThan(-1);
   });
   it("steers around neighboring visitors and the fountain", () => {
     const clear = steerVisitor(3, 0, 3, -8, []);

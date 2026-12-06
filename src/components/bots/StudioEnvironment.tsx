@@ -58,13 +58,13 @@ export function StudioEnvironment({ world, palette, audioLinked }: { world: Stud
       material.emissiveIntensity = .22 + (audioLinked && audio.playing ? audio.energy * .5 : Math.sin(clock.elapsedTime * .6) * .06);
     }
   });
-  const columns = useMemo<Instance[]>(() => [-1, 1].flatMap(side => [0, 1, 2, 3, 4].map(i => ({ position: [side * 9.5, 3.5, 3 - i * 4] as [number, number, number], scale: [.32, 7, .32] as [number, number, number] }))), []);
-  const lamps = useMemo<Instance[]>(() => [-1, 1].flatMap(side => [0, 1, 2].map(i => ({ position: [side * 7.8, 2.7, 3 - i * 4] as [number, number, number], scale: [.12, 5.4, .12] as [number, number, number] }))), []);
+  // Keep every structural prop outside the two parking lanes (x ±6.75…11.25).
+  const columns = useMemo<Instance[]>(() => [-1, 1].flatMap(side => [0, 1, 2, 3, 4].map(i => ({ position: [side * 13.2, 3.5, 3 - i * 4] as [number, number, number], scale: [.32, 7, .32] as [number, number, number] }))), []);
+  const lamps = useMemo<Instance[]>(() => [-1, 1].flatMap(side => [0, 1, 2].map(i => ({ position: [side * 12.3, 2.7, 3 - i * 4] as [number, number, number], scale: [.12, 5.4, .12] as [number, number, number] }))), []);
   const lights = lamps.map(lamp => ({ position: [lamp.position[0], 5.4, lamp.position[2]] as [number, number, number], scale: [.5, .16, .5] as [number, number, number] }));
-  const seating = useMemo<Instance[]>(() => [-1, 1].flatMap(side => [0, 1, 2].map(i => ({ position: [side * 6.5, .38, -3 - i * 3] as [number, number, number], scale: [2.2, .4, .75] as [number, number, number] }))), []);
   const mullions = useMemo<Instance[]>(() => Array.from({ length: 13 }, (_, i) => ({ position: [(i - 6) * 1.6, 4, -13] as [number, number, number], scale: [.06, 8, .12] as [number, number, number] })), []);
   const ribs = useMemo<Instance[]>(() => Array.from({ length: 9 }, (_, i) => ({ position: [0, 7, -13 + i * 2.5] as [number, number, number], scale: [20, .14, .16] as [number, number, number] })), []);
-  const trees = useMemo<Instance[]>(() => [-1, 1].flatMap(side => [0, 1, 2, 3].map(i => ({ position: [side * (11 + i % 2 * 2), 3.8, 4 - i * 5] as [number, number, number], scale: [1.5 + i % 2 * .4, 2, 1.6] as [number, number, number] }))), []);
+  const trees = useMemo<Instance[]>(() => [-1, 1].flatMap(side => [0, 1, 2, 3].map(i => ({ position: [side * (14.3 + i % 2 * 1.9), 3.8, 4 - i * 5] as [number, number, number], scale: [1.5 + i % 2 * .4, 2, 1.6] as [number, number, number] }))), []);
   const skyline = useMemo<Instance[]>(() => Array.from({ length: 16 }, (_, i) => ({ position: [(i - 7.5) * 3.4, 1.5 + i % 4, -23 - i % 3 * 2] as [number, number, number], scale: [2, 3 + i % 4 * 2, 2] as [number, number, number] })), []);
   return <group>
     <mesh rotation-x={-Math.PI / 2} position-y={-.065} receiveShadow><planeGeometry args={[120, 120]} /><meshStandardMaterial map={texture} color={palette.white} roughness={world === "garden" ? .85 : .28} metalness={world === "garden" ? 0 : .2} /></mesh>
@@ -72,7 +72,6 @@ export function StudioEnvironment({ world, palette, audioLinked }: { world: Stud
     <Repeated items={columns} color={palette.metal} shape="cylinder" />
     <Repeated items={lamps} color={palette.metal} shape="cylinder" />
     <Repeated items={lights} color={palette.gold} glow />
-    <Repeated items={seating} color={palette.stone} />
     <MovingSpots palette={palette} audioLinked={audioLinked} />
     {world === "atrium" && <group>
       <Repeated items={mullions} color={palette.metal} />

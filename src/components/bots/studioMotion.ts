@@ -1,5 +1,5 @@
 /** Metres, Y-up. Pose curves are authored locally; no generated animation requests. */
-export type HumanAction = "walk" | "run" | "idle" | "dance" | "drink" | "phone" | "crouch" | "sit" | "clap" | "change" | "eat" | "wait" | "shop";
+export type HumanAction = "walk" | "run" | "idle" | "dance" | "drink" | "phone" | "crouch" | "sit" | "clap" | "change" | "eat" | "wait" | "shop" | "cycle" | "dispose";
 export type HumanPose = {
   hips: number; lean: number; twist: number; head: number;
   armL: number; armR: number; spreadL: number; spreadR: number;
@@ -142,17 +142,32 @@ export function dancePose(seconds: number, genre = "", energy = .65): HumanPose 
 
 export function actionPose(action: HumanAction, time: number, speed = 1): HumanPose {
   const p = neutralPose();
-  const gait = Math.sin(time * (action === "run" ? 10 : 6));
+  const run = action === "run";
+  const cycle = time * (run ? 7.2 : 5.2);
+  const gait = Math.sin(cycle);
   if (action === "walk" || action === "run") {
-    const run = action === "run";
-    const stride = (run ? .36 : .24) * Math.min(speed, 1);
-    p.hips = .96 - Math.abs(gait) * .035;
-    p.lean = run ? .2 : .04;
+    // Distance-driven cadence, a lower pelvis and longer opposite strides keep the IK
+    // inside its reach instead of producing the former short, stamping run.
+    const effort = clamp(speed / (run ? 1.9 : .95), .65, 1.12);
+    const stride = (run ? .40 : .27) * effort;
+    p.hips = (run ? .88 : .93) + Math.cos(cycle * 2) * (run ? .025 : .014);
+    p.lean = run ? .17 : .045;
+    p.head = -p.lean * .55;
     p.footLZ = gait * stride; p.footRZ = -gait * stride;
-    p.liftL = Math.max(0, gait) * (run ? .23 : .12); p.liftR = Math.max(0, -gait) * (run ? .23 : .12);
-    p.armL = -gait * (run ? .8 : .35); p.armR = gait * (run ? .8 : .35);
-    p.elbowL = p.elbowR = run ? -1.25 : -.25;
-    p.twist = -gait * .08;
+    p.liftL = Math.max(0, gait) * (run ? .18 : .09); p.liftR = Math.max(0, -gait) * (run ? .18 : .09);
+    p.armL = -gait * (run ? .78 : .38); p.armR = gait * (run ? .78 : .38);
+    p.elbowL = run ? -1.05 - Math.max(0, gait) * .25 : -.28;
+    p.elbowR = run ? -1.05 - Math.max(0, -gait) * .25 : -.28;
+    p.twist = -gait * (run ? .12 : .065);
+  } else if (action === "cycle") {
+    const pedal = Math.sin(time * 4.4);
+    p.hips = .88; p.lean = .30; p.head = -.12;
+    p.footLZ = pedal * .25; p.footRZ = -pedal * .25;
+    p.liftL = .08 + Math.max(0, pedal) * .14; p.liftR = .08 + Math.max(0, -pedal) * .14;
+    p.armL = p.armR = -.95; p.elbowL = p.elbowR = -.72; p.twist = pedal * .025;
+  } else if (action === "dispose") {
+    const toss = smooth(time / .8) * (1 - smooth((time - 2.1) / .7));
+    p.hips -= toss * .09; p.lean = toss * .22; p.armR = -.35 - toss * 1.15; p.elbowR = -.55 - toss * .65; p.head = toss * .12;
   } else if (action === "sit") {
     p.hips = .61; p.footLZ = p.footRZ = .47; p.armL = p.armR = -.45; p.elbowL = p.elbowR = -.8; p.lean = .06;
   } else if (action === "crouch") {
@@ -180,7 +195,11 @@ export function actionPose(action: HumanAction, time: number, speed = 1): HumanP
   return p;
 }
 
-export type RouteStop = { x: number; z: number; action: HumanAction; duration: number; facing?: number };
+export type RouteStop = { x: number; z: number; action: HumanAction; duration: number; facing?: number; travel?: "walk" | "run" | "cycle" };
+export const BENCH_SPOTS = [
+  { x: -5.4, z: -3, facing: 0 },
+  { x: 5.4, z: -3, facing: 0 },
+] as const;
 export function visitorRoute(index: number): RouteStop[] {
   const side = index % 2 ? -1 : 1;
   const lane = Math.floor(index / 2) % 4;
@@ -196,7 +215,25 @@ export function visitorRoute(index: number): RouteStop[] {
 }
 
 /** Hub stops outside the studio: wardrobe, fast food, shops, bus/metro/train waits. */
-export const CITY_SPOTS = { wardrobe: { x: -13.5, z: -8 }, food: { x: 14.5, z: 4.5 }, bus: { x: 15.5, z: -3 }, metro: { x: -15.5, z: 3 }, shop: { x: -14.5, z: -2.5 }, train: { x: 0, z: -15.5 } };
+export const CITY_SPOTS = {
+  wardrobe: { x: -13.5, z: -8 }, food: { x: 14.5, z: 4.5 }, bus: { x: 15.5, z: -3 },
+  metro: { x: -15.5, z: 3 }, shop: { x: -14.5, z: -2.5 }, train: { x: 0, z: -15.5 },
+  bin: { x: -4.3, z: 4 }, bikeStart: { x: 16.2, z: 6 }, bikeEnd: { x: 16.2, z: -8 }, run: { x: 4, z: 5.5 },
+};
+
+/** The lead dancer leaves the stage for ordinary activities, then returns for a new set. */
+export function leaderRoute(): RouteStop[] {
+  return [
+    { x: 0, z: .5, action: "dance", duration: 32 },
+    { x: CITY_SPOTS.bin.x - .8, z: CITY_SPOTS.bin.z, action: "dispose", duration: 5, facing: -Math.PI / 2, travel: "walk" },
+    { x: BENCH_SPOTS[0].x, z: BENCH_SPOTS[0].z, action: "sit", duration: 12, facing: BENCH_SPOTS[0].facing },
+    { x: CITY_SPOTS.bikeStart.x, z: CITY_SPOTS.bikeStart.z, action: "cycle", duration: .8, facing: Math.PI },
+    { x: CITY_SPOTS.bikeEnd.x, z: CITY_SPOTS.bikeEnd.z, action: "cycle", duration: .8, facing: Math.PI, travel: "cycle" },
+    { x: CITY_SPOTS.run.x, z: CITY_SPOTS.run.z, action: "idle", duration: 1, travel: "run" },
+    { x: CITY_SPOTS.wardrobe.x + 1, z: CITY_SPOTS.wardrobe.z + .7, action: "change", duration: 8, facing: Math.PI },
+    { x: 0, z: .5, action: "dance", duration: 40, travel: "walk" },
+  ];
+}
 function cityStops(index: number, side: number, lane: number): RouteStop[] {
   const j = (lane - 1.5) * .5;
   const stops: RouteStop[] = [];

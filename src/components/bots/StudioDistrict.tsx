@@ -4,24 +4,26 @@ import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { StudioPalette } from "./studioPalette";
+import { BENCH_SPOTS } from "./studioMotion";
 import race from "@/assets/studio-district/race.asset.json";
 import sedan from "@/assets/studio-district/sedan-sports.asset.json";
 import suv from "@/assets/studio-district/suv.asset.json";
 import bench from "@/assets/studio-district/bench.asset.json";
 const districtAssets: Record<string, { url: string }> = { race, "sedan-sports": sedan, suv, bench };
 
-function DistrictModel({ name, at, length, yaw = 0 }: { name: string; at: [number, number, number]; length: number; yaw?: number }) {
+function DistrictModel({ name, at, length, height, depth, yaw = 0 }: { name: string; at: [number, number, number]; length: number; height?: number; depth?: number; yaw?: number }) {
   const { scene } = useGLTF(districtAssets[name].url);
   const model = useMemo(() => {
     const object = scene.clone(true);
     const size = new THREE.Box3().setFromObject(object).getSize(new THREE.Vector3());
-    object.scale.setScalar(length / Math.max(size.x, size.z, .001));
+    const scale = length / Math.max(size.x, size.z, .001);
+    object.scale.set(scale, height ? height / Math.max(size.y, .001) : scale, depth ? depth / Math.max(size.z, .001) : scale);
     const bounds = new THREE.Box3().setFromObject(object);
     const center = bounds.getCenter(new THREE.Vector3());
     object.position.set(-center.x, -bounds.min.y, -center.z);
     object.traverse(child => { if (child instanceof THREE.Mesh) { child.castShadow = true; child.receiveShadow = true; } });
     return object;
-  }, [scene, length]);
+  }, [scene, length, height, depth]);
   return <group position={at} rotation-y={yaw}><primitive object={model} /></group>;
 }
 
@@ -72,7 +74,7 @@ export function StudioDistrict({ palette }: { palette: StudioPalette }) {
       <DistrictModel name="race" at={[-9, 0, 1]} length={3.7} yaw={Math.PI / 2} />
       <DistrictModel name="sedan-sports" at={[9, 0, 1]} length={3.8} yaw={-Math.PI / 2} />
       <DistrictModel name="suv" at={[9, 0, -4.4]} length={3.8} yaw={-Math.PI / 2} />
-      {[-1, 1].map(side => <DistrictModel key={side} name="bench" at={[side * 6.5, .08, -3]} length={2.6} />)}
+      {BENCH_SPOTS.map((spot, index) => <DistrictModel key={index} name="bench" at={[spot.x, .08, spot.z]} length={2.6} height={1.05} depth={.75} yaw={spot.facing + Math.PI} />)}
     </Suspense>
   </group>;
 }
