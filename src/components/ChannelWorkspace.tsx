@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { mediaKind, posterFor, youtubeId, channelSourceUrl } from '@/lib/channelMedia';
 import { useChannelScroll } from '@/hooks/useChannelScroll';
 import './ChannelWorkspace.css';
+import { isShort } from '@/lib/channelProfile';
 
 export type PublicChannel = { id: string; name: string; platform: string; url: string; avatar_url: string | null; banner_url: string | null; description: string | null; audience: 'owned' | 'discovery'; content_kind: string; import_enabled: boolean; last_import_at: string | null; profile?: ChannelProfileData | null };
 export type ChannelProfileData = { handle?: string | null; subscribers?: number | null; videos?: number | null; verified?: 'music' | 'standard' | null; playlists?: { id: string; title: string; thumbnail: string | null; count: number }[] };
@@ -22,10 +23,10 @@ export function OfficialChannelPlayer({ item, playing, onPlay }: { item: PublicC
   const kind = mediaKind(item.media_url);
   const video = useRef<HTMLVideoElement>(null);
   if (!playing) return <Button variant="ghost" data-no-glass aria-label={`Lire ${item.title}`} onClick={onPlay} className="relative block aspect-video min-h-[200px] h-auto w-full overflow-hidden rounded-lg bg-background p-0">
-    {poster && <img src={poster} alt="" className="absolute inset-0 h-full w-full object-contain" />}
+    {poster && <img src={poster} alt="" className={`absolute inset-0 h-full ${isShort(item) ? 'left-1/2 aspect-[9/16] w-auto -translate-x-1/2 object-cover' : 'w-full object-contain'}`} />}
     <span className="relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-background/85 text-foreground"><Play className="h-7 w-7" /></span>
   </Button>;
-  if (kind === 'youtube') return <iframe key={item.id} title={item.title} className="aspect-video min-h-[200px] w-full rounded-lg" src={`https://www.youtube-nocookie.com/embed/${youtubeId(item.media_url)}?playsinline=1&controls=1`} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />;
+  if (kind === 'youtube') return <iframe key={item.id} title={item.title} className={`${isShort(item) ? 'mx-auto block aspect-[9/16] max-h-[80dvh] w-auto max-w-full' : 'aspect-video min-h-[200px] w-full'} rounded-lg`} src={`https://www.youtube-nocookie.com/embed/${youtubeId(item.media_url)}?playsinline=1&controls=1`} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />;
   if (kind === 'audio') return <div className="space-y-4">{poster && <img src={poster} alt="" className="aspect-video w-full object-contain" />}<audio key={item.id} src={item.media_url} controls className="w-full" /></div>;
   if (kind === 'video') return <video ref={video} key={item.id} src={item.media_url} poster={poster ?? undefined} playsInline controls className="aspect-video w-full rounded-lg" />;
   return <Button asChild variant="outline"><a href={item.media_url} target="_blank" rel="noopener noreferrer">Ouvrir la publication<ExternalLink className="ml-2 h-4 w-4" /></a></Button>;
@@ -66,7 +67,7 @@ export function ChannelWorkspace({ id, title, music = false, items, channels, se
         <h3 className="flex items-center gap-2 font-bold"><ListMusic className="h-4 w-4" />À découvrir · {list.length}</h3>
         <div ref={suggestionsRef} tabIndex={0} aria-label={`Suggestions ${title}`} className="channel-free-scroll channel-vertical-scroll space-y-3">
           {list.map(item => <Button key={item.id} data-no-glass variant="ghost" aria-pressed={selected?.id === item.id} aria-label={`Choisir ${item.title}`} onClick={() => onSelect(item)} className="channel-suggestion flex h-auto w-full items-start justify-start gap-3 whitespace-normal rounded-lg p-2 text-left">
-            <img src={posterFor(item.media_url, item.poster_url) ?? undefined} alt="" loading="lazy" className="aspect-video w-28 shrink-0 rounded object-cover" />
+            <img src={posterFor(item.media_url, item.poster_url) ?? undefined} alt="" loading="lazy" className={`${isShort(item) ? "aspect-[9/16] w-16" : "aspect-video w-28"} shrink-0 rounded object-cover`} />
             <span className="min-w-0 space-y-1"><span className="block break-words text-sm font-semibold [overflow-wrap:anywhere]">{item.title}</span><span className="block break-words text-xs text-muted-foreground">{channels.find(channel => channel.id === item.channel_id)?.name}</span></span>
           </Button>)}
           {!list.length && <p className="text-sm text-muted-foreground">Aucun résultat.</p>}
