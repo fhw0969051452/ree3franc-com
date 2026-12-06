@@ -1,0 +1,1 @@
+- Build the hub city procedurally in StudioCity with stops from CITY_SPOTS (studioMotion); dance styles stay local pose functions, so the scene needs no runtime AI.

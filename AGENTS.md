@@ -52,4 +52,3 @@
 - Build each store page at /magasin/:storeId from ordered blocks: code defaults in src/lib/storeLayout.ts (chat-editable), admin-published overrides in site_appearance row store_layout:<id>, so pages are editable without new tables.
 - Keep the shop hero playlist separate from the full-site slideshow and reuse decoded-frame crossfades with native ended advancement, so imported clips stay in their requested destination without flashes or truncated endings.
 - Regenerate install/favicon variants directly from the pristine glass-logo source with no baked surrounds; keep native-source-colour maskable padding and old compatibility files aligned, so the original artwork stays intact.
-- Build the Studio hub city (sky, towers, transit, shops, wardrobe, traffic) procedurally in StudioCity with route stops from CITY_SPOTS in studioMotion, and keep dance styles (hip-hop/dubstep/groove) as local pose functions, so the expanded scene stays offline with no runtime AI.
