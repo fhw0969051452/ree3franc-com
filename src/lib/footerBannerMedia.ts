@@ -28,7 +28,6 @@ import scene0612_4 from "@/assets/player/banner-scene-0612-04.mp4.asset.json";
 import scene0612_5 from "@/assets/player/banner-scene-0612-05.mp4.asset.json";
 import scene0612_6 from "@/assets/player/banner-scene-0612-06.mp4.asset.json";
 import scene0612_7 from "@/assets/player/banner-scene-0612-07.mp4.asset.json";
-import scene0612_8 from "@/assets/player/banner-scene-0612-08.mp4.asset.json";
 import img0612_1 from "@/assets/player/banner-image-0612-01.jpg.asset.json";
 import img0612_2 from "@/assets/player/banner-image-0612-02.jpg.asset.json";
 import bannerImg1 from "@/assets/player/banner-image-2612-01.jpg.asset.json";
@@ -45,7 +44,7 @@ export type BannerMediaState = { items: BannerMedia[]; index: number; auto: bool
 export const BANNER_MEDIA_EVENT = "central20158:banner-media";
 const CACHE_KEY = "central20158.banner-media.shared.v8";
 /** Médias retirés de la bannière : ils disparaissent aussi des appareils qui les avaient en mémoire. */
-const RETIRED_BANNER_IDS = ["banner-ca272126", "banner-c5e05e70", "banner-import-32"];
+const RETIRED_BANNER_IDS = ["banner-ca272126", "banner-c5e05e70", "banner-import-32", "banner-scene-0612-8"];
 const INDEX_KEY = "central20158.banner-media.index.v2";
 const BUCKET = "banner-media";
 const ROW = "banner_media";
@@ -67,7 +66,6 @@ export const PLAYER_CLIPS: BannerMedia[] = [
   { id: "banner-scene-0612-5", kind: "video", name: "Port des étoiles", url: scene0612_5.url },
   { id: "banner-scene-0612-6", kind: "video", name: "Sentinelle chromée", url: scene0612_6.url },
   { id: "banner-scene-0612-7", kind: "video", name: "Traversée lumineuse", url: scene0612_7.url },
-  { id: "banner-scene-0612-8", kind: "video", name: "Aube interstellaire", url: scene0612_8.url },
   { id: "player-dec-2", kind: "video", name: "Clip 01", url: decClip2.url },
   { id: "player-dec-3", kind: "video", name: "Clip 02", url: decClip3.url },
   { id: "player-dec-4", kind: "video", name: "Clip 03", url: decClip4.url },
