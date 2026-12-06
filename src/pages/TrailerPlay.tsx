@@ -6,6 +6,9 @@ import PosterCoverflow from "@/components/PosterCoverflow";
 import { useNavigate } from "react-router-dom";
 import { youtubeVideoId } from "@/lib/youtubeVideoId";
 import TrailerVersionChips, { useTrailerVersions } from "@/components/TrailerVersionChips";
+import { useVariedDiscoveryCards } from "@/lib/carouselVariety";
+import { dailyDirectoryItem, loadDailyCatalogue } from '@/lib/dailyCatalogue';
+import { titleImages } from '@/lib/trailerPresentation';
 
 // Dedicated playback page for the trailer long tail: reads the per-rubric
 // manifest generated at build time (public/trailer-catalog/<rubric>.json) and
@@ -28,6 +31,9 @@ export default function TrailerPlay() {
   const { rubricSlug = "", itemSlug = "" } = useParams();
   const [entry, setEntry] = useState<Entry | null | undefined>(undefined); // undefined = loading
   const [related, setRelated] = useState<Entry[]>([]);
+  const [images, setImages] = useState<string[]>([]);
+  const [releaseDate, setReleaseDate] = useState<string>();
+  const discoveries = useVariedDiscoveryCards(related, `trailer-detail:${rubricSlug}:${itemSlug}`);
   const navigate = useNavigate();
   const [picked, setPicked] = useState<string>();
   const versions = useTrailerVersions(entry?.t);
@@ -38,10 +44,25 @@ export default function TrailerPlay() {
     setEntry(undefined);
     fetch(`/trailer-catalog/${rubricSlug}.json`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("manifest"))))
-      .then((list: Entry[]) => { if (!alive) return; const i = list.findIndex((e) => e.s === itemSlug); setEntry(i >= 0 ? list[i] : null); const from = Math.max(0, i - 12); setRelated(list.slice(from, from + 25).filter((e) => e.s !== itemSlug && ytEmbed(e.tr))); })
+      .then(async (list: Entry[]) => {
+        const daily = (await loadDailyCatalogue()).filter(i => i.rubric === rubricSlug);
+        const additions = daily.map(item => { const card = dailyDirectoryItem(item); return { s: item.id, t: item.title, y: item.year, i: item.cover, g: item.genre, tr: card.trailer || '', d: item.description }; });
+        const combined = [...additions, ...list];
+        if (!alive) return;
+        const selected = combined.find(e => e.s === itemSlug);
+        setEntry(selected || null);
+        setReleaseDate(daily.find(i => i.id === itemSlug)?.releaseDate);
+        setRelated(combined.filter(e => e.s !== itemSlug && ytEmbed(e.tr)));
+      })
       .catch(() => { if (alive) setEntry(null); });
     return () => { alive = false; };
   }, [rubricSlug, itemSlug]);
+
+  useEffect(() => {
+    let live = true; setImages([]);
+    if (entry) void titleImages({ id: entry.s, title: entry.t, cover: entry.i, format: rubricSlug.includes('films') ? 'MOVIE' : 'TV' }, rubricSlug.endsWith('-anime')).then(value => { if (live) setImages(value); });
+    return () => { live = false; };
+  }, [entry, rubricSlug]);
 
   const embed = entry ? ytEmbed(entry.tr) : null;
   const displayTitle = entry?.t ?? itemSlug.split("-").filter(Boolean).map(word => `${word[0]?.toUpperCase() ?? ""}${word.slice(1)}`).join(" ");
@@ -124,6 +145,8 @@ export default function TrailerPlay() {
             {entry.g} — lecture de la bande-annonce sur Central 20158.
           </p>
           {entry.d && <p className="text-sm leading-relaxed opacity-90">{entry.d}</p>}
+          {releaseDate && <p className="directory-muted">Sortie : {releaseDate}</p>}
+          {images.length > 0 && <section aria-label={`Images de ${entry.t}`}><div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{images.map((url, index) => <a key={url} href={url} target="_blank" rel="noopener noreferrer"><img className="aspect-video w-full rounded-lg object-contain" src={url} alt={`${entry.t} · ${index + 1}`} loading="lazy" /></a>)}</div></section>}
           <p className="flex flex-wrap gap-3 text-sm">
             <a href={back} className="directory-pill">← Retour au répertoire</a>
             <Link to={RUBRIC_LABEL[rubricSlug] === "Films" || rubricSlug === "films-anime" ? "/cinema" : "/selection"} className="directory-pill">
@@ -135,7 +158,7 @@ export default function TrailerPlay() {
       {related.length > 0 && (
         <section aria-label="Autres bandes-annonces" className="mt-10">
           <h2>Autres bandes-annonces · {RUBRIC_LABEL[rubricSlug] ?? "Répertoire"}</h2>
-          <PosterCoverflow items={related.map((e) => ({ id: e.s, title: e.t, cover: e.i, year: e.y, genre: e.g, description: e.d, trailer: e.tr }))} onSelect={(it) => navigate(`/lecture/${rubricSlug}/${String(it.id)}`)} infinite borderless />
+          <PosterCoverflow key={`${rubricSlug}:${itemSlug}`} items={discoveries.slice(0, 25).map((e) => ({ id: e.s, title: e.t, cover: e.i, year: e.y, genre: e.g, description: e.d, trailer: e.tr }))} onSelect={(it) => navigate(`/lecture/${rubricSlug}/${String(it.id)}`)} infinite borderless />
         </section>
       )}
       </div>

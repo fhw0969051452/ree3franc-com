@@ -17,6 +17,7 @@ import UpcomingTextColors from "@/components/UpcomingTextColors";
 import TrailerPresentation from "@/components/TrailerPresentation";
 import { Carousel3DSection } from "@/components/Carousel3DSection";
 import { useUpcomingFeed, type UpcomingMedia } from "@/lib/upcomingFeed";
+import { dailyAnime, mergeDailyItems, useDailyCatalogue } from '@/lib/dailyCatalogue';
 
 type Media = UpcomingMedia;
 
@@ -42,7 +43,9 @@ function formatCountdown(seconds: number) {
  * Premium Upcoming Anime Page — with AI interactions, reward system, and futuristic banner
  */
 export default function AnimeCountdown() {
-  const { items, status: feedStatus, attempt: feedAttempt, loading, retryNow } = useUpcomingFeed();
+  const { items: storedItems, status: feedStatus, attempt: feedAttempt, loading, retryNow } = useUpcomingFeed();
+  const daily = useDailyCatalogue();
+  const items = useMemo(() => mergeDailyItems<UpcomingMedia>(storedItems, daily.filter(i => i.rubric.endsWith('-anime') && (!i.releaseDate || i.releaseDate >= new Date().toISOString().slice(0, 10))).map(dailyAnime), i => i.title.english || i.title.romaji || ''), [storedItems, daily]);
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   
   const [expanded, setExpanded] = useState<Record<number, boolean>>({});

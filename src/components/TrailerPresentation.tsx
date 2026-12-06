@@ -12,6 +12,7 @@ import TrailerVersionChips, { useTrailerVersions } from '@/components/TrailerVer
 import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
 import { CrossfadeMedia } from '@/components/CrossfadeMedia';
 import { MediaPreferenceControls } from '@/components/MediaPreferenceControls';
+import { useVariedDiscoveryCards } from '@/lib/carouselVariety';
 
 const PLAYER_LABELS: Record<string, [string, string, string]> = {
  fr:['VO sous-titrée','Version doublée','Bande-annonce indisponible'], en:['Original + subtitles','Dubbed version','Trailer unavailable'],
@@ -63,10 +64,11 @@ function PresentationPlayer({ item, locale }: { item: TrailerTitle; locale: stri
  </div>;
 }
 
-export default function TrailerPresentation({ items, scope, anime = true, onSelect, children }: {
+export default function TrailerPresentation({ items: sourceItems, scope, anime = true, onSelect, children }: {
  items: TrailerTitle[]; scope: string; anime?: boolean; onSelect?: (item: any) => void; children?: ReactNode;
 }) {
  const { locale } = useLocale();
+ const items = useVariedDiscoveryCards(sourceItems, `synopsis:${scope}`);
  const mediaPreferences = useMediaPreferences();
  const labels = PRESENTATION_LABELS[locale] || PRESENTATION_LABELS.fr;
  const [mode, setMode] = useState<'selection'|'synopsis'>(() => { try { return localStorage.getItem(`central20158.presentation.${scope}`) === 'synopsis' ? 'synopsis' : 'selection'; } catch { return 'selection'; } });

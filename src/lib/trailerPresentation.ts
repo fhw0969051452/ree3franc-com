@@ -30,6 +30,7 @@ const json = async (url: string) => {
 };
 import DUB_INDEX from '@/data/trailerDubs.json';
 import GALLERY_INDEX from '@/data/titleGalleries.json';
+import { dailyTitle } from './dailyCatalogue';
 const normKey = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}_]/gu, '');
 /** Pre-imported localized trailer (no runtime search). */
 export const importedVersion = (item: TrailerTitle, lang: string): string | undefined => (DUB_INDEX as Record<string, Record<string, string>>)[normKey(titleName(item))]?.[lang];
@@ -41,7 +42,9 @@ export function titleImages(item: TrailerTitle, anime: boolean): Promise<string[
   const existing = pending.get(key);
   if (existing) return existing;
   const task = (async () => {
-    const images: string[] = [];
+    const imported = await dailyTitle(titleName(item));
+    const images: string[] = imported?.images || [];
+    if (imported) return unique([...(stored || []), ...images, imported.cover]);
     try {
       if (anime) {
         const normalize = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');

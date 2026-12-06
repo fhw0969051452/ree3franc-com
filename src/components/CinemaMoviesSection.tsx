@@ -26,6 +26,7 @@ import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { API_BASE, API_HEADERS } from "@/lib/apiBase";
 import { mergeCatalogStore, readCatalogStore } from "@/lib/catalogStore";
 import { startFloatingVideoResize } from "@/lib/floatingVideoFrame";
+import { dailyMovie, mergeDailyItems, useDailyCatalogue } from '@/lib/dailyCatalogue';
 
 type MovieItem = {
   id: number;
@@ -57,7 +58,9 @@ const extractIds = (value: any): string[] => {
  * lecteur flottant et les mêmes options de version (doublage / sous-titres).
  */
 export const CinemaMoviesSection = () => {
-  const [items, setItems] = useState<MovieItem[]>([]);
+  const [storedItems, setItems] = useState<MovieItem[]>([]);
+  const daily = useDailyCatalogue();
+  const items = useMemo(() => mergeDailyItems<MovieItem>(storedItems, daily.filter(i => i.rubric === 'films' || i.rubric === 'series').map(dailyMovie), i => i.title), [storedItems, daily]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [format, setFormat] = useState<"all" | "movie" | "tv">("all");

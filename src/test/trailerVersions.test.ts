@@ -13,6 +13,14 @@ describe('platform trailer versions', () => {
     expect(versionShard('')).toBe('_');
   });
 
+  it('retains French and Spanish trailers published by the same platform', () => {
+    const data = parseVersions({ t: 'Film', v: [
+      { id: 'aaaaaaaaaaa', ver: 'dub', lang: 'fr', p: 'Prime Video' },
+      { id: 'bbbbbbbbbbb', ver: 'dub', lang: 'es', p: 'Prime Video' },
+    ] });
+    expect(data.versions.map(v => v.lang)).toEqual(['fr', 'es']);
+  });
+
   it('keeps one trailer per version and platform and lists where the title is available', () => {
     const data = parseVersions({ t: 'Dan Da Dan', v: [
       { id: 'aaaaaaaaaaa', ver: 'vostfr', lang: 'fr', p: 'Crunchyroll' },

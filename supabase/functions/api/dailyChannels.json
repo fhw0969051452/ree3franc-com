@@ -1,0 +1,233 @@
+[
+  {
+    "handle": "PrimeVideoFR",
+    "platform": "Prime Video",
+    "lang": "fr",
+    "id": "UC4YtyYW5RpGBgQqChMyjfIg",
+    "anime": false
+  },
+  {
+    "handle": "PrimeVideo",
+    "platform": "Prime Video",
+    "lang": "en",
+    "id": "UCQJWtTnAHhEG5w4uN0udnUQ",
+    "anime": false
+  },
+  {
+    "handle": "PrimeVideoES",
+    "platform": "Prime Video",
+    "lang": "es",
+    "id": "UCMjBY_FJmMLAPUI0Dxntbsw",
+    "anime": false
+  },
+  {
+    "handle": "PrimeVideoDE",
+    "platform": "Prime Video",
+    "lang": "de",
+    "id": "UCNJwYVhTNX23AULBnfwnc9A",
+    "anime": false
+  },
+  {
+    "handle": "PrimeVideoIT",
+    "platform": "Prime Video",
+    "lang": "it",
+    "id": "UCAaBGiU1C74gFgRcJTivj4w",
+    "anime": false
+  },
+  {
+    "handle": "PrimeVideoBR",
+    "platform": "Prime Video",
+    "lang": "pt",
+    "id": "UCuNjvqjTzw9LcD9PVpTVWRA",
+    "anime": false
+  },
+  {
+    "handle": "NetflixFrance",
+    "platform": "Netflix",
+    "lang": "fr",
+    "id": "UCroNr00O68n25IqSNapMK8w",
+    "anime": false
+  },
+  {
+    "handle": "Netflix",
+    "platform": "Netflix",
+    "lang": "en",
+    "id": "UCWOA1ZGywLbqmigxE4Qlvuw",
+    "anime": false
+  },
+  {
+    "handle": "NetflixEspana",
+    "platform": "Netflix",
+    "lang": "es",
+    "id": "UCT2UUebPuLke_BShrDh_YEA",
+    "anime": false
+  },
+  {
+    "handle": "NetflixItalia",
+    "platform": "Netflix",
+    "lang": "it",
+    "id": "UCi_T2R1AzOCun4-PI4Or2ng",
+    "anime": false
+  },
+  {
+    "handle": "NetflixBrasil",
+    "platform": "Netflix",
+    "lang": "pt",
+    "id": "UCc1l5mTmAv2GC_PXrBpqyKQ",
+    "anime": false
+  },
+  {
+    "handle": "NetflixJP",
+    "platform": "Netflix",
+    "lang": "ja",
+    "id": "UCv2ejD5B1xOYtGB2cf80B8g",
+    "anime": false
+  },
+  {
+    "handle": "NetflixKorea",
+    "platform": "Netflix",
+    "lang": "ko",
+    "id": "UCiEEF51uRAeZeCo8CJFhGWw",
+    "anime": false
+  },
+  {
+    "handle": "NetflixThailand",
+    "platform": "Netflix",
+    "lang": "th",
+    "id": "UCMw2QZuFUZxfFAFZ0hOLrZg",
+    "anime": false
+  },
+  {
+    "handle": "NetflixIndonesia",
+    "platform": "Netflix",
+    "lang": "id",
+    "id": "UC5E0wgsW3JyQEP-DLkGwI2Q",
+    "anime": false
+  },
+  {
+    "handle": "NetflixTurkiye",
+    "platform": "Netflix",
+    "lang": "tr",
+    "id": "UCeZOywU-zg9j3SxYG0FdLtw",
+    "anime": false
+  },
+  {
+    "handle": "NetflixMENA",
+    "platform": "Netflix",
+    "lang": "ar",
+    "id": "UCjX3CVVmXkH9k8ilVaNn5MQ",
+    "anime": false
+  },
+  {
+    "handle": "NetflixTaiwan",
+    "platform": "Netflix",
+    "lang": "zh",
+    "id": "UCeH360abfAGTyTpi3nmVwXw",
+    "anime": false
+  },
+  {
+    "handle": "CrunchyrollFR",
+    "platform": "Crunchyroll",
+    "lang": "fr",
+    "id": "UCf2L21tpe1P-Y4QjOXkCIvQ",
+    "anime": true
+  },
+  {
+    "handle": "Crunchyroll",
+    "platform": "Crunchyroll",
+    "lang": "en",
+    "id": "UC6pGDc4bFGD1_36IKv3FnYg",
+    "anime": true
+  },
+  {
+    "handle": "animationdigitalnetwork",
+    "platform": "ADN",
+    "lang": "fr",
+    "id": "UCguBmD8D2uN6Sn6Ch-cVk_g",
+    "anime": true
+  },
+  {
+    "handle": "TOHOanimation",
+    "platform": "TOHO animation",
+    "lang": "ja",
+    "id": "UC14Yc2Qv92DMuyNRlHvpo2Q",
+    "anime": true
+  },
+  {
+    "handle": "kadokawaanime",
+    "platform": "KADOKAWA",
+    "lang": "ja",
+    "id": "UCY5fcqgSrQItPAX_Z5Frmwg",
+    "anime": true
+  },
+  {
+    "handle": "AmazonMGMStudios",
+    "platform": "Amazon MGM",
+    "lang": "en",
+    "id": "UCf5CjDJvsFvtVIhkfmKAwAA",
+    "anime": false
+  },
+  {
+    "handle": "WarnerBrosFR",
+    "platform": "Warner Bros",
+    "lang": "fr",
+    "id": "UCZ0o1IeuSSceEixZbSATWtw",
+    "anime": false
+  },
+  {
+    "handle": "UniversalPicturesFR",
+    "platform": "Universal",
+    "lang": "fr",
+    "id": "UChbOoefuXz17nioY3sgvZxQ",
+    "anime": false
+  },
+  {
+    "handle": "UniversalPictures",
+    "platform": "Universal",
+    "lang": "en",
+    "id": "UCq0OueAsdxH6b8nyAspwViw",
+    "anime": false
+  },
+  {
+    "handle": "SonyPicturesFR",
+    "platform": "Sony Pictures",
+    "lang": "fr",
+    "id": "UC2I1RkNIDzTCAWB8M7BbAQw",
+    "anime": false
+  },
+  {
+    "handle": "SonyPictures",
+    "platform": "Sony Pictures",
+    "lang": "en",
+    "id": "UCz97F7dMxBNOfGYu3rx8aCw",
+    "anime": false
+  },
+  {
+    "handle": "DisneyPlusFR",
+    "platform": "Disney+",
+    "lang": "fr",
+    "id": "UCfrLPVjIxAJzNFu_TsevXVw",
+    "anime": false
+  },
+  {
+    "handle": "DisneyPlus",
+    "platform": "Disney+",
+    "lang": "en",
+    "id": "UCIrgJInjLS2BhlHOMDW7v0g",
+    "anime": false
+  },
+  {
+    "handle": "AppleTV",
+    "platform": "Apple TV",
+    "lang": "en",
+    "id": "UC1Myj674wRVXB9I4c6Hm5zA",
+    "anime": false
+  },
+  {
+    "handle": "ParamountPlus",
+    "platform": "Paramount+",
+    "lang": "en",
+    "id": "UCrRttZIypNTA1Mrfwo745Sg",
+    "anime": false
+  }
+]

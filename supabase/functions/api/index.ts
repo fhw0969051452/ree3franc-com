@@ -1,6 +1,7 @@
 // Lovanet API edge function: translation, news feeds, multilingual trailers.
 import bannerMedia from "../_shared/bannerMedia.json" with { type: "json" };
 import { createBannerMediaProxy } from "../_shared/bannerMediaProxy.ts";
+import { isDailyCatalogAdmin, runDailyCatalog } from './dailyCatalog.ts';
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -1792,7 +1793,12 @@ Deno.serve(async (req) => {
     }
     if (route === "sync/refresh" || route === "refresh") {
       if (!(await requireSyncSecret(req))) return json({ error: "unauthorized" }, 401);
+      EdgeRuntime.waitUntil(runDailyCatalog().then(report => { console.info('daily catalogue', JSON.stringify(report)); }).catch(error => console.error('daily catalogue failed', String(error))));
       return await handleRefresh(req, url);
+    }
+    if (route === 'catalog/daily' && req.method === 'POST') {
+      if (!(await isDailyCatalogAdmin(req))) return json({ error: 'unauthorized' }, 401);
+      return json(await runDailyCatalog());
     }
     if (route === "news") return await handleNewsList(url);
     if (route.startsWith("news/")) return await handleNewsDetail(route.slice("news/".length));

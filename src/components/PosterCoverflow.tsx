@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { wrapTrailerIndex } from "@/lib/infiniteTrailers";
+import { useVariedDiscoveryCards } from "@/lib/carouselVariety";
 
 type AnyItem = Record<string, any>;
 
@@ -23,7 +24,7 @@ const WINDOW = 7; // cartes visibles de chaque côté du centre
  * automatique, et la carte centrale reste de face au survol.
  */
 export default function PosterCoverflow({
-  items = [],
+  items: sourceItems = [],
   onSelect,
   activeId,
   className = "",
@@ -39,6 +40,7 @@ export default function PosterCoverflow({
   autoRotate?: boolean;
   borderless?: boolean;
 }) {
+  const items = useVariedDiscoveryCards(sourceItems, 'poster-coverflow');
   // Démarre décalé : plusieurs affiches visibles, aucune carte « en attente »
   // au centre avant le premier geste de défilement.
   const [offset, setOffset] = useState(3.5);

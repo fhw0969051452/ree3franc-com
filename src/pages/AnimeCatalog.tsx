@@ -54,6 +54,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import { startFloatingVideoResize } from "@/lib/floatingVideoFrame";
 import { catalogText } from "@/lib/catalogI18n";
+import { dailyAnime, mergeDailyItems, useDailyCatalogue } from '@/lib/dailyCatalogue';
 
 
 type Media = {
@@ -206,8 +207,12 @@ export default function AnimeCatalog() {
   const { locale, t } = useLocale();
   const ct = (key: Parameters<typeof catalogText>[1]) => catalogText(locale, key);
   const [searchParams, setSearchParams] = useSearchParams();
-  const [items, setItems] = useState<Media[]>([]);
-  const [gridItems, setGridItems] = useState<Media[]>([]);
+  const [storedItems, setItems] = useState<Media[]>([]);
+  const daily = useDailyCatalogue();
+  const dailyAnimeItems = useMemo(() => daily.filter(i => i.rubric.endsWith('-anime')).map(dailyAnime), [daily]);
+  const items = useMemo(() => mergeDailyItems<Media>(storedItems, dailyAnimeItems, mediaTitle), [storedItems, dailyAnimeItems]);
+  const [storedGridItems, setGridItems] = useState<Media[]>([]);
+  const gridItems = useMemo(() => mergeDailyItems<Media>(storedGridItems, dailyAnimeItems, mediaTitle), [storedGridItems, dailyAnimeItems]);
   const [gridLoading, setGridLoading] = useState(true);
   const [loading, setLoading] = useState(true);
   const [activePlayerId, setActivePlayerId] = useState<number | null>(null);

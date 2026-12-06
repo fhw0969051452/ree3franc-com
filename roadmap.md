@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Varier les affiches de départ et les découvertes entre Répertoire, fiches de trailers et rubriques, sans modifier la recherche ni la pagination
+- [x] Import quotidien Cloud borné via la tâche existante : 24 nouveaux titres maximum, 33 chaînes vérifiées, versions régionales et descriptions, dates connues et jusqu’à huit images réelles ; premier lot importé et lecture publique vérifiée
 - [x] Remplacer le GIF des boutons et de la barre par la vidéo entière fournie ; conserver l'ancien #8C9298 et ajouter le nouveau #C4C9CC en tête avec leurs miniatures et choix persistants
 - [x] Panneau couleur : remplacer Auto/Jour/Nuit/Aurora/Blanc nacré RGB par des codes courts sans changer les modes
 - [x] Rubriques : miroir argenté plein au centre, petite marge colorée et reflet des couleurs sur les bords intérieurs, textes fixes, bords néon ; bouton profil vidéo inchangé

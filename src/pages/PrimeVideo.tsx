@@ -27,6 +27,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { API_HEADERS } from "@/lib/apiBase";
 import { mergeCatalogStore, readCatalogStore } from "@/lib/catalogStore";
 import { startFloatingVideoResize } from "@/lib/floatingVideoFrame";
+import { dailyMovie, mergeDailyItems, useDailyCatalogue } from '@/lib/dailyCatalogue';
 
 
 type PrimeSource = {
@@ -203,7 +204,9 @@ const PrimeVideo = () => {
   const [forceFrSubs, setForceFrSubs] = useState<boolean>(false);
   const [activeLang, setActiveLang] = useState<string>("ja");
 
-  const [primeAnime, setPrimeAnime] = useState<PrimeAnime[]>([]);
+  const [storedPrimeAnime, setPrimeAnime] = useState<PrimeAnime[]>([]);
+  const daily = useDailyCatalogue();
+  const primeAnime = useMemo(() => mergeDailyItems<PrimeAnime>(storedPrimeAnime, daily.filter(i => i.rubric.endsWith('-anime')).map(dailyMovie), i => i.title), [storedPrimeAnime, daily]);
   const [primeLoading, setPrimeLoading] = useState(true);
   const [primeGenre, setPrimeGenre] = useState<string>("all");
   const [primeMood, setPrimeMood] = useState<string>("all");

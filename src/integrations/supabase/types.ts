@@ -131,6 +131,56 @@ export type Database = {
           },
         ]
       }
+      daily_catalog_items: {
+        Row: {
+          id: string
+          imported_at: string
+          payload: NonNullable<Json>
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          imported_at?: string
+          payload?: NonNullable<Json>
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          imported_at?: string
+          payload?: NonNullable<Json>
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      daily_catalog_runs: {
+        Row: {
+          completed_at: string | null
+          day: string
+          report: NonNullable<Json>
+          started_at: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          day: string
+          report?: NonNullable<Json>
+          started_at?: string
+          status?: string
+        }
+        Update: {
+          completed_at?: string | null
+          day?: string
+          report?: NonNullable<Json>
+          started_at?: string
+          status?: string
+        }
+        Relationships: []
+      }
       email_send_log: {
         Row: {
           created_at: string
@@ -1161,6 +1211,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_daily_catalog: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       claim_shop_gift_card: { Args: { p_code_hash: string }; Returns: Json }
       has_role: {
         Args: {

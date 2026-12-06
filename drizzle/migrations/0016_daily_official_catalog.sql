@@ -1,0 +1,14 @@
+CREATE TABLE public.daily_catalog_items (id text PRIMARY KEY, title text NOT NULL, payload jsonb NOT NULL DEFAULT '{}'::jsonb, imported_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.daily_catalog_items TO anon, authenticated;
+GRANT ALL ON public.daily_catalog_items TO service_role;
+ALTER TABLE public.daily_catalog_items ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public reads imported official titles" ON public.daily_catalog_items FOR SELECT TO anon, authenticated USING (true);
+CREATE INDEX daily_catalog_updated_idx ON public.daily_catalog_items(updated_at DESC);
+CREATE TABLE public.daily_catalog_runs (day date PRIMARY KEY, status text NOT NULL DEFAULT 'running', started_at timestamptz NOT NULL DEFAULT now(), completed_at timestamptz, report jsonb NOT NULL DEFAULT '{}'::jsonb);
+GRANT SELECT ON public.daily_catalog_runs TO authenticated;
+GRANT ALL ON public.daily_catalog_runs TO service_role;
+ALTER TABLE public.daily_catalog_runs ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Admins read daily import status" ON public.daily_catalog_runs FOR SELECT TO authenticated USING ((SELECT public.has_role((SELECT auth.uid()), 'admin')));
+CREATE FUNCTION public.claim_daily_catalog() RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ BEGIN INSERT INTO public.daily_catalog_runs(day) VALUES ((now() AT TIME ZONE 'UTC')::date) ON CONFLICT DO NOTHING; RETURN FOUND; END $$;
+REVOKE ALL ON FUNCTION public.claim_daily_catalog() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.claim_daily_catalog() TO service_role;
