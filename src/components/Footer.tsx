@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDownToLine, Eye, EyeOff, Bot, Compass, Film, Home, Mail, Music2, Newspaper, Pause, Play, ShoppingBag, SkipBack, SkipForward, SlidersHorizontal, Trophy, HeartHandshake, Upload, UserRound, Video, Volume2, VolumeX, X } from "lucide-react";
-import { BANNER_AUDIO_TRACKS, BANNER_MEDIA_EVENT, countBannerVideos, getBannerMediaState, loadBannerMedia, pickMultiVideos, resolveBannerMediaUrl, stepBannerMedia, peekNextBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
+import { setBannerPlaying, BANNER_AUDIO_TRACKS, BANNER_MEDIA_EVENT, countBannerVideos, getBannerMediaState, loadBannerMedia, pickMultiVideos, resolveBannerMediaUrl, stepBannerMedia, peekNextBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
 import { pickNextWithoutRepeats } from "@/lib/bannerPlaylist";
 import { bannerAboveProjections, bannerMultiLayout } from "@/lib/bannerMultiLayout";
 import { createMixer, type MixerEngine } from "@/lib/studioMixer";
@@ -357,6 +357,8 @@ export const Footer = () => {
 
   // Médias de la bannière choisis à la main dans le menu des images.
   const [mediaState, setMediaState] = useState(getBannerMediaState);
+  const [audioTextColor, setAudioTextColor] = useState(() => { try { return localStorage.getItem("central20158.banner-audio-text-color") || "#ffffff"; } catch { return "#ffffff"; } });
+  const chooseAudioTextColor = (c: string) => { setAudioTextColor(c); try { localStorage.setItem("central20158.banner-audio-text-color", c); } catch { /* stockage indisponible */ } };
   const [resolvedMedia, setResolvedMedia] = useState<{ media: BannerMedia; url: string }>();
   const [readyMediaId, setReadyMediaId] = useState<string>();
   const [pageVisible, setPageVisible] = useState(() => typeof document === "undefined" || !document.hidden);
@@ -762,6 +764,18 @@ export const Footer = () => {
             {!bannerMediaHidden && (
               <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} id={resolvedMedia?.media.id || 'fallback'} src={resolvedMedia?.url || FOOTER_BACKGROUND_IMAGE} kind={resolvedMedia?.media.kind || 'image'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed && mediaState.playing} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} preloadSrc={mediaState.auto && currentMedia?.kind === 'video' ? peekNextBannerMedia()?.url : undefined} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={!resolvedMedia || resolvedMedia.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
             )}
+            {!bannerMediaHidden && !isVideoDismissed && (
+              <button
+                type="button"
+                onClick={() => setBannerPlaying(!mediaState.playing)}
+                aria-label={mediaState.playing ? "Mettre la vidéo en pause" : "Reprendre la lecture de la vidéo"}
+                title={mediaState.playing ? "Pause" : "Lecture"}
+                className="absolute left-2 top-2 z-[8] flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-black/45 text-white backdrop-blur-md hover:bg-black/60"
+                data-testid="footer-banner-media-toggle"
+              >
+                {mediaState.playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+              </button>
+            )}
             {bannerAudioVisible ? (
               <section
                 className="glass3d-panel absolute inset-x-2 bottom-2 z-[7] rounded-xl border border-white/40 bg-black/55 p-3 text-white shadow-2xl backdrop-blur-xl"
@@ -771,10 +785,10 @@ export const Footer = () => {
                 <div className="flex min-w-0 items-center gap-2">
                   <Music2 className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-semibold" aria-live="polite">
+                    <p className="truncate text-xs font-semibold" aria-live="polite" style={{ color: audioTextColor }} data-testid="footer-banner-audio-title">
                       {bannerAudioTrack?.title ?? "Aucune piste disponible"}
                     </p>
-                    <p className="text-[10px] text-white/70">
+                    <p className="text-[10px] opacity-80" style={{ color: audioTextColor }}>
                       Piste {BANNER_AUDIO_TRACKS.findIndex((track) => track.id === bannerAudioTrackId) + 1}/{BANNER_AUDIO_TRACKS.length}{bannerAudioTrack?.durationSeconds ? ` · ${formatAudioTime(bannerAudioTrack.durationSeconds)}` : ""} · {bannerAudioStatus === "playing" ? "Lecture en cours" : bannerAudioStatus === "loading" ? "Chargement…" : bannerAudioStatus === "blocked" ? "Appuyez sur lecture pour démarrer" : bannerAudioStatus === "error" ? "Lecture indisponible" : "En pause"}
                     </p>
                   </div>
@@ -876,6 +890,11 @@ export const Footer = () => {
                     className="h-1 w-16 cursor-pointer accent-white sm:w-24"
                     data-testid="footer-banner-audio-volume"
                   />
+                </div>
+                <div className="mt-1 flex items-center justify-center gap-1.5" role="group" aria-label="Couleur du texte">
+                  {["#ffffff", "#000000", "#fde68a", "#fb923c", "#f472b6", "#a3e635", "#2dd4bf"].map((c) => (
+                    <button key={c} type="button" data-swatch onClick={() => chooseAudioTextColor(c)} aria-label={`Couleur du texte ${c}`} aria-pressed={audioTextColor === c} className={`h-4 w-4 rounded-full border ${audioTextColor === c ? "border-white ring-2 ring-white/70" : "border-white/40"}`} style={{ background: c }} />
+                  ))}
                 </div>
                 {bannerAudioError && (
                   <p role="alert" className="mt-1 text-center text-[10px] text-rose-200" data-testid="footer-banner-audio-error">
