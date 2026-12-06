@@ -1173,6 +1173,7 @@ export type Database = {
         Args: { _name: string }
         Returns: boolean
       }
+      is_published_comment_image: { Args: { _name: string }; Returns: boolean }
       prepare_shop_checkout: {
         Args: {
           p_coupon_hash?: string
