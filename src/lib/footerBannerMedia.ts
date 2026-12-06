@@ -145,7 +145,14 @@ export const reconcileBuiltIns = (state: Shared): Shared => {
       && !builtInIds.has(item.id)
       && !builtInUrls.has(item.url),
     );
-  return { ...state, items: [{ ...DEFAULT_BANNER_MEDIA }, ...BUILT_IN_MEDIA, ...kept].filter(item => !state.deleted?.includes(item.id)) };
+  const seen = new Set<string>();
+  const unique = [{ ...DEFAULT_BANNER_MEDIA }, ...BUILT_IN_MEDIA, ...kept].filter((item) => {
+    const keys = [item.id, item.url, item.path, item.path?.split("/").pop()?.replace(/^\d+[-_]/, "")].filter(Boolean) as string[];
+    if (keys.some((k) => seen.has(k))) return false;
+    keys.forEach((k) => seen.add(k));
+    return true;
+  });
+  return { ...state, items: unique.filter(item => !state.deleted?.includes(item.id)) };
 };
 
 let shared: Shared = (() => {
