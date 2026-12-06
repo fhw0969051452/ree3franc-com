@@ -1,7 +1,8 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { CHANNEL_IMPORT_LIMITS, channelLookup, playableYouTubeVideo } from './channelImportRules.ts';
 
-type Video = { id: string; snippet: { channelId: string; categoryId?: string; title: string; description: string; publishedAt: string; thumbnails?: Record<string, { url: string }> }; status: { privacyStatus: string; embeddable: boolean } };
+type Video = { id: string; snippet: { channelId: string; categoryId?: string; title: string; description: string; publishedAt: string; thumbnails?: Record<string, { url: string }> }; status: { privacyStatus: string; embeddable: boolean }; contentDetails?: { duration?: string } };
+const seconds = (iso?: string) => { const m = /^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso ?? ''); return m ? (+(m[1] ?? 0)) * 86400 + (+(m[2] ?? 0)) * 3600 + (+(m[3] ?? 0)) * 60 + (+(m[4] ?? 0)) : null; };
 
 /** Public metadata only. The existing protected refresh owns scheduling, not visitors. */
 export async function runChannelImport() {
@@ -43,13 +44,13 @@ export async function runChannelImport() {
         const ids = [...new Set<string>([...(uploads.items ?? []).map((item: { snippet?: { resourceId?: { videoId?: string } } }) => item.snippet?.resourceId?.videoId), ...(previous ?? []).map(item => item.source_video_id)].filter((id): id is string => typeof id === 'string' && /^[\w-]{11}$/.test(id)))];
         const videos: Video[] = [];
         for (let offset = 0; offset < ids.length; offset += 50) {
-          const data = await api('videos', { part: 'snippet,status', id: ids.slice(offset, offset + 50).join(',') });
+          const data = await api('videos', { part: 'snippet,status,contentDetails', id: ids.slice(offset, offset + 50).join(',') });
           videos.push(...(data.items ?? []));
         }
         const retained = videos.filter(video => playableYouTubeVideo(video) && video.snippet.channelId === source.id).sort((a, b) => b.snippet.publishedAt.localeCompare(a.snippet.publishedAt)).slice(0, CHANNEL_IMPORT_LIMITS.retainedPerChannel);
         const now = new Date().toISOString();
         if (retained.length) {
-          const { error: writeError } = await db.from('channel_items').upsert(retained.map(video => ({ channel_id: channel.id, source_video_id: video.id, media_url: `https://www.youtube.com/watch?v=${video.id}`, title: video.snippet.title, description: video.snippet.description, kind: video.snippet.categoryId === '10' ? 'music' : channel.content_kind, poster_url: video.snippet.thumbnails?.high?.url ?? video.snippet.thumbnails?.medium?.url ?? null, published_at: video.snippet.publishedAt, imported_at: now })), { onConflict: 'channel_id,source_video_id' });
+          const { error: writeError } = await db.from('channel_items').upsert(retained.map(video => ({ channel_id: channel.id, source_video_id: video.id, media_url: `https://www.youtube.com/watch?v=${video.id}`, title: video.snippet.title, description: video.snippet.description, kind: video.snippet.categoryId === '10' ? 'music' : channel.content_kind, poster_url: video.snippet.thumbnails?.high?.url ?? video.snippet.thumbnails?.medium?.url ?? null, published_at: video.snippet.publishedAt, duration_sec: seconds(video.contentDetails?.duration), imported_at: now })), { onConflict: 'channel_id,source_video_id' });
           if (writeError) throw writeError;
         }
         // Remove unavailable / overflow imports only; manual content is never touched.
@@ -57,7 +58,14 @@ export async function runChannelImport() {
         if (retained.length) removal = removal.not('source_video_id', 'in', `(${retained.map(video => video.id).join(',')})`);
         const { error: removalError } = await removal;
         if (removalError) throw removalError;
-        const { error: channelError } = await db.from('social_channels').update({ name: source.snippet.title, description: source.snippet.description, avatar_url: source.snippet.thumbnails?.default?.url ?? null, banner_url: source.brandingSettings?.image?.bannerExternalUrl ?? null, last_import_at: now }).eq('id', channel.id);
+        // Playlists cost one quota unit; community posts are not exposed by the YouTube Data API.
+        let playlists: unknown[] = [];
+        try {
+          const data = await api('playlists', { part: 'snippet,contentDetails', channelId: source.id, maxResults: '12' });
+          playlists = (data.items ?? []).map((p: { id: string; snippet: { title: string; thumbnails?: Record<string, { url: string }> }; contentDetails?: { itemCount?: number } }) => ({ id: p.id, title: p.snippet.title, thumbnail: p.snippet.thumbnails?.high?.url ?? p.snippet.thumbnails?.medium?.url ?? null, count: p.contentDetails?.itemCount ?? 0 }));
+        } catch (error) { report.warnings.push(`${channel.name} playlists: ${String(error)}`); }
+        const profile = { ...(channel.profile ?? {}), handle: source.snippet.customUrl ?? null, subscribers: source.statistics?.hiddenSubscriberCount ? null : Number(source.statistics?.subscriberCount ?? 0), videos: Number(source.statistics?.videoCount ?? 0), views: Number(source.statistics?.viewCount ?? 0), country: source.snippet.country ?? null, playlists };
+        const { error: channelError } = await db.from('social_channels').update({ profile, name: source.snippet.title, description: source.snippet.description, avatar_url: source.snippet.thumbnails?.high?.url ?? source.snippet.thumbnails?.default?.url ?? null, banner_url: source.brandingSettings?.image?.bannerExternalUrl ?? null, last_import_at: now }).eq('id', channel.id);
         if (channelError) throw channelError;
         report.channels++; report.imported += retained.length;
       } catch (error) { report.warnings.push(`${channel.name}: ${String(error)}`); }

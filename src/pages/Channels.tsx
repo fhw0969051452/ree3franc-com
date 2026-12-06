@@ -1,20 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { BellPlus, Check, ExternalLink, Music2, Radio, RefreshCw, Youtube, Play, Search, Trash2, X } from "lucide-react";
+import { Radio, RefreshCw, Youtube, Trash2, X } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { supabase } from "@/integrations/supabase/client";
-import { posterFor } from "@/lib/channelMedia";
 import { isVisibleChannelPublication } from "@/lib/channelVisibility";
 import { useChannelScroll } from "@/hooks/useChannelScroll";
 import "@/components/SettingsPearlPanels.css";
-import { ChannelIdentity, ChannelWorkspace, OfficialChannelPlayer, SourceActions, type PublicChannel as Channel, type PublicChannelItem as Item } from "@/components/ChannelWorkspace";
+import { ChannelProfile } from "@/components/ChannelProfile";
+import { ChannelIdentity, OfficialChannelPlayer, SourceActions, type PublicChannel as Channel, type PublicChannelItem as Item } from "@/components/ChannelWorkspace";
 import { toast } from "sonner";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 const KINDS = [{ id: "video", label: "Vidéos" }, { id: "film", label: "Films" }, { id: "music", label: "Musiques" }];
-const fmtDate = (date: string) => new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" });
 
 function AdminForms({ channels, onDone }: { channels: Channel[]; onDone: () => void }) {
   const [ch, setCh] = useState({ name: "", platform: "youtube", url: "", avatar_url: "", audience: "owned", content_kind: "video", import_enabled: true });
@@ -53,31 +52,18 @@ export default function Channels() {
   const discoveryScroll = useChannelScroll('horizontal');
   const [channels, setChannels] = useState<Channel[]>([]);
   const [items, setItems] = useState<Item[]>([]);
-  const [query, setQuery] = useState("");
-  const [channelFilter, setChannelFilter] = useState<string | null>(null);
   const [open, setOpen] = useState<Item | null>(null);
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const [musicSelection, setMusicSelection] = useState<string | null>(null);
-  const [videoSelection, setVideoSelection] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [importing, setImporting] = useState(false);
-  const [onlyFollowed, setOnlyFollowed] = useState(false);
-  const [followed, setFollowed] = useState<string[]>(() => {
-    try { const ids = JSON.parse(localStorage.getItem("central.channels.followed.v1") ?? "[]"); return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string") : []; } catch { return []; }
-  });
-  const follow = (id: string) => setFollowed(previous => {
-    const next = previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id];
-    try { localStorage.setItem("central.channels.followed.v1", JSON.stringify(next)); } catch { /* Storage unavailable. */ }
-    return next;
-  });
+  const [current, setCurrent] = useState<string | null>(null);
   const load = useCallback(async () => {
     const [c, i] = await Promise.all([
       supabase.from("social_channels").select("*").order("position").order("created_at"),
       supabase.from("channel_items").select("*").order("published_at", { ascending: false }).limit(600),
     ]);
     setLoadError(Boolean(c.error || i.error));
-    setChannels((c.data ?? []) as Channel[]); setItems(i.data ?? []); setLoading(false);
+    setChannels((c.data ?? []) as unknown as Channel[]); setItems((i.data ?? []).filter(isVisibleChannelPublication)); setLoading(false);
   }, []);
   useEffect(() => { document.title = "Nos chaînes — vidéos et musiques | Central 20158"; load(); }, [load]);
   useEffect(() => {
@@ -97,56 +83,24 @@ export default function Channels() {
     } catch (error) { toast.error(String(error)); }
     finally { setImporting(false); }
   };
-  const filtered = useMemo(() => {
-    const search = query.trim().toLocaleLowerCase();
-    return items.filter(item => isVisibleChannelPublication(item) && (!channelFilter || item.channel_id === channelFilter) && (!onlyFollowed || (item.channel_id && followed.includes(item.channel_id))) && (!search || `${item.title} ${item.description ?? ""} ${channels.find(channel => channel.id === item.channel_id)?.name ?? ""}`.toLocaleLowerCase().includes(search)));
-  }, [items, query, channelFilter, onlyFollowed, followed, channels]);
-  const select = (item: Item, music: boolean) => {
-    setOpen(null); setActiveId(item.id);
-    if (music) setMusicSelection(item.id); else setVideoSelection(item.id);
-  };
-  const openItem = (item: Item) => { setActiveId(null); setOpen(item); };
-  const renderChannel = (channel: Channel) => <article key={channel.id} className="site-glass-card min-w-0 overflow-hidden rounded-lg border border-border">
-    {channel.banner_url && <img src={channel.banner_url} alt={`Bannière de ${channel.name}`} loading="lazy" className="aspect-[4/1] w-full object-cover" />}
-    <div className="space-y-4 p-4">
-      <ChannelIdentity channel={channel} />
-      {channel.description && <p className="whitespace-pre-wrap break-words text-sm text-muted-foreground">{channel.description}</p>}
-      <div className="flex flex-wrap gap-2">
-        <Button variant={channelFilter === channel.id ? "default" : "outline"} size="sm" onClick={() => setChannelFilter(channelFilter === channel.id ? null : channel.id)}><Play className="mr-1 h-4 w-4" />Publications</Button>
-        <Button size="sm" variant="outline" aria-pressed={followed.includes(channel.id)} onClick={() => follow(channel.id)}>{followed.includes(channel.id) ? <Check className="mr-1 h-4 w-4" /> : <BellPlus className="mr-1 h-4 w-4" />}{followed.includes(channel.id) ? "Suivi ici" : "Suivre ici"}</Button>
-        <Button asChild size="sm" variant="ghost"><a href={channel.url} target="_blank" rel="noopener noreferrer"><ExternalLink className="mr-1 h-4 w-4" />Voir la chaîne</a></Button>
-      </div>
-      {channel.last_import_at && <p className="text-xs text-muted-foreground">Synchronisé le {fmtDate(channel.last_import_at)}</p>}
-    </div>
-  </article>;
   const primary = channels.filter(channel => channel.audience !== "discovery");
   const others = channels.filter(channel => channel.audience === "discovery");
+  const selected = channels.find(channel => channel.id === current) ?? primary[0] ?? others[0];
+  const chip = (channel: Channel) => <Button key={channel.id} data-no-glass variant="ghost" aria-pressed={selected?.id === channel.id} onClick={() => setCurrent(channel.id)} className="channel-chip flex h-auto shrink-0 flex-col items-center gap-2 whitespace-normal rounded-xl p-3">
+    {channel.avatar_url ? <img src={channel.avatar_url} alt="" className="h-16 w-16 rounded-full object-cover" /> : <Youtube className="h-12 w-12" />}
+    <span className="block w-28 text-center text-xs font-semibold [overflow-wrap:anywhere]">{channel.name}</span>
+  </Button>;
 
-  return <PageShell><div className="site-mode-pearl-panel mx-auto mb-8 mt-28 max-w-7xl space-y-8 border border-border px-4 py-8 md:px-8" data-testid="channels-public-page">
-    <header className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-      <div><h1 className="flex items-center gap-3 text-3xl font-black md:text-4xl"><Radio className="h-8 w-8" />Nos chaînes</h1><p className="mt-2 text-muted-foreground">Central 20158 · Musiques, vidéos et créateurs</p></div>
-      <div className="relative w-full md:w-80"><Search className="absolute left-3 top-3 h-4 w-4" /><Input aria-label="Rechercher" placeholder="Rechercher une chaîne ou un titre…" value={query} onChange={event => setQuery(event.target.value)} className="pl-9" /></div>
-    </header>
-    <nav aria-label="Espaces Nos chaînes" className="flex flex-wrap gap-2 border-b border-border pb-4">
-      <Button asChild variant="outline"><a href="#nos-chaines"><Radio className="mr-2 h-4 w-4" />Nos chaînes</a></Button>
-      <Button asChild variant="outline"><a href="#musiques"><Music2 className="mr-2 h-4 w-4" />Musiques</a></Button>
-      <Button asChild variant="outline"><a href="#videos"><Youtube className="mr-2 h-4 w-4" />Vidéos</a></Button>
-      <Button asChild variant="outline"><a href="#decouvertes"><Search className="mr-2 h-4 w-4" />Autres chaînes</a></Button>
-      <Button variant={onlyFollowed ? "default" : "outline"} aria-pressed={onlyFollowed} onClick={() => setOnlyFollowed(value => !value)}><BellPlus className="mr-2 h-4 w-4" />Mes suivis ({followed.length})</Button>
-      {channelFilter && <Button variant="ghost" onClick={() => setChannelFilter(null)}>Toutes les chaînes<X className="ml-2 h-4 w-4" /></Button>}
-    </nav>
-    <section id="nos-chaines" className="scroll-mt-32 space-y-4" aria-label="Nos chaînes personnelles"><h2 className="text-2xl font-bold">Nos chaînes</h2><div ref={primaryScroll} tabIndex={0} aria-label="Parcourir nos chaînes" className="channel-free-scroll channel-horizontal-scroll">{primary.map(renderChannel)}</div></section>
-    <div className="flex flex-wrap gap-3"><Button asChild variant="outline"><a href="https://music.youtube.com/" target="_blank" rel="noopener noreferrer"><Music2 className="mr-2 h-4 w-4" />YouTube Music<ExternalLink className="ml-2 h-4 w-4" /></a></Button><Button asChild variant="outline"><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><Youtube className="mr-2 h-4 w-4" />YouTube Vidéos<ExternalLink className="ml-2 h-4 w-4" /></a></Button></div>
+  return <PageShell><div className="site-mode-pearl-panel mx-auto mb-8 mt-28 max-w-7xl space-y-8 border border-border px-4 py-8 md:px-8" id="channels-public-root" data-testid="channels-public-page">
+    <header><h1 className="flex items-center gap-3 text-3xl font-black md:text-4xl"><Radio className="h-8 w-8" />Nos chaînes</h1><p className="mt-2">Central 20158 · Choisissez une chaîne pour voir sa page</p></header>
+    <section id="nos-chaines" aria-label="Choisir une chaîne" className="scroll-mt-32 space-y-3">
+      <h2 className="text-lg font-bold">Nos chaînes</h2>
+      <div ref={primaryScroll} tabIndex={0} className="channel-free-scroll channel-horizontal-scroll">{primary.map(chip)}</div>
+      {others.length > 0 && <><h2 id="decouvertes" className="scroll-mt-32 text-lg font-bold">Autres chaînes à découvrir</h2><div ref={discoveryScroll} tabIndex={0} className="channel-free-scroll channel-horizontal-scroll">{others.map(chip)}</div></>}
+    </section>
     {loadError && <div role="alert" className="flex flex-wrap gap-3"><p>Les publications sont indisponibles pour le moment.</p><Button onClick={load} variant="outline">Réessayer</Button></div>}
     {loading && <p>Chargement…</p>}
-    <ChannelWorkspace id="musiques" title="YouTube Music · Musiques" music items={filtered.filter(item => item.kind === "music")} channels={channels} selectedId={musicSelection} activeId={open ? null : activeId} onSelect={item => select(item, true)} />
-    <ChannelWorkspace id="videos" title="YouTube · Vidéos" items={filtered.filter(item => item.kind !== "music")} channels={channels} selectedId={videoSelection} activeId={open ? null : activeId} onSelect={item => select(item, false)} />
-    <section id="decouvertes" className="scroll-mt-32 space-y-5 border-t border-border pt-6" aria-label="Découvertes"><h2 className="flex items-center gap-3 text-2xl font-bold"><Youtube />Autres chaînes</h2><div ref={discoveryScroll} tabIndex={0} aria-label="Parcourir les autres chaînes" className="channel-free-scroll channel-horizontal-scroll">{others.map(renderChannel)}</div>
-      <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">{filtered.filter(item => others.some(channel => channel.id === item.channel_id)).map(item => <Button key={item.id} data-no-glass variant="ghost" onClick={() => openItem(item)} className="block h-auto w-full overflow-hidden whitespace-normal rounded-lg border border-border bg-card/40 p-0 text-left">
-        <img src={posterFor(item.media_url,item.poster_url) ?? undefined} alt="" loading="lazy" className="aspect-video w-full object-cover" />
-        <span className="block space-y-2 p-3"><span className="block break-words font-semibold [overflow-wrap:anywhere]">{item.title}</span><span className="block break-words text-xs text-muted-foreground">{channels.find(channel => channel.id === item.channel_id)?.name} · {fmtDate(item.published_at)}</span></span>
-      </Button>)}</div>
-    </section>
+    {selected && <ChannelProfile key={selected.id} channel={selected} items={items} onOpen={setOpen} />}
     {isAdmin && <><AdminForms channels={channels} onDone={load} /><Button disabled={importing} onClick={importChannels}><RefreshCw className={`mr-2 h-4 w-4 ${importing ? "animate-spin" : ""}`} />Synchroniser les chaînes</Button></>}
   </div>
   {open && createPortal(<div role="dialog" aria-modal="true" aria-label={open.title} className="fixed inset-0 z-[12000] overflow-y-auto bg-background/90 p-4 backdrop-blur" onClick={() => setOpen(null)}><div className="mx-auto my-6 max-w-5xl space-y-4 rounded-lg border border-border bg-card p-4 md:p-6" onClick={event => event.stopPropagation()}>

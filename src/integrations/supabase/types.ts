@@ -83,6 +83,7 @@ export type Database = {
           channel_id: string | null
           created_at: string
           description: string | null
+          duration_sec: number | null
           id: string
           imported_at: string | null
           kind: string
@@ -97,6 +98,7 @@ export type Database = {
           channel_id?: string | null
           created_at?: string
           description?: string | null
+          duration_sec?: number | null
           id?: string
           imported_at?: string | null
           kind?: string
@@ -110,6 +112,7 @@ export type Database = {
           channel_id?: string | null
           created_at?: string
           description?: string | null
+          duration_sec?: number | null
           id?: string
           imported_at?: string | null
           kind?: string
@@ -1019,6 +1022,7 @@ export type Database = {
           name: string
           platform: string
           position: number
+          profile: NonNullable<Json>
           url: string
         }
         ComputedFields: never
@@ -1035,6 +1039,7 @@ export type Database = {
           name: string
           platform?: string
           position?: number
+          profile?: NonNullable<Json>
           url: string
         }
         Update: {
@@ -1050,6 +1055,7 @@ export type Database = {
           name?: string
           platform?: string
           position?: number
+          profile?: NonNullable<Json>
           url?: string
         }
         Relationships: []

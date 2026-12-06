@@ -46,3 +46,16 @@ html:root body [data-testid="channels-public-page"] .channel-suggestion[aria-pre
   outline: 1px solid var(--channel-reading-ink);
   outline-offset: -3px;
 }
+/* ID-level guard: every reading text on /chaines stays plain white, whatever global skin applies. */
+html:root body #channels-public-root#channels-public-root#channels-public-root#channels-public-root :is(h1, h2, h3, h4, p, span, a, button, input, summary, label, li, small, strong) {
+  color: var(--channel-reading-ink) !important;
+  -webkit-text-fill-color: var(--channel-reading-ink) !important;
+  text-shadow: none !important;
+  animation-name: none !important;
+}
+html:root body #channels-public-root#channels-public-root#channels-public-root#channels-public-root :is(h1, h2, h3, h4, p, span, summary, label, small, strong) { background-image: none !important; }
+#channels-public-root input::placeholder { color: var(--channel-reading-ink) !important; -webkit-text-fill-color: var(--channel-reading-ink) !important; opacity: .7; }
+.channel-horizontal-scroll > .channel-chip { flex: 0 0 auto; }
+#channels-public-root .channel-chip[aria-pressed="true"] img { outline: 3px solid var(--channel-reading-ink); outline-offset: 3px; }
+#channels-public-root .channel-tab[aria-pressed="true"] { border-bottom-color: var(--channel-reading-ink) !important; }
+.channel-banner-fallback { background: var(--luxury-glass-surface); box-shadow: var(--luxury-glass-depth); }
