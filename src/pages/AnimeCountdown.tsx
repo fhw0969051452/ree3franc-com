@@ -330,17 +330,17 @@ function UpcomingAutoReader({ items }: { items: any[] }) {
       <article
         onMouseEnter={() => setHold(true)}
         onMouseLeave={() => setHold(false)}
-        className="upcoming-glass-card mx-auto mt-4 flex max-w-4xl flex-col gap-4 rounded-2xl p-4 backdrop-blur-xl sm:flex-row"
+        className="upcoming-glass-card mx-auto mt-6 flex max-w-6xl flex-col gap-6 rounded-2xl p-6 backdrop-blur-xl sm:flex-row"
         data-testid="upcoming-auto-reader-banner"
         aria-live="polite"
       >
-        <img src={current.coverImage?.extraLarge || current.coverImage?.large} alt={title} className="h-56 w-40 shrink-0 self-center rounded-xl object-cover" />
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <h2 className="upcoming-static-text text-xl font-bold">{title}</h2>
+        <img src={current.coverImage?.extraLarge || current.coverImage?.large} alt={title} className="h-96 w-72 shrink-0 self-center rounded-xl object-cover" />
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
+          <h2 className="upcoming-static-text text-3xl font-bold">{title}</h2>
           {current.nextAiringEpisode && (
-            <p className="upcoming-static-text text-sm">Ép. {current.nextAiringEpisode.episode} · {new Date(current.nextAiringEpisode.airingAt * 1000).toLocaleDateString()}</p>
+            <p className="upcoming-static-text text-base">Ép. {current.nextAiringEpisode.episode} · {new Date(current.nextAiringEpisode.airingAt * 1000).toLocaleDateString()}</p>
           )}
-          {text && <p className="upcoming-static-text max-h-40 overflow-y-auto text-sm leading-relaxed">{text}</p>}
+          {text && <p className="upcoming-static-text max-h-72 overflow-y-auto text-base leading-relaxed">{text}</p>}
           <div className="mt-auto flex items-center gap-3">
             <Button asChild variant="glass" size="sm" className="capture-pill w-fit">
               <Link to={`/prochainement/${current.id}`}><span className="capture-pill-text">Découvrir</span></Link>

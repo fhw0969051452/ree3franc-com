@@ -188,7 +188,7 @@ export default function PosterCoverflow({
     <div
       ref={containerRef}
       className={`relative w-full overflow-hidden ${borderless ? "bg-transparent" : "coverflow-pearl-banner rounded-[2rem] border border-[var(--theme-border-soft)] bg-background/60"} ${className}`}
-      style={{ height: 460, perspective: 1400, touchAction: "pan-y" }}
+      style={{ height: 580, perspective: 1400, touchAction: "pan-y" }}
       data-testid="poster-coverflow"
       data-count={count}
       data-infinite={infinite}
@@ -223,7 +223,7 @@ export default function PosterCoverflow({
           const centered = abs < 0.5;
           // Au centre : de face. Sur les côtés : sur la tranche (±80°).
           const rotate = centered ? p * 16 : dir * Math.min(80, 30 + (abs - 0.5) * 42);
-          const x = p * 150 + dir * Math.min(abs, 6) * 34;
+          const x = p * 195 + dir * Math.min(abs, 6) * 44;
           const z = centered ? 140 - abs * 80 : -abs * 120;
           const scale = centered ? 1.06 - abs * 0.12 : Math.max(0.6, 1 - abs * 0.09);
           const opacity = abs > WINDOW - 1 ? 0 : Math.max(0.15, 1 - abs * 0.11);
@@ -243,10 +243,10 @@ export default function PosterCoverflow({
               onPointerDown={() => { pendingIndex.current = index; }}
               className={`pointer-events-auto absolute left-1/2 top-1/2 overflow-hidden rounded-lg bg-background p-0 text-left shadow-2xl ${borderless ? "border-0" : "border"}`}
               style={{
-                width: 220,
-                height: 330,
-                marginLeft: -110,
-                marginTop: -165,
+                width: 285,
+                height: 428,
+                marginLeft: -142.5,
+                marginTop: -214,
                 transform: `translate3d(${x}px,0,${z}px) rotateY(${-rotate}deg) scale(${scale})`,
                 transformStyle: "preserve-3d",
                 zIndex: 100 - Math.round(abs * 10),
@@ -274,7 +274,7 @@ export default function PosterCoverflow({
               )}
               {centered && (
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-3">
-                  <p className="truncate text-[13px] font-bold text-white drop-shadow">{itemTitle(item)}</p>
+                  <p className="truncate text-[15px] font-bold text-white drop-shadow">{itemTitle(item)}</p>
                 </div>
               )}
             </button>
