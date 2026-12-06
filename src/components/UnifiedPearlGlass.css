@@ -1,5 +1,31 @@
 .nav-polished-interior { display: none; }
 
+/* Tight coloured rims, not a blurred wash across the supporting rail. */
+html:root:not([data-glass-finish="legacy"]) body .site-navbar :is(.nav-theme-chip, .nav-primary-links a, .mobile-suggestion-chip, [data-testid="menu-cart-link"]) {
+  --pearl-glass-depth:
+    inset 0 0 0 1px hsl(var(--rubric-neon-white) / .55),
+    inset 0 2px 1px hsl(var(--rubric-neon-white) / .85),
+    inset 0 -2px 2px hsl(var(--rubric-neon-white) / .3),
+    inset 0 -6px 9px -3px hsl(var(--rubric-neon-core) / .22),
+    inset 0 7px 10px -5px hsl(var(--rubric-neon-white) / .9),
+    -1px 0 0 var(--luxury-a), 1px 0 0 var(--luxury-b),
+    0 1px 0 var(--luxury-c),
+    0 0 2px color-mix(in srgb, var(--luxury-b) 45%, transparent),
+    0 3px 0 -1px hsl(var(--rubric-neon-core) / .35);
+  --rubric-neon-depth:
+    inset 0 2px 3px hsl(var(--rubric-neon-white) / .8),
+    inset 0 -3px 4px hsl(var(--rubric-neon-white) / .4),
+    inset 3px 0 7px hsl(var(--rubric-neon-cyan) / .28),
+    inset -3px 0 7px hsl(var(--rubric-neon-rose) / .25),
+    0 3px 0 hsl(var(--rubric-neon-core) / .8),
+    0 4px 4px -2px hsl(var(--rubric-neon-core) / .5),
+    0 0 2px hsl(var(--rubric-neon-cyan) / .36);
+}
+
+html:root[data-button-glass="colored"]:not([data-glass-finish="legacy"]) body .site-navbar .nav-bar-shell::after {
+  display: none !important;
+}
+
 /* The same GIF as the rubric faces, inset under all controls. The shell still
    owns its original rim, depth and resize/drag geometry. */
 html:root[data-button-glass="colored"]:not([data-glass-finish="legacy"]) body .site-navbar .nav-bar-shell > .nav-polished-interior {
