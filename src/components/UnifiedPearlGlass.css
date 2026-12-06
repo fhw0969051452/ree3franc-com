@@ -464,3 +464,10 @@ html:root:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body [d
   opacity: 1 !important;
   text-shadow: none !important;
 }
+/* Floating banner rubrics: underlight blends with the MP3 player's theme colour instead of cycling hues. */
+html:root:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7):not(#u8) body [data-testid="footer-banner-menu"] a.floating-player-neon,
+html:root:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7):not(#u8) body [data-testid="footer-banner-audio-player"] :is(button, select) {
+  animation: none !important;
+  --media-underlight: color-mix(in srgb, hsl(var(--primary)) 85%, transparent);
+  border-color: color-mix(in srgb, hsl(var(--primary)) 55%, white) !important;
+}
