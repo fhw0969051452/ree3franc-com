@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { groupRecentTrailers } from "@/lib/recentTrailers";
 import { useEffect, useMemo, useState, useRef } from "react";
 import { TRAILER_CARD_IMAGE } from "@/lib/searchMedia";
 import { createPortal } from "react-dom";
@@ -135,6 +137,8 @@ const PrimeVideo = () => {
   const [isPlaying, setIsPlaying] = useState(true);
   const [pipOpen, setPipOpen] = useState(false);
   const playerRef = useRef<any>(null);
+  const autoplayNextRef = useRef(true);
+  useEffect(() => { autoplayNextRef.current = autoplayNext; }, [autoplayNext]);
   const playerContainerRef = useRef<HTMLDivElement>(null);
   const pipWindowRef = useRef<Window | null>(null);
   const [primeFormat, setPrimeFormat] = useState<string>("all");
@@ -230,6 +234,7 @@ const PrimeVideo = () => {
   const [visibleCount, setVisibleCount] = useState(48);
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
+  const recentTrailerGroups = useMemo(() => groupRecentTrailers(daily), [daily]);
   const primeGenres = useMemo(() => Array.from(new Set(primeAnime.flatMap((anime) => anime.genres))).sort(), [primeAnime]);
 
   const primeProviders = useMemo(() => {
@@ -590,7 +595,7 @@ const PrimeVideo = () => {
       if (typeof event.data !== "string") return;
       try {
         const data = JSON.parse(event.data);
-        if (data?.event === "onStateChange" && data?.info === 0 && autoplayNext) {
+        if (data?.event === "onStateChange" && data?.info === 0 && autoplayNextRef.current) {
           goNextRandom();
         }
       } catch {
@@ -845,7 +850,7 @@ const PrimeVideo = () => {
                     onUnavailable={handleTrailerUnavailable}
                     onExhausted={handleTrailerUnavailable}
                     onPlayerStateChange={(state) => {
-                      if (state === 0 && autoplayNext) goNextRandom();
+                      if (state === 0 && autoplayNextRef.current) goNextRandom();
                       else if (state === 1) setIsPlaying(true);
                       else if (state === 2) setIsPlaying(false);
                     }}
@@ -891,13 +896,18 @@ const PrimeVideo = () => {
           })()}
 
           <div className="mt-4 max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <Button type="button" variant="glass" className={cn("rounded-full text-sm", autoplayNext ? "border-sky-500/60 text-sky-300" : "")} onClick={() => setAutoplayNext((value) => !value)} data-testid="prime-autoplay-toggle-button">
-              <Play className="w-4 h-4 fill-current" /> Lecture auto {autoplayNext ? "ON" : "OFF"}
-            </Button>
-            <div className="text-xs text-muted-foreground flex-1 text-center px-4 line-clamp-1">{mapGlobalText(selectedPrime.title)}</div>
-            <Button type="button" className="rgb-color-exclusion rounded-full border-cyan-300/60 bg-cyan-500/25 text-cyan-100 shadow-lg shadow-cyan-500/20" onClick={goNextRandom} data-testid="prime-next-button">
-              Suivant Aléatoire <SkipForward className="w-4 h-4" />
-            </Button>
+            <div className="text-xs text-muted-foreground flex-1 px-1 line-clamp-1">{mapGlobalText(selectedPrime.title)}</div>
+            <div className="flex items-center gap-2">
+              <Button type="button" variant="glass" className="rounded-full text-sm" onClick={togglePlay} aria-label={isPlaying ? "Mettre en pause" : "Lire"} data-testid="prime-pause-button">
+                {isPlaying ? <Pause className="w-4 h-4" /> : <PlayCircle className="w-4 h-4" />} {isPlaying ? "Pause" : "Lecture"}
+              </Button>
+              <Button type="button" variant="glass" aria-pressed={autoplayNext} className={cn("rounded-full text-sm", autoplayNext ? "border-sky-500/60 text-sky-300" : "")} onClick={() => setAutoplayNext((value) => !value)} data-testid="prime-autoplay-toggle-button">
+                <Play className="w-4 h-4 fill-current" /> Lecture auto {autoplayNext ? "ON" : "OFF"}
+              </Button>
+              <Button type="button" className="rgb-color-exclusion rounded-full border-cyan-300/60 bg-cyan-500/25 text-cyan-100 shadow-lg shadow-cyan-500/20" onClick={goNextRandom} data-testid="prime-next-button">
+                Suivant <SkipForward className="w-4 h-4" />
+              </Button>
+            </div>
           </div>
 
           <div className="cinema-description-panel mt-8 max-w-5xl mx-auto rounded-[2rem] p-6 sm:p-8">
@@ -1043,6 +1053,27 @@ const PrimeVideo = () => {
                   <p className="mt-1 text-xs text-white/60">{anime.format || "Anime"} · {anime.year || "—"}</p>
                 </div>
               </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {!!recentTrailerGroups.length && (
+        <section className="container mx-auto px-4 lg:px-8 pb-6" data-testid="prime-recent-trailers-section">
+          <h3 className="mb-3 font-display text-lg font-bold text-white">Reprendre une nouveauté</h3>
+          <div className="space-y-4">
+            {recentTrailerGroups.map((group) => (
+              <div key={group.key}>
+                <p className="mb-2 text-xs uppercase tracking-[0.2em] text-white/80">{group.label}</p>
+                <div className="flex gap-3 overflow-x-auto pb-2">
+                  {group.items.slice(0, 16).map((item) => (
+                    <Link key={item.id} to={`/lecture/${item.rubric}/${item.id}`} className="site-mode-pearl-panel w-36 shrink-0 overflow-hidden rounded-xl border" data-testid={`prime-recent-trailer-${item.id}`}>
+                      {item.cover ? <img src={item.cover} alt={item.title} loading="lazy" referrerPolicy="no-referrer" className="aspect-[2/3] w-full object-cover" /> : <div className="aspect-[2/3]" />}
+                      <p className="line-clamp-2 p-2 text-xs font-semibold text-white">{item.title}</p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </section>
