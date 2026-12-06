@@ -34,7 +34,7 @@ export function ChannelProfile({ channel, items, onOpen }: { channel: PublicChan
   </div> : <p className="text-sm">Aucune publication dans cet onglet pour le moment.</p>;
 
   return <article className="channel-profile space-y-5" aria-label={`Chaîne ${channel.name}`} data-testid="channel-profile">
-    {channel.banner_url ? <img src={channel.banner_url} alt={`Bannière de ${channel.name}`} className="aspect-[6/1] w-full rounded-xl object-cover" /> : <div className="channel-banner-fallback aspect-[6/1] w-full rounded-xl" aria-hidden="true" />}
+    {channel.banner_url ? <img src={channel.banner_url} alt={`Bannière de ${channel.name}`} className="aspect-[3/1] w-full rounded-xl object-cover" /> : <div className="channel-banner-fallback aspect-[3/1] w-full rounded-xl" aria-hidden="true" />}
     <header className="flex flex-col gap-4 sm:flex-row sm:items-center">
       {channel.avatar_url ? <img src={channel.avatar_url} alt="" className="h-24 w-24 shrink-0 rounded-full object-cover sm:h-32 sm:w-32" /> : <Youtube className="h-20 w-20" />}
       <div className="min-w-0 space-y-2">
