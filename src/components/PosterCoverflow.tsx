@@ -212,8 +212,8 @@ export default function PosterCoverflow({
       onPointerCancel={endDrag}
     >
       {!borderless && <div className="coverflow-glow pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.12),transparent_65%)]" />}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-black/80 to-transparent z-20 coverflow-fade coverflow-fade-left" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-black/80 to-transparent z-20 coverflow-fade coverflow-fade-right" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-black/40 to-transparent z-20 coverflow-fade coverflow-fade-left" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-black/40 to-transparent z-20 coverflow-fade coverflow-fade-right" />
 
       <div className="pointer-events-none absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
         {visible.map(({ item, index }) => {
@@ -226,7 +226,7 @@ export default function PosterCoverflow({
           const x = p * 195 + dir * Math.min(abs, 6) * 44;
           const z = centered ? 140 - abs * 80 : -abs * 120;
           const scale = centered ? 1.06 - abs * 0.12 : Math.max(0.6, 1 - abs * 0.09);
-          const opacity = abs > WINDOW - 1 ? 0 : Math.max(0.15, 1 - abs * 0.11);
+          const opacity = abs > WINDOW - 1 ? 0 : Math.max(0.55, 1 - abs * 0.07);
           const isActive = activeId != null && activeId === item?.id;
 
           return (
@@ -266,6 +266,7 @@ export default function PosterCoverflow({
                   draggable={false}
                   referrerPolicy="no-referrer"
                   className="absolute inset-0 h-full w-full object-cover"
+                  style={{ filter: "brightness(1.12) contrast(1.1) saturate(1.25)" }}
                 />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950 p-3 text-center text-xs text-white/60">
@@ -273,7 +274,7 @@ export default function PosterCoverflow({
                 </div>
               )}
               {centered && (
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-3">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent p-3">
                   <p className="truncate text-[15px] font-bold text-white drop-shadow">{itemTitle(item)}</p>
                 </div>
               )}
