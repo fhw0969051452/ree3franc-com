@@ -187,8 +187,8 @@ export default function PosterCoverflow({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-hidden ${borderless ? "bg-transparent" : "coverflow-pearl-banner rounded-[2rem] border border-[var(--theme-border-soft)] bg-background/60"} ${className}`}
-      style={{ height: 580, perspective: 1400, touchAction: "pan-y" }}
+      className={`relative w-full overflow-hidden ${borderless ? "bg-transparent" : "coverflow-pearl-banner rounded-[2rem] border border-[var(--theme-border-soft)] bg-background/60 py-10"} ${className}`}
+      style={{ height: 660, perspective: 1400, touchAction: "pan-y" }}
       data-testid="poster-coverflow"
       data-count={count}
       data-infinite={infinite}
