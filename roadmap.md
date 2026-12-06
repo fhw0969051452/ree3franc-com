@@ -73,3 +73,6 @@
 - [x] Retirer les 17 vidéos du diaporama datées d’avant le 21 novembre, vérifier après rechargement
 - [x] Retirer les 10 vidéos restantes antérieures au 28 novembre (ancienneté des archives confirmée par l’historique), conserver les médias récents et vérifier après rechargement
 - [x] Limiter le halo néon aux boutons de la barre, sans teinter son intérieur ni modifier ses bords
+
+- [x] Ajouter les trois vidéos entières avec nouveaux noms et miniatures ; conserver la nouvelle scène correspondant à la capture
+- [x] Retirer les anciennes versions de la scène de la capture des listes concernées, vérifier après rechargement

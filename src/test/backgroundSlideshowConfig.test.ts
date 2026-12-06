@@ -6,11 +6,11 @@ const upload = { id: 'admin-1', path: '1.mp4', posterPath: '1.jpg', name: 'nouve
 
 describe('diaporama géré depuis la page admin', () => {
   it('permanent removal excludes built-ins from playback and restoration lists', () => {
-    const config = permanentlyExcludeBackgroundScene({ ...EMPTY_BACKGROUND_CONFIG, order: ['uploaded-04'], hidden: ['uploaded-04'] }, 'uploaded-04');
-    expect(config.deleted).toEqual(['uploaded-04']);
+    const config = permanentlyExcludeBackgroundScene({ ...EMPTY_BACKGROUND_CONFIG, order: ['uploaded-87'], hidden: ['uploaded-87'] }, 'uploaded-87');
+    expect(config.deleted).toEqual(['uploaded-87']);
     expect(config.order).toEqual([]);
-    expect(listBackgroundEntries(config, {}).some(s => s.id === 'uploaded-04')).toBe(false);
-    expect(buildBackgroundScenes(normalizeBackgroundConfig(config), {}).some(s => s.id === 'uploaded-04')).toBe(false);
+    expect(listBackgroundEntries(config, {}).some(s => s.id === 'uploaded-87')).toBe(false);
+    expect(buildBackgroundScenes(normalizeBackgroundConfig(config), {}).some(s => s.id === 'uploaded-87')).toBe(false);
   });
   it('permanent removal drops uploaded files from the published list', () => {
     const config = permanentlyExcludeBackgroundScene({ ...EMPTY_BACKGROUND_CONFIG, uploads: [upload] }, 'admin-1');
@@ -27,9 +27,9 @@ describe('diaporama géré depuis la page admin', () => {
   });
 
   it('une vidéo d’origine supprimée ne joue plus mais reste remettable', () => {
-    const config = { ...EMPTY_BACKGROUND_CONFIG, hidden: ['uploaded-04'] };
-    expect(buildBackgroundScenes(config, {}).some(s => s.id === 'uploaded-04')).toBe(false);
-    expect(listBackgroundEntries(config, {}).find(s => s.id === 'uploaded-04')?.hidden).toBe(true);
+    const config = { ...EMPTY_BACKGROUND_CONFIG, hidden: ['uploaded-87'] };
+    expect(buildBackgroundScenes(config, {}).some(s => s.id === 'uploaded-87')).toBe(false);
+    expect(listBackgroundEntries(config, {}).find(s => s.id === 'uploaded-87')?.hidden).toBe(true);
   });
 
   it('une vidéo envoyée joue dès que son lien de lecture existe', () => {
@@ -41,8 +41,8 @@ describe('diaporama géré depuis la page admin', () => {
   });
 
   it('le thème choisi par l’administrateur remplace celui d’origine', () => {
-    const config = { ...EMPTY_BACKGROUND_CONFIG, themes: { 'uploaded-04': 'loup' } };
-    expect(buildBackgroundScenes(config, {}).find(s => s.id === 'uploaded-04')?.theme).toBe('loup');
+    const config = { ...EMPTY_BACKGROUND_CONFIG, themes: { 'uploaded-87': 'loup' } };
+    expect(buildBackgroundScenes(config, {}).find(s => s.id === 'uploaded-87')?.theme).toBe('loup');
   });
 
   it('en ordre manuel, l’ordre de l’administrateur est respecté', () => {

@@ -34,7 +34,7 @@ export default function BackgroundSceneRemoval({ backgrounds = [] }: { backgroun
     return () => { window.removeEventListener(BACKGROUND_SLIDESHOW_EVENT, sync); window.removeEventListener(BANNER_MEDIA_EVENT, syncBanner); };
   }, []);
   const rows = useMemo(() => {
-    const scenes: MediaRow[] = [...entries].sort((a, b) => (b.added ?? 0) - (a.added ?? 0)).map((entry, index) => ({ key: `scene:${entry.id}`, id: entry.id, name: `Vidéo ${index + 1} · ${themeLabel(entry.theme)}`, kind: "video", group: "scene", url: entry.url, poster: entry.poster }));
+    const scenes: MediaRow[] = [...entries].sort((a, b) => (b.added ?? 0) - (a.added ?? 0)).map((entry, index) => ({ key: `scene:${entry.id}`, id: entry.id, name: entry.label ?? `Vidéo ${index + 1} · ${themeLabel(entry.theme)}`, kind: "video", group: "scene", url: entry.url, poster: entry.poster }));
     const seen = new Set(scenes.map(row => row.url).filter(Boolean));
     const others: MediaRow[] = backgrounds.filter(item => {
       if (seen.has(item.url)) return false;

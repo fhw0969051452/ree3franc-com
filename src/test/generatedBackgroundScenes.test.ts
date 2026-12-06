@@ -25,7 +25,7 @@ describe('generated full-background playlist', () => {
     }
   });
   it('no longer contains the removed two-wolves oasis clip nor the woman jet ski pool clip', () => {
-    expect(TOTAL).toBe(61);
+    expect(TOTAL).toBe(57);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-11')).toBe(false);
   });
@@ -45,9 +45,9 @@ describe('generated full-background playlist', () => {
   it('alternates themes, puts the newest clips first per theme and keeps wolves at the end of the cycle', () => {
     for (let seed = 1; seed <= 50; seed++) {
       const ordered = orderBackgroundScenes(GENERATED_BACKGROUND_SCENES, seeded(seed));
-      expect(ordered.slice(0, 5).map(scene => scene.theme)).toEqual(['ville', 'combat', 'femme', 'vaisseau-mer', 'heros']);
+      expect(ordered.slice(0, 5).map(scene => scene.theme)).toEqual(['vaisseau-ciel', 'combat', 'femme', 'vaisseau-mer', 'heros']);
       // The new Anubis battle, heroine, spaceship and heroes open the cycle.
-      expect(['uploaded-76', 'uploaded-77', 'uploaded-78']).toContain(ordered[0].id);
+      expect(ordered[0].id).toBe('uploaded-87');
       expect(ordered[1].id).toBe('uploaded-84');
       expect(ordered[2].id).toBe('uploaded-72');
       expect(ordered[3].id).toBe('uploaded-71');
@@ -109,6 +109,18 @@ describe('generated full-background playlist', () => {
     expect(additions.find(scene => scene.id === 'uploaded-85')?.theme).toBe('vaisseau-ville');
     expect(additions.find(scene => scene.id === 'uploaded-84')?.url).toContain('bg-2612-09.mp4');
     expect(additions.find(scene => scene.id === 'uploaded-85')?.url).toContain('bg-2612-10.mp4');
+  });
+  it('adds the three December 6 originals once with new names and current dates', () => {
+    const additions = GENERATED_BACKGROUND_SCENES.filter(scene => ['uploaded-87', 'uploaded-88', 'uploaded-89'].includes(scene.id));
+    expect(additions.map(scene => scene.label)).toEqual(['Relique des étoiles', 'Citadelle des géants', 'Gardien des cristaux']);
+    expect(additions.map(scene => scene.added)).toEqual([20261206, 20261206, 20261206]);
+    expect(additions.map(scene => scene.url.split('/').pop())).toEqual(['relique-des-etoiles.mp4', 'citadelle-des-geants.mp4', 'gardien-des-cristaux.mp4']);
+  });
+  it('removes the seven older versions of the giant-city scene but keeps its new replacement', () => {
+    for (const id of ['uploaded-04', 'uploaded-67', 'uploaded-68', 'uploaded-69', 'uploaded-70', 'uploaded-74', 'uploaded-83']) {
+      expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.id === id)).toBe(false);
+    }
+    expect(getMixedBackgroundScenes().some(scene => scene.id === 'uploaded-88')).toBe(true);
   });
   it('keeps the order across reloads', () => {
     const first = getMixedBackgroundScenes().map(scene => scene.id);
