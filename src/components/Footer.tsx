@@ -43,7 +43,7 @@ const ALL_DESTINATIONS = [
 
 const FOOTER_VIDEO_POSITION_KEY = "ree3franc.footer-video.position.v2";
 const FOOTER_VIDEO_DISMISSED_KEY = "ree3franc.footer-video.dismissed.v1";
-const FOOTER_BANNER_DEFAULT_KEY = "ree3franc.footer-banner.floating-v2";
+const FOOTER_BANNER_DEFAULT_KEY = "ree3franc.footer-banner.floating-v3";
 const BANNER_AUDIO_IDS = BANNER_AUDIO_TRACKS.map((track) => track.id);
 const formatAudioTime = (seconds: number) => {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -83,10 +83,10 @@ export const Footer = () => {
     try {
       if (localStorage.getItem(FOOTER_BANNER_DEFAULT_KEY) !== "1") {
         localStorage.setItem(FOOTER_BANNER_DEFAULT_KEY, "1");
-        localStorage.setItem(FOOTER_VIDEO_DISMISSED_KEY, "0");
+        localStorage.setItem(FOOTER_VIDEO_DISMISSED_KEY, "1");
         localStorage.setItem(FOOTER_BANNER_SIZE_KEY, "normal");
         localStorage.removeItem(FOOTER_BANNER_BOX_KEY);
-        return false;
+        return true;
       }
       return localStorage.getItem(FOOTER_VIDEO_DISMISSED_KEY) === "1";
     } catch {

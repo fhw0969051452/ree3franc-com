@@ -21,6 +21,16 @@ import decClip5 from "@/assets/player/player-clip-dec-5.mp4.asset.json";
 import decClip6 from "@/assets/player/player-clip-dec-6.mp4.asset.json";
 import decClip7 from "@/assets/player/player-clip-dec-7.mp4.asset.json";
 import decClip8 from "@/assets/player/player-clip-dec-8.mp4.asset.json";
+import scene0612_1 from "@/assets/player/banner-scene-0612-01.mp4.asset.json";
+import scene0612_2 from "@/assets/player/banner-scene-0612-02.mp4.asset.json";
+import scene0612_3 from "@/assets/player/banner-scene-0612-03.mp4.asset.json";
+import scene0612_4 from "@/assets/player/banner-scene-0612-04.mp4.asset.json";
+import scene0612_5 from "@/assets/player/banner-scene-0612-05.mp4.asset.json";
+import scene0612_6 from "@/assets/player/banner-scene-0612-06.mp4.asset.json";
+import scene0612_7 from "@/assets/player/banner-scene-0612-07.mp4.asset.json";
+import scene0612_8 from "@/assets/player/banner-scene-0612-08.mp4.asset.json";
+import img0612_1 from "@/assets/player/banner-image-0612-01.jpg.asset.json";
+import img0612_2 from "@/assets/player/banner-image-0612-02.jpg.asset.json";
 import bannerImg1 from "@/assets/player/banner-image-2612-01.jpg.asset.json";
 import bannerImg2 from "@/assets/player/banner-image-2612-02.jpg.asset.json";
 import bannerImg3 from "@/assets/player/banner-image-2612-03.jpg.asset.json";
@@ -50,6 +60,14 @@ export const DEFAULT_BANNER_MEDIA: BannerMedia = {
 type Shared = { items: BannerMedia[]; auto: boolean; deleted?: string[] };
 /** Vidéos du lecteur flottant, de la plus récente à la plus ancienne (l'image des loups reste en tête). */
 export const PLAYER_CLIPS: BannerMedia[] = [
+  { id: "banner-scene-0612-1", kind: "video", name: "Cité orbitale", url: scene0612_1.url },
+  { id: "banner-scene-0612-2", kind: "video", name: "Patrouille stellaire", url: scene0612_2.url },
+  { id: "banner-scene-0612-3", kind: "video", name: "Horizon néon", url: scene0612_3.url },
+  { id: "banner-scene-0612-4", kind: "video", name: "Escadre du crépuscule", url: scene0612_4.url },
+  { id: "banner-scene-0612-5", kind: "video", name: "Port des étoiles", url: scene0612_5.url },
+  { id: "banner-scene-0612-6", kind: "video", name: "Sentinelle chromée", url: scene0612_6.url },
+  { id: "banner-scene-0612-7", kind: "video", name: "Traversée lumineuse", url: scene0612_7.url },
+  { id: "banner-scene-0612-8", kind: "video", name: "Aube interstellaire", url: scene0612_8.url },
   { id: "player-dec-2", kind: "video", name: "Clip 01", url: decClip2.url },
   { id: "player-dec-3", kind: "video", name: "Clip 02", url: decClip3.url },
   { id: "player-dec-4", kind: "video", name: "Clip 03", url: decClip4.url },
@@ -59,9 +77,13 @@ export const PLAYER_CLIPS: BannerMedia[] = [
   { id: "player-dec-8", kind: "video", name: "Clip 07", url: decClip8.url },
 ];
 /** Images de la bannière, placées après les vidéos (noms numérotés, sans texte de source). */
-export const PLAYER_IMAGES: BannerMedia[] = [bannerImg1, bannerImg2, bannerImg3, bannerImg4, bannerImg5].map((img, i) => ({
+export const PLAYER_IMAGES: BannerMedia[] = [
+  { id: "banner-image-0612-1", kind: "image", name: "Portrait nacré", url: img0612_1.url },
+  { id: "banner-image-0612-2", kind: "image", name: "Héros en pied", url: img0612_2.url },
+  ...[bannerImg1, bannerImg2, bannerImg3, bannerImg4, bannerImg5].map((img, i) => ({
   id: `player-image-2612-${i + 1}`, kind: "image", name: `Image ${String(i + 1).padStart(2, "0")}`, url: img.url,
-}));
+}) as BannerMedia),
+];
 /** Vidéos et clips retirés du lecteur le 1er décembre : gardés dans le panneau des fonds. */
 export const RETIRED_PLAYER_CLIPS = [
   { id: "player-lion-samourai", name: "Lion samouraï", url: lionClip.url },
@@ -204,8 +226,8 @@ const savePlayOrder = () => {
 const emit = () => window.dispatchEvent(new Event(BANNER_MEDIA_EVENT));
 const norm = (i: number) => (shared.items.length ? ((i % shared.items.length) + shared.items.length) % shared.items.length : 0);
 
-const PLAYING_KEY = "central20158.banner-playing.v1";
-export const getBannerMediaState = (): BannerMediaState => ({ items: shared.items, auto: shared.auto, index: norm(index), playing: localStorage.getItem(PLAYING_KEY) !== "paused" });
+const PLAYING_KEY = "central20158.banner-playing.v2";
+export const getBannerMediaState = (): BannerMediaState => ({ items: shared.items, auto: shared.auto, index: norm(index), playing: localStorage.getItem(PLAYING_KEY) === "playing" });
 export const setBannerPlaying = (playing: boolean) => { localStorage.setItem(PLAYING_KEY, playing ? "playing" : "paused"); window.dispatchEvent(new Event(BANNER_MEDIA_EVENT)); };
 
 const applyShared = (next: Shared) => {

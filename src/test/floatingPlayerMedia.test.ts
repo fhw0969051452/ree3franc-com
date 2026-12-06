@@ -19,11 +19,14 @@ describe("médias du lecteur flottant", () => {
     const items = lib.getBannerMediaState().items;
     expect(items.map(item => item.id)).toEqual([
       "default-video",
+      ...Array.from({ length: 8 }, (_, i) => `banner-scene-0612-${i + 1}`),
       ...[2, 3, 4, 5, 6, 7, 8].map(n => `player-dec-${n}`),
+      "banner-image-0612-1",
+      "banner-image-0612-2",
       ...newImages,
     ]);
     expect(items[0]).toMatchObject({ kind: "image", name: "Loups nacrés" });
-    expect(items.slice(8).every(({ kind }) => kind === "image")).toBe(true);
+    expect(items.slice(16).every(({ kind }) => kind === "image")).toBe(true);
     // Les images titrées « yinwinwlo / Tokyo Squad » ne reviennent jamais dans la bannière.
     expect(items.some(({ url }) => url?.startsWith("/media/banner/"))).toBe(false);
 
@@ -48,7 +51,10 @@ describe("médias du lecteur flottant", () => {
     const ids = lib.getBannerMediaState().items.map(item => item.id);
     expect(ids).toEqual([
       "default-video",
+      ...Array.from({ length: 8 }, (_, i) => `banner-scene-0612-${i + 1}`),
       ...[2, 3, 4, 5, 6, 7, 8].map(n => `player-dec-${n}`),
+      "banner-image-0612-1",
+      "banner-image-0612-2",
       ...newImages,
       "123-abc.mp4",
     ]);
