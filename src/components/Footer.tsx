@@ -960,7 +960,7 @@ export const Footer = () => {
           <Button variant="ghost" size="icon"
             type="button"
             onClick={() => setMusicImportOpen((open) => !open)}
-            className="floating-player-neon absolute right-14 top-2 z-[7] h-8 w-8"
+            className="floating-player-neon absolute -left-9 top-[4.25rem] z-[9] h-7 w-7"
             aria-label={t("music")}
             title={t("music")}
             aria-expanded={musicImportOpen}
@@ -1071,7 +1071,7 @@ export const Footer = () => {
           <Button variant="ghost" size="icon"
             type="button"
             onClick={dismissVideo}
-            className="floating-player-neon absolute right-2 top-2 z-[7] h-8 w-8"
+            className="floating-player-neon absolute -left-9 top-[6.25rem] z-[9] h-7 w-7"
             aria-label={t("closeBanner")}
             title={t("closeBanner")}
             data-testid="footer-video-dismiss"
