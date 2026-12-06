@@ -91,3 +91,7 @@
 
 - [x] Bannière : déplacer le bouton « Fermer la bannière » dans l’espace vide entre Masquer et Console
 - [x] Bannière : accorder les néons sous les boutons et la barre grise intérieure du lecteur à la couleur du lecteur MP3
+- [x] Bannière : aligner les commandes à gauche sous l’arrondi, sans chevauchement, avec néons fondus dans le lecteur ; vérifié ordinateur et téléphone
+- [x] Bannière : images pendant 30 secondes, réparties entre les vidéos sans images consécutives ; projections sans interruption de la bannière ; tests et passage image/vidéo vérifiés
+- [x] Bannière : même taille de bouton que la seconde capture, remplacer uniquement le personnage par la vidéo entière fournie ; lecture réelle vérifiée
+- [x] Console audio : ouverture centrée sur la bannière ; vérifiée ordinateur et téléphone

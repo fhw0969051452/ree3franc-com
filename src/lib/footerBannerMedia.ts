@@ -21,7 +21,8 @@ import decClip5 from "@/assets/player/player-clip-dec-5.mp4.asset.json";
 import decClip6 from "@/assets/player/player-clip-dec-6.mp4.asset.json";
 import decClip7 from "@/assets/player/player-clip-dec-7.mp4.asset.json";
 import decClip8 from "@/assets/player/player-clip-dec-8.mp4.asset.json";
-import scene0612_1 from "@/assets/player/banner-scene-0612-01.mp4.asset.json";
+import scene0612_1 from "@/assets/player/stellar-walker.mp4.asset.json";
+import retiredWalker from "@/assets/player/banner-scene-0612-01.mp4.asset.json";
 import scene0612_2 from "@/assets/player/banner-scene-0612-02.mp4.asset.json";
 import scene0612_3 from "@/assets/player/banner-scene-0612-03.mp4.asset.json";
 import scene0612_4 from "@/assets/player/banner-scene-0612-04.mp4.asset.json";
@@ -40,6 +41,7 @@ import bannerMedia from "../../supabase/functions/_shared/bannerMedia.json";
 export type BannerMediaKind = "video" | "image";
 export type BannerMedia = { id: string; kind: BannerMediaKind; name: string; url?: string; path?: string };
 export type BannerMediaState = { items: BannerMedia[]; index: number; auto: boolean; playing: boolean };
+export const BANNER_IMAGE_DURATION_MS = 30_000;
 
 export const BANNER_MEDIA_EVENT = "central20158:banner-media";
 const CACHE_KEY = "central20158.banner-media.shared.v8";
@@ -120,6 +122,7 @@ export const BANNER_AUDIO_TRACKS = bannerMedia.audio.map((track) => ({
  * lecteur sur les appareils qui les avaient gardés en mémoire.
  */
 const RETIRED_FROM_PLAYER = [
+  { id: undefined, url: retiredWalker.url },
   ...[...importedBackgroundVideos, ...additionalFloatingVideos, ...MIX_BANNER, ...DRIVE_MIX_VIDEOS].map(clip => ({ id: clip.id, url: clip.url })),
   { id: "banner-5865856868638", url: undefined },
   { id: "banner-7856586868", url: undefined },
@@ -193,12 +196,26 @@ const recencyRank = (id: string, position: number, total: number) => {
   return (PLAYER_CLIPS.length + (total - 1 - position)) / total;
 };
 
+/** Distribute pictures through the video cycle rather than collecting them in one block. */
+const spaceImages = (ids: string[]) => {
+  const images = ids.filter(id => shared.items.find(item => item.id === id)?.kind === "image");
+  const videos = ids.filter(id => !images.includes(id));
+  if (!videos.length || !images.length) return ids;
+  const ordered: string[] = [];
+  let imageIndex = 0;
+  videos.forEach((id, i) => {
+    ordered.push(id);
+    const target = Math.floor((i + 1) * images.length / videos.length);
+    while (imageIndex < target) ordered.push(images[imageIndex++]);
+  });
+  return ordered;
+};
 const shuffleIds = (ids: string[]) => {
   const total = ids.length;
-  return ids
+  return spaceImages(ids
     .map((id, position) => ({ id, key: recencyRank(id, position, total) + Math.random() * 0.3 }))
     .sort((a, b) => a.key - b.key)
-    .map(x => x.id);
+    .map(x => x.id));
 };
 
 const loadPlayOrder = (): string[] => {
@@ -214,6 +231,7 @@ const loadPlayOrder = (): string[] => {
   const kept = (playOrder ?? []).filter(id => ids.includes(id));
   const missing = shuffleIds(ids.filter(id => !kept.includes(id)));
   playOrder = [...kept, ...missing];
+  if (initializing || missing.length) playOrder = spaceImages(playOrder);
   // Rotate once at startup, never on each peek/step: otherwise the cursor never reaches the cycle end.
   if (initializing) {
     const currentId = shared.items[norm(index)]?.id;
@@ -270,7 +288,7 @@ export const setBannerMediaIndex = (i: number) => {
   emit();
 };
 export const stepBannerMedia = (delta: number) => {
-  const ids = loadPlayOrder();
+  let ids = loadPlayOrder();
   const currentId = shared.items[norm(index)]?.id;
   let pos = ids.indexOf(currentId);
   if (pos < 0) pos = 0;
@@ -284,6 +302,7 @@ export const stepBannerMedia = (delta: number) => {
         [next[0], next[swap]] = [next[swap], next[0]];
       }
       playOrder = next;
+      ids = next;
       savePlayOrder();
       pos = 0;
     }
@@ -307,31 +326,17 @@ export const peekNextBannerMedia = (): BannerMedia | undefined => {
 export const countBannerVideos = () => shared.items.filter(m => m.kind === "video").length;
 
 /**
- * Mode multi-lecteurs : tire les prochaines vidéos de l'ordre aléatoire sans
- * répétition, puis place la bannière sur la dernière tirée pour qu'elle la
- * reprenne ensuite — les vidéos projetées « reviennent » dans la bannière.
+ * Projections select distinct videos without moving the main decoder or its cycle cursor.
  */
 export const pickMultiVideos = (count: number): BannerMedia[] => {
-  let ids = loadPlayOrder();
+  const ids = loadPlayOrder();
   const currentId = shared.items[norm(index)]?.id;
   let pos = ids.indexOf(currentId);
   if (pos < 0) pos = 0;
   const picked: BannerMedia[] = [];
-  let guard = ids.length * 2 + count + 4;
+  let guard = ids.length;
   while (picked.length < count && guard-- > 0) {
-    pos += 1;
-    if (pos >= ids.length) {
-      // Cycle terminé : nouveau tirage mélangé, sans remettre le média courant en tête.
-      const next = shuffleIds(ids);
-      if (next.length > 1 && next[0] === currentId) {
-        const swap = 1 + Math.floor(Math.random() * (next.length - 1));
-        [next[0], next[swap]] = [next[swap], next[0]];
-      }
-      playOrder = next;
-      ids = next;
-      savePlayOrder();
-      pos = 0;
-    }
+    pos = (pos + 1) % ids.length;
     const id = ids[pos];
     if (id === currentId || picked.some(m => m.id === id)) continue;
     const media = shared.items.find(m => m.id === id);
@@ -340,8 +345,6 @@ export const pickMultiVideos = (count: number): BannerMedia[] => {
     if (same(media, cur) || picked.some(m => same(m, media))) continue;
     if (media && media.kind === "video") picked.push(media);
   }
-  const target = shared.items.findIndex(m => m.id === ids[pos]);
-  if (target >= 0) setBannerMediaIndex(target);
   return picked;
 };
 

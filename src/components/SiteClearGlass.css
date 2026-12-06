@@ -730,24 +730,27 @@ html:root:not(#floating-player-glass) body .floating-player-import {
   box-shadow: var(--menu-glass-depth) !important;
 }
 html:root body [data-testid="footer-menu-image"] { object-fit: contain !important; }
-html:root:not(#floating-player-glass):not(#floating-player-controls) body :is([data-testid="footer-video-dismiss"], [data-testid="footer-music-import-toggle"]) {
+html:root:not(#floating-player-glass):not(#floating-player-controls) body [data-testid="footer-draggable-video"] > :is([data-testid="footer-video-dismiss"], [data-testid="footer-music-import-toggle"], [data-testid="footer-media-hide-toggle"], [data-testid="footer-banner-audio-console-toggle"], [data-testid="footer-banner-media-toggle"], [data-testid="footer-banner-text-toggle"]) {
   position: absolute !important;
+  left: -36px !important;
+  right: auto !important;
   bottom: auto !important;
   transform: none !important;
+  translate: none !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
 }
-html:root:not(#floating-player-glass):not(#floating-player-controls) body [data-testid="footer-music-import-toggle"] {
-  left: -2.25rem !important;
-  right: auto !important;
-  top: .5rem !important;
-}
-/* Desktop only: the close control takes the empty slot between the hide and console bubbles. */
-@media (min-width: 768px) {
-  html:root:not(#floating-player-glass):not(#floating-player-controls) body [data-testid="footer-video-dismiss"] {
-    left: -110px !important;
-    right: auto !important;
-    top: 2rem !important;
-  }
-}
+/* A single left-hand line begins below the rounded corner on every device. */
+html:root:not(#floating-player-glass):not(#floating-player-controls) body [data-testid="footer-draggable-video"] > [data-testid="footer-media-hide-toggle"] { top: 36px !important; }
+html:root:not(#floating-player-glass):not(#floating-player-controls) body [data-testid="footer-draggable-video"] > [data-testid="footer-video-dismiss"] { top: 70px !important; }
+html:root:not(#floating-player-glass):not(#floating-player-controls) body [data-testid="footer-draggable-video"] > [data-testid="footer-banner-audio-console-toggle"] { top: 104px !important; }
+html:root:not(#floating-player-glass):not(#floating-player-controls) body [data-testid="footer-draggable-video"] > [data-testid="footer-banner-media-toggle"] { top: 138px !important; }
+html:root:not(#floating-player-glass):not(#floating-player-controls) body [data-testid="footer-draggable-video"] > [data-testid="footer-banner-text-toggle"] { top: 172px !important; }
+html:root:not(#floating-player-glass):not(#floating-player-controls) body [data-testid="footer-draggable-video"] > [data-testid="footer-music-import-toggle"] { top: 206px !important; }
 /* Rounded optical rail: refraction at the edges, clear centre, no media wash.
    Layered paint preserves the rail's drag, positioning and scrolling geometry. */
 @property --menu-cycle-a { syntax: '<color>'; inherits: false; initial-value: #a1edf2; }

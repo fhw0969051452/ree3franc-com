@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDownToLine, Eye, EyeOff, Bot, Compass, Film, Home, Mail, Music2, Newspaper, Pause, Play, ShoppingBag, SkipBack, SkipForward, SlidersHorizontal, Trophy, HeartHandshake, Upload, UserRound, Video, Volume2, VolumeX, X } from "lucide-react";
-import { setBannerPlaying, BANNER_AUDIO_TRACKS, BANNER_MEDIA_EVENT, countBannerVideos, getBannerMediaState, loadBannerMedia, pickMultiVideos, resolveBannerMediaUrl, stepBannerMedia, peekNextBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
+import { setBannerPlaying, BANNER_IMAGE_DURATION_MS, BANNER_AUDIO_TRACKS, BANNER_MEDIA_EVENT, countBannerVideos, getBannerMediaState, loadBannerMedia, pickMultiVideos, resolveBannerMediaUrl, stepBannerMedia, peekNextBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
 import { pickNextWithoutRepeats } from "@/lib/bannerPlaylist";
 import { bannerAboveProjections, bannerMultiLayout , bannerVariedLayout } from "@/lib/bannerMultiLayout";
 import { createMixer, type MixerEngine } from "@/lib/studioMixer";
@@ -400,9 +400,9 @@ export const Footer = () => {
   }, [currentMedia?.id]);
   useEffect(() => {
     if (!pageVisible || !mediaState.playing || isVideoDismissed || mediaPreferences.tranquil || !mediaState.auto || mediaState.items.length < 2 || currentMedia?.kind !== "image" || readyMediaId !== currentMedia.id) return;
-    const timer = window.setTimeout(() => stepBannerMedia(1), 8000);
+    const timer = window.setTimeout(() => stepBannerMedia(1), BANNER_IMAGE_DURATION_MS);
     return () => window.clearTimeout(timer);
-  }, [mediaState, currentMedia?.kind, mediaPreferences.tranquil, isVideoDismissed, pageVisible, readyMediaId]);
+  }, [mediaState.playing, mediaState.auto, mediaState.items.length, currentMedia?.id, currentMedia?.kind, mediaPreferences.tranquil, isVideoDismissed, pageVisible, readyMediaId]);
 
   // Le panneau « Fonds et défilement » peut changer la taille ou le mode de retrait.
   useEffect(() => {

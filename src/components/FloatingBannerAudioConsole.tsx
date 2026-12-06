@@ -107,7 +107,7 @@ export function FloatingBannerAudioConsole({ getEngine, audio, onClose }: Props)
   return (
     <section
       id="footer-banner-audio-console"
-      className="glass3d-panel absolute right-2 top-14 z-[20] w-[min(410px,calc(100vw-1rem))] max-h-[min(72vh,620px)] overflow-y-auto rounded-2xl border border-white/35 bg-slate-950/90 p-3 text-white shadow-2xl backdrop-blur-2xl"
+      className="glass3d-panel absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[20] w-[min(410px,calc(100%-1rem))] max-h-[min(72vh,620px)] overflow-y-auto rounded-2xl border border-white/35 bg-slate-950/90 p-3 text-white shadow-2xl backdrop-blur-2xl"
       aria-label="Console audio du lecteur flottant"
       data-testid="footer-banner-audio-console"
       onPointerDown={(event) => event.stopPropagation()}
