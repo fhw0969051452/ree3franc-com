@@ -333,8 +333,11 @@ export const pickMultiVideos = (count: number): BannerMedia[] => {
       pos = 0;
     }
     const id = ids[pos];
-    if (picked.some(m => m.id === id)) continue;
+    if (id === currentId || picked.some(m => m.id === id)) continue;
     const media = shared.items.find(m => m.id === id);
+    const cur = shared.items.find(m => m.id === currentId);
+    const same = (a?: BannerMedia, b?: BannerMedia) => !!a && !!b && ((!!a.url && a.url === b.url) || (!!a.path && a.path === b.path));
+    if (same(media, cur) || picked.some(m => same(m, media))) continue;
     if (media && media.kind === "video") picked.push(media);
   }
   const target = shared.items.findIndex(m => m.id === ids[pos]);

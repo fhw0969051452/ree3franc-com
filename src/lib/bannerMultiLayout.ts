@@ -57,3 +57,30 @@ export function bannerScatterLayout(vw: number, vh: number, count: number, index
   }
   return { width, height, left: Math.round(x - width / 2), bottom: Math.round(vh - y - height / 2) };
 }
+
+export type BannerVariedShape = "rect" | "circle" | "square";
+const VARIED: Array<{ shape: BannerVariedShape; w: number; h: number }> = [
+  { shape: "rect", w: 1, h: 9 / 16 },
+  { shape: "circle", w: 0.8, h: 0.8 },
+  { shape: "square", w: 0.42, h: 0.42 },
+];
+
+/** Centred cluster of varied shapes (medium rectangle, larger circle, smaller square) with safe side/bottom margins. */
+export function bannerVariedLayout(vw: number, vh: number, count: number, index: number) {
+  const phone = vw < 768;
+  const side = phone ? 20 : 48, bottom = phone ? 120 : 56, top = phone ? 80 : 72, gap = phone ? 16 : 28;
+  const items = Array.from({ length: Math.max(1, count) }, (_, i) => VARIED[i % VARIED.length]);
+  const availW = vw - side * 2, availH = vh - top - bottom;
+  // Row on desktop, column on phones; one unit scale fits the whole cluster.
+  const along = items.reduce((s, it) => s + (phone ? it.h : it.w), 0);
+  const across = Math.max(...items.map((it) => (phone ? it.w : it.h)));
+  const gaps = gap * (items.length - 1);
+  const unit = Math.max(40, Math.min(phone ? 240 : 360, phone ? (availH - gaps) / along : (availW - gaps) / along, (phone ? availW : availH) / across));
+  let cursor = (phone ? top + (availH - (along * unit + gaps)) / 2 : side + (availW - (along * unit + gaps)) / 2);
+  for (let i = 0; i < index; i++) cursor += (phone ? items[i].h : items[i].w) * unit + gap;
+  const it = items[index] ?? items[0];
+  const width = Math.round(it.w * unit), height = Math.round(it.h * unit);
+  return phone
+    ? { shape: it.shape, width, height, left: Math.round((vw - width) / 2), top: Math.round(cursor) }
+    : { shape: it.shape, width, height, left: Math.round(cursor), top: Math.round(top + (availH - height) / 2) };
+}

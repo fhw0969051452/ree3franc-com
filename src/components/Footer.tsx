@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { ArrowDownToLine, Eye, EyeOff, Bot, Compass, Film, Home, Mail, Music2, Newspaper, Pause, Play, ShoppingBag, SkipBack, SkipForward, SlidersHorizontal, Trophy, HeartHandshake, Upload, UserRound, Video, Volume2, VolumeX, X } from "lucide-react";
 import { setBannerPlaying, BANNER_AUDIO_TRACKS, BANNER_MEDIA_EVENT, countBannerVideos, getBannerMediaState, loadBannerMedia, pickMultiVideos, resolveBannerMediaUrl, stepBannerMedia, peekNextBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
 import { pickNextWithoutRepeats } from "@/lib/bannerPlaylist";
-import { bannerAboveProjections, bannerMultiLayout , bannerScatterLayout, BANNER_SCATTER_SHAPES, type BannerScatterShape } from "@/lib/bannerMultiLayout";
+import { bannerAboveProjections, bannerMultiLayout , bannerVariedLayout } from "@/lib/bannerMultiLayout";
 import { createMixer, type MixerEngine } from "@/lib/studioMixer";
 import { FloatingBannerAudioConsole } from "@/components/FloatingBannerAudioConsole";
 import { CrossfadeMedia } from '@/components/CrossfadeMedia';
@@ -624,8 +624,20 @@ export const Footer = () => {
   const MULTI_SAFETY_MS = 90000;
   const [multiPlayers, setMultiPlayers] = useState<Array<{ media: BannerMedia; url: string }>>([]);
   const [multiActive, setMultiActive] = useState(false);
-  const [scatterShape, setScatterShape] = useState<BannerScatterShape>(() => { try { const v = localStorage.getItem("central20158.banner-scatter-shape") as BannerScatterShape; return BANNER_SCATTER_SHAPES.includes(v) ? v : "circle"; } catch { return "circle"; } });
-  const cycleScatterShape = () => setScatterShape((cur) => { const next = BANNER_SCATTER_SHAPES[(BANNER_SCATTER_SHAPES.indexOf(cur) + 1) % BANNER_SCATTER_SHAPES.length]; try { localStorage.setItem("central20158.banner-scatter-shape", next); } catch { /* stockage indisponible */ } return next; });
+  const [multiAdjust, setMultiAdjust] = useState<Record<string, { dx: number; dy: number; scale: number }>>({});
+  const resizeMulti = (id: string, f: number) => setMultiAdjust((m) => { const c = m[id] ?? { dx: 0, dy: 0, scale: 1 }; return { ...m, [id]: { ...c, scale: Math.min(2.5, Math.max(0.4, c.scale * f)) } }; });
+  const startMultiGesture = (e: React.PointerEvent, id: string, mode: "move" | "resize") => {
+    e.stopPropagation(); e.preventDefault();
+    const sx = e.clientX, sy = e.clientY;
+    const start = multiAdjustRef.current[id] ?? { dx: 0, dy: 0, scale: 1 };
+    const move = (ev: MouseEvent) => {
+      const ddx = ev.clientX - sx, ddy = ev.clientY - sy;
+      setMultiAdjust((m) => ({ ...m, [id]: mode === "move" ? { ...start, dx: start.dx + ddx, dy: start.dy + ddy } : { ...start, scale: Math.min(2.5, Math.max(0.4, start.scale * (1 + (ddx + ddy) / 300))) } }));
+    };
+    const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+    window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+  };
+  const multiAdjustRef = useRef(multiAdjust); multiAdjustRef.current = multiAdjust;
   const [multiDue, setMultiDue] = useState<number>(() => Date.now() + MULTI_FIRST_DELAY_MS);
   const multiEndedCount = useRef(0);
   const multiPlayersRef = useRef<Array<{ media: BannerMedia; url: string }>>([]);
@@ -682,7 +694,7 @@ export const Footer = () => {
 
   const showDismissHint = dragDismiss && !isVideoDismissed && dismissProgress > 0.05;
   const projectedBanner = typeof window !== "undefined" && floatingVideoPosition
-    ? bannerAboveProjections(window.innerWidth, window.innerHeight, scatterShape === "row" ? multiPlayers.length : 0, box.height, floatingVideoPosition.top)
+    ? bannerAboveProjections(window.innerWidth, window.innerHeight, 0, box.height, floatingVideoPosition.top)
     : { height: box.height, top: floatingVideoPosition?.top };
 
   return (
@@ -1081,20 +1093,18 @@ export const Footer = () => {
         </div>,
         document.body,
       )}
-      {typeof document !== "undefined" && multiPlayers.length > 0 && createPortal(
-        <button type="button" onClick={cycleScatterShape} className="fixed left-1/2 top-3 z-[99] -translate-x-1/2 rounded-full border border-white/50 bg-black/50 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md" aria-label="Changer la disposition des vidéos" data-testid="banner-scatter-shape">
-          Disposition : {{ row: "Ligne", circle: "Cercle", rectangle: "Rectangle", triangle: "Triangle" }[scatterShape]}
-        </button>,
-        document.body,
-      )}
       {typeof document !== "undefined" && createPortal(
         multiPlayers.map((player, i) => {
-          const layout = bannerScatterLayout(window.innerWidth, window.innerHeight, multiPlayers.length, i, scatterShape);
+          const { shape, ...base } = bannerVariedLayout(window.innerWidth, window.innerHeight, multiPlayers.length, i);
+          const adj = multiAdjust[player.media.id] ?? { dx: 0, dy: 0, scale: 1 };
+          const width = Math.round(base.width * adj.scale), height = Math.round(base.height * adj.scale);
           return (
             <div
               key={player.media.id}
-              className="glass3d-panel fixed z-[98] overflow-hidden rounded-2xl border border-white/30 bg-white/10 shadow-2xl"
-              style={{ ...layout, top: "auto" }}
+              className={`glass3d-panel fixed z-[98] cursor-grab touch-none overflow-hidden border border-white/30 bg-white/10 shadow-2xl ${shape === "circle" ? "rounded-full" : "rounded-2xl"}`}
+              style={{ width, height, left: base.left + adj.dx - (width - base.width) / 2, top: base.top + adj.dy - (height - base.height) / 2 }}
+              onPointerDown={(e) => startMultiGesture(e, player.media.id, "move")}
+              onWheel={(e) => resizeMulti(player.media.id, e.deltaY < 0 ? 1.08 : 1 / 1.08)}
               data-testid={`banner-multi-player-${i}`}
             >
               <video
@@ -1110,10 +1120,18 @@ export const Footer = () => {
                 className="absolute inset-0 h-full w-full object-cover"
                 data-testid={`banner-multi-video-${i}`}
               />
+              <span
+                role="presentation"
+                onPointerDown={(e) => startMultiGesture(e, player.media.id, "resize")}
+                className={`absolute z-[2] h-5 w-5 cursor-nwse-resize rounded-full border border-white/70 bg-white/30 backdrop-blur-md ${shape === "circle" ? "bottom-[12%] right-[12%]" : "bottom-1.5 right-1.5"}`}
+                title="Redimensionner"
+                data-testid={`banner-multi-resize-${i}`}
+              />
               <button
                 type="button"
+                onPointerDown={(e) => e.stopPropagation()}
                 onClick={closeMultiPlayers}
-                className="absolute right-1.5 top-1.5 z-[2] flex h-7 w-7 items-center justify-center rounded-full border border-white/60 bg-white/25 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-white/40"
+                className={`absolute z-[2] flex h-7 w-7 items-center justify-center rounded-full border border-white/60 bg-white/25 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-white/40 ${shape === "circle" ? "right-[14%] top-[14%]" : "right-1.5 top-1.5"}`}
                 aria-label={t("closeBanner")}
                 title={t("closeBanner")}
                 data-testid={`banner-multi-dismiss-${i}`}

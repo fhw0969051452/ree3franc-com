@@ -36,3 +36,19 @@ describe("bannerScatterLayout", () => {
     });
   }
 });
+
+import { bannerVariedLayout as varied } from "@/lib/bannerMultiLayout";
+describe("bannerVariedLayout", () => {
+  for (const [vw, vh] of [[390, 844], [1280, 800]]) {
+    it(`keeps 3 varied players inside margins and apart at ${vw}px`, () => {
+      const b = [0, 1, 2].map((i) => varied(vw, vh, 3, i));
+      expect(b.map((x) => x.shape)).toEqual(["rect", "circle", "square"]);
+      expect(b[1].width).toBeGreaterThan(b[2].width);
+      for (const x of b) { expect(x.left).toBeGreaterThanOrEqual(16); expect(x.left + x.width).toBeLessThanOrEqual(vw - 16); expect(x.top + x.height).toBeLessThanOrEqual(vh - 50); }
+      for (let a = 0; a < 3; a++) for (let c = a + 1; c < 3; c++) {
+        const A = b[a], B = b[c];
+        expect(A.left < B.left + B.width + 8 && B.left < A.left + A.width + 8 && A.top < B.top + B.height + 8 && B.top < A.top + A.height + 8).toBe(false);
+      }
+    });
+  }
+});
