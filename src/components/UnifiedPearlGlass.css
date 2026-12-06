@@ -1,5 +1,13 @@
 .nav-polished-interior { display: none; }
 
+html:root {
+  --rubric-polished-original: url("/__l5e/assets-v1/4c17bfd1-39a5-4a6b-a2f1-d6a525974f39/polished-menu.gif");
+  --rubric-polished-silver: url("/__l5e/assets-v1/f87894e8-b325-4827-8746-d32f7a2a54ea/polished-menu-silver.gif");
+}
+html:root[data-menu-plate="original"]:not([data-glass-finish="legacy"]) {
+  --rubric-polished-media: var(--rubric-polished-original);
+}
+
 /* Tight coloured rims, not a blurred wash across the supporting rail. */
 html:root:not([data-glass-finish="legacy"]) body .site-navbar :is(.nav-theme-chip, .nav-primary-links a, .mobile-suggestion-chip, [data-testid="menu-cart-link"]) {
   --pearl-glass-depth:
@@ -56,7 +64,7 @@ html:root:not([data-glass-finish="legacy"]) {
   --pearl-letter-relief: 0 -1px 0 hsl(var(--rubric-neon-white) / .8), 0 1px 0 hsl(var(--pearl-letter-bevel) / .8), 0 2px 0 hsl(var(--rubric-neon-core) / .48);
   --pearl-form-relief: 0 -1px 0 hsl(var(--auth-white) / .85), 0 1px 0 hsl(var(--auth-accent-blue) / .16);
   --rubric-mirror-mask: hsl(var(--rubric-neon-white));
-  --rubric-polished-media: url("/__l5e/assets-v1/4c17bfd1-39a5-4a6b-a2f1-d6a525974f39/polished-menu.gif");
+  --rubric-polished-media: var(--rubric-polished-silver);
   /* Real-mirror grey chrome: bright sky band, dark horizon, light floor reflection. */
   --rubric-mirror-deep: 218 16% 14%;
   /* Polished silver chrome (as before), with stronger gloss: bright top sheen, crisp dark horizon, luminous floor. */

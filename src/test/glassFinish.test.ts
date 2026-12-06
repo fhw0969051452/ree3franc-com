@@ -1,11 +1,12 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { applyButtonGlass, applyGlassFinish, GLASS_FINISH_KEY, newestAppearanceFirst, readButtonGlass, readGlassFinish, saveButtonGlass, saveGlassFinish, savePolishedMenu } from "@/lib/glassFinish";
+import { applyButtonGlass, applyGlassFinish, GLASS_FINISH_KEY, newestAppearanceFirst, readButtonGlass, readGlassFinish, readMenuPlate, saveButtonGlass, saveGlassFinish, savePolishedMenu } from "@/lib/glassFinish";
 
 describe("independent ambience finish preference", () => {
   beforeEach(() => localStorage.clear());
   it("uses the polished coloured menu by default", () => {
     expect(readGlassFinish()).toBe("glossy");
     expect(readButtonGlass()).toBe("colored");
+    expect(readMenuPlate()).toBe("silver");
   });
   it("restores and persists the polished menu without changing palette or media", () => {
     localStorage.setItem("lovanet.theme", "aurora");
@@ -28,6 +29,21 @@ describe("independent ambience finish preference", () => {
     applyGlassFinish();
     expect(readGlassFinish()).toBe("legacy");
     expect(document.documentElement.dataset.glassFinish).toBe("legacy");
+  });
+  it("keeps both GIF finishes selectable and persists them independently", () => {
+    localStorage.setItem("lovanet.theme", "aurora");
+    localStorage.setItem("site_disable_videos", "false");
+    savePolishedMenu("original");
+    applyButtonGlass();
+    expect(readMenuPlate()).toBe("original");
+    expect(document.documentElement.dataset.menuPlate).toBe("original");
+    savePolishedMenu("silver");
+    document.documentElement.removeAttribute("data-menu-plate");
+    applyButtonGlass();
+    expect(readMenuPlate()).toBe("silver");
+    expect(document.documentElement.dataset.menuPlate).toBe("silver");
+    expect(localStorage.getItem("lovanet.theme")).toBe("aurora");
+    expect(localStorage.getItem("site_disable_videos")).toBe("false");
   });
   it("can disable the old aspect without changing the palette or media choice", () => {
     localStorage.setItem("lovanet.theme", "aurora");

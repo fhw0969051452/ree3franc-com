@@ -10,7 +10,7 @@ import { THEME_CATALOG } from "@/lib/legacyThemeCatalog";
 import { SITE_AMBIENCES, SITE_AMBIENCE_EVENT, applyLegacyAmbience, clearAmbienceTokens } from "@/lib/siteAmbiences";
 import { saveButtonAppearance } from "@/lib/buttonAppearance";
 import { Switch } from "@/components/ui/switch";
-import { GLASS_FINISH_EVENT, POLISHED_MENU_CODE, newestAppearanceFirst, readButtonGlass, readGlassFinish, saveButtonGlass, saveGlassFinish, savePolishedMenu } from "@/lib/glassFinish";
+import { GLASS_FINISH_EVENT, POLISHED_MENU_CODE, SILVER_MENU_CODE, newestAppearanceFirst, readButtonGlass, readGlassFinish, readMenuPlate, saveButtonGlass, saveGlassFinish, savePolishedMenu } from "@/lib/glassFinish";
 import { MENU_BAR_POSTERS_EVENT, readMenuBarPosters, saveMenuBarPosters } from "@/lib/menuBarPosters";
 import "./SiteAmbiences.css";
 
@@ -116,9 +116,10 @@ export function ThemeSwitcher({ className }: { className?: string }) {
   const [open, setOpen] = useState(false);
   const [glassFinish, setGlassFinish] = useState(readGlassFinish);
   const [buttonGlass, setButtonGlass] = useState(readButtonGlass);
+  const [menuPlate, setMenuPlate] = useState(readMenuPlate);
   const [menuBarPosters, setMenuBarPosters] = useState(readMenuBarPosters);
   useEffect(() => {
-    const sync = () => { setGlassFinish(readGlassFinish()); setButtonGlass(readButtonGlass()); setMenuBarPosters(readMenuBarPosters()); };
+    const sync = () => { setGlassFinish(readGlassFinish()); setButtonGlass(readButtonGlass()); setMenuPlate(readMenuPlate()); setMenuBarPosters(readMenuBarPosters()); };
     window.addEventListener(GLASS_FINISH_EVENT, sync);
     window.addEventListener(MENU_BAR_POSTERS_EVENT, sync);
     return () => { window.removeEventListener(GLASS_FINISH_EVENT, sync); window.removeEventListener(MENU_BAR_POSTERS_EVENT, sync); };
@@ -257,7 +258,21 @@ export function ThemeSwitcher({ className }: { className?: string }) {
             variant="ghost"
             type="button"
             className="ambience-choice w-full justify-between min-h-11 rounded-lg px-3 py-2"
-            aria-pressed={glassFinish === "glossy" && buttonGlass === "colored"}
+            aria-pressed={glassFinish === "glossy" && buttonGlass === "colored" && menuPlate === "silver"}
+            data-testid="theme-option-silver-metal"
+            onClick={() => { savePolishedMenu("silver"); setOpen(false); }}
+          >
+            <span className="flex items-center gap-2.5">
+              <span className="ambience-swatch silver-menu-swatch h-6 w-10 shrink-0 rounded border border-border" aria-hidden="true" />
+              <span className="ambience-label">{SILVER_MENU_CODE}</span>
+            </span>
+            {glassFinish === "glossy" && buttonGlass === "colored" && menuPlate === "silver" && <Check className="h-4 w-4" />}
+          </Button>
+          <Button
+            variant="ghost"
+            type="button"
+            className="ambience-choice w-full justify-between min-h-11 rounded-lg px-3 py-2"
+            aria-pressed={glassFinish === "glossy" && buttonGlass === "colored" && menuPlate === "original"}
             data-testid="theme-option-polished-metal"
             onClick={() => { savePolishedMenu(); setOpen(false); }}
           >
@@ -265,7 +280,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
               <span className="ambience-swatch polished-menu-swatch h-6 w-10 shrink-0 rounded border border-border" aria-hidden="true" />
               <span className="ambience-label">{POLISHED_MENU_CODE}</span>
             </span>
-            {glassFinish === "glossy" && buttonGlass === "colored" && <Check className="h-4 w-4" />}
+            {glassFinish === "glossy" && buttonGlass === "colored" && menuPlate === "original" && <Check className="h-4 w-4" />}
           </Button>
           <div className="flex items-center justify-between gap-3 px-3 pt-3">
             <label htmlFor="bulb-button-glass" className="text-sm font-semibold text-foreground">Boutons bulle de verre</label>

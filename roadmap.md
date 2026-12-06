@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Remplacer le GIF des boutons et de la barre par la vidéo entière fournie ; conserver l'ancien #8C9298 et ajouter le nouveau #C4C9CC en tête avec leurs miniatures et choix persistants
 - [x] Panneau couleur : remplacer Auto/Jour/Nuit/Aurora/Blanc nacré RGB par des codes courts sans changer les modes
 - [x] Rubriques : miroir argenté plein au centre, petite marge colorée et reflet des couleurs sur les bords intérieurs, textes fixes, bords néon ; bouton profil vidéo inchangé
 - [x] Chevron de retrait : beaucoup plus petit, rectangle à coins carrés
