@@ -1,0 +1,1 @@
+ALTER TABLE public.social_channels ADD COLUMN banner_url text;

@@ -95,8 +95,6 @@ const DESTINATION_COLORS: Record<string, string> = Object.fromEntries(
 );
 const FALLBACK_RUBRIC_COLOR = "#60a5fa";
 
-const desktopSlotCount = 10;
-const menuRotationIntervalMs = 10000;
 const NAV_POSITION_KEY = "lovanet.nav.position";
 const NAV_POSITION_DEFAULT_VERSION_KEY = "ree3franc.nav.position-default-version";
 const NAV_POSITION_DEFAULT_VERSION = "top-v2";
@@ -160,13 +158,10 @@ export const Navbar = () => {
   const isMobile = useIsMobile();
   const rotatingDestinations = [
     ...DESTINATIONS.map(d => ({ ...d, label: t(d.key) })),
+    { to: "/repertoire", key: "directory", icon: BookOpen, label: menuText(locale, "directory") },
     { to: "/hub-gare", key: "hub", icon: Compass, label: "" },
     { to: "/thematiques", key: "industry", icon: BookOpen, label: pageCopy(locale).industryLabel },
   ];
-  const getRotatingDestination = (slotIndex: number, rotationIndex: number) =>
-    rotatingDestinations[(slotIndex + rotationIndex) % rotatingDestinations.length];
-
-  const [menuRotationIndex, setMenuRotationIndex] = useState(0);
   const [floatingMenuOpen, setFloatingMenuOpen] = useState(false);
   const [rubricsOpen, setRubricsOpen] = useState(false);
   const [rubricsMinimized, setRubricsMinimized] = useState(false);
@@ -473,18 +468,9 @@ export const Navbar = () => {
   const PositionIcon = navPosition === "top" ? PanelTop : navPosition === "bottom" ? PanelBottom : navPosition === "right" ? PanelRight : PanelLeft;
   const nextNavPositionLabel = menuText(locale, "layout");
 
-  const rotatingNavItems = Array.from({ length: desktopSlotCount }, (_, index) => getRotatingDestination(index, menuRotationIndex));
+  const rotatingNavItems = rotatingDestinations.filter(item => item.to !== "/chaines");
   // Barre inversée : les rubriques sont rendues dans l'autre sens (le conteneur de défilement garde son comportement).
   const displayedNavItems = menuMirror === "on" ? [...rotatingNavItems].reverse() : rotatingNavItems;
-  const rotatingCta = getRotatingDestination(desktopSlotCount, menuRotationIndex);
-  const CtaIcon = rotatingCta.icon;
-  useEffect(() => {
-    if (window.matchMedia("(max-width: 767px)").matches || document.hidden) return;
-    const id = window.setInterval(() => {
-      if (!document.hidden) setMenuRotationIndex((value) => (value + 1) % rotatingDestinations.length);
-    }, menuRotationIntervalMs);
-    return () => window.clearInterval(id);
-  }, [rotatingDestinations.length]);
 
   useEffect(() => {
     revealNav();
@@ -607,7 +593,7 @@ export const Navbar = () => {
                   const Icon = item.icon;
                   return (
                     <Link
-                      key={`desktop-rotating-nav-${index}`}
+                      key={item.to}
                       to={item.to}
                       title={item.label || rubricAriaName(item)}
                       className={cn(
@@ -639,27 +625,15 @@ export const Navbar = () => {
                   );
                 })}
               </nav>
-              <div className="nav-secondary-links ml-auto hidden items-center gap-2 md:flex">
-                <button
-                  type="button"
-                  onClick={() => navigate(rotatingCta.to)}
-                  aria-label={rubricAriaName(rotatingCta)}
-                  className="nav-theme-chip nav-theme-chip-active inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
-                >
-                  <span
-                    key="desktop-cta"
-                    className="nav-rubric-label inline-flex items-center gap-2 text-xs font-semibold"
-                    style={{ color: DESTINATION_COLORS[rotatingCta.to] ?? FALLBACK_RUBRIC_COLOR }}
-                  >
-                    {rotatingCta.label || <CtaIcon className="h-4 w-4" aria-hidden="true" />}
-                    <ChevronRight className="h-4 w-4" />
-                  </span>
-                </button>
+              <div className="nav-secondary-links ml-auto flex shrink-0 items-center gap-2">
+                <Button asChild variant="ghost" className="nav-theme-chip nav-theme-chip-active min-h-[44px] gap-2 px-3" aria-label={t("channels")} title={t("channels")} data-testid="navbar-channels-link">
+                  <Link to="/chaines"><Video className="h-5 w-5 shrink-0" /><span className="nav-rubric-label hidden md:inline">{t("channels")}</span></Link>
+                </Button>
               </div>
               <div className="nav-poster-tools">
-              <HelpBubble label={menuText(locale, "profile")} hint={t("favorites")}>
+              {pathname !== "/chaines" && <HelpBubble label={menuText(locale, "profile")} hint={t("favorites")}>
                 <UserProfileWidget />
-              </HelpBubble>
+              </HelpBubble>}
               <label className="nav-theme-chip relative inline-flex h-11 min-w-14 shrink-0 items-center justify-center gap-1 rounded-full px-2" title={t("language")}>
                 <Languages className="h-4 w-4" aria-hidden="true" />
                 <span className="text-[10px] font-bold">{UI_LANGUAGES.find((item) => item.code === locale)?.short}</span>

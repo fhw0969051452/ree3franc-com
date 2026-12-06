@@ -56,16 +56,40 @@ export type Database = {
           },
         ]
       }
+      channel_import_runs: {
+        Row: {
+          completed_at: string | null
+          day: string
+          report: Json | null
+          started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          day: string
+          report?: Json | null
+          started_at?: string
+        }
+        Update: {
+          completed_at?: string | null
+          day?: string
+          report?: Json | null
+          started_at?: string
+        }
+        Relationships: []
+      }
       channel_items: {
         Row: {
           channel_id: string | null
           created_at: string
           description: string | null
           id: string
+          imported_at: string | null
           kind: string
           media_url: string
           poster_url: string | null
           published_at: string
+          source_video_id: string | null
           title: string
         }
         ComputedFields: never
@@ -74,10 +98,12 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          imported_at?: string | null
           kind?: string
           media_url: string
           poster_url?: string | null
           published_at?: string
+          source_video_id?: string | null
           title: string
         }
         Update: {
@@ -85,10 +111,12 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          imported_at?: string | null
           kind?: string
           media_url?: string
           poster_url?: string | null
           published_at?: string
+          source_video_id?: string | null
           title?: string
         }
         Relationships: [
@@ -979,10 +1007,15 @@ export type Database = {
       }
       social_channels: {
         Row: {
+          audience: string
           avatar_url: string | null
+          banner_url: string | null
+          content_kind: string
           created_at: string
           description: string | null
           id: string
+          import_enabled: boolean
+          last_import_at: string | null
           name: string
           platform: string
           position: number
@@ -990,20 +1023,30 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          audience?: string
           avatar_url?: string | null
+          banner_url?: string | null
+          content_kind?: string
           created_at?: string
           description?: string | null
           id?: string
+          import_enabled?: boolean
+          last_import_at?: string | null
           name: string
           platform?: string
           position?: number
           url: string
         }
         Update: {
+          audience?: string
           avatar_url?: string | null
+          banner_url?: string | null
+          content_kind?: string
           created_at?: string
           description?: string | null
           id?: string
+          import_enabled?: boolean
+          last_import_at?: string | null
           name?: string
           platform?: string
           position?: number
@@ -1211,6 +1254,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_channel_import: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       claim_daily_catalog: {
         Args: Record<PropertyKey, never>
         Returns: boolean

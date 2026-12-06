@@ -2,8 +2,14 @@
 export type MediaKind = "youtube" | "video" | "audio" | "link";
 
 export function youtubeId(url: string): string | null {
-  const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-  return m ? m[1] : null;
+  try {
+    const value = new URL(url);
+    if (value.protocol !== 'https:') return null;
+    const parts = value.pathname.split('/').filter(Boolean);
+    const id = value.hostname === 'youtu.be' ? parts[0] : ['youtube.com', 'www.youtube.com', 'music.youtube.com', 'www.youtube-nocookie.com'].includes(value.hostname)
+      ? (value.searchParams.get('v') ?? (['shorts', 'embed', 'live'].includes(parts[0]) ? parts[1] : null)) : null;
+    return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+  } catch { return null; }
 }
 
 export function mediaKind(url: string): MediaKind {
@@ -17,6 +23,12 @@ export function posterFor(url: string, poster?: string | null): string | null {
   if (poster) return poster;
   const id = youtubeId(url);
   return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
+}
+
+/** Interactions always belong to the original platform, never the site account. */
+export function channelSourceUrl(url: string, music = false): string {
+  const id = youtubeId(url);
+  return id ? `https://${music ? 'music.youtube.com' : 'www.youtube.com'}/watch?v=${id}` : url;
 }
 
 /** Only accept GIF links from free public GIF banks. */

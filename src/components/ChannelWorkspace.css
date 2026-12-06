@@ -1,0 +1,11 @@
+/* Stationary source titles stay readable under global decorative button skins. */
+[data-testid="channels-public-page"] {
+  --channel-reading-ink: var(--theme-fg-on-overlay);
+}
+[data-testid="channels-public-page"] :is(aside button, #decouvertes button, [aria-label="Flux suivi"] button) span {
+  background: none !important;
+  color: var(--channel-reading-ink) !important;
+  -webkit-text-fill-color: var(--channel-reading-ink) !important;
+  animation: none !important;
+  text-shadow: none !important;
+}

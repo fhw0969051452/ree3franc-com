@@ -1,0 +1,70 @@
+import { createClient } from 'npm:@supabase/supabase-js@2';
+import { CHANNEL_IMPORT_LIMITS, channelLookup, playableYouTubeVideo } from './channelImportRules.ts';
+
+type Video = { id: string; snippet: { channelId: string; categoryId?: string; title: string; description: string; publishedAt: string; thumbnails?: Record<string, { url: string }> }; status: { privacyStatus: string; embeddable: boolean } };
+
+/** Public metadata only. The existing protected refresh owns scheduling, not visitors. */
+export async function runChannelImport() {
+  const url = Deno.env.get('SUPABASE_URL');
+  const service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  const key = Deno.env.get('YOUTUBE_API_KEY');
+  if (!url || !service || !key) throw new Error('Accès YouTube non configuré');
+  const db = createClient(url, service, { auth: { persistSession: false } });
+  const { data: channels, error } = await db.from('social_channels').select('*').eq('platform', 'youtube').eq('import_enabled', true).order('last_import_at', { ascending: true, nullsFirst: true }).order('position').limit(CHANNEL_IMPORT_LIMITS.channels);
+  if (error) throw error;
+  if (!channels?.length) return { skipped: 'no-channels' };
+  const { data: claimed, error: claimError } = await db.rpc('claim_channel_import');
+  if (claimError) throw claimError;
+  if (!claimed) return { skipped: 'already-attempted-today' };
+  const day = new Date().toISOString().slice(0, 10);
+  const report = { day, channels: 0, imported: 0, warnings: [] as string[], limits: CHANNEL_IMPORT_LIMITS };
+  const api = async (endpoint: string, params: Record<string, string>) => {
+    const response = await fetch(`https://www.googleapis.com/youtube/v3/${endpoint}?${new URLSearchParams({ ...params, key })}`, { signal: AbortSignal.timeout(12000) });
+    if (!response.ok) {
+      const details = await response.text();
+      console.error(`YouTube ${response.status}: ${details}`);
+      throw new Error(`YouTube [${response.status}]: ${details}`);
+    }
+    return response.json();
+  };
+  try {
+    for (const channel of channels) {
+      try {
+        const lookup = channelLookup(channel.url);
+        if (!lookup) throw new Error('Lien de chaîne YouTube non reconnu');
+        const result = await api('channels', { ...lookup, part: 'snippet,contentDetails,statistics,brandingSettings' });
+        const source = result.items?.[0];
+        const playlist = source?.contentDetails?.relatedPlaylists?.uploads;
+        if (!source?.id || !playlist) throw new Error('Chaîne introuvable avec ce lien');
+        // YouTube returns playlistNotFound for channels with no public uploads.
+        const uploads = source.statistics?.videoCount === '0' ? { items: [] } : await api('playlistItems', { part: 'snippet', playlistId: playlist, maxResults: String(CHANNEL_IMPORT_LIMITS.newVideos) });
+        const { data: previous, error: previousError } = await db.from('channel_items').select('source_video_id').eq('channel_id', channel.id).not('source_video_id', 'is', null).order('published_at', { ascending: false }).limit(CHANNEL_IMPORT_LIMITS.retainedPerChannel);
+        if (previousError) throw previousError;
+        const ids = [...new Set<string>([...(uploads.items ?? []).map((item: { snippet?: { resourceId?: { videoId?: string } } }) => item.snippet?.resourceId?.videoId), ...(previous ?? []).map(item => item.source_video_id)].filter((id): id is string => typeof id === 'string' && /^[\w-]{11}$/.test(id)))];
+        const videos: Video[] = [];
+        for (let offset = 0; offset < ids.length; offset += 50) {
+          const data = await api('videos', { part: 'snippet,status', id: ids.slice(offset, offset + 50).join(',') });
+          videos.push(...(data.items ?? []));
+        }
+        const retained = videos.filter(video => playableYouTubeVideo(video) && video.snippet.channelId === source.id).sort((a, b) => b.snippet.publishedAt.localeCompare(a.snippet.publishedAt)).slice(0, CHANNEL_IMPORT_LIMITS.retainedPerChannel);
+        const now = new Date().toISOString();
+        if (retained.length) {
+          const { error: writeError } = await db.from('channel_items').upsert(retained.map(video => ({ channel_id: channel.id, source_video_id: video.id, media_url: `https://www.youtube.com/watch?v=${video.id}`, title: video.snippet.title, description: video.snippet.description, kind: video.snippet.categoryId === '10' ? 'music' : channel.content_kind, poster_url: video.snippet.thumbnails?.high?.url ?? video.snippet.thumbnails?.medium?.url ?? null, published_at: video.snippet.publishedAt, imported_at: now })), { onConflict: 'channel_id,source_video_id' });
+          if (writeError) throw writeError;
+        }
+        // Remove unavailable / overflow imports only; manual content is never touched.
+        let removal = db.from('channel_items').delete().eq('channel_id', channel.id).not('source_video_id', 'is', null);
+        if (retained.length) removal = removal.not('source_video_id', 'in', `(${retained.map(video => video.id).join(',')})`);
+        const { error: removalError } = await removal;
+        if (removalError) throw removalError;
+        const { error: channelError } = await db.from('social_channels').update({ name: source.snippet.title, description: source.snippet.description, avatar_url: source.snippet.thumbnails?.default?.url ?? null, banner_url: source.brandingSettings?.image?.bannerExternalUrl ?? null, last_import_at: now }).eq('id', channel.id);
+        if (channelError) throw channelError;
+        report.channels++; report.imported += retained.length;
+      } catch (error) { report.warnings.push(`${channel.name}: ${String(error)}`); }
+    }
+  } finally {
+    const { error: reportError } = await db.from('channel_import_runs').update({ completed_at: new Date().toISOString(), report }).eq('day', day);
+    if (reportError) console.error('channel import report failed', reportError.message);
+  }
+  return report;
+}

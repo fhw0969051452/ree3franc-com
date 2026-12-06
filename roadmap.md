@@ -78,3 +78,10 @@
 
 - [x] Ajouter les trois vidéos entières avec nouveaux noms et miniatures ; conserver la nouvelle scène correspondant à la capture
 - [x] Retirer les anciennes versions de la scène de la capture des listes concernées, vérifier après rechargement
+
+- [x] Menu : accès permanent Nos chaînes et Répertoire, toutes les rubriques accessibles
+- [x] Nos chaînes : espaces publics YouTube musique/vidéo, découvertes et suivi local, flux descendant
+- [x] Import autonome des chaînes : six chaînes configurées, huit publications importées, verrou quotidien et refus public vérifiés ; aucune nouvelle tâche
+- [x] Ajouter les trois chaînes fournies : Coasscc Londona Squad, PRADOO AQUANDË et Tokyo Squad ; vérifier leur résolution et premier import
+- [x] Placer les trois chaînes 愛 supplémentaires sous les chaînes principales et inclure leur import quotidien
+- [x] Noms et titres complets, icônes et bannières officielles ; recherche et liste droite pour interfaces musique/vidéo ; aucun accès connexion sur la page, aimer/commenter redirige sur YouTube
