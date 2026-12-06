@@ -3,9 +3,9 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { getStudioAudio } from "@/lib/studioAudioBus";
 import type { StudioPalette } from "./studioPalette";
-import { actionPose, blendPose, dancePose, neutralPose, solveLeg, steerVisitor, visitorRoute, type HumanAction } from "./studioMotion";
+import { actionPose, blendPose, CITY_SPOTS, dancePose, neutralPose, solveLeg, steerVisitor, visitorRoute, type HumanAction } from "./studioMotion";
 
-type Part = { joint: string; at: [number, number, number]; size: [number, number, number]; shape: "round" | "capsule" | "shoe"; material: "suit" | "skin" | "trim" | "dark" | "accent" | "hair" | "trousers"; feature?: "hair" | "skirt" | "jacket" | "glasses" | "beard" | "cup" | "phone" };
+type Part = { joint: string; at: [number, number, number]; size: [number, number, number]; shape: "round" | "capsule" | "shoe"; material: "suit" | "skin" | "trim" | "dark" | "accent" | "hair" | "trousers"; feature?: "hair" | "skirt" | "jacket" | "glasses" | "beard" | "cup" | "phone" | "mouth" | "brow" | "cap" | "backpack" | "shopbag" | "handbag" | "parcel" | "shades" | "food" };
 const parts: Part[] = [
   { joint: "torso", at: [0, .015, 0], size: [.255, .30, .15], shape: "round", material: "suit" },
   { joint: "hips", at: [0, 0, 0], size: [.23, .14, .16], shape: "round", material: "suit" },
@@ -13,12 +13,16 @@ const parts: Part[] = [
   { joint: "head", at: [0, .14, 0], size: [.17, .23, .17], shape: "round", material: "skin" },
   { joint: "head", at: [0, .27, -.025], size: [.177, .11, .175], shape: "round", material: "hair" },
   { joint: "head", at: [0, .13, .17], size: [.033, .044, .04], shape: "round", material: "skin" },
-  { joint: "head", at: [0, .065, .161], size: [.058, .012, .012], shape: "round", material: "dark" },
+  { joint: "head", at: [0, .065, .161], size: [.058, .012, .012], shape: "round", material: "dark", feature: "mouth" },
 ];
 for (const side of [-1, 1]) {
   const s = side < 0 ? "L" : "R";
   parts.push(
     { joint: "head", at: [side * .066, .18, .155], size: [.022, .017, .012], shape: "round", material: "dark" },
+    { joint: "head", at: [side * .066, .215, .158], size: [.034, .007, .008], shape: "round", material: "hair", feature: "brow" },
+    { joint: `foot${s}`, at: [0, .02, .25], size: [.16, .09, .1], shape: "round", material: "dark" },
+    { joint: `foot${s}`, at: [0, .03, -.06], size: [.15, .1, .07], shape: "round", material: "dark" },
+    { joint: `foot${s}`, at: [0, .11, .17], size: [.09, .012, .1], shape: "shoe", material: "trim" },
     { joint: "head", at: [side * .175, .13, 0], size: [.025, .047, .036], shape: "round", material: "skin" },
     { joint: `arm${s}`, at: [0, -.025, 0], size: [.135, .13, .14], shape: "round", material: "suit" },
     { joint: `arm${s}`, at: [0, -.19, 0], size: [.17, .25, .17], shape: "capsule", material: "suit" },
@@ -41,7 +45,20 @@ parts.push(
   { joint: "torso", at: [0, .0, .13], size: [.21, .26, .05], shape: "round", material: "trousers", feature: "jacket" },
   { joint: "head", at: [0, .07, .145], size: [.115, .06, .045], shape: "round", material: "hair", feature: "beard" },
 );
-for (const side of [-1, 1]) parts.push({ joint: "head", at: [side * .067, .18, .163], size: [.047, .03, .009], shape: "round", material: "trim", feature: "glasses" });
+for (const side of [-1, 1]) parts.push(
+  { joint: "head", at: [side * .067, .18, .163], size: [.047, .03, .009], shape: "round", material: "trim", feature: "glasses" },
+  { joint: "head", at: [side * .068, .18, .168], size: [.058, .038, .01], shape: "round", material: "dark", feature: "shades" },
+);
+parts.push(
+  { joint: "head", at: [0, .29, 0], size: [.19, .075, .19], shape: "round", material: "accent", feature: "cap" },
+  { joint: "head", at: [0, .265, .15], size: [.15, .012, .13], shape: "shoe", material: "accent", feature: "cap" },
+  { joint: "torso", at: [0, .02, -.15], size: [.22, .3, .11], shape: "round", material: "accent", feature: "backpack" },
+  { joint: "handL", at: [0, -.24, 0], size: [.2, .2, .07], shape: "shoe", material: "trousers", feature: "shopbag" },
+  { joint: "handL", at: [0, -.13, 0], size: [.11, .09, .01], shape: "shoe", material: "trim", feature: "shopbag" },
+  { joint: "elbowL", at: [.05, -.16, .02], size: [.16, .12, .07], shape: "round", material: "accent", feature: "handbag" },
+  { joint: "torso", at: [0, -.12, .26], size: [.3, .2, .24], shape: "shoe", material: "trim", feature: "parcel" },
+  { joint: "handR", at: [0, -.12, .05], size: [.1, .07, .08], shape: "round", material: "accent", feature: "food" },
+);
 
 parts.push(
   { joint: "handR", at: [0, -.13, .035], size: [.09, .13, .09], shape: "capsule", material: "accent", feature: "cup" },
@@ -82,7 +99,9 @@ export function StudioPeople({ count, audioLinked, palette, variant = 0, animate
     const rig = makeRig();
     const seed = i + variant * 7;
     const feminine = seed % 3 !== 0;
-    const build = .86 + seed % 5 * .075;
+    // Morphologies: average, tall & slim, short & heavy, tall & broad, short & slim.
+    const morph = i === 0 ? [1, 1] : [[1, 1], [1.13, .84], [.86, 1.32], [1.1, 1.18], [.88, .86]][seed % 5];
+    const build = (.86 + seed % 5 * .075) * morph[1];
     rig.joints.torso.scale.set(feminine ? build * .90 : build, 1, .92 + seed % 3 * .09);
     rig.joints.hips.scale.set(feminine ? 1.10 : .98, 1, 1);
     rig.joints.head.scale.set(.9 + seed % 4 * .06, .94 + seed % 3 * .06, .94 + seed % 2 * .1);
@@ -90,7 +109,8 @@ export function StudioPeople({ count, audioLinked, palette, variant = 0, animate
     const row = Math.floor((i - 1) / 10);
     const lane = (i - 1) % 10;
     rig.root.position.set(i === 0 ? 0 : side * (3.3 + row * .8 + (lane % 3) * .55), 0, i === 0 ? .5 : -3.8 + Math.floor(lane / 3) * 1.65);
-    rig.root.scale.set(i === 0 ? 1.45 : .83 + (seed % 5) * .05, i === 0 ? 1.45 : .83 + (seed % 7) * .045, i === 0 ? 1.45 : .83 + (seed % 5) * .05);
+    const base = i === 0 ? 1.45 : .9 + (seed % 7) * .02;
+    rig.root.scale.set(base * (i === 0 ? 1 : .94 + (morph[1] - 1) * .35), base * morph[0], base * (i === 0 ? 1 : .94 + (morph[1] - 1) * .4));
     const route = visitorRoute(i);
     if (living && i > 0) {
       const first = route[i % route.length];
@@ -103,27 +123,33 @@ export function StudioPeople({ count, audioLinked, palette, variant = 0, animate
       route.unshift(seat);
       rig.root.position.set(seat.x, 0, seat.z);
     }
-    return { ...rig, seed, feminine, outfit: seed % 5, phase: i * 1.17, yaw: i === 0 ? 0 : side * -.6, route, stop: seated ? 0 : i % route.length, hold: seated ? 12 : i % 7, actionTime: 0, action: (seated ? "sit" : "idle") as HumanAction, pose: neutralPose(), vx: 0, vz: 0, gait: i * .6 };
+    return { ...rig, seed, feminine, outfit: seed % 5, cycle: 0, mood: seed % 3, phase: i * 1.17, yaw: i === 0 ? 0 : side * -.6, route, stop: seated ? 0 : i % route.length, hold: seated ? 12 : i % 7, actionTime: 0, action: (seated ? "sit" : "idle") as HumanAction, pose: neutralPose(), vx: 0, vz: 0, gait: i * .6 };
   }), [count, variant, living]);
-  useEffect(() => {
-    const colors = [palette.white, palette.cyan, palette.rose, palette.metal, palette.gold, palette.ink];
+  const paint = (only?: number) => {
+    const colors = [palette.white, palette.cyan, palette.rose, palette.metal, palette.gold, palette.ink, palette.mint, palette.hairBrown];
     meshes.current.forEach((mesh, index) => {
       if (!mesh) return;
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       people.forEach((person, i) => {
+        if (only !== undefined && only !== i) return;
         const part = parts[index];
+        const look = person.seed + person.outfit * 3;
         let color = palette.ink;
-        if (part.material === "suit") color = colors[person.seed % colors.length];
-        if (part.material === "trousers") color = colors[(person.seed + 3) % colors.length];
+        // The central dancer keeps the luminous white signature in every outfit.
+        if (part.material === "suit") color = i === 0 && person.outfit % 2 === 0 ? palette.white : colors[look % colors.length];
+        if (part.material === "trousers") color = i === 0 ? [palette.white, palette.ink, palette.metal][person.outfit % 3] : colors[(look + 3) % colors.length];
+        if (part.material === "dark" && part.shape !== "round") color = [palette.ink, palette.white, palette.rose, palette.gold][look % 4];
         if (part.material === "skin") color = [palette.skin, palette.skinLight, palette.skinDeep, palette.skinWarm][person.seed % 4];
         if (part.material === "hair") color = [palette.ink, palette.hairBrown, palette.gold, palette.metal][person.seed % 4];
         if (part.material === "trim") color = palette.metal;
-        if (part.material === "accent") color = colors[(person.seed + 1) % colors.length];
+        if (part.material === "accent") color = colors[(look + 1) % colors.length];
         mesh.setColorAt(i, new THREE.Color(color));
       });
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     });
-  }, [palette, people]);
+  };
+  const paintRef = useRef(paint); paintRef.current = paint;
+  useEffect(() => { paint(); }, [palette, people]); // eslint-disable-line react-hooks/exhaustive-deps
   useFrame(({ gl }, rawDelta) => {
     if (!animate && meshes.current[0]?.userData.initialized) return;
     const dt = animate ? Math.min(rawDelta, .05) : 0;
@@ -136,6 +162,22 @@ export function StudioPeople({ count, audioLinked, palette, variant = 0, animate
     people.forEach((person, i) => {
       const j = person.joints;
       let action: HumanAction = i === 0 && dance ? "dance" : "idle";
+      // Central dancer: about 100 s of choreography, then a walk to the wardrobe, an outfit change and the return.
+      let leaderAway = false;
+      if (i === 0 && living) {
+        const c = elapsed.current % 130;
+        if (c > 100) {
+          leaderAway = true;
+          const spot = c < 122 ? { x: CITY_SPOTS.wardrobe.x + 1, z: CITY_SPOTS.wardrobe.z + .7 } : { x: 0, z: .5 };
+          const dx = spot.x - person.root.position.x, dz = spot.z - person.root.position.z, d = Math.hypot(dx, dz);
+          if (d > .25) {
+            action = "run";
+            person.vx = THREE.MathUtils.damp(person.vx, dx / d * 2.4, 4, dt); person.vz = THREE.MathUtils.damp(person.vz, dz / d * 2.4, 4, dt);
+            person.root.position.x += person.vx * dt; person.root.position.z += person.vz * dt;
+            person.root.rotation.y = Math.atan2(person.vx, person.vz); person.gait += dt * Math.hypot(person.vx, person.vz);
+          } else { person.vx = person.vz = 0; action = c < 122 ? "change" : "idle"; if (c < 122) person.root.rotation.y = Math.PI; }
+        }
+      }
       if (living && i > 0) {
         {
           const target = person.route[person.stop];
@@ -163,7 +205,10 @@ export function StudioPeople({ count, audioLinked, palette, variant = 0, animate
           }
         }
       } else if (i > 0) action = dance ? "dance" : "idle";
-      if (person.action !== action) person.actionTime = 0;
+      if (person.action !== action) {
+        if (person.action === "change") { person.outfit = (person.outfit + 1) % 6; paintRef.current(i); }
+        person.actionTime = 0;
+      }
       person.action = action;
       person.actionTime += dt;
       const speed = Math.hypot(person.vx, person.vz);
@@ -177,9 +222,10 @@ export function StudioPeople({ count, audioLinked, palette, variant = 0, animate
       j.hips.rotation.set(0, p.twist * .35, 0);
       j.torso.rotation.set(p.lean, p.twist, action === "dance" ? p.offsetX * .1 : 0);
       j.head.rotation.set(p.head, action === "phone" ? -.12 : Math.sin(elapsed.current * .5 + person.phase) * .12, 0);
-      if (i === 0 || !living) {
-        person.root.position.x = p.offsetX;
-        person.root.position.z = (i === 0 ? .5 : -3.8 + Math.floor(((i - 1) % 10) / 3) * 1.65) + p.offsetZ;
+      if ((i === 0 && !leaderAway) || !living) {
+        const homeZ = (i === 0 ? .5 : -3.8 + Math.floor(((i - 1) % 10) / 3) * 1.65) + p.offsetZ;
+        person.root.position.x = i === 0 ? THREE.MathUtils.damp(person.root.position.x, p.offsetX, 6, dt || .05) : p.offsetX;
+        person.root.position.z = i === 0 ? THREE.MathUtils.damp(person.root.position.z, homeZ, 6, dt || .05) : homeZ;
         if (i > 0) person.root.position.x += (i % 2 ? -1 : 1) * (3.3 + Math.floor((i - 1) / 10) * .8 + ((i - 1) % 3) * .55);
         person.root.rotation.y = person.yaw + p.yaw;
       }
@@ -199,8 +245,24 @@ export function StudioPeople({ count, audioLinked, palette, variant = 0, animate
         const mesh = meshes.current[p];
         if (!mesh) return;
         local.position.set(...part.at); local.scale.set(...part.size); local.rotation.set(0, 0, 0);
-        const visible = !part.feature || (part.feature === "cup" && person.action === "drink") || (part.feature === "phone" && person.action === "phone") || (part.feature === "hair" && person.feminine && person.seed % 2 === 0) || (part.feature === "skirt" && person.feminine && person.outfit === 2) || (part.feature === "jacket" && person.outfit === 1) || (part.feature === "glasses" && person.seed % 4 === 0) || (part.feature === "beard" && !person.feminine && person.seed % 2 === 0);
+        const look = person.seed + person.outfit * 7;
+        const act = person.action;
+        const carrying = act === "walk" || act === "idle" || act === "wait" || act === "shop";
+        const visible = !part.feature || part.feature === "mouth" || part.feature === "brow"
+          || (part.feature === "cap" && look % 4 === 1) || (part.feature === "backpack" && look % 3 === 0 && act !== "sit")
+          || (part.feature === "shopbag" && !person.feminine && look % 5 === 2 && carrying) || (part.feature === "handbag" && person.feminine && look % 3 !== 0 && act !== "change")
+          || (part.feature === "parcel" && i > 0 && person.seed % 11 === 4 && (act === "walk" || act === "run")) || (part.feature === "shades" && look % 6 === 3)
+          || (part.feature === "food" && act === "eat") || (part.feature === "cup" && person.action === "drink") || (part.feature === "phone" && person.action === "phone") || (part.feature === "hair" && person.feminine && person.seed % 2 === 0) || (part.feature === "skirt" && person.feminine && person.outfit === 2) || (part.feature === "jacket" && person.outfit === 1) || (part.feature === "glasses" && person.seed % 4 === 0) || (part.feature === "beard" && !person.feminine && person.seed % 2 === 0);
         if (!visible) local.scale.setScalar(0);
+        if (part.feature === "mouth") { // expressions: big smile dancing, open mouth eating or running, calm otherwise
+          if (act === "dance" || act === "clap") local.scale.set(.075, .022 + Math.abs(Math.sin(elapsed.current * 2 + person.phase)) * .012, .014);
+          else if (act === "eat" || act === "run") local.scale.set(.04, .03, .014);
+          else if (person.mood === 2) local.scale.set(.05, .009, .012);
+        }
+        if (part.feature === "brow") {
+          const raise = act === "dance" ? .012 * Math.sin(elapsed.current * 3 + person.phase) + .008 : act === "wait" ? -.006 : 0;
+          local.position.y += raise; local.rotation.z = (part.at[0] < 0 ? 1 : -1) * (person.mood === 1 ? .25 : act === "dance" ? -.15 : 0);
+        }
         if (part.joint.startsWith("elbow") && person.outfit === 3 && part.material === "suit") local.scale.y *= .6;
         if (part.joint === "head" && part.material === "skin" && part.at[2] > .16) local.scale.z *= .8 + person.seed % 4 * .16;
         local.updateMatrix();

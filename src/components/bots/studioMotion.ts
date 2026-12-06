@@ -1,5 +1,5 @@
 /** Metres, Y-up. Pose curves are authored locally; no generated animation requests. */
-export type HumanAction = "walk" | "run" | "idle" | "dance" | "drink" | "phone" | "crouch" | "sit" | "clap";
+export type HumanAction = "walk" | "run" | "idle" | "dance" | "drink" | "phone" | "crouch" | "sit" | "clap" | "change" | "eat" | "wait" | "shop";
 export type HumanPose = {
   hips: number; lean: number; twist: number; head: number;
   armL: number; armR: number; spreadL: number; spreadR: number;
@@ -26,8 +26,80 @@ export function solveLeg(hipHeight: number, forward: number, lift = 0) {
   return { hip, knee, foot: -hip - knee };
 }
 
+export type DanceStyle = "hiphop" | "dubstep" | "groove";
+/** Genre picks the style; unknown genres rotate styles every phrase so the dancer keeps varying. */
+export function danceStyleFor(genre: string, seconds: number): DanceStyle {
+  if (/dub|bass|trap|drum|brostep|edm/i.test(genre)) return "dubstep";
+  if (/hip|rap|urban|r&b|rnb|funk|drill/i.test(genre)) return "hiphop";
+  if (/jazz|class|chill|lofi|ambiance/i.test(genre)) return "groove";
+  return (["hiphop", "dubstep", "hiphop", "groove"] as const)[Math.floor(seconds / 15) % 4];
+}
+
+/** Hip-hop: knee bounce, running man, arm waves, chest pops and toprock crosses, on the beat. */
+function hipHopPose(t: number, a: number): HumanPose {
+  const p = neutralPose();
+  const bpm = 94 / 60, beat = t * bpm * Math.PI * 2, phrase = Math.floor(t / 7.5) % 5;
+  const bounce = Math.abs(Math.sin(beat / 2));
+  p.hips = .93 - bounce * .09 * a; p.lean = .1 * a + bounce * .05 * a; p.head = -.08 * a + bounce * .1 * a;
+  p.footLX = -.17; p.footRX = .17;
+  p.armL = -.35 * a; p.armR = -.35 * a; p.elbowL = p.elbowR = -1.1 * a; p.spreadL = -.25; p.spreadR = .25;
+  const s = Math.sin(beat / 2), c = Math.cos(beat / 2);
+  if (phrase === 0) { // running man
+    p.footLZ = s * .26 * a; p.footRZ = -s * .26 * a; p.liftL = Math.max(0, c) * .2 * a; p.liftR = Math.max(0, -c) * .2 * a;
+    p.armL = -.9 * a - s * .3; p.armR = -.9 * a + s * .3; p.offsetZ = Math.sin(beat / 8) * .2 * a;
+  } else if (phrase === 1) { // arm wave travelling through the shoulders
+    p.spreadL = -1.35 * a + Math.sin(beat) * .25; p.spreadR = 1.35 * a + Math.sin(beat - 1.2) * .25;
+    p.elbowL = Math.sin(beat - .6) * .7 * a; p.elbowR = Math.sin(beat - 1.8) * .7 * a; p.wrist = Math.sin(beat - 2.4) * .5 * a; p.twist = Math.sin(beat / 2) * .15 * a;
+  } else if (phrase === 2) { // chest pops with sharp hits
+    const hit = Math.pow(Math.max(0, Math.sin(beat)), 6);
+    p.lean = -.12 * hit * a + .05; p.twist = (Math.floor(t * bpm) % 2 ? 1 : -1) * .22 * a; p.armL = -1.1 * a; p.armR = -.2 - hit * .6 * a; p.elbowR = -1.6 * a; p.head = .1 * hit;
+  } else if (phrase === 3) { // toprock: crossing steps with open arms
+    const cross = Math.sin(beat / 2);
+    p.footLX = -.17 + Math.max(0, cross) * .3 * a; p.footRX = .17 + Math.min(0, cross) * .3 * a; p.footLZ = Math.max(0, cross) * .22 * a; p.footRZ = Math.max(0, -cross) * .22 * a;
+    p.spreadL = -.9 * a; p.spreadR = .9 * a; p.twist = -cross * .4 * a; p.offsetX = Math.sin(beat / 8) * .5 * a;
+  } else { // shoulder-lean slide with a spin finish
+    p.offsetX = Math.sin(beat / 4) * .7 * a; p.lean = .18 * a; p.twist = Math.sin(beat / 4) * .3 * a; p.armL = -1.4 * a; p.elbowL = -1.7 * a;
+    p.yaw = smooth(((t % 7.5) - 5.5) / 1.5) * Math.PI * 2;
+  }
+  return p;
+}
+
+/** Dubstep: robot hits on the wobble, slow-motion glides, liquid arms and freezes on the drop. */
+function dubstepPose(t: number, a: number): HumanPose {
+  const p = neutralPose();
+  const bpm = 140 / 60, beat = t * bpm * Math.PI, phrase = Math.floor(t / 7.5) % 4;
+  const step = Math.floor(t * bpm * 2) / (bpm * 2); // quantised time: robotic, held positions
+  const wob = Math.sin(t * bpm * Math.PI * 4);
+  p.footLX = -.19; p.footRX = .19; p.hips = .94;
+  if (phrase === 0) { // robot
+    const q = step * bpm * Math.PI;
+    p.armL = Math.sign(Math.sin(q)) * -.8 * a; p.armR = Math.sign(Math.cos(q)) * -.8 * a; p.elbowL = p.elbowR = -1.57 * a;
+    p.head = Math.sign(Math.sin(q * .5)) * .15 * a; p.twist = Math.sign(Math.cos(q * .5)) * .25 * a;
+  } else if (phrase === 1) { // slow-motion glide (moonwalk style)
+    const g = (t % 2) / 2;
+    p.footLZ = (g < .5 ? -.25 + g : .25 - (g - .5)) * a; p.footRZ = -p.footLZ; p.liftL = g < .5 ? .08 * a : 0; p.liftR = g >= .5 ? .08 * a : 0;
+    p.offsetZ = Math.sin(t * .4) * .6 * a; p.armL = -.4; p.armR = -.4; p.elbowL = p.elbowR = -.9; p.lean = -.05;
+  } else if (phrase === 2) { // liquid arms on the wobble bass
+    p.spreadL = -1 * a + wob * .35 * a; p.spreadR = 1 * a - wob * .35 * a; p.elbowL = -.8 + Math.sin(beat * .5) * .7 * a; p.elbowR = -.8 + Math.cos(beat * .5) * .7 * a;
+    p.wrist = wob * .6 * a; p.hips = .9 - Math.abs(wob) * .05 * a; p.twist = Math.sin(beat * .25) * .3 * a;
+  } else { // build-up then a frozen drop pose and stomps
+    const within = t % 7.5;
+    if (within < 4) { p.hips = .97 - within / 4 * .25 * a; p.lean = within / 4 * .35 * a; p.armL = p.armR = -within / 4 * .8 * a; }
+    else if (within < 5.2) { p.hips = .78; p.lean = .1; p.armL = -2.4 * a; p.armR = -.2; p.spreadR = 1.2 * a; p.footLX = -.32; p.footRX = .32; }
+    else { const stomp = Math.max(0, Math.sin(beat)); p.liftL = stomp * .22 * a; p.liftR = Math.max(0, -Math.sin(beat)) * .22 * a; p.hips = .86; p.lean = .25 * a; p.armL = p.armR = -.5 - stomp * .5; p.elbowL = p.elbowR = -1.4; }
+  }
+  return p;
+}
+
 /** Twelve composed 15-second phrases, including holds and a closing bow. */
 export function dancePose(seconds: number, genre = "", energy = .65): HumanPose {
+  const style = danceStyleFor(genre, seconds);
+  if (style !== "groove") {
+    const tt = ((seconds % DANCE_DURATION) + DANCE_DURATION) % DANCE_DURATION;
+    const w = tt % 15;
+    const env = (w < .5 ? smooth(w / .5) : w > 14.5 ? 1 - smooth((w - 14.5) / .5) : 1) * (.55 + clamp(energy, 0, 1) * .45);
+    return style === "hiphop" ? hipHopPose(tt, env) : dubstepPose(tt, env);
+  }
   const t = ((seconds % DANCE_DURATION) + DANCE_DURATION) % DANCE_DURATION;
   const phrase = Math.floor(t / 15);
   const within = t % 15;
@@ -94,6 +166,16 @@ export function actionPose(action: HumanAction, time: number, speed = 1): HumanP
     p.wrist = Math.sin(time * 2.4) * .09;
   } else if (action === "clap") {
     p.armL = p.armR = -.95; p.spreadL = -.2 - Math.abs(gait) * .35; p.spreadR = .2 + Math.abs(gait) * .35; p.elbowL = p.elbowR = -1.4;
+  } else if (action === "change") { // pulling a top over the head, then adjusting it
+    const k = (time % 6) / 6, up = Math.sin(k * Math.PI);
+    p.armL = p.armR = -2.6 * up; p.elbowL = p.elbowR = -1.2 * up - .3; p.head = .1 * up; p.lean = .05;
+  } else if (action === "eat") {
+    const bite = Math.max(0, Math.sin(time * 1.3));
+    p.armR = -.6 - bite * .5; p.elbowR = -1.5 - bite * .7; p.armL = -.4; p.elbowL = -1.1; p.head = -bite * .1;
+  } else if (action === "wait") {
+    p.footLX = -.17; p.footRX = .14; p.hips = .98; p.twist = Math.sin(time * .3) * .1; p.head = Math.sin(time * .4) * .2; p.armL = -.15; p.elbowL = -1.6; p.wrist = .2;
+  } else if (action === "shop") {
+    p.armL = -.8; p.elbowL = -.9; p.head = .15 + Math.sin(time * .7) * .08; p.twist = Math.sin(time * .5) * .2; p.lean = .08;
   } else { p.head = Math.sin(time * .5) * .035; p.lean = Math.sin(time * .8) * .008; }
   return p;
 }
@@ -109,7 +191,20 @@ export function visitorRoute(index: number): RouteStop[] {
     { x: side * (7 + lane * .3), z: -10.5 - rowOffset, action: "idle", duration: 3 },
     { x: side * 11.5, z: -4 + lane * 1.1 + rowOffset, action: "crouch", duration: 6 },
     { x: side * (5 + lane * .45), z: 3.5, action: "drink", duration: 7 },
+    ...cityStops(index, side, lane),
   ];
+}
+
+/** Hub stops outside the studio: wardrobe, fast food, shops, bus/metro/train waits. */
+export const CITY_SPOTS = { wardrobe: { x: -13.5, z: -8 }, food: { x: 14.5, z: 4.5 }, bus: { x: 15.5, z: -3 }, metro: { x: -15.5, z: 3 }, shop: { x: -14.5, z: -2.5 }, train: { x: 0, z: -15.5 } };
+function cityStops(index: number, side: number, lane: number): RouteStop[] {
+  const j = (lane - 1.5) * .5;
+  const stops: RouteStop[] = [];
+  if (index % 3 === 0) stops.push({ x: CITY_SPOTS.wardrobe.x + j, z: CITY_SPOTS.wardrobe.z + .6, action: "change", duration: 6, facing: Math.PI });
+  if (side > 0) stops.push(index % 2 ? { x: CITY_SPOTS.food.x - 1, z: CITY_SPOTS.food.z + j, action: "eat", duration: 9, facing: Math.PI / 2 } : { x: CITY_SPOTS.bus.x - 1, z: CITY_SPOTS.bus.z + j, action: "wait", duration: 10 });
+  else stops.push(index % 4 === 1 ? { x: CITY_SPOTS.metro.x + 1.2, z: CITY_SPOTS.metro.z + j, action: "wait", duration: 8 } : { x: CITY_SPOTS.shop.x + 1, z: CITY_SPOTS.shop.z + j, action: "shop", duration: 8, facing: -Math.PI / 2 });
+  if (index % 5 === 2) stops.push({ x: CITY_SPOTS.train.x + j * 3, z: CITY_SPOTS.train.z + 1, action: "wait", duration: 9, facing: Math.PI });
+  return stops;
 }
 
 export const STUDIO_OBSTACLES = [

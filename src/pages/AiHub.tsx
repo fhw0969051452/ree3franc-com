@@ -89,7 +89,7 @@ export const AiHub = () => {
               camera={{ position: [0, 7.5, 23], fov: 52 }}
             >
               <color attach="background" args={[palette.white]} />
-              <fog attach="fog" args={[palette.white, 22, 65]} />
+              <fog attach="fog" args={[palette.white, 45, 150]} />
               <hemisphereLight args={[palette.white, palette.stone, 1.6]} />
               <directionalLight position={[5, 10, 6]} intensity={2.4} castShadow={!shouldDisableHeavyEffects} shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={12} shadow-camera-bottom={-12} shadow-bias={-.0003} />
               <pointLight position={[-4, 2, 4]} color={palette.mint} intensity={3} distance={12} />
@@ -104,7 +104,7 @@ export const AiHub = () => {
                   </Environment>
                 )}
               </Suspense>
-              <OrbitControls enablePan={false} enableZoom minDistance={7} maxDistance={29} minPolarAngle={Math.PI / 4} maxPolarAngle={Math.PI / 2.05} minAzimuthAngle={-1.3} maxAzimuthAngle={1.3} target={[0, 1.1, -2.5]} />
+              <OrbitControls enablePan={false} enableZoom minDistance={7} maxDistance={36} minPolarAngle={Math.PI / 4} maxPolarAngle={Math.PI / 2.05} minAzimuthAngle={-1.3} maxAzimuthAngle={1.3} target={[0, 1.1, -2.5]} />
             </Canvas>}
           </div>
 
