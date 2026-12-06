@@ -1,3 +1,15 @@
+import neonAlleyClip from '@/assets/background-december/ruelle-des-neons.mp4.asset.json';
+import neonAlleyPoster from '@/assets/background-december/ruelle-des-neons.jpg.asset.json';
+import emperorStepClip from '@/assets/background-december/pas-de-l-empereur.mp4.asset.json';
+import emperorStepPoster from '@/assets/background-december/pas-de-l-empereur.jpg.asset.json';
+import jadeSentinelClip from '@/assets/background-december/sentinelle-de-jade.mp4.asset.json';
+import jadeSentinelPoster from '@/assets/background-december/sentinelle-de-jade.jpg.asset.json';
+import baroqueMirrorClip from '@/assets/background-december/miroir-baroque.mp4.asset.json';
+import baroqueMirrorPoster from '@/assets/background-december/miroir-baroque.jpg.asset.json';
+import whitePortalClip from '@/assets/background-december/portail-blanc.mp4.asset.json';
+import whitePortalPoster from '@/assets/background-december/portail-blanc.jpg.asset.json';
+import cloudFleetClip from '@/assets/background-december/flotte-des-nuees.mp4.asset.json';
+import cloudFleetPoster from '@/assets/background-december/flotte-des-nuees.jpg.asset.json';
 import relicClip from '@/assets/background-december/relique-des-etoiles.mp4.asset.json';
 import relicPoster from '@/assets/background-december/relique-des-etoiles.jpg.asset.json';
 import citadelClip from '@/assets/background-december/citadelle-des-geants.mp4.asset.json';
@@ -100,8 +112,6 @@ import clip2612_2 from '@/assets/background-november/bg-2612-02.mp4.asset.json';
 import poster2612_2 from '@/assets/background-november/bg-2612-02.jpg.asset.json';
 import clip2612_3 from '@/assets/background-november/bg-2612-03.mp4.asset.json';
 import poster2612_3 from '@/assets/background-november/bg-2612-03.jpg.asset.json';
-import clip2612_4 from '@/assets/background-november/bg-2612-04.mp4.asset.json';
-import poster2612_4 from '@/assets/background-november/bg-2612-04.jpg.asset.json';
 import clip2612_5 from '@/assets/background-november/bg-2612-05.mp4.asset.json';
 import poster2612_5 from '@/assets/background-november/bg-2612-05.jpg.asset.json';
 import clip2612_6 from '@/assets/background-november/bg-2612-06.mp4.asset.json';
@@ -117,9 +127,16 @@ import poster2612_10 from '@/assets/background-november/bg-2612-10.jpg.asset.jso
 export type BackgroundScene = { id: string; theme: string; url: string; poster: string; label?: string; fresh?: boolean; added?: number };
 
 export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
-  { id: 'uploaded-87', label: 'Relique des étoiles', theme: 'vaisseau-ciel', url: relicClip.url, poster: relicPoster.url, fresh: true, added: 20261206 },
+  { id: 'uploaded-87', label: 'Relique des étoiles', theme: 'vaisseau-ciel', url: relicClip.url, poster: relicPoster.url, fresh: true, added: 20261207 },
   { id: 'uploaded-88', label: 'Citadelle des géants', theme: 'vaisseau-ville', url: citadelClip.url, poster: citadelPoster.url, fresh: true, added: 20261206 },
   { id: 'uploaded-89', label: 'Gardien des cristaux', theme: 'homme', url: guardianClip.url, poster: guardianPoster.url, fresh: true, added: 20261206 },
+  // Lot du 06/12 (couleurs, luminosité et contraste ajustés) : juste après Relique des étoiles (le carré de glace).
+  { id: 'uploaded-90', label: 'Ruelle des néons', theme: 'ville', url: neonAlleyClip.url, poster: neonAlleyPoster.url, fresh: true, added: 20261206 },
+  { id: 'uploaded-91', label: 'Pas de l’empereur', theme: 'heros', url: emperorStepClip.url, poster: emperorStepPoster.url, fresh: true, added: 20261206 },
+  { id: 'uploaded-92', label: 'Sentinelle de jade', theme: 'homme', url: jadeSentinelClip.url, poster: jadeSentinelPoster.url, fresh: true, added: 20261206 },
+  { id: 'uploaded-93', label: 'Miroir baroque', theme: 'femme', url: baroqueMirrorClip.url, poster: baroqueMirrorPoster.url, fresh: true, added: 20261206 },
+  { id: 'uploaded-94', label: 'Portail blanc', theme: 'vaisseau-ciel', url: whitePortalClip.url, poster: whitePortalPoster.url, fresh: true, added: 20261206 },
+  { id: 'uploaded-95', label: 'Flotte des nuées', theme: 'vaisseau-ville', url: cloudFleetClip.url, poster: cloudFleetPoster.url, fresh: true, added: 20261206 },
   { id: 'uploaded-09', theme: 'jetski', url: clip8.url, poster: poster8.url },
   // Vidéos ajoutées le 10/11/2026 : elles passent en tête du diaporama, avant les anciennes.
   { id: 'uploaded-14', theme: 'vaisseau', url: clip13.url, poster: poster13.url, fresh: true, added: 20261110 },
@@ -178,7 +195,6 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-76', theme: 'ville', url: clip2612_1.url, poster: poster2612_1.url, fresh: true, added: 20261204 },
   { id: 'uploaded-77', theme: 'ville', url: clip2612_2.url, poster: poster2612_2.url, fresh: true, added: 20261204 },
   { id: 'uploaded-78', theme: 'ville', url: clip2612_3.url, poster: poster2612_3.url, fresh: true, added: 20261204 },
-  { id: 'uploaded-79', theme: 'voiture', url: clip2612_4.url, poster: poster2612_4.url, fresh: true, added: 20261204 },
   { id: 'uploaded-80', theme: 'voiture', url: clip2612_5.url, poster: poster2612_5.url, fresh: true, added: 20261204 },
   { id: 'uploaded-81', theme: 'voiture', url: clip2612_6.url, poster: poster2612_6.url, fresh: true, added: 20261204 },
   { id: 'uploaded-82', theme: 'voiture', url: clip2612_7.url, poster: poster2612_7.url, fresh: true, added: 20261204 },
@@ -192,6 +208,8 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
  */
 export const BACKGROUND_THEME_ROTATION = ['combat', 'femme', 'vaisseau-mer', 'heros', 'ville', 'vaisseau', 'voiture', 'jetski', 'vaisseau-ville', 'vaisseau-ciel'] as const;
 /** Themes the owner wants played after all the others, at the end of each cycle. */
+/** Owner-requested opening sequence: the ice-cube relic, then the December 6 batch. */
+export const BACKGROUND_LEAD_SCENES = ['uploaded-87', 'uploaded-90', 'uploaded-91', 'uploaded-92', 'uploaded-93', 'uploaded-94', 'uploaded-95'] as const;
 export const BACKGROUND_DEFERRED_THEMES = ['loup'] as const;
 
 const adjacentRepeat = (ordered: readonly { theme: string }[]) =>
@@ -217,7 +235,7 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-12-05b';
+const ORDER_KEY = 'central:uploaded-background-order:2026-12-06c';
 type Scene = BackgroundScene;
 const recency = (scene: { fresh?: boolean; added?: number }) => scene.added ?? (scene.fresh === true ? 1 : 0);
 
@@ -238,15 +256,17 @@ export function orderBackgroundScenes<T extends { id: string; theme: string; fre
   const newest = [...main].sort((a, b) => recency(b) - recency(a))[0];
   const rotation: string[] = newest ? [newest.theme, ...BACKGROUND_THEME_ROTATION.filter(theme => theme !== newest.theme)] : [...BACKGROUND_THEME_ROTATION];
   main.forEach(scene => { if (!rotation.includes(scene.theme)) rotation.push(scene.theme); });
+  const leadIds: readonly string[] = BACKGROUND_LEAD_SCENES;
+  const leaders = leadIds.map(id => main.find(scene => scene.id === id)).filter((scene): scene is T => !!scene);
   const queues = new Map<string, T[]>();
   for (const theme of rotation) {
-    const clips = main.filter(scene => scene.theme === theme)
+    const clips = main.filter(scene => scene.theme === theme && !leaders.includes(scene))
       .map(scene => ({ scene, tie: random() }))
       .sort((a, b) => recency(b.scene) - recency(a.scene) || a.tie - b.tie)
       .map(({ scene }) => scene);
     if (clips.length) queues.set(theme, clips);
   }
-  const ordered: T[] = [];
+  const ordered: T[] = [...leaders];
   let pointer = -1;
   while (ordered.length < main.length) {
     const remaining = main.length - ordered.length;

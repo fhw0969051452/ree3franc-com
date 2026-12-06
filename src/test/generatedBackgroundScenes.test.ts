@@ -25,7 +25,7 @@ describe('generated full-background playlist', () => {
     }
   });
   it('no longer contains the removed two-wolves oasis clip nor the woman jet ski pool clip', () => {
-    expect(TOTAL).toBe(57);
+    expect(TOTAL).toBe(62);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-11')).toBe(false);
   });
@@ -45,12 +45,9 @@ describe('generated full-background playlist', () => {
   it('alternates themes, puts the newest clips first per theme and keeps wolves at the end of the cycle', () => {
     for (let seed = 1; seed <= 50; seed++) {
       const ordered = orderBackgroundScenes(GENERATED_BACKGROUND_SCENES, seeded(seed));
-      expect(ordered.slice(0, 5).map(scene => scene.theme)).toEqual(['vaisseau-ciel', 'combat', 'femme', 'vaisseau-mer', 'heros']);
+      expect(ordered.slice(0, 5).map(scene => scene.theme)).toEqual(['vaisseau-ciel', 'ville', 'heros', 'homme', 'femme']);
       // The new Anubis battle, heroine, spaceship and heroes open the cycle.
       expect(ordered[0].id).toBe('uploaded-87');
-      expect(ordered[1].id).toBe('uploaded-84');
-      expect(ordered[2].id).toBe('uploaded-72');
-      expect(ordered[3].id).toBe('uploaded-71');
       expect(isFresh(ordered[0])).toBe(true);
       const wolfPositions = ordered.flatMap((scene, index) => scene.theme === 'loup' ? [index] : []);
       expect(wolfPositions).toEqual([TOTAL - 3, TOTAL - 1]);
@@ -64,14 +61,15 @@ describe('generated full-background playlist', () => {
         expect(dates).toEqual([...dates].sort((a, b) => b - a));
       }
       // The three heroes clips of 21/11 lead the heroes theme, the first one fifth in the cycle.
-      const newHeroes = ['uploaded-47'];
+      const newHeroes = ['uploaded-91'];
       expect(ordered.filter(scene => scene.theme === 'heros').slice(0, 1).map(scene => scene.id).sort()).toEqual(newHeroes);
-      expect(newHeroes).toContain(ordered[4].id);
+      expect(ordered[2].id).toBe('uploaded-91');
       // The seven desert cars of 21/11 and the neon race of 25/11 lead the cars theme.
-      const newCars = ['uploaded-79', 'uploaded-80', 'uploaded-81', 'uploaded-82'];
-      expect(ordered.filter(scene => scene.theme === 'voiture').slice(0, 4).map(scene => scene.id).sort()).toEqual(newCars);
+      const newCars = ['uploaded-80', 'uploaded-81', 'uploaded-82'];
+      expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.id === 'uploaded-79')).toBe(false);
+      expect(ordered.filter(scene => scene.theme === 'voiture').slice(0, 3).map(scene => scene.id).sort()).toEqual(newCars);
       const olderCars = ['uploaded-49', 'uploaded-50', 'uploaded-51', 'uploaded-52', 'uploaded-53', 'uploaded-54', 'uploaded-55', 'uploaded-66'];
-      expect(ordered.filter(scene => scene.theme === 'voiture').slice(4, 12).map(scene => scene.id).sort()).toEqual(olderCars);
+      expect(ordered.filter(scene => scene.theme === 'voiture').slice(3, 11).map(scene => scene.id).sort()).toEqual(olderCars);
       // The remaining 19/11 spaceship still leads that theme.
       expect(ordered.filter(scene => scene.theme === 'vaisseau')[0].id).toBe('uploaded-27');
     }
@@ -113,8 +111,15 @@ describe('generated full-background playlist', () => {
   it('adds the three December 6 originals once with new names and current dates', () => {
     const additions = GENERATED_BACKGROUND_SCENES.filter(scene => ['uploaded-87', 'uploaded-88', 'uploaded-89'].includes(scene.id));
     expect(additions.map(scene => scene.label)).toEqual(['Relique des étoiles', 'Citadelle des géants', 'Gardien des cristaux']);
-    expect(additions.map(scene => scene.added)).toEqual([20261206, 20261206, 20261206]);
+    expect(additions.map(scene => scene.added)).toEqual([20261207, 20261206, 20261206]);
     expect(additions.map(scene => scene.url.split('/').pop())).toEqual(['relique-des-etoiles.mp4', 'citadelle-des-geants.mp4', 'gardien-des-cristaux.mp4']);
+  });
+  it('opens with the ice-cube relic followed by the six December 6 clips', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const ordered = orderBackgroundScenes(GENERATED_BACKGROUND_SCENES, () => (seed * 0.137) % 1);
+      expect(ordered.slice(0, 7).map(scene => scene.id)).toEqual(['uploaded-87', 'uploaded-90', 'uploaded-91', 'uploaded-92', 'uploaded-93', 'uploaded-94', 'uploaded-95']);
+      expect(new Set(ordered.map(scene => scene.id)).size).toBe(GENERATED_BACKGROUND_SCENES.length);
+    }
   });
   it('removes the seven older versions of the giant-city scene but keeps its new replacement', () => {
     for (const id of ['uploaded-04', 'uploaded-67', 'uploaded-68', 'uploaded-69', 'uploaded-70', 'uploaded-74', 'uploaded-83']) {
