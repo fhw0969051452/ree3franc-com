@@ -1,3 +1,21 @@
+.nav-polished-interior { display: none; }
+
+/* The same GIF as the rubric faces, inset under all controls. The shell still
+   owns its original rim, depth and resize/drag geometry. */
+html:root[data-button-glass="colored"]:not([data-glass-finish="legacy"]) body .site-navbar .nav-bar-shell > .nav-polished-interior {
+  display: block;
+  position: absolute;
+  inset: 6px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: max(0px, calc(var(--menu-glass-radius, 1.35rem) - 6px));
+  background-image: var(--rubric-polished-media);
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 2px 2px hsl(var(--rubric-neon-white) / .7), inset 0 -2px 3px hsl(var(--rubric-mirror-deep) / .4);
+}
+
 /* One finish for native/design-system controls, regardless of page-specific
    skins. Geometry, transforms, media, colour previews and gesture edges remain
    owned by their components. Legacy mode restores the previous cascade. */
