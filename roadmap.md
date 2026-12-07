@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Vidéo Drive entière « Parade métropolitaine » ajoutée après les cinq vidéos d’ouverture ; 20 tests et lecture réelle en sixième position vérifiés (6 min 58 s)
 - [ ] Studio : dégager routes et stationnements des arbres, pierres et bancs ; aligner les assis dans le bon sens
 - [ ] Studio : alléger les chaussures montantes et rendre la course plus naturelle avec enjambées et corps coordonnés
 - [ ] Studio : faire sortir le personnage central pour jeter un déchet, s’asseoir, courir, faire du vélo et changer de tenue

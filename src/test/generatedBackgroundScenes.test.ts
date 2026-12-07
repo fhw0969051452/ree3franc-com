@@ -25,7 +25,7 @@ describe('generated full-background playlist', () => {
     }
   });
   it('no longer contains the removed two-wolves oasis clip nor the woman jet ski pool clip', () => {
-    expect(TOTAL).toBe(62);
+    expect(TOTAL).toBe(63);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-11')).toBe(false);
   });
@@ -65,11 +65,11 @@ describe('generated full-background playlist', () => {
       expect(ordered.filter(scene => scene.theme === 'heros').slice(0, 1).map(scene => scene.id).sort()).toEqual(newHeroes);
       expect(ordered[2].id).toBe('uploaded-91');
       // The seven desert cars of 21/11 and the neon race of 25/11 lead the cars theme.
-      const newCars = ['uploaded-80', 'uploaded-81', 'uploaded-82'];
+      const newCars = ['uploaded-96', 'uploaded-80', 'uploaded-81', 'uploaded-82'];
       expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.id === 'uploaded-79')).toBe(false);
-      expect(ordered.filter(scene => scene.theme === 'voiture').slice(0, 3).map(scene => scene.id).sort()).toEqual(newCars);
+      expect(ordered.filter(scene => scene.theme === 'voiture').slice(0, 4).map(scene => scene.id).sort()).toEqual([...newCars].sort());
       const olderCars = ['uploaded-49', 'uploaded-50', 'uploaded-51', 'uploaded-52', 'uploaded-53', 'uploaded-54', 'uploaded-55', 'uploaded-66'];
-      expect(ordered.filter(scene => scene.theme === 'voiture').slice(3, 11).map(scene => scene.id).sort()).toEqual(olderCars);
+      expect(ordered.filter(scene => scene.theme === 'voiture').slice(4, 12).map(scene => scene.id).sort()).toEqual(olderCars);
       // The remaining 19/11 spaceship still leads that theme.
       expect(ordered.filter(scene => scene.theme === 'vaisseau')[0].id).toBe('uploaded-27');
     }
@@ -114,10 +114,10 @@ describe('generated full-background playlist', () => {
     expect(additions.map(scene => scene.added)).toEqual([20261207, 20261206, 20261206]);
     expect(additions.map(scene => scene.url.split('/').pop())).toEqual(['relique-des-etoiles.mp4', 'citadelle-des-geants.mp4', 'gardien-des-cristaux.mp4']);
   });
-  it('opens with the ice-cube relic followed by the six December 6 clips', () => {
+  it('places the complete new clip after the five existing opening videos', () => {
     for (let seed = 1; seed <= 20; seed++) {
       const ordered = orderBackgroundScenes(GENERATED_BACKGROUND_SCENES, () => (seed * 0.137) % 1);
-      expect(ordered.slice(0, 7).map(scene => scene.id)).toEqual(['uploaded-87', 'uploaded-90', 'uploaded-91', 'uploaded-92', 'uploaded-93', 'uploaded-94', 'uploaded-95']);
+      expect(ordered.slice(0, 8).map(scene => scene.id)).toEqual(['uploaded-87', 'uploaded-90', 'uploaded-91', 'uploaded-92', 'uploaded-93', 'uploaded-96', 'uploaded-94', 'uploaded-95']);
       expect(new Set(ordered.map(scene => scene.id)).size).toBe(GENERATED_BACKGROUND_SCENES.length);
     }
   });
@@ -129,7 +129,9 @@ describe('generated full-background playlist', () => {
   });
   it('keeps the order across reloads', () => {
     const first = getMixedBackgroundScenes().map(scene => scene.id);
+    expect(first[5]).toBe('uploaded-96');
     expect(getMixedBackgroundScenes().map(scene => scene.id)).toEqual(first);
+    expect(getMixedBackgroundScenes(GENERATED_BACKGROUND_SCENES, true)[5]?.id).toBe('uploaded-96');
   });
   it('excludes the removed luminous-pad musician even from a saved cycle', () => {
     localStorage.setItem('central:uploaded-background-order:2026-12-05b', JSON.stringify(['uploaded-86', ...GENERATED_BACKGROUND_SCENES.map(scene => scene.id)]));

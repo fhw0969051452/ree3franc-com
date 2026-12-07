@@ -1,4 +1,6 @@
 import neonAlleyClip from '@/assets/background-december/ruelle-des-neons.mp4.asset.json';
+import metropolitanClip from '@/assets/background-december/parade-metropolitaine.mp4.asset.json';
+import metropolitanPoster from '@/assets/background-december/parade-metropolitaine.jpg.asset.json';
 import neonAlleyPoster from '@/assets/background-december/ruelle-des-neons.jpg.asset.json';
 import emperorStepClip from '@/assets/background-december/pas-de-l-empereur.mp4.asset.json';
 import emperorStepPoster from '@/assets/background-december/pas-de-l-empereur.jpg.asset.json';
@@ -127,6 +129,7 @@ import poster2612_10 from '@/assets/background-november/bg-2612-10.jpg.asset.jso
 export type BackgroundScene = { id: string; theme: string; url: string; poster: string; label?: string; fresh?: boolean; added?: number };
 
 export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
+  { id: 'uploaded-96', label: 'Parade métropolitaine', theme: 'voiture', url: metropolitanClip.url, poster: metropolitanPoster.url, fresh: true, added: 20261207 },
   { id: 'uploaded-87', label: 'Relique des étoiles', theme: 'vaisseau-ciel', url: relicClip.url, poster: relicPoster.url, fresh: true, added: 20261207 },
   { id: 'uploaded-88', label: 'Citadelle des géants', theme: 'vaisseau-ville', url: citadelClip.url, poster: citadelPoster.url, fresh: true, added: 20261206 },
   { id: 'uploaded-89', label: 'Gardien des cristaux', theme: 'homme', url: guardianClip.url, poster: guardianPoster.url, fresh: true, added: 20261206 },
@@ -209,7 +212,7 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
 export const BACKGROUND_THEME_ROTATION = ['combat', 'femme', 'vaisseau-mer', 'heros', 'ville', 'vaisseau', 'voiture', 'jetski', 'vaisseau-ville', 'vaisseau-ciel'] as const;
 /** Themes the owner wants played after all the others, at the end of each cycle. */
 /** Owner-requested opening sequence: the ice-cube relic, then the December 6 batch. */
-export const BACKGROUND_LEAD_SCENES = ['uploaded-87', 'uploaded-90', 'uploaded-91', 'uploaded-92', 'uploaded-93', 'uploaded-94', 'uploaded-95'] as const;
+export const BACKGROUND_LEAD_SCENES = ['uploaded-87', 'uploaded-90', 'uploaded-91', 'uploaded-92', 'uploaded-93', 'uploaded-96', 'uploaded-94', 'uploaded-95'] as const;
 export const BACKGROUND_DEFERRED_THEMES = ['loup'] as const;
 
 const adjacentRepeat = (ordered: readonly { theme: string }[]) =>
@@ -235,7 +238,7 @@ export function mixBackgroundScenes<T extends { id: string; theme: string }>(sce
   return search([...scenes], []) ?? [...scenes];
 }
 
-const ORDER_KEY = 'central:uploaded-background-order:2026-12-06c';
+const ORDER_KEY = 'central:uploaded-background-order:2026-12-07a';
 type Scene = BackgroundScene;
 const recency = (scene: { fresh?: boolean; added?: number }) => scene.added ?? (scene.fresh === true ? 1 : 0);
 
