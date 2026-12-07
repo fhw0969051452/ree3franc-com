@@ -161,7 +161,29 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
     }
   };
 
-  return <div className="generated-background-slideshow" data-testid="generated-background-slideshow">
+  // Phones/tablets: vertical "Short" framing by default; a double tap on an empty spot toggles it.
+  const [shortFormat, setShortFormat] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    if (!window.matchMedia('(pointer: coarse)').matches) return false;
+    return localStorage.getItem('slideshow-short-format') !== 'off';
+  });
+  useEffect(() => {
+    if (!window.matchMedia('(pointer: coarse)').matches) return;
+    let last = 0;
+    const onUp = (event: PointerEvent) => {
+      const target = event.target as Element | null;
+      if (target?.closest('a,button,input,textarea,select,label,[role="button"],[role="dialog"],video[controls],iframe,[contenteditable="true"]')) { last = 0; return; }
+      const now = event.timeStamp;
+      if (now - last < 320) {
+        last = 0;
+        setShortFormat(value => { localStorage.setItem('slideshow-short-format', value ? 'off' : 'on'); return !value; });
+      } else last = now;
+    };
+    window.addEventListener('pointerup', onUp);
+    return () => window.removeEventListener('pointerup', onUp);
+  }, []);
+
+  return <div className="generated-background-slideshow" data-testid="generated-background-slideshow" data-short-format={shortFormat}>
     {slots.map((sceneIndex, slot) => {
       const scene = scenes[sceneIndex];
       if (!scene) return null;

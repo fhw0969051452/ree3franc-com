@@ -99,3 +99,8 @@ body:has([data-nav-position="right"]) button.site-sound-button { right: 6rem; }
 
 /* Croix de la banniere d'avant-plan : .btn-interactive impose position: relative a tous les boutons. */
 [data-testid="foreground-banner-overlay"] > button { position: absolute !important; }
+
+/* Vertical "Short" framing on touch devices: fills width, thin top/bottom margins; display only, sources untouched. */
+@media (pointer: coarse) and (orientation: portrait) {
+  .generated-background-slideshow[data-short-format="true"] .generated-background-scene { inset: 6px 0; height: calc(100% - 12px); object-fit: cover; }
+}
