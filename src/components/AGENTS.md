@@ -12,3 +12,4 @@
 - Keep the public media gallery free of admin sign-in notices; selection and permanent writes remain admin-only so presentation never weakens access control.
 - Share visible-only missing video thumbnails through one serialized transient decoder and an in-memory cache; reuse supplied posters first, so all media panels show real frames without concurrent decoding or paid services.
 - Present /chaines as one selected channel at a time (banner, icon, stats, badge, tabs only for available content) using only that channel's publications; store YouTube profile stats/playlists in social_channels.profile from the daily import; guard text white with an ID-level rule; route likes/comments/subscribe to the source and keep site sign-in off /chaines.
+- src/components/*.jsx is outside Tailwind content globs: style new layout there inline or move it to .tsx.

@@ -225,6 +225,8 @@ export default function HomeTrailerShowcase() {
   );
 
   const [momentsVideos, setMomentsVideos] = useState(MOMENTS_VIDEOS);
+  const [momentsHorizontal, setMomentsHorizontal] = useState(() => { try { return localStorage.getItem("moments-horizontal") === "1"; } catch { return false; } });
+  const toggleMomentsOrientation = () => setMomentsHorizontal((h) => { try { localStorage.setItem("moments-horizontal", h ? "0" : "1"); } catch { /* ignore */ } return !h; });
   useEffect(() => {
     let alive = true;
     Promise.resolve(loadBackgroundSlideshowConfig()).then(() => {
@@ -439,12 +441,18 @@ export default function HomeTrailerShowcase() {
                     data-locked-layout={TRAILER_BANNER_LAYOUT}
                     data-testid="home-platforms-dynamic-banner-grid"
                   >
+                    <div className="mb-3 flex justify-end px-2">
+                      <button type="button" onClick={toggleMomentsOrientation} aria-pressed={momentsHorizontal} aria-label={momentsHorizontal ? "Lecteurs verticaux" : "Lecteurs horizontaux"} title={momentsHorizontal ? "Passer en vertical" : "Passer en horizontal"} className="glass3d-btn inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[11px] text-white" data-testid="moments-orientation-toggle">
+                        <span aria-hidden="true" className={`inline-block rounded-[2px] border border-white ${momentsHorizontal ? "h-2.5 w-1.5" : "h-1.5 w-2.5"}`} />
+                        {momentsHorizontal ? "Vertical" : "Horizontal"}
+                      </button>
+                    </div>
                     {momentsRows.filter((row) => row.length).map((row, rowIndex) => (
-                      <div key={`catalog-row-${rowIndex}`} className="hero-premium-lower-row">
-                        <div className={`hero-premium-lower-track ${rowIndex % 2 === 1 ? "hero-premium-lower-track-reverse" : ""}`}>
-                          {[...row, ...row].map((item, index) => (
-                            <div key={`${item.id}-${rowIndex}-${index}`} className="group relative flex w-[92px] min-w-[92px] max-w-[92px] flex-none flex-col sm:w-[96px] sm:min-w-[96px] sm:max-w-[96px] lg:w-[84px] lg:min-w-[84px] lg:max-w-[84px] xl:w-[88px] xl:min-w-[88px] xl:max-w-[88px]" data-testid={`home-platforms-dynamic-card-${rowIndex + 1}-${index + 1}`}>
-                              <MomentsCardPlayer video={item.video} paused={Boolean(pausedPreviewMap[`${item.id}-${rowIndex}-${index}`])} muted={!previewSoundEnabled} />
+                      <div key={`catalog-row-${rowIndex}`} className="hero-premium-lower-row" style={{ overflowX: "auto", scrollbarWidth: "none", marginBottom: 16 }}>
+                        <div className="hero-premium-lower-track" style={{ display: "flex", width: "max-content", gap: 12, alignItems: "flex-start" }}>
+                          {row.map((item, index) => (
+                            <div key={`${item.id}-${rowIndex}-${index}`} className="group relative flex flex-none flex-col" style={{ width: momentsHorizontal ? 168 : 96, flex: "none" }} data-testid={`home-platforms-dynamic-card-${rowIndex + 1}-${index + 1}`}>
+                              <MomentsCardPlayer video={item.video} horizontal={momentsHorizontal} paused={Boolean(pausedPreviewMap[`${item.id}-${rowIndex}-${index}`])} muted={!previewSoundEnabled} />
 
                               <div className="mt-2 flex items-center justify-center gap-3" data-testid={`home-platforms-card-controls-${item.id}`}>
 
