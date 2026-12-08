@@ -54,3 +54,4 @@
 - Regenerate install/favicon variants directly from the pristine glass-logo source with no baked surrounds; keep native-source-colour maskable padding and old compatibility files aligned, so the original artwork stays intact.
 - Prism skin: html[data-prism-skin] (local, default on, code #FF7A9C) paints panels via background/shadow tokens only.
 - Image themes: inline --rubric-polished-media on html; imports kept as local data URLs (no service).
+- Moments cards replay clips retired from the slideshow and floating banner (src/lib/momentsVideos.ts) with site-branded names and VideoObject JSON-LD; retired clips are moved, never deleted.

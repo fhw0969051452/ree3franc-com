@@ -5,6 +5,8 @@ import { createPortal } from "react-dom";
 import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
 import { SEO_NEWS } from "@/data/seoNews";
 import { HoverPreview } from "@/components/HoverPreview";
+import { MOMENTS_VIDEOS } from "@/lib/momentsVideos";
+import MomentsCardPlayer from "@/components/MomentsCardPlayer";
 import { createImageFallbackHandler, siteFallbackImage } from "@/lib/mediaFallback";
 import { hydrateYouTubeAvailability } from "@/lib/youtubeAvailability";
 import { useTrailerPlaybackLock } from "@/lib/trailerPlaybackLock";
@@ -425,37 +427,7 @@ export default function HomeTrailerShowcase() {
                         <div className={`hero-premium-lower-track ${rowIndex % 2 === 1 ? "hero-premium-lower-track-reverse" : ""}`}>
                           {[...row, ...row].map((item, index) => (
                             <div key={`${item.id}-${rowIndex}-${index}`} className="group relative flex w-[124px] min-w-[124px] max-w-[124px] flex-none flex-col sm:w-[130px] sm:min-w-[130px] sm:max-w-[130px] lg:w-[108px] lg:min-w-[108px] lg:max-w-[108px] xl:w-[116px] xl:min-w-[116px] xl:max-w-[116px]" data-testid={`home-platforms-dynamic-card-${rowIndex + 1}-${index + 1}`}>
-                              <Link
-                                to={item.href}
-                                className="hero-premium-lower-card group flex flex-col overflow-hidden rounded-[1.2rem] border border-white/15 bg-[rgba(255,255,255,0.06)] backdrop-blur-md shadow-[0_16px_34px_-18px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:-translate-y-0.5"
-                              >
-                                <div className="hero-premium-lower-thumb-shell hero-premium-lower-thumb-shell-vertical aspect-[3/4] w-full overflow-hidden">
-                                  <HoverPreview
-                                    videoId={pausedPreviewMap[`${item.id}-${rowIndex}-${index}`] ? "" : (selectedTrailerIdMap[`${item.id}-${rowIndex}-${index}`] || item.trailerId)}
-                                    title={item.title}
-                                    thumbnail={item.image}
-                                    vertical
-                                    muted={!previewSoundEnabled}
-                                    autoPlay
-                                    fit="contain"
-                                    delay={120}
-                                    className="h-full w-full trailer-no-theme"
-                                    onImgError={createImageFallbackHandler(item.id, item.image)}
-                                  >
-                                    <div className="hero-premium-lower-thumb-overlay" />
-                                    <div className="absolute inset-x-0 bottom-0 z-10 p-3">
-                                      <div className="rounded-2xl border border-white/12 bg-[rgba(4,10,22,0.48)] px-3 py-2 backdrop-blur-xl">
-                                        <p className="line-clamp-1 text-[10px] uppercase tracking-[0.2em] text-white/60">{item.year}</p>
-                                        <p className="line-clamp-2 text-sm font-semibold text-white">{item.title}</p>
-                                      </div>
-                                    </div>
-                                  </HoverPreview>
-                                </div>
-                                <div className="hero-premium-lower-copy">
-                                  <p className="hero-premium-lower-title">{item.title}</p>
-                                  <p className="hero-premium-lower-description">{item.genres.join(" • ") || "Sélection premium"}</p>
-                                </div>
-                              </Link>
+                              <MomentsCardPlayer video={MOMENTS_VIDEOS[(rowIndex * row.length + (index % row.length)) % MOMENTS_VIDEOS.length]} paused={Boolean(pausedPreviewMap[`${item.id}-${rowIndex}-${index}`])} muted={!previewSoundEnabled} />
 
                               <div className="mt-2 flex items-center justify-center gap-3" data-testid={`home-platforms-card-controls-${item.id}`}>
                               <button

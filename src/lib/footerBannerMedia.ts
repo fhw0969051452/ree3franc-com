@@ -121,7 +121,7 @@ export const BANNER_AUDIO_TRACKS = bannerMedia.audio.map((track) => ({
  * ils restent proposés dans le panneau des fonds, mais disparaissent aussi du
  * lecteur sur les appareils qui les avaient gardés en mémoire.
  */
-const RETIRED_FROM_PLAYER = [
+export const RETIRED_FROM_PLAYER = [
   { id: undefined, url: retiredWalker.url },
   ...[...importedBackgroundVideos, ...additionalFloatingVideos, ...MIX_BANNER, ...DRIVE_MIX_VIDEOS].map(clip => ({ id: clip.id, url: clip.url })),
   { id: "banner-5865856868638", url: undefined },

@@ -25,7 +25,7 @@ describe('generated full-background playlist', () => {
     }
   });
   it('no longer contains the removed two-wolves oasis clip nor the woman jet ski pool clip', () => {
-    expect(TOTAL).toBe(67);
+    expect(TOTAL).toBe(66);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-11')).toBe(false);
   });
@@ -65,10 +65,10 @@ describe('generated full-background playlist', () => {
       expect(ordered.filter(scene => scene.theme === 'heros').slice(0, 1).map(scene => scene.id).sort()).toEqual(newHeroes);
       expect(ordered[2].id).toBe('uploaded-87');
       // The seven desert cars of 21/11 and the neon race of 25/11 lead the cars theme.
-      const newCars = ['uploaded-96', 'uploaded-80', 'uploaded-81', 'uploaded-82'];
+      const newCars = ['uploaded-66', 'uploaded-80', 'uploaded-81', 'uploaded-82'];
       expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.id === 'uploaded-79')).toBe(false);
       expect(ordered.filter(scene => scene.theme === 'voiture').slice(0, 4).map(scene => scene.id).sort()).toEqual([...newCars].sort());
-      const olderCars = ['uploaded-49', 'uploaded-50', 'uploaded-51', 'uploaded-52', 'uploaded-53', 'uploaded-54', 'uploaded-55', 'uploaded-66'];
+      const olderCars = ['uploaded-17', 'uploaded-49', 'uploaded-50', 'uploaded-51', 'uploaded-52', 'uploaded-53', 'uploaded-54', 'uploaded-55'];
       expect(ordered.filter(scene => scene.theme === 'voiture').slice(4, 12).map(scene => scene.id).sort()).toEqual(olderCars);
       // The remaining 19/11 spaceship still leads that theme.
       expect(ordered.filter(scene => scene.theme === 'vaisseau')[0].id).toBe('uploaded-27');

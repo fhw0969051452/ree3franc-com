@@ -138,7 +138,6 @@ import carrefourPoster from '@/assets/background-december/carrefour-heroique.jpg
 export type BackgroundScene = { id: string; theme: string; url: string; poster: string; label?: string; fresh?: boolean; added?: number };
 
 export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
-  { id: 'uploaded-96', label: 'Parade métropolitaine', theme: 'voiture', url: metropolitanClip.url, poster: metropolitanPoster.url, fresh: true, added: 20261207 },
   { id: 'uploaded-97', label: 'Colosse urbain', theme: 'heros', url: colosseClip.url, poster: colossePoster.url, fresh: true, added: 20261208 },
   { id: 'uploaded-98', label: 'Profil d’une légende', theme: 'ville', url: legendeClip.url, poster: legendePoster.url, fresh: true, added: 20261208 },
   { id: 'uploaded-87', label: 'Relique des étoiles', theme: 'vaisseau-ciel', url: relicClip.url, poster: relicPoster.url, fresh: true, added: 20261207 },
@@ -225,7 +224,7 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
 export const BACKGROUND_THEME_ROTATION = ['combat', 'femme', 'vaisseau-mer', 'heros', 'ville', 'vaisseau', 'voiture', 'jetski', 'vaisseau-ville', 'vaisseau-ciel'] as const;
 /** Themes the owner wants played after all the others, at the end of each cycle. */
 /** Owner-requested opening sequence: two new clips, the ice-cube relic, two more new clips, then the December 6 batch. */
-export const BACKGROUND_LEAD_SCENES = ['uploaded-97', 'uploaded-98', 'uploaded-87', 'uploaded-99', 'uploaded-100', 'uploaded-90', 'uploaded-91', 'uploaded-92', 'uploaded-93', 'uploaded-96', 'uploaded-94', 'uploaded-95'] as const;
+export const BACKGROUND_LEAD_SCENES = ['uploaded-97', 'uploaded-98', 'uploaded-87', 'uploaded-99', 'uploaded-100', 'uploaded-90', 'uploaded-91', 'uploaded-92', 'uploaded-93', 'uploaded-94', 'uploaded-95'] as const;
 export const BACKGROUND_DEFERRED_THEMES = ['loup'] as const;
 
 const adjacentRepeat = (ordered: readonly { theme: string }[]) =>
@@ -331,3 +330,6 @@ export function getMixedBackgroundScenes<T extends Scene>(scenes: readonly T[] =
 }
 export const nextBackgroundScene = (index: number, total = GENERATED_BACKGROUND_SCENES.length) =>
   total > 0 ? (index + 1) % total : 0;
+
+/** Retirée du diaporama à la demande du propriétaire (≈7 min) ; jouée sur la page Moments. */
+export const MOMENTS_FROM_SLIDESHOW = [{ id: 'uploaded-96', name: 'Parade métropolitaine', url: metropolitanClip.url, poster: metropolitanPoster.url }];

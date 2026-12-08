@@ -1,5 +1,18 @@
 import { PageShell } from "@/components/PageShell";
 import HomeTrailerShowcase from "@/components/HomeTrailerShowcase";
+import { MOMENTS_VIDEOS } from "@/lib/momentsVideos";
+
+const abs = (u: string) => (u.startsWith("http") ? u : `https://gtgwhte.com${u}`);
+const momentsJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Moments — Central 20158 · gtgwhte.com",
+  itemListElement: MOMENTS_VIDEOS.map((v, i) => ({
+    "@type": "VideoObject", position: i + 1, name: v.name, description: v.description,
+    thumbnailUrl: abs(v.poster ?? "/central-app-1024-v33.png"), contentUrl: abs(v.url), uploadDate: "2026-12-08",
+    embedUrl: "https://gtgwhte.com/moments", publisher: { "@type": "Organization", name: "Central 20158", url: "https://gtgwhte.com" },
+  })),
+});
 import momentsTopVideo from "@/assets/moments-wolves-oasis.mp4.asset.json";
 import momentsTopPoster from "@/assets/moments-wolves-oasis.jpg.asset.json";
 
@@ -35,6 +48,7 @@ const Index = () => {
         </div>
       </section>
 
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: momentsJsonLd }} />
       <HomeTrailerShowcase />
     </PageShell>
   );
