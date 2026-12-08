@@ -18,8 +18,8 @@ afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("Selection service backdrop", () => {
   it("contains only three clips in the requested man / black / white order", () => {
-    expect(SELECTION_BANNER_MEDIA.map(clip => clip.subject)).toEqual(["man", "woman-black", "woman-white"]);
-    expect(new Set(SELECTION_BANNER_MEDIA.map(clip => clip.src)).size).toBe(3);
+    expect(SELECTION_BANNER_MEDIA.map(clip => clip.id)).toEqual(["vitrine-services-01", "vitrine-services-02", "vitrine-services-03", "vitrine-services-04", "vitrine-services-05"]);
+    expect(new Set(SELECTION_BANNER_MEDIA.map(clip => clip.src)).size).toBe(5);
   });
 
   it("plays silently and does not change before the video ends", () => {
@@ -37,13 +37,13 @@ describe("Selection service backdrop", () => {
     expect(container.querySelector(".premium-media-current")?.getAttribute("src")).toBe(SELECTION_BANNER_MEDIA[0].src);
   });
 
-  it("advances at the real end through the three clips then returns to the man", () => {
+  it("advances at the real end through the five clips then returns to the first", () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
     const { container } = render(<ServiceBannerBackdrop />);
     const initial = container.querySelector("video");
     if (!initial) throw new Error("Missing initial video");
     fireEvent.loadedData(initial);
-    for (const index of [1, 2, 0]) {
+    for (const index of [1, 2, 3, 4, 0]) {
       const current = container.querySelector("video.premium-media-current");
       if (!current) throw new Error("Missing current video");
       fireEvent.ended(current);

@@ -1,1 +1,2 @@
 - Moments rows list every retired clip (code lists, admin-hidden slideshow clips, git-recovered pointers in src/data/momentsArchive.json and src/assets/moments-archive) with no count limit; players use preload=none and play one at a time.
+- Selection/Cinéma service section: centred Partenaires button with the owner's services-showcase clips below it; retired Selection backdrop clips are listed on Moments.

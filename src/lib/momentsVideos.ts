@@ -1,6 +1,7 @@
 import { MOMENTS_FROM_SLIDESHOW, GENERATED_BACKGROUND_SCENES } from "@/lib/generatedBackgroundScenes";
 import { RETIRED_FROM_PLAYER, FORMER_PLAYER_CLIPS, PLAYER_CLIPS } from "@/lib/footerBannerMedia";
 
+import { RETIRED_SELECTION_BACKDROP } from "@/lib/selectionBannerMedia";
 import archiveUrls from "@/data/momentsArchive.json";
 
 const archivePointers = import.meta.glob<{ url: string }>("@/assets/moments-archive/*.mp4.asset.json", { eager: true, import: "default" });
@@ -23,6 +24,7 @@ export function buildMomentsVideos(extra: Raw[] = []): MomentsVideo[] {
     ...[...archiveUrls, ...Object.values(archivePointers).map((p) => p.url)].map((url, i) => ({ id: `moment-archive-${i + 1}`, name: "", url, poster: undefined as string | undefined })),
     ...RETIRED_FROM_PLAYER.filter((c): c is { id: string | undefined; url: string } => Boolean(c.url) && isVideo(c.url!))
       .map((c, i) => ({ id: c.id ?? `moment-${i}`, name: "", url: c.url, poster: undefined as string | undefined })),
+    ...RETIRED_SELECTION_BACKDROP,
     ...extra,
   ];
   const active = new Set([...GENERATED_BACKGROUND_SCENES, ...PLAYER_CLIPS].map((c) => c.url));

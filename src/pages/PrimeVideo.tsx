@@ -1200,7 +1200,7 @@ const PrimeVideo = () => {
       </section>
 
       <CinemaMoviesSection />
-      <ServicePromotions />
+      <ServicePromotions videoBackdrop />
     </PageShell>
   );
 };

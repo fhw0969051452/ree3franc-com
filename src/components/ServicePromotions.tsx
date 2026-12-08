@@ -12,7 +12,6 @@ export function ServicePromotions({ partners = false, videoBackdrop = false }: {
   const prefix = locale === "fr" ? "" : `/${locale}`;
   return (
     <section className="pearl-edge-banner relative isolate overflow-hidden py-16" aria-label={PARTNER_LABELS[locale]}>
-      {videoBackdrop && <ServiceBannerBackdrop />}
       <div className="container relative z-10 mx-auto px-4">
         {!partners && <h2 className="mb-8 text-2xl font-bold text-foreground">Central 20158 · {PARTNER_LABELS[locale]}</h2>}
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -22,7 +21,10 @@ export function ServicePromotions({ partners = false, videoBackdrop = false }: {
             <Button asChild variant="outline" className="capture-pill max-w-full whitespace-normal text-start"><Link to={`${prefix}${service.path}`}><span className="capture-pill-text">{t(service.key)}</span><ArrowUpRight aria-hidden="true" /></Link></Button>
           </article>)}
         </div>
-        {!partners && <Button asChild variant="outline" className="capture-pill mt-4"><Link to={`${prefix}/partenaires`}><span className="capture-pill-text">{PARTNER_LABELS[locale]}</span><ArrowUpRight aria-hidden="true" /></Link></Button>}
+        {!partners && <div className="mt-6 flex flex-col items-center gap-4" data-testid="services-partners-centre">
+          <Button asChild variant="outline" className="capture-pill"><Link to={`${prefix}/partenaires`}><span className="capture-pill-text">{PARTNER_LABELS[locale]}</span><ArrowUpRight aria-hidden="true" /></Link></Button>
+          {videoBackdrop && <ServiceBannerBackdrop className="pointer-events-none relative aspect-video w-full max-w-2xl overflow-hidden rounded-xl" fit="object-contain" />}
+        </div>}
       </div>
     </section>
   );

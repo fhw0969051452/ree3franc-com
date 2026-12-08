@@ -117,9 +117,10 @@ html:root:not([data-glass-finish="legacy"]) {
     0 3px 0 -1px hsl(var(--rubric-neon-core) / .35),
     0 6px 8px -4px color-mix(in srgb, var(--luxury-b) 60%, transparent),
     0 8px 12px -7px color-mix(in srgb, var(--luxury-a) 50%, transparent);
+  /* Fields follow the chosen palette (--primary) on neutral smoked glass, never a fixed green. */
   --pearl-field-surface: linear-gradient(160deg,
-    color-mix(in srgb, var(--luxury-a) 24%, hsl(var(--rubric-neon-core) / .84)),
-    color-mix(in srgb, var(--luxury-b) 20%, hsl(var(--rubric-neon-core) / .9)));
+    color-mix(in srgb, hsl(var(--primary)) 22%, rgba(14, 16, 22, .82)),
+    color-mix(in srgb, hsl(var(--primary)) 12%, rgba(8, 10, 14, .88)));
 }
 
 
@@ -173,11 +174,11 @@ html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):
   color: hsl(var(--rubric-neon-white)) !important;
   -webkit-text-fill-color: currentColor !important;
   text-shadow: var(--pearl-reading-relief) !important;
-  border-color: var(--luxury-glass-rim) !important;
-  box-shadow: inset 0 2px 2px hsl(var(--rubric-neon-white) / .65), inset 0 -2px 2px hsl(var(--rubric-neon-white) / .3), 0 3px 0 hsl(var(--rubric-neon-core) / .4) !important;
+  border-color: color-mix(in srgb, hsl(var(--primary)) 55%, rgba(255, 255, 255, .6)) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .35), 0 2px 6px rgba(0, 0, 0, .3) !important;
 }
 html:root:not([data-glass-finish="legacy"]) body select option {
-  background: hsl(var(--rubric-neon-core));
+  background: #111318;
   color: hsl(var(--rubric-neon-white));
 }
 html:root:not([data-glass-finish="legacy"]) body :is(input, textarea):not(.auth-form-scope input)::placeholder {

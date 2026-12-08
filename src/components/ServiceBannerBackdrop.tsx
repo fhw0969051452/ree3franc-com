@@ -3,7 +3,7 @@ import { CrossfadeMedia } from "@/components/CrossfadeMedia";
 import { SELECTION_BANNER_MEDIA } from "@/lib/selectionBannerMedia";
 
 /** Silent, viewport-aware backdrop; only a native ended event advances the sequence. */
-export function ServiceBannerBackdrop() {
+export function ServiceBannerBackdrop({ className, fit = "object-cover" }: { className?: string; fit?: string } = {}) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -24,13 +24,13 @@ export function ServiceBannerBackdrop() {
   }, []);
 
   return (
-    <div ref={ref} className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true" data-testid="selection-service-backdrop">
+    <div ref={ref} className={className ?? "pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"} aria-hidden="true" title={clip.name} data-testid="selection-service-backdrop">
       {loaded && <CrossfadeMedia
         id={clip.id}
         src={clip.src}
         kind="video"
         poster={clip.poster}
-        className="h-full w-full object-cover"
+        className={`h-full w-full ${fit}`}
         playing={visible}
         muted
         smoothFade
