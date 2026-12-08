@@ -1,11 +1,1410 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>Cinéma anime ree3franc</title>
+    <title>Cinéma anime — animeofficiel.com</title>
     <link>https://ree3franc.com/cinema</link>
-    <description>Cinéma anime ree3franc — ree3franc</description>
+    <description>Cinéma anime — animeofficiel.com — animeofficiel.com</description>
     <language>fr</language>
-    <lastBuildDate>Wed, 21 Oct 2026 13:02:28 GMT</lastBuildDate>
-
+    <lastBuildDate>Tue, 08 Dec 2026 12:47:31 GMT</lastBuildDate>
+    <item>
+      <title>Attack on Titan</title>
+      <link>https://ree3franc.com/cinema?id=16498</link>
+      <guid isPermaLink="false">prime-16498</guid>
+      <description>Attack on Titan — 2013</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/16498-8jpFCOcDmneX.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Demon Slayer: Kimetsu no Yaiba</title>
+      <link>https://ree3franc.com/cinema?id=101922</link>
+      <guid isPermaLink="false">prime-101922</guid>
+      <description>Demon Slayer: Kimetsu no Yaiba — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg" medium="image" />
+    </item>
+    <item>
+      <title>JUJUTSU KAISEN</title>
+      <link>https://ree3franc.com/cinema?id=113415</link>
+      <guid isPermaLink="false">prime-113415</guid>
+      <description>JUJUTSU KAISEN — 2020</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Death Note</title>
+      <link>https://ree3franc.com/cinema?id=1535</link>
+      <guid isPermaLink="false">prime-1535</guid>
+      <description>Death Note — 2006</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/1535.jpg" medium="image" />
+    </item>
+    <item>
+      <title>My Hero Academia</title>
+      <link>https://ree3franc.com/cinema?id=21459</link>
+      <guid isPermaLink="false">prime-21459</guid>
+      <description>My Hero Academia — 2016</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21459-yeVkolGKdGUV.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Hunter x Hunter (2011)</title>
+      <link>https://ree3franc.com/cinema?id=11061</link>
+      <guid isPermaLink="false">prime-11061</guid>
+      <description>Hunter x Hunter (2011) — 2011</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg" medium="image" />
+    </item>
+    <item>
+      <title>One-Punch Man</title>
+      <link>https://ree3franc.com/cinema?id=21087</link>
+      <guid isPermaLink="false">prime-21087</guid>
+      <description>One-Punch Man — 2015</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21087-sHb9zUZFsHe1.jpg" medium="image" />
+    </item>
+    <item>
+      <title>ONE PIECE</title>
+      <link>https://ree3franc.com/cinema?id=21</link>
+      <guid isPermaLink="false">prime-21</guid>
+      <description>ONE PIECE — 1999</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Tokyo Ghoul</title>
+      <link>https://ree3franc.com/cinema?id=20605</link>
+      <guid isPermaLink="false">prime-20605</guid>
+      <description>Tokyo Ghoul — 2014</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20605-RCJ7M71zLmrh.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Attack on Titan Season 2</title>
+      <link>https://ree3franc.com/cinema?id=20958</link>
+      <guid isPermaLink="false">prime-20958</guid>
+      <description>Attack on Titan Season 2 — 2017</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20958-Y7eQdz9VENBD.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Fullmetal Alchemist: Brotherhood</title>
+      <link>https://ree3franc.com/cinema?id=5114</link>
+      <guid isPermaLink="false">prime-5114</guid>
+      <description>Fullmetal Alchemist: Brotherhood — 2009</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/5114-q0V5URebphSG.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Naruto</title>
+      <link>https://ree3franc.com/cinema?id=20</link>
+      <guid isPermaLink="false">prime-20</guid>
+      <description>Naruto — 2002</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20-HHxhPj5JD13a.jpg" medium="image" />
+    </item>
+    <item>
+      <title>A Silent Voice</title>
+      <link>https://ree3franc.com/cinema?id=20954</link>
+      <guid isPermaLink="false">prime-20954</guid>
+      <description>A Silent Voice — 2016</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20954-f30bHMXa5Qoe.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Sword Art Online</title>
+      <link>https://ree3franc.com/cinema?id=11757</link>
+      <guid isPermaLink="false">prime-11757</guid>
+      <description>Sword Art Online — 2012</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/11757-TlEEV9weG4Ag.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Your Name.</title>
+      <link>https://ree3franc.com/cinema?id=21519</link>
+      <guid isPermaLink="false">prime-21519</guid>
+      <description>Your Name. — 2016</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21519-1ayMXgNlmByb.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Attack on Titan Season 3</title>
+      <link>https://ree3franc.com/cinema?id=99147</link>
+      <guid isPermaLink="false">prime-99147</guid>
+      <description>Attack on Titan Season 3 — 2018</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/99147-HACsFVrynFf5.jpg" medium="image" />
+    </item>
+    <item>
+      <title>My Hero Academia Season 2</title>
+      <link>https://ree3franc.com/cinema?id=21856</link>
+      <guid isPermaLink="false">prime-21856</guid>
+      <description>My Hero Academia Season 2 — 2017</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21856-wtSHgeHFmzdG.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Attack on Titan Final Season</title>
+      <link>https://ree3franc.com/cinema?id=110277</link>
+      <guid isPermaLink="false">prime-110277</guid>
+      <description>Attack on Titan Final Season — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/110277-iuGn6F5bK1U1.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Chainsaw Man</title>
+      <link>https://ree3franc.com/cinema?id=127230</link>
+      <guid isPermaLink="false">prime-127230</guid>
+      <description>Chainsaw Man — 2022</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/127230-o8IRwCGVr9KW.jpg" medium="image" />
+    </item>
+    <item>
+      <title>The Promised Neverland</title>
+      <link>https://ree3franc.com/cinema?id=101759</link>
+      <guid isPermaLink="false">prime-101759</guid>
+      <description>The Promised Neverland — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/101759-MhlCoeqnODso.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Mob Psycho 100</title>
+      <link>https://ree3franc.com/cinema?id=21507</link>
+      <guid isPermaLink="false">prime-21507</guid>
+      <description>Mob Psycho 100 — 2016</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21507-Qx8bGsLXUgLo.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Re:ZERO -Starting Life in Another World-</title>
+      <link>https://ree3franc.com/cinema?id=21355</link>
+      <guid isPermaLink="false">prime-21355</guid>
+      <description>Re:ZERO -Starting Life in Another World- — 2016</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21355-f9SjOfEJMk5P.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Assassination Classroom</title>
+      <link>https://ree3franc.com/cinema?id=20755</link>
+      <guid isPermaLink="false">prime-20755</guid>
+      <description>Assassination Classroom — 2015</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20755-D4ipww9U8YkC.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Your lie in April</title>
+      <link>https://ree3franc.com/cinema?id=20665</link>
+      <guid isPermaLink="false">prime-20665</guid>
+      <description>Your lie in April — 2014</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20665-j4kSsfhfkM24.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Attack on Titan Season 3 Part 2</title>
+      <link>https://ree3franc.com/cinema?id=104578</link>
+      <guid isPermaLink="false">prime-104578</guid>
+      <description>Attack on Titan Season 3 Part 2 — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/104578-z7SadpYEuAsy.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Naruto: Shippuden</title>
+      <link>https://ree3franc.com/cinema?id=1735</link>
+      <guid isPermaLink="false">prime-1735</guid>
+      <description>Naruto: Shippuden — 2007</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/1735.jpg" medium="image" />
+    </item>
+    <item>
+      <title>ERASED</title>
+      <link>https://ree3franc.com/cinema?id=21234</link>
+      <guid isPermaLink="false">prime-21234</guid>
+      <description>ERASED — 2016</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21234-7lfSSPoMmwr2.jpg" medium="image" />
+    </item>
+    <item>
+      <title>My Hero Academia Season 3</title>
+      <link>https://ree3franc.com/cinema?id=100166</link>
+      <guid isPermaLink="false">prime-100166</guid>
+      <description>My Hero Academia Season 3 — 2018</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/100166-k7RXwN5vZg0r.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Steins;Gate</title>
+      <link>https://ree3franc.com/cinema?id=9253</link>
+      <guid isPermaLink="false">prime-9253</guid>
+      <description>Steins;Gate — 2011</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/n9253-JIhmKgBKsWUN.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Black Clover</title>
+      <link>https://ree3franc.com/cinema?id=97940</link>
+      <guid isPermaLink="false">prime-97940</guid>
+      <description>Black Clover — 2017</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/97940-1URQdQ4U1a0b.jpg" medium="image" />
+    </item>
+    <item>
+      <title>HAIKYU!!</title>
+      <link>https://ree3franc.com/cinema?id=20464</link>
+      <guid isPermaLink="false">prime-20464</guid>
+      <description>HAIKYU!! — 2014</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20464-PpYjO9cPN1gs.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Rascal Does Not Dream of Bunny Girl Senpai</title>
+      <link>https://ree3franc.com/cinema?id=101291</link>
+      <guid isPermaLink="false">prime-101291</guid>
+      <description>Rascal Does Not Dream of Bunny Girl Senpai — 2018</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/n101291-fqIUvQ6apEtD.jpg" medium="image" />
+    </item>
+    <item>
+      <title>SPY x FAMILY</title>
+      <link>https://ree3franc.com/cinema?id=140960</link>
+      <guid isPermaLink="false">prime-140960</guid>
+      <description>SPY x FAMILY — 2022</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/140960-Z7xSvkRxHKfj.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Kaguya-sama: Love is War</title>
+      <link>https://ree3franc.com/cinema?id=101921</link>
+      <guid isPermaLink="false">prime-101921</guid>
+      <description>Kaguya-sama: Love is War — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/101921-GgvvFhlNhzlF.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Dr. STONE</title>
+      <link>https://ree3franc.com/cinema?id=105333</link>
+      <guid isPermaLink="false">prime-105333</guid>
+      <description>Dr. STONE — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/105333-KWKGvBM8Hyga.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Vinland Saga</title>
+      <link>https://ree3franc.com/cinema?id=101348</link>
+      <guid isPermaLink="false">prime-101348</guid>
+      <description>Vinland Saga — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/101348-pivKKffCAwAY.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Violet Evergarden</title>
+      <link>https://ree3franc.com/cinema?id=21827</link>
+      <guid isPermaLink="false">prime-21827</guid>
+      <description>Violet Evergarden — 2018</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21827-ROucgYiiiSpR.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Horimiya</title>
+      <link>https://ree3franc.com/cinema?id=124080</link>
+      <guid isPermaLink="false">prime-124080</guid>
+      <description>Horimiya — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/124080-ARyLAHHgikRq.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Toradora!</title>
+      <link>https://ree3franc.com/cinema?id=4224</link>
+      <guid isPermaLink="false">prime-4224</guid>
+      <description>Toradora! — 2008</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/4224-iPUOHdMde27j.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Akame ga Kill!</title>
+      <link>https://ree3franc.com/cinema?id=20613</link>
+      <guid isPermaLink="false">prime-20613</guid>
+      <description>Akame ga Kill! — 2014</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20613-CoEQF4qKiWDX.jpg" medium="image" />
+    </item>
+    <item>
+      <title>No Game, No Life</title>
+      <link>https://ree3franc.com/cinema?id=19815</link>
+      <guid isPermaLink="false">prime-19815</guid>
+      <description>No Game, No Life — 2014</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/19815-BqbuD0wyBS3P.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Noragami</title>
+      <link>https://ree3franc.com/cinema?id=20447</link>
+      <guid isPermaLink="false">prime-20447</guid>
+      <description>Noragami — 2014</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20447-nlgQQzcgWbgw.jpg" medium="image" />
+    </item>
+    <item>
+      <title>My Hero Academia Season 4</title>
+      <link>https://ree3franc.com/cinema?id=104276</link>
+      <guid isPermaLink="false">prime-104276</guid>
+      <description>My Hero Academia Season 4 — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/104276-PQO1pcNzzWT0.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Bleach</title>
+      <link>https://ree3franc.com/cinema?id=269</link>
+      <guid isPermaLink="false">prime-269</guid>
+      <description>Bleach — 2004</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg" medium="image" />
+    </item>
+    <item>
+      <title>The Seven Deadly Sins</title>
+      <link>https://ree3franc.com/cinema?id=20789</link>
+      <guid isPermaLink="false">prime-20789</guid>
+      <description>The Seven Deadly Sins — 2014</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20789-qwG9GcxIrmVE.jpg" medium="image" />
+    </item>
+    <item>
+      <title>KONOSUBA -God's blessing on this wonderful world!</title>
+      <link>https://ree3franc.com/cinema?id=21202</link>
+      <guid isPermaLink="false">prime-21202</guid>
+      <description>KONOSUBA -God's blessing on this wonderful world! — 2016</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21202-UWijdV7RMnXo.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train</title>
+      <link>https://ree3franc.com/cinema?id=112151</link>
+      <guid isPermaLink="false">prime-112151</guid>
+      <description>Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train — 2020</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/112151-eHCBz19nf2yC.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Code Geass: Lelouch of the Rebellion</title>
+      <link>https://ree3franc.com/cinema?id=1575</link>
+      <guid isPermaLink="false">prime-1575</guid>
+      <description>Code Geass: Lelouch of the Rebellion — 2006</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/1575.jpg" medium="image" />
+    </item>
+    <item>
+      <title>DARLING in the FRANXX</title>
+      <link>https://ree3franc.com/cinema?id=99423</link>
+      <guid isPermaLink="false">prime-99423</guid>
+      <description>DARLING in the FRANXX — 2018</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/99423-OQfem628gdxD.jpg" medium="image" />
+    </item>
+    <item>
+      <title>JUJUTSU KAISEN Season 2</title>
+      <link>https://ree3franc.com/cinema?id=145064</link>
+      <guid isPermaLink="false">prime-145064</guid>
+      <description>JUJUTSU KAISEN Season 2 — 2023</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/145064-esDtAY2He7sk.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Parasyte -the maxim-</title>
+      <link>https://ree3franc.com/cinema?id=20623</link>
+      <guid isPermaLink="false">prime-20623</guid>
+      <description>Parasyte -the maxim- — 2014</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20623-xb9PPf8rGOsG.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Neon Genesis Evangelion</title>
+      <link>https://ree3franc.com/cinema?id=30</link>
+      <guid isPermaLink="false">prime-30</guid>
+      <description>Neon Genesis Evangelion — 1995</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/30-gEMoHHIqxDgN.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Frieren: Beyond Journey’s End</title>
+      <link>https://ree3franc.com/cinema?id=154587</link>
+      <guid isPermaLink="false">prime-154587</guid>
+      <description>Frieren: Beyond Journey’s End — 2023</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/154587-ivXNJ23SM1xB.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Demon Slayer: Kimetsu no Yaiba Entertainment District Arc</title>
+      <link>https://ree3franc.com/cinema?id=142329</link>
+      <guid isPermaLink="false">prime-142329</guid>
+      <description>Demon Slayer: Kimetsu no Yaiba Entertainment District Arc — 2022</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/142329-i413SzLmToZN.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Fire Force</title>
+      <link>https://ree3franc.com/cinema?id=105310</link>
+      <guid isPermaLink="false">prime-105310</guid>
+      <description>Fire Force — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/105310-ygGL9yweZM2Q.jpg" medium="image" />
+    </item>
+    <item>
+      <title>JoJo's Bizarre Adventure (TV)</title>
+      <link>https://ree3franc.com/cinema?id=14719</link>
+      <guid isPermaLink="false">prime-14719</guid>
+      <description>JoJo's Bizarre Adventure (TV) — 2012</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/14719-m7Hv2AxcNNjM.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Spirited Away</title>
+      <link>https://ree3franc.com/cinema?id=199</link>
+      <guid isPermaLink="false">prime-199</guid>
+      <description>Spirited Away — 2001</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/199-Sm2RU5PSqw7T.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Cowboy Bebop</title>
+      <link>https://ree3franc.com/cinema?id=1</link>
+      <guid isPermaLink="false">prime-1</guid>
+      <description>Cowboy Bebop — 1998</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/1-OquNCNB6srGe.jpg" medium="image" />
+    </item>
+    <item>
+      <title>That Time I Got Reincarnated as a Slime</title>
+      <link>https://ree3franc.com/cinema?id=101280</link>
+      <guid isPermaLink="false">prime-101280</guid>
+      <description>That Time I Got Reincarnated as a Slime — 2018</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/101280-9t7J3774n955.jpg" medium="image" />
+    </item>
+    <item>
+      <title>One-Punch Man Season 2</title>
+      <link>https://ree3franc.com/cinema?id=97668</link>
+      <guid isPermaLink="false">prime-97668</guid>
+      <description>One-Punch Man Season 2 — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/97668-8Yo3iH2fxbKR.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Death Parade</title>
+      <link>https://ree3franc.com/cinema?id=20931</link>
+      <guid isPermaLink="false">prime-20931</guid>
+      <description>Death Parade — 2015</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20931-xDhiTPZmtS3u.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Mushoku Tensei: Jobless Reincarnation</title>
+      <link>https://ree3franc.com/cinema?id=108465</link>
+      <guid isPermaLink="false">prime-108465</guid>
+      <description>Mushoku Tensei: Jobless Reincarnation — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/108465-RgsRpTMhP9Sv.jpg" medium="image" />
+    </item>
+    <item>
+      <title>The Rising of the Shield Hero</title>
+      <link>https://ree3franc.com/cinema?id=99263</link>
+      <guid isPermaLink="false">prime-99263</guid>
+      <description>The Rising of the Shield Hero — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/99263-IwkmdCTsDY1t.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Blue Exorcist</title>
+      <link>https://ree3franc.com/cinema?id=9919</link>
+      <guid isPermaLink="false">prime-9919</guid>
+      <description>Blue Exorcist — 2011</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/9919-S5idQm3GbZ80.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Solo Leveling</title>
+      <link>https://ree3franc.com/cinema?id=151807</link>
+      <guid isPermaLink="false">prime-151807</guid>
+      <description>Solo Leveling — 2024</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/151807-37yfQA3ym8PA.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Kakegurui</title>
+      <link>https://ree3franc.com/cinema?id=98314</link>
+      <guid isPermaLink="false">prime-98314</guid>
+      <description>Kakegurui — 2017</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/98314-gwgiHiJOj2ls.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Sword Art Online II</title>
+      <link>https://ree3franc.com/cinema?id=20594</link>
+      <guid isPermaLink="false">prime-20594</guid>
+      <description>Sword Art Online II — 2014</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20594-BZOLwqidcS1G.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Classroom of the Elite</title>
+      <link>https://ree3franc.com/cinema?id=98659</link>
+      <guid isPermaLink="false">prime-98659</guid>
+      <description>Classroom of the Elite — 2017</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/98659-u46B5RCNl9il.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Mob Psycho 100 II</title>
+      <link>https://ree3franc.com/cinema?id=101338</link>
+      <guid isPermaLink="false">prime-101338</guid>
+      <description>Mob Psycho 100 II — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/101338-Rl54Qhx71dUq.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Tokyo Revengers</title>
+      <link>https://ree3franc.com/cinema?id=120120</link>
+      <guid isPermaLink="false">prime-120120</guid>
+      <description>Tokyo Revengers — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/120120-UDYgoHA69peT.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Attack on Titan Final Season Part 2</title>
+      <link>https://ree3franc.com/cinema?id=131681</link>
+      <guid isPermaLink="false">prime-131681</guid>
+      <description>Attack on Titan Final Season Part 2 — 2022</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/131681-3tNurPRsqsfz.jpg" medium="image" />
+    </item>
+    <item>
+      <title>JUJUTSU KAISEN 0</title>
+      <link>https://ree3franc.com/cinema?id=131573</link>
+      <guid isPermaLink="false">prime-131573</guid>
+      <description>JUJUTSU KAISEN 0 — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/131573-3veuVz5p0z2I.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Angel Beats!</title>
+      <link>https://ree3franc.com/cinema?id=6547</link>
+      <guid isPermaLink="false">prime-6547</guid>
+      <description>Angel Beats! — 2010</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/6547-YUUiSjKyxxeQ.jpg" medium="image" />
+    </item>
+    <item>
+      <title>My Dress-Up Darling</title>
+      <link>https://ree3franc.com/cinema?id=132405</link>
+      <guid isPermaLink="false">prime-132405</guid>
+      <description>My Dress-Up Darling — 2022</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/132405-LnPQaqaksEpN.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Charlotte</title>
+      <link>https://ree3franc.com/cinema?id=20997</link>
+      <guid isPermaLink="false">prime-20997</guid>
+      <description>Charlotte — 2015</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20997-nE9VyUa08vS0.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Kaguya-sama: Love is War?</title>
+      <link>https://ree3franc.com/cinema?id=112641</link>
+      <guid isPermaLink="false">prime-112641</guid>
+      <description>Kaguya-sama: Love is War? — 2020</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/112641-mKZe0zng0ndV.jpg" medium="image" />
+    </item>
+    <item>
+      <title>The Future Diary</title>
+      <link>https://ree3franc.com/cinema?id=10620</link>
+      <guid isPermaLink="false">prime-10620</guid>
+      <description>The Future Diary — 2011</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/10620-CsZ2FFSbGpqV.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Bungo Stray Dogs</title>
+      <link>https://ree3franc.com/cinema?id=21311</link>
+      <guid isPermaLink="false">prime-21311</guid>
+      <description>Bungo Stray Dogs — 2016</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21311-oVJYXoU38Lm5.jpg" medium="image" />
+    </item>
+    <item>
+      <title>My Hero Academia Season 5</title>
+      <link>https://ree3franc.com/cinema?id=117193</link>
+      <guid isPermaLink="false">prime-117193</guid>
+      <description>My Hero Academia Season 5 — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/117193-37OySoeOMN0z.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Kill la Kill</title>
+      <link>https://ree3franc.com/cinema?id=18679</link>
+      <guid isPermaLink="false">prime-18679</guid>
+      <description>Kill la Kill — 2013</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/18679-rpC99hxBxaMn.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Cyberpunk: Edgerunners</title>
+      <link>https://ree3franc.com/cinema?id=120377</link>
+      <guid isPermaLink="false">prime-120377</guid>
+      <description>Cyberpunk: Edgerunners — 2022</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/120377-c15oLS8CA31s.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Overlord</title>
+      <link>https://ree3franc.com/cinema?id=20832</link>
+      <guid isPermaLink="false">prime-20832</guid>
+      <description>Overlord — 2015</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20832-NswCiSYMoI2k.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Tokyo Ghoul √A</title>
+      <link>https://ree3franc.com/cinema?id=20850</link>
+      <guid isPermaLink="false">prime-20850</guid>
+      <description>Tokyo Ghoul √A — 2015</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20850-YjtRXQkNl0xz.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Made in Abyss</title>
+      <link>https://ree3franc.com/cinema?id=97986</link>
+      <guid isPermaLink="false">prime-97986</guid>
+      <description>Made in Abyss — 2017</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/97986-C55UnbJKB7ZF.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Food Wars!</title>
+      <link>https://ree3franc.com/cinema?id=20923</link>
+      <guid isPermaLink="false">prime-20923</guid>
+      <description>Food Wars! — 2015</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20923-9tFdZ5hIrRiF.png" medium="image" />
+    </item>
+    <item>
+      <title>HAIKYU!! 2nd Season</title>
+      <link>https://ree3franc.com/cinema?id=20992</link>
+      <guid isPermaLink="false">prime-20992</guid>
+      <description>HAIKYU!! 2nd Season — 2015</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20992-QMdqxEjAIAit.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Is It Wrong to Try to Pick Up Girls in a Dungeon?</title>
+      <link>https://ree3franc.com/cinema?id=20920</link>
+      <guid isPermaLink="false">prime-20920</guid>
+      <description>Is It Wrong to Try to Pick Up Girls in a Dungeon? — 2015</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20920-QZeO1gVTQSUZ.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Soul Eater</title>
+      <link>https://ree3franc.com/cinema?id=3588</link>
+      <guid isPermaLink="false">prime-3588</guid>
+      <description>Soul Eater — 2008</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/3588-rpnVOMaLD3is.jpg" medium="image" />
+    </item>
+    <item>
+      <title>DAN DA DAN</title>
+      <link>https://ree3franc.com/cinema?id=171018</link>
+      <guid isPermaLink="false">prime-171018</guid>
+      <description>DAN DA DAN — 2024</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/171018-SpwPNAduszXl.jpg" medium="image" />
+    </item>
+    <item>
+      <title>The Devil is a Part-Timer!</title>
+      <link>https://ree3franc.com/cinema?id=15809</link>
+      <guid isPermaLink="false">prime-15809</guid>
+      <description>The Devil is a Part-Timer! — 2013</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/15809-kX2mopBGBw6g.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Anohana: The Flower We Saw That Day</title>
+      <link>https://ree3franc.com/cinema?id=9989</link>
+      <guid isPermaLink="false">prime-9989</guid>
+      <description>Anohana: The Flower We Saw That Day — 2011</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/9989-pyr6rXlV1oAm.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Another</title>
+      <link>https://ree3franc.com/cinema?id=11111</link>
+      <guid isPermaLink="false">prime-11111</guid>
+      <description>Another — 2012</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/11111.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Re:ZERO -Starting Life in Another World- Season 2</title>
+      <link>https://ree3franc.com/cinema?id=108632</link>
+      <guid isPermaLink="false">prime-108632</guid>
+      <description>Re:ZERO -Starting Life in Another World- Season 2 — 2020</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/108632-yeLbrgPN4Oni.jpg" medium="image" />
+    </item>
+    <item>
+      <title>My Teen Romantic Comedy SNAFU</title>
+      <link>https://ree3franc.com/cinema?id=14813</link>
+      <guid isPermaLink="false">prime-14813</guid>
+      <description>My Teen Romantic Comedy SNAFU — 2013</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/14813-urImBxyWJUEw.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Gurren Lagann</title>
+      <link>https://ree3franc.com/cinema?id=2001</link>
+      <guid isPermaLink="false">prime-2001</guid>
+      <description>Gurren Lagann — 2007</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/2001-3eWhvkau8NV3.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Fairy Tail</title>
+      <link>https://ree3franc.com/cinema?id=6702</link>
+      <guid isPermaLink="false">prime-6702</guid>
+      <description>Fairy Tail — 2009</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/6702-VSHyctSAeUBS.jpg" medium="image" />
+    </item>
+    <item>
+      <title>I Want to Eat Your Pancreas</title>
+      <link>https://ree3franc.com/cinema?id=99750</link>
+      <guid isPermaLink="false">prime-99750</guid>
+      <description>I Want to Eat Your Pancreas — 2018</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/99750-KPFW2Jv03b2B.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Demon Slayer: Kimetsu no Yaiba Swordsmith Village Arc</title>
+      <link>https://ree3franc.com/cinema?id=145139</link>
+      <guid isPermaLink="false">prime-145139</guid>
+      <description>Demon Slayer: Kimetsu no Yaiba Swordsmith Village Arc — 2023</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/145139-V01Prh6UzfRk.jpg" medium="image" />
+    </item>
+    <item>
+      <title>KONOSUBA -God's blessing on this wonderful world! 2</title>
+      <link>https://ree3franc.com/cinema?id=21699</link>
+      <guid isPermaLink="false">prime-21699</guid>
+      <description>KONOSUBA -God's blessing on this wonderful world! 2 — 2017</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21699-1PwL1P4i61wP.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Dororo</title>
+      <link>https://ree3franc.com/cinema?id=101347</link>
+      <guid isPermaLink="false">prime-101347</guid>
+      <description>Dororo — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/n101347-tHurKfTlhtFl.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Assassination Classroom Second Season</title>
+      <link>https://ree3franc.com/cinema?id=21170</link>
+      <guid isPermaLink="false">prime-21170</guid>
+      <description>Assassination Classroom Second Season — 2016</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21170-3sLTirZD2J4K.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Hell’s Paradise</title>
+      <link>https://ree3franc.com/cinema?id=128893</link>
+      <guid isPermaLink="false">prime-128893</guid>
+      <description>Hell’s Paradise — 2023</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/128893-pAA7PjY8l7dy.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Code Geass: Lelouch of the Rebellion R2</title>
+      <link>https://ree3franc.com/cinema?id=2904</link>
+      <guid isPermaLink="false">prime-2904</guid>
+      <description>Code Geass: Lelouch of the Rebellion R2 — 2008</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/2904-X71fcvE83n3s.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Demon Slayer: Kimetsu no Yaiba Mugen Train Arc</title>
+      <link>https://ree3franc.com/cinema?id=129874</link>
+      <guid isPermaLink="false">prime-129874</guid>
+      <description>Demon Slayer: Kimetsu no Yaiba Mugen Train Arc — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/129874-3ipZzS50i9Ta.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Howl‘s Moving Castle</title>
+      <link>https://ree3franc.com/cinema?id=431</link>
+      <guid isPermaLink="false">prime-431</guid>
+      <description>Howl‘s Moving Castle — 2004</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/431-fLBlvTgdqLCz.jpg" medium="image" />
+    </item>
+    <item>
+      <title>HAIKYU!! 3rd Season</title>
+      <link>https://ree3franc.com/cinema?id=21698</link>
+      <guid isPermaLink="false">prime-21698</guid>
+      <description>HAIKYU!! 3rd Season — 2016</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21698-jVFRIHAENS5B.jpg" medium="image" />
+    </item>
+    <item>
+      <title>The Disastrous Life of Saiki K.</title>
+      <link>https://ree3franc.com/cinema?id=21804</link>
+      <guid isPermaLink="false">prime-21804</guid>
+      <description>The Disastrous Life of Saiki K. — 2016</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21804-K0xl0PE1PfHt.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Weathering With You</title>
+      <link>https://ree3franc.com/cinema?id=106286</link>
+      <guid isPermaLink="false">prime-106286</guid>
+      <description>Weathering With You — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/106286-3oKwiwjd7Wkm.jpg" medium="image" />
+    </item>
+    <item>
+      <title>PSYCHO-PASS</title>
+      <link>https://ree3franc.com/cinema?id=13601</link>
+      <guid isPermaLink="false">prime-13601</guid>
+      <description>PSYCHO-PASS — 2012</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/13601-YrCmS1oY4uBZ.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Love, Chunibyo &amp; Other Delusions</title>
+      <link>https://ree3franc.com/cinema?id=14741</link>
+      <guid isPermaLink="false">prime-14741</guid>
+      <description>Love, Chunibyo &amp; Other Delusions — 2012</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/14741-7RMdUd7tVfSu.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Devilman Crybaby</title>
+      <link>https://ree3franc.com/cinema?id=98460</link>
+      <guid isPermaLink="false">prime-98460</guid>
+      <description>Devilman Crybaby — 2018</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/98460-PwSHquwVu89n.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Hyouka</title>
+      <link>https://ree3franc.com/cinema?id=12189</link>
+      <guid isPermaLink="false">prime-12189</guid>
+      <description>Hyouka — 2012</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/12189-TG0peUcKFqur.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Fate/Zero</title>
+      <link>https://ree3franc.com/cinema?id=10087</link>
+      <guid isPermaLink="false">prime-10087</guid>
+      <description>Fate/Zero — 2011</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/10087-32MFY9VnJQ7I.jpg" medium="image" />
+    </item>
+    <item>
+      <title>JoJo's Bizarre Adventure: Stardust Crusaders</title>
+      <link>https://ree3franc.com/cinema?id=20474</link>
+      <guid isPermaLink="false">prime-20474</guid>
+      <description>JoJo's Bizarre Adventure: Stardust Crusaders — 2014</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20474-peBLuUVAzNC3.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Monster</title>
+      <link>https://ree3franc.com/cinema?id=19</link>
+      <guid isPermaLink="false">prime-19</guid>
+      <description>Monster — 2004</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/19-kJhwsB0Z97tL.jpg" medium="image" />
+    </item>
+    <item>
+      <title>The Apothecary Diaries</title>
+      <link>https://ree3franc.com/cinema?id=161645</link>
+      <guid isPermaLink="false">prime-161645</guid>
+      <description>The Apothecary Diaries — 2023</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/161645-oqzTZYIvviWI.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Bakemonogatari</title>
+      <link>https://ree3franc.com/cinema?id=5081</link>
+      <guid isPermaLink="false">prime-5081</guid>
+      <description>Bakemonogatari — 2009</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/n5081-0Zcn5GOFYHMc.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Dr. STONE: STONE WARS</title>
+      <link>https://ree3franc.com/cinema?id=113936</link>
+      <guid isPermaLink="false">prime-113936</guid>
+      <description>Dr. STONE: STONE WARS — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/113936-PpMtCY9kCwwV.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Tower of God</title>
+      <link>https://ree3franc.com/cinema?id=115230</link>
+      <guid isPermaLink="false">prime-115230</guid>
+      <description>Tower of God — 2020</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/115230-wjDIxW77TLv3.jpg" medium="image" />
+    </item>
+    <item>
+      <title>OSHI NO KO</title>
+      <link>https://ree3franc.com/cinema?id=150672</link>
+      <guid isPermaLink="false">prime-150672</guid>
+      <description>OSHI NO KO — 2023</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/150672-ISwoA0eS722H.jpg" medium="image" />
+    </item>
+    <item>
+      <title>86 EIGHTY-SIX</title>
+      <link>https://ree3franc.com/cinema?id=116589</link>
+      <guid isPermaLink="false">prime-116589</guid>
+      <description>86 EIGHTY-SIX — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/116589-SqwYWzaZCdD5.jpg" medium="image" />
+    </item>
+    <item>
+      <title>SPY x FAMILY Cour 2</title>
+      <link>https://ree3franc.com/cinema?id=142838</link>
+      <guid isPermaLink="false">prime-142838</guid>
+      <description>SPY x FAMILY Cour 2 — 2022</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/142838-tynuN00wxmKO.jpg" medium="image" />
+    </item>
+    <item>
+      <title>BLUE LOCK</title>
+      <link>https://ree3franc.com/cinema?id=137822</link>
+      <guid isPermaLink="false">prime-137822</guid>
+      <description>BLUE LOCK — 2022</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/137822-oevspckMGLuY.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Mushoku Tensei: Jobless Reincarnation Cour 2</title>
+      <link>https://ree3franc.com/cinema?id=127720</link>
+      <guid isPermaLink="false">prime-127720</guid>
+      <description>Mushoku Tensei: Jobless Reincarnation Cour 2 — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/127720-oBpHiMWQhFVN.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Seraph of the End: Vampire Reign</title>
+      <link>https://ree3franc.com/cinema?id=20829</link>
+      <guid isPermaLink="false">prime-20829</guid>
+      <description>Seraph of the End: Vampire Reign — 2015</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20829-1BRrVJAxlEKT.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Miss Kobayashi's Dragon Maid</title>
+      <link>https://ree3franc.com/cinema?id=21776</link>
+      <guid isPermaLink="false">prime-21776</guid>
+      <description>Miss Kobayashi's Dragon Maid — 2017</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21776-hI5smQyXFK7G.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Wotakoi: Love is Hard for Otaku</title>
+      <link>https://ree3franc.com/cinema?id=99578</link>
+      <guid isPermaLink="false">prime-99578</guid>
+      <description>Wotakoi: Love is Hard for Otaku — 2018</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/99578-8orFGgDq7NS8.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Puella Magi Madoka Magica</title>
+      <link>https://ree3franc.com/cinema?id=9756</link>
+      <guid isPermaLink="false">prime-9756</guid>
+      <description>Puella Magi Madoka Magica — 2011</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/9756-d5M8NffgJJHB.jpg" medium="image" />
+    </item>
+    <item>
+      <title>The Quintessential Quintuplets</title>
+      <link>https://ree3franc.com/cinema?id=103572</link>
+      <guid isPermaLink="false">prime-103572</guid>
+      <description>The Quintessential Quintuplets — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/103572-qRtBguYOOR2j.jpg" medium="image" />
+    </item>
+    <item>
+      <title>That Time I Got Reincarnated as a Slime Season 2</title>
+      <link>https://ree3franc.com/cinema?id=108511</link>
+      <guid isPermaLink="false">prime-108511</guid>
+      <description>That Time I Got Reincarnated as a Slime Season 2 — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/108511-lcP2j3XlKERG.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Komi Can’t Communicate</title>
+      <link>https://ree3franc.com/cinema?id=133965</link>
+      <guid isPermaLink="false">prime-133965</guid>
+      <description>Komi Can’t Communicate — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/133965-spTi0WE7jR0r.jpg" medium="image" />
+    </item>
+    <item>
+      <title>The Eminence in Shadow</title>
+      <link>https://ree3franc.com/cinema?id=130298</link>
+      <guid isPermaLink="false">prime-130298</guid>
+      <description>The Eminence in Shadow — 2022</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/130298-9yxFlFvKMwRk.jpg" medium="image" />
+    </item>
+    <item>
+      <title>The Promised Neverland Season 2</title>
+      <link>https://ree3franc.com/cinema?id=108725</link>
+      <guid isPermaLink="false">prime-108725</guid>
+      <description>The Promised Neverland Season 2 — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/108725-lg940Urvxzfu.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Solo Leveling Season 2 -Arise from the Shadow-</title>
+      <link>https://ree3franc.com/cinema?id=176496</link>
+      <guid isPermaLink="false">prime-176496</guid>
+      <description>Solo Leveling Season 2 -Arise from the Shadow- — 2025</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/176496-5oY4k2NRqlYs.jpg" medium="image" />
+    </item>
+    <item>
+      <title>To Your Eternity</title>
+      <link>https://ree3franc.com/cinema?id=114535</link>
+      <guid isPermaLink="false">prime-114535</guid>
+      <description>To Your Eternity — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/114535-ASUprf4AsNwC.jpg" medium="image" />
+    </item>
+    <item>
+      <title>JoJo's Bizarre Adventure: Diamond is Unbreakable</title>
+      <link>https://ree3franc.com/cinema?id=21450</link>
+      <guid isPermaLink="false">prime-21450</guid>
+      <description>JoJo's Bizarre Adventure: Diamond is Unbreakable — 2016</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21450-5mgIkvOWnF9Z.jpg" medium="image" />
+    </item>
+    <item>
+      <title>High School DxD</title>
+      <link>https://ree3franc.com/cinema?id=11617</link>
+      <guid isPermaLink="false">prime-11617</guid>
+      <description>High School DxD — 2012</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/11617-oLkTAGcyAwcU.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Re:ZERO -Starting Life in Another World- Season 2 Part 2</title>
+      <link>https://ree3franc.com/cinema?id=119661</link>
+      <guid isPermaLink="false">prime-119661</guid>
+      <description>Re:ZERO -Starting Life in Another World- Season 2 Part 2 — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/119661-9C7DvtL7yfCu.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Fruits Basket (2019)</title>
+      <link>https://ree3franc.com/cinema?id=105334</link>
+      <guid isPermaLink="false">prime-105334</guid>
+      <description>Fruits Basket (2019) — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/105334-dPfrCyZ8GkOI.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Noragami Aragoto</title>
+      <link>https://ree3franc.com/cinema?id=21128</link>
+      <guid isPermaLink="false">prime-21128</guid>
+      <description>Noragami Aragoto — 2015</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21128-CulsnPASGUoe.jpg" medium="image" />
+    </item>
+    <item>
+      <title>BANANA FISH</title>
+      <link>https://ree3franc.com/cinema?id=100388</link>
+      <guid isPermaLink="false">prime-100388</guid>
+      <description>BANANA FISH — 2018</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/100388-CR4PUEz1Nzsl.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Tokyo Ghoul:re</title>
+      <link>https://ree3franc.com/cinema?id=100240</link>
+      <guid isPermaLink="false">prime-100240</guid>
+      <description>Tokyo Ghoul:re — 2018</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/100240-aHnY7a5EutPU.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Rent-a-Girlfriend</title>
+      <link>https://ree3franc.com/cinema?id=113813</link>
+      <guid isPermaLink="false">prime-113813</guid>
+      <description>Rent-a-Girlfriend — 2020</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/113813-Al8VofQuNQHV.jpg" medium="image" />
+    </item>
+    <item>
+      <title>GOBLIN SLAYER</title>
+      <link>https://ree3franc.com/cinema?id=101165</link>
+      <guid isPermaLink="false">prime-101165</guid>
+      <description>GOBLIN SLAYER — 2018</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/101165-bXPZrNiQGPHd.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Princess Mononoke</title>
+      <link>https://ree3franc.com/cinema?id=164</link>
+      <guid isPermaLink="false">prime-164</guid>
+      <description>Princess Mononoke — 1997</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/164-Aj6MINy7VTfs.jpg" medium="image" />
+    </item>
+    <item>
+      <title>JoJo's Bizarre Adventure: Golden Wind</title>
+      <link>https://ree3franc.com/cinema?id=102883</link>
+      <guid isPermaLink="false">prime-102883</guid>
+      <description>JoJo's Bizarre Adventure: Golden Wind — 2018</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/102883-8ffuBLnY5vNR.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Fire Force Season 2</title>
+      <link>https://ree3franc.com/cinema?id=114236</link>
+      <guid isPermaLink="false">prime-114236</guid>
+      <description>Fire Force Season 2 — 2020</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/114236-6nbw38bHeXYQ.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Clannad</title>
+      <link>https://ree3franc.com/cinema?id=2167</link>
+      <guid isPermaLink="false">prime-2167</guid>
+      <description>Clannad — 2007</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/2167.jpg" medium="image" />
+    </item>
+    <item>
+      <title>The God of High School</title>
+      <link>https://ree3franc.com/cinema?id=116006</link>
+      <guid isPermaLink="false">prime-116006</guid>
+      <description>The God of High School — 2020</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/116006-e7ZL1RJnabp1.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Gintama</title>
+      <link>https://ree3franc.com/cinema?id=918</link>
+      <guid isPermaLink="false">prime-918</guid>
+      <description>Gintama — 2006</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/918-bljqHE1PFArH.jpg" medium="image" />
+    </item>
+    <item>
+      <title>MASHLE: MAGIC AND MUSCLES</title>
+      <link>https://ree3franc.com/cinema?id=151801</link>
+      <guid isPermaLink="false">prime-151801</guid>
+      <description>MASHLE: MAGIC AND MUSCLES — 2023</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/151801-zBFaJMIJFWfS.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Kaguya-sama: Love is War -Ultra Romantic-</title>
+      <link>https://ree3franc.com/cinema?id=125367</link>
+      <guid isPermaLink="false">prime-125367</guid>
+      <description>Kaguya-sama: Love is War -Ultra Romantic- — 2022</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/125367-hGPJLSNfprO3.jpg" medium="image" />
+    </item>
+    <item>
+      <title>HAIKYU!! TO THE TOP</title>
+      <link>https://ree3franc.com/cinema?id=106625</link>
+      <guid isPermaLink="false">prime-106625</guid>
+      <description>HAIKYU!! TO THE TOP — 2020</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/106625-wab2Mx4NQqPQ.jpg" medium="image" />
+    </item>
+    <item>
+      <title>JoJo's Bizarre Adventure: Stardust Crusaders - Battle in Egypt</title>
+      <link>https://ree3franc.com/cinema?id=20799</link>
+      <guid isPermaLink="false">prime-20799</guid>
+      <description>JoJo's Bizarre Adventure: Stardust Crusaders - Battle in Egypt — 2015</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20799-Fc9I1XG4TWtJ.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Durarara!!</title>
+      <link>https://ree3franc.com/cinema?id=6746</link>
+      <guid isPermaLink="false">prime-6746</guid>
+      <description>Durarara!! — 2010</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/6746-84oNA7P9pboV.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Terror in Resonance</title>
+      <link>https://ree3franc.com/cinema?id=20661</link>
+      <guid isPermaLink="false">prime-20661</guid>
+      <description>Terror in Resonance — 2014</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20661-JwMKrCzeSTZ7.png" medium="image" />
+    </item>
+    <item>
+      <title>Sword Art Online: Alicization</title>
+      <link>https://ree3franc.com/cinema?id=100182</link>
+      <guid isPermaLink="false">prime-100182</guid>
+      <description>Sword Art Online: Alicization — 2018</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/100182-8iGTeJ2kYRDt.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Kaiju No. 8</title>
+      <link>https://ree3franc.com/cinema?id=153288</link>
+      <guid isPermaLink="false">prime-153288</guid>
+      <description>Kaiju No. 8 — 2024</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/153288-JNsWuMPMAuJL.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Maid-Sama!</title>
+      <link>https://ree3franc.com/cinema?id=7054</link>
+      <guid isPermaLink="false">prime-7054</guid>
+      <description>Maid-Sama! — 2010</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/7054-iTfiX8juTvRV.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Kuroko's Basketball</title>
+      <link>https://ree3franc.com/cinema?id=11771</link>
+      <guid isPermaLink="false">prime-11771</guid>
+      <description>Kuroko's Basketball — 2012</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/11771-Bjm9Q0ow0nEh.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Call of the Night</title>
+      <link>https://ree3franc.com/cinema?id=141391</link>
+      <guid isPermaLink="false">prime-141391</guid>
+      <description>Call of the Night — 2022</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/141391-JErChZ8G3b49.jpg" medium="image" />
+    </item>
+    <item>
+      <title>High School of the Dead</title>
+      <link>https://ree3franc.com/cinema?id=8074</link>
+      <guid isPermaLink="false">prime-8074</guid>
+      <description>High School of the Dead — 2010</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/8074-g8bVkL09nkdw.jpg" medium="image" />
+    </item>
+    <item>
+      <title>The Seven Deadly Sins: Revival of the Commandments</title>
+      <link>https://ree3franc.com/cinema?id=99539</link>
+      <guid isPermaLink="false">prime-99539</guid>
+      <description>The Seven Deadly Sins: Revival of the Commandments — 2018</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/99539-ermF56v2Gz2p.png" medium="image" />
+    </item>
+    <item>
+      <title>Demon Slayer: Kimetsu no Yaiba Hashira Training Arc</title>
+      <link>https://ree3franc.com/cinema?id=166240</link>
+      <guid isPermaLink="false">prime-166240</guid>
+      <description>Demon Slayer: Kimetsu no Yaiba Hashira Training Arc — 2024</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/166240-YdxoEhrfwNk0.jpg" medium="image" />
+    </item>
+    <item>
+      <title>WONDER EGG PRIORITY</title>
+      <link>https://ree3franc.com/cinema?id=124845</link>
+      <guid isPermaLink="false">prime-124845</guid>
+      <description>WONDER EGG PRIORITY — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/124845-uw8Fiw3kWtbj.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Saga of Tanya the Evil</title>
+      <link>https://ree3franc.com/cinema?id=21613</link>
+      <guid isPermaLink="false">prime-21613</guid>
+      <description>Saga of Tanya the Evil — 2017</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21613-FGAqKSTvfxuA.png" medium="image" />
+    </item>
+    <item>
+      <title>Samurai Champloo</title>
+      <link>https://ree3franc.com/cinema?id=205</link>
+      <guid isPermaLink="false">prime-205</guid>
+      <description>Samurai Champloo — 2004</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/205-L7WpOOWUmVjh.jpg" medium="image" />
+    </item>
+    <item>
+      <title>My Neighbor Totoro</title>
+      <link>https://ree3franc.com/cinema?id=523</link>
+      <guid isPermaLink="false">prime-523</guid>
+      <description>My Neighbor Totoro — 1988</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/523-rl12Q0av1fCr.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Vinland Saga Season 2</title>
+      <link>https://ree3franc.com/cinema?id=136430</link>
+      <guid isPermaLink="false">prime-136430</guid>
+      <description>Vinland Saga Season 2 — 2023</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/136430-ktoFZnyubhHg.jpg" medium="image" />
+    </item>
+    <item>
+      <title>K-ON!</title>
+      <link>https://ree3franc.com/cinema?id=5680</link>
+      <guid isPermaLink="false">prime-5680</guid>
+      <description>K-ON! — 2009</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/5680-Mc9n4eFI4i0Y.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Beyond the Boundary</title>
+      <link>https://ree3franc.com/cinema?id=18153</link>
+      <guid isPermaLink="false">prime-18153</guid>
+      <description>Beyond the Boundary — 2013</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/18153-Pw3uKfv6ZNqP.jpg" medium="image" />
+    </item>
+    <item>
+      <title>My Teen Romantic Comedy SNAFU TOO!</title>
+      <link>https://ree3franc.com/cinema?id=20698</link>
+      <guid isPermaLink="false">prime-20698</guid>
+      <description>My Teen Romantic Comedy SNAFU TOO! — 2015</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20698-iw7Sh61XPXt3.jpg" medium="image" />
+    </item>
+    <item>
+      <title>The Pet Girl of Sakurasou</title>
+      <link>https://ree3franc.com/cinema?id=13759</link>
+      <guid isPermaLink="false">prime-13759</guid>
+      <description>The Pet Girl of Sakurasou — 2012</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/n13759-nBjdu6f8aLbz.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Elfen Lied</title>
+      <link>https://ree3franc.com/cinema?id=226</link>
+      <guid isPermaLink="false">prime-226</guid>
+      <description>Elfen Lied — 2004</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/226.jpg" medium="image" />
+    </item>
+    <item>
+      <title>That Time I Got Reincarnated as a Slime Season 2 Part 2</title>
+      <link>https://ree3franc.com/cinema?id=116742</link>
+      <guid isPermaLink="false">prime-116742</guid>
+      <description>That Time I Got Reincarnated as a Slime Season 2 Part 2 — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/116742-yJjsZw2UppWO.jpg" medium="image" />
+    </item>
+    <item>
+      <title>My Hero Academia Season 6</title>
+      <link>https://ree3franc.com/cinema?id=139630</link>
+      <guid isPermaLink="false">prime-139630</guid>
+      <description>My Hero Academia Season 6 — 2022</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/139630-XLc90c6CJjZv.jpg" medium="image" />
+    </item>
+    <item>
+      <title>JUJUTSU KAISEN Season 3: The Culling Game Part 1</title>
+      <link>https://ree3franc.com/cinema?id=172463</link>
+      <guid isPermaLink="false">prime-172463</guid>
+      <description>JUJUTSU KAISEN Season 3: The Culling Game Part 1 — 2026</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/172463-3J2o3qQZadFJ.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Mushoku Tensei: Jobless Reincarnation Season 2</title>
+      <link>https://ree3franc.com/cinema?id=146065</link>
+      <guid isPermaLink="false">prime-146065</guid>
+      <description>Mushoku Tensei: Jobless Reincarnation Season 2 — 2023</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/146065-33RDijfuxLLk.jpg" medium="image" />
+    </item>
+    <item>
+      <title>BOCCHI THE ROCK!</title>
+      <link>https://ree3franc.com/cinema?id=130003</link>
+      <guid isPermaLink="false">prime-130003</guid>
+      <description>BOCCHI THE ROCK! — 2022</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/130003-5F90a7BtsPQN.jpg" medium="image" />
+    </item>
+    <item>
+      <title>The Misfit of Demon King Academy: History’s Strongest Demon King Reincarnates and Goes to School with His Descendants</title>
+      <link>https://ree3franc.com/cinema?id=112301</link>
+      <guid isPermaLink="false">prime-112301</guid>
+      <description>The Misfit of Demon King Academy: History’s Strongest Demon King Reincarnates and Goes to School with His Descendants — 2020</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/112301-e50SRjhGDGUu.jpg" medium="image" />
+    </item>
+    <item>
+      <title>DON'T TOY WITH ME, MISS NAGATORO</title>
+      <link>https://ree3franc.com/cinema?id=120697</link>
+      <guid isPermaLink="false">prime-120697</guid>
+      <description>DON'T TOY WITH ME, MISS NAGATORO — 2021</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/120697-EuMfBYXLANeS.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Nisekoi</title>
+      <link>https://ree3franc.com/cinema?id=18897</link>
+      <guid isPermaLink="false">prime-18897</guid>
+      <description>Nisekoi — 2014</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/18897-h3TRFmkGYLkd.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Gachiakuta</title>
+      <link>https://ree3franc.com/cinema?id=178025</link>
+      <guid isPermaLink="false">prime-178025</guid>
+      <description>Gachiakuta — 2025</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/178025-WvcXi1J2SGRa.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Overlord II</title>
+      <link>https://ree3franc.com/cinema?id=98437</link>
+      <guid isPermaLink="false">prime-98437</guid>
+      <description>Overlord II — 2018</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/98437-yZXtJz59UMAo.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Mob Psycho 100 III</title>
+      <link>https://ree3franc.com/cinema?id=140439</link>
+      <guid isPermaLink="false">prime-140439</guid>
+      <description>Mob Psycho 100 III — 2022</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/140439-r9SRh0q0UgX1.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Golden Time</title>
+      <link>https://ree3franc.com/cinema?id=17895</link>
+      <guid isPermaLink="false">prime-17895</guid>
+      <description>Golden Time — 2013</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/17895.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Fullmetal Alchemist</title>
+      <link>https://ree3franc.com/cinema?id=121</link>
+      <guid isPermaLink="false">prime-121</guid>
+      <description>Fullmetal Alchemist — 2003</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/121-t5K7c8WRuPWl.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Fate/stay night: Unlimited Blade Works</title>
+      <link>https://ree3franc.com/cinema?id=19603</link>
+      <guid isPermaLink="false">prime-19603</guid>
+      <description>Fate/stay night: Unlimited Blade Works — 2014</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/19603.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Classroom of the Elite Season 2</title>
+      <link>https://ree3franc.com/cinema?id=145545</link>
+      <guid isPermaLink="false">prime-145545</guid>
+      <description>Classroom of the Elite Season 2 — 2022</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/145545-XeHhS7dJJLlj.jpg" medium="image" />
+    </item>
+    <item>
+      <title>My Little Monster</title>
+      <link>https://ree3franc.com/cinema?id=14227</link>
+      <guid isPermaLink="false">prime-14227</guid>
+      <description>My Little Monster — 2012</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/14227-X5LpJ40O61qu.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Rascal Does Not Dream of a Dreaming Girl</title>
+      <link>https://ree3franc.com/cinema?id=104157</link>
+      <guid isPermaLink="false">prime-104157</guid>
+      <description>Rascal Does Not Dream of a Dreaming Girl — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/104157-PS7tfPpvJKhk.jpg" medium="image" />
+    </item>
+    <item>
+      <title>ReLIFE</title>
+      <link>https://ree3franc.com/cinema?id=21049</link>
+      <guid isPermaLink="false">prime-21049</guid>
+      <description>ReLIFE — 2016</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21049-PeKXMMYru3Xl.png" medium="image" />
+    </item>
+    <item>
+      <title>Black Butler</title>
+      <link>https://ree3franc.com/cinema?id=4898</link>
+      <guid isPermaLink="false">prime-4898</guid>
+      <description>Black Butler — 2008</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/4898-qqGPkf0qkMDh.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Dragon Ball Z</title>
+      <link>https://ree3franc.com/cinema?id=813</link>
+      <guid isPermaLink="false">prime-813</guid>
+      <description>Dragon Ball Z — 1989</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/813-03ZLvWJgR6Wd.jpg" medium="image" />
+    </item>
+    <item>
+      <title>The Irregular at Magic High School</title>
+      <link>https://ree3franc.com/cinema?id=20458</link>
+      <guid isPermaLink="false">prime-20458</guid>
+      <description>The Irregular at Magic High School — 2014</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20458-6sHThFCwyd1T.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Plastic Memories</title>
+      <link>https://ree3franc.com/cinema?id=20872</link>
+      <guid isPermaLink="false">prime-20872</guid>
+      <description>Plastic Memories — 2015</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/20872-RlrRw6pnwLWK.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Food Wars! The Second Plate</title>
+      <link>https://ree3franc.com/cinema?id=21518</link>
+      <guid isPermaLink="false">prime-21518</guid>
+      <description>Food Wars! The Second Plate — 2016</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/21518-kKwYXPaFO9JL.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Ouran High School Host Club</title>
+      <link>https://ree3franc.com/cinema?id=853</link>
+      <guid isPermaLink="false">prime-853</guid>
+      <description>Ouran High School Host Club — 2006</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/853-03VYT300hMaf.jpg" medium="image" />
+    </item>
+    <item>
+      <title>BEASTARS</title>
+      <link>https://ree3franc.com/cinema?id=107660</link>
+      <guid isPermaLink="false">prime-107660</guid>
+      <description>BEASTARS — 2019</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/107660-AxwrzHkXzYYN.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Serial Experiments Lain</title>
+      <link>https://ree3franc.com/cinema?id=339</link>
+      <guid isPermaLink="false">prime-339</guid>
+      <description>Serial Experiments Lain — 1998</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/banner/339-Lh0tuuwRLRgI.jpg" medium="image" />
+    </item>
   </channel>
 </rss>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Moments Anime</title>
+    <link>https://www.webgtgwhte.com/moments</link>
+    <description>Moments anime et vidéos de Central 20158.</description>
+    <language>fr</language>
+    <lastBuildDate>Tue, 08 Dec 2026 12:47:31 GMT</lastBuildDate>
+    <ttl>720</ttl>
+    <atom:link href="https://www.webgtgwhte.com/feeds/www.webgtgwhte.com/rss-moments.xml" rel="self" type="application/rss+xml" />
+    <image><url>https://www.webgtgwhte.com/central-app-512-v31.png</url><title>Moments Anime</title><link>https://www.webgtgwhte.com/moments</link></image>
+    <item>
+      <title>Moments Anime</title>
+      <link>https://www.webgtgwhte.com/moments</link>
+      <guid isPermaLink="false">moments</guid>
+      <pubDate>Tue, 08 Dec 2026 12:47:31 GMT</pubDate>
+      <description>Les meilleurs moments anime en vidéo.</description>
+      <media:thumbnail url="https://www.webgtgwhte.com/central-app-512-v31.png" />
+    </item>
+  </channel>
+</rss>

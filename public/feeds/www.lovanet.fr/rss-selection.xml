@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>Sélection anime ree3franc</title>
+    <title>Sélection anime — animeofficiel.com</title>
     <link>https://www.lovanet.fr/selection</link>
-    <description>Sélection anime ree3franc — ree3franc</description>
+    <description>Sélection anime — animeofficiel.com — animeofficiel.com</description>
     <language>fr</language>
-    <lastBuildDate>Wed, 21 Oct 2026 13:02:28 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 12:47:31 GMT</lastBuildDate>
     <item>
       <title>Attack on Titan</title>
       <link>https://www.lovanet.fr/selection?id=16498</link>
@@ -91,18 +91,18 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20-dE6UHbFFg1A5.jpg" medium="image" />
     </item>
     <item>
-      <title>Sword Art Online</title>
-      <link>https://www.lovanet.fr/selection?id=11757</link>
-      <guid isPermaLink="false">cat-11757</guid>
-      <description>In the near future, a Virtual Reality Massive Multiplayer Online Role-Playing Game (VRMMORPG) called Sword Art Online has been released where players control their avatars with their bodies using a piece of technology called Nerve Gear. One day, players discover they cannot log out, as the game creator is holding them captive unless they reach the 100th floor of the game's tower and defeat the fin</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11757-SxYDUzdr9rh2.jpg" medium="image" />
-    </item>
-    <item>
       <title>A Silent Voice</title>
       <link>https://www.lovanet.fr/selection?id=20954</link>
       <guid isPermaLink="false">cat-20954</guid>
       <description>After transferring into a new school, a deaf girl, Shouko Nishimiya, is bullied by the popular Shouya Ishida. As Shouya continues to bully Shouko, the class turns its back on him. Shouko transfers and Shouya grows up as an outcast. Alone and depressed, the regretful Shouya finds Shouko to make amends. (Source: Eleven Arts)</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20954-sYRfE5jQRtSB.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Sword Art Online</title>
+      <link>https://www.lovanet.fr/selection?id=11757</link>
+      <guid isPermaLink="false">cat-11757</guid>
+      <description>In the near future, a Virtual Reality Massive Multiplayer Online Role-Playing Game (VRMMORPG) called Sword Art Online has been released where players control their avatars with their bodies using a piece of technology called Nerve Gear. One day, players discover they cannot log out, as the game creator is holding them captive unless they reach the 100th floor of the game's tower and defeat the fin</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11757-SxYDUzdr9rh2.jpg" medium="image" />
     </item>
     <item>
       <title>Your Name.</title>
@@ -147,17 +147,10 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101759-8UR7r9MNVpz2.jpg" medium="image" />
     </item>
     <item>
-      <title>Assassination Classroom</title>
-      <link>https://www.lovanet.fr/selection?id=20755</link>
-      <guid isPermaLink="false">cat-20755</guid>
-      <description>The students of class 3-E have a mission: kill their teacher before graduation. He has already destroyed the moon, and has promised to destroy the Earth if he can not be killed within a year. But how can this class of misfits kill a tentacled monster, capable of reaching Mach 20 speed, who may be the best teacher any of them have ever had?</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20755-dWrhs569YGUO.jpg" medium="image" />
-    </item>
-    <item>
       <title>Mob Psycho 100</title>
       <link>https://www.lovanet.fr/selection?id=21507</link>
       <guid isPermaLink="false">cat-21507</guid>
-      <description>The story revolves around &quot;Mob,&quot; a boy who will explode if his emotional capacity reaches 100%. This boy with psychic powers earned his nickname &quot;Mob&quot; because he does not stand out among other people. He keeps his psychic powers bottled up so he can live normally, but if his emotional level reaches 100, something will overwhelm his entire body. (Source: Anime News Network)</description>
+      <description>Eighth-grader Shigeo &quot;Mob&quot; Kageyama has tapped into his inner wellspring of psychic prowess at a young age. But the power quickly proves to be a liability when he realizes the potential danger in his skills. Choosing to suppress his power, Mob's only present use for his ability is to impress his longtime crush, Tsubomi, who soon grows bored of the same tricks. In order to effectuate control on his</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21507-6YUSbh2m0N1p.jpg" medium="image" />
     </item>
     <item>
@@ -168,10 +161,17 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21355-wRVUrGxpvIQQ.jpg" medium="image" />
     </item>
     <item>
+      <title>Assassination Classroom</title>
+      <link>https://www.lovanet.fr/selection?id=20755</link>
+      <guid isPermaLink="false">cat-20755</guid>
+      <description>Tucked in the mountains near the elite Kunugigaoka Middle School lies a small derelict building that houses the delinquents and dropouts of Class 3-E. Looked down upon by their peers, the students in this class appear to have little hope in advancing their academic careers. That is, until the national government tasks them with eliminating the greatest threat to their planet: their new teacher. Ha</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20755-dWrhs569YGUO.jpg" medium="image" />
+    </item>
+    <item>
       <title>Your lie in April</title>
       <link>https://www.lovanet.fr/selection?id=20665</link>
       <guid isPermaLink="false">cat-20665</guid>
-      <description>Piano prodigy Arima Kousei dominated the competition and all child musicians knew his name. But after his mother, who was also his instructor, passed away, he had a mental breakdown while performing at a recital. This resulted in him no longer being able to hear the sound of his piano playing. Two years later, Kousei hasn’t touched the piano and views the world without any flair or color. He was c</description>
+      <description>Kousei Arima is a child prodigy known as the &quot;Human Metronome&quot; for playing the piano with precision and perfection. Guided by a strict mother and rigorous training, Kousei dominates every competition he enters, earning the admiration of his musical peers and praise from audiences. When his mother suddenly passes away, the subsequent trauma makes him unable to hear the sound of a piano, and he neve</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20665-TLgkL8T8IRFd.png" medium="image" />
     </item>
     <item>
@@ -192,7 +192,7 @@
       <title>ERASED</title>
       <link>https://www.lovanet.fr/selection?id=21234</link>
       <guid isPermaLink="false">cat-21234</guid>
-      <description>Satoru Fujinuma is a 29 year old manga artist struggling to make a name for himself following his debut. But, that was not the only thing in his life that Satoru was feeling frustrated about… He has a unique supernatural ability of being forced to prevent deaths and catastrophes by being sent back in time before the incident occurred, repeating time until the accident is prevented. One day, he get</description>
+      <description>When tragedy is about to strike, Satoru Fujinuma finds himself sent back several minutes before the accident occurs. The detached, 29-year-old manga artist has taken advantage of this powerful yet mysterious phenomenon, which he calls &quot;Revival,&quot; to save many lives. However, when he is wrongfully accused of murdering someone close to him, Satoru is sent back to the past once again, but this time to</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21234-XmqW39aQ9o7O.jpg" medium="image" />
     </item>
     <item>
@@ -203,13 +203,6 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100166-jUCZYbzn2XLw.jpg" medium="image" />
     </item>
     <item>
-      <title>Steins;Gate</title>
-      <link>https://www.lovanet.fr/selection?id=9253</link>
-      <guid isPermaLink="false">cat-9253</guid>
-      <description>Self-proclaimed mad scientist Okabe Rintarou lives in a small room in Akihabara, where he invents &quot;future gadgets&quot; with fellow lab members Shiina Mayuri, his air-headed childhood friend, and Hashida Itaru, an otaku hacker. The three pass the time by tinkering with their latest creation, a &quot;Phone Microwave&quot; that can be controlled through text messages. The lab members soon face a string of mysterio</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9253-tIUXF2gfU8Sg.jpg" medium="image" />
-    </item>
-    <item>
       <title>Black Clover</title>
       <link>https://www.lovanet.fr/selection?id=97940</link>
       <guid isPermaLink="false">cat-97940</guid>
@@ -217,10 +210,17 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97940-fyh8o7gNbha0.png" medium="image" />
     </item>
     <item>
+      <title>Steins;Gate</title>
+      <link>https://www.lovanet.fr/selection?id=9253</link>
+      <guid isPermaLink="false">cat-9253</guid>
+      <description>Self-proclaimed mad scientist Okabe Rintarou lives in a small room in Akihabara, where he invents &quot;future gadgets&quot; with fellow lab members Shiina Mayuri, his air-headed childhood friend, and Hashida Itaru, an otaku hacker. The three pass the time by tinkering with their latest creation, a &quot;Phone Microwave&quot; that can be controlled through text messages. The lab members soon face a string of mysterio</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9253-tIUXF2gfU8Sg.jpg" medium="image" />
+    </item>
+    <item>
       <title>HAIKYU!!</title>
       <link>https://www.lovanet.fr/selection?id=20464</link>
       <guid isPermaLink="false">cat-20464</guid>
-      <description>Inspired after watching a volleyball ace nicknamed &quot;Little Giant&quot; in action, small-statured Shouyou Hinata revives the volleyball club at his middle school. The newly-formed team even makes it to a tournament; however, their first match turns out to be their last when they are brutally squashed by the &quot;King of the Court,&quot; Tobio Kageyama. Hinata vows to surpass Kageyama, and so after graduating fro</description>
+      <description>Ever since having witnessed the &quot;Little Giant&quot; and his astonishing skills on the volleyball court, Shouyou Hinata has been bewitched by the dynamic nature of the sport. Even though his attempt to make his debut as a volleyball regular during a middle school tournament went up in flames, he longs to prove that his less-than-impressive height ceases to be a hindrance in the face of his sheer will an</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20464-ooZUyBe4ptp9.png" medium="image" />
     </item>
     <item>
@@ -280,18 +280,18 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4224-PXVMBLNwy2aF.jpg" medium="image" />
     </item>
     <item>
-      <title>No Game, No Life</title>
-      <link>https://www.lovanet.fr/selection?id=19815</link>
-      <guid isPermaLink="false">cat-19815</guid>
-      <description>Bored with life and considering the real world to be just a “crappy game,” savvy sibling shut-ins Sora and Shiro have withdrawn into their own fantasy world filled with video games. However, one day they find themselves summoned to another world by a boy who calls himself “God,” their abilities are about to be put to the ultimate test! Now not only their fates — but the fate of all of humanity — w</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b19815-sEOQ9yQaPKlk.jpg" medium="image" />
-    </item>
-    <item>
       <title>Akame ga Kill!</title>
       <link>https://www.lovanet.fr/selection?id=20613</link>
       <guid isPermaLink="false">cat-20613</guid>
       <description>In a land where corruption rules and a ruthless Prime Minister has turned the puppet Emperor's armies of soldiers, assassins and secret police against the people, only one force dares to stand against them: Night Raid, an elite team of relentless killers, each equipped with an Imperial Arm - legendary weapons with unique and incredible powers created in the distant past. Rescued from a fate worse </description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20613-HXHpec4bemk5.jpg" medium="image" />
+    </item>
+    <item>
+      <title>No Game, No Life</title>
+      <link>https://www.lovanet.fr/selection?id=19815</link>
+      <guid isPermaLink="false">cat-19815</guid>
+      <description>Bored with life and considering the real world to be just a “crappy game,” savvy sibling shut-ins Sora and Shiro have withdrawn into their own fantasy world filled with video games. However, one day they find themselves summoned to another world by a boy who calls himself “God,” their abilities are about to be put to the ultimate test! Now not only their fates — but the fate of all of humanity — w</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b19815-sEOQ9yQaPKlk.jpg" medium="image" />
     </item>
     <item>
       <title>Noragami</title>
@@ -308,18 +308,18 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx104276-SnEowMvesWIE.png" medium="image" />
     </item>
     <item>
-      <title>The Seven Deadly Sins</title>
-      <link>https://www.lovanet.fr/selection?id=20789</link>
-      <guid isPermaLink="false">cat-20789</guid>
-      <description>When they were accused of trying to overthrow the monarchy, the feared warriors the Seven Deadly Sins were sent into exile. Princess Elizabeth discovers the truth - the Sins were framed by the king's guard, the Holy Knights - too late to prevent them from assassinating her father and seizing the throne! Now the princess is on the run, seeking the Sins to help her reclaim the kingdom. But the first</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20789-Ma5ouSYPkru9.jpg" medium="image" />
-    </item>
-    <item>
       <title>Bleach</title>
       <link>https://www.lovanet.fr/selection?id=269</link>
       <guid isPermaLink="false">cat-269</guid>
       <description>Ichigo Kurosaki is a rather normal high school student apart from the fact he has the ability to see ghosts. This ability never impacted his life in a major way until the day he encounters the Shinigami Kuchiki Rukia, who saves him and his family's lives from a Hollow, a corrupt spirit that devours human souls. Wounded during the fight against the Hollow, Rukia chooses the only option available to</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx269-d2GmRkJbMopq.png" medium="image" />
+    </item>
+    <item>
+      <title>The Seven Deadly Sins</title>
+      <link>https://www.lovanet.fr/selection?id=20789</link>
+      <guid isPermaLink="false">cat-20789</guid>
+      <description>When they were accused of trying to overthrow the monarchy, the feared warriors the Seven Deadly Sins were sent into exile. Princess Elizabeth discovers the truth - the Sins were framed by the king's guard, the Holy Knights - too late to prevent them from assassinating her father and seizing the throne! Now the princess is on the run, seeking the Sins to help her reclaim the kingdom. But the first</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20789-Ma5ouSYPkru9.jpg" medium="image" />
     </item>
     <item>
       <title>KONOSUBA -God's blessing on this wonderful world!</title>
@@ -350,6 +350,13 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx99423-8MBxtwCeHf8B.png" medium="image" />
     </item>
     <item>
+      <title>JUJUTSU KAISEN Season 2</title>
+      <link>https://www.lovanet.fr/selection?id=145064</link>
+      <guid isPermaLink="false">cat-145064</guid>
+      <description>The past comes to light when second-year students Satoru Gojou and Suguru Getou are tasked with escorting young Riko Amanai to Master Tengen. But when a non-sorcerer user tries to kill them, their mission to protect the Star Plasma Vessel threatens to turn them into bitter enemies and cement their destinies—one as the world’s strongest sorcerer, and the other its most twisted curse user! (Source: </description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx145064-hSNRJM03pvv1.jpg" medium="image" />
+    </item>
+    <item>
       <title>Parasyte -the maxim-</title>
       <link>https://www.lovanet.fr/selection?id=20623</link>
       <guid isPermaLink="false">cat-20623</guid>
@@ -362,13 +369,6 @@
       <guid isPermaLink="false">cat-30</guid>
       <description>In the year 2015, the Angels, huge, tremendously powerful, alien war machines, appear in Tokyo for the second time. The only hope for Mankind's survival lies in the Evangelion, a humanoid fighting machine developed by NERV, a special United Nations agency. Capable of withstanding anything the Angels can dish out, the Evangelion's one drawback lies in the limited number of people able to pilot them</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx30-AI1zr74Dh4ye.jpg" medium="image" />
-    </item>
-    <item>
-      <title>JUJUTSU KAISEN Season 2</title>
-      <link>https://www.lovanet.fr/selection?id=145064</link>
-      <guid isPermaLink="false">cat-145064</guid>
-      <description>The past comes to light when second-year students Satoru Gojou and Suguru Getou are tasked with escorting young Riko Amanai to Master Tengen. But when a non-sorcerer user tries to kill them, their mission to protect the Star Plasma Vessel threatens to turn them into bitter enemies and cement their destinies—one as the world’s strongest sorcerer, and the other its most twisted curse user! (Source: </description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx145064-hSNRJM03pvv1.jpg" medium="image" />
     </item>
     <item>
       <title>Frieren: Beyond Journey’s End</title>
@@ -392,18 +392,18 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105310-2PKUvoaA6fTn.jpg" medium="image" />
     </item>
     <item>
-      <title>Spirited Away</title>
-      <link>https://www.lovanet.fr/selection?id=199</link>
-      <guid isPermaLink="false">cat-199</guid>
-      <description>On the way to their new home, 10-year-old Chihiro Ogino's family stumbles upon a deserted theme park. Intrigued, the family investigates the park, though unbeknownst to them, it is secretly inhabited by spirits who sleep by day and appear at night. When Chihiro's mother and father eat food from a restaurant in the street, angry spirits turn them into pigs. Furthermore, a wide sea has appeared betw</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199-sWefXJvXkDOb.jpg" medium="image" />
-    </item>
-    <item>
       <title>JoJo's Bizarre Adventure (TV)</title>
       <link>https://www.lovanet.fr/selection?id=14719</link>
       <guid isPermaLink="false">cat-14719</guid>
       <description>Beginning its tale in 19th century England, young aristocrat Jonathan Joestar finds himself locked in bitter rivalry with Dio Brando, a low-born boy who Jonathan's father took under his wing after the death of Dio's father. Discontent with his station in life, Dio's fathomless lust to reign over all eventually leads him to seek the supernatural powers of an ancient Aztec stone mask in the Joestar'</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14719-VT5dRzTBSZ0w.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Spirited Away</title>
+      <link>https://www.lovanet.fr/selection?id=199</link>
+      <guid isPermaLink="false">cat-199</guid>
+      <description>On the way to their new home, 10-year-old Chihiro Ogino's family stumbles upon a deserted theme park. Intrigued, the family investigates the park, though unbeknownst to them, it is secretly inhabited by spirits who sleep by day and appear at night. When Chihiro's mother and father eat food from a restaurant in the street, angry spirits turn them into pigs. Furthermore, a wide sea has appeared betw</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199-sWefXJvXkDOb.jpg" medium="image" />
     </item>
     <item>
       <title>Cowboy Bebop</title>
@@ -413,20 +413,6 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1-GCsPm7waJ4kS.png" medium="image" />
     </item>
     <item>
-      <title>One-Punch Man Season 2</title>
-      <link>https://www.lovanet.fr/selection?id=97668</link>
-      <guid isPermaLink="false">cat-97668</guid>
-      <description>Saitama is a hero who only became a hero for fun. After three years of “special training,” he’s become so strong that he’s practically invincible. In fact, he’s too strong—even his mightiest opponents are taken out with a single punch. Now, the great seer Madame Shibabawa’s prediction about the Earth being doomed seems to be coming true as the frequency of monster incidents escalates. Alongside Ge</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97668-nC8gQrXVxt7k.png" medium="image" />
-    </item>
-    <item>
-      <title>Death Parade</title>
-      <link>https://www.lovanet.fr/selection?id=20931</link>
-      <guid isPermaLink="false">cat-20931</guid>
-      <description>When two people die at the same time, they’re sent to a place that’s neither heaven nor hell—a lavish bar between worlds where the stakes are high and the rules are simple: if you win you live again, if you die… you’re gone for good. Decim is the bartender charged with serving the souls who enter Quindecim. He may make a mean cocktail, but his true profession is to play the role of arbiter—a judge</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx20931-bktYqOcxPERi.jpg" medium="image" />
-    </item>
-    <item>
       <title>That Time I Got Reincarnated as a Slime</title>
       <link>https://www.lovanet.fr/selection?id=101280</link>
       <guid isPermaLink="false">cat-101280</guid>
@@ -434,11 +420,25 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101280-tDxCVJm714nt.jpg" medium="image" />
     </item>
     <item>
+      <title>One-Punch Man Season 2</title>
+      <link>https://www.lovanet.fr/selection?id=97668</link>
+      <guid isPermaLink="false">cat-97668</guid>
+      <description>Saitama is a hero who only became a hero for fun. After three years of “special training,” he’s become so strong that he’s practically invincible. In fact, he’s too strong—even his mightiest opponents are taken out with a single punch. Now, the great seer Madame Shibabawa’s prediction about the Earth being doomed seems to be coming true as the frequency of monster incidents escalates. Alongside Ge</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97668-nC8gQrXVxt7k.png" medium="image" />
+    </item>
+    <item>
       <title>Mushoku Tensei: Jobless Reincarnation</title>
       <link>https://www.lovanet.fr/selection?id=108465</link>
       <guid isPermaLink="false">cat-108465</guid>
       <description>When a 34-year-old underachiever gets run over by a bus, his story doesn’t end there. Reincarnated in a new world as an infant, Rudeus will seize every opportunity to live the life he’s always wanted. Armed with new friends, some freshly acquired magical abilities, and the courage to do the things he’s always dreamed of, he’s embarking on an epic adventure—with all of his past experience intact! (</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108465-1ANspF1EWyFx.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Death Parade</title>
+      <link>https://www.lovanet.fr/selection?id=20931</link>
+      <guid isPermaLink="false">cat-20931</guid>
+      <description>When two people die at the same time, they’re sent to a place that’s neither heaven nor hell—a lavish bar between worlds where the stakes are high and the rules are simple: if you win you live again, if you die… you’re gone for good. Decim is the bartender charged with serving the souls who enter Quindecim. He may make a mean cocktail, but his true profession is to play the role of arbiter—a judge</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx20931-bktYqOcxPERi.jpg" medium="image" />
     </item>
     <item>
       <title>The Rising of the Shield Hero</title>
@@ -455,6 +455,13 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9919-nXS7JOZrWHfS.jpg" medium="image" />
     </item>
     <item>
+      <title>Solo Leveling</title>
+      <link>https://www.lovanet.fr/selection?id=151807</link>
+      <guid isPermaLink="false">cat-151807</guid>
+      <description>They say whatever doesn’t kill you makes you stronger, but that’s not the case for the world’s weakest hunter Seong Jin-U. After being brutally slaughtered by monsters in a high-ranking dungeon, Jin-U came back with the System, a program only he could see, that’s leveling him up in every way. Now, he’s inspired to discover the secrets behind his powers and the dungeon that spawned them. (Source: C</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151807-it355ZgzquUd.png" medium="image" />
+    </item>
+    <item>
       <title>Kakegurui</title>
       <link>https://www.lovanet.fr/selection?id=98314</link>
       <guid isPermaLink="false">cat-98314</guid>
@@ -469,11 +476,11 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx20594-FhRgZ1H9Istt.jpg" medium="image" />
     </item>
     <item>
-      <title>Solo Leveling</title>
-      <link>https://www.lovanet.fr/selection?id=151807</link>
-      <guid isPermaLink="false">cat-151807</guid>
-      <description>They say whatever doesn’t kill you makes you stronger, but that’s not the case for the world’s weakest hunter Seong Jin-U. After being brutally slaughtered by monsters in a high-ranking dungeon, Jin-U came back with the System, a program only he could see, that’s leveling him up in every way. Now, he’s inspired to discover the secrets behind his powers and the dungeon that spawned them. (Source: C</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151807-it355ZgzquUd.png" medium="image" />
+      <title>Classroom of the Elite</title>
+      <link>https://www.lovanet.fr/selection?id=98659</link>
+      <guid isPermaLink="false">cat-98659</guid>
+      <description>Koudo Ikusei Senior High School is a leading school with state-of-the-art facilities. The students there have the freedom to wear any hairstyle and bring any personal effects they desire. Koudo Ikusei is like a utopia, but the truth is that only the most superior students receive favorable treatment. Kiyotaka Ayanokouji is a student of D-class, which is where the school dumps its &quot;inferior&quot; studen</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98659-WNyPLIZDpGGY.jpg" medium="image" />
     </item>
     <item>
       <title>Mob Psycho 100 II</title>
@@ -481,13 +488,6 @@
       <guid isPermaLink="false">cat-101338</guid>
       <description>Kageyama is an ordinary 8th grader who just wants to live a normal life. Although he can disappear in the crowd in a flash, he was actually the most powerful psychic. The lives of those around Mob and his numerous feelings that softly piles up for the eventual explosion. The mysterious group &quot;Claw&quot; stands before him once again. In the midst of his youthful days, where will his roaring heart take h</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101338-rokVscjRYzdP.jpg" medium="image" />
-    </item>
-    <item>
-      <title>Classroom of the Elite</title>
-      <link>https://www.lovanet.fr/selection?id=98659</link>
-      <guid isPermaLink="false">cat-98659</guid>
-      <description>Koudo Ikusei Senior High School is a leading school with state-of-the-art facilities. The students there have the freedom to wear any hairstyle and bring any personal effects they desire. Koudo Ikusei is like a utopia, but the truth is that only the most superior students receive favorable treatment. Kiyotaka Ayanokouji is a student of D-class, which is where the school dumps its &quot;inferior&quot; studen</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98659-WNyPLIZDpGGY.jpg" medium="image" />
     </item>
     <item>
       <title>Tokyo Revengers</title>
@@ -504,13 +504,6 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131681-5ooUqvqNtee1.jpg" medium="image" />
     </item>
     <item>
-      <title>Angel Beats!</title>
-      <link>https://www.lovanet.fr/selection?id=6547</link>
-      <guid isPermaLink="false">cat-6547</guid>
-      <description>Otonashi wakes up in the afterlife to find out he has no memories of his life before death. Desperate to survive in a war that could yield another unfortunate fate, he joins the SSS in the battle against Angel, whose very mission is to destroy all inhabitants of this afterlife. As Otonashi struggles to recover his memory and learn more about this world, he finds that not all is as it had seemed. (</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6547-SYexAn5aFyss.png" medium="image" />
-    </item>
-    <item>
       <title>JUJUTSU KAISEN 0</title>
       <link>https://www.lovanet.fr/selection?id=131573</link>
       <guid isPermaLink="false">cat-131573</guid>
@@ -518,18 +511,11 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131573-rpl82vDEDRm6.jpg" medium="image" />
     </item>
     <item>
-      <title>Kaguya-sama: Love is War?</title>
-      <link>https://www.lovanet.fr/selection?id=112641</link>
-      <guid isPermaLink="false">cat-112641</guid>
-      <description>After a slow but eventful summer vacation, Shuchiin Academy's second term is now starting in full force. As August transitions into September, Miyuki Shirogane's birthday looms ever closer, leaving Kaguya Shinomiya in a serious predicament as to how to celebrate it. Furthermore, the tenure of the school's 67th student council is coming to an end. Due to the council members being in different class</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112641-zoGC8d6FaPXU.jpg" medium="image" />
-    </item>
-    <item>
-      <title>Charlotte</title>
-      <link>https://www.lovanet.fr/selection?id=20997</link>
-      <guid isPermaLink="false">cat-20997</guid>
-      <description>The story centers around the special abilities that occur among a small percentage of boys and girls in puberty. Yuu Otosaka uses his power without others knowing, and lives a fairly normal, average school life. Before him suddenly appears a girl, Nao Tomori. Due to his meeting with her, the fate of special power-users will be exposed. (Source: Anime News Network)</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20997-axVYrsIfjtYJ.jpg" medium="image" />
+      <title>Angel Beats!</title>
+      <link>https://www.lovanet.fr/selection?id=6547</link>
+      <guid isPermaLink="false">cat-6547</guid>
+      <description>Otonashi wakes up in the afterlife to find out he has no memories of his life before death. Desperate to survive in a war that could yield another unfortunate fate, he joins the SSS in the battle against Angel, whose very mission is to destroy all inhabitants of this afterlife. As Otonashi struggles to recover his memory and learn more about this world, he finds that not all is as it had seemed. (</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6547-SYexAn5aFyss.png" medium="image" />
     </item>
     <item>
       <title>My Dress-Up Darling</title>
@@ -537,6 +523,20 @@
       <guid isPermaLink="false">cat-132405</guid>
       <description>High schooler Wakana Gojou cares about one thing: making Hina dolls. With nobody to share his obsession, he has trouble finding friends—or even holding conversation. But after the school’s most popular girl, Marin Kitagawa, reveals a secret of her own, he discovers a new purpose for his sewing skills. Together, they’ll make her cosplay dreams come true! (Source: Funimation)</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx132405-qP7FQYGmNI3d.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Charlotte</title>
+      <link>https://www.lovanet.fr/selection?id=20997</link>
+      <guid isPermaLink="false">cat-20997</guid>
+      <description>Very few adolescent boys and girls develop special abilities. Yuu Otosaka is one such man who uses his ability, unbeknownst to others, in order to lead a satisfying school life. Then one day, a girl named Nao Tomori suddenly appears before him. Their encounter reveals the destiny for wielders of special abilities. This is a story of those gifted youth and how they spend their adolescence. (Source:</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20997-axVYrsIfjtYJ.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Kaguya-sama: Love is War?</title>
+      <link>https://www.lovanet.fr/selection?id=112641</link>
+      <guid isPermaLink="false">cat-112641</guid>
+      <description>After a slow but eventful summer vacation, Shuchiin Academy's second term is now starting in full force. As August transitions into September, Miyuki Shirogane's birthday looms ever closer, leaving Kaguya Shinomiya in a serious predicament as to how to celebrate it. Furthermore, the tenure of the school's 67th student council is coming to an end. Due to the council members being in different class</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112641-zoGC8d6FaPXU.jpg" medium="image" />
     </item>
     <item>
       <title>The Future Diary</title>
@@ -567,11 +567,11 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b18679-lbkq7iYESoFW.png" medium="image" />
     </item>
     <item>
-      <title>Tokyo Ghoul √A</title>
-      <link>https://www.lovanet.fr/selection?id=20850</link>
-      <guid isPermaLink="false">cat-20850</guid>
-      <description>The ghouls of Anteiku invaded the Aogiri's site in order to rescue Ken Kaneki who is being tortured. Due to provocation, he unleashed greater power enough to defeat Yamori. To become stronger, he decided to join Aogiri and left Anteiku. Ghoul investigators also making their moves by collecting information about the eye-patched ghoul - Ken Kaneki. (Source: Anime News Network)</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20850-glDf9EMKeCwe.jpg" medium="image" />
+      <title>Cyberpunk: Edgerunners</title>
+      <link>https://www.lovanet.fr/selection?id=120377</link>
+      <guid isPermaLink="false">cat-120377</guid>
+      <description>Cyberpunk: Edgerunners tells a standalone, 10-episode story about a street kid trying to survive in a technology and body modification-obsessed city of the future. Having everything to lose, he chooses to stay alive by becoming an edgerunner—a mercenary outlaw also known as a cyberpunk. (Source: CD PROJEKT RED) Note: The first episode received a pre-screening at Anime Expo on July 2, 2022. The fir</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120377-ayZPoxiWt4Li.jpg" medium="image" />
     </item>
     <item>
       <title>Overlord</title>
@@ -579,6 +579,13 @@
       <guid isPermaLink="false">cat-20832</guid>
       <description>The story takes place in the year 2138 when virtual reality gaming is booming. Yggdrasil, a popular online game is quietly shut down one day. However, the protagonist Momonga decides to not log out. Momonga is then transformed into the image of a skeleton as &quot;the most powerful wizard.&quot; The world continues to change, with non-player characters (NPCs) beginning to feel emotion. Having no parents, fr</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20832-vUNm5zrYWifc.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Tokyo Ghoul √A</title>
+      <link>https://www.lovanet.fr/selection?id=20850</link>
+      <guid isPermaLink="false">cat-20850</guid>
+      <description>The ghouls of Anteiku invaded the Aogiri's site in order to rescue Ken Kaneki who is being tortured. Due to provocation, he unleashed greater power enough to defeat Yamori. To become stronger, he decided to join Aogiri and left Anteiku. Ghoul investigators also making their moves by collecting information about the eye-patched ghoul - Ken Kaneki. (Source: Anime News Network)</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20850-glDf9EMKeCwe.jpg" medium="image" />
     </item>
     <item>
       <title>Made in Abyss</title>
@@ -609,32 +616,11 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20920-MTREwZOG4BAD.jpg" medium="image" />
     </item>
     <item>
-      <title>The Devil is a Part-Timer!</title>
-      <link>https://www.lovanet.fr/selection?id=15809</link>
-      <guid isPermaLink="false">cat-15809</guid>
-      <description>Devil King Sadao is only one step away from conquering the world when he is beaten by Hero Emilia and forced to drift to the other world: modern-day Tokyo. As &quot;conquering the world&quot; are the only skills the Devil King possesses&amp;mdash;and are obviously unnecessary in his new situation&amp;mdash;he must work as a freeter to pay for his living expenses!</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx15809-ECv3HyOYJKrk.jpg" medium="image" />
-    </item>
-    <item>
       <title>Soul Eater</title>
       <link>https://www.lovanet.fr/selection?id=3588</link>
       <guid isPermaLink="false">cat-3588</guid>
       <description>Set in the Shinigami technical school for weapon meisters, the series revolves around 3 groups of each a weapon meister and a human weapon. Trying to make the latter a &quot;Death Scythe&quot; which is the highest title for a weapon and thus fit for use by the Shinigami, they must collect the souls of 99 evil humans and 1 witch. Maka &amp;amp; Soul Eater, Black Star &amp;amp; Tsubaki, and Death the Kid with Patty a</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx3588-fSMggQoFSbUI.png" medium="image" />
-    </item>
-    <item>
-      <title>Cyberpunk: Edgerunners</title>
-      <link>https://www.lovanet.fr/selection?id=120377</link>
-      <guid isPermaLink="false">cat-120377</guid>
-      <description>Cyberpunk: Edgerunners tells a standalone, 10-episode story about a street kid trying to survive in a technology and body modification-obsessed city of the future. Having everything to lose, he chooses to stay alive by becoming an edgerunner—a mercenary outlaw also known as a cyberpunk. (Source: CD PROJEKT RED) Note: The first episode received a pre-screening at Anime Expo on July 2, 2022. The fir</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120377-ayZPoxiWt4Li.jpg" medium="image" />
-    </item>
-    <item>
-      <title>Anohana: The Flower We Saw That Day</title>
-      <link>https://www.lovanet.fr/selection?id=9989</link>
-      <guid isPermaLink="false">cat-9989</guid>
-      <description>Jinta Yadomi and his group of childhood friends have become estranged after a tragic accident split them apart. Now in their high school years, a sudden surprise forces each of them to confront their guilt over what happened that day and come to terms with the ghosts of their past. (Source: NIS America)</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9989-hImMg6kCMm6I.jpg" medium="image" />
     </item>
     <item>
       <title>DAN DA DAN</title>
@@ -644,6 +630,20 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx171018-60q1B6GK2Ghb.jpg" medium="image" />
     </item>
     <item>
+      <title>The Devil is a Part-Timer!</title>
+      <link>https://www.lovanet.fr/selection?id=15809</link>
+      <guid isPermaLink="false">cat-15809</guid>
+      <description>Striking fear into the hearts of mortals, the Demon Lord Satan begins to conquer the land of Ente Isla with his vast demon armies. However, while embarking on this brutal quest to take over the continent, his efforts are foiled by the hero Emilia, forcing Satan to make his swift retreat through a dimensional portal only to land in the human world. Along with his loyal general Alsiel, the demon fin</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx15809-ECv3HyOYJKrk.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Anohana: The Flower We Saw That Day</title>
+      <link>https://www.lovanet.fr/selection?id=9989</link>
+      <guid isPermaLink="false">cat-9989</guid>
+      <description>Jinta Yadomi and his group of childhood friends have become estranged after a tragic accident split them apart. Now in their high school years, a sudden surprise forces each of them to confront their guilt over what happened that day and come to terms with the ghosts of their past. (Source: NIS America)</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9989-hImMg6kCMm6I.jpg" medium="image" />
+    </item>
+    <item>
       <title>Another</title>
       <link>https://www.lovanet.fr/selection?id=11111</link>
       <guid isPermaLink="false">cat-11111</guid>
@@ -651,18 +651,18 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11111-gvvE5bBYsyFo.png" medium="image" />
     </item>
     <item>
-      <title>My Teen Romantic Comedy SNAFU</title>
-      <link>https://www.lovanet.fr/selection?id=14813</link>
-      <guid isPermaLink="false">cat-14813</guid>
-      <description>This romantic comedy revolves around an antisocial high school student named Hikigaya Hachiman with a distorted view on life and no friends or girlfriend. When he sees his classmates talking excitedly about living their adolescent lives, he mutters: &quot;They're a bunch of liars.&quot; When he is asked about his future dreams, he responds: &quot;Not working.&quot; A teacher gets Hachiman to join the 'Volunteer Servi</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14813-3mNvcKNEQcDs.jpg" medium="image" />
-    </item>
-    <item>
       <title>Re:ZERO -Starting Life in Another World- Season 2</title>
       <link>https://www.lovanet.fr/selection?id=108632</link>
       <guid isPermaLink="false">cat-108632</guid>
       <description>Even after dying countless times, Subaru finally ended the threat of the White Whale and defeated the Witch Cult's Sin Archbishop representing sloth, Petelgeuse Romaneeconti. But only shortly after overcoming a tragic ending and reuniting with his beloved Emilia, Subaru learns that Rem has been erased from this world, having fallen victim to the White Whale's Fog of Elimination in the midst of Sub</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108632-lQWnmw7XaNOK.jpg" medium="image" />
+    </item>
+    <item>
+      <title>My Teen Romantic Comedy SNAFU</title>
+      <link>https://www.lovanet.fr/selection?id=14813</link>
+      <guid isPermaLink="false">cat-14813</guid>
+      <description>This romantic comedy revolves around an antisocial high school student named Hikigaya Hachiman with a distorted view on life and no friends or girlfriend. When he sees his classmates talking excitedly about living their adolescent lives, he mutters: &quot;They're a bunch of liars.&quot; When he is asked about his future dreams, he responds: &quot;Not working.&quot; A teacher gets Hachiman to join the 'Volunteer Servi</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14813-3mNvcKNEQcDs.jpg" medium="image" />
     </item>
     <item>
       <title>Gurren Lagann</title>
@@ -679,13 +679,6 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b6702-KI4qgSMyI8Pm.png" medium="image" />
     </item>
     <item>
-      <title>KONOSUBA -God's blessing on this wonderful world! 2</title>
-      <link>https://www.lovanet.fr/selection?id=21699</link>
-      <guid isPermaLink="false">cat-21699</guid>
-      <description>When Kazuma Satou died, he was given two choices: pass on to heaven or be revived in a fantasy world. After choosing the new world, the goddess Aqua tasked him with defeating the Demon King, and let him choose any weapon to aid him. Unfortunately, Kazuma chose to bring Aqua herself and has regretted the decision ever since then. Not only is he stuck with a useless deity turned party archpriest, th</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21699-Fkbnkl9ZC6fW.png" medium="image" />
-    </item>
-    <item>
       <title>I Want to Eat Your Pancreas</title>
       <link>https://www.lovanet.fr/selection?id=99750</link>
       <guid isPermaLink="false">cat-99750</guid>
@@ -700,10 +693,17 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx145139-rRimpHGWLhym.png" medium="image" />
     </item>
     <item>
+      <title>KONOSUBA -God's blessing on this wonderful world! 2</title>
+      <link>https://www.lovanet.fr/selection?id=21699</link>
+      <guid isPermaLink="false">cat-21699</guid>
+      <description>When Kazuma Satou died, he was given two choices: pass on to heaven or be revived in a fantasy world. After choosing the new world, the goddess Aqua tasked him with defeating the Demon King, and let him choose any weapon to aid him. Unfortunately, Kazuma chose to bring Aqua herself and has regretted the decision ever since then. Not only is he stuck with a useless deity turned party archpriest, th</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21699-Fkbnkl9ZC6fW.png" medium="image" />
+    </item>
+    <item>
       <title>Dororo</title>
       <link>https://www.lovanet.fr/selection?id=101347</link>
       <guid isPermaLink="false">cat-101347</guid>
-      <description>Dororo, a young orphan thief, meets Hyakkimaru, a powerful ronin. Hyakkimaru's father, a greedy feudal lord, had made a pact with 12 demons, offering his yet-unborn son's body parts in exchange for great power. Thus, Hyakkimaru - who was born without arms, legs, eyes, ears, a nose or a mouth - was abandoned in a river as a baby. Rescued and raised by Dr. Honma, who equips him with artificial limbs</description>
+      <description>The greedy samurai lord Daigo Kagemitsu's land is dying, and he would do anything for power, even renounce Buddha and make a pact with demons. His prayers are answered by 12 demons who grant him the power he desires by aiding his prefecture's growth, but at a price. When Kagemitsu's first son is born, the boy has no limbs, no nose, no eyes, no ears, nor even skin—yet still, he lives. This child is</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101347-TGaDwEYqLfm1.jpg" medium="image" />
     </item>
     <item>
@@ -721,13 +721,6 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx128893-Gc2t8b8M0mVu.jpg" medium="image" />
     </item>
     <item>
-      <title>Howl‘s Moving Castle</title>
-      <link>https://www.lovanet.fr/selection?id=431</link>
-      <guid isPermaLink="false">cat-431</guid>
-      <description>Sophie, a quiet girl working in a hat shop, finds her life thrown into turmoil when she is literally swept off her feet by a handsome but mysterious wizard named Howl. The vain and vengeful Witch of the Waste, jealous of their friendship, puts a spell on Sophie. In a life-changing adventure, Sophie climbs aboard Howl's magnificent flying castle and enters a magical world on a quest to break the sp</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx431-o8Lj3XkjHm2k.jpg" medium="image" />
-    </item>
-    <item>
       <title>Code Geass: Lelouch of the Rebellion R2</title>
       <link>https://www.lovanet.fr/selection?id=2904</link>
       <guid isPermaLink="false">cat-2904</guid>
@@ -742,11 +735,11 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx129874-g6ZKXB94Hui1.jpg" medium="image" />
     </item>
     <item>
-      <title>HAIKYU!! 3rd Season</title>
-      <link>https://www.lovanet.fr/selection?id=21698</link>
-      <guid isPermaLink="false">cat-21698</guid>
-      <description>After the victory against Aoba Jousai High, Karasuno High School, once called “a fallen powerhouse, a crow that can’t fly,” has finally reached the climax of the heated Spring tournament. Now, to advance to nationals, the Karasuno team has to defeat the powerhouse Shiratorizawa Academy. Karasuno’s greatest hurdle is their adversary’s ace, Wakatoshi Ushijima, the number one player in the Miyagi Pre</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21698-RL71mr1YU5Io.png" medium="image" />
+      <title>Howl‘s Moving Castle</title>
+      <link>https://www.lovanet.fr/selection?id=431</link>
+      <guid isPermaLink="false">cat-431</guid>
+      <description>Sophie, a quiet girl working in a hat shop, finds her life thrown into turmoil when she is literally swept off her feet by a handsome but mysterious wizard named Howl. The vain and vengeful Witch of the Waste, jealous of their friendship, puts a spell on Sophie. In a life-changing adventure, Sophie climbs aboard Howl's magnificent flying castle and enters a magical world on a quest to break the sp</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx431-o8Lj3XkjHm2k.jpg" medium="image" />
     </item>
     <item>
       <title>The Disastrous Life of Saiki K.</title>
@@ -754,6 +747,13 @@
       <guid isPermaLink="false">cat-21804</guid>
       <description>To the average person, psychic abilities might seem a blessing; for Kusuo Saiki, however, this couldn't be further from the truth. Gifted with a wide assortment of supernatural abilities ranging from telepathy to x-ray vision, he finds this so-called blessing to be nothing but a curse. As all the inconveniences his powers cause constantly pile up, all Kusuo aims for is an ordinary, hassle-free lif</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21804-As6tDLAvEvNY.jpg" medium="image" />
+    </item>
+    <item>
+      <title>HAIKYU!! 3rd Season</title>
+      <link>https://www.lovanet.fr/selection?id=21698</link>
+      <guid isPermaLink="false">cat-21698</guid>
+      <description>After the victory against Aoba Jousai High, Karasuno High School, once called “a fallen powerhouse, a crow that can’t fly,” has finally reached the climax of the heated Spring tournament. Now, to advance to nationals, the Karasuno team has to defeat the powerhouse Shiratorizawa Academy. Karasuno’s greatest hurdle is their adversary’s ace, Wakatoshi Ushijima, the number one player in the Miyagi Pre</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21698-RL71mr1YU5Io.png" medium="image" />
     </item>
     <item>
       <title>Weathering With You</title>
@@ -787,15 +787,8 @@
       <title>Hyouka</title>
       <link>https://www.lovanet.fr/selection?id=12189</link>
       <guid isPermaLink="false">cat-12189</guid>
-      <description>Energy-conservative high school student Houtarou Oreki ends up with more than he bargained for when he signs up for the Classic Literature Club at his sister's behest—especially when he realizes how deep-rooted the club's history really is. Begrudgingly, Oreki is dragged into an investigation concerning the 45-year-old mystery that surrounds the club room. Accompanied by his fellow club members, t</description>
+      <description>High school freshman Houtarou Oreki has but one goal: to lead a gray life while conserving as much energy as he can. Unfortunately, his peaceful days come to an end when his older sister, Tomoe, forces him to save the memberless Classics Club from disbandment. Luckily, Oreki's predicament seems to be over when he heads to the clubroom and discovers that his fellow first-year, Eru Chitanda, has alr</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx12189-zj5AWUYO53Fv.jpg" medium="image" />
-    </item>
-    <item>
-      <title>Fate/Zero</title>
-      <link>https://www.lovanet.fr/selection?id=10087</link>
-      <guid isPermaLink="false">cat-10087</guid>
-      <description>With the promise of granting any wish, the omnipotent Holy Grail triggered three wars in the past, each too cruel and fierce to leave a victor. In spite of that, the wealthy Einzbern family is confident that the Fourth Holy Grail War will be different; namely, with a vessel of the Holy Grail now in their grasp. Solely for this reason, the much hated &quot;Magus Killer&quot; Kiritsugu Emiya is hired by the E</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10087-M4Hd9qrHGrXk.png" medium="image" />
     </item>
     <item>
       <title>JoJo's Bizarre Adventure: Stardust Crusaders</title>
@@ -812,25 +805,11 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx19-gtMC64182sm4.jpg" medium="image" />
     </item>
     <item>
-      <title>Bakemonogatari</title>
-      <link>https://www.lovanet.fr/selection?id=5081</link>
-      <guid isPermaLink="false">cat-5081</guid>
-      <description>First season of the Monogatari Series, part 1/6. Contains the arcs Hitagi Crab, Mayoi Snail, Suruga Monkey, Nadeko Snake, and Tsubasa Cat from the Bakemonogatari light novels. Thanks to Meme Oshino, Koyomi Araragi, a high school student, is able to remain a human after coming across a female vampire... However, since the incident, Koyomi seems to meet girls who have an apparition-related issue. Hi</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5081-9GocceQ5Z865.jpg" medium="image" />
-    </item>
-    <item>
-      <title>Tower of God</title>
-      <link>https://www.lovanet.fr/selection?id=115230</link>
-      <guid isPermaLink="false">cat-115230</guid>
-      <description>There is a tower that summons chosen people called &quot;Regulars&quot; with the promise of granting their deepest desires. Whether it be wealth, fame, authority, or something that surpasses them all—everything awaits those who reach the top. Twenty-Fifth Bam is a boy who had only known a dark cave, a dirty cloth, and an unreachable light his entire life. So when a girl named Rachel came to him through the </description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx115230-QHOdSN7yt8ab.jpg" medium="image" />
-    </item>
-    <item>
-      <title>Dr. STONE: STONE WARS</title>
-      <link>https://www.lovanet.fr/selection?id=113936</link>
-      <guid isPermaLink="false">cat-113936</guid>
-      <description>Armed with the power of science and a genius intellect, Senkuu is determined to save humanity. However, Tsukasa’s empire goes on the offensive to halt the progress of science. Bolder choices are made as these two start a war that rocks the Stone World. (Source: Crunchyroll)</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113936-D4eYd4XwslVI.jpg" medium="image" />
+      <title>Fate/Zero</title>
+      <link>https://www.lovanet.fr/selection?id=10087</link>
+      <guid isPermaLink="false">cat-10087</guid>
+      <description>With the promise of granting any wish, the omnipotent Holy Grail triggered three wars in the past, each too cruel and fierce to leave a victor. In spite of that, the wealthy Einzbern family is confident that the Fourth Holy Grail War will be different; namely, with a vessel of the Holy Grail now in their grasp. Solely for this reason, the much hated &quot;Magus Killer&quot; Kiritsugu Emiya is hired by the E</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10087-M4Hd9qrHGrXk.png" medium="image" />
     </item>
     <item>
       <title>The Apothecary Diaries</title>
@@ -840,6 +819,27 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx161645-QLbzHXiYRgV2.jpg" medium="image" />
     </item>
     <item>
+      <title>Bakemonogatari</title>
+      <link>https://www.lovanet.fr/selection?id=5081</link>
+      <guid isPermaLink="false">cat-5081</guid>
+      <description>First season of the Monogatari Series, part 1/6. Contains the arcs Hitagi Crab, Mayoi Snail, Suruga Monkey, Nadeko Snake, and Tsubasa Cat from the Bakemonogatari light novels. Thanks to Meme Oshino, Koyomi Araragi, a high school student, is able to remain a human after coming across a female vampire... However, since the incident, Koyomi seems to meet girls who have an apparition-related issue. Hi</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5081-9GocceQ5Z865.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Dr. STONE: STONE WARS</title>
+      <link>https://www.lovanet.fr/selection?id=113936</link>
+      <guid isPermaLink="false">cat-113936</guid>
+      <description>Armed with the power of science and a genius intellect, Senkuu is determined to save humanity. However, Tsukasa’s empire goes on the offensive to halt the progress of science. Bolder choices are made as these two start a war that rocks the Stone World. (Source: Crunchyroll)</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113936-D4eYd4XwslVI.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Tower of God</title>
+      <link>https://www.lovanet.fr/selection?id=115230</link>
+      <guid isPermaLink="false">cat-115230</guid>
+      <description>There is a tower that summons chosen people called &quot;Regulars&quot; with the promise of granting their deepest desires. Whether it be wealth, fame, authority, or something that surpasses them all—everything awaits those who reach the top. Twenty-Fifth Bam is a boy who had only known a dark cave, a dirty cloth, and an unreachable light his entire life. So when a girl named Rachel came to him through the </description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx115230-QHOdSN7yt8ab.jpg" medium="image" />
+    </item>
+    <item>
       <title>OSHI NO KO</title>
       <link>https://www.lovanet.fr/selection?id=150672</link>
       <guid isPermaLink="false">cat-150672</guid>
@@ -847,32 +847,18 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx150672-WqmmwZ4nMzAy.png" medium="image" />
     </item>
     <item>
+      <title>86 EIGHTY-SIX</title>
+      <link>https://www.lovanet.fr/selection?id=116589</link>
+      <guid isPermaLink="false">cat-116589</guid>
+      <description>Called “Juggernaut,” these are the unmanned combat drones developed by the Republic of San Magnolia in answer to the attacks by the autonomous unmanned drones of the neighboring Empire of Giad, the “Legion”. But they’re only unmanned in name. In reality, they are piloted by the Eighty-sixers—those considered to be less than human and treated as mere tools. Determined to achieve his own mysterious </description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx116589-KawXHB6sApFt.jpg" medium="image" />
+    </item>
+    <item>
       <title>SPY x FAMILY Cour 2</title>
       <link>https://www.lovanet.fr/selection?id=142838</link>
       <guid isPermaLink="false">cat-142838</guid>
       <description>With Anya Forger successfully enrolled at the renowned Eden Academy, Operation Strix advances to its second phase. To investigate Ostanian politician Donovan Desmond, Anya must either befriend his son Damian or collect eight Stella Stars to become an Imperial Scholar. Fortunately, Anya has already acquired her first star. In celebration, her adoptive father, Loid, decides to fulfill her wish to ad</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142838-26JrqcFU1ljB.jpg" medium="image" />
-    </item>
-    <item>
-      <title>Miss Kobayashi's Dragon Maid</title>
-      <link>https://www.lovanet.fr/selection?id=21776</link>
-      <guid isPermaLink="false">cat-21776</guid>
-      <description>What happens when a drunken promise leads to living with a dragon? That’s Miss Kobayashi’s new reality when Tohru appears in her life. With a maid-slash-dragon in her home, she’s experiencing a whole new level of domestic bliss! But the dragons don’t stop there. On a mission to find Tohru appears Kanna, a little dragon with a big attitude. Before she knows it, Kobayashi’s got a house full of drago</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21776-bwPaYKhnKfUs.png" medium="image" />
-    </item>
-    <item>
-      <title>Seraph of the End: Vampire Reign</title>
-      <link>https://www.lovanet.fr/selection?id=20829</link>
-      <guid isPermaLink="false">cat-20829</guid>
-      <description>The story takes place in a world where an unknown virus has killed the entire human population except for children under 13. Those children were then enslaved by vampires. The manga centers on Yuichiro Hyakuya, a human who dreams of becoming strong enough to kill all vampires. (Source: Anime News Network)</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20829-pgsXVjrfyI5V.png" medium="image" />
-    </item>
-    <item>
-      <title>Wotakoi: Love is Hard for Otaku</title>
-      <link>https://www.lovanet.fr/selection?id=99578</link>
-      <guid isPermaLink="false">cat-99578</guid>
-      <description>Having slept through all four of her alarms, the energetic Narumi Momose finds herself running late for her first day of work at a new office. As she races to catch her train, she makes a promise to herself that none of her coworkers will find out about her dark secret: that she is an otaku and a fujoshi. Her plan goes instantly awry, though, when she runs into Hirotaka Nifuji, an old friend from </description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx99578-oO5KChtfhzln.png" medium="image" />
     </item>
     <item>
       <title>BLUE LOCK</title>
@@ -889,6 +875,13 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127720-ADJgIrUVMdU9.jpg" medium="image" />
     </item>
     <item>
+      <title>Seraph of the End: Vampire Reign</title>
+      <link>https://www.lovanet.fr/selection?id=20829</link>
+      <guid isPermaLink="false">cat-20829</guid>
+      <description>The story takes place in a world where an unknown virus has killed the entire human population except for children under 13. Those children were then enslaved by vampires. The manga centers on Yuichiro Hyakuya, a human who dreams of becoming strong enough to kill all vampires. (Source: Anime News Network)</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20829-pgsXVjrfyI5V.png" medium="image" />
+    </item>
+    <item>
       <title>Puella Magi Madoka Magica</title>
       <link>https://www.lovanet.fr/selection?id=9756</link>
       <guid isPermaLink="false">cat-9756</guid>
@@ -896,11 +889,18 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9756-QnUGwlwwnsuN.jpg" medium="image" />
     </item>
     <item>
-      <title>86 EIGHTY-SIX</title>
-      <link>https://www.lovanet.fr/selection?id=116589</link>
-      <guid isPermaLink="false">cat-116589</guid>
-      <description>Called “Juggernaut,” these are the unmanned combat drones developed by the Republic of San Magnolia in answer to the attacks by the autonomous unmanned drones of the neighboring Empire of Giad, the “Legion”. But they’re only unmanned in name. In reality, they are piloted by the Eighty-sixers—those considered to be less than human and treated as mere tools. Determined to achieve his own mysterious </description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx116589-KawXHB6sApFt.jpg" medium="image" />
+      <title>Miss Kobayashi's Dragon Maid</title>
+      <link>https://www.lovanet.fr/selection?id=21776</link>
+      <guid isPermaLink="false">cat-21776</guid>
+      <description>What happens when a drunken promise leads to living with a dragon? That’s Miss Kobayashi’s new reality when Tohru appears in her life. With a maid-slash-dragon in her home, she’s experiencing a whole new level of domestic bliss! But the dragons don’t stop there. On a mission to find Tohru appears Kanna, a little dragon with a big attitude. Before she knows it, Kobayashi’s got a house full of drago</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21776-bwPaYKhnKfUs.png" medium="image" />
+    </item>
+    <item>
+      <title>Wotakoi: Love is Hard for Otaku</title>
+      <link>https://www.lovanet.fr/selection?id=99578</link>
+      <guid isPermaLink="false">cat-99578</guid>
+      <description>Having slept through all four of her alarms, the energetic Narumi Momose finds herself running late for her first day of work at a new office. As she races to catch her train, she makes a promise to herself that none of her coworkers will find out about her dark secret: that she is an otaku and a fujoshi. Her plan goes instantly awry, though, when she runs into Hirotaka Nifuji, an old friend from </description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx99578-oO5KChtfhzln.png" medium="image" />
     </item>
     <item>
       <title>The Quintessential Quintuplets</title>
@@ -924,6 +924,13 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx133965-9TZBS4m4yvED.png" medium="image" />
     </item>
     <item>
+      <title>The Eminence in Shadow</title>
+      <link>https://www.lovanet.fr/selection?id=130298</link>
+      <guid isPermaLink="false">cat-130298</guid>
+      <description>Some people just aren’t suited to playing the part of the flashy, in-your-face hero or the dastardly, mustache-twirling villain with larger-than-life panache. Instead, they operate in the shadows and pull the strings of society through wit and cleverness. That’s the role Cid wants to play when he’s transported to another world. Cid spins a yarn or three and becomes the unlikely leader of the under</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx130298-YMdcKHytpWNH.jpg" medium="image" />
+    </item>
+    <item>
       <title>The Promised Neverland Season 2</title>
       <link>https://www.lovanet.fr/selection?id=108725</link>
       <guid isPermaLink="false">cat-108725</guid>
@@ -931,18 +938,18 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108725-ZKivuyr4Jtc9.jpg" medium="image" />
     </item>
     <item>
+      <title>Solo Leveling Season 2 -Arise from the Shadow-</title>
+      <link>https://www.lovanet.fr/selection?id=176496</link>
+      <guid isPermaLink="false">cat-176496</guid>
+      <description>Mastering his new abilities in secret, Jin-U must battle humanity's toughest foes to save his mother. (Source: Crunchyroll News)</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx176496-9BDMjAZGEbq4.png" medium="image" />
+    </item>
+    <item>
       <title>To Your Eternity</title>
       <link>https://www.lovanet.fr/selection?id=114535</link>
       <guid isPermaLink="false">cat-114535</guid>
       <description>In the beginning, an &quot;orb&quot; is cast unto Earth. &quot;It&quot; can do two things: change into the form of the thing that stimulates &quot;it&quot;; and come back to life after death. &quot;It&quot; morphs from orb to rock, then to wolf, and finally to boy, but roams about like a newborn who knows nothing. As a boy, &quot;it&quot; becomes Fushi. Through encounters with human kindness, Fushi not only gains survival skills but grows as a &quot;p</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114535-y3NnjexcqKG1.jpg" medium="image" />
-    </item>
-    <item>
-      <title>The Eminence in Shadow</title>
-      <link>https://www.lovanet.fr/selection?id=130298</link>
-      <guid isPermaLink="false">cat-130298</guid>
-      <description>Some people just aren’t suited to playing the part of the flashy, in-your-face hero or the dastardly, mustache-twirling villain with larger-than-life panache. Instead, they operate in the shadows and pull the strings of society through wit and cleverness. That’s the role Cid wants to play when he’s transported to another world. Cid spins a yarn or three and becomes the unlikely leader of the under</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx130298-YMdcKHytpWNH.jpg" medium="image" />
     </item>
     <item>
       <title>JoJo's Bizarre Adventure: Diamond is Unbreakable</title>
@@ -959,11 +966,11 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx11617-nmxMU9Zh3H5R.jpg" medium="image" />
     </item>
     <item>
-      <title>Solo Leveling Season 2 -Arise from the Shadow-</title>
-      <link>https://www.lovanet.fr/selection?id=176496</link>
-      <guid isPermaLink="false">cat-176496</guid>
-      <description>Mastering his new abilities in secret, Jin-U must battle humanity's toughest foes to save his mother. (Source: Crunchyroll News)</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx176496-9BDMjAZGEbq4.png" medium="image" />
+      <title>Re:ZERO -Starting Life in Another World- Season 2 Part 2</title>
+      <link>https://www.lovanet.fr/selection?id=119661</link>
+      <guid isPermaLink="false">cat-119661</guid>
+      <description>After learning more behind the Death Loop and Witches of Sin, Subaru vows to save Emilia and his friends from further doom. (Source: Crunchyroll)</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx119661-GDbUZxrZMz01.png" medium="image" />
     </item>
     <item>
       <title>Fruits Basket (2019)</title>
@@ -971,13 +978,6 @@
       <guid isPermaLink="false">cat-105334</guid>
       <description>Tohru Honda thought her life was headed for misfortune when a family tragedy left her living in a tent. When her small home is discovered by the mysterious Soma clan, she suddenly finds herself living with Yuki, Kyo, and Shigure Soma. But she quickly learns their family has a bizarre secret of their own: when hugged by the opposite sex, they turn into the animals of the Zodiac! (Source: Crunchyrol</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105334-AZwEdMu4KFtV.jpg" medium="image" />
-    </item>
-    <item>
-      <title>Re:ZERO -Starting Life in Another World- Season 2 Part 2</title>
-      <link>https://www.lovanet.fr/selection?id=119661</link>
-      <guid isPermaLink="false">cat-119661</guid>
-      <description>After learning more behind the Death Loop and Witches of Sin, Subaru vows to save Emilia and his friends from further doom. (Source: Crunchyroll)</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx119661-GDbUZxrZMz01.png" medium="image" />
     </item>
     <item>
       <title>Noragami Aragoto</title>
@@ -994,18 +994,18 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100388-hjkg1AnlJR5z.jpg" medium="image" />
     </item>
     <item>
-      <title>Rent-a-Girlfriend</title>
-      <link>https://www.lovanet.fr/selection?id=113813</link>
-      <guid isPermaLink="false">cat-113813</guid>
-      <description>Kinoshita Kazuya is a 20-year-old failure of a college student. He managed to kiss his girlfriend once, but was dumped after a month. &quot;Ugh... Damn it. I never want to go through that again.&quot; Completely spiteful, Kazuya uses a certain method to date a girl. He goes to their meeting place and suddenly hears, &quot;You're Kazuya-kun, right?&quot; A beautiful girl brushing her long, black hair behind her ear wa</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113813-SnljeXpU3Pw7.jpg" medium="image" />
-    </item>
-    <item>
       <title>Tokyo Ghoul:re</title>
       <link>https://www.lovanet.fr/selection?id=100240</link>
       <guid isPermaLink="false">cat-100240</guid>
       <description>Two years have passed since the CCG's raid on Anteiku. Although the atmosphere in Tokyo has changed drastically due to the increased influence of the CCG, ghouls continue to pose a problem as they have begun taking caution, especially the terrorist organization Aogiri Tree, who acknowledge the CCG's growing threat to their existence. The creation of a special team, known as the Quinx Squad, may pr</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx100240-vJNaKd5HwPJ2.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Rent-a-Girlfriend</title>
+      <link>https://www.lovanet.fr/selection?id=113813</link>
+      <guid isPermaLink="false">cat-113813</guid>
+      <description>Kinoshita Kazuya is a 20-year-old failure of a college student. He managed to kiss his girlfriend once, but was dumped after a month. &quot;Ugh... Damn it. I never want to go through that again.&quot; Completely spiteful, Kazuya uses a certain method to date a girl. He goes to their meeting place and suddenly hears, &quot;You're Kazuya-kun, right?&quot; A beautiful girl brushing her long, black hair behind her ear wa</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113813-SnljeXpU3Pw7.jpg" medium="image" />
     </item>
     <item>
       <title>GOBLIN SLAYER</title>
@@ -1018,15 +1018,8 @@
       <title>Princess Mononoke</title>
       <link>https://www.lovanet.fr/selection?id=164</link>
       <guid isPermaLink="false">cat-164</guid>
-      <description>A calm village residing in the mountains comes under attack from a demon-possessed boar one day. Ashitaka, a young man and prince of the tribe, engages the creature in an attempt to save his village. During the battle, the boar bites him on the arm, leaving it blackened and cursed. Following his village's traditions, Ashitaka is exiled and becomes a wanderer, looking for a solution to the curse be</description>
+      <description>When an Emishi village is attacked by a fierce demon boar, the young prince Ashitaka puts his life at stake to defend his tribe. With its dying breath, the beast curses the prince's arm, granting him demonic powers while gradually siphoning his life away. Instructed by the village elders to travel westward for a cure, Ashitaka arrives at Tatara, the Iron Town, where he finds himself embroiled in a</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx164-ySuGzCWVw2cL.jpg" medium="image" />
-    </item>
-    <item>
-      <title>Fire Force Season 2</title>
-      <link>https://www.lovanet.fr/selection?id=114236</link>
-      <guid isPermaLink="false">cat-114236</guid>
-      <description>Shinra and Company 8 have figured out the Evangelist’s goal: to gather Adolla Bursts from Shinra and Shou. After learning more about his past from Captain Burns, Shinra becomes more motivated to discover the truth about his mother and save Shou again. But a mysterious girl known as the “First Pillar” reveals the Evangelist’s master plan to start another Great Cataclysm! (Source: Funimation)</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114236-wfQOWF0Ii3h2.png" medium="image" />
     </item>
     <item>
       <title>JoJo's Bizarre Adventure: Golden Wind</title>
@@ -1034,6 +1027,13 @@
       <guid isPermaLink="false">cat-102883</guid>
       <description>Giorno Giovanna, a young man living in Naples, has the blood of DIO -- the eternal enemy of the Joestar clan -- running in his veins. Giorno becomes a delinquent due to being persecuted since childhood. However, he's led back onto the right path thanks to a gangster who saved him and taught him to believe in others. Bizarrely enough, this gang of people who didn't forget honor, gratitude, and resp</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx102883-S9KzdMJhDswJ.png" medium="image" />
+    </item>
+    <item>
+      <title>Fire Force Season 2</title>
+      <link>https://www.lovanet.fr/selection?id=114236</link>
+      <guid isPermaLink="false">cat-114236</guid>
+      <description>Shinra and Company 8 have figured out the Evangelist’s goal: to gather Adolla Bursts from Shinra and Shou. After learning more about his past from Captain Burns, Shinra becomes more motivated to discover the truth about his mother and save Shou again. But a mysterious girl known as the “First Pillar” reveals the Evangelist’s master plan to start another Great Cataclysm! (Source: Funimation)</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114236-wfQOWF0Ii3h2.png" medium="image" />
     </item>
     <item>
       <title>Clannad</title>
@@ -1057,18 +1057,11 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx918-iOaeBVUn4uK7.jpg" medium="image" />
     </item>
     <item>
-      <title>HAIKYU!! TO THE TOP</title>
-      <link>https://www.lovanet.fr/selection?id=106625</link>
-      <guid isPermaLink="false">cat-106625</guid>
-      <description>The Karasuno High School Volleyball Club finally won their way into the nationals after an intense battle for the Miyagi Prefecture Spring Tournament qualifiers. As they were preparing for the nationals, Kageyama is invited to go to All-Japan Youth Training Camp. At the same time, Tsukishima is invited to go to a special rookie select training camp for first-years in Miyagi Prefecture. Hinata feel</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx106625-UR22wB2NuNVi.png" medium="image" />
-    </item>
-    <item>
-      <title>Durarara!!</title>
-      <link>https://www.lovanet.fr/selection?id=6746</link>
-      <guid isPermaLink="false">cat-6746</guid>
-      <description>In Tokyo's downtown district of Ikebukuro, amidst many strange rumors and warnings of anonymous gangs and dangerous occupants, one urban legend stands out above the rest—the existence of a headless &quot;Black Rider&quot; who is said to be seen driving a jet-black motorcycle through the city streets. Ryuugamine Mikado has always longed for the excitement of the city life, and an invitation from a childhood </description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6746-3LTwM95Uqeoa.png" medium="image" />
+      <title>MASHLE: MAGIC AND MUSCLES</title>
+      <link>https://www.lovanet.fr/selection?id=151801</link>
+      <guid isPermaLink="false">cat-151801</guid>
+      <description>This is a world of magic. This is a world in which magic is casually used by everyone. In a deep, dark forest in this world of magic, there is a boy who is singlemindedly working out. His name is Mash Burnedead, and he has a secret. He can’t use magic. All he wanted was to live a quiet life with his family, but people suddenly start trying to kill him one day and he somehow finds himself enrolled </description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151801-XxVf22Le6C8o.png" medium="image" />
     </item>
     <item>
       <title>Kaguya-sama: Love is War -Ultra Romantic-</title>
@@ -1078,6 +1071,13 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx125367-1yuq9NFcQuLI.png" medium="image" />
     </item>
     <item>
+      <title>HAIKYU!! TO THE TOP</title>
+      <link>https://www.lovanet.fr/selection?id=106625</link>
+      <guid isPermaLink="false">cat-106625</guid>
+      <description>The Karasuno High School Volleyball Club finally won their way into the nationals after an intense battle for the Miyagi Prefecture Spring Tournament qualifiers. As they were preparing for the nationals, Kageyama is invited to go to All-Japan Youth Training Camp. At the same time, Tsukishima is invited to go to a special rookie select training camp for first-years in Miyagi Prefecture. Hinata feel</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx106625-UR22wB2NuNVi.png" medium="image" />
+    </item>
+    <item>
       <title>JoJo's Bizarre Adventure: Stardust Crusaders - Battle in Egypt</title>
       <link>https://www.lovanet.fr/selection?id=20799</link>
       <guid isPermaLink="false">cat-20799</guid>
@@ -1085,11 +1085,11 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20799-S1eyqBDlx51E.jpg" medium="image" />
     </item>
     <item>
-      <title>MASHLE: MAGIC AND MUSCLES</title>
-      <link>https://www.lovanet.fr/selection?id=151801</link>
-      <guid isPermaLink="false">cat-151801</guid>
-      <description>This is a world of magic. This is a world in which magic is casually used by everyone. In a deep, dark forest in this world of magic, there is a boy who is singlemindedly working out. His name is Mash Burnedead, and he has a secret. He can’t use magic. All he wanted was to live a quiet life with his family, but people suddenly start trying to kill him one day and he somehow finds himself enrolled </description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151801-XxVf22Le6C8o.png" medium="image" />
+      <title>Durarara!!</title>
+      <link>https://www.lovanet.fr/selection?id=6746</link>
+      <guid isPermaLink="false">cat-6746</guid>
+      <description>In Tokyo's downtown district of Ikebukuro, amidst many strange rumors and warnings of anonymous gangs and dangerous occupants, one urban legend stands out above the rest—the existence of a headless &quot;Black Rider&quot; who is said to be seen driving a jet-black motorcycle through the city streets. Ryuugamine Mikado has always longed for the excitement of the city life, and an invitation from a childhood </description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6746-3LTwM95Uqeoa.png" medium="image" />
     </item>
     <item>
       <title>Terror in Resonance</title>
@@ -1106,39 +1106,18 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx100182-KctPmCJ2smHQ.jpg" medium="image" />
     </item>
     <item>
-      <title>Maid-Sama!</title>
-      <link>https://www.lovanet.fr/selection?id=7054</link>
-      <guid isPermaLink="false">cat-7054</guid>
-      <description>Being the first female student council president isn't easy, especially when your school just transitioned from an all boys high school to a co-ed one. Aptly nicknamed &quot;Demon President&quot; by the boys for her strict disciplinary style, Misaki Ayuzawa is not afraid to use her mastery of Aikido techniques to cast judgment onto the hordes of misbehaving boys and defend the girls at Seika High School. Ye</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7054-GW4D7VAZG19W.png" medium="image" />
-    </item>
-    <item>
-      <title>High School of the Dead</title>
-      <link>https://www.lovanet.fr/selection?id=8074</link>
-      <guid isPermaLink="false">cat-8074</guid>
-      <description>The lockers are splattered with blood, the student bodies are piling up and that's not mystery meat they're eating in the cafeteria… it's the faculty! And that's just the start of the worst day of school ever when a nightmarish virus is unleashed, turning humans into flesh eating zombies and converting Fujimi High School into a literal hell on Earth. Now it's a crash course in survival, and the on</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx8074-YB63Ik96fjPj.png" medium="image" />
-    </item>
-    <item>
-      <title>Kuroko's Basketball</title>
-      <link>https://www.lovanet.fr/selection?id=11771</link>
-      <guid isPermaLink="false">cat-11771</guid>
-      <description>Teikou Junior High School's basketball team is crowned champion three years in a row thanks to five outstanding players who, with their breathtaking and unique skills, leave opponents in despair and fans in admiration. However, after graduating, these teammates, known as &quot;The Generation of Miracles&quot;, go their separate ways and now consider each other as rivals. At Seirin High School, two newly rec</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11771-uvr44RAwRxPw.jpg" medium="image" />
-    </item>
-    <item>
-      <title>The Seven Deadly Sins: Revival of the Commandments</title>
-      <link>https://www.lovanet.fr/selection?id=99539</link>
-      <guid isPermaLink="false">cat-99539</guid>
-      <description>Melodias, Hawk, and Elizabeth retook the Kingdom of Leones from the Holy Knights. The festival went off without a hitch and the crew enjoyed their well-earned peace. And yet, another threat looms on the horizon. The Ten Commandments, a group of elite demon clan warriors, have their sights set on the kingdom. (Source: Anime News Network)</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99539-caPX28RSsgRP.jpg" medium="image" />
-    </item>
-    <item>
       <title>Kaiju No. 8</title>
       <link>https://www.lovanet.fr/selection?id=153288</link>
       <guid isPermaLink="false">cat-153288</guid>
       <description>With the highest kaiju-emergence rates in the world, Japan is no stranger to attack by deadly monsters. Enter the Japan Defense Force, a military organization tasked with the neutralization of kaiju. Kafka Hibino, a kaiju-corpse cleanup man, has always dreamed of joining the force. But when he gets another shot at achieving his childhood dream, he undergoes an unexpected transformation. How can he</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx153288-25FBfFJzEQ5O.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Maid-Sama!</title>
+      <link>https://www.lovanet.fr/selection?id=7054</link>
+      <guid isPermaLink="false">cat-7054</guid>
+      <description>Being the first female student council president isn't easy, especially when your school just transitioned from an all boys high school to a co-ed one. Aptly nicknamed &quot;Demon President&quot; by the boys for her strict disciplinary style, Misaki Ayuzawa is not afraid to use her mastery of Aikido techniques to cast judgment onto the hordes of misbehaving boys and defend the girls at Seika High School. Ye</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7054-GW4D7VAZG19W.png" medium="image" />
     </item>
     <item>
       <title>Call of the Night</title>
@@ -1148,25 +1127,39 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx141391-M3ZgUKTPENUk.jpg" medium="image" />
     </item>
     <item>
+      <title>Kuroko's Basketball</title>
+      <link>https://www.lovanet.fr/selection?id=11771</link>
+      <guid isPermaLink="false">cat-11771</guid>
+      <description>Teikou Junior High School's basketball team is crowned champion three years in a row thanks to five outstanding players who, with their breathtaking and unique skills, leave opponents in despair and fans in admiration. However, after graduating, these teammates, known as &quot;The Generation of Miracles&quot;, go their separate ways and now consider each other as rivals. At Seirin High School, two newly rec</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11771-uvr44RAwRxPw.jpg" medium="image" />
+    </item>
+    <item>
+      <title>High School of the Dead</title>
+      <link>https://www.lovanet.fr/selection?id=8074</link>
+      <guid isPermaLink="false">cat-8074</guid>
+      <description>The lockers are splattered with blood, the student bodies are piling up and that's not mystery meat they're eating in the cafeteria… it's the faculty! And that's just the start of the worst day of school ever when a nightmarish virus is unleashed, turning humans into flesh eating zombies and converting Fujimi High School into a literal hell on Earth. Now it's a crash course in survival, and the on</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx8074-YB63Ik96fjPj.png" medium="image" />
+    </item>
+    <item>
+      <title>The Seven Deadly Sins: Revival of the Commandments</title>
+      <link>https://www.lovanet.fr/selection?id=99539</link>
+      <guid isPermaLink="false">cat-99539</guid>
+      <description>Melodias, Hawk, and Elizabeth retook the Kingdom of Leones from the Holy Knights. The festival went off without a hitch and the crew enjoyed their well-earned peace. And yet, another threat looms on the horizon. The Ten Commandments, a group of elite demon clan warriors, have their sights set on the kingdom. (Source: Anime News Network)</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99539-caPX28RSsgRP.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Demon Slayer: Kimetsu no Yaiba Hashira Training Arc</title>
+      <link>https://www.lovanet.fr/selection?id=166240</link>
+      <guid isPermaLink="false">cat-166240</guid>
+      <description>The Hashira, the Demon Slayer Corps' highest ranking swordsmen and members. The Hashira Training has begun in order to face the forthcoming battle against Muzan Kibutsuji. Each with their own thoughts and hopes held in their hearts, a new story for Tanjiro and the Hashira begins. (Source: Aniplex USA) Note: The first episode received an early premiere in cinemas as part of a special screening alon</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx166240-PBV7zukIHW7V.png" medium="image" />
+    </item>
+    <item>
       <title>WONDER EGG PRIORITY</title>
       <link>https://www.lovanet.fr/selection?id=124845</link>
       <guid isPermaLink="false">cat-124845</guid>
       <description>This is the story of Ai, an introverted girl whose fate is forever changed when she acquires a mysterious “Wonder Egg” from a deserted arcade. That night, her dreams blend into reality, and as other girls obtain their own Wonder Eggs, Ai discovers new friends—and the magic within herself. (Source: Funimation)</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx124845-JXORhqCTGt04.jpg" medium="image" />
-    </item>
-    <item>
-      <title>My Neighbor Totoro</title>
-      <link>https://www.lovanet.fr/selection?id=523</link>
-      <guid isPermaLink="false">cat-523</guid>
-      <description>Follow the adventures of Satsuki and her four-year-old sister Mei when they move into a new home in the countryside. To their delight they discover that their new neighbor is a mysterious forest spirit called Totoro who can be seen only through the eyes of a child. Totoro introduces them to extraordinary characters, including a cat that doubles as a bus, takes them on a journey through the wonders</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx523-fErBvxOHP7IX.jpg" medium="image" />
-    </item>
-    <item>
-      <title>Samurai Champloo</title>
-      <link>https://www.lovanet.fr/selection?id=205</link>
-      <guid isPermaLink="false">cat-205</guid>
-      <description>Let's break it down. Mugen's a reckless sword-slinger with a style that's more b-boy than Shaolin. He's got a nasty streak that makes people want to stick a knife in his throat. Then there's Jin, a deadbeat ronin who speaks softly but carries a big blade. He runs game old-school style, but he can make your blood spray with the quickness. When these roughnecks bring the ruckus, it ain't good for an</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx205-7tHVFu6dPBm9.png" medium="image" />
     </item>
     <item>
       <title>Saga of Tanya the Evil</title>
@@ -1176,11 +1169,25 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21613-qT3NiwYP5dYc.png" medium="image" />
     </item>
     <item>
-      <title>Demon Slayer: Kimetsu no Yaiba Hashira Training Arc</title>
-      <link>https://www.lovanet.fr/selection?id=166240</link>
-      <guid isPermaLink="false">cat-166240</guid>
-      <description>The Hashira, the Demon Slayer Corps' highest ranking swordsmen and members. The Hashira Training has begun in order to face the forthcoming battle against Muzan Kibutsuji. Each with their own thoughts and hopes held in their hearts, a new story for Tanjiro and the Hashira begins. (Source: Aniplex USA) Note: The first episode received an early premiere in cinemas as part of a special screening alon</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx166240-PBV7zukIHW7V.png" medium="image" />
+      <title>Samurai Champloo</title>
+      <link>https://www.lovanet.fr/selection?id=205</link>
+      <guid isPermaLink="false">cat-205</guid>
+      <description>Let's break it down. Mugen's a reckless sword-slinger with a style that's more b-boy than Shaolin. He's got a nasty streak that makes people want to stick a knife in his throat. Then there's Jin, a deadbeat ronin who speaks softly but carries a big blade. He runs game old-school style, but he can make your blood spray with the quickness. When these roughnecks bring the ruckus, it ain't good for an</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx205-7tHVFu6dPBm9.png" medium="image" />
+    </item>
+    <item>
+      <title>My Neighbor Totoro</title>
+      <link>https://www.lovanet.fr/selection?id=523</link>
+      <guid isPermaLink="false">cat-523</guid>
+      <description>Follow the adventures of Satsuki and her four-year-old sister Mei when they move into a new home in the countryside. To their delight they discover that their new neighbor is a mysterious forest spirit called Totoro who can be seen only through the eyes of a child. Totoro introduces them to extraordinary characters, including a cat that doubles as a bus, takes them on a journey through the wonders</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx523-fErBvxOHP7IX.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Vinland Saga Season 2</title>
+      <link>https://www.lovanet.fr/selection?id=136430</link>
+      <guid isPermaLink="false">cat-136430</guid>
+      <description>After his father's death and the destruction of his village at the hands of English raiders, Einar wishes for a peaceful life with his family on their newly rebuilt farms. However, fate has other plans: his village is invaded once again. Einar watches helplessly as the marauding Danes burn his lands and slaughter his family. The invaders capture Einar and take him back to Denmark as a slave. Einar</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx136430-gsBsJjA7hGh9.jpg" medium="image" />
     </item>
     <item>
       <title>K-ON!</title>
@@ -1197,11 +1204,11 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx18153-oDqA9zQzQPOq.png" medium="image" />
     </item>
     <item>
-      <title>Vinland Saga Season 2</title>
-      <link>https://www.lovanet.fr/selection?id=136430</link>
-      <guid isPermaLink="false">cat-136430</guid>
-      <description>After his father's death and the destruction of his village at the hands of English raiders, Einar wishes for a peaceful life with his family on their newly rebuilt farms. However, fate has other plans: his village is invaded once again. Einar watches helplessly as the marauding Danes burn his lands and slaughter his family. The invaders capture Einar and take him back to Denmark as a slave. Einar</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx136430-gsBsJjA7hGh9.jpg" medium="image" />
+      <title>My Teen Romantic Comedy SNAFU TOO!</title>
+      <link>https://www.lovanet.fr/selection?id=20698</link>
+      <guid isPermaLink="false">cat-20698</guid>
+      <description>Yahari Ore no Seishun Love Comedy wa Machigatteiru. Zoku picks up immediately after the events of the first season, continuing the adventures of the Volunteer Service Club—the dispassionate Hachiman Hikigaya, the cheerful Yui Yuigahama, and the competitive Yukino Yukinoshita—as it dedicates itself to helping any student with issues that they may face. With the rift among his own group widening, Ha</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20698-YZIYor2zW3Ta.png" medium="image" />
     </item>
     <item>
       <title>The Pet Girl of Sakurasou</title>
@@ -1209,13 +1216,6 @@
       <guid isPermaLink="false">cat-13759</guid>
       <description>The first time he saw her, it was love at first sight. Unfortunately for Sorata Kanda, &quot;she&quot; was a cat named Hikari and his school's rules forbid keeping pets in the regular dorms. As a result, Sorata is banished to the infamous Sakura Hall alongside other troublesome and unusual students like Jin, overzealous playboy, Ryuunosuke, the reclusive hermit, and Mashiro, a brilliant artist who's so unfo</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx13759-xNf0gJK4Axt2.jpg" medium="image" />
-    </item>
-    <item>
-      <title>My Teen Romantic Comedy SNAFU TOO!</title>
-      <link>https://www.lovanet.fr/selection?id=20698</link>
-      <guid isPermaLink="false">cat-20698</guid>
-      <description>Yahari Ore no Seishun Love Comedy wa Machigatteiru. Zoku picks up immediately after the events of the first season, continuing the adventures of the Volunteer Service Club—the dispassionate Hachiman Hikigaya, the cheerful Yui Yuigahama, and the competitive Yukino Yukinoshita—as it dedicates itself to helping any student with issues that they may face. With the rift among his own group widening, Ha</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20698-YZIYor2zW3Ta.png" medium="image" />
     </item>
     <item>
       <title>Elfen Lied</title>
@@ -1239,25 +1239,18 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx139630-3v4gxWtNZxLV.jpg" medium="image" />
     </item>
     <item>
-      <title>Nisekoi</title>
-      <link>https://www.lovanet.fr/selection?id=18897</link>
-      <guid isPermaLink="false">cat-18897</guid>
-      <description>As a child, Raku Ichijo made a secret promise with his childhood sweetheart, keeping a pendant as a memento while his love took the key. He dreams of one day meeting his past love, but years later, reality smashes his hopes when Chitoge Kirisaki accidentally knees him in the face... Though Raku's a normal high schooler, his family heads the notorious yakuza gang the Shuei-Gumi faction! And he's dr</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx18897-G2Fx2ZACsXBU.jpg" medium="image" />
+      <title>JUJUTSU KAISEN Season 3: The Culling Game Part 1</title>
+      <link>https://www.lovanet.fr/selection?id=172463</link>
+      <guid isPermaLink="false">cat-172463</guid>
+      <description>After the Shibuya Incident, a deadly jujutsu battle known as the Culling Game orchestrated by Noritoshi Kamo erupts across ten colonies in Japan. Haunted by guilt over the mass killings in Shibuya and wary of Sukuna’s interest in Fushiguro, Itadori chooses not to return to Jujutsu High. Instead, he teams up with Choso to exorcise the countless cursed spirits unleashed by Noritoshi Kamo. Amid this </description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx172463-LnXqHzt74SJL.jpg" medium="image" />
     </item>
     <item>
-      <title>DON'T TOY WITH ME, MISS NAGATORO</title>
-      <link>https://www.lovanet.fr/selection?id=120697</link>
-      <guid isPermaLink="false">cat-120697</guid>
-      <description>&quot;A girl in a lower grade just made me cry!&quot; One day, Senpai visits the library after school and becomes the target of a super sadistic junior! The name of the girl who teases, torments, and tantalizes Senpai is &quot;Nagatoro!&quot; She's annoying yet adorable. It's painful, but you still want to be by her side. This is a story about an extremely sadistic and temperamental girl and you'll feel something awa</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120697-BA2TqxB1I5bJ.jpg" medium="image" />
-    </item>
-    <item>
-      <title>The Misfit of Demon King Academy: History’s Strongest Demon King Reincarnates and Goes to School with His Descendants</title>
-      <link>https://www.lovanet.fr/selection?id=112301</link>
-      <guid isPermaLink="false">cat-112301</guid>
-      <description>Anos, the Demon King of Tyranny, has defeated humans, spirits, and gods alike. But even demon kings get tired of all the fighting sometimes! Hoping for a more peaceful life, Anos decides to reincarnate himself. When he wakes two thousand years later, though, he finds the world has become too peaceful--his descendants have grown weak and magic is in serious decline. Intending to reclaim his rightfu</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112301-f88Fs2es4pSr.jpg" medium="image" />
+      <title>Mushoku Tensei: Jobless Reincarnation Season 2</title>
+      <link>https://www.lovanet.fr/selection?id=146065</link>
+      <guid isPermaLink="false">cat-146065</guid>
+      <description>After his relationship with Eris Boreas Greyrat reaches new heights, Rudeus Greyrat is ecstatic. Unfortunately, his joy is short-lived, as Eris suddenly abandons him to embark on her own journey. Believing that Eris has lost all interest in him, a heartbroken and depressed Rudeus sets forth to the Northern Territories. With his sole goal being to locate his mother on the vast continent, Rudeus won</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx146065-IjirxRK26O03.png" medium="image" />
     </item>
     <item>
       <title>BOCCHI THE ROCK!</title>
@@ -1267,11 +1260,39 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx130003-HTDmeL4RGeJ4.png" medium="image" />
     </item>
     <item>
-      <title>Mushoku Tensei: Jobless Reincarnation Season 2</title>
-      <link>https://www.lovanet.fr/selection?id=146065</link>
-      <guid isPermaLink="false">cat-146065</guid>
-      <description>After his relationship with Eris Boreas Greyrat reaches new heights, Rudeus Greyrat is ecstatic. Unfortunately, his joy is short-lived, as Eris suddenly abandons him to embark on her own journey. Believing that Eris has lost all interest in him, a heartbroken and depressed Rudeus sets forth to the Northern Territories. With his sole goal being to locate his mother on the vast continent, Rudeus won</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx146065-IjirxRK26O03.png" medium="image" />
+      <title>The Misfit of Demon King Academy: History’s Strongest Demon King Reincarnates and Goes to School with His Descendants</title>
+      <link>https://www.lovanet.fr/selection?id=112301</link>
+      <guid isPermaLink="false">cat-112301</guid>
+      <description>Anos, the Demon King of Tyranny, has defeated humans, spirits, and gods alike. But even demon kings get tired of all the fighting sometimes! Hoping for a more peaceful life, Anos decides to reincarnate himself. When he wakes two thousand years later, though, he finds the world has become too peaceful--his descendants have grown weak and magic is in serious decline. Intending to reclaim his rightfu</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112301-f88Fs2es4pSr.jpg" medium="image" />
+    </item>
+    <item>
+      <title>DON'T TOY WITH ME, MISS NAGATORO</title>
+      <link>https://www.lovanet.fr/selection?id=120697</link>
+      <guid isPermaLink="false">cat-120697</guid>
+      <description>&quot;A girl in a lower grade just made me cry!&quot; One day, Senpai visits the library after school and becomes the target of a super sadistic junior! The name of the girl who teases, torments, and tantalizes Senpai is &quot;Nagatoro!&quot; She's annoying yet adorable. It's painful, but you still want to be by her side. This is a story about an extremely sadistic and temperamental girl and you'll feel something awa</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120697-BA2TqxB1I5bJ.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Nisekoi</title>
+      <link>https://www.lovanet.fr/selection?id=18897</link>
+      <guid isPermaLink="false">cat-18897</guid>
+      <description>As a child, Raku Ichijo made a secret promise with his childhood sweetheart, keeping a pendant as a memento while his love took the key. He dreams of one day meeting his past love, but years later, reality smashes his hopes when Chitoge Kirisaki accidentally knees him in the face... Though Raku's a normal high schooler, his family heads the notorious yakuza gang the Shuei-Gumi faction! And he's dr</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx18897-G2Fx2ZACsXBU.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Gachiakuta</title>
+      <link>https://www.lovanet.fr/selection?id=178025</link>
+      <guid isPermaLink="false">cat-178025</guid>
+      <description>A boy lives in a floating town, where the poor scrape by and the rich live a sumptuous life, simply casting their garbage off the side, into the abyss. When he’s falsely accused of murder, though, his wrongful conviction leads to an unimaginable punishment—exile off the edge, with the rest of the trash. Down on the surface, the cast-off waste of humanity has bred vicious monsters, and to travel th</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178025-cWJKEsZynkil.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Mob Psycho 100 III</title>
+      <link>https://www.lovanet.fr/selection?id=140439</link>
+      <guid isPermaLink="false">cat-140439</guid>
+      <description>The appearance of a divine tree and new religion turns Mob and Reigen's city upside down! (Source: Crunchyroll)</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140439-bPKmhe1wNxc9.jpg" medium="image" />
     </item>
     <item>
       <title>Overlord II</title>
@@ -1295,25 +1316,11 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx121-zjmixZ428Mwv.png" medium="image" />
     </item>
     <item>
-      <title>Mob Psycho 100 III</title>
-      <link>https://www.lovanet.fr/selection?id=140439</link>
-      <guid isPermaLink="false">cat-140439</guid>
-      <description>The appearance of a divine tree and new religion turns Mob and Reigen's city upside down! (Source: Crunchyroll)</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140439-bPKmhe1wNxc9.jpg" medium="image" />
-    </item>
-    <item>
       <title>Fate/stay night: Unlimited Blade Works</title>
       <link>https://www.lovanet.fr/selection?id=19603</link>
       <guid isPermaLink="false">cat-19603</guid>
       <description>Fuyuki City - a city surrounded by the sea and mountains becomes the setting for an ancient ritual. Seven masters are given control of heroic spirits in order to realize the mythical Holy Grail, which is said to grant its owner any wish. These heroic spirits or servants represent legendary heroes of various classes: &quot;Saber,&quot; &quot;Lancer,&quot; &quot;Archer,&quot; &quot;Rider,&quot; &quot;Caster,&quot; &quot;Assassin,&quot; and &quot;Berserker.&quot; Each </description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx19603-ycT0pyEgDVQu.jpg" medium="image" />
-    </item>
-    <item>
-      <title>JUJUTSU KAISEN Season 3: The Culling Game Part 1</title>
-      <link>https://www.lovanet.fr/selection?id=172463</link>
-      <guid isPermaLink="false">cat-172463</guid>
-      <description>After the Shibuya Incident, a deadly jujutsu battle known as the Culling Game orchestrated by Noritoshi Kamo erupts across ten colonies in Japan. Haunted by guilt over the mass killings in Shibuya and wary of Sukuna’s interest in Fushiguro, Itadori chooses not to return to Jujutsu High. Instead, he teams up with Choso to exorcise the countless cursed spirits unleashed by Noritoshi Kamo. Amid this </description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx172463-LnXqHzt74SJL.jpg" medium="image" />
     </item>
     <item>
       <title>Classroom of the Elite Season 2</title>
@@ -1337,11 +1344,11 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx104157-rk99XI56PaIC.jpg" medium="image" />
     </item>
     <item>
-      <title>Gachiakuta</title>
-      <link>https://www.lovanet.fr/selection?id=178025</link>
-      <guid isPermaLink="false">cat-178025</guid>
-      <description>A boy lives in a floating town, where the poor scrape by and the rich live a sumptuous life, simply casting their garbage off the side, into the abyss. When he’s falsely accused of murder, though, his wrongful conviction leads to an unimaginable punishment—exile off the edge, with the rest of the trash. Down on the surface, the cast-off waste of humanity has bred vicious monsters, and to travel th</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178025-cWJKEsZynkil.jpg" medium="image" />
+      <title>ReLIFE</title>
+      <link>https://www.lovanet.fr/selection?id=21049</link>
+      <guid isPermaLink="false">cat-21049</guid>
+      <description>Dismissed as a hopeless loser by those around him, 27-year-old Arata Kaizaki bounces around from one job to another after quitting his first company. His unremarkable existence takes a sharp turn when he meets Ryou Yoake, a member of the ReLife Research Institute, who offers Arata the opportunity to change his life for the better with the help of a mysterious pill. Taking it without a second thoug</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21049-4AHSLeiDE9eg.png" medium="image" />
     </item>
     <item>
       <title>Black Butler</title>
@@ -1351,25 +1358,11 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx4898-mW4gabZvwmLC.jpg" medium="image" />
     </item>
     <item>
-      <title>ReLIFE</title>
-      <link>https://www.lovanet.fr/selection?id=21049</link>
-      <guid isPermaLink="false">cat-21049</guid>
-      <description>The story follows Kaizaki Arata, a 27-year-old jobless man, who fails at every job interview he had after quitting his last company. His life changes after he met Yoake Ryou of the ReLife Research Institute, who offered him a drug that can change his appearance to 17-years-old and to become a subject in an experiment for one year. Thus, he begins his life as a high school student once more.</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21049-4AHSLeiDE9eg.png" medium="image" />
-    </item>
-    <item>
       <title>Dragon Ball Z</title>
       <link>https://www.lovanet.fr/selection?id=813</link>
       <guid isPermaLink="false">cat-813</guid>
       <description>Goku is back with his new son, Gohan, but just when things are getting settled down, the adventures continue. Whether he is facing enemies such as Freeza, Cell, or Boo, Goku is proven to be an elite of his own and discovers his race, Saiyan. He meets many new people, gaining allies as well as enemies, as he still finds time to raise a family and be the happy-go-lucky Saiyan he is. (Source: Anime N</description>
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx813-ZhnFNOeCU5dQ.png" medium="image" />
-    </item>
-    <item>
-      <title>Food Wars! The Second Plate</title>
-      <link>https://www.lovanet.fr/selection?id=21518</link>
-      <guid isPermaLink="false">cat-21518</guid>
-      <description>At the Totsuki Culinary Academy, the first rule is survival of the fittest, and if you don't have what it takes to become a master chef, you need to get out of the kitchen before you get burned. With the wheat of first-year students separated from the chaff, cocky former diner cook Yukihira Souma is one of the handful of kitchen whizzes still standing. As the next round of the Autumn Elections get</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21518-uBqzDGIuSxJ5.jpg" medium="image" />
     </item>
     <item>
       <title>The Irregular at Magic High School</title>
@@ -1386,6 +1379,13 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20872-j5PBzzVtrYDM.jpg" medium="image" />
     </item>
     <item>
+      <title>Food Wars! The Second Plate</title>
+      <link>https://www.lovanet.fr/selection?id=21518</link>
+      <guid isPermaLink="false">cat-21518</guid>
+      <description>At the Totsuki Culinary Academy, the first rule is survival of the fittest, and if you don't have what it takes to become a master chef, you need to get out of the kitchen before you get burned. With the wheat of first-year students separated from the chaff, cocky former diner cook Yukihira Souma is one of the handful of kitchen whizzes still standing. As the next round of the Autumn Elections get</description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21518-uBqzDGIuSxJ5.jpg" medium="image" />
+    </item>
+    <item>
       <title>Ouran High School Host Club</title>
       <link>https://www.lovanet.fr/selection?id=853</link>
       <guid isPermaLink="false">cat-853</guid>
@@ -1400,11 +1400,11 @@
       <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx107660-hgknnyaLchJW.png" medium="image" />
     </item>
     <item>
-      <title>HAIKYU!! TO THE TOP Part 2</title>
-      <link>https://www.lovanet.fr/selection?id=113538</link>
-      <guid isPermaLink="false">cat-113538</guid>
-      <description>The second half of Haikyuu!! 4th season kicks-off where the first part ended. Karasuno High won their first match of The Spring Nationals against Tsubakihara Academy. Karasuno High is excited to be back in the Spring Nationals after many years of not making it, so can they handle the pressure of playing against the best teams in Japan? Will they make it to the top?</description>
-      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113538-tHVE8j5mOPLu.jpg" medium="image" />
+      <title>Serial Experiments Lain</title>
+      <link>https://www.lovanet.fr/selection?id=339</link>
+      <guid isPermaLink="false">cat-339</guid>
+      <description>We're all connected... There is the world around us, a world of people, tactile sensation, and culture. There is the wired world, inside the computer, of images, personalities, virtual experiences, and a culture all of its own. The day after a classmate commits suicide, Lain, a 14-year-old girl, discovers how closely the two worlds are linked when she receives an e-mail from the dead girl: I just </description>
+      <media:content url="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx339-xF2wp1NQuQ4r.png" medium="image" />
     </item>
   </channel>
 </rss>

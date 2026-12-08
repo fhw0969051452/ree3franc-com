@@ -5,17 +5,17 @@
     <link>https://ree3.com/moments</link>
     <description>Moments anime et vidéos de Central 20158.</description>
     <language>fr</language>
-    <lastBuildDate>Wed, 21 Oct 2026 13:02:28 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 12:47:31 GMT</lastBuildDate>
     <ttl>720</ttl>
     <atom:link href="https://ree3.com/feeds/ree3.com/rss-moments.xml" rel="self" type="application/rss+xml" />
-    <image><url>https://ree3.com/central-app-512-v28.png</url><title>Moments Anime</title><link>https://ree3.com/moments</link></image>
+    <image><url>https://ree3.com/central-app-512-v31.png</url><title>Moments Anime</title><link>https://ree3.com/moments</link></image>
     <item>
       <title>Moments Anime</title>
       <link>https://ree3.com/moments</link>
       <guid isPermaLink="false">moments</guid>
-      <pubDate>Wed, 21 Oct 2026 13:02:28 GMT</pubDate>
+      <pubDate>Tue, 08 Dec 2026 12:47:31 GMT</pubDate>
       <description>Les meilleurs moments anime en vidéo.</description>
-      <media:thumbnail url="https://ree3.com/central-app-512-v28.png" />
+      <media:thumbnail url="https://ree3.com/central-app-512-v31.png" />
     </item>
   </channel>
 </rss>

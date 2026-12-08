@@ -5,33 +5,33 @@
     <link>https://lovanet.fr/partenaires</link>
     <description>Partenaires, services et marques de Central 20158.</description>
     <language>fr</language>
-    <lastBuildDate>Wed, 21 Oct 2026 13:02:28 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 12:47:31 GMT</lastBuildDate>
     <ttl>720</ttl>
     <atom:link href="https://lovanet.fr/feeds/lovanet.fr/rss-partenaires.xml" rel="self" type="application/rss+xml" />
-    <image><url>https://lovanet.fr/central-app-512-v28.png</url><title>Partenaires et services</title><link>https://lovanet.fr/partenaires</link></image>
+    <image><url>https://lovanet.fr/central-app-512-v31.png</url><title>Partenaires et services</title><link>https://lovanet.fr/partenaires</link></image>
     <item>
       <title>Partenaires et services</title>
       <link>https://lovanet.fr/partenaires</link>
       <guid isPermaLink="false">partenaires</guid>
-      <pubDate>Wed, 21 Oct 2026 13:02:28 GMT</pubDate>
+      <pubDate>Tue, 08 Dec 2026 12:47:31 GMT</pubDate>
       <description>Partenaires, marques et services associés à Central 20158.</description>
-      <media:thumbnail url="https://lovanet.fr/central-app-512-v28.png" />
+      <media:thumbnail url="https://lovanet.fr/central-app-512-v31.png" />
     </item>
     <item>
       <title>Unity — outil de création pour tous</title>
       <link>https://lovanet.fr/nous-ecrire</link>
       <guid isPermaLink="false">partenaires-unity</guid>
-      <pubDate>Wed, 21 Oct 2026 13:02:28 GMT</pubDate>
+      <pubDate>Tue, 08 Dec 2026 12:47:31 GMT</pubDate>
       <description>Central 20158 remercie Unity de proposer un outil de création et de développement accessible au public.</description>
-      <media:thumbnail url="https://lovanet.fr/central-app-512-v28.png" />
+      <media:thumbnail url="https://lovanet.fr/central-app-512-v31.png" />
     </item>
     <item>
       <title>Unreal Engine — outil de création pour tous</title>
       <link>https://lovanet.fr/nous-ecrire</link>
       <guid isPermaLink="false">partenaires-unreal</guid>
-      <pubDate>Wed, 21 Oct 2026 13:02:28 GMT</pubDate>
+      <pubDate>Tue, 08 Dec 2026 12:47:31 GMT</pubDate>
       <description>Central 20158 remercie Unreal Engine de proposer un outil de création et de développement accessible au public.</description>
-      <media:thumbnail url="https://lovanet.fr/central-app-512-v28.png" />
+      <media:thumbnail url="https://lovanet.fr/central-app-512-v31.png" />
     </item>
   </channel>
 </rss>

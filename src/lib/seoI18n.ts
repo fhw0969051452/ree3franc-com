@@ -63,7 +63,7 @@ export const ROUTES: RouteKey[] = [
 type Meta = { title: string; description: string };
 
 /** Primary searchable site name; Central 20158 remains a public brand alias. */
-export const SITE_BRAND = "animeofficiel.com";
+export const SITE_BRAND = "gtgwhte.com";
 
 const HOME_TOPIC: Partial<Record<Locale, string>> & { en: string } = {
   fr: "films, séries, anime, bandes-annonces et actus",

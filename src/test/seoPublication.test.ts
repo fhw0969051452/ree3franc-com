@@ -6,7 +6,7 @@ import { rewriteHead } from "../../scripts/vite-plugin-prerender-locales";
 import { LOCALES, KEY_PATHS, SITE } from "../../scripts/ping-search-engines.mjs";
 
 describe("Unified public indexing", () => {
-  it("uses animeofficiel.com as the primary identity and keeps only brand aliases", () => {
+  it("uses gtgwhte.com as the primary identity and keeps only brand aliases", () => {
     const source = readFileSync("index.html", "utf8");
     for (const locale of SUPPORTED_LOCALES) {
       const html = rewriteHead(source, locale, "/cinema", metaFor(locale, "/cinema"));
@@ -15,9 +15,9 @@ describe("Unified public indexing", () => {
       const nodes = graphs.flatMap((graph) => graph["@graph"] ?? [graph]);
       const organization = nodes.find((node) => node["@type"] === "Organization");
       const website = nodes.find((node) => node["@type"] === "WebSite");
-      expect(organization.name).toBe("animeofficiel.com");
+      expect(organization.name).toBe("gtgwhte.com");
       expect(organization.alternateName).toContain("Central 20158");
-      expect(organization.alternateName).not.toContain("gtgwhte.com");
+      expect(organization.alternateName).not.toContain("webgtgwhte.com");
       expect(organization.alternateName).not.toContain("ree-3.com");
       expect(organization.alternateName).not.toContain("lovanet.fr");
       expect(website.name).toBe("gtgwhte.com");
@@ -38,7 +38,7 @@ describe("Unified public indexing", () => {
     expect(videoSitemap).toContain("<video:thumbnail_loc>");
     const directives = readFileSync("public/robots.txt", "utf8").match(/^Sitemap: .+$/gm) ?? [];
     expect(directives.length).toBeGreaterThan(0);
-    for (const directive of directives) expect(new URL(directive.slice(9)).hostname).toBe("animeofficiel.com");
+    for (const directive of directives) expect(new URL(directive.slice(9)).hostname).toBe("gtgwhte.com");
   });
   it("makes /connexion/ discoverable without reintroducing redirected domains", () => {
     expect(normalizeRoute("/connexion/")).toBe("/connexion");
