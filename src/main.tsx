@@ -11,6 +11,8 @@ import "./components/SiteClearGlass.css";
 import "./components/LuxuryGlass.css";
 import "./components/UnifiedPearlGlass.css";
 import "./components/PrismSkin.css";
+import "./components/ImageMenuTheme.css";
+import { applyImageTheme } from "./lib/imageMenuTheme";
 import { initTilt3D } from "./lib/tilt3d";
 import { initNavSkin } from "./lib/navSkins";
 import { initInteractivity } from "./lib/interactivity";
@@ -24,6 +26,7 @@ import { applyMenuBarPosters } from "./lib/menuBarPosters";
 
 applyGlassFinish();
 applyPrismSkin();
+applyImageTheme();
 applyButtonGlass();
 applyMenuMirror();
 applyMenuBarPosters();

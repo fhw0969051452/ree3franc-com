@@ -53,3 +53,4 @@
 - Keep the shop hero playlist separate from the full-site slideshow and reuse decoded-frame crossfades with native ended advancement, so imported clips stay in their requested destination without flashes or truncated endings.
 - Regenerate install/favicon variants directly from the pristine glass-logo source with no baked surrounds; keep native-source-colour maskable padding and old compatibility files aligned, so the original artwork stays intact.
 - Prism skin: html[data-prism-skin] (local, default on, code #FF7A9C) paints panels via background/shadow tokens only.
+- Image menu themes set --rubric-polished-media inline (important) on html plus data-image-theme; visitor imports are downscaled to data URLs in localStorage, so no upload or service is needed.

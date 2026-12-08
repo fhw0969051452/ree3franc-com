@@ -1,0 +1,5 @@
+/* Image theme: the chosen picture once per surface, behind a soft veil so text stays readable. */
+html[data-image-theme] :is(.glass3d-panel, .site-ambience-menu, [role="dialog"]) {
+  background: linear-gradient(rgba(10,10,18,.55), rgba(10,10,18,.55)), var(--image-theme-url) center / cover no-repeat !important;
+}
+html[data-image-theme] body { background: linear-gradient(rgba(6,6,12,.72), rgba(6,6,12,.72)), var(--image-theme-url) center / cover fixed no-repeat; }
