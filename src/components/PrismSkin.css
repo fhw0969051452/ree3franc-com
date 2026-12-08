@@ -24,3 +24,8 @@ html[data-prism-skin="on"] :is(.glass3d-panel, .login-side-panel-glass, [role="d
     inset -6px 0 14px rgba(40,220,170,.18),
     0 16px 30px -14px rgba(255,90,120,.45);
 }
+
+/* Menu bar and rubric plates share the launch-screen coloured glass (code #FF7A9C) through the plate media token. */
+html:root[data-prism-skin="on"]:not([data-glass-finish="legacy"]):not(#prism-a):not(#prism-b) {
+  --rubric-polished-media: radial-gradient(70% 60% at 12% 15%, #ff4fa0, transparent 65%), radial-gradient(65% 60% at 92% 20%, #ff9a3c, transparent 62%), radial-gradient(70% 60% at 25% 100%, #16d6a0, transparent 65%), radial-gradient(60% 60% at 90% 92%, #8b5cf6, transparent 62%), repeating-radial-gradient(ellipse 140% 60% at 50% 115%, rgba(255,255,255,.22) 0 2px, transparent 3px 14px), linear-gradient(135deg, #ff7a9c, #ffb36b 50%, #6ee7c8) !important;
+}
