@@ -448,10 +448,10 @@ export default function HomeTrailerShowcase() {
                       </button>
                     </div>
                     {momentsRows.filter((row) => row.length).map((row, rowIndex) => (
-                      <div key={`catalog-row-${rowIndex}`} className="hero-premium-lower-row" style={{ overflowX: "auto", scrollbarWidth: "none", marginBottom: 16 }}>
-                        <div className="hero-premium-lower-track" style={{ display: "flex", width: "max-content", gap: 12, alignItems: "flex-start" }}>
-                          {row.map((item, index) => (
-                            <div key={`${item.id}-${rowIndex}-${index}`} className="group relative flex flex-none flex-col" style={{ width: momentsHorizontal ? 168 : 96, flex: "none" }} data-testid={`home-platforms-dynamic-card-${rowIndex + 1}-${index + 1}`}>
+                      <div key={`catalog-row-${rowIndex}`} className="hero-premium-lower-row">
+                        <div className={`hero-premium-lower-track ${rowIndex % 2 === 1 ? "hero-premium-lower-track-reverse" : ""}`}>
+                          {[...row, ...row].map((item, index) => (
+                            <div key={`${item.id}-${rowIndex}-${index}`} className="group relative flex flex-none flex-col" data-testid={`home-platforms-dynamic-card-${rowIndex + 1}-${index + 1}`}>
                               <MomentsCardPlayer video={item.video} horizontal={momentsHorizontal} paused={Boolean(pausedPreviewMap[`${item.id}-${rowIndex}-${index}`])} muted={!previewSoundEnabled} />
 
                               <div className="mt-2 flex items-center justify-center gap-3" data-testid={`home-platforms-card-controls-${item.id}`}>
