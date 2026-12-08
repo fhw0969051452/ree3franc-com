@@ -207,6 +207,9 @@ html:root:not([data-glass-finish="legacy"]) body .ambience-choice .ambience-swat
     inset 0 -2px 3px hsl(var(--menu-glass-shade) / .3),
     0 3px 8px hsl(var(--menu-glass-shade) / .28) !important;
 }
+/* Swatches show the exact applied colours: no sheen, no patina hue drift. */
+html:root body .ambience-choice .ambience-swatch:not(#palette-colour-preview):not(#unpainted-media-control) { animation: none !important; background-image: var(--ambience-swatch) !important; filter: none !important; }
+
 
 /* Media panels keep the nacre gloss but never sweep a white band across a
    playing clip: the sheen position is pinned there, so nothing blinks. */

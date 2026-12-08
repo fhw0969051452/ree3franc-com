@@ -337,7 +337,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
                   <span
                     className="ambience-swatch h-6 w-10 shrink-0 rounded border border-border"
                     style={{
-                      "--ambience-swatch": `linear-gradient(135deg, ${t.preview[0]} 0%, ${t.preview[1]} 50%, ${t.preview[2]} 100%)`,
+                      "--ambience-swatch": `linear-gradient(135deg, ${t.preview[0]} 0%, ${t.preview[1]} 50%, ${t.preview[2]} 100%) top / 100% 62% no-repeat, linear-gradient(${t.bg}, ${t.bg})`,
                     } as CSSProperties}
                     aria-hidden="true"
                   />
