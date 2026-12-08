@@ -1,0 +1,1 @@
+- Moments cards replay retired clips (src/lib/momentsVideos.ts) with VideoObject JSON-LD; retired clips are moved, never deleted.
