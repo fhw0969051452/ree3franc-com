@@ -27,6 +27,7 @@ import Discover from "./pages/Discover";
 import OAuthConsent from "./pages/OAuthConsent";
 import SyncDashboard from "./pages/SyncDashboard";
 import Actualites from "./pages/Actualites";
+import ActusTheme from "./pages/ActusTheme";
 import HubTrainStationStandalone from "./pages/HubTrainStationStandalone";
 import Podium from "./pages/Leaderboard";
 import HubFerryStandalone from "./pages/HubFerryStandalone";
@@ -98,6 +99,7 @@ const APP_ROUTES: Array<{ path: string; element: JSX.Element }> = [
   { path: "/lecture/:itemSlug", element: <TrailerPlay /> },
   { path: "/trailer/:rubricSlug/:itemSlug", element: <TrailerPlay /> },
   { path: "/actus", element: <Actualites /> },
+  { path: "/actus/theme/:themeId", element: <ActusTheme /> },
   { path: "/actus/:slug", element: <Actualites /> },
   { path: "/studio-ia", element: <AiHub /> },
   { path: "/monde", element: <Discover /> },

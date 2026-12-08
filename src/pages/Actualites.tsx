@@ -24,6 +24,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
+import { NewsThemeButton, NewsThemePage } from "@/components/NewsThemes";
 import { Carousel3DSection } from "@/components/Carousel3DSection";
 import PosterCoverflow from "@/components/PosterCoverflow";
 import ActusShowcase from "@/components/news/ActusShowcase";
@@ -1359,6 +1360,7 @@ function Actualites() {
       <section className="w-full max-w-none space-y-6 px-3 py-8 sm:space-y-8 sm:px-6 sm:py-10 lg:px-10 2xl:px-14" data-testid="actualites-page">
 
         <div className="mx-auto w-full sm:w-[70%]" data-testid="actualites-carousel-scaled">
+        <NewsThemeButton />
         <NewsCarouselSwitcher
           items={autoReaderItems}
           mode={carouselMode}

@@ -1,0 +1,483 @@
+{
+ "excludedHosts": [
+  "adala-news.fr",
+  "manga-news.com",
+  "otakia.com",
+  "animotaku.fr"
+ ],
+ "themes": [
+  {
+   "id": "cinema",
+   "label": "Cinéma",
+   "keywords": [
+    "film",
+    "trailer",
+    "box-office",
+    "réalisateur",
+    "director",
+    "casting",
+    "festival",
+    "sortie",
+    "release",
+    "sequel",
+    "oscar",
+    "streaming"
+   ],
+   "sources": [
+    {
+     "name": "Variety",
+     "url": "https://variety.com/v/film/feed/"
+    },
+    {
+     "name": "Deadline",
+     "url": "https://deadline.com/feed/"
+    },
+    {
+     "name": "IndieWire",
+     "url": "https://www.indiewire.com/feed/"
+    },
+    {
+     "name": "Écran Large",
+     "url": "https://www.ecranlarge.com/rss"
+    },
+    {
+     "name": "Première",
+     "url": "https://www.premiere.fr/rss/actu-live"
+    },
+    {
+     "name": "Collider",
+     "url": "https://collider.com/feed/"
+    },
+    {
+     "name": "/Film",
+     "url": "https://www.slashfilm.com/feed/"
+    }
+   ]
+  },
+  {
+   "id": "musique",
+   "label": "Musique",
+   "keywords": [
+    "album",
+    "single",
+    "tour",
+    "tournée",
+    "concert",
+    "rapper",
+    "band",
+    "song",
+    "clip",
+    "festival",
+    "grammy",
+    "chart"
+   ],
+   "sources": [
+    {
+     "name": "Pitchfork",
+     "url": "https://pitchfork.com/feed/feed-news/rss"
+    },
+    {
+     "name": "NME",
+     "url": "https://www.nme.com/news/music/feed"
+    },
+    {
+     "name": "Consequence",
+     "url": "https://consequence.net/feed/"
+    },
+    {
+     "name": "Stereogum",
+     "url": "https://www.stereogum.com/feed/"
+    },
+    {
+     "name": "Rolling Stone Music",
+     "url": "https://www.rollingstone.com/music/feed/"
+    },
+    {
+     "name": "Billboard",
+     "url": "https://www.billboard.com/feed/"
+    }
+   ]
+  },
+  {
+   "id": "sport",
+   "label": "Sport",
+   "keywords": [
+    "match",
+    "football",
+    "basket",
+    "nba",
+    "tennis",
+    "rugby",
+    "champion",
+    "coach",
+    "transfer",
+    "league",
+    "cup",
+    "olympic"
+   ],
+   "sources": [
+    {
+     "name": "BBC Sport",
+     "url": "https://feeds.bbci.co.uk/sport/rss.xml"
+    },
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com/espn/rss/news"
+    },
+    {
+     "name": "Sky Sports",
+     "url": "https://www.skysports.com/rss/12040"
+    },
+    {
+     "name": "L'Équipe",
+     "url": "https://dwh.lequipe.fr/api/edito/rss?path=/"
+    },
+    {
+     "name": "The Guardian Sport",
+     "url": "https://www.theguardian.com/sport/rss"
+    }
+   ]
+  },
+  {
+   "id": "animalerie",
+   "label": "Animalerie",
+   "keywords": [
+    "dog",
+    "chien",
+    "cat",
+    "chat",
+    "pet",
+    "puppy",
+    "kitten",
+    "animal",
+    "vet",
+    "adoption",
+    "bird",
+    "aquarium",
+    "dogs",
+    "cats",
+    "pets",
+    "breed",
+    "race"
+   ],
+   "sources": [
+    {
+     "name": "The Dodo",
+     "url": "https://www.thedodo.com/rss"
+    },
+    {
+     "name": "Dogster",
+     "url": "https://www.dogster.com/feed"
+    },
+    {
+     "name": "Catster",
+     "url": "https://www.catster.com/feed"
+    },
+    {
+     "name": "PetMD",
+     "url": "https://www.petmd.com/rss.xml"
+    },
+    {
+     "name": "Wamiz",
+     "url": "https://wamiz.com/rss"
+    },
+    {
+     "name": "AKC",
+     "url": "https://www.akc.org/feed/"
+    },
+    {
+     "name": "Petful",
+     "url": "https://www.petful.com/feed/"
+    },
+    {
+     "name": "Petsradar",
+     "url": "https://www.petsradar.com/feeds/all"
+    },
+    {
+     "name": "Rover Blog",
+     "url": "https://www.rover.com/blog/feed/"
+    }
+   ]
+  },
+  {
+   "id": "exploration",
+   "label": "Exploration",
+   "keywords": [
+    "space",
+    "espace",
+    "mars",
+    "moon",
+    "lune",
+    "nasa",
+    "rocket",
+    "telescope",
+    "expedition",
+    "ocean",
+    "discovery",
+    "planet"
+   ],
+   "sources": [
+    {
+     "name": "NASA",
+     "url": "https://www.nasa.gov/news-release/feed/"
+    },
+    {
+     "name": "Space.com",
+     "url": "https://www.space.com/feeds/all"
+    },
+    {
+     "name": "ESA",
+     "url": "https://www.esa.int/rssfeed/Our_Activities/Space_News"
+    },
+    {
+     "name": "Atlas Obscura",
+     "url": "https://www.atlasobscura.com/feeds/latest"
+    },
+    {
+     "name": "Universe Today",
+     "url": "https://www.universetoday.com/feed/"
+    }
+   ]
+  },
+  {
+   "id": "course",
+   "label": "Course",
+   "keywords": [
+    "f1",
+    "formula",
+    "grand prix",
+    "rally",
+    "rallye",
+    "motogp",
+    "nascar",
+    "indycar",
+    "le mans",
+    "driver",
+    "pilote",
+    "race"
+   ],
+   "sources": [
+    {
+     "name": "Motorsport.com",
+     "url": "https://www.motorsport.com/rss/all/news/"
+    },
+    {
+     "name": "Autosport",
+     "url": "https://www.autosport.com/rss/feed/all"
+    },
+    {
+     "name": "RaceFans",
+     "url": "https://www.racefans.net/feed/"
+    },
+    {
+     "name": "Crash.net",
+     "url": "https://www.crash.net/rss/f1"
+    },
+    {
+     "name": "Runner's World",
+     "url": "https://www.runnersworld.com/rss/all.xml/"
+    }
+   ]
+  },
+  {
+   "id": "anime-manga",
+   "label": "Anime & manga",
+   "keywords": [
+    "anime",
+    "manga",
+    "season",
+    "saison",
+    "episode",
+    "studio",
+    "trailer",
+    "adaptation",
+    "volume",
+    "crunchyroll",
+    "light novel",
+    "visual"
+   ],
+   "sources": [
+    {
+     "name": "Anime News Network",
+     "url": "https://www.animenewsnetwork.com/all/rss.xml"
+    },
+    {
+     "name": "Crunchyroll News",
+     "url": "https://cr-news-api-service.prd.crunchyrollsvc.com/v1/en-US/rss"
+    },
+    {
+     "name": "Otaku USA",
+     "url": "https://otakuusamagazine.com/feed/"
+    },
+    {
+     "name": "Anime Corner",
+     "url": "https://animecorner.me/feed/"
+    },
+    {
+     "name": "Anime Herald",
+     "url": "https://www.animeherald.com/feed/"
+    }
+   ]
+  },
+  {
+   "id": "nature",
+   "label": "Nature",
+   "keywords": [
+    "forest",
+    "forêt",
+    "climate",
+    "climat",
+    "species",
+    "espèce",
+    "wildlife",
+    "ocean",
+    "biodiversity",
+    "biodiversité",
+    "plant",
+    "river"
+   ],
+   "sources": [
+    {
+     "name": "Mongabay",
+     "url": "https://news.mongabay.com/feed/"
+    },
+    {
+     "name": "ScienceDaily Earth",
+     "url": "https://www.sciencedaily.com/rss/earth_climate.xml"
+    },
+    {
+     "name": "Reporterre",
+     "url": "https://reporterre.net/spip.php?page=backend"
+    },
+    {
+     "name": "Treehugger",
+     "url": "https://www.treehugger.com/feeds/all"
+    },
+    {
+     "name": "Grist",
+     "url": "https://grist.org/feed/"
+    }
+   ]
+  },
+  {
+   "id": "creation",
+   "label": "Création",
+   "keywords": [
+    "design",
+    "art",
+    "artist",
+    "artiste",
+    "illustration",
+    "sculpture",
+    "architecture",
+    "exhibition",
+    "exposition",
+    "photography",
+    "craft",
+    "installation"
+   ],
+   "sources": [
+    {
+     "name": "Colossal",
+     "url": "https://www.thisiscolossal.com/feed/"
+    },
+    {
+     "name": "Designboom",
+     "url": "https://www.designboom.com/feed/"
+    },
+    {
+     "name": "Dezeen",
+     "url": "https://www.dezeen.com/feed/"
+    },
+    {
+     "name": "Creative Bloq",
+     "url": "https://www.creativebloq.com/feeds/all"
+    },
+    {
+     "name": "Hyperallergic",
+     "url": "https://hyperallergic.com/feed/"
+    }
+   ]
+  },
+  {
+   "id": "humour",
+   "label": "Humour",
+   "keywords": [
+    "man",
+    "homme",
+    "local",
+    "nation",
+    "report",
+    "study",
+    "étude",
+    "president",
+    "président",
+    "area",
+    "new",
+    "nouveau"
+   ],
+   "sources": [
+    {
+     "name": "Le Gorafi",
+     "url": "https://www.legorafi.fr/feed/"
+    },
+    {
+     "name": "The Onion",
+     "url": "https://theonion.com/rss"
+    },
+    {
+     "name": "The Babylon Bee",
+     "url": "https://babylonbee.com/feed"
+    },
+    {
+     "name": "The Beaverton",
+     "url": "https://www.thebeaverton.com/feed/"
+    },
+    {
+     "name": "NewsThump",
+     "url": "https://newsthump.com/feed/"
+    }
+   ]
+  },
+  {
+   "id": "decouverte-invention",
+   "label": "Découverte et invention",
+   "keywords": [
+    "invention",
+    "robot",
+    "battery",
+    "batterie",
+    "ai",
+    "chip",
+    "prototype",
+    "engineer",
+    "scientist",
+    "chercheur",
+    "material",
+    "energy"
+   ],
+   "sources": [
+    {
+     "name": "New Atlas",
+     "url": "https://newatlas.com/index.rss"
+    },
+    {
+     "name": "Futura",
+     "url": "https://www.futura-sciences.com/rss/actualites.xml"
+    },
+    {
+     "name": "Phys.org",
+     "url": "https://phys.org/rss-feed/"
+    },
+    {
+     "name": "Interesting Engineering",
+     "url": "https://interestingengineering.com/feed"
+    },
+    {
+     "name": "IEEE Spectrum",
+     "url": "https://spectrum.ieee.org/feeds/feed.rss"
+    }
+   ]
+  }
+ ]
+}
