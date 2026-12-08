@@ -28,6 +28,7 @@ import { NewsThemeButton, NewsThemePage } from "@/components/NewsThemes";
 import { Carousel3DSection } from "@/components/Carousel3DSection";
 import PosterCoverflow from "@/components/PosterCoverflow";
 import ActusShowcase from "@/components/news/ActusShowcase";
+import NewsArticleArtwork from "@/components/news/NewsArticleArtwork";
 import { NewsTranslationProvider, NewsLanguageBar, useNewsTranslation } from "@/components/news/NewsTranslation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -145,11 +146,12 @@ function onNewsImageError(event: SyntheticEvent<HTMLImageElement>) {
   const img = event.currentTarget;
   if (img.dataset.fallback === "1") return;
   img.dataset.fallback = "1";
-  img.src = "/lovanet-og.svg";
+  img.src = "/central-app-512-v33.png";
+  img.style.objectFit = "contain";
 }
 
 function displayImage(image?: string | null) {
-  if (!image) return "/lovanet-og.svg";
+  if (!image || image.includes("lovanet-og.svg")) return "/central-app-512-v33.png";
   if (image.startsWith("http")) return `${API}/news/image-proxy?url=${encodeURIComponent(image)}`;
   return image;
 }
@@ -618,13 +620,7 @@ function NewsCard({ item, priority = false, testId }: { item: NewsItem; priority
               />
             </div>
           ) : (
-            <img
-              src={displayImage(item.image)}
-              alt={item.title}
-              onError={onNewsImageError}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-              loading={priority ? "eager" : "lazy"}
-            />
+            <NewsArticleArtwork src={item.image?.includes("lovanet-og.svg") ? null : displayImage(item.image)} title={item.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[rgba(5,10,24,0.96)] via-[rgba(5,10,24,0.28)] to-transparent" />
           {item.embed_video && (
@@ -664,7 +660,7 @@ function NewsCard({ item, priority = false, testId }: { item: NewsItem; priority
           </p>
           <div className="flex items-center justify-between gap-3 text-xs text-white/60">
             <span className="inline-flex items-center gap-1.5 ml-auto">
-              Découvrir <ChevronRight className="h-3.5 w-3.5" />
+              <ChevronRight className="h-3.5 w-3.5" aria-label="Découvrir" />
             </span>
           </div>
         </CardContent>
@@ -757,6 +753,7 @@ function NewsArchiveSubPage() {
       </Helmet>
 
       <section className="container mx-auto w-full max-w-none space-y-6 px-4 py-10 lg:px-8" data-testid="actualites-archives-page">
+        <NewsLanguageBar />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Button asChild variant="glass" className="rounded-full text-white" data-testid="actualites-archives-back">
             <Link to="/actus">Retour aux actus</Link>
@@ -789,7 +786,7 @@ function NewsArchiveSubPage() {
               </p>
             ) : (
               <ScrollArea className="h-[70vh] pr-3" data-testid="actualites-archives-scroll">
-                <div className="columns-1 gap-5 space-y-5 md:columns-2 md:gap-6 md:space-y-6 xl:columns-3">
+                <div className="news-publications-grid">
                   {filtered.map((item, index) => (
                     <NewsCard
                       key={`${item.slug || item.title}-${index}`}
@@ -1246,8 +1243,8 @@ function Actualites() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild className="btn-neon-rainbow rounded-full text-white" data-testid="actualites-detail-source-link">
-                  <a href={item.source_path || PRIMARY_SITE} target="_blank" rel="noopener noreferrer">
-                    Lire l'article original <ExternalLink className="h-4 w-4" />
+                  <a href={item.source_path || PRIMARY_SITE} target="_blank" rel="noopener noreferrer" aria-label="Ouvrir l’article original" title="Ouvrir l’article original">
+                    <ExternalLink className="h-4 w-4" />
                   </a>
                 </Button>
                 <Button asChild variant="glass" className="rounded-full text-white" data-testid="actualites-detail-back-link">
@@ -1359,50 +1356,9 @@ function Actualites() {
 
       <section className="w-full max-w-none space-y-6 px-3 py-8 sm:space-y-8 sm:px-6 sm:py-10 lg:px-10 2xl:px-14" data-testid="actualites-page">
 
-        <div className="mx-auto w-full sm:w-[70%]" data-testid="actualites-carousel-scaled">
-        <NewsThemeButton />
-        <NewsCarouselSwitcher
-          items={autoReaderItems}
-          mode={carouselMode}
-          onModeChange={changeCarouselMode}
-          onSelect={(item) => navigate(`/actus/${item.slug}`)}
-        />
-        </div>
+        <div className="pt-20"><NewsLanguageBar /></div>
 
-        <header className="mx-auto w-full sm:w-[70%] theme-panel-surface relative overflow-hidden rounded-[2rem] border border-[var(--theme-border-soft)] p-5 sm:p-7 lg:p-9" data-testid="actualites-premium-hero">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_18%,rgba(244,114,182,0.16),transparent_24%),radial-gradient(circle_at_82%_16%,rgba(56,189,248,0.16),transparent_22%),linear-gradient(135deg,rgba(255,255,255,0.03),transparent_42%)]" />
-          <div className="relative grid xl:grid-cols-1">
-            <h1 className="sr-only" data-testid="actualites-page-title">
-              Actus anime, manga
-            </h1>
-
-              <div className="grid gap-4 items-start">
-              <NewsCard item={rotatingHero || topHero} priority testId={`actualites-hero-card-${(rotatingHero || topHero).slug}`} />
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-2">
-                {(rotatingSideHero.length ? rotatingSideHero : sideHero).map((item, slot) => (
-                  <NewsCard key={`side-hero-slot-${slot}`} item={item} testId={`actualites-side-hero-card-${item.slug}`} />
-                ))}
-              </div>
-              {heroPool.length > 1 && (
-                <div className="flex items-center justify-center gap-2 pt-1" data-testid="actualites-hero-dots">
-                  {heroPool.map((_, idx) => (
-                    <button
-                      key={`hero-dot-${idx}`}
-                      type="button"
-                      onClick={() => setHeroIndex(idx)}
-                      aria-label={`Aller à la bannière ${idx + 1}`}
-                      className={`h-2.5 rounded-full transition-all duration-300 ${idx === heroIndex ? "w-8 bg-[var(--theme-link)]" : "w-2.5 bg-white/25 hover:bg-white/50"}`}
-                    />
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        </header>
-
-        <NewsLanguageBar />
-
-        <ActusShowcase />
+        <ActusShowcase categoryControl={<NewsThemeButton />} />
 
         <section className="theme-panel-surface overflow-hidden rounded-[1.7rem] border border-[var(--theme-border-soft)] bg-transparent px-4 py-4 sm:px-5" data-testid="actualites-live-ticker">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
@@ -1599,7 +1555,7 @@ function Actualites() {
                   <div>Page {page}</div>
                 </div>
               </div>
-              <div className={`columns-1 md:columns-2 gap-5 md:gap-6 space-y-5 md:space-y-6 ${INTERNAL_WIDGETS ? "2xl:columns-3" : "xl:columns-3 2xl:columns-4"}`}>
+              <div className="news-publications-grid">
                 {gridItems.map((item) => (
                   <NewsCard key={item.slug} item={item} testId={`actualites-grid-card-${item.slug}`} />
                 ))}

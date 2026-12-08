@@ -107,3 +107,13 @@
 - [x] Sélection et Cinéma : cinq lecteurs réduits à 240 px, proportions d’origine respectées, vidéo 1 sous Contact et vidéos 2/3 sous Partenaires ; rotation réelle vérifiée
 - [x] Thèmes Actus : sources dédiées, une par thème, mots-clés, doublons ignorés
 - [x] Pages de thème masquées, ouvertes seulement via le bouton Thèmes
+
+- [x] Actus : collecte vers 200 articles par thème, 1 906 archivés ; textes publics récupérés sans effacer les anciens, cinq thèmes sous 200 selon les flux accessibles
+- [x] Actus : vitrine de lecture conservée, anciennes dispositions de cartes remplacées selon la dernière capture demandée
+- [x] Catégories Actus : vitrine partagée ; rail remplacé par la grille à la demande suivante
+- [x] Élargir et vérifier la base de sources dédiées : 115 flux, sans reprise des sources Actus ni doublons entre thèmes
+- [x] Actus et catégories : grille de grandes publications à deux colonnes, une sur téléphone ; bouton catégories par icône ; ouverture d’articles vérifiée
+- [x] Actus et catégories : trois variantes locales du logo original pour les images manquantes, sans génération IA
+- [x] Actus, archives et catégories : commandes en icônes, retirer Articles & archives ; traduction visible gratuite dans le navigateur, 18 langues et textes longs sans troncature ; anglais et ouverture vérifiés
+- [x] Retirer le titre À la une en lecture et sa description au-dessus des commandes
+- [x] Texte du menu blanc sans ancienne finition ; bouton catégories aligné à gauche de pause/mélange, sans Mots-clés

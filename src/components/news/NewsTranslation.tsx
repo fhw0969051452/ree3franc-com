@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Languages, Loader2 } from "lucide-react";
-import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
 import { translateFree } from "@/lib/freeTranslate";
+import NewsPageTranslation from "./NewsPageTranslation";
+import { Button } from "@/components/ui/button";
 
 export const NEWS_LANGUAGES = [
   { code: "fr", label: "Français" },
@@ -12,6 +13,16 @@ export const NEWS_LANGUAGES = [
   { code: "pt", label: "Português" },
   { code: "ja", label: "日本語" },
   { code: "zh", label: "中文" },
+  { code: "ar", label: "العربية" },
+  { code: "ko", label: "한국어" },
+  { code: "ru", label: "Русский" },
+  { code: "nl", label: "Nederlands" },
+  { code: "pl", label: "Polski" },
+  { code: "tr", label: "Türkçe" },
+  { code: "hi", label: "हिन्दी" },
+  { code: "sv", label: "Svenska" },
+  { code: "id", label: "Bahasa Indonesia" },
+  { code: "vi", label: "Tiếng Việt" },
 ];
 
 type Ctx = {
@@ -63,7 +74,7 @@ export function NewsTranslationProvider({ children }: { children: React.ReactNod
     texts.forEach((text) => queue.current.delete(text));
     setTranslating(true);
     try {
-      const map = await translateFree(texts, lang);
+      const map = await translateFree(texts, lang, { browserOnly: true });
       const next: Record<string, string> = {};
       Object.entries(map).forEach(([original, translated]) => {
         next[`${lang}::${original}`] = translated;
@@ -101,7 +112,7 @@ export function NewsTranslationProvider({ children }: { children: React.ReactNod
 
   const value = useMemo(() => ({ lang, setLang, translating, t }), [lang, setLang, translating, t]);
 
-  return <NewsTranslationContext.Provider value={value}>{children}</NewsTranslationContext.Provider>;
+  return <NewsTranslationContext.Provider value={value}><NewsPageTranslation>{children}</NewsPageTranslation></NewsTranslationContext.Provider>;
 }
 
 export function NewsLanguageBar({ className = "" }: { className?: string }) {
@@ -117,20 +128,16 @@ export function NewsLanguageBar({ className = "" }: { className?: string }) {
       </span>
       <div className="flex flex-wrap gap-2">
         {NEWS_LANGUAGES.map((option) => (
-          <button
+           <Button variant="glass"
             key={option.code}
             type="button"
             onClick={() => setLang(option.code)}
-            className={`site-rgb-control rounded-full border px-3 py-1 text-[11px] transition-all ${
-              lang === option.code
-                ? "border-sky-400 bg-sky-400/20 text-sky-200"
-                : "border-white/15 bg-white/5 text-white/70 hover:border-white/30 hover:bg-white/10"
-            }`}
+            className={`site-rgb-control h-auto px-3 py-1 text-[11px] ${lang === option.code ? "ring-2 ring-primary" : ""}`}
             aria-pressed={lang === option.code}
             data-testid={`news-language-${option.code}`}
           >
             {option.label}
-          </button>
+          </Button>
         ))}
       </div>
     </div>

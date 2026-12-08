@@ -1,32 +1,35 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import "./ActusShowcase.css";
 import { BookOpen, ExternalLink, Pause, Play, Shuffle, X } from "lucide-react";
 import { dailyRedistribution, isUpcoming, type ShowcaseArticle } from "@/lib/actusRotation";
+import { Button } from "@/components/ui/button";
+import NewsArticleArtwork from "./NewsArticleArtwork";
 
 /**
  * Vitrine Actus 100 % gratuite : archive statique générée à la publication
  * (flux RSS publics, sans IA ni service payant), redistribuée chaque jour.
  */
-const LAYOUTS = ["horizontal", "vertical"] as const;
+const LAYOUTS = ["horizontal", "vertical", "horizontal-reverse", "vertical-wide"] as const;
 const dayKey = () => new Date().toISOString().slice(0, 10);
 const picsOf = (a: ShowcaseArticle) => [...new Set([a.image, ...(a.images || [])].filter(Boolean) as string[])];
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "");
 
-function useArchive() {
+function useArchive(enabled = true) {
   const [items, setItems] = useState<ShowcaseArticle[]>([]);
   useEffect(() => {
+    if (!enabled) return;
     let alive = true;
     fetch("/actus/archive.json").then((r) => (r.ok ? r.json() : null)).then((d) => {
       if (alive && d?.articles) setItems(dailyRedistribution(d.articles, dayKey()));
     }).catch(() => {});
     return () => { alive = false; };
-  }, []);
+  }, [enabled]);
   return items;
 }
 
 /** Images of one article played in turn while its text is read. */
 function ImageReel({ article, className = "" }: { article: ShowcaseArticle; className?: string }) {
-  const pics = picsOf(article);
+  const pics = picsOf(article).filter((src) => !/lovanet-og\.svg|data:image\/svg/i.test(src));
   const [i, setI] = useState(0);
   useEffect(() => { setI(0); }, [article.slug]);
   useEffect(() => {
@@ -34,13 +37,12 @@ function ImageReel({ article, className = "" }: { article: ShowcaseArticle; clas
     const t = window.setInterval(() => setI((v) => (v + 1) % pics.length), 4500);
     return () => window.clearInterval(t);
   }, [pics.length, article.slug]);
-  if (!pics.length) return <div className={`bg-white/5 ${className}`} />;
+  if (!pics.length) return <NewsArticleArtwork title={article.title} className={className} />;
   return (
     <div className={`relative overflow-hidden ${className}`}>
       {pics.map((src, idx) => (
-        <img key={src} src={src} alt={idx === i ? article.title : ""} loading="lazy" referrerPolicy="no-referrer"
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${idx === i ? "opacity-100 actus-kenburns" : "opacity-0"}`}
-          onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
+        <NewsArticleArtwork key={src} src={src} title={article.title}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${idx === i ? "opacity-100 actus-kenburns" : "opacity-0"}`} />
       ))}
       {pics.length > 1 && <span className="absolute bottom-2 right-2 rounded-full bg-black/55 px-2 py-0.5 text-[11px] text-white">{i + 1}/{pics.length}</span>}
     </div>
@@ -89,18 +91,19 @@ function FullPreview({ article, onClose }: { article: ShowcaseArticle; onClose: 
           <h3 className="font-display text-2xl font-black text-white">{article.title}</h3>
           <div className="min-h-0 flex-1 overflow-y-auto whitespace-pre-line text-[15px] leading-7 text-white/90">{article.content || article.summary}</div>
           <div className="flex flex-wrap gap-2">
-            <a href={`/actus/${article.slug}.html`} className="theme-glass-chip rounded-full px-4 py-2 text-sm text-white">Page de l’article</a>
-            {article.sourceUrl && <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer" className="theme-glass-chip inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm text-white">Source <ExternalLink className="h-3.5 w-3.5" /></a>}
+            {!article.slug.startsWith("http") && <Button asChild variant="glass" size="icon"><a href={`/actus/${article.slug}.html`} aria-label="Page de l’article" title="Page de l’article"><BookOpen className="h-4 w-4" /></a></Button>}
+            {article.sourceUrl && <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer" className="theme-glass-chip inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm text-white" aria-label="Ouvrir la source" title="Ouvrir la source"><ExternalLink className="h-3.5 w-3.5" /></a>}
           </div>
         </div>
-        <button type="button" onClick={onClose} aria-label="Fermer" className="absolute right-3 top-3 rounded-full bg-black/60 p-2 text-white"><X className="h-4 w-4" /></button>
+        <Button type="button" variant="glass" size="icon" onClick={onClose} aria-label="Fermer" className="news-preview-close absolute right-3 top-3"><X className="h-4 w-4" /></Button>
       </div>
     </div>
   );
 }
 
-export default function ActusShowcase() {
-  const all = useArchive();
+export default function ActusShowcase({ articles, categoryControl }: { articles?: ShowcaseArticle[]; categoryControl?: ReactNode } = {}) {
+  const archive = useArchive(!articles);
+  const all = articles || archive;
   const [order, setOrder] = useState<number[]>([]);
   const [featured, setFeatured] = useState(0);
   const [layoutIdx, setLayoutIdx] = useState(0);
@@ -113,7 +116,7 @@ export default function ActusShowcase() {
   const current = list[featured % Math.max(1, list.length)];
   const layout = LAYOUTS[layoutIdx % LAYOUTS.length];
   const mosaic = useMemo(() => Array.from({ length: Math.min(10, list.length) }, (_, k) => list[(mosaicStart + k) % list.length]), [list, mosaicStart]);
-  const ribbon = useMemo(() => list.slice(0, 40), [list]);
+
 
   // Après lecture complète : article tiré au hasard, disposition alternée, mosaïque renouvelée.
   const next = useMemo(() => () => {
@@ -127,26 +130,23 @@ export default function ActusShowcase() {
   const feature = (a: ShowcaseArticle) => { const i = list.indexOf(a); if (i >= 0) { setFeatured(i); setLayoutIdx((v) => v + 1); setPlaying(true); } };
 
   if (!current) return null;
-  const vertical = layout === "vertical";
+  const vertical = layout.startsWith("vertical");
 
   return (
     <section className="space-y-5" data-testid="actus-showcase" aria-label="Vitrine des articles">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="font-display text-2xl font-black text-white">À la une en lecture</h2>
-          <p className="text-sm text-white/65">{all.length} articles des sources et des archives, redistribués chaque jour · priorité à ce qui arrive</p>
-        </div>
-        <div className="flex gap-2">
-          <button type="button" onClick={() => setPlaying((p) => !p)} className="theme-glass-chip inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm text-white" data-testid="actus-showcase-play">
-            {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}{playing ? "Pause" : "Lecture"}
-          </button>
-          <button type="button" onClick={shuffle} className="theme-glass-chip inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm text-white" data-testid="actus-showcase-shuffle"><Shuffle className="h-4 w-4" />Mélanger</button>
+        <div className="ml-auto flex gap-2">
+          {categoryControl}
+          <Button variant="glass" size="icon" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause" : "Lecture"} title={playing ? "Pause" : "Lecture"} data-testid="actus-showcase-play">
+            {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+          </Button>
+          <Button variant="glass" size="icon" onClick={shuffle} aria-label="Mélanger" title="Mélanger" data-testid="actus-showcase-shuffle"><Shuffle className="h-4 w-4" /></Button>
         </div>
       </div>
 
       <article key={`${current.slug}-${layout}`} data-layout={layout} data-testid="actus-showcase-featured"
-        className={`theme-panel-surface actus-feature-in grid overflow-hidden rounded-[1.9rem] border border-[var(--theme-border-soft)] ${vertical ? "mx-auto max-w-3xl grid-rows-[16rem_1fr]" : "md:grid-cols-[1.1fr_1fr]"}`}>
-        <ImageReel article={current} className={vertical ? "h-64" : "min-h-[16rem] md:min-h-[26rem]"} />
+        className={`theme-panel-surface actus-feature-in grid overflow-hidden rounded-[1.9rem] border border-[var(--theme-border-soft)] ${vertical ? `mx-auto w-full ${layout === "vertical-wide" ? "max-w-5xl" : "max-w-3xl"}` : "md:grid-cols-[1.1fr_1fr]"}`}>
+        <ImageReel article={current} className={vertical ? "h-64 sm:h-80" : `min-h-[16rem] md:min-h-[26rem] ${layout === "horizontal-reverse" ? "md:order-2" : ""}`} />
         <div className={`flex min-h-0 flex-col gap-3 p-5 ${vertical ? "h-[22rem]" : "h-[26rem]"}`}>
           <div className="flex flex-wrap items-center gap-2 text-xs text-white/65">
             {isUpcoming(current) && <span className="rounded-full bg-[var(--theme-link)]/25 px-2 py-0.5 font-bold text-white">À venir</span>}
@@ -154,38 +154,27 @@ export default function ActusShowcase() {
           </div>
           <h3 className="font-display text-xl font-black leading-tight text-white md:text-2xl">{current.title}</h3>
           <div className="min-h-0 flex-1"><AutoScrollText text={current.content || current.summary} playing={playing} onDone={next} /></div>
-          <button type="button" onClick={() => setPreview(current)} className="theme-glass-chip inline-flex w-fit items-center gap-1 rounded-full px-4 py-2 text-sm text-white" data-testid="actus-showcase-read"><BookOpen className="h-4 w-4" />Lire tout l’article</button>
+          <Button variant="glass" size="icon" onClick={() => setPreview(current)} aria-label="Lire l’article" title="Lire l’article" data-testid="actus-showcase-read"><BookOpen className="h-4 w-4" /></Button>
         </div>
       </article>
 
-      <div className="grid auto-rows-[9rem] grid-flow-dense grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-5" data-testid="actus-showcase-mosaic">
+      <div className="space-y-5" data-testid="actus-showcase-publications">
+      <h2 className="font-display text-3xl font-black text-foreground">Dernières publications</h2>
+      <div className="news-publications-grid" data-testid="actus-showcase-mosaic">
         {mosaic.map((a, k) => {
-          const shape = k % 5 === 0 ? "row-span-2" : k % 5 === 3 ? "col-span-2" : "";
           return (
-            <div key={`${a.slug}-${k}`} role="button" tabIndex={0} onClick={() => feature(a)} onDoubleClick={() => setPreview(a)}
-              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); feature(a); } }}
-              className={`group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 text-left transition duration-300 hover:z-10 hover:scale-[1.04] hover:shadow-[0_0_28px_var(--theme-link)] focus-visible:scale-[1.04] ${shape}`}>
-              <span className="absolute inset-0 block"><ImageReel article={a} className="h-full w-full" /></span>
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-3">
-                {isUpcoming(a) && <span className="mb-1 inline-block rounded-full bg-[var(--theme-link)]/30 px-2 text-[10px] font-bold text-white">À venir</span>}
-                <span className="line-clamp-2 block text-sm font-bold text-white">{a.title}</span>
-                <span className="line-clamp-2 block max-h-0 overflow-hidden text-xs text-white/80 transition-all duration-300 group-hover:max-h-12">{a.summary}</span>
-              </span>
-            </div>
+            <article key={`${a.slug}-${k}`} className="news-publication-card theme-panel-surface overflow-hidden rounded-lg border border-border text-foreground">
+              <ImageReel article={a} className="news-publication-image" />
+              <div className="space-y-3 p-5">
+                <p className="text-xs text-muted-foreground">{a.source} · {fmt(a.date)}{isUpcoming(a) ? " · À venir" : ""}</p>
+                <h3 className="font-display text-xl font-bold">{a.title}</h3>
+                <p className="line-clamp-3 text-sm leading-6">{a.summary}</p>
+                <Button variant="glass" size="icon" aria-label="Lire l’article" title="Lire l’article" onClick={() => { feature(a); setPreview(a); }}><BookOpen className="h-4 w-4" /></Button>
+              </div>
+            </article>
           );
         })}
       </div>
-
-      <div className="actus-ribbon relative overflow-hidden rounded-2xl" data-testid="actus-showcase-ribbon">
-        <div className="actus-ribbon-track flex w-max gap-3">
-          {[...ribbon, ...ribbon].map((a, k) => (
-            <button key={`${a.slug}-r${k}`} type="button" onClick={() => feature(a)} aria-hidden={k >= ribbon.length} tabIndex={k >= ribbon.length ? -1 : 0}
-              className={`relative shrink-0 overflow-hidden rounded-xl border border-white/10 text-left transition hover:scale-105 ${k % 2 ? "h-44 w-32" : "h-44 w-64"}`}>
-              <img src={picsOf(a)[0]} alt="" loading="lazy" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
-              <span className="absolute inset-x-0 bottom-0 line-clamp-2 bg-black/70 p-2 text-xs font-semibold text-white">{a.title}</span>
-            </button>
-          ))}
-        </div>
       </div>
 
       {preview && <FullPreview article={preview} onClose={() => setPreview(null)} />}

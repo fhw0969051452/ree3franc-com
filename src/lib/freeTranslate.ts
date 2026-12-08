@@ -93,11 +93,17 @@ async function lingvaBrowser(text: string, target: string, source: string): Prom
 }
 
 /** Split long texts so MyMemory's 500-char limit does not truncate descriptions. */
-function splitText(text: string, size = 450): string[] {
+export function splitText(text: string, size = 450): string[] {
   if (text.length <= size) return [text];
   const parts: string[] = [];
   let current = "";
   for (const sentence of text.split(/(?<=[.!?…])\s+/)) {
+    if (sentence.length > size) {
+      if (current.trim()) parts.push(current.trim());
+      current = "";
+      for (let offset = 0; offset < sentence.length; offset += size) parts.push(sentence.slice(offset, offset + size));
+      continue;
+    }
     if ((current + " " + sentence).trim().length > size) {
       if (current) parts.push(current.trim());
       current = sentence;
@@ -179,6 +185,7 @@ async function browserTranslate(text: string, target: string): Promise<string> {
 export async function translateFree(
   texts: Array<string | null | undefined>,
   target: string,
+  options: { browserOnly?: boolean } = {},
 ): Promise<Record<string, string>> {
   const targetLang = (target || "fr").toLowerCase();
   const clean = Array.from(
@@ -197,7 +204,8 @@ export async function translateFree(
   if (!missing.length) return result;
 
   const pending: string[] = [];
-  try {
+  if (options.browserOnly) pending.push(...missing);
+  else try {
     const res = await fetch(`${API_BASE}/translate`, {
       signal: AbortSignal.timeout(8000),
       method: "POST",

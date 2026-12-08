@@ -23,21 +23,21 @@ const images = (html = "") => [...new Set([...html.matchAll(/<img[^>]+src=["']([
 export function extractArticle(html) {
   const body = html.match(/<article[\s\S]*?<\/article>/i)?.[0] || html.match(/<div[^>]+class="[^"]*(entry-content|post-content|article-content)[^"]*"[\s\S]*?<\/div>\s*<\/div>/i)?.[0] || "";
   const paragraphs = [...body.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => decode(strip(m[1]))).filter((p) => p.length > 40 && !/cookie|newsletter|abonnez/i.test(p));
-  return { text: paragraphs.join("\n\n").slice(0, 9000), images: images(body) };
+  return { text: paragraphs.join("\n\n"), images: images(body) };
 }
 
 export function parseFeed(xml, sourceName) {
-  return [...xml.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)].map(([item]) => {
+  return [...xml.matchAll(/<(?:item|entry)[\s>][\s\S]*?<\/(?:item|entry)>/gi)].map(([item]) => {
     const title = strip(tag(item, "title"));
-    const link = strip(tag(item, "link"));
-    const encoded = tag(item, "content:encoded");
-    const description = tag(item, "description");
+    const link = strip(tag(item, "link")) || item.match(/<link[^>]+href=["']([^"']+)["']/i)?.[1] || "";
+    const encoded = tag(item, "content:encoded") || tag(item, "content");
+    const description = tag(item, "description") || tag(item, "summary");
     const enclosure = item.match(/<(?:enclosure|media:content|media:thumbnail)[^>]+url=["']([^"']+)["']/i)?.[1];
     const pics = [...new Set([enclosure, ...images(encoded), ...images(description)].filter(Boolean))];
     return title && link ? {
       slug: `${slugify(sourceName)}-${slugify(title)}`, title, link, source_name: sourceName,
       description: strip(description).slice(0, 400), content: strip(encoded || description),
-      image: pics[0] || null, images: pics, published_at: tag(item, "pubDate"),
+      image: pics[0] || null, images: pics, published_at: tag(item, "pubDate") || tag(item, "published") || tag(item, "updated"),
     } : null;
   }).filter(Boolean);
 }
