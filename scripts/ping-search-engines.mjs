@@ -4,7 +4,7 @@
 // Naver, Yep...). Ne fait jamais échouer le déploiement : toute erreur est
 // simplement journalisée.
 
-export const SITE = "https://animeofficiel.com";
+export const SITE = "https://gtgwhte.com";
 const HOST = new URL(SITE).host;
 const INDEXNOW_KEY = "b7f3c1d94e2a4f5aa1c6d80e39b27c4f";
 import { ALL_HOSTS, FEED_FILE } from "./lib/domains.mjs";

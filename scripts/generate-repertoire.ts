@@ -10,7 +10,7 @@ import { loadState, saveState, syncState, signature, lastmodDate } from "./lib/t
 import { youtubeVideoId } from "../src/lib/youtubeVideoId";
 import { writeTrailerDiscovery } from "./trailer-discovery.mjs";
 
-const BASE = "https://animeofficiel.com";
+const BASE = "https://gtgwhte.com";
 const DEFAULT_SEARCH_IMAGE = `${BASE}${searchImage.url}`;
 const PUB = resolve(process.env.REPERTOIRE_PUBLIC ?? "public");
 const PER_PAGE = 100;

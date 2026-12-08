@@ -306,7 +306,7 @@ export const AnimeMomentsPresentation = () => {
   const activeVideo = videos.find((v) => v.id === bannerId) ?? videos[0];
 
   const shareUrl =
-    typeof window !== "undefined" ? window.location.href : "https://animeofficiel.com";
+    typeof window !== "undefined" ? window.location.href : "https://gtgwhte.com";
   const shareText = "Central 20158 — ^^=^^, catalogue & shop";
 
   const copyLink = async () => {

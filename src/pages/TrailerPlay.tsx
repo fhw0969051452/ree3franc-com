@@ -98,11 +98,11 @@ export default function TrailerPlay() {
         <meta property="og:description" content={`${entry?.d?.slice(0, 150) || `Bande-annonce ${entry?.t ?? displayTitle}`} — animeofficiel.com`} />
         {entry === null && <meta name="robots" content="noindex,follow" />}
         {entry === null && <meta name="googlebot" content="noindex,follow" />}
-        <meta property="og:url" content={`https://animeofficiel.com/lecture/${rubricSlug}/${itemSlug}`} />
+        <meta property="og:url" content={`https://gtgwhte.com/lecture/${rubricSlug}/${itemSlug}`} />
         <meta property="og:image" content={trailerSearchImage(entry?.i)} />
         <meta name="twitter:image" content={trailerSearchImage(entry?.i)} />
         
-        <link rel="canonical" href={`https://animeofficiel.com/lecture/${rubricSlug}/${itemSlug}`} />
+        <link rel="canonical" href={`https://gtgwhte.com/lecture/${rubricSlug}/${itemSlug}`} />
       </Helmet>
       {entry === undefined && <p className="text-sm opacity-70">Chargement de la bande-annonce…</p>}
       {entry === null && (

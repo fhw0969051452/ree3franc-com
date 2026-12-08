@@ -1,4 +1,4 @@
-const SITE = "https://animeofficiel.com/";
+const SITE = "https://gtgwhte.com/";
 const BASE = "https://connector-gateway.lovable.dev/google_search_console";
 const H = {
   Authorization: `Bearer ${process.env.LOVABLE_API_KEY}`,
@@ -9,8 +9,8 @@ const LOCALES = ["fr","en","es","de","it","pt","ja","zh"];
 const ROUTES = ["/","/magasin","/selection","/prochainement","/decouvrir","/chaine-youtube","/cinema","/tiktok"];
 
 function url(loc, r) {
-  if (loc === "fr") return `https://animeofficiel.com${r}`;
-  return `https://animeofficiel.com/${loc}${r === "/" ? "" : r}`;
+  if (loc === "fr") return `https://gtgwhte.com${r}`;
+  return `https://gtgwhte.com/${loc}${r === "/" ? "" : r}`;
 }
 
 const results = [];

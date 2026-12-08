@@ -45,8 +45,8 @@ export default function UpcomingDetail() {
           <meta name="description" content={`${clean(media.description).slice(0, 140)} — animeofficiel.com`} />
           <meta property="og:title" content={`${title} | Central 20158 · animeofficiel`} />
           <meta property="og:description" content={`${clean(media.description).slice(0, 140)} — animeofficiel.com`} />
-          <meta property="og:url" content={`https://animeofficiel.com${location.pathname}`} />
-          <link rel="canonical" href={`https://animeofficiel.com${location.pathname}`} />
+          <meta property="og:url" content={`https://gtgwhte.com${location.pathname}`} />
+          <link rel="canonical" href={`https://gtgwhte.com${location.pathname}`} />
         </Helmet>
       )}
       <div className="mx-auto max-w-5xl space-y-6 px-4 pt-8">

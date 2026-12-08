@@ -29,19 +29,19 @@ const BAIDU_SITE_VERIFICATION = (import.meta.env.VITE_BAIDU_SITE_VERIFICATION ??
 const NAVER_SITE_VERIFICATION = (import.meta.env.VITE_NAVER_SITE_VERIFICATION ?? "");
 
 const FEED_LINKS = [
-  { file: "rss.xml", title: "animeofficiel.com — Actualités RSS" },
-  { file: "rss-selection.xml", title: "animeofficiel.com — Sélection RSS" },
-  { file: "rss-cinema.xml", title: "animeofficiel.com — Cinéma RSS" },
-  { file: "rss-prochainement.xml", title: "animeofficiel.com — Prochaines sorties RSS" },
-  { file: "rss-magasin.xml", title: "animeofficiel.com — Magasin RSS" },
-  { file: "rss-magasin-produits.xml", title: "animeofficiel.com — Magasin produits RSS" },
-  { file: "rss-magasin-numerique.xml", title: "animeofficiel.com — Magasin numérique RSS" },
-  { file: "rss-videos-courtes.xml", title: "animeofficiel.com — Bandes-annonces RSS" },
-  { file: "rss-moments.xml", title: "animeofficiel.com — Moments RSS" },
-  { file: "rss-monde.xml", title: "animeofficiel.com — Monde RSS" },
-  { file: "rss-partenaires.xml", title: "animeofficiel.com — Partenaires RSS" },
-  { file: "rss-contact.xml", title: "animeofficiel.com — Contact RSS" },
-  { file: "rss-centralc20158.xml", title: "animeofficiel.com — Centralc20158 RSS" },
+  { file: "rss.xml", title: "gtgwhte.com — Actualités RSS" },
+  { file: "rss-selection.xml", title: "gtgwhte.com — Sélection RSS" },
+  { file: "rss-cinema.xml", title: "gtgwhte.com — Cinéma RSS" },
+  { file: "rss-prochainement.xml", title: "gtgwhte.com — Prochaines sorties RSS" },
+  { file: "rss-magasin.xml", title: "gtgwhte.com — Magasin RSS" },
+  { file: "rss-magasin-produits.xml", title: "gtgwhte.com — Magasin produits RSS" },
+  { file: "rss-magasin-numerique.xml", title: "gtgwhte.com — Magasin numérique RSS" },
+  { file: "rss-videos-courtes.xml", title: "gtgwhte.com — Bandes-annonces RSS" },
+  { file: "rss-moments.xml", title: "gtgwhte.com — Moments RSS" },
+  { file: "rss-monde.xml", title: "gtgwhte.com — Monde RSS" },
+  { file: "rss-partenaires.xml", title: "gtgwhte.com — Partenaires RSS" },
+  { file: "rss-contact.xml", title: "gtgwhte.com — Contact RSS" },
+  { file: "rss-centralc20158.xml", title: "gtgwhte.com — Centralc20158 RSS" },
 ];
 
 const BASE_OG_LOCALE: Record<string, string> = {
@@ -221,8 +221,8 @@ export function LocalizedHead() {
       {FEED_LINKS.map((feed) => (
         <link key={feed.file} rel="alternate" type="application/rss+xml" title={feed.title} href={`${PRIMARY_SITE}/${feed.file}`} />
       ))}
-      <link rel="alternate" type="application/atom+xml" title="animeofficiel.com — Actualités Atom" href={`${PRIMARY_SITE}/atom.xml`} />
-      <link rel="alternate" type="text/x-opml" title="animeofficiel.com — Tous les flux" href={`${PRIMARY_SITE}/feeds.opml`} />
+      <link rel="alternate" type="application/atom+xml" title="gtgwhte.com — Actualités Atom" href={`${PRIMARY_SITE}/atom.xml`} />
+      <link rel="alternate" type="text/x-opml" title="gtgwhte.com — Tous les flux" href={`${PRIMARY_SITE}/feeds.opml`} />
       <link rel="sitemap" type="application/xml" href={`${PRIMARY_SITE}/sitemap.xml`} />
       <meta property="og:site_name" content={SITE_BRAND} />
       <meta property="og:type" content={route === "/actus" ? "article" : "website"} />

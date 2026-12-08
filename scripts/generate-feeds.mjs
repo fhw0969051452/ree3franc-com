@@ -16,7 +16,7 @@ import { writeTrailerDiscovery } from "./trailer-discovery.mjs";
 
 const env = { ...loadEnv("production", process.cwd(), "VITE_"), ...process.env };
 
-const SITE = "https://animeofficiel.com";
+const SITE = "https://gtgwhte.com";
 const SITE_NAME = "animeofficiel.com";
 const PUBLIC_DIR = resolve(process.cwd(), "public");
 const SUPABASE_URL = env.VITE_SUPABASE_URL;
