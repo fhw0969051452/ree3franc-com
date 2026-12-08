@@ -38,7 +38,7 @@
 }
 
 .connection-brand-mark {
-  filter: grayscale(1) brightness(0) invert(1);
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,.85), 0 10px 22px -8px rgba(255,90,120,.7);
 }
 
 .connection-page .auth-form-scope {

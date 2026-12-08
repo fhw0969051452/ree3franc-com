@@ -11,7 +11,7 @@ html[data-prism-skin="on"] body::after {
   content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background: var(--prism-waves); mix-blend-mode: soft-light; opacity: .55;
 }
-html[data-prism-skin="on"] :is(.glass3d-panel, [role="dialog"], .auth-panel, [data-testid="account-panel"], .site-ambience-menu, .rounded-xl.border, .rounded-2xl.border):not([data-no-glass]):not(video):not(img) {
+html[data-prism-skin="on"] :is(.glass3d-panel, .login-side-panel-glass, [role="dialog"], .auth-panel, [data-testid="account-panel"], .site-ambience-menu, .rounded-xl.border, .rounded-2xl.border):not([data-no-glass]):not(video):not(img) {
   background-image:
     radial-gradient(ellipse 75% 30% at 50% 0%, rgba(255,255,255,.28), transparent 100%),
     var(--prism-waves) !important;
