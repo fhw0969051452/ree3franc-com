@@ -272,7 +272,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
           <ImageThemePicker />
           <Button variant="ghost" type="button" data-testid="theme-option-prism-skin" className="ambience-choice w-full justify-between min-h-11 rounded-lg px-3 py-2" aria-pressed={prismSkin} onClick={() => { const next = !prismSkin; savePrismSkin(next); setPrismSkin(next); }}>
             <span className="flex items-center gap-2.5">
-              <span className="ambience-swatch h-6 w-10 shrink-0 rounded border border-border" style={{ background: "linear-gradient(120deg,#ff4fa0,#ff9a3c,#16d6a0,#8b5cf6)" }} aria-hidden="true" />
+              <span className="ambience-swatch h-6 w-10 shrink-0 rounded border border-border" style={{ "--ambience-swatch": "linear-gradient(120deg,#ff4fa0,#ff9a3c,#16d6a0,#8b5cf6)" } as CSSProperties} aria-hidden="true" />
               <span className="ambience-label">{PRISM_SKIN_CODE}</span>
             </span>
           </Button>
@@ -337,7 +337,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
                   <span
                     className="ambience-swatch h-6 w-10 shrink-0 rounded border border-border"
                     style={{
-                      "--ambience-swatch": `linear-gradient(135deg, ${t.preview[0]} 0%, ${t.preview[1]} 50%, ${t.preview[2]} 100%) top / 100% 62% no-repeat, linear-gradient(${t.bg}, ${t.bg})`,
+                      "--ambience-swatch": `linear-gradient(135deg, ${t.preview[0]} 0%, ${t.preview[1]} 50%, ${t.preview[2]} 100%)`,
                     } as CSSProperties}
                     aria-hidden="true"
                   />
