@@ -13,10 +13,10 @@ const clip = (n: number, name: string) => {
 };
 
 // One owner-supplied clip shown under each service image (same order as SERVICE_LINKS).
-export const SERVICE_CARD_CLIPS = [clip(1, "Éclat des services"), clip(2, "Prisme partenaire"), clip(3, "Vitrine lumineuse"), clip(4, "Passage néon")];
+export const SERVICE_CARD_CLIPS = [clip(7, "Lueur des services"), clip(4, "Passage néon"), clip(1, "Éclat des services"), clip(3, "Vitrine lumineuse")];
 
 // Clip under the centred Partners & services button (December 8 replacement).
-export const SELECTION_BANNER_MEDIA = [clip(6, "Reflet des partenaires")];
+export const SELECTION_BANNER_MEDIA = [clip(6, "Reflet des partenaires"), clip(2, "Prisme partenaire")];
 
 // Former Selection backdrop clips, moved to the Moments page.
 export const RETIRED_SELECTION_BACKDROP = [

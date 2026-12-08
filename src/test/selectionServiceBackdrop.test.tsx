@@ -18,8 +18,8 @@ afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("Selection service backdrop", () => {
   it("contains only three clips in the requested man / black / white order", () => {
-    expect(SELECTION_BANNER_MEDIA.map(clip => clip.id)).toEqual(["vitrine-services-06"]);
-    expect(SERVICE_CARD_CLIPS.map(clip => clip.id)).toEqual(["vitrine-services-01", "vitrine-services-02", "vitrine-services-03", "vitrine-services-04"]);
+    expect(SELECTION_BANNER_MEDIA.map(clip => clip.id)).toEqual(["vitrine-services-06", "vitrine-services-02"]);
+    expect(SERVICE_CARD_CLIPS.map(clip => clip.id)).toEqual(["vitrine-services-07", "vitrine-services-04", "vitrine-services-01", "vitrine-services-03"]);
   });
 
   it("plays silently and does not change before the video ends", () => {
