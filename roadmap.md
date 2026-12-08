@@ -119,3 +119,4 @@
 - [x] Texte du menu blanc sans ancienne finition ; bouton catégories aligné à gauche de pause/mélange, sans Mots-clés
 - [x] Libellés catégories blancs sans dégradé ni relief, vérifiés avec la finition décorative active
 - [x] Police sans empattement Arial/Helvetica pour Actus, archives, catégories et aperçus ; aucune police à télécharger
+- [x] Lettres du menu catégories en graisse normale et libellés français conservés sans traduction inutile, même avec un ancien cache

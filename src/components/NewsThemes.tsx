@@ -21,7 +21,7 @@ export function NewsThemeButton() {
       {open && <div className="news-category-menu theme-panel-surface absolute right-0 top-12 z-40 w-[min(92vw,360px)] rounded-lg border border-border p-4 shadow-xl backdrop-blur-xl" role="dialog" aria-label="Catégories des articles" data-testid="news-theme-panel">
         <div className="mb-3 flex justify-end"><Button variant="ghost" size="icon" aria-label="Fermer" onClick={() => setOpen(false)}><X className="h-4 w-4" /></Button></div>
         <div className="flex max-h-[60vh] flex-col gap-2 overflow-y-auto">
-          {themes.map((t) => <Button asChild variant="glass" key={t.id} className="h-auto justify-start whitespace-normal text-left"><Link to={`/actus/theme/${t.id}`} onClick={() => setOpen(false)} data-testid={`news-theme-${t.id}`}><span>{t.label}<span className="block text-xs text-muted-foreground">{t.count} articles</span></span></Link></Button>)}
+          {themes.map((t) => <Button asChild variant="glass" key={t.id} className="h-auto justify-start whitespace-normal text-left"><Link to={`/actus/theme/${t.id}`} onClick={() => setOpen(false)} data-testid={`news-theme-${t.id}`}><span data-news-source-lang="fr">{t.label}<span className="block text-xs text-muted-foreground">{t.count} articles</span></span></Link></Button>)}
           {!themes.length && <p className="text-sm text-muted-foreground">Chargement…</p>}
         </div>
       </div>}

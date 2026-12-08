@@ -32,6 +32,12 @@ export default function NewsPageTranslation({ children }: { children: ReactNode 
               originals.current.set(node, record);
             }
             const source = record.source.trim();
+            if (parent.closest('[data-news-source-lang="fr"]') && lang === "fr") {
+              record.last = record.source;
+              node.data = record.source;
+              current = walker.nextNode();
+              continue;
+            }
             if (source.length > 1 && /[\p{L}]/u.test(source)) {
               const cached = translated.get(source);
               if (cached) {

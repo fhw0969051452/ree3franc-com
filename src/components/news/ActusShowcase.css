@@ -25,6 +25,7 @@
     text-shadow: none !important;
     filter: none !important;
     font-family: var(--reading-font) !important;
+    font-weight: 400 !important;
     letter-spacing: 0 !important;
     animation: none !important;
   }
