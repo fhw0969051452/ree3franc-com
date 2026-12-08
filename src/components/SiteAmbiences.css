@@ -6,7 +6,7 @@
 .silver-menu-swatch {
   --ambience-swatch: var(--rubric-polished-silver);
 }
-html:root body .ambience-choice .ambience-swatch:not(#palette-colour-preview):not(#unpainted-media-control) {
+html:root body .ambience-choice .ambience-swatch:not(#palette-colour-preview):not(#unpainted-media-control):not(#ambience-colour-preview):not(#palette-colour-swatch) {
   background: var(--ambience-swatch) !important;
   background-image: var(--ambience-swatch) !important;
   background-size: 100% 100% !important;

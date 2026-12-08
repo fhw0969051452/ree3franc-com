@@ -337,7 +337,7 @@ html:root:not([data-glass-finish="legacy"]):not(#pearl-ink):not(#pearl-text):not
   text-shadow: var(--pearl-letter-relief) !important;
   -webkit-font-smoothing: antialiased;
 }
-html:root:not([data-glass-finish="legacy"]):not(#pearl-ink):not(#pearl-text):not(#pearl-letter-skin) body :is(.nav-rubric-label, .capture-pill-text, button > span:not(:has(*)), a[role="button"] > span:not(:has(*))) {
+html:root:not([data-glass-finish="legacy"]):not(#pearl-ink):not(#pearl-text):not(#pearl-letter-skin) body :is(.nav-rubric-label, .capture-pill-text, button > span:not(:has(*)):not([class*="swatch"]), a[role="button"] > span:not(:has(*)):not([class*="swatch"])) {
   background-image: var(--pearl-letter-gloss) !important;
   background-clip: text !important;
   -webkit-background-clip: text !important;
