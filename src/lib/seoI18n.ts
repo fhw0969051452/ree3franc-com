@@ -65,6 +65,13 @@ type Meta = { title: string; description: string };
 /** Primary searchable site name; Central 20158 remains a public brand alias. */
 export const SITE_BRAND = "gtgwhte.com";
 
+/**
+ * Home-page title exactly as the owner wrote it: the brand, then the rubric rail.
+ * It replaces the older "domain — topics | Central 20158" wording on every locale.
+ */
+export const HOME_TITLE =
+  "GTGWHTE : Films ↴ Séries ↴ Répertoire ↴ Actus ↴ Musique ↴ Vidéos ↴ Magasin ↴ Connexion.";
+
 const HOME_TOPIC: Partial<Record<Locale, string>> & { en: string } = {
   fr: "films, séries, anime, bandes-annonces et actus",
   en: "films, series, anime, trailers and news",
@@ -393,7 +400,7 @@ function buildLocale(locale: Locale): Record<RouteKey, Meta> {
       // The primary domain (animeofficiel.com) names every page so brand searches
       // match it; legacy names (ree-3, ree3franc, Lovanet) remain secondary aliases.
       title: home
-        ? `${SITE_BRAND} — ${HOME_TOPIC[locale] ?? HOME_TOPIC.en} | Central 20158`
+        ? HOME_TITLE
         : `${topic || HOME_TOPIC[locale] || HOME_TOPIC.en} | ${SITE_BRAND} — Central 20158`,
       description: home
         ? (HOME_DESCRIPTION[locale] ?? `${SITE_BRAND} — ${out["/selection"].description}`)
