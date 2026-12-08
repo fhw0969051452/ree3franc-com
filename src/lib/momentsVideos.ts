@@ -1,5 +1,5 @@
 import { MOMENTS_FROM_SLIDESHOW } from "@/lib/generatedBackgroundScenes";
-import { RETIRED_FROM_PLAYER } from "@/lib/footerBannerMedia";
+import { RETIRED_FROM_PLAYER, FORMER_PLAYER_CLIPS } from "@/lib/footerBannerMedia";
 
 export type MomentsVideo = { id: string; name: string; description: string; url: string; poster?: string };
 
@@ -14,6 +14,7 @@ export const MOMENTS_VIDEOS: MomentsVideo[] = (() => {
   const seen = new Set<string>();
   const raw = [
     ...MOMENTS_FROM_SLIDESHOW,
+    ...FORMER_PLAYER_CLIPS.map((c) => ({ id: c.id, name: c.name.startsWith("Clip ") ? "" : c.name, url: c.url!, poster: undefined as string | undefined })),
     ...RETIRED_FROM_PLAYER.filter((c): c is { id: string | undefined; url: string } => Boolean(c.url) && isVideo(c.url!))
       .map((c, i) => ({ id: c.id ?? `moment-${i}`, name: "", url: c.url, poster: undefined as string | undefined })),
   ];

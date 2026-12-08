@@ -624,6 +624,8 @@ export const Footer = () => {
   const MULTI_SAFETY_MS = 90000;
   const [multiPlayers, setMultiPlayers] = useState<Array<{ media: BannerMedia; url: string }>>([]);
   const [multiActive, setMultiActive] = useState(false);
+  const [projectionOn, setProjectionOn] = useState(() => { try { return localStorage.getItem("banner-projection-on") === "1"; } catch { return false; } });
+  const toggleProjection = () => setProjectionOn((on) => { const next = !on; try { localStorage.setItem("banner-projection-on", next ? "1" : "0"); } catch { /* ignore */ } if (!next) { setMultiPlayers([]); setMultiActive(false); } return next; });
   const [multiAdjust, setMultiAdjust] = useState<Record<string, { dx: number; dy: number; scale: number }>>({});
   const resizeMulti = (id: string, f: number) => setMultiAdjust((m) => { const c = m[id] ?? { dx: 0, dy: 0, scale: 1 }; return { ...m, [id]: { ...c, scale: Math.min(2.5, Math.max(0.4, c.scale * f)) } }; });
   const startMultiGesture = (e: React.PointerEvent, id: string, mode: "move" | "resize") => {
@@ -677,11 +679,11 @@ export const Footer = () => {
   }, []);
 
   useEffect(() => {
-    if (multiActive || isVideoDismissed || mediaPreferences.tranquil || !mediaState.auto || mediaState.items.length < 4) return;
+    if (!projectionOn || multiActive || isVideoDismissed || mediaPreferences.tranquil || !mediaState.auto || mediaState.items.length < 4) return;
     const wait = Math.max(5000, multiDue - Date.now());
     const timer = window.setTimeout(() => { void startMultiPlayers(); }, wait);
     return () => window.clearTimeout(timer);
-  }, [multiDue, multiActive, isVideoDismissed, mediaPreferences.tranquil, mediaState.auto, mediaState.items.length, startMultiPlayers]);
+  }, [projectionOn, multiDue, multiActive, isVideoDismissed, mediaPreferences.tranquil, mediaState.auto, mediaState.items.length, startMultiPlayers]);
 
   // Filet de sécurité : si une vidéo bloque, les lecteurs se ferment quand même.
   useEffect(() => {
@@ -784,6 +786,7 @@ export const Footer = () => {
                 {mediaState.playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
               </button>
             )}
+          <button type="button" onClick={toggleProjection} aria-pressed={projectionOn} aria-label={projectionOn ? "Arrêter la projection" : "Lancer la projection"} title={projectionOn ? "Projection : en lecture" : "Projection : arrêtée"} className="absolute -left-10 top-[3.75rem] z-[9] flex h-6 w-6 items-center justify-center rounded-full border border-white/50 bg-black/45 text-white backdrop-blur-md" data-testid="footer-banner-projection-toggle">{projectionOn ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}</button>
           <button type="button" onClick={() => chooseAudioTextColor(audioTextColor === "#000000" ? "#ffffff" : "#000000")} aria-label={audioTextColor === "#000000" ? "Texte des titres en blanc" : "Texte des titres en noir"} title="Texte noir ou blanc" className="absolute -left-10 top-9 z-[9] flex h-6 w-6 items-center justify-center rounded-full border border-white/50 bg-black/45 backdrop-blur-md" data-testid="footer-banner-text-toggle"><span className="h-3 w-3 rounded-full border border-white/70" style={{ background: audioTextColor === "#000000" ? "#000" : "#fff" }} /></button>
           <div className="absolute inset-0 overflow-hidden rounded-2xl" data-banner-depth>
             {!bannerMediaHidden && (

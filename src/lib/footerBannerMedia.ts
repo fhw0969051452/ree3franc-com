@@ -36,6 +36,7 @@ import bannerImg2 from "@/assets/player/banner-image-2612-02.jpg.asset.json";
 import bannerImg3 from "@/assets/player/banner-image-2612-03.jpg.asset.json";
 import bannerImg4 from "@/assets/player/banner-image-2612-04.jpg.asset.json";
 import bannerImg5 from "@/assets/player/banner-image-2612-05.jpg.asset.json";
+import relicClip from "@/assets/background-december/relique-des-etoiles.mp4.asset.json";
 import bannerMedia from "../../supabase/functions/_shared/bannerMedia.json";
 
 export type BannerMediaKind = "video" | "image";
@@ -61,6 +62,10 @@ export const DEFAULT_BANNER_MEDIA: BannerMedia = {
 type Shared = { items: BannerMedia[]; auto: boolean; deleted?: string[] };
 /** Vidéos du lecteur flottant, de la plus récente à la plus ancienne (l'image des loups reste en tête). */
 export const PLAYER_CLIPS: BannerMedia[] = [
+  { id: "banner-relique-glace", kind: "video", name: "Relique des étoiles", url: relicClip.url },
+];
+/** Anciennes vidéos du lecteur, retirées le 8 décembre : rejouées sur la page Moments. */
+export const FORMER_PLAYER_CLIPS: BannerMedia[] = [
   { id: "banner-scene-0612-1", kind: "video", name: "Cité orbitale", url: scene0612_1.url },
   { id: "banner-scene-0612-2", kind: "video", name: "Patrouille stellaire", url: scene0612_2.url },
   { id: "banner-scene-0612-3", kind: "video", name: "Horizon néon", url: scene0612_3.url },
@@ -128,6 +133,7 @@ export const RETIRED_FROM_PLAYER = [
   { id: "banner-7856586868", url: undefined },
   { id: "banner-455555223", url: undefined },
   { id: "banner-896829f9", url: undefined },
+  ...FORMER_PLAYER_CLIPS.map(clip => ({ id: clip.id, url: clip.url })),
   ...[...RETIRED_PLAYER_CLIPS, ...RETIRED_DRIVE_BANNER_VIDEOS, ...RETIRED_DRIVE_BANNER_IMAGES].map(clip => ({ id: clip.id, url: clip.url })),
 ];
 const retiredIds = new Set([...RETIRED_BANNER_IDS, ...RETIRED_FROM_PLAYER.map(item => item.id)]);

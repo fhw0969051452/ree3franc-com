@@ -426,7 +426,7 @@ export default function HomeTrailerShowcase() {
                       <div key={`catalog-row-${rowIndex}`} className="hero-premium-lower-row">
                         <div className={`hero-premium-lower-track ${rowIndex % 2 === 1 ? "hero-premium-lower-track-reverse" : ""}`}>
                           {[...row, ...row].map((item, index) => (
-                            <div key={`${item.id}-${rowIndex}-${index}`} className="group relative flex w-[124px] min-w-[124px] max-w-[124px] flex-none flex-col sm:w-[130px] sm:min-w-[130px] sm:max-w-[130px] lg:w-[108px] lg:min-w-[108px] lg:max-w-[108px] xl:w-[116px] xl:min-w-[116px] xl:max-w-[116px]" data-testid={`home-platforms-dynamic-card-${rowIndex + 1}-${index + 1}`}>
+                            <div key={`${item.id}-${rowIndex}-${index}`} className="group relative flex w-[92px] min-w-[92px] max-w-[92px] flex-none flex-col sm:w-[96px] sm:min-w-[96px] sm:max-w-[96px] lg:w-[84px] lg:min-w-[84px] lg:max-w-[84px] xl:w-[88px] xl:min-w-[88px] xl:max-w-[88px]" data-testid={`home-platforms-dynamic-card-${rowIndex + 1}-${index + 1}`}>
                               <MomentsCardPlayer video={MOMENTS_VIDEOS[(rowIndex * row.length + (index % row.length)) % MOMENTS_VIDEOS.length]} paused={Boolean(pausedPreviewMap[`${item.id}-${rowIndex}-${index}`])} muted={!previewSoundEnabled} />
 
                               <div className="mt-2 flex items-center justify-center gap-3" data-testid={`home-platforms-card-controls-${item.id}`}>

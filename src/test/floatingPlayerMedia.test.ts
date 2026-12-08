@@ -19,8 +19,7 @@ describe("médias du lecteur flottant", () => {
     const items = lib.getBannerMediaState().items;
     expect(items.map(item => item.id)).toEqual([
       "default-video",
-      ...Array.from({ length: 8 }, (_, i) => `banner-scene-0612-${i + 1}`),
-      ...[2, 3, 4, 5, 6, 7, 8].map(n => `player-dec-${n}`),
+      'banner-relique-glace',
       "banner-image-0612-1",
       "banner-image-0612-2",
       ...newImages,
@@ -51,8 +50,7 @@ describe("médias du lecteur flottant", () => {
     const ids = lib.getBannerMediaState().items.map(item => item.id);
     expect(ids).toEqual([
       "default-video",
-      ...Array.from({ length: 8 }, (_, i) => `banner-scene-0612-${i + 1}`),
-      ...[2, 3, 4, 5, 6, 7, 8].map(n => `player-dec-${n}`),
+      'banner-relique-glace',
       "banner-image-0612-1",
       "banner-image-0612-2",
       ...newImages,

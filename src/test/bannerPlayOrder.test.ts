@@ -40,23 +40,9 @@ describe("ordre de lecture aléatoire de la bannière flottante", () => {
     const lib = await import("@/lib/footerBannerMedia");
     expect(lib.BANNER_IMAGE_DURATION_MS).toBe(30_000);
   });
-  it("remplace le personnage dans la bannière sans restaurer son ancien fichier", async () => {
+  it("ne garde que la vidéo du glaçon parmi les vidéos de la bannière", async () => {
     const lib = await import("@/lib/footerBannerMedia");
-    const items = lib.reconcileBuiltIns({ auto: true, items: [{ id: "old-walker-alias", kind: "video", name: "old", url: oldWalker.url }] }).items;
-    expect(items.find(item => item.id === "banner-scene-0612-1")?.url).toBe(replacement.url);
-    expect(items.some(item => item.url === oldWalker.url)).toBe(false);
-  });
-  it("sépare chaque image par une vidéo, y compris entre deux cycles", async () => {
-    const lib = await import("@/lib/footerBannerMedia");
-    const total = lib.getBannerMediaState().items.length;
-    let previous: string | undefined;
-    for (let i = 0; i < total * 3; i++) {
-      const state = lib.getBannerMediaState();
-      const kind = state.items[state.index].kind;
-      expect(previous === "image" && kind === "image").toBe(false);
-      previous = kind;
-      lib.stepBannerMedia(1);
-    }
+    expect(lib.getBannerMediaState().items.filter(item => item.kind === "video").map(item => item.id)).toEqual(["banner-relique-glace"]);
   });
   it("les projections ne changent pas le média principal ni son ordre", async () => {
     const lib = await import("@/lib/footerBannerMedia");
