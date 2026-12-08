@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, X } from "lucide-react";
 import { LoginForm } from "@/pages/Login";
-import loginSideVideo from "@/assets/background-imports/login-elf.mp4.asset.json";
+import loginSideVideo from "@/assets/branding/prisme-vivant-connexion.mp4.asset.json";
+import loginSidePoster from "@/assets/branding/central-prism-logo-v33.jpg.asset.json";
 import "@/pages/Login.css";
 
 /** Panneau de compte au bord gauche, ouvert/fermé par un chevron. */
@@ -48,6 +49,7 @@ export function LoginSidePanel({ standalone = false }: { standalone?: boolean })
           <div className="login-side-panel-media" role="group" aria-label="Vidéo de présentation de l’espace membre">
             <video
               src={loginSideVideo.url}
+              poster={loginSidePoster.url}
               className="login-side-panel-video"
               autoPlay
               loop

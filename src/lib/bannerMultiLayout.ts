@@ -1,3 +1,9 @@
+export const MAX_BANNER_PROJECTIONS = 2;
+
+export function bannerProjectionCount(availableVideos: number) {
+  return Math.min(MAX_BANNER_PROJECTIONS, Math.max(0, Math.floor(availableVideos) - 1));
+}
+
 /** Fit the entire row before positioning players; never clamp cards independently. */
 export function bannerMultiLayout(viewportWidth: number, count: number, index: number) {
   const gap = 16;

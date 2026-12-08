@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] Vérifier les domaines et publier les nouveaux logos/écrans de chargement avec l’accord du propriétaire
+- [ ] Bannière flottante : deux projections maximum, sans croix ni commandes visibles
+- [ ] Connexion : remplacer la vidéo du panneau par une animation locale du logo fourni, sans crédit de génération IA
 - [x] Vidéo Drive entière « Parade métropolitaine » ajoutée après les cinq vidéos d’ouverture ; 20 tests et lecture réelle en sixième position vérifiés (6 min 58 s)
 - [ ] Studio : dégager routes et stationnements des arbres, pierres et bancs ; aligner les assis dans le bon sens
 - [ ] Studio : alléger les chaussures montantes et rendre la course plus naturelle avec enjambées et corps coordonnés

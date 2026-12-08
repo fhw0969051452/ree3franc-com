@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { ArrowDownToLine, Eye, EyeOff, Bot, Compass, Film, Home, Mail, Music2, Newspaper, Pause, Play, ShoppingBag, SkipBack, SkipForward, SlidersHorizontal, Trophy, HeartHandshake, Upload, UserRound, Video, Volume2, VolumeX, X } from "lucide-react";
 import { setBannerPlaying, BANNER_IMAGE_DURATION_MS, BANNER_AUDIO_TRACKS, BANNER_MEDIA_EVENT, countBannerVideos, getBannerMediaState, loadBannerMedia, pickMultiVideos, resolveBannerMediaUrl, stepBannerMedia, peekNextBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
 import { pickNextWithoutRepeats } from "@/lib/bannerPlaylist";
-import { bannerAboveProjections, bannerMultiLayout , bannerVariedLayout } from "@/lib/bannerMultiLayout";
+import { bannerAboveProjections, bannerProjectionCount, bannerVariedLayout } from "@/lib/bannerMultiLayout";
 import { createMixer, type MixerEngine } from "@/lib/studioMixer";
 import { FloatingBannerAudioConsole } from "@/components/FloatingBannerAudioConsole";
 import { CrossfadeMedia } from '@/components/CrossfadeMedia';
@@ -615,7 +615,7 @@ export const Footer = () => {
   };
 
   // ---- Mode multi-lecteurs de la bannière ----
-  // La bannière alterne automatiquement : après un délai, elle déploie 2 à 4
+  // La bannière alterne automatiquement : après un délai, elle déploie deux
   // lecteurs simultanés sur la page, chacun avec sa propre vidéo de l'ordre
   // aléatoire. Quand les lectures sont terminées, les lecteurs se ferment
   // ensemble et les vidéos reviennent dans la bannière, sans répétition.
@@ -659,9 +659,7 @@ export const Footer = () => {
       setMultiDue(Date.now() + MULTI_INTERVAL_MS);
       return;
     }
-    const isSmall = typeof window !== "undefined" && window.innerWidth < 768;
-    const maxPlayers = Math.min(isSmall ? 2 : 4, Math.max(0, countBannerVideos() - 1));
-    const count = Math.min(2 + Math.floor(Math.random() * 3), maxPlayers);
+    const count = bannerProjectionCount(countBannerVideos());
     if (count < 2) {
       setMultiDue(Date.now() + MULTI_INTERVAL_MS);
       return;
@@ -1112,6 +1110,8 @@ export const Footer = () => {
                 autoPlay
                 muted
                 playsInline
+                controls={false}
+                disableRemotePlayback
                 preload="auto"
                 onEnded={handleMultiEnded}
                 onError={handleMultiEnded}
@@ -1120,24 +1120,6 @@ export const Footer = () => {
                 className="absolute inset-0 h-full w-full object-cover"
                 data-testid={`banner-multi-video-${i}`}
               />
-              <span
-                role="presentation"
-                onPointerDown={(e) => startMultiGesture(e, player.media.id, "resize")}
-                className={`absolute z-[2] h-5 w-5 cursor-nwse-resize rounded-full border border-white/70 bg-white/30 backdrop-blur-md ${shape === "circle" ? "bottom-[12%] right-[12%]" : "bottom-1.5 right-1.5"}`}
-                title="Redimensionner"
-                data-testid={`banner-multi-resize-${i}`}
-              />
-              <button
-                type="button"
-                onPointerDown={(e) => e.stopPropagation()}
-                onClick={closeMultiPlayers}
-                className={`absolute z-[2] flex h-7 w-7 items-center justify-center rounded-full border border-white/60 bg-white/25 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-white/40 ${shape === "circle" ? "right-[14%] top-[14%]" : "right-1.5 top-1.5"}`}
-                aria-label={t("closeBanner")}
-                title={t("closeBanner")}
-                data-testid={`banner-multi-dismiss-${i}`}
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
             </div>
           );
         }),

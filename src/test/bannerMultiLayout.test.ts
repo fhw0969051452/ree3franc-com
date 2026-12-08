@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { bannerAboveProjections, bannerMultiLayout } from "@/lib/bannerMultiLayout";
+import { bannerAboveProjections, bannerMultiLayout, bannerProjectionCount } from "@/lib/bannerMultiLayout";
 
 describe("projected banner videos", () => {
+  it("limits projections to two and reserves the currently playing video", () => {
+    expect(bannerProjectionCount(100)).toBe(2);
+    expect(bannerProjectionCount(3)).toBe(2);
+    expect(bannerProjectionCount(2)).toBe(1);
+    expect(bannerProjectionCount(1)).toBe(0);
+    expect(bannerProjectionCount(0)).toBe(0);
+  });
   it.each([[390, 844, 450], [320, 740, 350], [320, 568, 700]])("keeps the phone banner above the videos at %ipx", (width, height, bannerHeight) => {
     const banner = bannerAboveProjections(width, height, 2, bannerHeight, height - bannerHeight - 100);
     const row = bannerMultiLayout(width, 2, 0);
