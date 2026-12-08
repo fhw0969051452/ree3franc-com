@@ -16,15 +16,15 @@ export function NewsThemeButton() {
   return (
     <div className="relative z-30 mx-auto mb-3 mt-20 flex w-full justify-end" data-testid="news-theme-button-wrap">
       <Button type="button" variant="glass" className="rounded-full text-white" onClick={() => setOpen((o) => !o)} aria-expanded={open} data-testid="news-theme-button">
-        <Layers className="mr-2 h-4 w-4" /> Thèmes
+        <Layers className="mr-2 h-4 w-4" /> Mots-clés
       </Button>
       {open && (
-        <div className="theme-panel-surface absolute right-0 top-12 z-40 w-[min(92vw,360px)] rounded-3xl border border-white/15 bg-[rgba(8,12,24,0.82)] p-4 shadow-2xl backdrop-blur-xl" role="dialog" aria-label="Thèmes d'articles" data-testid="news-theme-panel">
+        <div className="theme-panel-surface absolute right-0 top-12 z-40 w-[min(92vw,360px)] rounded-3xl border border-white/15 bg-[rgba(8,12,24,0.82)] p-4 shadow-2xl backdrop-blur-xl" role="dialog" aria-label="Mots-clés des articles" data-testid="news-theme-panel">
           <div className="mb-3 flex items-center justify-between text-white">
-            <strong>Thèmes d'articles</strong>
+            <strong>Mots-clés</strong>
             <button type="button" aria-label="Fermer" onClick={() => setOpen(false)} className="rounded-full bg-white/10 p-1"><X className="h-4 w-4" /></button>
           </div>
-          <div className="grid max-h-[60vh] grid-cols-2 gap-2 overflow-y-auto">
+          <div className="flex max-h-[60vh] flex-col gap-2 overflow-y-auto">
             {themes.map((t) => (
               <Link key={t.id} to={`/actus/theme/${t.id}`} onClick={() => setOpen(false)} className="raised-pill rounded-2xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white hover:bg-white/15" data-testid={`news-theme-${t.id}`}>
                 {t.label}<span className="block text-xs text-white/60">{t.count} articles</span>
@@ -57,7 +57,7 @@ export function NewsThemePage({ themeId }: { themeId: string }) {
         <NewsThemeButtonInline />
       </div>
       {theme && (
-        <div className="flex flex-wrap gap-2" data-testid="news-theme-keywords">
+        <div className="flex w-fit flex-col gap-2" data-testid="news-theme-keywords">
           <button type="button" onClick={() => setKw("")} aria-pressed={!kw} className="rounded-full bg-white/10 px-3 py-1 text-xs text-white aria-pressed:bg-white/30">Tous</button>
           {theme.keywords.filter((k) => items?.some((a) => a.keyword === k)).map((k) => (
             <button key={k} type="button" onClick={() => setKw(k)} aria-pressed={kw === k} className="rounded-full bg-white/10 px-3 py-1 text-xs text-white aria-pressed:bg-white/30">{k}</button>
