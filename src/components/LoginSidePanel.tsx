@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, X } from "lucide-react";
 import { LoginForm } from "@/pages/Login";
-import loginSideVideo from "@/assets/branding/prisme-vivant-connexion.mp4.asset.json";
+import loginSideVideo from "@/assets/branding/prisme-vivant-connexion-v2.mp4.asset.json";
 import loginSidePoster from "@/assets/branding/central-prism-logo-v33.jpg.asset.json";
 import "@/pages/Login.css";
 

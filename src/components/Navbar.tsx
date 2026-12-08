@@ -56,6 +56,7 @@ import BackgroundVideoPicker from "@/components/BackgroundVideoPicker";
 import SiteModePicker from "@/components/SiteModePicker";
 import HelpBubble from "@/components/HelpBubble";
 import { UserProfileWidget } from "@/components/UserProfileWidget";
+import { MENU_BUTTON_CLIP, rubricClip } from "@/lib/rubricClips";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { MobileNavFloater } from "@/components/MobileNavFloater";
 import { NavSuggestionsBar } from "@/components/NavSuggestionsBar";
@@ -582,7 +583,8 @@ export const Navbar = () => {
                 {renderLogo()}
               </div>
               <Button variant="ghost" size="icon" className="nav-theme-chip nav-rubrics-trigger" aria-label={menuText(locale, "menu")} title={menuText(locale, "menu")} data-testid="nav-all-rubrics" onClick={() => setRubricsOpen(true)}>
-                <LayoutGrid className="h-6 w-6" />
+                {MENU_BUTTON_CLIP && <video src={MENU_BUTTON_CLIP} className="nav-chip-clip" autoPlay loop muted playsInline preload="metadata" aria-hidden="true" data-no-glass />}
+                <LayoutGrid className="relative h-6 w-6" />
               </Button>
               <div className="nav-top-only nav-suggestions-zone flex min-w-0 flex-1 items-center gap-2">
                 <NavSuggestionsBar />
@@ -602,6 +604,7 @@ export const Navbar = () => {
                       )}
                       style={{ perspective: "600px" }}
                     >
+                      {rubricClip(item.to) && <video src={rubricClip(item.to)} className="nav-chip-clip" autoPlay loop muted playsInline preload="metadata" aria-hidden="true" data-no-glass />}
                       <motion.div
                         whileHover={{ rotateY: 360, rotateX: 10, scale: 1.25 }}
                         transition={{ type: "spring", stiffness: 200, damping: 10 }}
@@ -627,7 +630,7 @@ export const Navbar = () => {
               </nav>
               <div className="nav-secondary-links ml-auto flex shrink-0 items-center gap-2">
                 <Button asChild variant="ghost" className="nav-theme-chip nav-theme-chip-active min-h-[44px] gap-2 px-3" aria-label={t("channels")} title={t("channels")} data-testid="navbar-channels-link">
-                  <Link to="/chaines"><Video className="h-5 w-5 shrink-0" /><span className="nav-rubric-label hidden md:inline">{t("channels")}</span></Link>
+                  <Link to="/chaines">{rubricClip("/chaines") && <video src={rubricClip("/chaines")} className="nav-chip-clip" autoPlay loop muted playsInline preload="metadata" aria-hidden="true" data-no-glass />}<Video className="h-5 w-5 shrink-0" /><span className="nav-rubric-label hidden md:inline">{t("channels")}</span></Link>
                 </Button>
               </div>
               <div className="nav-poster-tools">

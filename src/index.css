@@ -7872,3 +7872,9 @@ html:root body video { filter: brightness(var(--video-display-brightness)) contr
 html:root[data-menu-bar-posters="on"] body .site-navbar:is([data-nav-position="top"], [data-nav-position="bottom"]) .nav-bar-shell { padding-block: 5px !important; }
 html:root[data-menu-bar-posters="on"] body .site-navbar .nav-primary-links .nav-theme-chip { height: var(--nav-poster-height, 76px) !important; min-height: 0 !important; width: 60px !important; padding: 6px 4px !important; }
 html:root[data-menu-bar-posters="on"] body .site-navbar .nav-primary-links .nav-rubric-label { font-size: 10px !important; line-height: 1.1 !important; }
+
+/* Animated clip inside menu rubric buttons; content stays above it. */
+.nav-theme-chip:has(> .nav-chip-clip) { position: relative; overflow: hidden; isolation: isolate; }
+.nav-chip-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; z-index: -1; pointer-events: none; opacity: .85; }
+.nav-theme-chip:has(> .nav-chip-clip) > :not(.nav-chip-clip) { position: relative; text-shadow: 0 1px 3px rgb(0 0 0 / .8); }
+.login-side-panel-video { object-fit: cover; }
