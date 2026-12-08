@@ -117,3 +117,5 @@
 - [x] Actus, archives et catégories : commandes en icônes, retirer Articles & archives ; traduction visible gratuite dans le navigateur, 18 langues et textes longs sans troncature ; anglais et ouverture vérifiés
 - [x] Retirer le titre À la une en lecture et sa description au-dessus des commandes
 - [x] Texte du menu blanc sans ancienne finition ; bouton catégories aligné à gauche de pause/mélange, sans Mots-clés
+- [x] Libellés catégories blancs sans dégradé ni relief, vérifiés avec la finition décorative active
+- [x] Police sans empattement Arial/Helvetica pour Actus, archives, catégories et aperçus ; aucune police à télécharger

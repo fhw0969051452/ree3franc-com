@@ -9,6 +9,31 @@
 .news-publications-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; }
 .news-publication-card { min-width: 0; }
 .news-category-menu { --news-menu-ink: 0 0% 100%; }
+/* Important declarations in this layer outrank unlayered decorative skins. */
+@layer news-category-reading {
+  :is(.actualites-monochrome, .news-theme-page, [data-testid="actus-showcase"], [data-testid="actus-showcase-preview"], [role="dialog"]:has([data-testid="news-theme-full-text"])) :is(h1, h2, h3, h4, p, span, a, li, strong, em, button, [data-testid="actus-showcase-text"], [data-testid="news-theme-full-text"]) {
+    font-family: var(--reading-font, Arial, Helvetica, sans-serif) !important;
+    letter-spacing: 0 !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+  .news-category-menu :is(a, button, span, strong, p) {
+    color: hsl(var(--news-menu-ink)) !important;
+    -webkit-text-fill-color: hsl(var(--news-menu-ink)) !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+    filter: none !important;
+    font-family: var(--reading-font) !important;
+    letter-spacing: 0 !important;
+    animation: none !important;
+  }
+  .news-category-menu :is(span, strong, p) {
+    background: none !important;
+    background-clip: border-box !important;
+    -webkit-background-clip: border-box !important;
+  }
+}
 html body .news-category-menu :is(a,span,strong,p,button) { color: hsl(var(--news-menu-ink)) !important; -webkit-text-fill-color: hsl(var(--news-menu-ink)) !important; background-clip: border-box !important; -webkit-background-clip: border-box !important; text-shadow: none !important; filter: none !important; }
 html body [data-testid="news-theme-panel"] :is(span,strong,p) { background: none !important; background-image: none !important; color: hsl(var(--news-menu-ink)) !important; -webkit-text-fill-color: hsl(var(--news-menu-ink)) !important; text-shadow: none !important; filter: none !important; }
 html body .news-preview-close { position: absolute !important; height: 40px !important; width: 40px !important; flex: none !important; }
