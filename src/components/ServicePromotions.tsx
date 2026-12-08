@@ -18,14 +18,14 @@ export function ServicePromotions({ partners = false, videoBackdrop = false }: {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICE_LINKS.map((service, i) => <article key={service.path} className="flex flex-col items-start gap-5 border-b border-border pb-8">
             <DecorativeVideo src={SERVICE_MEDIA[service.key].video} fallbackSrc={SERVICE_MEDIA[service.key].fallback} poster={SERVICE_MEDIA[service.key].poster} label={t(service.key)} className="aspect-video w-full rounded-lg object-contain" testId={`service-video-${service.key}`} />
-            {videoBackdrop && SERVICE_CARD_CLIPS[i] && <DecorativeVideo src={SERVICE_CARD_CLIPS[i].src} poster={SERVICE_CARD_CLIPS[i].poster} label={SERVICE_CARD_CLIPS[i].name} className="aspect-square w-full rounded-lg object-cover" testId={`service-clip-${service.key}`} />}
+            {videoBackdrop && SERVICE_CARD_CLIPS[i] && <DecorativeVideo src={SERVICE_CARD_CLIPS[i].src} poster={SERVICE_CARD_CLIPS[i].poster} label={SERVICE_CARD_CLIPS[i].name} className="h-auto w-full max-w-60 self-center rounded-lg object-contain" testId={`service-clip-${service.key}`} />}
             <h3 className="text-xl font-semibold text-foreground">{t(service.key)}</h3>
             <Button asChild variant="outline" className="capture-pill max-w-full whitespace-normal text-start"><Link to={`${prefix}${service.path}`}><span className="capture-pill-text">{t(service.key)}</span><ArrowUpRight aria-hidden="true" /></Link></Button>
           </article>)}
         </div>
         {!partners && <div className="mt-6 flex flex-col items-center gap-4" data-testid="services-partners-centre">
           <Button asChild variant="outline" className="capture-pill"><Link to={`${prefix}/partenaires`}><span className="capture-pill-text">{PARTNER_LABELS[locale]}</span><ArrowUpRight aria-hidden="true" /></Link></Button>
-          {videoBackdrop && <ServiceBannerBackdrop className="pointer-events-none relative aspect-square w-full max-w-md overflow-hidden rounded-xl" fit="object-contain" />}
+          {videoBackdrop && <ServiceBannerBackdrop className="pointer-events-none relative w-full max-w-60 overflow-hidden rounded-xl" fit="object-contain" />}
         </div>}
       </div>
     </section>

@@ -24,7 +24,7 @@ export function ServiceBannerBackdrop({ className, fit = "object-cover" }: { cla
   }, []);
 
   return (
-    <div ref={ref} className={className ?? "pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"} aria-hidden="true" title={clip.name} data-testid="selection-service-backdrop">
+    <div ref={ref} className={className ?? "pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"} style={{ aspectRatio: clip.aspectRatio }} aria-hidden="true" title={clip.name} data-testid="selection-service-backdrop">
       {loaded && <CrossfadeMedia
         id={clip.id}
         src={clip.src}

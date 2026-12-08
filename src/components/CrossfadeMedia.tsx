@@ -42,7 +42,7 @@ export function CrossfadeMedia(props: Props) {
     {outgoing && renderMedia(outgoing, 'outgoing')}
     {shown && renderMedia(shown, 'current')}
     {pending.src !== shown?.src && renderMedia(pending, 'pending')}
-    {props.preloadSrc && props.preloadSrc !== props.src && pending.src === shown?.src && <video key={props.preloadSrc} src={props.preloadSrc} preload="auto" muted playsInline aria-hidden tabIndex={-1} style={{ display: 'none' }} />}
+    {props.preloadSrc && props.preloadSrc !== props.src && pending.src === shown?.src && <video key={`preload-${props.preloadSrc}`} src={props.preloadSrc} preload="auto" muted playsInline aria-hidden tabIndex={-1} style={{ display: 'none' }} />}
   </div>;
 }
 function CrossfadeVideo({ media, state, playing, muted, loop, poster, onReady, onEnded, onNearEnd, soundPriority, ...rest }: {

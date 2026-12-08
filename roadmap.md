@@ -104,3 +104,4 @@
 - [x] Bannière : images pendant 30 secondes, réparties entre les vidéos sans images consécutives ; projections sans interruption de la bannière ; tests et passage image/vidéo vérifiés
 - [x] Bannière : même taille de bouton que la seconde capture, remplacer uniquement le personnage par la vidéo entière fournie ; lecture réelle vérifiée
 - [x] Console audio : ouverture centrée sur la bannière ; vérifiée ordinateur et téléphone
+- [x] Sélection et Cinéma : cinq lecteurs réduits à 240 px, proportions d’origine respectées, vidéo 1 sous Contact et vidéos 2/3 sous Partenaires ; rotation réelle vérifiée

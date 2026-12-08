@@ -8,15 +8,15 @@ import oldThirdPoster from "@/assets/selection-banner/selection-04.jpg.asset.jso
 const pointers = import.meta.glob<{ url: string }>("@/assets/services-showcase/*.asset.json", { eager: true, import: "default" });
 const at = (name: string) => pointers[`/src/assets/services-showcase/${name}.asset.json`]?.url ?? "";
 const clip = (n: number, name: string) => {
-  const key = `vitrine-services-0${n}`;
-  return { id: key, name, src: at(`${key}.mp4`), poster: at(`${key}.jpg`) };
+  const key = `vitrine-services-${String(n).padStart(2, "0")}`;
+  return { id: key, name, src: at(`${key}.mp4`), poster: at(`${key}.jpg`), aspectRatio: n === 1 ? 16 / 9 : 1 };
 };
 
 // One owner-supplied clip shown under each service image (same order as SERVICE_LINKS).
-export const SERVICE_CARD_CLIPS = [clip(7, "Lueur des services"), clip(4, "Passage néon"), clip(1, "Éclat des services"), clip(3, "Vitrine lumineuse")];
+export const SERVICE_CARD_CLIPS = [clip(3, "Vitrine lumineuse"), clip(1, "Éclat des services"), clip(7, "Lueur des services"), clip(8, "Signature des services")];
 
-// Clip under the centred Partners & services button (December 8 replacement).
-export const SELECTION_BANNER_MEDIA = [clip(6, "Reflet des partenaires"), clip(2, "Prisme partenaire")];
+// The two latest owner-supplied clips under the centred Partners & services button.
+export const SELECTION_BANNER_MEDIA = [clip(9, "Lien des partenaires"), clip(10, "Relais des partenaires")];
 
 // Former Selection backdrop clips, moved to the Moments page.
 export const RETIRED_SELECTION_BACKDROP = [
