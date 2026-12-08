@@ -1,1 +1,1 @@
-- Moments cards replay retired clips (src/lib/momentsVideos.ts) with VideoObject JSON-LD; retired clips are moved, never deleted.
+- Moments rows list every retired clip (code lists, admin-hidden slideshow clips, git-recovered pointers in src/data/momentsArchive.json and src/assets/moments-archive) with no count limit; players use preload=none and play one at a time.

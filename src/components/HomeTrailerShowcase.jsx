@@ -5,7 +5,8 @@ import { createPortal } from "react-dom";
 import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
 import { SEO_NEWS } from "@/data/seoNews";
 import { HoverPreview } from "@/components/HoverPreview";
-import { MOMENTS_VIDEOS } from "@/lib/momentsVideos";
+import { MOMENTS_VIDEOS, buildMomentsVideos } from "@/lib/momentsVideos";
+import { loadBackgroundSlideshowConfig, getBackgroundSlideshowConfig, listBackgroundEntries, getBackgroundMediaUrls } from "@/lib/backgroundSlideshowConfig";
 import MomentsCardPlayer from "@/components/MomentsCardPlayer";
 import { createImageFallbackHandler, siteFallbackImage } from "@/lib/mediaFallback";
 import { hydrateYouTubeAvailability } from "@/lib/youtubeAvailability";
@@ -223,6 +224,22 @@ export default function HomeTrailerShowcase() {
     [activeCatalogCards],
   );
 
+  const [momentsVideos, setMomentsVideos] = useState(MOMENTS_VIDEOS);
+  useEffect(() => {
+    let alive = true;
+    Promise.resolve(loadBackgroundSlideshowConfig()).then(() => {
+      if (!alive) return;
+      const hidden = listBackgroundEntries(getBackgroundSlideshowConfig(), getBackgroundMediaUrls())
+        .filter((e) => e.hidden && e.url).map((e) => ({ id: e.id, name: e.label ?? "", url: e.url, poster: e.poster || undefined }));
+      setMomentsVideos(buildMomentsVideos(hidden));
+    }).catch(() => undefined);
+    return () => { alive = false; };
+  }, []);
+  const momentsRows = useMemo(() => {
+    const half = Math.ceil(momentsVideos.length / 2);
+    return [momentsVideos.slice(0, half), momentsVideos.slice(half)].map((row) => row.map((video) => ({ id: video.id, title: video.name, video })));
+  }, [momentsVideos]);
+
   const [previewSoundEnabled, setPreviewSoundEnabled] = useState(true);
 
   const [selectedTrailerIdMap, setSelectedTrailerIdMap] = useState({});
@@ -415,31 +432,22 @@ export default function HomeTrailerShowcase() {
               </div>
 
 
-              {catalogPreviewRows.some((row) => row.length > 0) && (
+              {momentsRows.some((row) => row.length > 0) && (
                 <>
                   <div
                     className="hero-premium-lower-marquee relative mt-24 pt-8 sm:mt-28"
                     data-locked-layout={TRAILER_BANNER_LAYOUT}
                     data-testid="home-platforms-dynamic-banner-grid"
                   >
-                    {catalogPreviewRows.map((row, rowIndex) => (
+                    {momentsRows.filter((row) => row.length).map((row, rowIndex) => (
                       <div key={`catalog-row-${rowIndex}`} className="hero-premium-lower-row">
                         <div className={`hero-premium-lower-track ${rowIndex % 2 === 1 ? "hero-premium-lower-track-reverse" : ""}`}>
                           {[...row, ...row].map((item, index) => (
                             <div key={`${item.id}-${rowIndex}-${index}`} className="group relative flex w-[92px] min-w-[92px] max-w-[92px] flex-none flex-col sm:w-[96px] sm:min-w-[96px] sm:max-w-[96px] lg:w-[84px] lg:min-w-[84px] lg:max-w-[84px] xl:w-[88px] xl:min-w-[88px] xl:max-w-[88px]" data-testid={`home-platforms-dynamic-card-${rowIndex + 1}-${index + 1}`}>
-                              <MomentsCardPlayer video={MOMENTS_VIDEOS[(rowIndex * row.length + (index % row.length)) % MOMENTS_VIDEOS.length]} paused={Boolean(pausedPreviewMap[`${item.id}-${rowIndex}-${index}`])} muted={!previewSoundEnabled} />
+                              <MomentsCardPlayer video={item.video} paused={Boolean(pausedPreviewMap[`${item.id}-${rowIndex}-${index}`])} muted={!previewSoundEnabled} />
 
                               <div className="mt-2 flex items-center justify-center gap-3" data-testid={`home-platforms-card-controls-${item.id}`}>
-                              <button
-                                type="button"
-                                onPointerDown={(e) => { e.stopPropagation(); }}
-                                onClick={(event) => openVersionPanel(event, item, `${item.id}-${rowIndex}-${index}`)}
-                                className="glass3d-btn inline-flex h-9 w-9 items-center justify-center rounded-full text-white/90 transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white/30"
-                                aria-label={`Choisir la version du trailer pour ${item.title}`}
-                                data-testid={`home-platforms-version-button-${item.id}`}
-                              >
-                                <Languages className="relative h-4 w-4 text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.55)]" />
-                              </button>
+
 
                               <button
                                 type="button"
