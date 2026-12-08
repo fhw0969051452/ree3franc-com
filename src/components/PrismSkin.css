@@ -1,0 +1,26 @@
+/* Launch-screen skin: warm coloured glass with wavy smooth-stone relief, scoped to html[data-prism-skin="on"]. */
+:root {
+  --prism-waves:
+    repeating-radial-gradient(ellipse 140% 60% at 50% 115%, rgba(255,255,255,.16) 0 2px, transparent 3px 34px),
+    radial-gradient(70% 55% at 8% 18%, rgba(255,79,160,.42), transparent 62%),
+    radial-gradient(65% 55% at 95% 22%, rgba(255,154,60,.40), transparent 60%),
+    radial-gradient(70% 60% at 22% 96%, rgba(22,214,160,.38), transparent 62%),
+    radial-gradient(60% 55% at 88% 88%, rgba(139,92,246,.38), transparent 60%);
+}
+html[data-prism-skin="on"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--prism-waves); mix-blend-mode: soft-light; opacity: .55;
+}
+html[data-prism-skin="on"] :is(.glass3d-panel, [role="dialog"], .auth-panel, [data-testid="account-panel"], .site-ambience-menu, .rounded-xl.border, .rounded-2xl.border):not([data-no-glass]):not(video):not(img) {
+  background-image:
+    radial-gradient(ellipse 75% 30% at 50% 0%, rgba(255,255,255,.28), transparent 100%),
+    var(--prism-waves) !important;
+  backdrop-filter: blur(14px) saturate(1.6);
+  border-color: rgba(255,255,255,.55) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.7),
+    inset 0 -6px 12px rgba(255,140,90,.28),
+    inset 6px 0 14px rgba(255,80,160,.18),
+    inset -6px 0 14px rgba(40,220,170,.18),
+    0 16px 30px -14px rgba(255,90,120,.45);
+}

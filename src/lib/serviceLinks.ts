@@ -1,4 +1,4 @@
-import brand from "../assets/branding/central-pearl-original-v29.jpg.asset.json";
+import brand from "../assets/branding/central-prism-logo-v33.jpg.asset.json";
 
 export const SERVICE_LOGO = brand.url;
 export const SERVICE_LINKS = [

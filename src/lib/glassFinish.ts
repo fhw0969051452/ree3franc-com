@@ -82,3 +82,18 @@ export function savePolishedMenu(plate: MenuPlate = "original") {
 export function newestAppearanceFirst<T>(appearances: readonly T[]): T[] {
   return [...appearances].reverse();
 }
+
+/** Warm wavy-glass skin taken from the launch screen; device-local, on by default. */
+export const PRISM_SKIN_KEY = "central20158.prism-skin.v1";
+export const PRISM_SKIN_CODE = "#FF7A9C";
+export function readPrismSkin(): boolean {
+  try { return localStorage.getItem(PRISM_SKIN_KEY) !== "off"; } catch { return true; }
+}
+export function applyPrismSkin(on = readPrismSkin()) {
+  document.documentElement.dataset.prismSkin = on ? "on" : "off";
+}
+export function savePrismSkin(on: boolean) {
+  try { localStorage.setItem(PRISM_SKIN_KEY, on ? "on" : "off"); } catch { /* Session-only. */ }
+  applyPrismSkin(on);
+  window.dispatchEvent(new Event(GLASS_FINISH_EVENT));
+}

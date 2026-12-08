@@ -59,7 +59,7 @@ import { UserProfileWidget } from "@/components/UserProfileWidget";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { MobileNavFloater } from "@/components/MobileNavFloater";
 import { NavSuggestionsBar } from "@/components/NavSuggestionsBar";
-import siteLogoAsset from "@/assets/branding/central-pearl-original-v29.jpg.asset.json";
+import siteLogoAsset from "@/assets/branding/central-prism-logo-v33.jpg.asset.json";
 import { UI_LANGUAGES, type UiKey } from "@/lib/uiI18n";
 import { pageCopy } from "@/lib/pageCopy";
 import { Button } from "@/components/ui/button";
@@ -488,7 +488,7 @@ export const Navbar = () => {
           src={siteLogoAsset.url}
           onError={(event) => {
             event.currentTarget.onerror = null;
-            event.currentTarget.src = "/central-app-512-v31.png";
+            event.currentTarget.src = "/central-app-512-v33.png";
           }}
           alt="Central 20158"
           width={48}

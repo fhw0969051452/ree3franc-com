@@ -10,7 +10,7 @@ import { THEME_CATALOG } from "@/lib/legacyThemeCatalog";
 import { SITE_AMBIENCES, SITE_AMBIENCE_EVENT, applyLegacyAmbience, clearAmbienceTokens } from "@/lib/siteAmbiences";
 import { saveButtonAppearance } from "@/lib/buttonAppearance";
 import { Switch } from "@/components/ui/switch";
-import { GLASS_FINISH_EVENT, POLISHED_MENU_CODE, SILVER_MENU_CODE, SAVED_SITE_STYLE_CODE, captureSiteStyle, readSavedSiteStyle, restoreSiteStyle, saveCurrentSiteStyle, newestAppearanceFirst, readButtonGlass, readGlassFinish, readMenuPlate, saveButtonGlass, saveGlassFinish, savePolishedMenu } from "@/lib/glassFinish";
+import { GLASS_FINISH_EVENT, POLISHED_MENU_CODE, SILVER_MENU_CODE, SAVED_SITE_STYLE_CODE, captureSiteStyle, readSavedSiteStyle, restoreSiteStyle, saveCurrentSiteStyle, newestAppearanceFirst, readButtonGlass, readGlassFinish, readMenuPlate, saveButtonGlass, saveGlassFinish, savePolishedMenu, PRISM_SKIN_CODE, readPrismSkin, savePrismSkin } from "@/lib/glassFinish";
 import { MENU_BAR_POSTERS_EVENT, readMenuBarPosters, saveMenuBarPosters } from "@/lib/menuBarPosters";
 import "./SiteAmbiences.css";
 
@@ -117,6 +117,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
   const [glassFinish, setGlassFinish] = useState(readGlassFinish);
   const [buttonGlass, setButtonGlass] = useState(readButtonGlass);
   const [menuPlate, setMenuPlate] = useState(readMenuPlate);
+  const [prismSkin, setPrismSkin] = useState(readPrismSkin);
   const [menuBarPosters, setMenuBarPosters] = useState(readMenuBarPosters);
   const [savedStyle, setSavedStyle] = useState(() => readSavedSiteStyle() ?? captureSiteStyle());
   useEffect(() => {
@@ -267,6 +268,12 @@ export function ThemeSwitcher({ className }: { className?: string }) {
             </Button>
             <Button variant="ghost" size="icon" type="button" data-no-glass data-testid="save-current-site-style" title="Enregistrer le style actuel" aria-label="Enregistrer le style actuel" onClick={() => setSavedStyle(saveCurrentSiteStyle())}><Save className="h-4 w-4" /></Button>
           </div>
+          <Button variant="ghost" type="button" data-testid="theme-option-prism-skin" className="ambience-choice w-full justify-between min-h-11 rounded-lg px-3 py-2" aria-pressed={prismSkin} onClick={() => { const next = !prismSkin; savePrismSkin(next); setPrismSkin(next); }}>
+            <span className="flex items-center gap-2.5">
+              <span className="ambience-swatch h-6 w-10 shrink-0 rounded border border-border" style={{ background: "linear-gradient(120deg,#ff4fa0,#ff9a3c,#16d6a0,#8b5cf6)" }} aria-hidden="true" />
+              <span className="ambience-label">{PRISM_SKIN_CODE}</span>
+            </span>
+          </Button>
           <Button
             variant="ghost"
             type="button"

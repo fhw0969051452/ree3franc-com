@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 pub = Path("public")
-base = Image.open(pub / "central-app-1024-v30.png").convert("RGBA").resize((1024, 1024), Image.LANCZOS)
+base = Image.open(pub / "central-app-1024-v33.png").convert("RGBA").resize((1024, 1024), Image.LANCZOS)
 S = 1024
 def layer(): return Image.new("RGBA", (S, S), (0, 0, 0, 0))
 def blur(im, r): return im.filter(ImageFilter.GaussianBlur(r))
