@@ -9,3 +9,4 @@
 - Poster links are checked offline with scripts/repair-anime-posters.py; decayed AniList covers are replaced by the current extraLarge cover from the public AniList API.
 - generate-repertoire.ts lists every repertoire/trailer child map directly in sitemap-index.xml (no nested indexes) and video JSON-LD carries uploadDate with embedUrl only; PUB can be redirected with REPERTOIRE_PUBLIC for dry runs.
 - Keep catalogue updates small per change: the prebuild regenerates the public directory pages and maps, so do not commit mass-regenerated public/ output.
+- Actus harvests public RSS feeds and bounded article-page paragraphs at build time (lib/free-news-sources.mjs) into the append-only archive and public/actus/archive.json; the static list is /actus-plan.html so /actus serves the interactive page. No AI or credits.

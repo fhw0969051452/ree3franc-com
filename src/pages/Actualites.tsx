@@ -26,6 +26,7 @@ import {
 import { PageShell } from "@/components/PageShell";
 import { Carousel3DSection } from "@/components/Carousel3DSection";
 import PosterCoverflow from "@/components/PosterCoverflow";
+import ActusShowcase from "@/components/news/ActusShowcase";
 import { NewsTranslationProvider, NewsLanguageBar, useNewsTranslation } from "@/components/news/NewsTranslation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -1398,6 +1399,8 @@ function Actualites() {
         </header>
 
         <NewsLanguageBar />
+
+        <ActusShowcase />
 
         <section className="theme-panel-surface overflow-hidden rounded-[1.7rem] border border-[var(--theme-border-soft)] bg-transparent px-4 py-4 sm:px-5" data-testid="actualites-live-ticker">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">

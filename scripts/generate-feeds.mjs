@@ -12,6 +12,8 @@ import { resolve } from "node:path";
 import { writeRubricFeeds, mirrorFeedsPerDomain } from "./rubric-feeds.mjs";
 import { loadEnv } from "vite";
 import { normalizeArticles, writeNewsPages, articlePath } from "./news-pages.mjs";
+import { fetchFreeNews, backfillArchived } from "./lib/free-news-sources.mjs";
+import { existsSync as hasFile, readFileSync as readFile } from "node:fs";
 import { writeTrailerDiscovery } from "./trailer-discovery.mjs";
 
 const env = { ...loadEnv("production", process.cwd(), "VITE_"), ...process.env };
@@ -314,7 +316,13 @@ ${hostedEntries
 }
 
 const incomingArticles = await fetchArticles();
-const articles = writeNewsPages(incomingArticles ?? [], PUBLIC_DIR, resolve("scripts/data/news-articles.json"));
+const archiveFile = resolve("scripts/data/news-articles.json");
+const knownArticles = new Map((hasFile(archiveFile) ? JSON.parse(readFile(archiveFile, "utf8")) : []).map((a) => [a.sourceUrl, a]));
+const freeArticles = normalizeArticles(await fetchFreeNews(knownArticles).catch(() => []));
+const backfill = [...knownArticles.values()];
+await backfillArchived(backfill).catch(() => 0);
+freeArticles.push(...backfill.filter((a) => a.backfilled).map((a) => ({ ...a, source_path: a.sourceUrl })));
+const articles = writeNewsPages([...(incomingArticles ?? []), ...freeArticles], PUBLIC_DIR, resolve("scripts/data/news-articles.json"));
 if (articles.length) {
   writeNewsSitemap(articles);
   writeRssAtom(articles);

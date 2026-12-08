@@ -18,8 +18,10 @@ export function normalizeArticles(items) {
       summary: plainText(item.excerpt || item.description || item.summary || item.content || item.title),
       content: plainText(item.content || item.description || item.excerpt || item.summary || item.title),
       image: safeUrl(item.image) || null,
+      images: [...new Set([item.image, ...(Array.isArray(item.images) ? item.images : [])].map(safeUrl).filter(Boolean))].slice(0, 8),
       source: plainText(item.source_name || item.source || ""),
       sourceUrl: safeUrl(item.source_path || item.url || item.link || item.sourceUrl),
+      ...(item.backfilled ? { backfilled: true } : {}),
       date: Number.isFinite(published) ? new Date(published).toISOString() : null,
     }];
   });
@@ -33,7 +35,7 @@ export function mergeArticles(previous, incoming) {
     const identity = article.sourceUrl || article.slug;
     const old = merged.get(identity);
     if (old) {
-      merged.set(identity, { ...article, slug: old.slug, content: old.content.length > article.content.length ? old.content : article.content, image: article.image || old.image, date: article.date || old.date });
+      merged.set(identity, { ...article, slug: old.slug, content: old.content.length > article.content.length ? old.content : article.content, image: article.image || old.image, images: [...new Set([...(old.images || []), ...(article.images || [])])].slice(0, 8), ...(old.backfilled || article.backfilled ? { backfilled: true } : {}), date: article.date || old.date });
     } else if (!slugs.has(article.slug)) {
       merged.set(identity, article);
       slugs.add(article.slug);
@@ -65,18 +67,18 @@ export function renderArticle(article, related = []) {
         ...(article.sourceUrl ? { isBasedOn: article.sourceUrl } : {}),
         ...(article.source ? { author: { "@type": "Organization", name: article.source } } : {}),
       },
-      { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Actus", item: `${SITE}/actus.html` }, { "@type": "ListItem", position: 2, name: article.title, item: url }] },
+      { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Actus", item: `${SITE}/actus-plan.html` }, { "@type": "ListItem", position: 2, name: article.title, item: url }] },
     ],
   };
   const paragraphs = article.content.split(/(?<=[.!?])\s+/).filter(Boolean).map((p) => `<p>${escapeHtml(p)}</p>`).join("\n");
   return `<!doctype html><html lang="fr"><head>${documentHead(title, description, url, "article", article.date)}
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script></head>
-<body class="news-page"><header><a href="/">Central 20158</a><nav aria-label="Rubriques"><a href="/actus.html">Actus</a><a href="/repertoire">Répertoire</a><a href="/cinema">Cinéma</a><a href="/selection">Sélection</a></nav></header>
+<body class="news-page"><header><a href="/">Central 20158</a><nav aria-label="Rubriques"><a href="/actus-plan.html">Actus</a><a href="/repertoire">Répertoire</a><a href="/cinema">Cinéma</a><a href="/selection">Sélection</a></nav></header>
 <main><article><h1>${escapeHtml(article.title)}</h1><p class="news-byline">${article.date ? `<time datetime="${escapeHtml(article.date)}">${escapeHtml(new Date(article.date).toLocaleDateString("fr-FR"))}</time>` : ""}${article.source ? ` · ${escapeHtml(article.source)}` : ""}</p>
 ${article.image ? `<img class="news-image" src="${escapeHtml(article.image)}" alt="${escapeHtml(article.title)}" loading="eager" decoding="async">` : ""}
 ${paragraphs}${article.sourceUrl ? `<p><a href="${escapeHtml(article.sourceUrl)}" rel="noopener noreferrer">Lire l’article original — ${escapeHtml(article.source || "Source")}</a></p>` : ""}</article>
 ${related.length ? `<section><h2>Autres actualités</h2><ul>${related.map((item) => `<li><a href="${articlePath(item.slug)}">${escapeHtml(item.title)}</a></li>`).join("")}</ul></section>` : ""}
-<p><a href="/actus.html">Toutes les actualités</a> · <a href="/actus">Ouvrir les carrousels Actus</a></p></main></body></html>`;
+<p><a href="/actus-plan.html">Toutes les actualités</a> · <a href="/actus">Ouvrir les carrousels Actus</a></p></main></body></html>`;
 }
 
 export function writeNewsPages(incoming, publicDir, archivePath) {
@@ -95,8 +97,10 @@ export function writeNewsPages(incoming, publicDir, archivePath) {
   }
   const title = "Actus anime, manga, cinéma et séries | Central 20158 · animeofficiel";
   const description = "Les actualités anime, manga, cinéma et séries sur animeofficiel.com, avec résumés et sources originales.";
-  writeFileSync(resolve(publicDir, "actus.html"), `<!doctype html><html lang="fr"><head>${documentHead(title, description, `${SITE}/actus.html`)}</head><body class="news-page"><header><a href="/">Central 20158</a><nav><a href="/actus">Carrousels Actus</a><a href="/repertoire">Répertoire</a></nav></header><main><h1>Actus</h1><ol class="news-list">${articles.map((a) => `<li><article><h2><a href="${articlePath(a.slug)}">${escapeHtml(a.title)}</a></h2><p>${escapeHtml(a.summary)}</p></article></li>`).join("")}</ol></main></body></html>`);
-  writeFileSync(resolve(publicDir, "sitemap-actualites.xml"), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/actus.html</loc></url>${articles.map((a) => `<url><loc>${SITE}${articlePath(a.slug)}</loc></url>`).join("")}</urlset>\n`);
+  writeFileSync(resolve(publicDir, "actus-plan.html"), `<!doctype html><html lang="fr"><head>${documentHead(title, description, `${SITE}/actus-plan.html`)}</head><body class="news-page"><header><a href="/">Central 20158</a><nav><a href="/actus">Carrousels Actus</a><a href="/repertoire">Répertoire</a></nav></header><main><h1>Actus</h1><ol class="news-list">${articles.map((a) => `<li><article><h2><a href="${articlePath(a.slug)}">${escapeHtml(a.title)}</a></h2><p>${escapeHtml(a.summary)}</p></article></li>`).join("")}</ol></main></body></html>`);
+  writeFileSync(resolve(publicDir, "sitemap-actualites.xml"), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/actus-plan.html</loc></url>${articles.map((a) => `<url><loc>${SITE}${articlePath(a.slug)}</loc></url>`).join("")}</urlset>\n`);
+  // Archive publique complète lue par la page Actus sans service payant.
+  writeFileSync(resolve(publicDir, "actus/archive.json"), JSON.stringify({ generatedAt: new Date().toISOString(), articles }));
   mkdirSync(resolve(archivePath, ".."), { recursive: true });
   writeFileSync(archivePath, JSON.stringify(articles, null, 2) + "\n");
   return articles;
