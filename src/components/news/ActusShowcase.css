@@ -10,6 +10,7 @@
 .news-publication-card { min-width: 0; }
 .news-category-menu { --news-menu-ink: 0 0% 100%; }
 html body .news-category-menu :is(a,span,strong,p,button) { color: hsl(var(--news-menu-ink)) !important; -webkit-text-fill-color: hsl(var(--news-menu-ink)) !important; background-clip: border-box !important; -webkit-background-clip: border-box !important; text-shadow: none !important; filter: none !important; }
+html body [data-testid="news-theme-panel"] :is(span,strong,p) { background: none !important; background-image: none !important; color: hsl(var(--news-menu-ink)) !important; -webkit-text-fill-color: hsl(var(--news-menu-ink)) !important; text-shadow: none !important; filter: none !important; }
 html body .news-preview-close { position: absolute !important; height: 40px !important; width: 40px !important; flex: none !important; }
 .news-publication-image { width: 100%; aspect-ratio: 4 / 3; }
 .news-article-artwork { display: flex; align-items: center; justify-content: center; gap: 24px; background: hsl(var(--background)); color: hsl(var(--foreground)); padding: 24px; overflow: hidden; }
