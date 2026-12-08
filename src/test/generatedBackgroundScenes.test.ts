@@ -25,7 +25,7 @@ describe('generated full-background playlist', () => {
     }
   });
   it('no longer contains the removed two-wolves oasis clip nor the woman jet ski pool clip', () => {
-    expect(TOTAL).toBe(63);
+    expect(TOTAL).toBe(67);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-19')).toBe(false);
     expect(GENERATED_BACKGROUND_SCENES.some(scene => (scene.id as string) === 'uploaded-11')).toBe(false);
   });
@@ -45,9 +45,9 @@ describe('generated full-background playlist', () => {
   it('alternates themes, puts the newest clips first per theme and keeps wolves at the end of the cycle', () => {
     for (let seed = 1; seed <= 50; seed++) {
       const ordered = orderBackgroundScenes(GENERATED_BACKGROUND_SCENES, seeded(seed));
-      expect(ordered.slice(0, 5).map(scene => scene.theme)).toEqual(['vaisseau-ciel', 'ville', 'heros', 'homme', 'femme']);
-      // The new Anubis battle, heroine, spaceship and heroes open the cycle.
-      expect(ordered[0].id).toBe('uploaded-87');
+      expect(ordered.slice(0, 5).map(scene => scene.theme)).toEqual(['heros', 'ville', 'vaisseau-ciel', 'heros', 'femme']);
+      // The two new urban clips open the cycle, then the ice-cube relic.
+      expect(ordered[0].id).toBe('uploaded-97');
       expect(isFresh(ordered[0])).toBe(true);
       const wolfPositions = ordered.flatMap((scene, index) => scene.theme === 'loup' ? [index] : []);
       expect(wolfPositions).toEqual([TOTAL - 3, TOTAL - 1]);
@@ -60,10 +60,10 @@ describe('generated full-background playlist', () => {
         const dates = ordered.filter(scene => scene.theme === theme).map(scene => scene.added ?? 0);
         expect(dates).toEqual([...dates].sort((a, b) => b - a));
       }
-      // The three heroes clips of 21/11 lead the heroes theme, the first one fifth in the cycle.
-      const newHeroes = ['uploaded-91'];
+      // The new urban clips lead the heroes theme, the relic sits third in the cycle.
+      const newHeroes = ['uploaded-97'];
       expect(ordered.filter(scene => scene.theme === 'heros').slice(0, 1).map(scene => scene.id).sort()).toEqual(newHeroes);
-      expect(ordered[2].id).toBe('uploaded-91');
+      expect(ordered[2].id).toBe('uploaded-87');
       // The seven desert cars of 21/11 and the neon race of 25/11 lead the cars theme.
       const newCars = ['uploaded-96', 'uploaded-80', 'uploaded-81', 'uploaded-82'];
       expect(GENERATED_BACKGROUND_SCENES.some(scene => scene.id === 'uploaded-79')).toBe(false);
@@ -117,7 +117,7 @@ describe('generated full-background playlist', () => {
   it('places the complete new clip after the five existing opening videos', () => {
     for (let seed = 1; seed <= 20; seed++) {
       const ordered = orderBackgroundScenes(GENERATED_BACKGROUND_SCENES, () => (seed * 0.137) % 1);
-      expect(ordered.slice(0, 8).map(scene => scene.id)).toEqual(['uploaded-87', 'uploaded-90', 'uploaded-91', 'uploaded-92', 'uploaded-93', 'uploaded-96', 'uploaded-94', 'uploaded-95']);
+      expect(ordered.slice(0, 8).map(scene => scene.id)).toEqual(['uploaded-97', 'uploaded-98', 'uploaded-87', 'uploaded-99', 'uploaded-100', 'uploaded-90', 'uploaded-91', 'uploaded-92']);
       expect(new Set(ordered.map(scene => scene.id)).size).toBe(GENERATED_BACKGROUND_SCENES.length);
     }
   });
@@ -129,9 +129,9 @@ describe('generated full-background playlist', () => {
   });
   it('keeps the order across reloads', () => {
     const first = getMixedBackgroundScenes().map(scene => scene.id);
-    expect(first[5]).toBe('uploaded-96');
+    expect(first[5]).toBe('uploaded-90');
     expect(getMixedBackgroundScenes().map(scene => scene.id)).toEqual(first);
-    expect(getMixedBackgroundScenes(GENERATED_BACKGROUND_SCENES, true)[5]?.id).toBe('uploaded-96');
+    expect(getMixedBackgroundScenes(GENERATED_BACKGROUND_SCENES, true)[5]?.id).toBe('uploaded-90');
   });
   it('excludes the removed luminous-pad musician even from a saved cycle', () => {
     localStorage.setItem('central:uploaded-background-order:2026-12-05b', JSON.stringify(['uploaded-86', ...GENERATED_BACKGROUND_SCENES.map(scene => scene.id)]));

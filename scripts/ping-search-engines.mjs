@@ -115,7 +115,7 @@ async function indexNow({ dryRun = false } = {}) {
   const urlList = [...KEY_PATHS.map((p) => `${SITE}${p}`), ...SITEMAPS];
   if (!dryRun) for (const batch of chunk([...new Set(urlList)], 10000)) await submitBatch("pages et sitemaps", batch);
   if (!dryRun) {
-    const roots = ["/", "/repertoire.html", "/sitemap.xml", ...KEY_PATHS.slice(0, 40)];
+    const roots = ["/", "/repertoire", "/sitemap.xml", ...KEY_PATHS.slice(0, 40)];
     for (const h of ALIAS_HOSTS) await submitBatch(`alias ${h}`, [...new Set(roots)].map((p) => `https://${h}${p}`), h);
     // Chaque flux est notifié sur son propre domaine, même en présence de redirections.
     const feedFiles = readdirSync("public/feeds/" + HOST).filter((f) => FEED_FILE.test(f));

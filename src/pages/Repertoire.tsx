@@ -31,6 +31,14 @@ export default function Repertoire() {
   const [onlyTrailers, setOnlyTrailers] = useState(false);
   const [page, setPage] = useState(1);
   const [columns, setColumns] = useState(4);
+  const LAYOUTS = [['pleine', 'Pleine page'], ['colonne', 'Colonne'], ['carrousel', 'Carrousel']] as const;
+  const [layout, setLayout] = useState<'pleine' | 'colonne' | 'carrousel'>(() => {
+    try { const v = localStorage.getItem('directory-layout'); return v === 'colonne' || v === 'carrousel' ? v : 'pleine'; } catch { return 'pleine'; }
+  });
+  const chooseLayout = (next: 'pleine' | 'colonne' | 'carrousel') => {
+    setLayout(next);
+    try { localStorage.setItem('directory-layout', next); } catch { /* session only */ }
+  };
   const [rotating, setRotating] = useState(true);
   const [selected, setSelected] = useState<DirectoryItem | null>(null);
   const [gallery, setGallery] = useState<string[]>([]);
@@ -64,11 +72,12 @@ export default function Repertoire() {
     return () => { live = false; };
   }, [selected]);
   return <PageShell><Helmet><title>Répertoire films, séries et anime | Central 20158 · animeofficiel</title><meta name="description" content="Répertoire animeofficiel.com : plus de 80 000 films, séries et anime avec affiches HD, résumés et bandes-annonces. Recherche par titre, année et genre." /><link rel="canonical" href="https://gtgwhte.com/repertoire" /><meta property="og:title" content="Répertoire · Central 20158" /><meta property="og:description" content="Films, séries et anime : affiches, résumés et bandes-annonces." /></Helmet>
-    <div className="directory-page" dir={locale === 'ar' ? 'rtl' : 'ltr'}><div className="directory-inner">
+    <div className="directory-page" data-layout={layout} dir={locale === 'ar' ? 'rtl' : 'ltr'}><div className="directory-inner">
       <header><p className="directory-kicker">CENTRAL 20158 · COLLECTION</p><h1 className="directory-title">Répertoire</h1><p className="directory-muted">Films, séries & animation</p></header>
       <DragScroller className="directory-rubrics flex gap-3 py-4" aria-label="Rubriques du Répertoire">{DIRECTORY_RUBRICS.map(r => <Button key={r.slug} variant="glass" className="directory-pill" aria-pressed={rubric === r.slug} onClick={() => { setParams({ rubric: r.slug }); setQuery(''); }}><Film />{r.name}</Button>)}</DragScroller>
       <div className="directory-toolbar"><div className="directory-search"><Search className="h-5 w-5" /><Input aria-label="Rechercher dans le Répertoire" placeholder="Titre, résumé, année…" value={query} onChange={e => setQuery(e.target.value)} /></div>
         <label className="flex items-center gap-2 text-sm"><Switch checked={onlyTrailers} onCheckedChange={setOnlyTrailers} />Bandes-annonces</label>
+        <div className="flex items-center gap-1" role="group" aria-label="Mode d'affichage">{LAYOUTS.map(([value, name]) => <Button key={value} variant="glass" className="directory-pill text-xs" aria-pressed={layout === value} onClick={() => chooseLayout(value)}>{name}</Button>)}</div>
         <Button className="directory-pill" variant="glass" size="icon" title={rotating ? 'Pause du carrousel' : 'Lecture du carrousel'} aria-label={rotating ? 'Pause du carrousel' : 'Lecture du carrousel'} onClick={() => setRotating(v => !v)}>{rotating ? <Pause /> : <Play />}</Button>
       </div>
       <DragScroller className="flex gap-2 pb-4" aria-label="Genres"><Button variant="glass" className="directory-pill" aria-pressed={!genre} onClick={() => setGenre('')}>Tous les genres</Button>{genres.map(g => <Button key={g} variant="glass" className="directory-pill" aria-pressed={genre === g} onClick={() => setGenre(g)}>{g}</Button>)}</DragScroller>
@@ -76,7 +85,10 @@ export default function Repertoire() {
         {trailers.length > 0 && <section aria-label="Carrousel de bandes-annonces"><PosterCoverflow key={rubric} items={trailers} onSelect={open} infinite autoRotate={rotating} borderless /><DragScroller className="directory-banner" aria-label="Bandes-annonces à découvrir">{trailerRail.slice(0, 20).map(item => <div key={item.id} className="directory-banner-item"><Button data-no-glass variant="ghost" className="h-auto w-full p-0" aria-label={`Bande-annonce ${item.title}`} onClick={() => open(item)}><img src={item.cover} alt={item.title} loading="lazy" /></Button><p>{item.title}</p></div>)}</DragScroller></section>}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border py-4"><h2>{DIRECTORY_RUBRICS.find(r => r.slug === rubric)?.name} <span className="directory-muted text-sm">· {filtered.length.toLocaleString(locale)} titres</span></h2><label className="hidden items-center gap-3 md:flex"><LayoutGrid className="h-4 w-4" /><Slider className="w-28" aria-label="Densité des cartes" min={3} max={5} step={1} value={[columns]} onValueChange={([n]) => setColumns(n)} /></label></div>
         {!filtered.length && <p className="py-12 directory-muted">Aucun titre trouvé.</p>}
-        <div className={`directory-grid ${columns === 3 ? 'md:!grid-cols-3' : columns === 5 ? 'md:!grid-cols-5' : ''}`}>{shown.map(item => { const hasTrailer = Boolean(directoryVideoId(item.trailer)); return <article className="directory-card" key={item.id}><Button data-no-glass variant="ghost" className="directory-poster" aria-label={`Découvrir ${item.title}`} onClick={() => open(item)}><img src={item.cover} alt={item.title} loading="lazy" /></Button><h3>{item.title}</h3><p className="directory-muted text-xs">{[item.year, item.genre].filter(Boolean).join(' · ')}</p><p className="directory-summary">{cleanSynopsis(item.description) || 'Résumé indisponible.'}</p><Button variant="glass" className="directory-pill text-xs" onClick={() => open(item)}>{hasTrailer ? <Play /> : <BookOpen />}{hasTrailer ? 'Bande-annonce' : 'Découvrir'}</Button></article>; })}</div>
+        {(() => { const cards = shown.map(item => { const hasTrailer = Boolean(directoryVideoId(item.trailer)); return <article className="directory-card" key={item.id}><Button data-no-glass variant="ghost" className="directory-poster" aria-label={`Découvrir ${item.title}`} onClick={() => open(item)}><img src={item.cover} alt={item.title} loading="lazy" /></Button><h3>{item.title}</h3><p className="directory-muted text-xs">{[item.year, item.genre].filter(Boolean).join(' · ')}</p><p className="directory-summary">{cleanSynopsis(item.description) || 'Résumé indisponible.'}</p><Button variant="glass" className="directory-pill text-xs" onClick={() => open(item)}>{hasTrailer ? <Play /> : <BookOpen />}{hasTrailer ? 'Bande-annonce' : 'Découvrir'}</Button></article>; });
+          return layout === 'carrousel'
+            ? <DragScroller className="directory-reel" aria-label="Affiches en carrousel défilant">{cards.concat(cards)}</DragScroller>
+            : <div className={`directory-grid ${columns === 3 ? 'md:!grid-cols-3' : columns === 5 ? 'md:!grid-cols-5' : ''}`}>{cards}</div>; })()}
         {filtered.length > 0 && <nav className="directory-pagination" aria-label="Pages du Répertoire"><Button variant="glass" className="directory-pill" size="icon" aria-label="Page précédente" disabled={activePage === 1} onClick={() => setPage(activePage - 1)}><ChevronLeft /></Button><div ref={pageRail} className="min-w-0 flex-1"><DragScroller>{Array.from({ length: pages }, (_, i) => <Button key={i} variant="glass" className="directory-pill" aria-current={activePage === i + 1 ? 'page' : undefined} onClick={() => setPage(i + 1)}>{i + 1}</Button>)}</DragScroller></div><Button variant="glass" className="directory-pill" size="icon" aria-label="Page suivante" disabled={activePage === pages} onClick={() => setPage(activePage + 1)}><ChevronRight /></Button></nav>}
         <a href={`/repertoire-${rubric}.html`} className="directory-muted text-sm">Répertoire par catégorie ↗</a>
       </>}

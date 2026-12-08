@@ -124,13 +124,26 @@ import clip2612_9 from '@/assets/background-november/bg-2612-09.mp4.asset.json';
 import poster2612_9 from '@/assets/background-november/bg-2612-09.jpg.asset.json';
 import clip2612_10 from '@/assets/background-november/bg-2612-10.mp4.asset.json';
 import poster2612_10 from '@/assets/background-november/bg-2612-10.jpg.asset.json';
+// Lot du 08/12 : l'escouade urbaine, autour du carré de glace.
+import colosseClip from '@/assets/background-december/colosse-urbain.mp4.asset.json';
+import colossePoster from '@/assets/background-december/colosse-urbain.jpg.asset.json';
+import legendeClip from '@/assets/background-december/profil-d-une-legende.mp4.asset.json';
+import legendePoster from '@/assets/background-december/profil-d-une-legende.jpg.asset.json';
+import escouadeClip from '@/assets/background-december/escouade-nocturne.mp4.asset.json';
+import escouadePoster from '@/assets/background-december/escouade-nocturne.jpg.asset.json';
+import carrefourClip from '@/assets/background-december/carrefour-heroique.mp4.asset.json';
+import carrefourPoster from '@/assets/background-december/carrefour-heroique.jpg.asset.json';
 
 /** `added` (YYYYMMDD) ranks recent uploads so the newest batch leads its theme. */
 export type BackgroundScene = { id: string; theme: string; url: string; poster: string; label?: string; fresh?: boolean; added?: number };
 
 export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
   { id: 'uploaded-96', label: 'Parade métropolitaine', theme: 'voiture', url: metropolitanClip.url, poster: metropolitanPoster.url, fresh: true, added: 20261207 },
+  { id: 'uploaded-97', label: 'Colosse urbain', theme: 'heros', url: colosseClip.url, poster: colossePoster.url, fresh: true, added: 20261208 },
+  { id: 'uploaded-98', label: 'Profil d’une légende', theme: 'ville', url: legendeClip.url, poster: legendePoster.url, fresh: true, added: 20261208 },
   { id: 'uploaded-87', label: 'Relique des étoiles', theme: 'vaisseau-ciel', url: relicClip.url, poster: relicPoster.url, fresh: true, added: 20261207 },
+  { id: 'uploaded-99', label: 'Escouade nocturne', theme: 'heros', url: escouadeClip.url, poster: escouadePoster.url, fresh: true, added: 20261208 },
+  { id: 'uploaded-100', label: 'Carrefour héroïque', theme: 'femme', url: carrefourClip.url, poster: carrefourPoster.url, fresh: true, added: 20261208 },
   { id: 'uploaded-88', label: 'Citadelle des géants', theme: 'vaisseau-ville', url: citadelClip.url, poster: citadelPoster.url, fresh: true, added: 20261206 },
   { id: 'uploaded-89', label: 'Gardien des cristaux', theme: 'homme', url: guardianClip.url, poster: guardianPoster.url, fresh: true, added: 20261206 },
   // Lot du 06/12 (couleurs, luminosité et contraste ajustés) : juste après Relique des étoiles (le carré de glace).
@@ -211,8 +224,8 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
  */
 export const BACKGROUND_THEME_ROTATION = ['combat', 'femme', 'vaisseau-mer', 'heros', 'ville', 'vaisseau', 'voiture', 'jetski', 'vaisseau-ville', 'vaisseau-ciel'] as const;
 /** Themes the owner wants played after all the others, at the end of each cycle. */
-/** Owner-requested opening sequence: the ice-cube relic, then the December 6 batch. */
-export const BACKGROUND_LEAD_SCENES = ['uploaded-87', 'uploaded-90', 'uploaded-91', 'uploaded-92', 'uploaded-93', 'uploaded-96', 'uploaded-94', 'uploaded-95'] as const;
+/** Owner-requested opening sequence: two new clips, the ice-cube relic, two more new clips, then the December 6 batch. */
+export const BACKGROUND_LEAD_SCENES = ['uploaded-97', 'uploaded-98', 'uploaded-87', 'uploaded-99', 'uploaded-100', 'uploaded-90', 'uploaded-91', 'uploaded-92', 'uploaded-93', 'uploaded-96', 'uploaded-94', 'uploaded-95'] as const;
 export const BACKGROUND_DEFERRED_THEMES = ['loup'] as const;
 
 const adjacentRepeat = (ordered: readonly { theme: string }[]) =>

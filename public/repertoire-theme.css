@@ -51,3 +51,22 @@ html body .theme-main-content .directory-page .directory-inner .directory-card b
   box-shadow: inset 0 2px 2px hsl(var(--directory-glass-white)/.75), 0 3px 0 hsl(var(--directory-jade)/.2);
 }
 .directory-static :is(nav a, .pg a, button, input):focus-visible { outline: 2px solid hsl(var(--directory-jade)); outline-offset: 3px; }
+/* --- 08/12 : le vert fixe laisse la place à la couleur du panneau, les affiches deviennent des cartes vivantes --- */
+.directory-page{--directory-accent:var(--nav-theme-accent-2,var(--nav-theme-accent,hsl(var(--directory-ink))));--directory-jade:var(--directory-accent)}
+.directory-page .directory-pill,.directory-static .directory-static-search button{color:var(--directory-accent)!important}
+.directory-page .directory-kicker{color:var(--directory-accent)}
+.directory-page .directory-search input{border-color:var(--directory-accent)!important;background:hsl(var(--directory-pearl)/.95)!important}
+.directory-page .directory-search svg{color:var(--directory-accent)}
+.directory-static a{color:var(--directory-accent)}
+/* Affiches sans bordure, finies comme les cartes du carrousel, et réactives au doigt */
+html body .theme-main-content .directory-page .directory-inner .directory-card button.directory-poster,html body .theme-main-content .directory-page .directory-inner .directory-banner-item button{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.directory-page .directory-poster,.directory-page .directory-banner-item button{background:transparent!important;border-radius:14px!important;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease}
+.directory-page .directory-poster img,.directory-page .directory-banner-item img{box-shadow:0 10px 26px -14px hsl(var(--directory-ink)/.55);transition:transform .22s ease,box-shadow .22s ease}
+.directory-page .directory-card:hover .directory-poster,.directory-page .directory-card:focus-within .directory-poster,.directory-page .directory-banner-item:hover button,.directory-page .directory-banner-item:focus-within button{transform:translateY(-6px) scale(1.03)!important;box-shadow:0 18px 34px -16px var(--directory-accent)!important}
+.directory-page .directory-card:hover .directory-poster img,.directory-page .directory-banner-item:hover img{box-shadow:0 22px 40px -18px var(--directory-accent)}
+.directory-page .directory-poster:focus-visible,.directory-page .directory-banner-item button:focus-visible{outline:2px solid var(--directory-accent);outline-offset:3px}
+/* Modes d'affichage : pleine page (défaut), colonne, carrousel */
+.directory-page[data-layout="pleine"] .directory-inner,.directory-page[data-layout="carrousel"] .directory-inner{max-width:none;padding:32px 3vw 90px}
+.directory-reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 4px 22px;will-change:transform}
+.directory-reel>*{min-width:190px;max-width:220px;flex-shrink:0;scroll-snap-align:start}
+.directory-reel img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:14px}
