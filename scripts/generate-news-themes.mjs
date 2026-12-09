@@ -2,6 +2,9 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { harvestThemes } from "./lib/theme-news.mjs";
 
+// The full harvest takes 10+ minutes and made publishing time out: run it only on request.
+if (!process.env.NEWS_THEMES_HARVEST) { console.log("[themes] archives publiées conservées (collecte : NEWS_THEMES_HARVEST=1)"); process.exit(0); }
+
 const cat = JSON.parse(readFileSync("scripts/data/news-theme-sources.json", "utf8"));
 const ARCHIVE = process.env.NEWS_THEMES_OUTPUT ? `${process.env.NEWS_THEMES_OUTPUT}/archive.json` : "scripts/data/news-themes-archive.json";
 const PUBLIC = process.env.NEWS_THEMES_OUTPUT ? `${process.env.NEWS_THEMES_OUTPUT}/themes` : "public/actus/themes";

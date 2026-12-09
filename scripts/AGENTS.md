@@ -12,3 +12,4 @@
 - Actus harvests public RSS feeds and bounded article-page paragraphs at build time (lib/free-news-sources.mjs) into the append-only archive and public/actus/archive.json; the static list is /actus-plan.html so /actus serves the interactive page. No AI or credits.
 - Themed Actus harvest dedicated sources with paginated public feeds and bounded four-worker page reads, targeting 200 archived articles per theme without purging older entries; explicit completion flags control local reading versus an external icon.
 - Restore themed articles from the CDN archive pointer and committed public theme files before collecting; abort if the baseline is unavailable, and write a combined archive only for temporary exports to avoid oversized Git files.
+- The themed harvest runs only with NEWS_THEMES_HARVEST=1 (`NEWS_THEMES_HARVEST=1 node scripts/generate-news-themes.mjs`); the prebuild keeps committed theme files, because the 10+ minute harvest made publishing time out.
