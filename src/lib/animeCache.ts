@@ -108,5 +108,5 @@ export function normalizeTitle(s: string | undefined | null): string {
     .replace(/[\u0300-\u036f]/g, "") // strip accents
     .replace(/\bseason\s+\d+\b/g, "")
     .replace(/\bpart\s+\d+\b/g, "")
-    .replace(/[^a-z0-9]+/g, "");
+    .replace(/[^\p{L}\p{N}]+/gu, "");
 }

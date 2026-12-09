@@ -82,8 +82,8 @@ const HOME_TOPIC: Partial<Record<Locale, string>> & { en: string } = {
 };
 
 const HOME_DESCRIPTION: Partial<Record<Locale, string>> = {
-  fr: "animeofficiel.com — Répertoire de films, séries et anime avec affiches et bandes-annonces, actualités anime et manga, sélection et prochaines sorties. Central 20158.",
-  en: "animeofficiel.com — Film, series and anime directory with posters and trailers, anime and manga news, picks and upcoming releases. Central 20158.",
+  fr: "Central 20158 : répertoire de films, séries et anime, affiches, bandes-annonces, actus anime et manga, musique, vidéos et magasin.",
+  en: "Central 20158: film, series and anime directory, posters, trailers, anime and manga news, music, videos and shop.",
 };
 
 // Route-level snippets used by search engines for each service page.
@@ -94,7 +94,7 @@ const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiq
     "/monde": "Explorez le Monde Central 20158 : vidéos anime, formats courts, catalogue et boutique réunis dans un seul univers.",
     "/magasin": "Magasin Central 20158 : affiches anime, objets de collection et vêtements pour les fans d'anime et de manga.",
     "/selection": "Parcourez la Sélection Central 20158 : fiches, bandes-annonces et recherche de séries et films anime à découvrir.",
-    "/prochainement": "Suivez les prochaines sorties anime sur Central 20158 avec le calendrier et les comptes à rebours des épisodes et saisons.",
+    "/prochainement": "Central 20158 : prochaines sorties anime, nouveaux épisodes, saisons à venir et comptes à rebours en direct.",
     "/cinema": "Cinéma Central 20158 : films, séries et animés avec bandes-annonces, langues, sous-titres et recherche par plateforme.",
     "/actus": "Toute l'actualité et les nouveautés Central 20158.",
     "/studio-ia": "Prépare ta Game Station avec le Centralc20158 Central 20158 et explore les jeux, créations et avantages à venir.",
@@ -227,7 +227,7 @@ const TITLES: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/par
     "/monde": "Monde Central 20158",
     "/magasin": "Magasin Central 20158",
     "/selection": "Sélection anime : séries et films | Central 20158",
-    "/prochainement": "Bientôt -o- Nouveautés | Central 20158",
+    "/prochainement": "Bientôt ↴ Nouveautés ↴ Calendrier anime | Central 20158",
     "/cinema": "Cinéma Central 20158 : films, séries et animés",
     "/actus": "Actus nouveautés | Central 20158",
     "/studio-ia": "Centralc20158 et Game Station | Central 20158",
@@ -365,7 +365,7 @@ function buildLocale(locale: Locale): Record<RouteKey, Meta> {
     }
     if (r === "/connexion") {
       out[r] = locale === "fr"
-        ? { title: "Connexion et inscription | Central 20158", description: "Connectez-vous ou créez votre compte Central 20158 pour accéder à vos services." }
+        ? { title: "Connexion ↴ Inscription ↴ Compte | Central 20158", description: "Central 20158 : connexion, inscription, profil, favoris et accès sécurisé à vos services." }
         : (BASE_LOCALES as readonly string[]).includes(locale)
           ? { title: TITLES[locale as BaseLocale]["/login"], description: ROUTE_DESCRIPTIONS[locale as BaseLocale]["/login"] }
           : { title: EXTRA_SEO[locale as ExtraLocale]["/login"][0], description: EXTRA_SEO[locale as ExtraLocale]["/login"][1] };
@@ -403,7 +403,7 @@ function buildLocale(locale: Locale): Record<RouteKey, Meta> {
         ? HOME_TITLE
         : `${topic || HOME_TOPIC[locale] || HOME_TOPIC.en} | ${SITE_BRAND} — Central 20158`,
       description: home
-        ? (HOME_DESCRIPTION[locale] ?? `${SITE_BRAND} — ${out["/selection"].description}`)
+        ? `${(HOME_DESCRIPTION[locale] ?? out["/selection"].description).replace(/\s*[.。]?\s*$/, "")}. ${SITE_BRAND}`
         : `${meta.description.replace(/\s*[.。]?\s*$/, "")}. ${SITE_BRAND}`,
     };
   }
