@@ -1085,6 +1085,31 @@ export type Database = {
         }
         Relationships: []
       }
+      theme_news_articles: {
+        Row: {
+          article: NonNullable<Json>
+          created_at: string
+          link: string
+          published_at: string | null
+          theme_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          article: NonNullable<Json>
+          created_at?: string
+          link: string
+          published_at?: string | null
+          theme_id: string
+        }
+        Update: {
+          article?: NonNullable<Json>
+          created_at?: string
+          link?: string
+          published_at?: string | null
+          theme_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string

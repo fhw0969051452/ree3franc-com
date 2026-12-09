@@ -16,3 +16,4 @@
 - Actus and theme pages share the reading showcase and the large two-column publication grid, so category navigation keeps the same presentation without a separate carousel.
 - Use intact current install-logo artwork in deterministic editorial fallback layouts for missing news images; preserve real source images and avoid fabricated article posters.
 - Scope visible editorial translation to Actus, archive and theme wrappers using browser-only free providers and cached original text, so hidden archive entries do not trigger server translation work.
+- Theme pages append daily Cloud-collected rows (theme_news_articles, function news-themes-daily, once a day, RSS only, no AI) before the published archive, deduplicated by link; counts are approximate since overlap with static files is resolved per page.

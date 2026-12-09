@@ -6,10 +6,33 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { hasCompleteThemeArticle } from "@/lib/themeArticle";
 import ActusShowcase from "@/components/news/ActusShowcase";
 import NewsArticleArtwork from "@/components/news/NewsArticleArtwork";
+import { supabase } from "@/integrations/supabase/client";
 
 export type NewsTheme = { id: string; label: string; keywords: string[]; sources: string[]; count: number };
 export type ThemeArticle = { title: string; link: string; source_name: string; description: string; content?: string; content_complete?: boolean; image: string | null; images?: string[]; keyword: string; published_at?: string };
-const loadIndex = () => fetch("/actus/themes/index.json").then((r) => (r.ok ? r.json() : [])).catch(() => []);
+const loadStaticIndex = () => fetch("/actus/themes/index.json").then((r) => (r.ok ? r.json() : [])).catch(() => []);
+/** Daily-collected articles (Lovable Cloud) appended to the published archive, never replacing it. */
+async function loadDaily(themeId?: string): Promise<{ theme_id: string; article: ThemeArticle }[]> {
+  const rows: { theme_id: string; article: ThemeArticle }[] = [];
+  for (let from = 0; from < 20000; from += 1000) {
+    let q = supabase.from("theme_news_articles").select("theme_id, article").order("published_at", { ascending: false, nullsFirst: false }).range(from, from + 999);
+    if (themeId) q = q.eq("theme_id", themeId);
+    const { data, error } = await q;
+    if (error || !data?.length) break;
+    rows.push(...(data as unknown as { theme_id: string; article: ThemeArticle }[]));
+    if (data.length < 1000) break;
+  }
+  return rows;
+}
+export function mergeThemeArticles(published: ThemeArticle[], daily: ThemeArticle[]) {
+  const seen = new Set(published.map((a) => a.link));
+  const fresh = daily.filter((a) => a?.link && !seen.has(a.link) && (seen.add(a.link), true));
+  return [...fresh, ...published];
+}
+const loadIndex = async () => {
+  const [index, daily] = await Promise.all([loadStaticIndex(), loadDaily().catch(() => [])]);
+  return (index as NewsTheme[]).map((t) => ({ ...t, count: t.count + daily.filter((r) => r.theme_id === t.id).length }));
+};
 
 export function NewsThemeButton() {
   const [open, setOpen] = useState(false);
@@ -42,7 +65,10 @@ export function NewsThemePage({ themeId }: { themeId: string }) {
     let alive = true;
     setItems(null); setKw(""); setPreview(null);
     void loadIndex().then((all: NewsTheme[]) => { if (alive) setTheme(all.find((t) => t.id === themeId) || null); });
-    fetch(`/actus/themes/${themeId}.json`).then((r) => (r.ok ? r.json() : [])).catch(() => []).then((data) => { if (alive) setItems(data); });
+    void Promise.all([
+      fetch(`/actus/themes/${themeId}.json`).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+      loadDaily(themeId).catch(() => []),
+    ]).then(([published, daily]) => { if (alive) setItems(mergeThemeArticles(published, daily.map((r) => r.article))); });
     return () => { alive = false; };
   }, [themeId]);
   const shown = (items || []).filter((a) => !kw || a.keyword === kw);
