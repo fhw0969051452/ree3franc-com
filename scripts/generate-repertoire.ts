@@ -15,7 +15,6 @@ const DEFAULT_SEARCH_IMAGE = `${BASE}${searchImage.url}`;
 const PUB = resolve(process.env.REPERTOIRE_PUBLIC ?? "public");
 const PER_PAGE = 100;
 const VERIFY = ["nRA_Yjav-lJh3q9ecwEhKlnszV76VzD1mlrFUX8fXak"];
-<meta name="naver-site-verification" content="1fbbdbcf7744eb4e111381c6fbb8f51be9350494c" />;
 
 type Item = {
   title: string;
@@ -144,6 +143,7 @@ function shell(
 <meta name="google-adsense-account" content="ca-pub-6377816269623272">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6377816269623272" crossorigin="anonymous"></script>
 ${VERIFY.map((v) => `<meta name="google-site-verification" content="${v}">`).join("")}
+<meta name="naver-site-verification" content="1fbbdbcf7744eb4e111381c6fbb8f51be9350494c" />
 <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${path}"><meta property="og:type" content="${opts.type ?? "website"}"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="${SITE_BRAND}"><meta property="og:image" content="${esc(opts.image ?? DEFAULT_SEARCH_IMAGE)}"><meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(opts.image ?? DEFAULT_SEARCH_IMAGE)}"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="fr" href="${BASE}${path}"><link rel="alternate" hreflang="x-default" href="${BASE}${path}">${extraHead}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/central-app-32-v33.png"><link rel="apple-touch-icon" sizes="180x180" href="/central-app-180-v33.png">
