@@ -365,7 +365,7 @@ function buildLocale(locale: Locale): Record<RouteKey, Meta> {
     }
     if (r === "/connexion") {
       out[r] = locale === "fr"
-        ? { title: "Connexion et inscription | Central 20158", description: "Connectez-vous ou créez votre compte Central 20158, anciennement Lovanet, pour retrouver votre profil, vos favoris et vos services." }
+        ? { title: "Connexion et inscription | Central 20158", description: "Connectez-vous ou créez votre compte Central 20158 pour accéder à vos services." }
         : (BASE_LOCALES as readonly string[]).includes(locale)
           ? { title: TITLES[locale as BaseLocale]["/login"], description: ROUTE_DESCRIPTIONS[locale as BaseLocale]["/login"] }
           : { title: EXTRA_SEO[locale as ExtraLocale]["/login"][0], description: EXTRA_SEO[locale as ExtraLocale]["/login"][1] };
