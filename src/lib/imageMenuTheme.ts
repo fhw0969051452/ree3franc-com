@@ -20,7 +20,7 @@ export function readCustomThemes(): ImageTheme[] {
   try { const v = JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; }
 }
 export const allImageThemes = () => [...readCustomThemes(), ...IMAGE_THEMES];
-export const readImageThemeCode = () => { try { return const v = localStorage.getItem(ACTIVE_KEY); return v === null ? DEFAULT_IMAGE_THEME : v === "none" ? "" : v; } catch { return DEFAULT_IMAGE_THEME; } };
+export const readImageThemeCode = () => { try { const v = localStorage.getItem(ACTIVE_KEY); return v === null ? DEFAULT_IMAGE_THEME : v === "none" ? "" : v; } catch { return DEFAULT_IMAGE_THEME; } };
 
 export function applyImageTheme(code = readImageThemeCode()) {
   const root = document.documentElement;
