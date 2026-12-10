@@ -145,9 +145,9 @@ export function ThemeSwitcher({ className }: { className?: string }) {
   };
 
   useEffect(() => {
-    // Défaut Aurora #2DD4BF ; respecte la préférence sauvegardée si elle existe.
+    // Défaut choisi par le propriétaire : teal-soft-holo #AFC3F4 ; respecte la préférence sauvegardée.
     const stored = localStorage.getItem("lovanet.theme");
-    const saved = stored && (ALL_THEMES.some((theme) => theme.id === stored) || THEME_CATALOG.some((theme) => theme.id === stored)) ? stored : "aurora";
+    const saved = stored && (ALL_THEMES.some((theme) => theme.id === stored) || THEME_CATALOG.some((theme) => theme.id === stored)) ? stored : "teal-soft-holo";
     setActiveTheme(saved);
     currentEffective = "__init__"; // force premi\u00e8re application (sans animation)
     setEffective(resolveEffective(saved), false);
