@@ -70,7 +70,7 @@ export const SITE_BRAND = "gtgwhte.com";
  * It replaces the older "domain — topics | Central 20158" wording on every locale.
  */
 export const HOME_TITLE =
-  "GTGWHTE : Films ↴ Séries ↴ Répertoire ↴ Actus ↴ Musique ↴ Vidéos ↴ Magasin ↴ Connexion.";
+  "GTGWHTE : Films ↴ Séries ↴ Actus ↴ Musique ↴ Vidéos ↴ Magasin ↴ Connexion.";
 
 const HOME_TOPIC: Partial<Record<Locale, string>> & { en: string } = {
   fr: "films, séries, anime, bandes-annonces et actus",
@@ -82,7 +82,7 @@ const HOME_TOPIC: Partial<Record<Locale, string>> & { en: string } = {
 };
 
 const HOME_DESCRIPTION: Partial<Record<Locale, string>> = {
-  fr: "Central 20158 : répertoire de films, séries et anime, affiches, bandes-annonces, actus anime et manga, musique, vidéos et magasin.",
+  fr: "Central 20158 : films, séries et anime, actus anime et manga, musique, vidéos et magasin en ligne : achat, vente et nouveautés.",
   en: "Central 20158: film, series and anime directory, posters, trailers, anime and manga news, music, videos and shop.",
 };
 

@@ -213,3 +213,12 @@ html body .news-preview-close { position: absolute !important; height: 40px !imp
   width: min(38%, 140px); height: 3px; border-radius: 999px; z-index: 7; pointer-events: none;
   background: hsl(0 0% 100% / .9); box-shadow: 0 0 6px hsl(0 0% 100% / .7);
 }
+
+/* Airier, varied rhythm for long Actus lists: wider gaps, some wide/tall cards */
+.news-publications-grid.news-compact-grid{ gap: 22px 20px; grid-auto-flow: dense; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); }
+@media (min-width: 641px){
+  .news-publications-grid.news-compact-grid > :nth-child(7n+1){ grid-column: span 2; }
+  .news-publications-grid.news-compact-grid > :nth-child(11n+5){ grid-row: span 2; }
+  .news-publications-grid.news-compact-grid > :nth-child(9n+3){ transform: translateY(8px); }
+}
+@media (max-width: 640px){ .news-publications-grid.news-compact-grid{ gap: 16px 12px; } .news-publications-grid.news-compact-grid > :nth-child(5n+1){ grid-column: span 2; } }
