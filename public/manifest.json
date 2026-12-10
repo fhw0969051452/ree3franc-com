@@ -10,11 +10,11 @@
     "standalone",
     "minimal-ui"
   ],
-  "orientation": "any",
+  "orientation": "portrait",
   "lang": "fr",
   "dir": "ltr",
-  "theme_color": "#f6f3ee",
-  "background_color": "#f6f3ee",
+  "theme_color": "#1b2140",
+  "background_color": "#1b2140",
   "icons": [
     {
       "src": "/central-app-192-v33.png",

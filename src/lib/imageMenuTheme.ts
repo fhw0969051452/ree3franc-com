@@ -12,13 +12,15 @@ export const IMAGE_THEMES: ImageTheme[] = [
 ];
 const ACTIVE_KEY = "image-menu-theme";
 const CUSTOM_KEY = "image-menu-theme-custom";
+/** Owner-chosen site default (pearl white glass) until a visitor picks another. */
+export const DEFAULT_IMAGE_THEME = "IMG-05";
 export const IMAGE_THEME_EVENT = "image-menu-theme-change";
 
 export function readCustomThemes(): ImageTheme[] {
   try { const v = JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; }
 }
 export const allImageThemes = () => [...readCustomThemes(), ...IMAGE_THEMES];
-export const readImageThemeCode = () => { try { return localStorage.getItem(ACTIVE_KEY) || ""; } catch { return ""; } };
+export const readImageThemeCode = () => { try { return const v = localStorage.getItem(ACTIVE_KEY); return v === null ? DEFAULT_IMAGE_THEME : v === "none" ? "" : v; } catch { return DEFAULT_IMAGE_THEME; } };
 
 export function applyImageTheme(code = readImageThemeCode()) {
   const root = document.documentElement;
@@ -30,7 +32,7 @@ export function applyImageTheme(code = readImageThemeCode()) {
   root.style.setProperty("--rubric-polished-media", u, "important");
 }
 export function saveImageTheme(code: string) {
-  try { code ? localStorage.setItem(ACTIVE_KEY, code) : localStorage.removeItem(ACTIVE_KEY); } catch { /* session only */ }
+  try { localStorage.setItem(ACTIVE_KEY, code || "none"); } catch { /* session only */ }
   applyImageTheme(code);
   window.dispatchEvent(new Event(IMAGE_THEME_EVENT));
 }
