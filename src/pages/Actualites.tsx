@@ -42,6 +42,7 @@ import { toast } from "@/components/ui/sonner";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import AutoRail from "@/components/news/AutoRail";
+import { storyKey } from "@/lib/newsDedupe";
 import ThemeMixFeed, { ThemeMiniCard, loadThemeMixOnce } from "@/components/news/ThemeMixFeed";
 import { mixThemes } from "@/components/NewsThemes";
 import { useInfiniteCount } from "@/hooks/useInfiniteCount";
@@ -1083,6 +1084,7 @@ function Actualites() {
     item.slug ? `s:${item.slug}` : "",
     item.title ? `t:${item.title.trim().toLowerCase().replace(/\s+/g, " ")}` : "",
     (item as any)?.url ? `u:${String((item as any).url).split("?")[0].toLowerCase()}` : "",
+    storyKey(item.title),
   ].filter(Boolean);
   const uniqueHeroItems = useMemo(() => {
     const seen = new Set<string>();

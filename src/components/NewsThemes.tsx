@@ -8,6 +8,7 @@ import ActusShowcase from "@/components/news/ActusShowcase";
 import NewsArticleArtwork from "@/components/news/NewsArticleArtwork";
 import { supabase } from "@/integrations/supabase/client";
 import { useInfiniteCount } from "@/hooks/useInfiniteCount";
+import { storyKey } from "@/lib/newsDedupe";
 
 export type NewsTheme = { id: string; label: string; keywords: string[]; sources: string[]; count: number };
 export type ThemeArticle = { title: string; link: string; source_name: string; description: string; content?: string; content_complete?: boolean; image: string | null; images?: string[]; keyword: string; published_at?: string };
@@ -26,9 +27,12 @@ async function loadDaily(themeId?: string): Promise<{ theme_id: string; article:
   return rows;
 }
 export function mergeThemeArticles(published: ThemeArticle[], daily: ThemeArticle[]) {
-  const seen = new Set(published.map((a) => a.link));
-  const fresh = daily.filter((a) => a?.link && !seen.has(a.link) && (seen.add(a.link), true));
-  return [...fresh, ...published];
+  const seen = new Set<string>();
+  return [...daily, ...published].filter((a) => {
+    const sk = storyKey(a?.title);
+    if (!a?.link || seen.has(a.link) || (sk && seen.has(sk))) return false;
+    seen.add(a.link); if (sk) seen.add(sk); return true;
+  });
 }
 const loadIndex = async () => {
   const [index, daily] = await Promise.all([loadStaticIndex(), loadDaily().catch(() => [])]);
@@ -116,7 +120,8 @@ export function mixThemes(byTheme: Record<string, ThemeArticle[]>, order: string
   const max = Math.max(0, ...order.map((id) => byTheme[id]?.length || 0));
   for (let i = 0; i < max; i++) for (const id of order) {
     const a = byTheme[id]?.[i];
-    if (a?.link && !seen.has(a.link)) { seen.add(a.link); out.push({ ...a, theme_id: id }); }
+    const sk = storyKey(a?.title);
+    if (a?.link && !seen.has(a.link) && !(sk && seen.has(sk))) { seen.add(a.link); if (sk) seen.add(sk); out.push({ ...a, theme_id: id }); }
   }
   return out;
 }
