@@ -41,6 +41,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/sonner";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { getSiteOrigin } from "@/lib/siteOrigin";
+import AutoRail from "@/components/news/AutoRail";
+import ThemeMixFeed, { ThemeMiniCard, loadThemeMixOnce } from "@/components/news/ThemeMixFeed";
+import { mixThemes } from "@/components/NewsThemes";
+import { useInfiniteCount } from "@/hooks/useInfiniteCount";
 import { archiveNewsItems, readNewsArchive, type ArchivedNews } from "@/lib/newsArchive";
 
 import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
@@ -728,9 +732,20 @@ function NewsArchiveSubPage() {
   const [items, setItems] = useState<ArchivedNews[] | null>(null);
   const [query, setQuery] = useState("");
 
+  const [themeItems, setThemeItems] = useState<any[]>([]);
+  const [themeLabels, setThemeLabels] = useState<Record<string, string>>({});
   useEffect(() => {
     void readNewsArchive().then(setItems);
+    // Every theme article ever collected is also part of the archives.
+    void loadThemeMixOnce().then((d) => {
+      setThemeLabels(Object.fromEntries(d.themes.map((t) => [t.id, t.label])));
+      setThemeItems(mixThemes(d.byTheme, d.themes.map((t) => t.id)));
+    }).catch(() => {});
   }, []);
+  const themeFiltered = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return needle ? themeItems.filter((a) => `${a.title} ${a.description} ${a.source_name}`.toLowerCase().includes(needle)) : themeItems;
+  }, [themeItems, query]);
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -742,7 +757,7 @@ function NewsArchiveSubPage() {
         .includes(needle),
     );
   }, [items, query]);
-
+  const [visible, sentinel] = useInfiniteCount(filtered.length + themeFiltered.length, 60, query);
 
   return (
     <PageShell className="actualites-monochrome">
@@ -765,7 +780,7 @@ function NewsArchiveSubPage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h1 className="font-display text-3xl font-black">Archives des articles</h1>
               <Badge variant="outline" className="rounded-full border-[var(--theme-border-soft)] bg-[rgba(255,255,255,0.04)] px-4 py-2 text-white/72">
-                {(items || []).length} articles conservés
+                {(items || []).length + themeItems.length} articles conservés
               </Badge>
             </div>
             <div className="relative">
@@ -780,22 +795,26 @@ function NewsArchiveSubPage() {
 
             {items === null ? (
               <p className="py-10 text-center text-white/60">Chargement des archives...</p>
-            ) : filtered.length === 0 ? (
+            ) : filtered.length + themeFiltered.length === 0 ? (
               <p className="py-10 text-center text-white/60" data-testid="actualites-archives-empty">
                 Aucun article archivé pour le moment. Parcourez les actus, ils seront conservés ici automatiquement.
               </p>
             ) : (
-              <ScrollArea className="h-[70vh] pr-3" data-testid="actualites-archives-scroll">
+              <div data-testid="actualites-archives-scroll">
                 <div className="news-publications-grid news-compact-grid">
-                  {filtered.map((item, index) => (
+                  {filtered.slice(0, visible).map((item, index) => (
                     <NewsCard
                       key={`${item.slug || item.title}-${index}`}
                       item={item as NewsItem}
                       testId={`actualites-archive-card-${item.slug || index}`}
                     />
                   ))}
+                  {themeFiltered.slice(0, Math.max(0, visible - filtered.length)).map((a) => (
+                    <ThemeMiniCard key={a.link} article={a} label={themeLabels[a.theme_id]} />
+                  ))}
                 </div>
-              </ScrollArea>
+                <div ref={sentinel} className="h-8" />
+              </div>
             )}
           </CardContent>
         </Card>
@@ -847,6 +866,22 @@ function Actualites() {
   const [loadingMore, setLoadingMore] = useState(false);
   const observerRef = useRef<IntersectionObserver | null>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
+  // Infinite scroll: pages accumulate instead of replacing each other.
+  const [accItems, setAccItems] = useState<NewsItem[]>([]);
+  useEffect(() => {
+    if (!listing) return;
+    const offset = listing.offset ?? 0;
+    setAccItems((prev) => (offset === 0 ? listing.items || [] : [...prev, ...(listing.items || [])]));
+  }, [listing]);
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el || !listing || slug) return;
+    const pages = Math.max(1, Math.ceil((listing.total || 0) / PAGE_SIZE));
+    if (page >= pages || loadingMore) return;
+    const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) setPage((p) => p + 1); }, { rootMargin: "1000px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [listing, page, loadingMore, slug]);
 
   const changeCarouselMode = (mode: NewsCarouselMode) => {
     setCarouselMode(mode);
@@ -855,7 +890,7 @@ function Actualites() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [slug, page]);
+  }, [slug]);
 
   useEffect(() => {
     if (slug) return;
@@ -874,7 +909,7 @@ function Actualites() {
 
 
     const run = async () => {
-      setLoading(true);
+      if (slug || page === 1) setLoading(true); else setLoadingMore(true);
       setError(null);
       try {
         if (slug) {
@@ -943,6 +978,7 @@ function Actualites() {
         setError("Impossible de charger les actus premium pour le moment.");
       } finally {
         setLoading(false);
+        setLoadingMore(false);
       }
     };
 
@@ -1089,15 +1125,15 @@ function Actualites() {
     const seen = new Set<string>();
     const out: NewsItem[] = [];
     const heroKeys = new Set(uniqueHeroItems.flatMap(articleKeys));
-    for (const item of listing?.items || []) {
+    for (const item of accItems) {
       const keys = articleKeys(item);
       if (keys.some((key) => seen.has(key) || heroKeys.has(key))) continue;
       keys.forEach((key) => seen.add(key));
       out.push(item);
     }
     return out;
-  }, [listing?.items, uniqueHeroItems]);
-  const bentoItems = useMemo(() => uniqueListingItems.slice(0, 4), [uniqueListingItems]);
+  }, [accItems, uniqueHeroItems]);
+
   // Archives locales : tout article affiché est conservé sur l'appareil.
   useEffect(() => {
     const items: ArchivedNews[] = [
@@ -1111,7 +1147,7 @@ function Actualites() {
   useEffect(() => {
     if (detail?.item) void archiveNewsItems([detail.item as ArchivedNews]);
   }, [detail?.item]);
-  const gridItems = useMemo(() => uniqueListingItems.slice(4), [uniqueListingItems]);
+  const gridItems = uniqueListingItems;
   const totalPages = listing ? Math.max(1, Math.ceil((listing.total || 0) / PAGE_SIZE)) : 1;
   const sourceOptions = useMemo(
     () => Array.from(new Map((home?.sources || []).map((source) => [source.id, source])).values()),
@@ -1443,11 +1479,11 @@ function Actualites() {
                     {listing.total} articles indexés
                   </Badge>
                 </div>
-                <div className={`grid gap-4 md:grid-cols-2 ${INTERNAL_WIDGETS ? "" : "xl:grid-cols-4"}`}>
-                  {bentoItems.map((item, index) => (
+                <AutoRail testId="actualites-bento-rail">
+                  {uniqueListingItems.slice(0, 24).map((item, index) => (
                     <NewsCard key={item.slug} item={item} priority={index < 2} testId={`actualites-bento-card-${item.slug}`} />
                   ))}
-                </div>
+                </AutoRail>
               </div>
 
               {INTERNAL_WIDGETS && (
@@ -1606,6 +1642,8 @@ function Actualites() {
           </Card>
           )}
         </section>
+
+        <ThemeMixFeed />
 
       </section>
     </PageShell>

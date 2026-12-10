@@ -4,6 +4,7 @@ import { BookOpen, ExternalLink, Pause, Play, Shuffle, X } from "lucide-react";
 import { dailyRedistribution, isUpcoming, type ShowcaseArticle } from "@/lib/actusRotation";
 import { Button } from "@/components/ui/button";
 import NewsArticleArtwork from "./NewsArticleArtwork";
+import AutoRail from "./AutoRail";
 
 /**
  * Vitrine Actus 100 % gratuite : archive statique générée à la publication
@@ -115,7 +116,7 @@ export default function ActusShowcase({ articles, categoryControl }: { articles?
   const list = useMemo(() => order.map((i) => all[i]).filter(Boolean), [order, all]);
   const current = list[featured % Math.max(1, list.length)];
   const layout = LAYOUTS[layoutIdx % LAYOUTS.length];
-  const mosaic = useMemo(() => Array.from({ length: Math.min(10, list.length) }, (_, k) => list[(mosaicStart + k) % list.length]), [list, mosaicStart]);
+  const mosaic = useMemo(() => Array.from({ length: Math.min(24, list.length) }, (_, k) => list[(mosaicStart + k) % list.length]), [list, mosaicStart]);
 
 
   // Après lecture complète : article tiré au hasard, disposition alternée, mosaïque renouvelée.
@@ -160,7 +161,7 @@ export default function ActusShowcase({ articles, categoryControl }: { articles?
 
       <div className="space-y-5" data-testid="actus-showcase-publications">
       <h2 className="font-display text-3xl font-black text-foreground">Dernières publications</h2>
-      <div className="news-publications-grid" data-testid="actus-showcase-mosaic">
+      <AutoRail testId="actus-showcase-mosaic">
         {mosaic.map((a, k) => {
           return (
             <article key={`${a.slug}-${k}`} className="news-publication-card theme-panel-surface overflow-hidden rounded-lg border border-border text-foreground">
@@ -174,7 +175,7 @@ export default function ActusShowcase({ articles, categoryControl }: { articles?
             </article>
           );
         })}
-      </div>
+      </AutoRail>
       </div>
 
       {preview && <FullPreview article={preview} onClose={() => setPreview(null)} />}
