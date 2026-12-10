@@ -39,14 +39,14 @@ export default function ThemeMixFeed() {
         <div key={t.id} className="space-y-2">
           <div className="flex items-center justify-between gap-3">
             <h2 className="font-display text-xl font-black text-white" data-news-source-lang="fr">{t.label}</h2>
-            <Link to={`/actus/theme/${t.id}`} className="text-xs text-white/70 hover:text-white">{data.byTheme[t.id].length} →</Link>
+            <Link to={`/actus/theme/${t.id}`} className="text-xs text-white/70 hover:text-white">→</Link>
           </div>
           <AutoRail testId={`actus-theme-rail-${t.id}`}>
             {data.byTheme[t.id].slice(0, 20).map((a) => <ThemeMiniCard key={a.link} article={a} label={t.label} />)}
           </AutoRail>
         </div>
       ))}
-      <h2 className="font-display text-2xl font-black text-white">Tous les thèmes · {mixed.length}</h2>
+      <h2 className="font-display text-2xl font-black text-white">Tous les thèmes</h2>
       <div className="news-publications-grid news-compact-grid" data-testid="actus-theme-mix-grid">
         {mixed.slice(0, count).map((a) => <ThemeMiniCard key={a.link} article={a} label={labels[a.theme_id]} />)}
       </div>

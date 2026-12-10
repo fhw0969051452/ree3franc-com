@@ -780,9 +780,6 @@ function NewsArchiveSubPage() {
           <CardContent className="space-y-5 p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h1 className="font-display text-3xl font-black">Archives des articles</h1>
-              <Badge variant="outline" className="rounded-full border-[var(--theme-border-soft)] bg-[rgba(255,255,255,0.04)] px-4 py-2 text-white/72">
-                {(items || []).length + themeItems.length} articles conservés
-              </Badge>
             </div>
             <div className="relative">
               <Input
@@ -1477,9 +1474,6 @@ function Actualites() {
                   <div>
                     <h2 className="mt-2 font-display text-3xl font-black text-white">Articles</h2>
                   </div>
-                  <Badge variant="outline" className="rounded-full border-[var(--theme-border-soft)] bg-[rgba(255,255,255,0.04)] px-4 py-2 text-white/72">
-                    {listing.total} articles indexés
-                  </Badge>
                 </div>
                 <AutoRail testId="actualites-bento-rail">
                   {uniqueListingItems.slice(0, 24).map((item, index) => (
@@ -1587,10 +1581,6 @@ function Actualites() {
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <h2 className="mt-2 font-display text-3xl font-black">Dernières publications</h2>
-                </div>
-                <div className="text-right text-sm text-white/60">
-                  <div>{listing.total} résultats</div>
-                  <div>Page {page}</div>
                 </div>
               </div>
               <div className="news-publications-grid news-compact-grid">
