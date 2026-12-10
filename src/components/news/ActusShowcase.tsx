@@ -22,9 +22,26 @@ function useArchive(enabled = true) {
   useEffect(() => {
     if (!enabled) return;
     let alive = true;
-    fetch("/actus/archive.json").then((r) => (r.ok ? r.json() : null)).then((d) => {
-      if (alive && d?.articles) setItems(dailyRedistribution(d.articles, dayKey()));
-    }).catch(() => {});
+    const base = fetch("/actus/archive.json").then((r) => (r.ok ? r.json() : null)).then((d) => (d?.articles || []) as ShowcaseArticle[]).catch(() => [] as ShowcaseArticle[]);
+    // Highlight also mixes in every other theme, one article per theme in turn.
+    const themed = import("./ThemeMixFeed").then(async ({ loadThemeMixOnce }) => {
+      const { mixThemes } = await import("@/components/NewsThemes");
+      const { hasCompleteThemeArticle } = await import("@/lib/themeArticle");
+      const d = await loadThemeMixOnce();
+      return mixThemes(d.byTheme, d.themes.map((t) => t.id)).map((a): ShowcaseArticle => ({
+        slug: a.link, title: a.title, summary: a.description, content: a.content || a.description,
+        image: a.image, images: a.images, source: a.source_name,
+        sourceUrl: hasCompleteThemeArticle(a) ? undefined : a.link, date: a.published_at || null,
+      }));
+    }).catch(() => [] as ShowcaseArticle[]);
+    void base.then((b) => { if (alive && b.length) setItems(dailyRedistribution(b, dayKey())); });
+    void Promise.all([base, themed]).then(([b, t]) => {
+      if (!alive || !t.length) return;
+      const A = dailyRedistribution(b, dayKey()), B = dailyRedistribution(t, dayKey());
+      const out: ShowcaseArticle[] = [];
+      for (let i = 0; i < Math.max(A.length, B.length); i++) { if (A[i]) out.push(A[i]); if (B[i]) out.push(B[i]); }
+      setItems(out);
+    });
     return () => { alive = false; };
   }, [enabled]);
   return items;
