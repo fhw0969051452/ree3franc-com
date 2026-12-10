@@ -186,3 +186,30 @@ html body .news-preview-close { position: absolute !important; height: 40px !imp
 [data-card-theme="decouverte-invention"] img { animation: ncam-dive 10s ease-in-out infinite alternate !important; }
 [data-card-theme]:nth-child(even) img { animation-direction: alternate-reverse !important; }
 .news-compact-grid .news-article-artwork img { animation: none !important; }
+
+/* Uniform thick white glass rim (top, bottom and sides) with handle bar, like the floating-player panel */
+[data-testid="actus-showcase"] .theme-panel-surface,
+[data-testid="actualites-page"] > section.theme-panel-surface,
+[data-testid="actualites-page"] .theme-panel-surface.rounded-\[1\.9rem\],
+[data-testid="news-theme-page"] .theme-panel-surface,
+.news-compact-grid > a > .theme-panel-surface,
+.news-compact-grid > .contents > a > .theme-panel-surface,
+.news-compact-grid article.news-publication-card,
+.news-auto-rail > a > .theme-panel-surface,
+.news-auto-rail > article {
+  position: relative;
+  border: 3px solid hsl(0 0% 100% / .92) !important;
+  border-bottom-width: 3px !important; border-top-width: 3px !important;
+  outline: 1px solid hsl(0 0% 100% / .4) !important; outline-offset: -7px !important;
+  filter: drop-shadow(0 0 4px hsl(0 0% 100% / .45));
+}
+[data-testid="actus-showcase"] .theme-panel-surface::before,
+[data-testid="actualites-page"] > section.theme-panel-surface::before,
+[data-testid="news-theme-page"] .theme-panel-surface::before,
+.news-compact-grid > a > .theme-panel-surface::before,
+.news-compact-grid > .contents > a > .theme-panel-surface::before,
+.news-compact-grid article.news-publication-card::before {
+  content: ""; position: absolute; top: 3px; left: 50%; transform: translateX(-50%);
+  width: min(38%, 140px); height: 3px; border-radius: 999px; z-index: 7; pointer-events: none;
+  background: hsl(0 0% 100% / .9); box-shadow: 0 0 6px hsl(0 0% 100% / .7);
+}
