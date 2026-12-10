@@ -16,3 +16,25 @@
 button:not(:where(.ambience-swatch, [role="switch"], [role="slider"], [data-floating-banner] *, .mp3-player *, video ~ *, [class*="news-preview-close"])):hover {
   box-shadow: inset 0 2px 1px hsl(0 0% 100% / .9), inset 0 -2px 3px hsl(0 0% 100% / .5), 0 0 12px hsl(var(--primary) / .5) !important;
 }
+/* Floating-player rims (thick white, equal top/bottom/sides + centre glint) on login logo/panel, quick menu, other panels and Sélection/Bientôt cards & carousels. */
+:is([data-testid="login-side-panel"], [data-testid="login-side-panel-toggle"], .glass3d-panel, .glass3d-group, .theme-subpanel, .carousel-3d-card, .upcoming-glass-card, [data-testid="carousel-3d-section"], [data-testid="carousel-flat-fallback"] > button, main article):not(:where(.news-compact-grid *, [data-floating-banner] *, [data-floating-banner], .mp3-player, .mp3-player *, .ambience-swatch, video, iframe)) {
+  position: relative;
+  border: 3px solid hsl(0 0% 100% / .88) !important;
+  box-shadow: 0 0 0 1px hsl(0 0% 100% / .35), inset 0 0 0 1px hsl(0 0% 100% / .4), inset 0 3px 6px hsl(0 0% 100% / .35), inset 0 -3px 6px hsl(var(--background) / .3), 0 0 16px hsl(var(--primary) / .35), 0 12px 28px -12px hsl(var(--background) / .6) !important;
+}
+:is(.glass3d-group, .upcoming-glass-card, main article):not(:where(.news-compact-grid *, [data-floating-banner] *))::before {
+  content: ""; position: absolute; top: 3px; left: 50%; width: 34%; height: 3px; transform: translateX(-50%);
+  border-radius: 9px; background: hsl(0 0% 100% / .9); box-shadow: 0 0 8px hsl(0 0% 100% / .8); pointer-events: none; z-index: 2;
+}
+/* Recessed frosted panel behind card text */
+:is(.upcoming-glass-card, main article) > div:not(:has(video, iframe, canvas)):not(:where(.news-compact-grid *)) {
+  border-radius: 12px; padding: 6px 8px;
+  background: linear-gradient(180deg, hsl(0 0% 100% / .24), hsl(0 0% 100% / .06) 35%, hsl(var(--primary) / .14));
+  box-shadow: inset 0 3px 6px hsl(var(--background) / .35), inset 0 1px 0 hsl(0 0% 100% / .75);
+}
+/* Capsule buttons like the floating player */
+:is(.glass3d-btn, .capture-pill, .upcoming-glass-card a, main article a.inline-flex) {
+  border: 2px solid hsl(0 0% 100% / .8) !important;
+  background-image: linear-gradient(180deg, hsl(0 0% 100% / .45), hsl(0 0% 100% / .08) 50%, hsl(var(--primary) / .35)) !important;
+  box-shadow: inset 0 2px 1px hsl(0 0% 100% / .9), inset 0 -2px 3px hsl(0 0% 100% / .4), 0 4px 12px -4px hsl(var(--primary) / .55) !important;
+}
