@@ -108,7 +108,7 @@ html body .news-preview-close { position: absolute !important; height: 40px !imp
 /* Article image as a raised glass pane inside the card */
 .news-compact-grid .theme-panel-surface > div:first-child,
 .news-compact-grid article.news-publication-card > a > :first-child,
-.news-compact-grid article.news-publication-card > :first-child {
+.news-compact-grid article.news-publication-card > :first-child:not(a) {
   margin: 6px 6px 0; width: calc(100% - 12px) !important; border-radius: 13px; overflow: hidden;
   box-shadow: inset 0 0 0 1px hsl(0 0% 100% / .5), 0 0 0 1px hsl(0 0% 100% / .25), 0 6px 12px -4px hsl(var(--background) / .8);
 }
