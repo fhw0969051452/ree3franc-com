@@ -151,11 +151,38 @@ html body .news-preview-close { position: absolute !important; height: 40px !imp
   transform: translateZ(14px);
 }
 
-/* Free "video-like" motion for card images: slow camera pan/zoom, varied per card (pure CSS, no AI) */
-@keyframes news-card-cam-a { 0% { transform: scale(1.05) translate(0,0); } 50% { transform: scale(1.18) translate(-4%,-3%); } 100% { transform: scale(1.05) translate(0,0); } }
-@keyframes news-card-cam-b { 0% { transform: scale(1.15) translate(3%,2%); } 50% { transform: scale(1.04) translate(-2%,1%); } 100% { transform: scale(1.15) translate(3%,2%); } }
-@keyframes news-card-cam-c { 0% { transform: scale(1.08) translate(-3%,2%); } 50% { transform: scale(1.2) translate(3%,-2%); } 100% { transform: scale(1.08) translate(-3%,2%); } }
-.news-compact-grid img { animation: news-card-cam-a 14s ease-in-out infinite; will-change: transform; }
-.news-compact-grid > :nth-child(3n+2) img { animation-name: news-card-cam-b; animation-duration: 17s; }
-.news-compact-grid > :nth-child(3n) img { animation-name: news-card-cam-c; animation-duration: 12s; animation-delay: -4s; }
-.news-compact-grid .news-article-artwork img { animation: none; }
+/* Free "video-like" camera motion for card images (pure CSS, no AI): 10 distinct moves, varied per card and per theme */
+@keyframes ncam-push   { 0% { transform: scale(1.02) translate(0,0); } 100% { transform: scale(1.28) translate(-2%,-3%); } }
+@keyframes ncam-pull   { 0% { transform: scale(1.3) translate(2%,2%); } 100% { transform: scale(1.03) translate(0,0); } }
+@keyframes ncam-panl   { 0% { transform: scale(1.22) translateX(7%); } 100% { transform: scale(1.22) translateX(-7%); } }
+@keyframes ncam-panr   { 0% { transform: scale(1.22) translateX(-7%); } 100% { transform: scale(1.22) translateX(7%); } }
+@keyframes ncam-rise   { 0% { transform: scale(1.24) translateY(7%); } 100% { transform: scale(1.24) translateY(-7%); } }
+@keyframes ncam-dive   { 0% { transform: scale(1.24) translateY(-7%); } 100% { transform: scale(1.14) translateY(6%); } }
+@keyframes ncam-orbit  { 0% { transform: scale(1.2) rotate(-2.5deg) translate(-3%,0); } 50% { transform: scale(1.26) rotate(0deg) translate(0,-3%); } 100% { transform: scale(1.2) rotate(2.5deg) translate(3%,0); } }
+@keyframes ncam-tilt   { 0% { transform: scale(1.18) rotate(3deg); } 100% { transform: scale(1.3) rotate(-3deg); } }
+@keyframes ncam-diag   { 0% { transform: scale(1.25) translate(-6%,5%); } 100% { transform: scale(1.12) translate(6%,-5%); } }
+@keyframes ncam-pulse  { 0%,100% { transform: scale(1.06); } 25% { transform: scale(1.2) translate(-3%,2%); } 50% { transform: scale(1.1) translate(2%,-2%); } 75% { transform: scale(1.22) translate(3%,3%); } }
+.news-compact-grid img { animation: ncam-push 11s cubic-bezier(.45,.05,.55,.95) infinite alternate; will-change: transform; transform-origin: center; backface-visibility: hidden; }
+.news-compact-grid > :nth-child(10n+2) img { animation-name: ncam-panl; animation-duration: 13s; }
+.news-compact-grid > :nth-child(10n+3) img { animation-name: ncam-orbit; animation-duration: 15s; }
+.news-compact-grid > :nth-child(10n+4) img { animation-name: ncam-rise; animation-duration: 10s; }
+.news-compact-grid > :nth-child(10n+5) img { animation-name: ncam-pull; animation-duration: 12s; }
+.news-compact-grid > :nth-child(10n+6) img { animation-name: ncam-diag; animation-duration: 14s; }
+.news-compact-grid > :nth-child(10n+7) img { animation-name: ncam-tilt; animation-duration: 9s; }
+.news-compact-grid > :nth-child(10n+8) img { animation-name: ncam-panr; animation-duration: 16s; }
+.news-compact-grid > :nth-child(10n+9) img { animation-name: ncam-dive; animation-duration: 11.5s; }
+.news-compact-grid > :nth-child(10n) img { animation-name: ncam-pulse; animation-duration: 18s; animation-direction: normal; }
+.news-compact-grid > :nth-child(odd) img { animation-delay: -3.5s; }
+.news-compact-grid > :nth-child(4n+1) img { animation-delay: -7s; }
+/* Per-theme signature moves */
+[data-card-theme="sport"] img, [data-card-theme="course"] img { animation: ncam-panl 6s cubic-bezier(.6,0,.4,1) infinite alternate !important; }
+[data-card-theme="nature"] img, [data-card-theme="animalerie"] img { animation: ncam-pull 16s ease-in-out infinite alternate !important; }
+[data-card-theme="exploration"] img { animation: ncam-diag 13s ease-in-out infinite alternate !important; }
+[data-card-theme="cinema"] img { animation: ncam-push 9s cubic-bezier(.3,0,.2,1) infinite alternate !important; }
+[data-card-theme="musique"] img { animation: ncam-pulse 8s ease-in-out infinite !important; }
+[data-card-theme="anime-manga"] img { animation: ncam-tilt 7s ease-in-out infinite alternate !important; }
+[data-card-theme="humour"] img { animation: ncam-orbit 6.5s ease-in-out infinite alternate !important; }
+[data-card-theme="creation"] img { animation: ncam-rise 12s ease-in-out infinite alternate !important; }
+[data-card-theme="decouverte-invention"] img { animation: ncam-dive 10s ease-in-out infinite alternate !important; }
+[data-card-theme]:nth-child(even) img { animation-direction: alternate-reverse !important; }
+.news-compact-grid .news-article-artwork img { animation: none !important; }

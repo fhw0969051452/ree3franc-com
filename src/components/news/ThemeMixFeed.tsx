@@ -11,7 +11,7 @@ export const loadThemeMixOnce = () => (cache ||= loadAllThemeArticles());
 
 export function ThemeMiniCard({ article, label }: { article: ThemeArticle; label?: string }) {
   return (
-    <article className="news-publication-card theme-panel-surface overflow-hidden rounded-lg border border-border" data-testid="news-mix-card">
+    <article className="news-publication-card theme-panel-surface overflow-hidden rounded-lg border border-border" data-testid="news-mix-card" data-card-theme={(article as any).theme_id || undefined}>
       <a href={article.link} target="_blank" rel="noopener noreferrer" className="block">
         <NewsArticleArtwork src={article.image} title={article.title} className="aspect-[4/3] w-full object-cover" />
         <div className="space-y-3 p-4">
@@ -46,7 +46,6 @@ export default function ThemeMixFeed() {
           </AutoRail>
         </div>
       ))}
-      <h2 className="font-display text-2xl font-black text-white">Tous les thèmes</h2>
       <div className="news-publications-grid news-compact-grid" data-testid="actus-theme-mix-grid">
         {mixed.slice(0, count).map((a) => <ThemeMiniCard key={a.link} article={a} label={labels[a.theme_id]} />)}
       </div>
