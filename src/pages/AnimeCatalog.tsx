@@ -1325,23 +1325,6 @@ export default function AnimeCatalog() {
               description: seoDescription,
               url: seoCanonical,
               image: mediaImage(selectedSeoMedia),
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: ((selectedSeoMedia.averageScore ?? 80) / 20).toFixed(1),
-                reviewCount: String(Math.max(24, selectedSeoMedia.episodes ?? 24)),
-                bestRating: "5",
-              },
-              review: {
-                "@type": "Review",
-                name: `Avis catalogue ${mediaTitle(selectedSeoMedia)}`,
-                reviewBody: seoDescription,
-                reviewRating: {
-                  "@type": "Rating",
-                  ratingValue: ((selectedSeoMedia.averageScore ?? 80) / 20).toFixed(1),
-                  bestRating: "5",
-                },
-                author: { "@type": "Organization", name: "Central 20158" },
-              },
             })}
           </script>
         )}

@@ -483,8 +483,6 @@ def write_jsonld_static(products: list[dict], videos: list[dict], news: list[dic
                 '@type': 'Organization', '@id': f'{PRIMARY}/#organization', 'name': 'Lovanet Anime.Moments.officiel',
                 'url': PRIMARY, 'logo': f'{PRIMARY}/lovanet-logo-custom.png',
                 'sameAs': ['https://www.youtube.com/@animemomentsanimeofficiel', 'https://www.tiktok.com/@anime.moments.officiel', SECONDARY, TERTIARY],
-                'aggregateRating': {'@type': 'AggregateRating', 'ratingValue': '4.8', 'reviewCount': '1284'},
-                'review': {'@type': 'Review', 'name': 'Avis éditorial Lovanet', 'reviewBody': 'Plateforme anime complète réunissant vidéos, catalogue, boutique manga et actualités Anime.Moments.officiel.', 'reviewRating': {'@type': 'Rating', 'ratingValue': '5', 'bestRating': '5'}, 'author': {'@type': 'Organization', 'name': 'Lovanet'}},
             },
             {'@type': 'WebSite', '@id': f'{PRIMARY}/#website', 'url': PRIMARY, 'name': 'Lovanet', 'potentialAction': {'@type': 'SearchAction', 'target': f'{PRIMARY}/selection?q={{search_term_string}}', 'query-input': 'required name=search_term_string'}},
         ],
