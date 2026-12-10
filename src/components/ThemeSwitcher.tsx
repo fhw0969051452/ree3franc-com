@@ -259,7 +259,6 @@ export function ThemeSwitcher({ className }: { className?: string }) {
           onMouseLeave={() => setHovered(null)}
           data-testid="site-ambience-options"
         >
-          <h2 className="mb-2 px-3 pt-1 text-xs font-bold uppercase tracking-[.14em] text-foreground">{menuText(locale, "appearance")}</h2>
           <div className="flex items-center gap-1">
             <Button variant="ghost" type="button" data-testid="theme-option-saved-site-style" className="ambience-choice min-h-11 min-w-0 flex-1 justify-between rounded-lg px-3 py-2" aria-pressed={activeTheme === savedStyle.theme && glassFinish === savedStyle.finish && buttonGlass === savedStyle.glass && menuPlate === savedStyle.plate} onClick={() => { restoreSiteStyle(savedStyle); selectTheme(savedStyle.theme); setOpen(false); }}>
               <span className="flex items-center gap-2.5">

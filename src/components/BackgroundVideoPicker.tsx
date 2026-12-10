@@ -425,8 +425,7 @@ export const BackgroundVideoPicker = () => {
                 {buttonStyleNotice && <p className="mt-2 text-xs text-rose-700" role="status">{buttonStyleNotice}</p>}
               </section>
 
-              <div className="mb-4 flex items-center justify-between gap-3 md:hidden">
-                <h3 className="text-sm font-semibold">{menuText(locale, "appearance")}</h3>
+              <div className="mb-4 flex items-center justify-end gap-3 md:hidden">
                 <ThemeSwitcher />
               </div>
               <LegacyAmbiencePalette />
