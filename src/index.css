@@ -7878,3 +7878,10 @@ html:root[data-menu-bar-posters="on"] body .site-navbar .nav-primary-links .nav-
 .nav-chip-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; z-index: -1; pointer-events: none; opacity: .85; }
 .nav-theme-chip:has(> .nav-chip-clip) > :not(.nav-chip-clip) { position: relative; text-shadow: 0 1px 3px rgb(0 0 0 / .8); }
 .login-side-panel-video { object-fit: cover; }
+
+/* Bientôt : la couleur choisie (blanc par défaut) s'applique à tous les textes de la section, fiches mises en avant comprises. */
+.upcoming-text-preferences :is(h1, h2, h3, h4, p, li, small, time, article span:not(.capture-pill-text)):not(.upcoming-colour-picker *) {
+  color: hsl(var(--upcoming-selected-text, var(--upcoming-text-default))) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: 0 1px 3px hsl(220 30% 6% / 0.55);
+}
