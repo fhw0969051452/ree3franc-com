@@ -429,6 +429,10 @@ Allow: /apple-touch-icon.png
 User-agent: Googlebot-Video
 Allow: /
 
+# Naver
+User-agent: Yeti
+Allow: /
+
 Sitemap: {PRIMARY}/sitemap.xml
 Sitemap: {PRIMARY}/sitemap-images.xml
 Sitemap: {PRIMARY}/sitemap-videos.xml

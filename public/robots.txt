@@ -2,4 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+# Naver
+User-agent: Yeti
+Allow: /
+
 Sitemap: https://gtgwhte.com/sitemap-index.xml
