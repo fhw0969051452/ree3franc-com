@@ -614,6 +614,7 @@ function NewsCard({ item, priority = false, testId }: { item: NewsItem; priority
         style={{ boxShadow: `0 18px 54px -34px ${theme.glow}, var(--theme-glow-2)` }}
       >
         <div className="relative aspect-[16/10] overflow-hidden">
+          {(item.categoryLabels?.[0] || item.categories?.[0]) && <span className="news-theme-label news-card-theme">{item.categoryLabels?.[0] || item.categories?.[0]}</span>}
           {item.embed_video ? (
             <div className="absolute inset-0 w-full h-full">
               <iframe
