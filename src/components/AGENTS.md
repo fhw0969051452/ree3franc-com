@@ -13,7 +13,7 @@
 - Share visible-only missing video thumbnails through one serialized transient decoder and an in-memory cache; reuse supplied posters first, so all media panels show real frames without concurrent decoding or paid services.
 - Present /chaines as one selected channel at a time (banner, icon, stats, badge, tabs only for available content) using only that channel's publications; store YouTube profile stats/playlists in social_channels.profile from the daily import; guard text white with an ID-level rule; route likes/comments/subscribe to the source and keep site sign-in off /chaines.
 - Fields paint from --primary on smoked glass so they follow the palette.
-- Actus and theme pages share the reading showcase and the large two-column publication grid, so category navigation keeps the same presentation without a separate carousel.
+- Actus and theme pages share the reading showcase (untouched) and a compact rounded-card publication grid (news-compact-grid), so category navigation keeps the same presentation and many articles show at once.
 - Use intact current install-logo artwork in deterministic editorial fallback layouts for missing news images; preserve real source images and avoid fabricated article posters.
 - Scope visible editorial translation to Actus, archive and theme wrappers using browser-only free providers and cached original text, so hidden archive entries do not trigger server translation work.
 - Theme pages append daily Cloud-collected rows (theme_news_articles, function news-themes-daily, once a day, RSS only, no AI) before the published archive, deduplicated by link; counts are approximate since overlap with static files is resolved per page.

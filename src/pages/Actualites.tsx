@@ -786,7 +786,7 @@ function NewsArchiveSubPage() {
               </p>
             ) : (
               <ScrollArea className="h-[70vh] pr-3" data-testid="actualites-archives-scroll">
-                <div className="news-publications-grid">
+                <div className="news-publications-grid news-compact-grid">
                   {filtered.map((item, index) => (
                     <NewsCard
                       key={`${item.slug || item.title}-${index}`}
@@ -1555,7 +1555,7 @@ function Actualites() {
                   <div>Page {page}</div>
                 </div>
               </div>
-              <div className="news-publications-grid">
+              <div className="news-publications-grid news-compact-grid">
                 {gridItems.map((item) => (
                   <NewsCard key={item.slug} item={item} testId={`actualites-grid-card-${item.slug}`} />
                 ))}
