@@ -5,6 +5,8 @@ import { dailyRedistribution, isUpcoming, type ShowcaseArticle } from "@/lib/act
 import { Button } from "@/components/ui/button";
 import NewsArticleArtwork from "./NewsArticleArtwork";
 import AutoRail from "./AutoRail";
+import { installNewsCardTilt } from "@/lib/newsCardTilt";
+installNewsCardTilt();
 
 /**
  * Vitrine Actus 100 % gratuite : archive statique générée à la publication
