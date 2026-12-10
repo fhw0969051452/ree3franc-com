@@ -153,10 +153,6 @@
           "url": "https://www.skysports.com/rss/12040"
         },
         {
-          "name": "L'Équipe",
-          "url": "https://dwh.lequipe.fr/api/edito/rss?path=/"
-        },
-        {
           "name": "The Guardian Sport",
           "url": "https://www.theguardian.com/sport/rss"
         },

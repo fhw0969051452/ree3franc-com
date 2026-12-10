@@ -26,9 +26,12 @@ async function loadDaily(themeId?: string): Promise<{ theme_id: string; article:
   }
   return rows;
 }
+/** Sources the owner refuses (e.g. L'Équipe) are never shown. */
+const isBlockedSource = (a: ThemeArticle) => /lequipe|l['’ ]?[ée]quipe/i.test(`${a?.link || ""} ${a?.source_name || ""}`);
 export function mergeThemeArticles(published: ThemeArticle[], daily: ThemeArticle[]) {
   const seen = new Set<string>();
   return [...daily, ...published].filter((a) => {
+    if (isBlockedSource(a)) return false;
     const sk = storyKey(a?.title);
     if (!a?.link || seen.has(a.link) || (sk && seen.has(sk))) return false;
     seen.add(a.link); if (sk) seen.add(sk); return true;
