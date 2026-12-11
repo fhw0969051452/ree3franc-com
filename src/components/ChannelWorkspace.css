@@ -1,6 +1,6 @@
 /* Shared panel finish; no filters or overlays on the official media itself. */
 [data-testid="channels-public-page"] {
-  --channel-reading-ink: hsl(var(--rubric-neon-white));
+  --channel-reading-ink: #fff;
 }
 html:root body [data-testid="channels-public-page"] :is(h1, h2, h3, p, span, a, button, input, summary) {
   color: var(--channel-reading-ink) !important;

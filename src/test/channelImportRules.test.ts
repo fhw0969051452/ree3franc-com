@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { channelLookup, playableYouTubeVideo } from '../../supabase/functions/api/channelImportRules';
+import { channelLookup, playableYouTubeVideo, shouldSkipChannelImport } from '../../supabase/functions/api/channelImportRules';
 
 describe('public channel import', () => {
   it('resolves the three supplied channel handles, including the accented handle', () => {
@@ -12,5 +12,10 @@ describe('public channel import', () => {
     expect(playableYouTubeVideo({ id: 'dQw4w9WgXcQ', status: { privacyStatus: 'public', embeddable: true } })).toBe(true);
     expect(playableYouTubeVideo({ id: 'dQw4w9WgXcQ', status: { privacyStatus: 'private', embeddable: true } })).toBe(false);
     expect(playableYouTubeVideo({ id: 'dQw4w9WgXcQ', status: { privacyStatus: 'public', embeddable: false } })).toBe(false);
+  });
+  it('lets an authenticated admin refresh channel names after the daily import already ran', () => {
+    expect(shouldSkipChannelImport(false, false)).toBe(true);
+    expect(shouldSkipChannelImport(false, true)).toBe(false);
+    expect(shouldSkipChannelImport(true, false)).toBe(false);
   });
 });

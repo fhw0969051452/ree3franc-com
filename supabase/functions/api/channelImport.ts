@@ -1,25 +1,25 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { fetchChannelPosts } from './channelPosts.ts';
-import { CHANNEL_IMPORT_LIMITS, channelLookup, playableYouTubeVideo } from './channelImportRules.ts';
+import { CHANNEL_IMPORT_LIMITS, channelLookup, playableYouTubeVideo, shouldSkipChannelImport } from './channelImportRules.ts';
 
 type Video = { id: string; snippet: { channelId: string; categoryId?: string; title: string; description: string; publishedAt: string; thumbnails?: Record<string, { url: string }> }; status: { privacyStatus: string; embeddable: boolean }; contentDetails?: { duration?: string } };
 const seconds = (iso?: string) => { const m = /^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso ?? ''); return m ? (+(m[1] ?? 0)) * 86400 + (+(m[2] ?? 0)) * 3600 + (+(m[3] ?? 0)) * 60 + (+(m[4] ?? 0)) : null; };
 
 /** Public metadata only. The existing protected refresh owns scheduling, not visitors. */
-export async function runChannelImport() {
+export async function runChannelImport({ force = false }: { force?: boolean } = {}) {
   const url = Deno.env.get('SUPABASE_URL');
   const service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
   const key = Deno.env.get('YOUTUBE_API_KEY');
   if (!url || !service || !key) throw new Error('Accès YouTube non configuré');
   const db = createClient(url, service, { auth: { persistSession: false } });
-  const { data: channels, error } = await db.from('social_channels').select('*').eq('platform', 'youtube').eq('import_enabled', true).order('last_import_at', { ascending: true, nullsFirst: true }).order('position').limit(CHANNEL_IMPORT_LIMITS.channels);
+  const { data: channels, error } = await db.from('social_channels').select('*').eq('platform', 'youtube').order('last_import_at', { ascending: true, nullsFirst: true }).order('position').limit(CHANNEL_IMPORT_LIMITS.channels);
   if (error) throw error;
   if (!channels?.length) return { skipped: 'no-channels' };
   const { data: claimed, error: claimError } = await db.rpc('claim_channel_import');
   if (claimError) throw claimError;
-  if (!claimed) return { skipped: 'already-attempted-today' };
+  if (shouldSkipChannelImport(Boolean(claimed), force)) return { skipped: 'already-attempted-today' };
   const day = new Date().toISOString().slice(0, 10);
-  const report = { day, channels: 0, imported: 0, warnings: [] as string[], limits: CHANNEL_IMPORT_LIMITS };
+  const report = { day, channels: 0, imported: 0, renamed: 0, warnings: [] as string[], limits: CHANNEL_IMPORT_LIMITS };
   const api = async (endpoint: string, params: Record<string, string>) => {
     const response = await fetch(`https://www.googleapis.com/youtube/v3/${endpoint}?${new URLSearchParams({ ...params, key })}`, { signal: AbortSignal.timeout(12000) });
     if (!response.ok) {
@@ -37,7 +37,15 @@ export async function runChannelImport() {
         const result = await api('channels', { ...lookup, part: 'snippet,contentDetails,statistics,brandingSettings' });
         const source = result.items?.[0];
         const playlist = source?.contentDetails?.relatedPlaylists?.uploads;
-        if (!source?.id || !playlist) throw new Error('Chaîne introuvable avec ce lien');
+        if (!source?.id || (channel.import_enabled && !playlist)) throw new Error('Chaîne introuvable avec ce lien');
+        if (!channel.import_enabled) {
+          const profile = { ...(channel.profile ?? {}), handle: source.snippet.customUrl ?? null, subscribers: source.statistics?.hiddenSubscriberCount ? null : Number(source.statistics?.subscriberCount ?? 0), videos: Number(source.statistics?.videoCount ?? 0), views: Number(source.statistics?.viewCount ?? 0), country: source.snippet.country ?? null };
+          const { error: channelError } = await db.from('social_channels').update({ profile, name: source.snippet.title, description: source.snippet.description, avatar_url: source.snippet.thumbnails?.high?.url ?? source.snippet.thumbnails?.default?.url ?? null, banner_url: channel.profile?.custom_banner ?? (source.brandingSettings?.image?.bannerExternalUrl ? `${source.brandingSettings.image.bannerExternalUrl}=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj` : null), last_import_at: new Date().toISOString() }).eq('id', channel.id);
+          if (channelError) throw channelError;
+          if (channel.name !== source.snippet.title) report.renamed++;
+          report.channels++;
+          continue;
+        }
         // YouTube returns playlistNotFound for channels with no public uploads.
         const uploads = source.statistics?.videoCount === '0' ? { items: [] } : await api('playlistItems', { part: 'snippet', playlistId: playlist, maxResults: String(CHANNEL_IMPORT_LIMITS.newVideos) });
         const { data: previous, error: previousError } = await db.from('channel_items').select('source_video_id').eq('channel_id', channel.id).not('source_video_id', 'is', null).order('published_at', { ascending: false }).limit(CHANNEL_IMPORT_LIMITS.retainedPerChannel);
@@ -70,6 +78,7 @@ export async function runChannelImport() {
         const profile = { ...(channel.profile ?? {}), posts, handle: source.snippet.customUrl ?? null, subscribers: source.statistics?.hiddenSubscriberCount ? null : Number(source.statistics?.subscriberCount ?? 0), videos: Number(source.statistics?.videoCount ?? 0), views: Number(source.statistics?.viewCount ?? 0), country: source.snippet.country ?? null, playlists };
         const { error: channelError } = await db.from('social_channels').update({ profile, name: source.snippet.title, description: source.snippet.description, avatar_url: source.snippet.thumbnails?.high?.url ?? source.snippet.thumbnails?.default?.url ?? null, banner_url: channel.profile?.custom_banner ?? (source.brandingSettings?.image?.bannerExternalUrl ? `${source.brandingSettings.image.bannerExternalUrl}=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj` : null), last_import_at: now }).eq('id', channel.id);
         if (channelError) throw channelError;
+        if (channel.name !== source.snippet.title) report.renamed++;
         report.channels++; report.imported += retained.length;
       } catch (error) { report.warnings.push(`${channel.name}: ${String(error)}`); }
     }

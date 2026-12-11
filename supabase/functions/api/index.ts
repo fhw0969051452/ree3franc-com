@@ -1809,8 +1809,10 @@ Deno.serve(async (req) => {
       return json(await runDailyCatalog());
     }
     if (route === 'channels/import' && req.method === 'POST') {
-      if (!(await requireSyncSecret(req)) && !(await isDailyCatalogAdmin(req))) return json({ error: 'unauthorized' }, 401);
-      return json(await runChannelImport());
+      const syncAuthorized = await requireSyncSecret(req);
+      const admin = await isDailyCatalogAdmin(req);
+      if (!syncAuthorized && !admin) return json({ error: 'unauthorized' }, 401);
+      return json(await runChannelImport({ force: admin }));
     }
     if (route === "news") return await handleNewsList(url);
     if (route.startsWith("news/")) return await handleNewsDetail(route.slice("news/".length));

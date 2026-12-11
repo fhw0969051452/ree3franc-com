@@ -79,7 +79,7 @@ export default function Channels() {
       const { data, error } = await supabase.functions.invoke("api/channels/import", { body: {} });
       if (error) throw new Error(error instanceof FunctionsHttpError ? await error.context.text() : error.message);
       if (data?.warnings?.length) toast.error(data.warnings[0]);
-      else toast.success(data?.skipped === "already-attempted-today" ? "La collecte du jour a déjà été effectuée." : `${data?.imported ?? 0} contenus synchronisés.`);
+      else toast.success(data?.skipped === "already-attempted-today" ? "La collecte du jour a déjà été effectuée." : `${data?.renamed ?? 0} noms YouTube actualisés · ${data?.imported ?? 0} contenus synchronisés.`);
       await load();
     } catch (error) { toast.error(String(error)); }
     finally { setImporting(false); }

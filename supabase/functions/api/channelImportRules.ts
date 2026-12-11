@@ -1,4 +1,5 @@
 export const CHANNEL_IMPORT_LIMITS = { channels: 12, newVideos: 15, retainedPerChannel: 50 } as const;
+export const shouldSkipChannelImport = (claimed: boolean, force: boolean) => !claimed && !force;
 
 /** Only official public channel URLs are resolved; never request arbitrary URLs. */
 export function channelLookup(value: string): { id?: string; forHandle?: string; forUsername?: string } | null {
