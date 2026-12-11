@@ -12,6 +12,8 @@
 /* Important declarations in this layer outrank unlayered decorative skins. */
 @layer news-category-reading {
   :is(.actualites-monochrome, .news-theme-page, [data-testid="actus-showcase"], [data-testid="actus-showcase-preview"], [role="dialog"]:has([data-testid="news-theme-full-text"])) :is(h1, h2, h3, h4, p, span, a, li, strong, em, button, [data-testid="actus-showcase-text"], [data-testid="news-theme-full-text"]) {
+    color: hsl(var(--news-reading-ink, 0 0% 100%)) !important;
+    -webkit-text-fill-color: hsl(var(--news-reading-ink, 0 0% 100%)) !important;
     font-family: var(--reading-font, Arial, Helvetica, sans-serif) !important;
     letter-spacing: 0 !important;
     -webkit-text-stroke: 0 !important;
@@ -33,6 +35,22 @@
     background: none !important;
     background-clip: border-box !important;
     -webkit-background-clip: border-box !important;
+  }
+}
+.actualites-monochrome, .news-theme-page,
+[data-testid="actus-showcase"], [data-testid="actus-showcase-preview"],
+[role="dialog"]:has([data-testid="news-theme-full-text"]) {
+  --news-reading-ink: 0 0% 100%;
+}
+@layer news-category-reading {
+  :is(.actualites-monochrome, .news-theme-page, [data-testid="actus-showcase"], [data-testid="actus-showcase-preview"], [role="dialog"]:has([data-testid="news-theme-full-text"])) :is(div, h5, h6, label, small, time, input, textarea, blockquote, b, i, svg) {
+    color: hsl(var(--news-reading-ink, 0 0% 100%)) !important;
+    -webkit-text-fill-color: hsl(var(--news-reading-ink, 0 0% 100%)) !important;
+  }
+  :is(.actualites-monochrome, .news-theme-page) :is(input, textarea)::placeholder {
+    color: hsl(var(--news-reading-ink)) !important;
+    -webkit-text-fill-color: hsl(var(--news-reading-ink)) !important;
+    opacity: 1;
   }
 }
 html body .news-category-menu :is(a,span,strong,p,button) { color: hsl(var(--news-menu-ink)) !important; -webkit-text-fill-color: hsl(var(--news-menu-ink)) !important; background-clip: border-box !important; -webkit-background-clip: border-box !important; text-shadow: none !important; filter: none !important; }

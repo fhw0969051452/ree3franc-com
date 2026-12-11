@@ -125,6 +125,9 @@ describe("Unified public indexing", () => {
     const atomIds = [...atom.matchAll(/<entry>[\s\S]*?<id>(.*?)<\/id>[\s\S]*?<\/entry>/g)].map((match) => match[1]);
     expect(new Set(atomIds).size).toBe(atomIds.length);
     expect(readFileSync("public/sitemap.xml", "utf8")).not.toContain("google.com/s2/favicons");
-    expect(readFileSync("public/robots.txt", "utf8").match(/^User-agent:/gm)).toHaveLength(1);
+    // The owner explicitly added Naver's Yeti alongside the wildcard crawler.
+    const robots = readFileSync("public/robots.txt", "utf8");
+    expect(robots.match(/^User-agent:\s*\*\s*$/gm)).toHaveLength(1);
+    expect(robots.match(/^User-agent:\s*Yeti\s*$/gm)).toHaveLength(1);
   });
 });

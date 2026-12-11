@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Nettoyer les mots et séparateurs du référencement des rubriques, compléter Thématiques et vérifier les textes blancs d’Actus et des thèmes (navigateur et 11 tests).
 - [ ] Vérifier la mise en ligne des nouveaux logos/écrans : publication autorisée et demandée, en attente du déploiement
 - [x] Bannière flottante : deux projections maximum, sans croix ni commandes visibles ; tests et navigateur vérifiés
 - [x] Connexion : animation locale du logo fourni, sans crédit de génération IA ; lecture vérifiée

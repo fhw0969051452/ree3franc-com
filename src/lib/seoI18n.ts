@@ -62,6 +62,17 @@ export const ROUTES: RouteKey[] = [
 
 type Meta = { title: string; description: string };
 
+/** Editorial rubric wording only: never apply this to URLs or imported work titles. */
+export function cleanRubricSeo(value: string): string {
+  return value
+    .replace(/bandes?[\s-]+annonces?|répertoire|affiches/gi, "")
+    .replace(/[-–—]/g, " ")
+    .replace(/\s+([,.:;])/g, "$1")
+    .replace(/([,:;])\s*([,:;])/g, "$2")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 /** Primary searchable site name; Central 20158 remains a public brand alias. */
 export const SITE_BRAND = "gtgwhte.com";
 
@@ -92,10 +103,10 @@ const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiq
     "/": "Central 20158",
     "/moments": "Retrouvez les ^^=^^ de Central 20158 : sélections, scènes marquantes, nouveautés et découvertes autour de vos univers préférés.",
     "/monde": "Explorez le Monde Central 20158 : vidéos anime, formats courts, catalogue et boutique réunis dans un seul univers.",
-    "/magasin": "Magasin Central 20158 : affiches anime, objets de collection et vêtements pour les fans d'anime et de manga.",
-    "/selection": "Parcourez la Sélection Central 20158 : fiches, bandes-annonces et recherche de séries et films anime à découvrir.",
+    "/magasin": "Magasin Central 20158 : boutique en ligne, objets de collection et vêtements pour les fans d'anime et de manga.",
+    "/selection": "Parcourez la Sélection Central 20158 : films, séries et anime, nouveautés et recherche par genre.",
     "/prochainement": "Central 20158 : prochaines sorties anime, nouveaux épisodes, saisons à venir et comptes à rebours en direct.",
-    "/cinema": "Cinéma Central 20158 : films, séries et animés avec bandes-annonces, langues, sous-titres et recherche par plateforme.",
+    "/cinema": "Cinéma Central 20158 : films, séries et animés, langues, sous-titres et recherche par plateforme.",
     "/actus": "Toute l'actualité et les nouveautés Central 20158.",
     "/studio-ia": "Prépare ta Game Station avec le Centralc20158 Central 20158 et explore les jeux, créations et avantages à venir.",
     "/podium": "Classement Central 20158 : le classement de la communauté, les meilleurs scores et les membres les plus actifs.",
@@ -401,10 +412,10 @@ function buildLocale(locale: Locale): Record<RouteKey, Meta> {
       // match it; legacy names (ree-3, ree3franc, Lovanet) remain secondary aliases.
       title: home
         ? HOME_TITLE
-        : `${topic || HOME_TOPIC[locale] || HOME_TOPIC.en} | ${SITE_BRAND} — Central 20158`,
+        : cleanRubricSeo(`${topic || HOME_TOPIC[locale] || HOME_TOPIC.en} | ${SITE_BRAND} | Central 20158`),
       description: home
-        ? `${(HOME_DESCRIPTION[locale] ?? out["/selection"].description).replace(/\s*[.。]?\s*$/, "")}. ${SITE_BRAND}`
-        : `${meta.description.replace(/\s*[.。]?\s*$/, "")}. ${SITE_BRAND}`,
+        ? cleanRubricSeo(`${(HOME_DESCRIPTION[locale] ?? out["/selection"].description).replace(/\s*[.。]?\s*$/, "")}. ${SITE_BRAND}`)
+        : cleanRubricSeo(`${meta.description.replace(/\s*[.。]?\s*$/, "")}. ${SITE_BRAND}`),
     };
   }
   return out;

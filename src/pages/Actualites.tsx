@@ -3,6 +3,7 @@ import { X as CloseIcon, ArrowRight as ArrowRightIcon } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { Helmet } from "react-helmet-async";
+import { metaFor } from "@/lib/seoI18n";
 import { useGamification } from "@/contexts/GamificationContext";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { usePiP } from "@/contexts/PiPContext";
@@ -1069,12 +1070,12 @@ function Actualites() {
   }, [detail?.item, newsLang]);
 
   const pageTitle = detail?.item
-    ? `${detail.item.title} | Actus · Central 20158 · animeofficiel`
-    : "Actus nouveautés | Central 20158 · animeofficiel";
+    ? `${detail.item.title} | Actus | gtgwhte.com | Central 20158`
+    : metaFor("fr", "/actus").title;
 
   const pageDescription = detail?.item
-    ? `${stripHtml(detail.item.description || detail.item.excerpt || detail.item.content).slice(0, 150)} — animeofficiel.com`
-    : "Actus anime, manga, cinéma et séries : toutes les nouveautés sur animeofficiel.com (Central 20158).";
+    ? `${stripHtml(detail.item.description || detail.item.excerpt || detail.item.content).slice(0, 150)} | gtgwhte.com`
+    : metaFor("fr", "/actus").description;
 
   const canonical = detail?.item ? `${PRIMARY_SITE}/actus/${detail.item.slug}.html` : `${PRIMARY_SITE}/actus`;
   const detailParagraphs = useMemo(() => articleParagraphs(detail?.item), [detail]);

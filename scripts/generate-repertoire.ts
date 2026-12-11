@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync, mkdirSync
 import { resolve } from "node:path";
 import searchImage from "../src/assets/search/central-search-default.png.asset.json";
 import { SITE_ALIASES } from "../src/lib/siteAliases";
-import { SITE_BRAND } from "../src/lib/seoI18n";
+import { SITE_BRAND, cleanRubricSeo } from "../src/lib/seoI18n";
 import { loadState, saveState, syncState, signature, lastmodDate } from "./lib/trailer-state.mjs";
 import { youtubeVideoId } from "../src/lib/youtubeVideoId";
 import { writeTrailerDiscovery } from "./trailer-discovery.mjs";
@@ -136,8 +136,13 @@ function shell(
   extraHead = "",
   opts: { image?: string; type?: string } = {},
 ) {
-  title = `${title} | ${SITE_BRAND} · Central 20158`;
-  desc = `${desc} animeofficiel.com.`;
+  // Keep original work titles intact; only editorial rubric snippets are normalized.
+  if (path.startsWith("/repertoire")) {
+    title = cleanRubricSeo(title);
+    desc = cleanRubricSeo(desc);
+  }
+  title = `${title} | ${SITE_BRAND} | Central 20158`;
+  desc = `${desc} ${SITE_BRAND}.`;
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${BASE}${path}">
 <meta name="google-adsense-account" content="ca-pub-6377816269623272">
