@@ -52,11 +52,11 @@ export function LoginForm() {
   const feedback = (field: string, message: string, error = false) => setNotice({ field, message, error });
 
   const googleLogin = async () => {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/` },
+    const result = await lovable.auth.signInWithOAuth("google", {
+      redirect_uri: window.location.origin,
     });
-    if (error) feedback("email", authErrorMessage(error), true);
+    if (result.redirected) return;
+    if (result.error) feedback("email", result.error.message || "Connexion Google impossible", true);
   };
 
   const appleLogin = async () => {
