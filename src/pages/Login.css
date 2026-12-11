@@ -1,9 +1,16 @@
 .login-side-panel-glass {
-  border-color: rgba(255, 255, 255, 0.52) !important;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.075) 48%, rgba(9, 15, 22, 0.14)) !important;
-  box-shadow: inset -1px 0 rgba(255, 255, 255, 0.3), 18px 0 54px -30px rgba(0, 0, 0, 0.72) !important;
-  backdrop-filter: blur(28px) saturate(1.42) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(1.42) !important;
+  border-color: rgba(255, 255, 255, 0.78) !important;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, 0.22), transparent 38%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.075) 46%, rgba(9, 15, 22, 0.32)) !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -2px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -18px 34px -30px rgba(0, 0, 0, 0.7),
+    0 22px 58px -28px rgba(0, 0, 0, 0.8),
+    0 0 30px -20px hsl(var(--primary) / 0.7) !important;
+  backdrop-filter: blur(30px) saturate(1.48) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(1.48) !important;
 }
 
 .login-side-panel-media {
@@ -17,32 +24,58 @@
   width: calc(50% - 0.275rem);
   aspect-ratio: 1 / 1;
   border: 1px solid rgba(255, 255, 255, 0.52);
-  border-radius: 9px;
+  border-radius: 1.25rem;
   background: rgba(255, 255, 255, 0.06);
   object-fit: cover;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.82),
+    0 12px 28px -12px rgba(0, 0, 0, 0.72),
+    0 0 20px -14px hsl(var(--primary) / 0.75);
 }
 
 .login-side-panel-close,
 .login-side-panel-toggle {
-  border-color: rgba(255, 255, 255, 0.76) !important;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.16)) !important;
+  border-color: rgba(255, 255, 255, 0.84) !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.16) 52%, rgba(12, 20, 32, 0.32)) !important;
   color: #fff !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 5px 16px rgba(0, 0, 0, 0.3) !important;
-  backdrop-filter: blur(18px) saturate(1.45) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.45) !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -2px 0 rgba(255, 255, 255, 0.28),
+    0 8px 20px -8px rgba(0, 0, 0, 0.64),
+    0 0 20px -12px hsl(var(--primary) / 0.8) !important;
+  backdrop-filter: blur(22px) saturate(1.5) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.5) !important;
 }
 
 .login-side-panel-close:hover,
 .login-side-panel-close:focus-visible,
 .login-side-panel-toggle:hover,
 .login-side-panel-toggle:focus-visible {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.28)) !important;
-  outline: 2px solid rgba(255, 255, 255, 0.74);
-  outline-offset: 2px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.25) 52%, rgba(12, 20, 32, 0.2)) !important;
 }
 
 .login-side-panel-toggle svg { color: #fff !important; stroke: #fff !important; }
+.login-side-panel-toggle {
+  display: grid;
+  width: 3.25rem;
+  min-height: 4.5rem;
+  place-items: center;
+  padding: 0 !important;
+  border-radius: 0 1.4rem 1.4rem 0 !important;
+  border-left: 0 !important;
+}
+.login-side-panel-toggle:focus-visible,
+.login-side-panel-close:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.92);
+  outline-offset: 3px;
+}
+.login-side-panel-close {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 999px;
+}
 
 .auth-form-scope {
   --foreground: var(--auth-label-text);

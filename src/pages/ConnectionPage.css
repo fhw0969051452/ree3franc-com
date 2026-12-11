@@ -109,11 +109,7 @@
 
 .login-side-panel-glass[data-standalone="true"] {
   border-radius: 2rem !important;
-  border-color: rgb(255 255 255 / 68%) !important;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 36%),
-    0 28px 90px -28px rgb(0 0 0 / 82%),
-    0 0 48px -30px rgb(207 234 255 / 45%) !important;
+  border-color: rgb(255 255 255 / 78%) !important;
 }
 
 @media (max-width: 640px) {

@@ -12,7 +12,20 @@ import {
 } from "@/lib/backgroundVideos";
 import { useLocale } from "@/contexts/LocaleContext";
 
-type Clip = { id: string; url: string };
+type Clip = { id: string; url: string; poster?: string };
+
+const CONNECTION_BACKGROUND_CLIPS: Clip[] = [
+  {
+    id: "connexion-background-v1",
+    url: "/media/connexion/connexion-background-v1.mp4",
+    poster: "/media/connexion/connexion-background-v1.jpg",
+  },
+  {
+    id: "connexion-background-v2",
+    url: "/media/connexion/connexion-background-v2.mp4",
+    poster: "/media/connexion/connexion-background-v2.jpg",
+  },
+];
 
 const shuffle = <T,>(items: T[]) => {
   const result = [...items];
@@ -50,7 +63,7 @@ const selectTenClips = async (locale: string): Promise<Clip[]> => {
   return selected;
 };
 
-/** Background muet : sélection aléatoire de dix vidéos des bannières/diaporamas du site. */
+/** Fond muet : dix vidéos du site, puis les deux clips dédiés à la page de connexion. */
 export function ConnectionBackgroundSlideshow() {
   const { locale } = useLocale();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -72,7 +85,10 @@ export function ConnectionBackgroundSlideshow() {
     let alive = true;
     let applied = false;
     const refresh = () => {
-      void selectTenClips(locale).then(next => {
+      void selectTenClips(locale).then(selected => {
+        const next = selected.length
+          ? [selected[0], ...CONNECTION_BACKGROUND_CLIPS, ...selected.slice(1)]
+          : [...CONNECTION_BACKGROUND_CLIPS];
         if (!alive || !next.length || applied) return;
         applied = true;
         clearTimeout(timerRef.current);
@@ -215,6 +231,7 @@ export function ConnectionBackgroundSlideshow() {
             key={`${slot}-${clip.id}`}
             ref={video => { videoRefs.current[slot] = video; }}
             src={clip.url}
+            poster={clip.poster}
             className="connection-background-video"
             data-visible={current || (incoming && fading)}
             data-current={current}
