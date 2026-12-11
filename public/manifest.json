@@ -13,35 +13,35 @@
   "orientation": "portrait",
   "lang": "fr",
   "dir": "ltr",
-  "theme_color": "#1b2140",
-  "background_color": "#1b2140",
+  "theme_color": "#000000",
+  "background_color": "#000000",
   "icons": [
     {
-      "src": "/central-app-192-v33.png",
+      "src": "/central-app-192-v34.png",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "any"
     },
     {
-      "src": "/central-app-maskable-192-v33.png",
+      "src": "/central-app-maskable-192-v34.png",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "maskable"
     },
     {
-      "src": "/central-app-512-v33.png",
+      "src": "/central-app-512-v34.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any"
     },
     {
-      "src": "/central-app-maskable-512-v33.png",
+      "src": "/central-app-maskable-512-v34.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "maskable"
     },
     {
-      "src": "/central-app-1024-v33.png",
+      "src": "/central-app-1024-v34.png",
       "type": "image/png",
       "sizes": "1024x1024",
       "purpose": "any"
@@ -53,7 +53,7 @@
       "url": "/magasin",
       "icons": [
         {
-          "src": "/central-app-192-v33.png",
+          "src": "/central-app-192-v34.png",
           "sizes": "192x192"
         }
       ]
@@ -63,7 +63,7 @@
       "url": "/nous-ecrire",
       "icons": [
         {
-          "src": "/central-app-192-v33.png",
+          "src": "/central-app-192-v34.png",
           "sizes": "192x192"
         }
       ]
