@@ -10,12 +10,16 @@ const auth = vi.hoisted(() => ({
   signInWithOAuth: vi.fn(),
 }));
 
+const lovableAuth = vi.hoisted(() => ({
+  signInWithOAuth: vi.fn(),
+}));
+
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: { auth },
 }));
 
 vi.mock("@/integrations/lovable/index", () => ({
-  lovable: { auth: { signInWithOAuth: vi.fn() } },
+  lovable: { auth: lovableAuth },
 }));
 
 vi.mock("@/pages/RootLandingPage", () => ({ default: () => null }));
@@ -31,6 +35,17 @@ describe("LoginForm account and recovery flows", () => {
     auth.resetPasswordForEmail.mockResolvedValue({ error: null });
     auth.resend.mockResolvedValue({ error: null });
     auth.signInWithOAuth.mockResolvedValue({ error: null });
+    lovableAuth.signInWithOAuth.mockResolvedValue({ redirected: true });
+  });
+
+  it("uses Lovable's Google OAuth flow", async () => {
+    render(<LoginForm />);
+    fireEvent.click(screen.getByRole("button", { name: /Continuer avec Google/ }));
+
+    await waitFor(() => expect(lovableAuth.signInWithOAuth).toHaveBeenCalledWith("google", {
+      redirect_uri: window.location.origin,
+    }));
+    expect(auth.signInWithOAuth).not.toHaveBeenCalled();
   });
 
   it("submits the profile name and shows confirmation guidance above the fields", async () => {
