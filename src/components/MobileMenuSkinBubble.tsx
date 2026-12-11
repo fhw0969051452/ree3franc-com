@@ -16,7 +16,7 @@ type Preset = {
 
 const PRESETS: Preset[] = [
   { key: "clear", label: "Transparent total", panel: "rgba(0,0,0,0)", section: "rgba(255,255,255,0.04)", text: "#ffffff", border: "rgba(255,255,255,0.14)" },
-  { key: "glass", label: "Verre clair", panel: "rgba(255,255,255,0.06)", section: "rgba(255,255,255,0.08)", text: "#ffffff", border: "rgba(255,255,255,0.22)" },
+  { key: "glass", label: "Verre clair", panel: "rgba(15,23,42,0.78)", section: "rgba(255,255,255,0.09)", text: "#ffffff", border: "rgba(255,255,255,0.24)" },
   { key: "frost", label: "Givre", panel: "rgba(255,255,255,0.12)", section: "rgba(255,255,255,0.14)", text: "#0a0a0a", border: "rgba(0,0,0,0.15)" },
   { key: "smoke", label: "Fumée", panel: "rgba(10,10,12,0.18)", section: "rgba(255,255,255,0.05)", text: "#f4f4f5", border: "rgba(255,255,255,0.16)" },
   { key: "ink", label: "Encre", panel: "rgba(5,6,10,0.35)", section: "rgba(255,255,255,0.06)", text: "#e8eaf2", border: "rgba(255,255,255,0.14)" },
@@ -68,6 +68,7 @@ const PRESETS: Preset[] = [
 ];
 
 const STORAGE = "lovanet:mobile-menu-skin";
+const DEFAULT_SKIN = "glass";
 
 const apply = (p: Preset) => {
   const r = document.documentElement.style;
@@ -79,10 +80,10 @@ const apply = (p: Preset) => {
 
 export const MobileMenuSkinBubble = () => {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("clear");
+  const [active, setActive] = useState(DEFAULT_SKIN);
 
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE) ?? "clear";
+    const saved = localStorage.getItem(STORAGE) ?? DEFAULT_SKIN;
     const p = PRESETS.find((x) => x.key === saved) ?? PRESETS[0];
     apply(p);
     setActive(p.key);

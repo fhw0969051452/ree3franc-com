@@ -39,6 +39,7 @@ import {
   LayoutGrid,
   GripHorizontal,
   Maximize2,
+  Menu as MenuIcon,
   Minimize2,
   RotateCcw,
   FlipHorizontal2,
@@ -47,6 +48,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPoi
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { motion } from "framer-motion";
 import { useLocale } from "@/contexts/LocaleContext";
 import { menuText } from "@/lib/menuI18n";
@@ -65,6 +67,8 @@ import { UI_LANGUAGES, type UiKey } from "@/lib/uiI18n";
 import { pageCopy } from "@/lib/pageCopy";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import MobileMenuSkinBubble from "@/components/MobileMenuSkinBubble";
 import "./MobileNavigation.css";
 
 const navTestIds: Record<string, string> = {
@@ -165,6 +169,7 @@ export const Navbar = () => {
   ];
   const [floatingMenuOpen, setFloatingMenuOpen] = useState(false);
   const [rubricsOpen, setRubricsOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [rubricsMinimized, setRubricsMinimized] = useState(false);
   const [rubricsPanel, setRubricsPanel] = useState<PanelRect>(() => {
     if (typeof window === "undefined") return { x: 16, y: 16, width: 620, height: 650 };
@@ -181,7 +186,7 @@ export const Navbar = () => {
   const headerRef = useRef<HTMLElement>(null);
   const [gripAnchor, setGripAnchor] = useState({ x: 24, y: 24 });
   const { visible: navVisible, reveal: revealNav, schedule: scheduleNavCollapse } = useMenuRetraction(() => {
-    if (floatGesture.current || panelGestureRef.current || rubricsOpen || floatingMenuOpen) return false;
+    if (floatGesture.current || panelGestureRef.current || rubricsOpen || floatingMenuOpen || mobileMenuOpen) return false;
     if (headerRef.current?.querySelector(":focus-visible") || document.querySelector('[role="dialog"][data-state="open"], [role="menu"][data-state="open"], [data-nav-position-panel]')) return false;
     const grip = headerRef.current?.querySelector('[data-testid="nav-float-grip"]')?.getBoundingClientRect();
     if (grip) setGripAnchor({ x: Math.max(24, Math.min(window.innerWidth - 24, grip.left + grip.width / 2)), y: Math.max(24, Math.min(window.innerHeight - 24, grip.top + grip.height / 2)) });
@@ -462,9 +467,11 @@ export const Navbar = () => {
   };
 
 
-  const { count } = useCart();
+  const { count, setOpen: setCartOpen } = useCart();
+  const { user: currentUser } = useAuth();
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const accountPath = currentUser ? "/profil" : "/connexion";
   const isActivePath = (to: string) => (to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`));
   const PositionIcon = navPosition === "top" ? PanelTop : navPosition === "bottom" ? PanelBottom : navPosition === "right" ? PanelRight : PanelLeft;
   const nextNavPositionLabel = menuText(locale, "layout");
@@ -476,6 +483,10 @@ export const Navbar = () => {
   useEffect(() => {
     revealNav();
   }, [pathname, revealNav]);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
 
   const renderLogo = () => (
     <Link
@@ -582,9 +593,10 @@ export const Navbar = () => {
               <div className="flex items-center gap-2">
                 {renderLogo()}
               </div>
-              <Button variant="ghost" size="icon" className="nav-theme-chip nav-rubrics-trigger" aria-label={menuText(locale, "menu")} title={menuText(locale, "menu")} data-testid="nav-all-rubrics" onClick={() => setRubricsOpen(true)}>
+              <Button variant="ghost" size="icon" className="nav-theme-chip nav-rubrics-trigger" aria-label={menuText(locale, "menu")} title={menuText(locale, "menu")} data-testid="nav-all-rubrics" onClick={() => isMobile ? setMobileMenuOpen(true) : setRubricsOpen(true)}>
                 {MENU_BUTTON_CLIP && <video src={MENU_BUTTON_CLIP} className="nav-chip-clip" autoPlay loop muted playsInline preload="metadata" aria-hidden="true" data-no-glass />}
-                <LayoutGrid className="relative h-6 w-6" />
+                <MenuIcon className="mobile-menu-trigger-icon relative h-6 w-6" />
+                <LayoutGrid className="desktop-menu-trigger-icon relative h-6 w-6" />
               </Button>
               <div className="nav-top-only nav-suggestions-zone flex min-w-0 flex-1 items-center gap-2">
                 <NavSuggestionsBar />
@@ -633,7 +645,16 @@ export const Navbar = () => {
                   <Link to="/chaines">{rubricClip("/chaines") && <video src={rubricClip("/chaines")} className="nav-chip-clip" autoPlay loop muted playsInline preload="metadata" aria-hidden="true" data-no-glass />}<Video className="h-5 w-5 shrink-0" /><span className="nav-rubric-label hidden md:inline">{t("channels")}</span></Link>
                 </Button>
               </div>
-              <div className="nav-poster-tools">
+              {isMobile && <div className="mobile-nav-actions" aria-label={menuText(locale, "menu")}>
+                <Button asChild variant="ghost" size="icon" className="mobile-nav-action" aria-label={menuText(locale, "profile")} title={menuText(locale, "profile")}>
+                  <Link to={accountPath}><UserRound className="h-5 w-5" /></Link>
+                </Button>
+                <Button type="button" variant="ghost" size="icon" className="mobile-nav-action relative" aria-label={t("cart")} title={t("cart")} data-testid="mobile-cart-button" onClick={() => setCartOpen(true)}>
+                  <ShoppingBag className="h-5 w-5" />
+                  {count > 0 && <span className="mobile-cart-count">{count}</span>}
+                </Button>
+              </div>}
+              {!isMobile && <div className="nav-poster-tools">
               {pathname !== "/chaines" && <HelpBubble label={menuText(locale, "profile")} hint={t("favorites")}>
                 <UserProfileWidget />
               </HelpBubble>}
@@ -747,11 +768,136 @@ export const Navbar = () => {
                   )}
                 </div>
               </div>
-              </div>
+              </div>}
             </div>
           </div>
         </div>
       </header>
+      <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+        <SheetContent
+          side="right"
+          className="mobile-menu-drawer mnav-shell !inset-y-0 !right-0 !h-[100dvh] !w-[min(94vw,440px)] !max-w-none !gap-0 !p-0"
+          overlayClassName="mobile-menu-overlay"
+          closeLabel={catalogText(locale, "close")}
+          aria-describedby={undefined}
+          data-testid="mobile-navigation-drawer"
+        >
+          <SheetHeader className="mobile-menu-drawer-header">
+            <SheetTitle className="mobile-menu-drawer-title">{menuText(locale, "menu")}</SheetTitle>
+            <span className="mobile-menu-drawer-brand">GTGWHTE · Central 20158</span>
+          </SheetHeader>
+          <div className="mobile-menu-drawer-scroll">
+            <div className="mobile-menu-account-row">
+              <Button asChild variant="ghost" className="mobile-menu-utility">
+                <Link to={accountPath} onClick={() => setMobileMenuOpen(false)}>
+                  <UserRound aria-hidden="true" />
+                  <span>{menuText(locale, "profile")}</span>
+                </Link>
+              </Button>
+              <Button type="button" variant="ghost" className="mobile-menu-utility" onClick={() => { setMobileMenuOpen(false); setCartOpen(true); }} data-testid="mobile-drawer-cart-button">
+                <ShoppingBag aria-hidden="true" />
+                <span>{t("cart")}</span>
+                <span className="mobile-menu-count" aria-label={`${count}`}>{count}</span>
+              </Button>
+            </div>
+
+            <section className="mobile-menu-section-block" aria-label={t("categories")}>
+              <h3 className="mobile-menu-section-title">{t("categories")}</h3>
+              <nav className="mobile-menu-link-grid">
+                {rotatingDestinations.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setMobileMenuOpen(false)}
+                      aria-current={isActivePath(item.to) ? "page" : undefined}
+                      className="mobile-menu-link"
+                    >
+                      <Icon aria-hidden="true" />
+                      <span>{item.label || rubricAriaName(item)}</span>
+                    </Link>
+                  );
+                })}
+              </nav>
+            </section>
+
+            <section className="mobile-menu-section-block" aria-label={menuText(locale, "directory")}>
+              <h3 className="mobile-menu-section-title">{menuText(locale, "directory")}</h3>
+              <nav className="mobile-menu-directory-links">
+                {REPERTOIRE_LINKS.map((item) => {
+                  const label = menuText(locale, item.label as "directory" | "films" | "tv" | "animeSeries" | "animeFilms");
+                  return (
+                    <Link key={item.to} to={item.to} onClick={() => setMobileMenuOpen(false)} className="mobile-menu-directory-link">
+                      <BookOpen aria-hidden="true" />
+                      <span>{label}</span>
+                      <ChevronRight aria-hidden="true" />
+                    </Link>
+                  );
+                })}
+              </nav>
+            </section>
+
+            <details className="mobile-menu-details" open>
+              <summary>{menuText(locale, "appearance")}<ChevronRight aria-hidden="true" /></summary>
+              <div className="mobile-menu-detail-body">
+                <div className="mobile-menu-personalization">
+                  <ThemeSwitcher />
+                  <MenuFinishControl />
+                  <MobileMenuSkinBubble />
+                </div>
+              </div>
+            </details>
+
+            <details className="mobile-menu-details">
+              <summary>{menuText(locale, "backgroundMedia")}<ChevronRight aria-hidden="true" /></summary>
+              <div className="mobile-menu-detail-body"><BackgroundVideoPicker /></div>
+            </details>
+
+            <details className="mobile-menu-details">
+              <summary>{menuText(locale, "siteMode")}<ChevronRight aria-hidden="true" /></summary>
+              <div className="mobile-menu-detail-body"><SiteModePicker /></div>
+            </details>
+
+            <details className="mobile-menu-details">
+              <summary>{menuText(locale, "position")}<ChevronRight aria-hidden="true" /></summary>
+              <div className="mobile-menu-detail-body">
+                <div className="mobile-menu-position-options" role="group" aria-label={menuText(locale, "position")}>
+                  {navPositions.map((position) => {
+                    const Icon = position === "top" ? PanelTop : position === "bottom" ? PanelBottom : position === "right" ? PanelRight : PanelLeft;
+                    return (
+                      <Button key={position} type="button" variant="ghost" className="mobile-menu-position-button" aria-pressed={navPosition === position} onClick={() => selectNavPosition(position)}>
+                        <Icon aria-hidden="true" />
+                        <span>{menuText(locale, position)}</span>
+                      </Button>
+                    );
+                  })}
+                  <Button type="button" variant="ghost" className="mobile-menu-position-button" aria-pressed={menuMirror === "on"} onClick={flipMenuMirror}>
+                    <FlipHorizontal2 aria-hidden="true" />
+                    <span>{menuText(locale, "mirror")}</span>
+                  </Button>
+                </div>
+                <div className="mobile-menu-dimensions" role="group" aria-label={menuText(locale, "resizeBar")}>
+                  <label>{menuText(locale, "width")}<Slider aria-label={menuText(locale, "width")} value={[navFloat?.width ?? window.innerWidth - 8]} min={Math.min(240, window.innerWidth - 8)} max={window.innerWidth - 8} step={1} onValueChange={([value]) => { if (value !== undefined) setBarDimension("width", value); }} /></label>
+                  <label>{menuText(locale, "height")}<Slider aria-label={menuText(locale, "height")} value={[navFloat?.height ?? 70]} min={64} max={200} step={1} onValueChange={([value]) => { if (value !== undefined) setBarDimension("height", value); }} /></label>
+                  <Button type="button" variant="ghost" size="icon" className="mobile-menu-size-reset" title={menuText(locale, "restorePanel")} aria-label={menuText(locale, "restorePanel")} onClick={resetFloat}><RotateCcw aria-hidden="true" /></Button>
+                </div>
+              </div>
+            </details>
+
+            <section className="mobile-menu-settings-block" aria-label={menuText(locale, "finish")}>
+              <MediaPreferenceControls />
+              <label className="mobile-menu-language">
+                <Languages aria-hidden="true" />
+                <span>{t("language")}</span>
+                <select value={locale} onChange={(event) => setLocale(event.target.value as typeof locale)} aria-label={t("language")}>
+                  {UI_LANGUAGES.map((language) => <option key={language.code} value={language.code}>{language.label}</option>)}
+                </select>
+              </label>
+            </section>
+          </div>
+        </SheetContent>
+      </Sheet>
       <Dialog open={rubricsOpen} onOpenChange={setRubricsOpen}>
         <DialogContent
           className={cn("rubrics-dialog glass-clear-panel", rubricsMinimized && "is-minimized")}
