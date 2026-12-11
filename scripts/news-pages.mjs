@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 export const SITE = "https://gtgwhte.com";
 export const escapeHtml = (value = "") => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 export const plainText = (value = "") => String(value).replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'").replace(/\s+/g, " ").trim();
+const cleanSearchMetadata = (value = "") => String(value).replace(/[|—]/g, " ").replace(/\s+/g, " ").trim();
 const safeUrl = (value) => {
   try { const url = new URL(String(value)); return ["https:", "http:"].includes(url.protocol) ? url.href : ""; } catch { return ""; }
 };
@@ -45,13 +46,15 @@ export function mergeArticles(previous, incoming) {
 }
 
 function documentHead(title, description, url, type = "website", date) {
+  const seoTitle = cleanSearchMetadata(title);
+  const seoDescription = cleanSearchMetadata(description);
   return `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}">
+<title>${escapeHtml(seoTitle)}</title><meta name="description" content="${escapeHtml(seoDescription)}">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="${escapeHtml(url)}">
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="Central 20158 · animeofficiel">
-<meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(url)}">
+<meta property="og:title" content="${escapeHtml(seoTitle)}"><meta property="og:description" content="${escapeHtml(seoDescription)}"><meta property="og:url" content="${escapeHtml(url)}">
 ${date ? `<meta property="article:published_time" content="${escapeHtml(date)}">` : ""}
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="${escapeHtml(title)}"><meta name="twitter:description" content="${escapeHtml(description)}">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="${escapeHtml(seoTitle)}"><meta name="twitter:description" content="${escapeHtml(seoDescription)}">
 <link rel="icon" href="/central-app-512-v33.png"><link rel="stylesheet" href="/news-pages.css">`;
 }
 
@@ -61,13 +64,13 @@ export function renderArticle(article, related = []) {
   const description = article.summary.slice(0, 180);
   const schema = {
     "@context": "https://schema.org", "@graph": [
-      { "@type": "NewsArticle", headline: article.title, description, articleBody: article.content, url, mainEntityOfPage: url,
+      { "@type": "NewsArticle", headline: cleanSearchMetadata(article.title), description: cleanSearchMetadata(description), articleBody: article.content, url, mainEntityOfPage: url,
         ...(article.date ? { datePublished: article.date } : {}),
         ...(article.image ? { image: [article.image] } : {}),
         ...(article.sourceUrl ? { isBasedOn: article.sourceUrl } : {}),
         ...(article.source ? { author: { "@type": "Organization", name: article.source } } : {}),
       },
-      { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Actus", item: `${SITE}/actus-plan.html` }, { "@type": "ListItem", position: 2, name: article.title, item: url }] },
+      { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Actus", item: `${SITE}/actus-plan.html` }, { "@type": "ListItem", position: 2, name: cleanSearchMetadata(article.title), item: url }] },
     ],
   };
   const paragraphs = article.content.split(/(?<=[.!?])\s+/).filter(Boolean).map((p) => `<p>${escapeHtml(p)}</p>`).join("\n");

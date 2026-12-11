@@ -1,11 +1,11 @@
 :root{--directory-pearl:210 30% 98%;--directory-ink:220 25% 16%;--directory-muted:220 12% 37%;--directory-border:210 25% 86%;--directory-rose:338 70% 40%;--directory-jade:162 85% 25%;--directory-violet:272 65% 40%;--directory-shadow:0 5px 16px hsl(var(--directory-ink)/.12)}
-.directory-page{--background:var(--directory-pearl);--foreground:var(--directory-ink);--card:var(--directory-pearl);--muted-foreground:var(--directory-muted);--border:var(--directory-border);--primary:var(--directory-jade);--primary-foreground:var(--directory-pearl);--accent:var(--directory-rose);--ring:var(--directory-jade);color:hsl(var(--directory-ink));background:hsl(var(--directory-pearl)/.93);font-family:Manrope,Arial,sans-serif;letter-spacing:0;min-height:100vh}
+.directory-page{--background:var(--directory-pearl);--foreground:var(--directory-ink);--card:var(--directory-pearl);--muted-foreground:var(--directory-muted);--border:var(--directory-border);--primary-foreground:var(--directory-pearl);color:hsl(var(--directory-ink));background:hsl(var(--directory-pearl)/.93);font-family:Manrope,Arial,sans-serif;letter-spacing:0;min-height:100vh}
 .directory-inner{max-width:1240px;margin:auto;padding:32px 24px 80px}
 .directory-title{font-family:Sora,Arial,sans-serif;font-size:36px;font-weight:700;line-height:1.2;margin:8px 0 12px;color:hsl(var(--directory-ink))}
 .directory-kicker{color:hsl(var(--directory-jade));font-weight:700;font-size:13px}
 .directory-page h2{font-family:Sora,Arial,sans-serif;font-weight:600;font-size:22px}.directory-page h3{font-weight:700;color:hsl(var(--directory-ink))}
 .directory-page .directory-muted{color:hsl(var(--directory-muted))}
-html body .theme-main-content .directory-page .directory-inner .directory-card button.directory-poster,html body .theme-main-content .directory-page .directory-inner .directory-banner-item button{border-radius:8px!important;box-shadow:none!important;background:hsl(var(--directory-border))!important;border:0!important;backdrop-filter:none!important;transform:none!important}
+html body .theme-main-content .directory-page .directory-inner .directory-card button.directory-poster,html body .theme-main-content .directory-page .directory-inner .directory-banner-item button{border-radius:12px!important;box-shadow:none!important;background:hsl(var(--directory-border))!important;border:4px solid color-mix(in srgb,var(--directory-accent) 55%,white)!important;backdrop-filter:none!important;transform:none!important}
 .directory-page .directory-poster,.directory-page .directory-banner-item button{border-radius:8px!important;box-shadow:none!important;transform:none!important}.directory-page .directory-poster img,.directory-page .directory-banner-item img{border-radius:8px!important}.directory-page .directory-pill{color:hsl(var(--directory-jade))!important}.directory-page .directory-pill[aria-pressed=true]{color:hsl(var(--directory-rose))!important}.directory-page .directory-search input{color:hsl(var(--directory-ink))!important;text-shadow:none!important}.directory-page .directory-search input::placeholder{color:hsl(var(--directory-muted))!important}
 .directory-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:20px 0;border-block:1px solid hsl(var(--directory-border));margin:24px 0}
 .directory-search{position:relative;flex:1;min-width:200px}.directory-search svg{position:absolute;left:14px;top:14px}.directory-search input{padding-left:42px;height:48px;background:hsl(var(--directory-pearl)/.95);color:hsl(var(--directory-ink));border-color:hsl(var(--directory-border))}
@@ -33,26 +33,56 @@ html body .theme-main-content .directory-page .directory-inner .directory-card b
   --directory-glass-white: 0 0% 100%;
   --directory-glass-surface: radial-gradient(ellipse 15% 85% at 6% 42%, hsl(var(--directory-glass-white)/.88), transparent 82%), radial-gradient(ellipse 16% 78% at 94% 65%, hsl(var(--directory-glass-white)/.58), transparent 85%), linear-gradient(180deg, hsl(var(--directory-glass-white)/.82), hsl(var(--directory-glass-white)/.32) 15%, transparent 38%, transparent 63%, hsl(var(--directory-glass-white)/.16) 80%, hsl(var(--directory-glass-white)/.7)), linear-gradient(155deg, hsl(var(--directory-glass-a)/.8), hsl(var(--directory-glass-b)/.68) 55%, hsl(var(--directory-glass-c)/.72));
   --directory-glass-rim: conic-gradient(from 115deg, hsl(var(--directory-glass-white)), hsl(var(--directory-glass-b)), hsl(var(--directory-glass-c)), hsl(var(--directory-glass-white)), hsl(var(--directory-glass-a)));
-  --directory-glass-depth: inset 0 2px 1px hsl(var(--directory-glass-white)/.96), inset 0 6px 9px hsl(var(--directory-glass-white)/.26), inset 0 -3px 2px hsl(var(--directory-glass-white)/.8), 0 3px 0 hsl(var(--directory-jade)/.7), 0 5px 0 -1px hsl(var(--directory-glass-white)/.68), 0 9px 12px hsl(var(--directory-ink)/.18);
+  --directory-glass-depth: inset 0 2px 1px hsl(var(--directory-glass-white)/.96), inset 0 6px 9px hsl(var(--directory-glass-white)/.28), inset 0 -3px 2px hsl(var(--directory-glass-white)/.8), 0 3px 0 color-mix(in srgb, var(--directory-accent) 72%, transparent), 0 6px 0 -1px hsl(var(--directory-glass-white)/.78), 0 10px 14px hsl(var(--directory-ink)/.28), 0 0 12px color-mix(in srgb, var(--directory-accent) 18%, transparent);
 }
-.directory-static nav a, .directory-static .pg a, .directory-static .pg b, .directory-static .directory-static-search button {
-  background-image: var(--directory-glass-surface), var(--directory-glass-rim);
-  background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
-  background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
-  border: 2px solid transparent;
-  box-shadow: var(--directory-glass-depth);
-  color: hsl(var(--directory-glass-white));
-  text-shadow: 0 -1px 0 hsl(var(--directory-glass-white)/.95), 0 1px 0 hsl(var(--directory-glass-a)), 0 2px 0 hsl(var(--directory-glass-b));
+.directory-page button:not([data-no-glass]):not(.ambience-swatch),
+.directory-page .directory-inner > a[href],
+.directory-page a.directory-version-link,
+.directory-static a:not(.static-reel a),
+.directory-static button,
+.directory-static .pg b {
+  background-image: var(--directory-glass-surface), var(--directory-glass-rim) !important;
+  background-origin: padding-box, padding-box, padding-box, padding-box, border-box !important;
+  background-clip: padding-box, padding-box, padding-box, padding-box, border-box !important;
+  border: 2px solid transparent !important;
+  box-shadow: var(--directory-glass-depth) !important;
+  border-radius: 999px !important;
+  color: hsl(var(--directory-ink)) !important;
+  text-shadow: 0 1px 0 hsl(var(--directory-glass-white)/.92) !important;
   text-decoration: none;
   font-weight: 700;
 }
+.directory-page .directory-inner > a[href],
+.directory-page a.directory-version-link,
+.directory-static a:not(.static-reel a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 16px;
+}
+.directory-page button:not([data-no-glass]):not(.ambience-swatch):hover,
+.directory-page .directory-inner > a[href]:hover,
+.directory-page a.directory-version-link:hover,
+.directory-static a:not(.static-reel a):hover,
+.directory-static button:hover {
+  box-shadow: inset 0 2px 1px hsl(var(--directory-glass-white)), inset 0 -2px 3px color-mix(in srgb, var(--directory-accent) 32%, transparent), 0 3px 0 color-mix(in srgb, var(--directory-accent) 72%, transparent), 0 10px 16px hsl(var(--directory-ink)/.3), 0 0 14px color-mix(in srgb, var(--directory-accent) 22%, transparent) !important;
+}
+.directory-page .directory-pill[aria-pressed="true"],
+.directory-page .directory-pill[aria-current="page"],
+.directory-static .pg b {
+  background-image: linear-gradient(145deg, color-mix(in srgb, var(--directory-accent) 25%, transparent), hsl(var(--directory-glass-white)/.9)), var(--directory-glass-rim) !important;
+  border-color: color-mix(in srgb, var(--directory-accent) 55%, transparent) !important;
+  color: hsl(var(--directory-ink)) !important;
+}
+.directory-static a:focus-visible { outline: 2px solid var(--directory-accent); outline-offset: 3px; }
 .directory-static .directory-static-search input {
   border-color: hsl(var(--directory-glass-b)/.65);
   box-shadow: inset 0 2px 2px hsl(var(--directory-glass-white)/.75), 0 3px 0 hsl(var(--directory-jade)/.2);
 }
 .directory-static :is(nav a, .pg a, button, input):focus-visible { outline: 2px solid hsl(var(--directory-jade)); outline-offset: 3px; }
 /* --- 08/12 : le vert fixe laisse la place à la couleur du panneau, les affiches deviennent des cartes vivantes --- */
-.directory-page{--directory-accent:var(--nav-theme-accent-2,var(--nav-theme-accent,hsl(var(--directory-ink))));--directory-jade:var(--directory-accent)}
+.directory-page{--directory-accent:hsl(var(--primary));--directory-glass-a:var(--primary);--directory-glass-b:var(--primary);--directory-glass-c:var(--primary)}
 .directory-page .directory-pill,.directory-static .directory-static-search button{color:var(--directory-accent)!important}
 .directory-page .directory-kicker{color:var(--directory-accent)}
 .directory-page .directory-search input{border-color:var(--directory-accent)!important;background:hsl(var(--directory-pearl)/.95)!important}
@@ -65,67 +95,27 @@ html body .theme-main-content .directory-page .directory-inner .directory-card b
 .directory-page .directory-card:hover .directory-poster,.directory-page .directory-card:focus-within .directory-poster,.directory-page .directory-banner-item:hover button,.directory-page .directory-banner-item:focus-within button{transform:translateY(-6px) scale(1.03)!important;box-shadow:0 18px 34px -16px var(--directory-accent)!important}
 .directory-page .directory-card:hover .directory-poster img,.directory-page .directory-banner-item:hover img{box-shadow:0 22px 40px -18px var(--directory-accent)}
 .directory-page .directory-poster:focus-visible,.directory-page .directory-banner-item button:focus-visible{outline:2px solid var(--directory-accent);outline-offset:3px}
+html body .theme-main-content .directory-page .directory-inner .directory-card button.directory-poster,
+html body .theme-main-content .directory-page .directory-inner .directory-banner-item button {
+  box-shadow: inset 0 0 0 2px hsl(var(--directory-glass-white)/.84), inset 0 2px 6px hsl(var(--directory-ink)/.18), 0 5px 0 color-mix(in srgb, var(--directory-accent) 56%, transparent), 0 8px 0 -2px hsl(var(--directory-glass-white)/.82), 0 14px 20px hsl(var(--directory-ink)/.28) !important;
+}
+html body .theme-main-content .directory-page .directory-inner .directory-card:hover button.directory-poster,
+html body .theme-main-content .directory-page .directory-inner .directory-banner-item:hover button {
+  box-shadow: inset 0 0 0 2px hsl(var(--directory-glass-white)/.9), inset 0 2px 6px hsl(var(--directory-ink)/.14), 0 6px 0 color-mix(in srgb, var(--directory-accent) 68%, transparent), 0 10px 0 -2px hsl(var(--directory-glass-white)/.86), 0 19px 27px hsl(var(--directory-ink)/.32), 0 0 18px color-mix(in srgb, var(--directory-accent) 24%, transparent) !important;
+}
+.directory-page .repertoire-coverflow [data-testid^="coverflow-card-"] {
+  border: 4px solid color-mix(in srgb, var(--directory-accent) 55%, white) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 0 0 2px hsl(var(--directory-glass-white)/.82), inset 0 3px 7px hsl(var(--directory-ink)/.2), 0 5px 0 color-mix(in srgb, var(--directory-accent) 58%, transparent), 0 9px 0 -2px hsl(var(--directory-glass-white)/.75), 0 18px 24px hsl(var(--directory-ink)/.34) !important;
+}
+.directory-page .repertoire-coverflow [data-testid^="coverflow-card-"]:hover {
+  box-shadow: inset 0 0 0 2px hsl(var(--directory-glass-white)/.9), inset 0 3px 7px hsl(var(--directory-ink)/.16), 0 6px 0 color-mix(in srgb, var(--directory-accent) 68%, transparent), 0 10px 0 -2px hsl(var(--directory-glass-white)/.84), 0 22px 30px hsl(var(--directory-ink)/.38) !important;
+}
+.directory-static .static-reel a {
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--directory-accent) 50%, transparent), 0 10px 16px hsl(var(--directory-ink)/.24);
+}
 /* Modes d'affichage : pleine page (défaut), colonne, carrousel */
 .directory-page[data-layout="pleine"] .directory-inner,.directory-page[data-layout="carrousel"] .directory-inner{max-width:none;padding:32px 3vw 90px}
 .directory-reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 4px 22px;will-change:transform}
 .directory-reel>*{min-width:190px;max-width:220px;flex-shrink:0;scroll-snap-align:start}
 .directory-reel img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:14px}
-
-/* Keep the pearl page background while placing white reading text on dark panels. */
-.repertoire-white-text,.directory-static{
-  --directory-pearl:210 30% 98%;
-  --directory-ink:0 0% 98%;
-  --directory-muted:0 0% 82%;
-  --directory-border:220 15% 27%;
-  --directory-rose:338 82% 76%;
-  --directory-jade:162 64% 68%;
-  --directory-violet:272 72% 78%;
-  --directory-shadow:0 6px 18px hsl(220 35% 3%/.56);
-  --directory-accent:hsl(var(--directory-jade));
-  --directory-glass-a:162 55% 22%;
-  --directory-glass-b:184 54% 25%;
-  --directory-glass-c:320 46% 31%;
-  --directory-glass-surface:linear-gradient(145deg,hsl(220 22% 20%),hsl(220 22% 10%) 58%,hsl(var(--directory-border)/.9));
-}
-.repertoire-white-text .directory-inner,.repertoire-white-text.directory-dialog{
-  color:hsl(var(--directory-ink));
-  background:hsl(220 22% 10%/.96);
-  border:1px solid hsl(var(--directory-border));
-  border-radius:22px;
-  box-shadow:0 8px 22px hsl(220 35% 3%/.34);
-}
-.repertoire-white-text .directory-pill,.directory-static nav a,.directory-static .pg a,.directory-static .pg b,.directory-static .directory-static-search button{
-  color:hsl(var(--directory-ink))!important;
-  background:var(--directory-glass-surface)!important;
-  border:1px solid hsl(var(--directory-border));
-  box-shadow:inset 0 2px 0 hsl(var(--directory-glass-white)/.24),0 3px 0 hsl(var(--directory-glass-a)/.9),0 7px 16px hsl(220 35% 3%/.5);
-  text-decoration:none;
-}
-.directory-static header,.directory-static main,.directory-static footer{
-  color:hsl(var(--directory-ink));
-  background:hsl(220 22% 10%/.96);
-  border:1px solid hsl(var(--directory-border));
-  border-radius:20px;
-  box-shadow:0 8px 22px hsl(220 35% 3%/.34);
-}
-.directory-static header{
-  position:sticky;
-  top:0;
-  z-index:50;
-  background:hsl(220 22% 10%/.96);
-  border-bottom:1px solid hsl(var(--directory-border));
-  box-shadow:0 8px 20px hsl(220 35% 3%/.42);
-  backdrop-filter:blur(16px);
-}
-.directory-static .pg b{
-  color:hsl(var(--directory-ink))!important;
-  background:linear-gradient(145deg,hsl(var(--directory-jade)/.45),hsl(220 22% 10%))!important;
-}
-.repertoire-white-text .directory-search input,.directory-static .directory-static-search input{
-  color:hsl(var(--directory-ink))!important;
-  background:hsl(var(--directory-border)/.72)!important;
-  border-color:hsl(var(--directory-jade)/.7)!important;
-}
-.repertoire-white-text .directory-search input::placeholder,.directory-static .directory-static-search input::placeholder{
-  color:hsl(var(--directory-muted))!important;
-}

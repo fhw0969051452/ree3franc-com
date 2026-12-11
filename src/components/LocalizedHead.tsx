@@ -15,7 +15,7 @@ import { useLocale } from "@/contexts/LocaleContext";
 import { DEFAULT_SEARCH_IMAGE, SEARCH_IMAGE_WIDTH, SEARCH_IMAGE_HEIGHT } from "@/lib/searchMedia";
 import { SITE_ALIASES } from "@/lib/siteAliases";
 import { organizationNode, shopNodes } from "@/lib/seoGraph";
-import { SITE_BRAND } from "@/lib/seoI18n";
+import { cleanSearchMetadata, SITE_BRAND } from "@/lib/seoI18n";
 
 const PRIMARY_SITE = getSiteOrigin();
 const SOCIAL_PROFILES = ["https://www.youtube.com/channel/UC0T9pcWA9_lpdB6-ZucZYmw"];
@@ -114,7 +114,9 @@ export function LocalizedHead() {
   // points search engines at the home page instead of competing with it.
   const isLoginAlias = route === "/login";
   const effectiveRoute = isLoginAlias ? "/" : route;
-  const { title, description } = metaFor(locale, effectiveRoute);
+  const routeMeta = metaFor(locale, effectiveRoute);
+  const title = cleanSearchMetadata(routeMeta.title);
+  const description = cleanSearchMetadata(routeMeta.description);
   // Only pages that really are this route share its hreflang set; other paths
   // (Répertoire, trailer pages, 404) must not claim the home page's alternates.
   const bareSegments = location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
@@ -129,8 +131,8 @@ export function LocalizedHead() {
   const serviceLinks = serviceRoutes.map((serviceRoute) => {
     const serviceMeta = metaFor(locale, serviceRoute);
     return {
-      name: serviceMeta.title,
-      description: serviceMeta.description,
+      name: cleanSearchMetadata(serviceMeta.title),
+      description: cleanSearchMetadata(serviceMeta.description),
       url: `${PRIMARY_SITE}${localizedPath(serviceRoute, locale)}`,
     };
   });

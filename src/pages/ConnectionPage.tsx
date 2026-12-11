@@ -17,7 +17,7 @@ export default function ConnectionPage() {
             <Link to="/" className="connection-brand">
               <img src="/central-app-192-v33.png" alt="" width="56" height="56" className="connection-brand-mark h-14 w-14 rounded-2xl" />
               <span>
-                <span className="directory-kicker">CENTRAL 20158 · ESPACE MEMBRE</span>
+                <span className="directory-kicker">CENTRAL 20158</span>
                 <span className="directory-title block text-2xl">Central 20158</span>
               </span>
             </Link>

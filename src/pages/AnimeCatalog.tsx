@@ -16,6 +16,7 @@ import { TranslationToggleButton } from "@/components/TranslationToggleButton";
 import { StarRating } from "@/components/StarRating";
 import { AudioLanguageSwitcher } from "@/components/AudioLanguageSwitcher";
 import { API_BASE, API_HEADERS } from "@/lib/apiBase";
+import { cleanSearchMetadata } from "@/lib/seoI18n";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -1298,10 +1299,10 @@ export default function AnimeCatalog() {
     };
   }, []);
 
-  const seoTitle = selectedSeoMedia ? `${mediaTitle(selectedSeoMedia)} | Sélection · Central 20158 · animeofficiel` : "Sélection anime : séries et films | Central 20158 · animeofficiel";
-  const seoDescription = selectedSeoMedia
+  const seoTitle = cleanSearchMetadata(selectedSeoMedia ? `${mediaTitle(selectedSeoMedia)} | Sélection · Central 20158 · animeofficiel` : "Sélection anime : séries et films | Central 20158 · animeofficiel");
+  const seoDescription = cleanSearchMetadata(selectedSeoMedia
     ? `${mediaDescription(selectedSeoMedia)} — animeofficiel.com`
-    : "Sélection animeofficiel.com (Central 20158) : fiches, affiches et bandes-annonces de séries, films anime et manga.";
+    : "Sélection animeofficiel.com (Central 20158) : fiches, affiches et bandes-annonces de séries, films anime et manga.");
   const seoCanonical = selectedSeoMedia ? `${PRIMARY_SITE}/selection?anime=${selectedSeoMedia.id}` : `${PRIMARY_SITE}/selection`;
 
   return (
@@ -1323,7 +1324,7 @@ export default function AnimeCatalog() {
               "@context": "https://schema.org",
               "@type": "CreativeWork",
               "@id": `${seoCanonical}#anime-card`,
-              name: mediaTitle(selectedSeoMedia),
+              name: cleanSearchMetadata(mediaTitle(selectedSeoMedia)),
               description: seoDescription,
               url: seoCanonical,
               image: mediaImage(selectedSeoMedia),
@@ -1339,7 +1340,7 @@ export default function AnimeCatalog() {
               name: "Sélection anime Central 20158",
               numberOfItems: pagedItems.length,
               itemListElement: pagedItems.slice(0, 60).map((media, i) => {
-                const title = mediaTitle(media);
+                const title = cleanSearchMetadata(mediaTitle(media));
                 const image = mediaImage(media);
                 const url = `${PRIMARY_SITE}/selection?anime=${media.id}`;
                 return {
@@ -1350,8 +1351,8 @@ export default function AnimeCatalog() {
                     ? {
                         "@type": "VideoObject",
                         "@id": `${url}#trailer`,
-                        name: `${title} — Bande-annonce`,
-                        description: mediaDescription(media),
+                        name: cleanSearchMetadata(`${title} — Bande-annonce`),
+                        description: cleanSearchMetadata(mediaDescription(media)),
                         thumbnailUrl: TRAILER_CARD_IMAGE,
                         uploadDate: media.seasonYear ? `${media.seasonYear}-01-01` : "2020-01-01",
                         embedUrl: `https://www.youtube.com/embed/${media.trailer!.id}`,
@@ -1362,7 +1363,7 @@ export default function AnimeCatalog() {
                         "@type": "ImageObject",
                         "@id": `${url}#image`,
                         name: title,
-                        description: mediaDescription(media),
+                        description: cleanSearchMetadata(mediaDescription(media)),
                         contentUrl: image,
                         url,
                       },

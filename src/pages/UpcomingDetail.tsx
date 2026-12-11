@@ -5,6 +5,7 @@ import { ArrowLeft, Calendar, Star, Clapperboard } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
+import { cleanSearchMetadata } from "@/lib/seoI18n";
 
 const CACHE_KEY = "lovanet.cache.countdown.v2";
 const QUERY = `query ($id: Int) { Media(id: $id, type: ANIME) { id title { romaji english } coverImage { extraLarge large } bannerImage nextAiringEpisode { airingAt episode } genres format episodes duration season seasonYear averageScore description(asHtml: false) studios(isMain: true) { nodes { name } } trailer { id site } } }`;
@@ -41,10 +42,10 @@ export default function UpcomingDetail() {
     <PageShell className="min-h-screen pb-20 nav-theme-shell">
       {title && (
         <Helmet>
-          <title>{`${title} | Central 20158 · animeofficiel`}</title>
-          <meta name="description" content={`${clean(media.description).slice(0, 140)} — animeofficiel.com`} />
-          <meta property="og:title" content={`${title} | Central 20158 · animeofficiel`} />
-          <meta property="og:description" content={`${clean(media.description).slice(0, 140)} — animeofficiel.com`} />
+          <title>{cleanSearchMetadata(`${title} | Central 20158 · animeofficiel`)}</title>
+          <meta name="description" content={cleanSearchMetadata(`${clean(media.description).slice(0, 140)} — animeofficiel.com`)} />
+          <meta property="og:title" content={cleanSearchMetadata(`${title} | Central 20158 · animeofficiel`)} />
+          <meta property="og:description" content={cleanSearchMetadata(`${clean(media.description).slice(0, 140)} — animeofficiel.com`)} />
           <meta property="og:url" content={`https://gtgwhte.com${location.pathname}`} />
           <link rel="canonical" href={`https://gtgwhte.com${location.pathname}`} />
         </Helmet>

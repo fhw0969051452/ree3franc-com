@@ -4,7 +4,7 @@ import { Clapperboard, Gamepad2, Library, Sparkles, Tv } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { useLocale } from "@/contexts/LocaleContext";
 import { pageCopy } from "@/lib/pageCopy";
-import { cleanRubricSeo, metaFor, type RouteKey } from "@/lib/seoI18n";
+import { cleanRubricSeo, cleanSearchMetadata, metaFor, type RouteKey } from "@/lib/seoI18n";
 
 const links = ["/selection", "/moments", "/cinema", "/actus", "/magasin"];
 const icons = [Tv, Library, Clapperboard, Gamepad2, Sparkles];
@@ -17,8 +17,8 @@ export default function IndustryTopics() {
   return (
     <PageShell>
       <Helmet>
-        <title>{metadata.title}</title>
-        <meta name="description" content={metadata.description} />
+        <title>{cleanSearchMetadata(metadata.title)}</title>
+        <meta name="description" content={cleanSearchMetadata(metadata.description)} />
       </Helmet>
       <main className="industry-topics-page mx-auto max-w-6xl px-4 pb-24 pt-28 sm:px-6">
         <header className="mb-10 max-w-4xl">

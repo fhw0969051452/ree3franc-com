@@ -1,6 +1,6 @@
 import { MARKETPLACES, marketplacesOfKind } from "../data/marketplaces";
 import { SITE_ALIASES } from "./siteAliases";
-import { SITE_BRAND } from "./seoI18n";
+import { cleanSearchMetadata, SITE_BRAND } from "./seoI18n";
 
 /** Pure JSON-LD builders shared by the runtime head (LocalizedHead) and the static prerender. */
 export const SITE_URL = "https://gtgwhte.com";
@@ -37,8 +37,8 @@ export function shopNodes(pageUrl: string) {
   const entry = (m: (typeof MARKETPLACES)[number]) => ({
     "@type": "OfferCatalog",
     "@id": `${SITE_URL}/magasin#${m.id}`,
-    name: `${m.label} — ${SITE_BRAND}`,
-    description: m.tagline,
+    name: cleanSearchMetadata(`${m.label} — ${SITE_BRAND}`),
+    description: cleanSearchMetadata(m.tagline),
     url: `${SITE_URL}/magasin#${m.id}`,
   });
   const physical = marketplacesOfKind("physical").map(entry);

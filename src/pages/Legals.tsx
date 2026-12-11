@@ -2,10 +2,11 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { PageShell } from "@/components/PageShell";
 import { getSiteOrigin } from "@/lib/siteOrigin";
+import { cleanSearchMetadata } from "@/lib/seoI18n";
 
 const Legals = () => {
   useEffect(() => {
-    document.title = "Informations légales | Central 20158";
+    document.title = cleanSearchMetadata("Informations légales | Central 20158");
     const desc =
       "Informations légales et politique de confidentialité dédiées à Central 20158.";
     let meta = document.querySelector('meta[name="description"]');

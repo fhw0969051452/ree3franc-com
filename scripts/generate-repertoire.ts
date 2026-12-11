@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync, mkdirSync
 import { resolve } from "node:path";
 import searchImage from "../src/assets/search/central-search-default.png.asset.json";
 import { SITE_ALIASES } from "../src/lib/siteAliases";
-import { SITE_BRAND, cleanRubricSeo } from "../src/lib/seoI18n";
+import { SITE_BRAND, cleanRubricSeo, cleanSearchMetadata } from "../src/lib/seoI18n";
 import { loadState, saveState, syncState, signature, lastmodDate } from "./lib/trailer-state.mjs";
 import { youtubeVideoId } from "../src/lib/youtubeVideoId";
 import { writeTrailerDiscovery } from "./trailer-discovery.mjs";
@@ -15,6 +15,35 @@ const DEFAULT_SEARCH_IMAGE = `${BASE}${searchImage.url}`;
 const PUB = resolve(process.env.REPERTOIRE_PUBLIC ?? "public");
 const PER_PAGE = 100;
 const VERIFY = ["nRA_Yjav-lJh3q9ecwEhKlnszV76VzD1mlrFUX8fXak"];
+const writeRetryBuffer = new Int32Array(new SharedArrayBuffer(4));
+
+function writeTrailerPage(path: string, content: string) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      writeFileSync(path, content);
+      return;
+    } catch (error) {
+      const code = error && typeof error === "object" && "code" in error ? error.code : undefined;
+      if (process.platform !== "win32" || (code !== "UNKNOWN" && code !== "EUNKNOWN") || attempt >= 4) throw error;
+      Atomics.wait(writeRetryBuffer, 0, 0, 50 * (attempt + 1));
+    }
+  }
+}
+
+function cleanStructuredMetadata(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(cleanStructuredMetadata);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, child]) => [
+        key,
+        ["name", "headline", "description", "keywords", "alternativeHeadline"].includes(key) && typeof child === "string"
+          ? cleanSearchMetadata(child)
+          : cleanStructuredMetadata(child),
+      ]),
+    );
+  }
+  return value;
+}
 
 type Item = {
   title: string;
@@ -141,8 +170,8 @@ function shell(
     title = cleanRubricSeo(title);
     desc = cleanRubricSeo(desc);
   }
-  title = `${title} | ${SITE_BRAND} | Central 20158`;
-  desc = `${desc} ${SITE_BRAND}.`;
+  title = cleanSearchMetadata(`${title} | ${SITE_BRAND} | Central 20158`);
+  desc = cleanSearchMetadata(`${desc} ${SITE_BRAND}.`);
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${BASE}${path}">
 <meta name="google-adsense-account" content="ca-pub-6377816269623272">
@@ -153,7 +182,7 @@ ${VERIFY.map((v) => `<meta name="google-site-verification" content="${v}">`).joi
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${path}"><meta property="og:type" content="${opts.type ?? "website"}"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="${SITE_BRAND}"><meta property="og:image" content="${esc(opts.image ?? DEFAULT_SEARCH_IMAGE)}"><meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(opts.image ?? DEFAULT_SEARCH_IMAGE)}"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="fr" href="${BASE}${path}"><link rel="alternate" hreflang="x-default" href="${BASE}${path}">${extraHead}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/central-app-32-v33.png"><link rel="apple-touch-icon" sizes="180x180" href="/central-app-180-v33.png">
 <link rel="stylesheet" href="/repertoire-theme.css">
-${[WEBSITE_LD, ...ld].map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("")}
+${[WEBSITE_LD, ...ld].map((x) => `<script type="application/ld+json">${JSON.stringify(cleanStructuredMetadata(x)).replace(/</g, "\\u003c")}</script>`).join("")}
 </head><body class="directory-page directory-static"><header><p class="directory-kicker">CENTRAL 20158 · COLLECTION</p><nav aria-label="Rubriques"><a href="/">Central 20158</a><a href="/repertoire">Répertoire</a>${RUBRICS.map((r) => `<a href="${pageUrl(r.slug, 1)}">${esc(r.name)}</a>`).join("")}<a href="/selection">Sélection</a><a href="/actus">Actus</a><a href="/magasin">Magasin</a><a href="/partenaires">Partenaires et services</a></nav><form class="directory-static-search" action="/repertoire" method="get" role="search"><input type="search" name="q" placeholder="Titre, résumé, année…" aria-label="Rechercher dans le Répertoire"><button type="submit">⌕ Rechercher</button></form></header><main>${body}${path.startsWith("/repertoire") || path.startsWith("/trailer") ? `<section aria-label="Services Central 20158"><h2>Services Central 20158</h2><nav class="cta"><a href="/magasin">Magasin →</a><a href="/selection">Sélection anime →</a><a href="/actus">Actus →</a><a href="/nous-ecrire">Contact →</a><a href="/partenaires">Partenaires et services →</a></nav></section>` : ""}</main><footer><p>© Central 20158 — <a href="/">Ouvrir le site</a> · <a href="/repertoire-plan.html">Plan du répertoire</a></p></footer></body></html>`;
 }
 
@@ -166,7 +195,7 @@ function main() {
       slug: "films",
       name: "Films",
       schema: "Movie",
-      intro: "Films du Cinéma Central 20158 : affiches, résumés et bandes-annonces classés par catégorie.",
+      intro: "Films du Cinéma Central 20158.",
       items: load("films"),
     },
     {
@@ -356,7 +385,7 @@ function main() {
         158,
       );
       const vid = `<meta property="og:video" content="${embed}"><meta property="og:video:secure_url" content="${embed}"><meta property="og:video:type" content="text/html"><meta property="og:video:width" content="1280"><meta property="og:video:height" content="720">`;
-      writeFileSync(
+      writeTrailerPage(
         resolve(PUB, path.replace(/^\//, "")),
         shell(
           `Bande-annonce ${i.title}${yr}`,

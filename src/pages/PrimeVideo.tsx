@@ -27,6 +27,7 @@ import { useCardTranslator } from "@/hooks/useCardTranslator";
 import { useLocale } from "@/contexts/LocaleContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { API_HEADERS } from "@/lib/apiBase";
+import { cleanSearchMetadata } from "@/lib/seoI18n";
 import { mergeCatalogStore, readCatalogStore } from "@/lib/catalogStore";
 import { startFloatingVideoResize } from "@/lib/floatingVideoFrame";
 import { dailyMovie, mergeDailyItems, useDailyCatalogue } from '@/lib/dailyCatalogue';
@@ -695,8 +696,8 @@ const PrimeVideo = () => {
                     ? {
                         "@type": "VideoObject",
                         "@id": `${url}#trailer`,
-                        name: `${anime.title} — Bande-annonce`,
-                        description: (anime.description || anime.title).slice(0, 500),
+                        name: cleanSearchMetadata(`${anime.title} — Bande-annonce`),
+                        description: cleanSearchMetadata((anime.description || anime.title).slice(0, 500)),
                         thumbnailUrl: TRAILER_CARD_IMAGE,
                         uploadDate: anime.year ? `${anime.year}-01-01` : "2020-01-01",
                         embedUrl: `https://www.youtube.com/embed/${anime.trailerId}`,
@@ -706,8 +707,8 @@ const PrimeVideo = () => {
                     : {
                         "@type": "ImageObject",
                         "@id": `${url}#image`,
-                        name: anime.title,
-                        description: (anime.description || anime.title).slice(0, 500),
+                        name: cleanSearchMetadata(anime.title),
+                        description: cleanSearchMetadata((anime.description || anime.title).slice(0, 500)),
                         contentUrl: image,
                         url,
                       },

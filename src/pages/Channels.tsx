@@ -15,6 +15,7 @@ import { CHANNEL_GALLERY, ChannelGallery } from "@/components/ChannelShowcase";
 import { ChannelIdentity, OfficialChannelPlayer, SourceActions, type PublicChannel as Channel, type PublicChannelItem as Item } from "@/components/ChannelWorkspace";
 import { toast } from "sonner";
 import { FunctionsHttpError } from "@supabase/supabase-js";
+import { cleanSearchMetadata } from "@/lib/seoI18n";
 const KINDS = [{ id: "video", label: "Vidéos" }, { id: "film", label: "Films" }, { id: "music", label: "Musiques" }];
 
 function AdminForms({ channels, onDone }: { channels: Channel[]; onDone: () => void }) {
@@ -70,7 +71,7 @@ export default function Channels() {
       name: channel.platform === "youtube" ? channelDisplayName(channel.name, channel.url) : channel.name,
     })) as unknown as Channel[]); setItems((i.data ?? []).filter(isVisibleChannelPublication)); setLoading(false);
   }, []);
-  useEffect(() => { document.title = "Nos chaînes — vidéos et musiques | Central 20158"; load(); }, [load]);
+  useEffect(() => { document.title = cleanSearchMetadata("Nos chaînes — vidéos et musiques | Central 20158"); load(); }, [load]);
   useEffect(() => {
     if (!open) return;
     const close = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(null); };

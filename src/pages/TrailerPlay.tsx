@@ -9,6 +9,7 @@ import TrailerVersionChips, { useTrailerVersions } from "@/components/TrailerVer
 import { useVariedDiscoveryCards } from "@/lib/carouselVariety";
 import { dailyDirectoryItem, loadDailyCatalogue } from '@/lib/dailyCatalogue';
 import { titleImages } from '@/lib/trailerPresentation';
+import { cleanSearchMetadata } from "@/lib/seoI18n";
 
 // Dedicated playback page for the trailer long tail: reads the per-rubric
 // manifest generated at build time (public/trailer-catalog/<rubric>.json) and
@@ -72,8 +73,8 @@ export default function TrailerPlay() {
     const ld = {
       "@context": "https://schema.org",
       "@type": "VideoObject",
-      name: `${entry.t} — bande-annonce`,
-      description: entry.d || `Bande-annonce de ${entry.t} sur Central 20158.`,
+      name: cleanSearchMetadata(`${entry.t} — bande-annonce`),
+      description: cleanSearchMetadata(entry.d || `Bande-annonce de ${entry.t} sur Central 20158.`),
       thumbnailUrl: trailerSearchImage(entry.i),
       ...(embed ? { embedUrl: embed } : {}),
       uploadDate: `${entry.y || "2024"}-01-01`,
@@ -92,10 +93,10 @@ export default function TrailerPlay() {
   return (
     <main className="directory-page"><div className="directory-inner max-w-4xl">
       <Helmet>
-        <title>{`Bande-annonce ${entry?.t ?? displayTitle}${entry?.y ? ` (${entry.y})` : ""} | Central 20158 · animeofficiel`}</title>
-        <meta name="description" content={`${entry?.d?.slice(0, 150) || `Bande-annonce ${entry?.t ?? displayTitle}`} — animeofficiel.com`} />
-        <meta property="og:title" content={`Bande-annonce ${entry?.t ?? displayTitle} | Central 20158 · animeofficiel`} />
-        <meta property="og:description" content={`${entry?.d?.slice(0, 150) || `Bande-annonce ${entry?.t ?? displayTitle}`} — animeofficiel.com`} />
+        <title>{cleanSearchMetadata(`Bande-annonce ${entry?.t ?? displayTitle}${entry?.y ? ` (${entry.y})` : ""} | Central 20158 · animeofficiel`)}</title>
+        <meta name="description" content={cleanSearchMetadata(`${entry?.d?.slice(0, 150) || `Bande-annonce ${entry?.t ?? displayTitle}`} — animeofficiel.com`)} />
+        <meta property="og:title" content={cleanSearchMetadata(`Bande-annonce ${entry?.t ?? displayTitle} | Central 20158 · animeofficiel`)} />
+        <meta property="og:description" content={cleanSearchMetadata(`${entry?.d?.slice(0, 150) || `Bande-annonce ${entry?.t ?? displayTitle}`} — animeofficiel.com`)} />
         {entry === null && <meta name="robots" content="noindex,follow" />}
         {entry === null && <meta name="googlebot" content="noindex,follow" />}
         <meta property="og:url" content={`https://gtgwhte.com/lecture/${rubricSlug}/${itemSlug}`} />

@@ -14,6 +14,7 @@ import { useCart } from "@/context/CartContext";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { addBlock, BLOCK_LABELS, defaultStoreLayout, loadStoreLayout, moveBlock, publishStoreLayout, type StoreBlockType, type StoreLayout } from "@/lib/storeLayout";
 import type { ShopProduct } from "@/data/shopProducts";
+import { cleanSearchMetadata } from "@/lib/seoI18n";
 import "./ShopPage.css";
 
 /** Page personnelle d'une boutique, construite par blocs ordonnables. */
@@ -48,7 +49,7 @@ const StorePage = () => {
 
   return (
     <PageShell className="shop-pearl-page min-h-screen">
-      <Helmet><title>{meta.label} — Magasin | Central 20158</title><link rel="canonical" href={`https://gtgwhte.com/magasin/${storeId}`} /></Helmet>
+      <Helmet><title>{cleanSearchMetadata(`${meta.label} — Magasin | Central 20158`)}</title><link rel="canonical" href={`https://gtgwhte.com/magasin/${storeId}`} /></Helmet>
       <div className="shop-neon-scope mx-auto max-w-6xl space-y-4 px-3 py-4 sm:px-5" data-testid={`store-page-${storeId}`} style={{ ["--store-accent" as string]: accent }}>
         <div className="flex flex-wrap items-center gap-2">
           <Link to="/magasin" className="shop-login-glass inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold"><ArrowLeft className="h-4 w-4" />Magasin</Link>

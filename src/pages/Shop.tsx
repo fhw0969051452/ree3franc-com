@@ -27,6 +27,7 @@ import { remoteDeleteProduct, remoteSaveSetting } from "@/lib/shopRemote";
 import { loadAppearance, loadMarketplaceConfigs, saveMarketplaceConfigs, SHOP_STORE_EVENT, type MarketplaceConfig } from "@/lib/shopStore";
 import { ShieldCheck, Truck as TruckIcon, RotateCcw, Headphones, Settings2, Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
 import { wishlistApi, recentApi } from "@/components/shop/WidgetDock";
+import { cleanSearchMetadata } from "@/lib/seoI18n";
 import "./ShopPage.css";
 
 import { useGamification } from "@/contexts/GamificationContext";
@@ -133,7 +134,7 @@ const Shop = () => {
   return (
     <PageShell className="shop-pearl-page min-h-screen">
       <Helmet>
-        <title>animeofficiel.com — {t("shop")} | Central 20158</title>
+        <title>{cleanSearchMetadata(`animeofficiel.com — ${t("shop")} | Central 20158`)}</title>
         
       </Helmet>
       <div className="directory-page relative isolate min-h-screen" style={{ backgroundColor: look.bgColor }} data-testid="shop-page-bg">

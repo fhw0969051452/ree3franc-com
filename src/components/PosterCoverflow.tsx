@@ -80,7 +80,7 @@ export default function PosterCoverflow({
           setOffsetClamped(offsetRef.current + velocity.current);
           velocity.current *= 0.92;
         } else if (autoRotate && !holding.current && !document.hidden && !reduced.matches) {
-          setOffsetClamped(offsetRef.current + 0.0025 * elapsed);
+          setOffsetClamped(offsetRef.current + 0.006 * elapsed);
         } else if (!holding.current && engaged.current) {
           velocity.current = 0;
           const target = Math.round(offsetRef.current);

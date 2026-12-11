@@ -1,6 +1,7 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
+import { cleanSearchMetadata } from "@/lib/seoI18n";
 
 const NotFound = () => {
   const location = useLocation();
@@ -13,7 +14,7 @@ const NotFound = () => {
     <div className="flex min-h-screen items-center justify-center bg-muted">
       {/* Unknown URLs answer 200 on a static host: tell crawlers not to index them. */}
       <Helmet>
-        <title>Page introuvable | Central 20158 · animeofficiel</title>
+        <title>{cleanSearchMetadata("Page introuvable | Central 20158 · animeofficiel")}</title>
         <meta name="robots" content="noindex,follow" />
         <meta name="googlebot" content="noindex,follow" />
       </Helmet>

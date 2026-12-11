@@ -3,7 +3,7 @@ import { X as CloseIcon, ArrowRight as ArrowRightIcon } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { Helmet } from "react-helmet-async";
-import { metaFor } from "@/lib/seoI18n";
+import { cleanSearchMetadata, metaFor } from "@/lib/seoI18n";
 import { useGamification } from "@/contexts/GamificationContext";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { usePiP } from "@/contexts/PiPContext";
@@ -566,8 +566,8 @@ function collectionJsonLd(items: NewsItem[]) {
     url: `${PRIMARY_SITE}/actus`,
     hasPart: items.slice(0, 18).map((item) => ({
       "@type": "NewsArticle",
-      headline: item.title,
-      description: item.description || item.excerpt,
+      headline: cleanSearchMetadata(item.title),
+      description: cleanSearchMetadata(item.description || item.excerpt || ""),
       articleBody: item.description || item.excerpt || item.title,
       inLanguage: "fr-FR",
       image: [seoImage(item.image)],
@@ -583,8 +583,8 @@ function articleJsonLd(item: NewsItem) {
   return {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    headline: item.title,
-    description: item.description || item.excerpt,
+    headline: cleanSearchMetadata(item.title),
+    description: cleanSearchMetadata(item.description || item.excerpt || ""),
     image: [seoImage(item.image)],
     datePublished: item.published_at,
     dateModified: item.published_at,
@@ -775,7 +775,7 @@ function NewsArchiveSubPage() {
   return (
     <PageShell className="actualites-monochrome">
       <Helmet>
-        <title>Archives des actus | Central 20158</title>
+        <title>{cleanSearchMetadata("Archives des actus | Central 20158")}</title>
         <meta name="description" content="Retrouvez et relisez manuellement les articles déjà consultés, conservés sur votre appareil." />
         <meta name="robots" content="noindex,follow" />
       </Helmet>
@@ -1079,13 +1079,13 @@ function Actualites() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [detail?.item, newsLang]);
 
-  const pageTitle = detail?.item
+  const pageTitle = cleanSearchMetadata(detail?.item
     ? `${detail.item.title} | Actus | gtgwhte.com | Central 20158`
-    : metaFor("fr", "/actus").title;
+    : metaFor("fr", "/actus").title);
 
-  const pageDescription = detail?.item
+  const pageDescription = cleanSearchMetadata(detail?.item
     ? `${stripHtml(detail.item.description || detail.item.excerpt || detail.item.content).slice(0, 150)} | gtgwhte.com`
-    : metaFor("fr", "/actus").description;
+    : metaFor("fr", "/actus").description);
 
   const canonical = detail?.item ? `${PRIMARY_SITE}/actus/${detail.item.slug}.html` : `${PRIMARY_SITE}/actus`;
   const detailParagraphs = useMemo(() => articleParagraphs(detail?.item), [detail]);

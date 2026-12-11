@@ -1,14 +1,15 @@
 import { PageShell } from "@/components/PageShell";
 import HomeTrailerShowcase from "@/components/HomeTrailerShowcase";
 import { MOMENTS_VIDEOS } from "@/lib/momentsVideos";
+import { cleanSearchMetadata } from "@/lib/seoI18n";
 
 const abs = (u: string) => (u.startsWith("http") ? u : `https://gtgwhte.com${u}`);
 const momentsJsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Moments — Central 20158 · gtgwhte.com",
+  name: cleanSearchMetadata("Moments — Central 20158 · gtgwhte.com"),
   itemListElement: MOMENTS_VIDEOS.map((v, i) => ({
-    "@type": "VideoObject", position: i + 1, name: v.name, description: v.description,
+    "@type": "VideoObject", position: i + 1, name: cleanSearchMetadata(v.name), description: cleanSearchMetadata(v.description),
     thumbnailUrl: abs(v.poster ?? "/central-app-1024-v33.png"), contentUrl: abs(v.url), uploadDate: "2026-12-08",
     embedUrl: "https://gtgwhte.com/moments", publisher: { "@type": "Organization", name: "Central 20158", url: "https://gtgwhte.com" },
   })),

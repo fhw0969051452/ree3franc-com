@@ -16,7 +16,7 @@ import { resolve, join } from "node:path";
 import type { Plugin } from "vite";
 import { organizationNode, shopNodes } from "../src/lib/seoGraph";
 import { MARKETPLACES } from "../src/data/marketplaces";
-import { metaFor, SITE_BRAND, SUPPORTED_LOCALES, DEFAULT_LOCALE, ROUTES, type Locale, type RouteKey } from "../src/lib/seoI18n";
+import { cleanSearchMetadata, metaFor, SITE_BRAND, SUPPORTED_LOCALES, DEFAULT_LOCALE, ROUTES, type Locale, type RouteKey } from "../src/lib/seoI18n";
 import { SITE_ALIASES } from "../src/lib/siteAliases";
 
 const OG_LOCALE: Record<Locale, string> = {
@@ -48,14 +48,16 @@ function navigationElements(locale: Locale) {
     return {
       "@type": "SiteNavigationElement",
       position: index + 1,
-      name: meta.title,
-      description: meta.description,
+      name: cleanSearchMetadata(meta.title),
+      description: cleanSearchMetadata(meta.description),
       url: `${SITE}${localizedPath(route, locale)}`,
     };
   });
 }
 
 function renderHead(locale: Locale, route: string, meta: Meta): string {
+  const title = cleanSearchMetadata(meta.title);
+  const description = cleanSearchMetadata(meta.description);
   const canonical = `${SITE}${localizedPath(route, locale)}`;
   const hreflangs = SUPPORTED_LOCALES.map(
     (l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${localizedPath(route, l)}" />`,
@@ -67,23 +69,23 @@ function renderHead(locale: Locale, route: string, meta: Meta): string {
     .join("\n    ");
 
   return [
-    `<title>${esc(meta.title)}</title>`,
-    `<meta name="description" content="${esc(meta.description)}" />`,
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(description)}" />`,
     `<link rel="canonical" href="${canonical}" />`,
-    `<meta property="og:title" content="${esc(meta.title)}" />`,
-    `<meta property="og:description" content="${esc(meta.description)}" />`,
+    `<meta property="og:title" content="${esc(title)}" />`,
+    `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${canonical}" />`,
     `<meta property="og:locale" content="${OG_LOCALE[locale]}" />`,
     ogAlt,
-    `<meta name="twitter:title" content="${esc(meta.title)}" />`,
-    `<meta name="twitter:description" content="${esc(meta.description)}" />`,
+    `<meta name="twitter:title" content="${esc(title)}" />`,
+    `<meta name="twitter:description" content="${esc(description)}" />`,
     hreflangs,
     xDefault,
     `<script type="application/ld+json">${JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebPage",
-      name: meta.title,
-      description: meta.description,
+      name: title,
+      description,
       url: canonical,
       inLanguage: locale,
       isPartOf: { "@type": "WebSite", "@id": "https://gtgwhte.com/#website" },
@@ -124,6 +126,10 @@ function noscriptBlock(locale: Locale, route: string, meta: Meta): string {
 
 export function rewriteHead(html: string, locale: Locale, route: string, meta: Meta): string {
   let out = html;
+  const seoMeta = {
+    title: cleanSearchMetadata(meta.title),
+    description: cleanSearchMetadata(meta.description),
+  };
   const imageUrl = `${SITE}${searchImage.url}`;
   out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
   out = out.replace(/<meta\b[^>]*\bname="keywords"[^>]*>/g, "");
@@ -132,11 +138,11 @@ export function rewriteHead(html: string, locale: Locale, route: string, meta: M
   out = out.replace(/(<meta\b[^>]*property="og:image:width"[^>]*content=")[^"]*(")/g, '$11792$2');
   out = out.replace(/(<meta\b[^>]*property="og:image:height"[^>]*content=")[^"]*(")/g, '$1768$2');
   // Replace the static <title>
-  out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(meta.title)}</title>`);
+  out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(seoMeta.title)}</title>`);
   // Replace the sitewide description
   out = out.replace(
     /<meta\b[^>]*\bname="description"[^>]*>/,
-    `<meta name="description" content="${esc(meta.description)}" />`,
+    `<meta name="description" content="${esc(seoMeta.description)}" />`,
   );
   // Swap html lang
   out = out.replace(/<html lang="[^"]*">/, `<html lang="${locale}"${RTL_LOCALES.has(locale) ? ' dir="rtl"' : ""}>`);
@@ -151,12 +157,12 @@ export function rewriteHead(html: string, locale: Locale, route: string, meta: M
   out = out.replace(/(\s*<link rel="alternate" hreflang="[^"]+"[^>]*>)+/g, "");
   // Replace og:title / og:description / og:url / twitter:title / twitter:description
   const replacements: Array<[RegExp, string]> = [
-    [/<meta\b[^>]*\bproperty="og:title"[^>]*>/g, `<meta property="og:title" content="${esc(meta.title)}" />`],
-    [/<meta\b[^>]*\bproperty="og:description"[^>]*>/g, `<meta property="og:description" content="${esc(meta.description)}" />`],
+    [/<meta\b[^>]*\bproperty="og:title"[^>]*>/g, `<meta property="og:title" content="${esc(seoMeta.title)}" />`],
+    [/<meta\b[^>]*\bproperty="og:description"[^>]*>/g, `<meta property="og:description" content="${esc(seoMeta.description)}" />`],
     [/<meta\b[^>]*\bproperty="og:url"[^>]*>/g, `<meta property="og:url" content="${canonical}" />`],
     [/<meta\b[^>]*\bproperty="og:site_name"[^>]*>/g, `<meta property="og:site_name" content="${SITE_BRAND}" />`],
-    [/<meta\b[^>]*\bname="twitter:title"[^>]*>/g, `<meta name="twitter:title" content="${esc(meta.title)}" />`],
-    [/<meta\b[^>]*\bname="twitter:description"[^>]*>/g, `<meta name="twitter:description" content="${esc(meta.description)}" />`],
+    [/<meta\b[^>]*\bname="twitter:title"[^>]*>/g, `<meta name="twitter:title" content="${esc(seoMeta.title)}" />`],
+    [/<meta\b[^>]*\bname="twitter:description"[^>]*>/g, `<meta name="twitter:description" content="${esc(seoMeta.description)}" />`],
   ];
   for (const [re, val] of replacements) {
     if (re.test(out)) {
@@ -174,7 +180,7 @@ export function rewriteHead(html: string, locale: Locale, route: string, meta: M
     ...SUPPORTED_LOCALES.filter((l) => l !== locale).map(
       (l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}" />`,
     ),
-    `<script type="application/ld+json">${JSON.stringify(staticGraph(locale, route, meta, canonical, imageUrl))}</script>`,
+    `<script type="application/ld+json">${JSON.stringify(staticGraph(locale, route, seoMeta, canonical, imageUrl))}</script>`,
   ].join("\n    ");
   out = out.replace("</head>", `    ${injected}\n  </head>`);
   const localizedNoScript = noscriptBlock(locale, route, meta);

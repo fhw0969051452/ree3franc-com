@@ -100,6 +100,10 @@ export function cleanRubricSeo(value: string): string {
 /** Primary searchable site name; Central 20158 remains a public brand alias. */
 export const SITE_BRAND = "gtgwhte.com";
 
+export function cleanSearchMetadata(value: string): string {
+  return value.replace(/[|—]/g, " ").replace(/\s+/g, " ").trim();
+}
+
 /**
  * Home-page title exactly as the owner wrote it: the brand, then the rubric rail.
  * It replaces the older "domain — topics | Central 20158" wording on every locale.

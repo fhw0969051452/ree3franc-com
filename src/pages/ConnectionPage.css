@@ -54,6 +54,10 @@
   text-shadow: 0 1px 8px rgb(0 0 0 / 45%);
 }
 
+.connection-page .auth-form-scope > h2 > button {
+  font-size: 1.125rem;
+}
+
 .connection-page .auth-form-scope .auth-field-notice,
 .connection-page .auth-form-scope .auth-field-notice * {
   -webkit-text-fill-color: currentColor;
