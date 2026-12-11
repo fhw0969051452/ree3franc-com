@@ -3,7 +3,9 @@ import { supabase } from '@/integrations/supabase/client';
 import type { TrailerVersion } from './trailerVersions';
 import type { DirectoryItem } from './repertoire';
 
-export type DailyTitle = { id: string; title: string; rubric: string; cover: string; year: string; description: string; genre: string; genres: string[]; releaseDate?: string; images: string[]; versions: TrailerVersion[]; aliases: string[]; source: string; sourceId?: string; updated: string };
+export type DailyVersion = TrailerVersion & { published?: string; thumbnail?: string; orientation?: 'vertical' };
+export type DailyTitle = { id: string; title: string; rubric: string; cover: string; year: string; description: string; genre: string; genres: string[]; releaseDate?: string; images: string[]; versions: DailyVersion[]; aliases: string[]; source: string; sourceId?: string; updated: string };
+export type DailyImportedVideo = { id: string; title: string; thumbnail: string; published?: string; platform: string; workTitle: string; orientation: 'landscape' | 'vertical' };
 const CACHE_KEY = 'central20158.daily-catalog.v1';
 const normalize = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 function cached(): DailyTitle[] { try { const v = JSON.parse(localStorage.getItem(CACHE_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } }
@@ -32,7 +34,36 @@ export async function dailyTitle(title: string): Promise<DailyTitle | undefined>
   return (await loadDailyCatalogue()).find(item => [item.title, ...item.aliases].some(name => normalize(name) === key));
 }
 export function dailyVideo(item: DailyTitle, locale = 'fr') {
-  return item.versions.find(v => v.lang === locale)?.id || item.versions[0]?.id;
+  const trailers = item.versions.filter(version => version.orientation !== 'vertical');
+  return trailers.find(version => version.lang === locale)?.id || trailers[0]?.id;
+}
+export function dailyImportedVideos(items: DailyTitle[]): DailyImportedVideo[] {
+  const videos = new Map<string, DailyImportedVideo>();
+  for (const item of items) {
+    for (const version of item.versions || []) {
+      if (!/^[\w-]{11}$/.test(version.id) || videos.has(version.id)) continue;
+      videos.set(version.id, {
+        id: version.id,
+        title: version.title || item.title,
+        thumbnail: version.thumbnail || item.cover,
+        published: version.published,
+        platform: version.p || item.source,
+        workTitle: item.title,
+        orientation: version.orientation === 'vertical' ? 'vertical' : 'landscape',
+      });
+    }
+  }
+  const timestamp = (published?: string) => {
+    const value = Date.parse(published || '');
+    return Number.isFinite(value) ? value : 0;
+  };
+  return [...videos.values()].sort((a, b) => timestamp(b.published) - timestamp(a.published));
+}
+export function dailyVerticalVideos(items: DailyTitle[]) {
+  return dailyImportedVideos(items).filter(video => video.orientation === 'vertical');
+}
+export function dailyTrailerVideos(items: DailyTitle[]) {
+  return dailyImportedVideos(items).filter(video => video.orientation === 'landscape');
 }
 export function dailyDirectoryItem(item: DailyTitle): DirectoryItem {
   const video = dailyVideo(item);

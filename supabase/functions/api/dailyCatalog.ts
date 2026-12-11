@@ -1,7 +1,7 @@
 import channels from './dailyChannels.json' with { type: 'json' };
-import { DAILY_LIMITS, explicitVersion, isTrailer, mergeVersions, providerWorkId, titleKey, trailerName, uniqueImages } from './dailyCatalogRules.ts';
+import { DAILY_LIMITS, explicitVersion, isImportableVideo, isVerticalVideo, mergeVersions, providerWorkId, titleKey, trailerName, uniqueImages } from './dailyCatalogRules.ts';
 
-type Version = { id: string; ver: string; lang: string; p: string; title: string; published: string };
+type Version = { id: string; ver: string; lang: string; p: string; title: string; published: string; thumbnail?: string; orientation?: 'vertical' };
 type Item = { id: string; title: string; rubric: string; cover: string; year: string; description: string; genre: string; genres: string[]; releaseDate?: string; images: string[]; versions: Version[]; aliases: string[]; source: string; sourceId?: string; providerId?: string; updated: string };
 type Channel = typeof channels[number];
 const clean = (s = '') => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
@@ -83,18 +83,19 @@ export async function runDailyCatalog() {
     const uploads = await mapBounded(channels.slice(0, DAILY_LIMITS.channels), async (channel: Channel) => {
       try {
         const data = await get(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=${DAILY_LIMITS.uploadsPerChannel}&playlistId=UU${channel.id.slice(2)}&key=${encodeURIComponent(key)}`);
-        return (data.items || []).filter((v: any) => isTrailer(v.snippet?.title || '')).map((v: any) => ({ channel, snippet: v.snippet, id: v.snippet.resourceId?.videoId }));
+        return (data.items || []).filter((v: any) => isImportableVideo(v.snippet?.title || '')).map((v: any) => ({ channel, snippet: v.snippet, id: v.snippet.resourceId?.videoId }));
       } catch (e) { warnings.push(`${channel.handle}: ${String(e)}`); return []; }
     });
     const changed = new Map<string, Item>();
     let added = 0;
     const cutoff = new Date(Date.now() - 30 * 86400000).toISOString();
-    const videos = uploads.flat().filter((video: any) => video.snippet.publishedAt >= cutoff).sort((a: any, b: any) => String(b.snippet.publishedAt).localeCompare(String(a.snippet.publishedAt)));
+    const videos = uploads.flat().filter((video: any) => video.snippet.publishedAt >= cutoff && isImportableVideo(video.snippet.title || '')).sort((a: any, b: any) => String(b.snippet.publishedAt).localeCompare(String(a.snippet.publishedAt)));
     for (const video of videos) {
       if (!/^[\w-]{11}$/.test(video.id || '')) continue;
       const title = trailerName(video.snippet.title);
       const lookup = titleKey(title); if (lookup.length < 3) continue;
       const provider = providerWorkId(video.snippet.description || '');
+      const vertical = isVerticalVideo(video.snippet.title || '');
       let item = (provider ? byProvider.get(provider) : undefined) || byTitle.get(lookup);
       if (!item) {
         const anime = video.channel.anime || /\banime\b|jojo|アニメ/i.test(video.snippet.title);
@@ -107,7 +108,7 @@ export async function runDailyCatalog() {
       if (!changed.has(item.id) && changed.size >= DAILY_LIMITS.updatedTitles) continue;
       if (!old && !changed.has(item.id)) added++;
       const base = changed.get(item.id) || { ...item, images: uniqueImages([...(old?.images || []), ...item.images]), versions: mergeVersions(old?.versions || [], item.versions) };
-      base.versions = mergeVersions(base.versions, [{ id: video.id, ver: explicitVersion(video.snippet.title), lang: video.channel.lang, p: video.channel.platform, title: video.snippet.title, published: video.snippet.publishedAt }]);
+      base.versions = mergeVersions(base.versions, [{ id: video.id, ver: explicitVersion(video.snippet.title), lang: video.channel.lang, p: video.channel.platform, title: video.snippet.title, published: video.snippet.publishedAt, thumbnail: video.snippet.thumbnails?.maxres?.url || video.snippet.thumbnails?.high?.url || video.snippet.thumbnails?.default?.url, ...(vertical ? { orientation: 'vertical' as const } : {}) }]);
       base.description ||= clean(video.snippet.description || '');
       base.aliases = [...new Set([...base.aliases, title])];
       if (provider) { base.providerId = provider; byProvider.set(provider, base); }

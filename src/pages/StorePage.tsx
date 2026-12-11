@@ -47,7 +47,7 @@ const StorePage = () => {
   if (!known) return <PageShell><p className="p-10 text-center">Boutique introuvable. <Link className="underline" to="/magasin">Retour au Magasin</Link></p></PageShell>;
 
   return (
-    <PageShell>
+    <PageShell className="shop-pearl-page min-h-screen">
       <Helmet><title>{meta.label} — Magasin | Central 20158</title><link rel="canonical" href={`https://gtgwhte.com/magasin/${storeId}`} /></Helmet>
       <div className="shop-neon-scope mx-auto max-w-6xl space-y-4 px-3 py-4 sm:px-5" data-testid={`store-page-${storeId}`} style={{ ["--store-accent" as string]: accent }}>
         <div className="flex flex-wrap items-center gap-2">

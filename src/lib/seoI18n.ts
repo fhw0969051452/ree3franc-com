@@ -26,6 +26,7 @@ export type RouteKey =
   | "/hub-gare"
   | "/selection"
   | "/prochainement"
+  | "/trailers"
   | "/cinema"
   | "/actus"
   | "/studio-ia"
@@ -47,6 +48,7 @@ export const ROUTES: RouteKey[] = [
   "/hub-gare",
   "/selection",
   "/prochainement",
+  "/trailers",
   "/cinema",
   "/actus",
   "/studio-ia",
@@ -61,6 +63,28 @@ export const ROUTES: RouteKey[] = [
 ];
 
 type Meta = { title: string; description: string };
+type BaseSeoRoute = Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare" | "/reset-password" | "/trailers">;
+
+const TRAILER_PAGE_META: Record<Locale, Meta> = {
+  fr: { title: "Trailers, Shorts et vidéos verticales | Central 20158", description: "Retrouvez les bandes-annonces, Shorts et vidéos verticales importés automatiquement depuis les chaînes officielles." },
+  en: { title: "Trailers, Shorts and vertical videos | Central 20158", description: "Browse trailers, Shorts and vertical videos automatically imported from official channels." },
+  es: { title: "Tráilers, Shorts y vídeos verticales | Central 20158", description: "Descubre tráilers, Shorts y vídeos verticales importados automáticamente desde canales oficiales." },
+  de: { title: "Trailer, Shorts und vertikale Videos | Central 20158", description: "Entdecke Trailer, Shorts und vertikale Videos, die automatisch von offiziellen Kanälen importiert werden." },
+  it: { title: "Trailer, Shorts e video verticali | Central 20158", description: "Scopri trailer, Shorts e video verticali importati automaticamente dai canali ufficiali." },
+  pt: { title: "Trailers, Shorts e vídeos verticais | Central 20158", description: "Descubra trailers, Shorts e vídeos verticais importados automaticamente de canais oficiais." },
+  ja: { title: "予告編・Shorts・縦型動画 | Central 20158", description: "公式チャンネルから自動で取り込んだ予告編、Shorts、縦型動画をご覧ください。" },
+  zh: { title: "预告片、Shorts 与竖屏视频 | Central 20158", description: "浏览从官方频道自动导入的预告片、Shorts 和竖屏视频。" },
+  ko: { title: "예고편, Shorts 및 세로 영상 | Central 20158", description: "공식 채널에서 자동으로 가져온 예고편, Shorts 및 세로 영상을 확인하세요." },
+  ar: { title: "إعلانات وShorts وفيديوهات عمودية | Central 20158", description: "تصفّح الإعلانات وShorts والفيديوهات العمودية المستوردة تلقائياً من القنوات الرسمية." },
+  hi: { title: "ट्रेलर, Shorts और वर्टिकल वीडियो | Central 20158", description: "आधिकारिक चैनलों से अपने-आप आयात किए गए ट्रेलर, Shorts और वर्टिकल वीडियो देखें।" },
+  ru: { title: "Трейлеры, Shorts и вертикальные видео | Central 20158", description: "Смотрите трейлеры, Shorts и вертикальные видео, автоматически импортированные с официальных каналов." },
+  tr: { title: "Fragmanlar, Shorts ve dikey videolar | Central 20158", description: "Resmî kanallardan otomatik olarak içe aktarılan fragmanları, Shorts videolarını ve dikey videoları keşfet." },
+  nl: { title: "Trailers, Shorts en verticale video's | Central 20158", description: "Bekijk trailers, Shorts en verticale video's die automatisch van officiële kanalen zijn geïmporteerd." },
+  pl: { title: "Zwiastuny, Shorts i pionowe filmy | Central 20158", description: "Odkrywaj zwiastuny, Shorts i pionowe filmy automatycznie importowane z oficjalnych kanałów." },
+  id: { title: "Trailer, Shorts, dan video vertikal | Central 20158", description: "Jelajahi trailer, Shorts, dan video vertikal yang diimpor otomatis dari kanal resmi." },
+  th: { title: "ตัวอย่าง Shorts และวิดีโอแนวตั้ง | Central 20158", description: "รับชมตัวอย่าง Shorts และวิดีโอแนวตั้งที่นำเข้าจากช่องทางการโดยอัตโนมัติ" },
+  vi: { title: "Trailer, Shorts và video dọc | Central 20158", description: "Khám phá trailer, Shorts và video dọc được tự động nhập từ các kênh chính thức." },
+};
 
 /** Editorial rubric wording only: never apply this to URLs or imported work titles. */
 export function cleanRubricSeo(value: string): string {
@@ -98,7 +122,7 @@ const HOME_DESCRIPTION: Partial<Record<Locale, string>> = {
 };
 
 // Route-level snippets used by search engines for each service page.
-const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare" | "/reset-password">, string>> = {
+const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<BaseSeoRoute, string>> = {
   fr: {
     "/": "Central 20158",
     "/moments": "Retrouvez les ^^=^^ de Central 20158 : sélections, scènes marquantes, nouveautés et découvertes autour de vos univers préférés.",
@@ -231,7 +255,7 @@ const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiq
 
 // Titles use " : " as separator (never em-dash). Homepage title matches the
 // exact wording requested by the brand.
-const TITLES: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare" | "/reset-password">, string>> = {
+const TITLES: Record<BaseLocale, Record<BaseSeoRoute, string>> = {
   fr: {
 "/": "Central 20158 | Central 20158",
     "/moments": "^^=^^ : sélections et nouveautés | Central 20158",
@@ -365,6 +389,10 @@ const TITLES: Record<BaseLocale, Record<Exclude<RouteKey, "/thematiques" | "/par
 function buildLocale(locale: Locale): Record<RouteKey, Meta> {
   const out = {} as Record<RouteKey, Meta>;
   for (const r of ROUTES) {
+    if (r === "/trailers") {
+      out[r] = TRAILER_PAGE_META[locale];
+      continue;
+    }
     if (r === "/hub-gare") {
       out[r] = {
         title: "Gare Centrale | Central 20158",
@@ -396,10 +424,10 @@ function buildLocale(locale: Locale): Record<RouteKey, Meta> {
       continue;
     }
     if ((BASE_LOCALES as readonly string[]).includes(locale)) {
-      const baseRoute = r as Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare" | "/reset-password">;
+      const baseRoute = r as BaseSeoRoute;
       out[r] = { title: TITLES[locale as BaseLocale][baseRoute], description: ROUTE_DESCRIPTIONS[locale as BaseLocale][baseRoute] };
     } else {
-      const [title, description] = EXTRA_SEO[locale as ExtraLocale][r as Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare" | "/reset-password">];
+      const [title, description] = EXTRA_SEO[locale as ExtraLocale][r as BaseSeoRoute];
       out[r] = { title, description };
     }
   }

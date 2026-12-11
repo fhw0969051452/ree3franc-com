@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DAILY_LIMITS, explicitVersion, isTrailer, mergeVersions, providerWorkId, titleKey, trailerName, uniqueImages } from '../../supabase/functions/api/dailyCatalogRules';
+import { DAILY_LIMITS, explicitVersion, isImportableVideo, isTrailer, isVerticalVideo, mergeVersions, providerWorkId, titleKey, trailerName, uniqueImages } from '../../supabase/functions/api/dailyCatalogRules';
 
 describe('bounded official daily import', () => {
   it('limits new titles to 24 and galleries to eight genuine unique images', () => {
@@ -21,6 +21,11 @@ describe('bounded official daily import', () => {
   it('excludes shorts and extracts a title without combining differently named works', () => {
     expect(isTrailer('Film — Bande-annonce VF')).toBe(true);
     expect(isTrailer('Film official trailer #shorts')).toBe(false);
+    expect(isVerticalVideo('Film — extrait officiel #Shorts')).toBe(true);
+    expect(isVerticalVideo('Official trailer — Film')).toBe(false);
+    expect(isImportableVideo('Film — extrait officiel #Shorts')).toBe(true);
+    expect(isImportableVideo('Film — Bande-annonce VF')).toBe(true);
+    expect(isImportableVideo('Film — interview')).toBe(false);
     expect(isTrailer('『薬屋』第59話予告')).toBe(false);
     expect(trailerName('Fallout — Official Trailer | Prime Video')).toBe('Fallout');
     expect(titleKey('Pokémon')).toBe('pokemon');

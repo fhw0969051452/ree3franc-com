@@ -131,7 +131,7 @@ const Shop = () => {
   };
 
   return (
-    <PageShell>
+    <PageShell className="shop-pearl-page min-h-screen">
       <Helmet>
         <title>animeofficiel.com — {t("shop")} | Central 20158</title>
         

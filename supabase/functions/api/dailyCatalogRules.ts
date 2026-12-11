@@ -1,6 +1,8 @@
 export const DAILY_LIMITS = { newTitles: 24, updatedTitles: 48, channels: 40, uploadsPerChannel: 15, images: 8, detailRequests: 12 } as const;
 export const titleKey = (s = '') => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+export const isVerticalVideo = (s: string) => /#shorts?\b|\[(?:shorts?|vertical(?:\s+video)?)\]|\((?:shorts?|vertical(?:\s+video)?)\)|\bshorts?\s*(?:[|–—-]|$)/i.test(s);
 export const isTrailer = (s: string) => /trailer|teaser|bande.?annonce|tráiler|予告|ティザー|예고|预告|fragman|ตัวอย่าง|إعلان|\bPV\b/i.test(s) && !/\bshorts?\b|recap|interview|reaction|making.of|behind the scenes|full episode|music video|character.?PV|キャラクターPV|第\d+話/i.test(s);
+export const isImportableVideo = (s: string) => isTrailer(s) || isVerticalVideo(s);
 export function trailerName(s: string) {
   return s.replace(/^[\s\[\(]*(?:official trailer|bande.?annonce|tráiler oficial)[\s\]\):–—-]*/i, '').split(/\s+[|–—]\s+|\s+-\s+/)[0].replace(/\s*[:(\[]?\s*(?:official|officiel|trailer|teaser|bande.?annonce|tráiler|VF\b|VOSTFR\b|Netflix\b|Prime Video\b).*$/i, '').replace(/[\s:([\]-]+$/, '').trim();
 }

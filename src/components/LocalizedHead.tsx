@@ -67,6 +67,7 @@ function breadcrumbFor(route: string, canonical: string) {
     "/magasin": "Magasin",
     "/selection": "Sélection Anime",
     "/prochainement": "Bientôt Nouveautés",
+    "/trailers": "Trailers, Shorts et vidéos verticales",
     "/cinema": "Cinéma",
     "/actus": "Actus",
     "/studio-ia": "Centralc20158",
@@ -124,7 +125,7 @@ export function LocalizedHead() {
   const socialImage = route === "/" ? HOME_SOCIAL_IMAGE : DEFAULT_SOCIAL_IMAGE;
   const canonicalPath = isLoginAlias ? localizedPath("/", locale) : (location.pathname.replace(/\/+$/, "") || "/");
   const canonical = `${PRIMARY_SITE}${canonicalPath}${deepSeoQuery}`;
-  const serviceRoutes = ["/", "/monde", "/magasin", "/cinema", "/actus", "/podium", "/thematiques", "/partenaires", "/connexion", "/nous-ecrire", "/legals"] as const;
+  const serviceRoutes = ["/", "/monde", "/magasin", "/cinema", "/trailers", "/actus", "/podium", "/thematiques", "/partenaires", "/connexion", "/nous-ecrire", "/legals"] as const;
   const serviceLinks = serviceRoutes.map((serviceRoute) => {
     const serviceMeta = metaFor(locale, serviceRoute);
     return {
@@ -145,6 +146,7 @@ export function LocalizedHead() {
           itemListElement: [
             { "@type": "Offer", name: "Magasin anime manga", url: `${PRIMARY_SITE}/magasin` },
             { "@type": "Offer", name: "Sélection anime", url: `${PRIMARY_SITE}/selection` },
+            { "@type": "Offer", name: "Trailers et Shorts", url: `${PRIMARY_SITE}/trailers` },
             { "@type": "Offer", name: "Espace client", url: `${PRIMARY_SITE}/connexion` },
           ],
         },

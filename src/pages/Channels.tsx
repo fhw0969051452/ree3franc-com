@@ -87,21 +87,21 @@ export default function Channels() {
   const primary = channels.filter(channel => channel.audience !== "discovery");
   const others = channels.filter(channel => channel.audience === "discovery");
   const selected = channels.find(channel => channel.id === current) ?? primary[0] ?? others[0];
-  const chip = (channel: Channel) => <Button key={channel.id} data-no-glass variant="ghost" aria-pressed={selected?.id === channel.id} onClick={() => setCurrent(channel.id)} className="channel-chip flex h-auto shrink-0 flex-col items-center gap-2 whitespace-normal rounded-xl p-3">
+  const chip = (channel: Channel) => <Button key={channel.id} data-no-glass variant="ghost" aria-pressed={selected?.id === channel.id} onClick={() => setCurrent(channel.id)} className="channel-chip glass3d-panel flex h-auto shrink-0 flex-col items-center gap-2 whitespace-normal rounded-xl p-3">
     {channel.avatar_url ? <img src={channel.avatar_url} alt="" className="h-16 w-16 rounded-full object-cover" /> : <Youtube className="h-12 w-12" />}
     <span className="block w-28 text-center text-xs font-semibold [overflow-wrap:anywhere]">{channel.name}</span>
   </Button>;
 
-  return <PageShell><div className="site-mode-pearl-panel mx-auto mb-8 mt-28 max-w-7xl space-y-8 border border-border px-4 py-8 md:px-8" id="channels-public-root" data-testid="channels-public-page">
-    <header><h1 className="flex items-center gap-3 text-3xl font-black md:text-4xl"><Radio className="h-8 w-8" />Nos chaînes</h1><p className="mt-2">Central 20158 · Choisissez une chaîne pour voir sa page</p></header>
-    <section id="nos-chaines" aria-label="Choisir une chaîne" className="scroll-mt-32 space-y-3">
-      <h2 className="text-lg font-bold">Nos chaînes</h2>
+  return <PageShell><div className="site-mode-pearl-panel glass3d-panel mx-auto mb-8 mt-28 max-w-7xl space-y-8 border border-border px-4 py-8 md:px-8" id="channels-public-root" data-testid="channels-public-page">
+    <header className="glass3d-panel rounded-2xl p-4"><h1 className="flex items-center gap-3 text-3xl font-black md:text-4xl"><Radio className="h-8 w-8" />Nos chaînes</h1><p className="mt-2">Central 20158 · Choisissez une chaîne pour voir sa page</p></header>
+    <section id="nos-chaines" aria-label="Choisir une chaîne" className="glass3d-panel scroll-mt-32 space-y-3 rounded-2xl p-4">
+      <h2 className="glass3d-panel inline-flex rounded-xl px-3 py-2 text-lg font-bold">Nos chaînes</h2>
       <div ref={primaryScroll} tabIndex={0} className="channel-free-scroll channel-horizontal-scroll">{primary.map(chip)}</div>
-      {others.length > 0 && <><h2 id="decouvertes" className="scroll-mt-32 text-lg font-bold">Autres chaînes à découvrir</h2><div ref={discoveryScroll} tabIndex={0} className="channel-free-scroll channel-horizontal-scroll">{others.map(chip)}</div></>}
+      {others.length > 0 && <><h2 id="decouvertes" className="glass3d-panel inline-flex scroll-mt-32 rounded-xl px-3 py-2 text-lg font-bold">Autres chaînes à découvrir</h2><div ref={discoveryScroll} tabIndex={0} className="channel-free-scroll channel-horizontal-scroll">{others.map(chip)}</div></>}
     </section>
     {loadError && <div role="alert" className="flex flex-wrap gap-3"><p>Les publications sont indisponibles pour le moment.</p><Button onClick={load} variant="outline">Réessayer</Button></div>}
     {loading && <p>Chargement…</p>}
-    {items.length > 0 && <section aria-label="Galerie" className="space-y-3"><h2 className="text-lg font-bold">Galerie</h2><ChannelGallery images={CHANNEL_GALLERY.slice(0, 3)} items={items} onOpen={setOpen} /></section>}
+    {items.length > 0 && <section aria-label="Galerie" className="glass3d-panel space-y-3 rounded-2xl p-4"><h2 className="glass3d-panel inline-flex rounded-xl px-3 py-2 text-lg font-bold">Galerie</h2><ChannelGallery images={CHANNEL_GALLERY.slice(0, 3)} items={items} onOpen={setOpen} /></section>}
     {selected && <ChannelProfile key={selected.id} channel={selected} items={items} onOpen={setOpen} />}
     {isAdmin && <><AdminForms channels={channels} onDone={load} /><Button disabled={importing} onClick={importChannels}><RefreshCw className={`mr-2 h-4 w-4 ${importing ? "animate-spin" : ""}`} />Synchroniser les chaînes</Button></>}
   </div>

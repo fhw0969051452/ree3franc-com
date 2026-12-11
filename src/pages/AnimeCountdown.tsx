@@ -17,7 +17,8 @@ import UpcomingTextColors from "@/components/UpcomingTextColors";
 import TrailerPresentation from "@/components/TrailerPresentation";
 import { Carousel3DSection } from "@/components/Carousel3DSection";
 import { useUpcomingFeed, type UpcomingMedia } from "@/lib/upcomingFeed";
-import { dailyAnime, mergeDailyItems, useDailyCatalogue } from '@/lib/dailyCatalogue';
+import { dailyAnime, dailyVerticalVideos, mergeDailyItems, useDailyCatalogue } from '@/lib/dailyCatalogue';
+import ImportedVideosSection from '@/components/ImportedVideosSection';
 
 type Media = UpcomingMedia;
 
@@ -45,6 +46,7 @@ function formatCountdown(seconds: number) {
 export default function AnimeCountdown() {
   const { items: storedItems, status: feedStatus, attempt: feedAttempt, loading, retryNow } = useUpcomingFeed();
   const daily = useDailyCatalogue();
+  const verticalVideos = useMemo(() => dailyVerticalVideos(daily.filter(i => i.rubric.endsWith('-anime'))), [daily]);
   const items = useMemo(() => mergeDailyItems<UpcomingMedia>(storedItems, daily.filter(i => i.rubric.endsWith('-anime') && (!i.releaseDate || i.releaseDate >= new Date().toISOString().slice(0, 10))).map(dailyAnime), i => i.title.english || i.title.romaji || ''), [storedItems, daily]);
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   
@@ -211,6 +213,7 @@ export default function AnimeCountdown() {
         <TrailerPresentation items={items} scope="upcoming" onSelect={openFloatingFromCard}>
           {items.length > 0 && <UpcomingAutoReader items={items.slice(0, 20)} />}
         </TrailerPresentation>
+        {verticalVideos.length > 0 && <ImportedVideosSection videos={verticalVideos} heading="vertical" allHref="/trailers" />}
         {items.length > 0 && (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="upcoming-article-grid">
             {items.slice(0, 30).map((m) => {

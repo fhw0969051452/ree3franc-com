@@ -19,6 +19,7 @@ import Contact from "./pages/Contact";
 import Legals from "./pages/Legals";
 import NotFound from "./pages/NotFound";
 import AnimeCountdown from "./pages/AnimeCountdown";
+import VerticalVideos from "./pages/VerticalVideos";
 import TrailerPlay from "./pages/TrailerPlay";
 import Repertoire from "./pages/Repertoire";
 import UpcomingDetail from "./pages/UpcomingDetail";
@@ -92,6 +93,7 @@ const APP_ROUTES: Array<{ path: string; element: JSX.Element }> = [
   { path: "/legals", element: <Legals /> },
   { path: "/podium", element: <Podium /> },
   { path: "/prochainement", element: <AnimeCountdown /> },
+  { path: "/trailers", element: <VerticalVideos /> },
   { path: "/prochainement/:id", element: <UpcomingDetail /> },
   { path: "/selection", element: <AnimeCatalog /> },
   { path: "/repertoire", element: <Repertoire /> },

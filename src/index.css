@@ -7289,6 +7289,16 @@ html body .help-bubble .help-bubble-hint {
   letter-spacing: 0;
 }
 
+.upcoming-text-preferences {
+  --upcoming-text-default: 0 0% 100%;
+}
+
+main .upcoming-text-preferences :is(h1, h2, h3, h4, p, span, li, a, button):not(:where(.upcoming-colour-picker *)) {
+  color: hsl(var(--upcoming-selected-text, var(--upcoming-text-default))) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: 0 1px 3px hsl(0 0% 0% / .45);
+}
+
 [data-text-colour="0"] { --upcoming-selected-text: var(--upcoming-text-default); --upcoming-accent: 210 25% 55%; }
 [data-text-colour="1"] { --upcoming-selected-text: 210 20% 94%; --upcoming-accent: 210 60% 68%; }
 [data-text-colour="2"] { --upcoming-selected-text: 220 16% 85%; --upcoming-accent: 220 60% 68%; }

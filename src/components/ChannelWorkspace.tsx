@@ -48,9 +48,9 @@ export function ChannelWorkspace({ id, title, music = false, items, channels, se
   const list = useMemo(() => items.filter(item => `${item.title} ${channels.find(channel => channel.id === item.channel_id)?.name ?? ''}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())), [items, channels, query]);
   const selected = items.find(item => item.id === selectedId) ?? list[0];
   const channel = channels.find(value => value.id === selected?.channel_id);
-  return <section id={id} className="scroll-mt-32 space-y-5 border-t border-border pt-6" aria-label={title}>
+  return <section id={id} className="glass3d-panel scroll-mt-32 space-y-5 rounded-2xl border-t border-border p-4 pt-6" aria-label={title}>
     <div className="flex flex-wrap items-center justify-between gap-4">
-      <h2 className="flex items-center gap-3 text-2xl font-bold">{music ? <Music2 /> : <Youtube />}{title}</h2>
+      <h2 className="glass3d-panel flex items-center gap-3 rounded-xl px-3 py-2 text-2xl font-bold">{music ? <Music2 /> : <Youtube />}{title}</h2>
       <div className="relative w-full sm:w-80"><Search className="absolute left-3 top-3 h-4 w-4" /><Input aria-label={`Rechercher dans ${title}`} placeholder={music ? 'Rechercher une musique…' : 'Rechercher une vidéo…'} value={query} onChange={event => setQuery(event.target.value)} className="pl-9" /></div>
     </div>
     <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -64,9 +64,9 @@ export function ChannelWorkspace({ id, title, music = false, items, channels, se
         </> : <div className="flex min-h-52 flex-col items-center justify-center gap-4 bg-muted/25 p-6"><ListMusic className="h-10 w-10" /><p>Aucune publication {music ? 'musicale ' : ''}pour cette sélection.</p><Button asChild variant="outline"><a href={music ? 'https://music.youtube.com/' : 'https://www.youtube.com/'} target="_blank" rel="noopener noreferrer">{music ? 'YouTube Music' : 'YouTube'}<ExternalLink className="ml-2 h-4 w-4" /></a></Button></div>}
       </div>
       <aside aria-label={`Liste ${title}`} className="min-w-0 space-y-3">
-        <h3 className="flex items-center gap-2 font-bold"><ListMusic className="h-4 w-4" />À découvrir · {list.length}</h3>
+        <h3 className="glass3d-panel inline-flex items-center gap-2 rounded-xl px-3 py-2 font-bold"><ListMusic className="h-4 w-4" />À découvrir · {list.length}</h3>
         <div ref={suggestionsRef} tabIndex={0} aria-label={`Suggestions ${title}`} className="channel-free-scroll channel-vertical-scroll space-y-3">
-          {list.map(item => <Button key={item.id} data-no-glass variant="ghost" aria-pressed={selected?.id === item.id} aria-label={`Choisir ${item.title}`} onClick={() => onSelect(item)} className="channel-suggestion flex h-auto w-full items-start justify-start gap-3 whitespace-normal rounded-lg p-2 text-left">
+          {list.map(item => <Button key={item.id} data-no-glass variant="ghost" aria-pressed={selected?.id === item.id} aria-label={`Choisir ${item.title}`} onClick={() => onSelect(item)} className="channel-suggestion glass3d-panel flex h-auto w-full items-start justify-start gap-3 whitespace-normal rounded-lg p-2 text-left">
             <img src={posterFor(item.media_url, item.poster_url) ?? undefined} alt="" loading="lazy" className={`${isShort(item) ? "aspect-[9/16] w-16" : "aspect-video w-28"} shrink-0 rounded object-cover`} />
             <span className="min-w-0 space-y-1"><span className="block break-words text-sm font-semibold [overflow-wrap:anywhere]">{item.title}</span><span className="block break-words text-xs text-muted-foreground">{channels.find(channel => channel.id === item.channel_id)?.name}</span></span>
           </Button>)}

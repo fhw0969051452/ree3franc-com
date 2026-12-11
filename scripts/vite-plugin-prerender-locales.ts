@@ -30,7 +30,7 @@ type Meta = { title: string; description: string };
 const SITE = "https://gtgwhte.com";
 const NAVIGATION_ROUTES: RouteKey[] = [
   "/", "/monde", "/magasin", "/cinema", "/actus", "/podium",
-  "/thematiques", "/partenaires", "/connexion", "/nous-ecrire", "/legals",
+  "/thematiques", "/partenaires", "/connexion", "/nous-ecrire", "/legals", "/trailers",
 ];
 
 function localizedPath(route: string, locale: Locale) {

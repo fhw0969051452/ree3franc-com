@@ -357,3 +357,28 @@ html:root body :is([data-testid="shop-page-bg"], .shop-neon-scope) .shop-rgb-but
 html:root body :is([data-testid="shop-page-bg"], .shop-neon-scope) .shop-pearl-active { box-shadow: 0 0 0 2px #f472b6, 0 0 16px #f472b6 !important; }
 html:root body :is([data-testid="shop-page-bg"], .shop-neon-scope) :is(input, select) { background: rgb(255 255 255 / .1) !important; color: #fff !important; border-color: #2dd4bf99 !important; }
 html:root body :is([data-testid="shop-page-bg"], .shop-neon-scope) [data-testid^="storefront-"] > div:first-child:not(:has(header)) { box-shadow: 0 0 20px -4px #2dd4bf; }
+
+html:root body main.shop-pearl-page,
+html:root body .directory-page[data-testid="shop-page-bg"] {
+  color: #263445 !important;
+  background-color: #f7f5f0 !important;
+  background-image:
+    radial-gradient(ellipse at 14% 5%, rgba(255, 255, 255, .98), transparent 38%),
+    radial-gradient(ellipse at 88% 28%, rgba(226, 232, 236, .8), transparent 42%),
+    radial-gradient(ellipse at 35% 92%, rgba(234, 229, 222, .72), transparent 46%),
+    linear-gradient(145deg, #fff 0%, #f8f7f3 50%, #ece9e3 100%) !important;
+  background-size: auto !important;
+  animation: none !important;
+}
+
+html:root body .directory-page[data-testid="shop-page-bg"]::before {
+  background:
+    radial-gradient(ellipse at 20% 16%, rgba(255, 255, 255, .6), transparent 34%),
+    radial-gradient(ellipse at 82% 70%, rgba(255, 255, 255, .48), transparent 38%);
+}
+
+.directory-page[data-testid="shop-page-bg"] > video,
+.directory-page[data-testid="shop-page-bg"] > img {
+  opacity: .1;
+  mix-blend-mode: multiply;
+}

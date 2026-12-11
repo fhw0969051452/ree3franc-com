@@ -28,18 +28,18 @@ export function ChannelProfile({ channel, items, onOpen }: { channel: PublicChan
   const shorts = own.filter(isShort);
   const music = own.filter(item => item.kind === 'music');
   const grid = (list: PublicChannelItem[], vertical = false) => list.length ? <div className={vertical ? 'grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6' : 'grid gap-4 sm:grid-cols-2 lg:grid-cols-4'}>
-    {list.map(item => <Button key={item.id} data-no-glass variant="ghost" onClick={() => onOpen(item)} className="channel-suggestion block h-auto w-full overflow-hidden whitespace-normal rounded-lg p-0 text-left">
+    {list.map(item => <Button key={item.id} data-no-glass variant="ghost" onClick={() => onOpen(item)} className="channel-suggestion glass3d-panel block h-auto w-full overflow-hidden whitespace-normal rounded-lg p-0 text-left">
       <img src={posterFor(item.media_url, item.poster_url) ?? undefined} alt="" loading="lazy" className={`${vertical ? 'aspect-[9/16]' : 'aspect-video'} w-full object-cover`} />
       <span className="block p-2 text-sm font-semibold [overflow-wrap:anywhere]">{item.title}</span>
     </Button>)}
   </div> : <p className="text-sm">Aucune publication dans cet onglet pour le moment.</p>;
 
-  return <article className="channel-profile space-y-5" aria-label={`Chaîne ${channel.name}`} data-testid="channel-profile">
+  return <article className="channel-profile glass3d-panel space-y-5 rounded-2xl p-4" aria-label={`Chaîne ${channel.name}`} data-testid="channel-profile">
     {channel.banner_url ? <ChannelShowcase image={{ src: channel.banner_url, alt: `Bannière de ${channel.name}`, size: 'large' }} items={own} onOpen={onOpen} /> : <div className="channel-banner-fallback aspect-[3/1] w-full rounded-xl" aria-hidden="true" />}
-    <header className="flex flex-col gap-4 sm:flex-row sm:items-center">
+    <header className="glass3d-panel flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center">
       {channel.avatar_url ? <img src={channel.avatar_url} alt="" className="h-24 w-24 shrink-0 rounded-full object-cover sm:h-32 sm:w-32" /> : <Youtube className="h-20 w-20" />}
       <div className="min-w-0 space-y-2">
-        <h2 className="flex flex-wrap items-center gap-2 text-2xl font-black [overflow-wrap:anywhere] md:text-3xl">{channel.name}
+        <h2 className="glass3d-panel flex flex-wrap items-center gap-2 rounded-xl px-3 py-2 text-2xl font-black [overflow-wrap:anywhere] md:text-3xl">{channel.name}
           {profile.verified && <span title={profile.verified === 'music' ? 'Chaîne d’artiste officielle' : 'Chaîne vérifiée'} className="inline-flex items-center gap-1 text-sm font-semibold">{profile.verified === 'music' ? <Music2 className="h-5 w-5" aria-label="Artiste officiel" /> : <BadgeCheck className="h-5 w-5" aria-label="Vérifiée" />}</span>}
         </h2>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"><span className="break-all">{handle}</span>
@@ -47,12 +47,12 @@ export function ChannelProfile({ channel, items, onOpen }: { channel: PublicChan
           {profile.videos != null && <span>{profile.videos} vidéos</span>}</p>
         {channel.description && <p className="line-clamp-2 max-w-3xl whitespace-pre-wrap text-sm">{channel.description}</p>}
         <div className="flex flex-wrap gap-2">
-          <Button asChild size="sm"><a href={`${channel.url}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer">S’abonner sur YouTube<ExternalLink className="ml-2 h-4 w-4" /></a></Button>
-          <Button asChild size="sm" variant="outline"><a href={channel.url} target="_blank" rel="noopener noreferrer">Ouvrir la chaîne<ExternalLink className="ml-2 h-4 w-4" /></a></Button>
+          <Button asChild size="sm" className="capture-pill"><a href={`${channel.url}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer">S’abonner sur YouTube<ExternalLink className="ml-2 h-4 w-4" /></a></Button>
+          <Button asChild size="sm" variant="outline" className="capture-pill"><a href={channel.url} target="_blank" rel="noopener noreferrer">Ouvrir la chaîne<ExternalLink className="ml-2 h-4 w-4" /></a></Button>
         </div>
       </div>
     </header>
-    <nav aria-label={`Onglets de ${channel.name}`} className="flex flex-wrap items-center gap-1 border-b border-border">
+    <nav aria-label={`Onglets de ${channel.name}`} className="glass3d-panel flex flex-wrap items-center gap-1 rounded-2xl border-b border-border p-3">
       {tabs.map(id => { const Icon = ICONS[id]; return <Button key={id} variant="ghost" size="sm" aria-pressed={current === id} onClick={() => setTab(id)} className={`channel-tab rounded-none border-b-2 ${current === id ? 'border-current' : 'border-transparent'}`}><Icon className="mr-1 h-4 w-4" />{LABELS[id]}</Button>; })}
       <div className="relative ml-auto w-full py-2 sm:w-64"><Search className="absolute left-3 top-5 h-4 w-4" /><Input aria-label={`Rechercher dans ${channel.name}`} placeholder="Rechercher sur la chaîne…" value={query} onChange={e => setQuery(e.target.value)} className="pl-9" /></div>
     </nav>
@@ -61,7 +61,7 @@ export function ChannelProfile({ channel, items, onOpen }: { channel: PublicChan
     {current === 'videos' && grid(videos)}
     {current === 'shorts' && grid(shorts, true)}
     {current === 'music' && <ChannelWorkspace id={`musique-${channel.id}`} title="Musiques" music items={music} channels={[channel]} selectedId={selected} activeId={active} onSelect={pick} />}
-    {current === 'playlists' && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{playlists.map(p => <a key={p.id} href={`https://www.youtube.com/playlist?list=${p.id}`} target="_blank" rel="noopener noreferrer" className="channel-suggestion block overflow-hidden rounded-lg">
+    {current === 'playlists' && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{playlists.map(p => <a key={p.id} href={`https://www.youtube.com/playlist?list=${p.id}`} target="_blank" rel="noopener noreferrer" className="channel-suggestion glass3d-panel block overflow-hidden rounded-lg">
       <span className="relative block">{p.thumbnail && <img src={p.thumbnail} alt="" loading="lazy" className="aspect-video w-full object-cover" />}<span className="absolute bottom-1 right-1 inline-flex items-center gap-1 rounded bg-background/85 px-2 text-xs"><Play className="h-3 w-3" />{p.count} vidéos</span></span>
       <span className="block p-2 text-sm font-semibold">{p.title}</span></a>)}</div>}
     {current === 'community' && <div className="mx-auto max-w-3xl space-y-4" data-testid="channel-posts">{(profile.posts ?? []).length ? (profile.posts ?? []).map(post => <article key={post.id} className="channel-suggestion space-y-3 rounded-xl p-4">

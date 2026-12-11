@@ -54,7 +54,8 @@ import { useAuth } from "@/contexts/AuthContext";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import { startFloatingVideoResize } from "@/lib/floatingVideoFrame";
 import { catalogText } from "@/lib/catalogI18n";
-import { dailyAnime, mergeDailyItems, useDailyCatalogue } from '@/lib/dailyCatalogue';
+import { dailyAnime, dailyVerticalVideos, mergeDailyItems, useDailyCatalogue } from '@/lib/dailyCatalogue';
+import ImportedVideosSection from '@/components/ImportedVideosSection';
 
 
 type Media = {
@@ -210,6 +211,7 @@ export default function AnimeCatalog() {
   const [storedItems, setItems] = useState<Media[]>([]);
   const daily = useDailyCatalogue();
   const dailyAnimeItems = useMemo(() => daily.filter(i => i.rubric.endsWith('-anime')).map(dailyAnime), [daily]);
+  const verticalVideos = useMemo(() => dailyVerticalVideos(daily.filter(i => i.rubric.endsWith('-anime'))), [daily]);
   const items = useMemo(() => mergeDailyItems<Media>(storedItems, dailyAnimeItems, mediaTitle), [storedItems, dailyAnimeItems]);
   const [storedGridItems, setGridItems] = useState<Media[]>([]);
   const gridItems = useMemo(() => mergeDailyItems<Media>(storedGridItems, dailyAnimeItems, mediaTitle), [storedGridItems, dailyAnimeItems]);
@@ -1715,6 +1717,7 @@ export default function AnimeCatalog() {
               />
               </TrailerPresentation>
             )}
+            {verticalVideos.length > 0 && <ImportedVideosSection videos={verticalVideos} heading="vertical" allHref="/trailers" />}
 
             {showVideoPrompt && !!videoSuggestionItems.length && (
               <Card className="theme-panel-surface relative overflow-hidden rounded-[1.8rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="catalog-video-selection-panel">
