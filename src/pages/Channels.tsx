@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { supabase } from "@/integrations/supabase/client";
 import { isVisibleChannelPublication } from "@/lib/channelVisibility";
+import { channelDisplayName } from "@/lib/channelDisplayName";
 import { useChannelScroll } from "@/hooks/useChannelScroll";
 import "@/components/SettingsPearlPanels.css";
 import { ChannelProfile } from "@/components/ChannelProfile";
@@ -64,7 +65,10 @@ export default function Channels() {
       supabase.from("channel_items").select("*").order("published_at", { ascending: false }).limit(600),
     ]);
     setLoadError(Boolean(c.error || i.error));
-    setChannels((c.data ?? []) as unknown as Channel[]); setItems((i.data ?? []).filter(isVisibleChannelPublication)); setLoading(false);
+    setChannels((c.data ?? []).map(channel => ({
+      ...channel,
+      name: channel.platform === "youtube" ? channelDisplayName(channel.name, channel.url) : channel.name,
+    })) as unknown as Channel[]); setItems((i.data ?? []).filter(isVisibleChannelPublication)); setLoading(false);
   }, []);
   useEffect(() => { document.title = "Nos chaînes — vidéos et musiques | Central 20158"; load(); }, [load]);
   useEffect(() => {
