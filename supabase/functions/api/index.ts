@@ -3,6 +3,7 @@ import bannerMedia from "../_shared/bannerMedia.json" with { type: "json" };
 import { createBannerMediaProxy } from "../_shared/bannerMediaProxy.ts";
 import { isDailyCatalogAdmin, runDailyCatalog } from './dailyCatalog.ts';
 import { runChannelImport } from './channelImport.ts';
+import { readImageBodyLimited, redirectToImage } from './imageProxy.ts';
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -1000,12 +1001,8 @@ async function fetchRemoteImage(parsed: URL): Promise<{ body: ArrayBuffer; conte
   if (!res) return json({ error: "too-many-redirects" }, 502);
   if (!res.ok) {
     await res.body?.cancel();
-    // Some picture sites refuse server requests; let the visitor's browser load
-    // the approved original directly instead of showing a broken image.
-    return new Response(null, {
-      status: 302,
-      headers: { ...corsHeaders, Location: current.toString(), "Cache-Control": "public, max-age=3600" },
-    });
+    // Let the browser load approved originals when the proxy cannot serve them.
+    return redirectToImage(current);
   }
 
   const contentType = String(res.headers.get("content-type") || "").toLowerCase();
@@ -1017,12 +1014,16 @@ async function fetchRemoteImage(parsed: URL): Promise<{ body: ArrayBuffer; conte
   const declaredLength = Number(res.headers.get("content-length") || 0);
   if (declaredLength && declaredLength > MAX_IMAGE_BYTES) {
     await res.body?.cancel();
-    return json({ error: "image-too-large" }, 413);
+    return redirectToImage(current);
   }
 
-  const body = await res.arrayBuffer();
-  if (body.byteLength > MAX_IMAGE_BYTES) return json({ error: "image-too-large" }, 413);
-
+  let body: ArrayBuffer | null;
+  try {
+    body = await readImageBodyLimited(res.body, MAX_IMAGE_BYTES);
+  } catch {
+    return json({ error: "fetch-failed" }, 502);
+  }
+  if (body === null) return redirectToImage(current);
   return { body, contentType };
 }
 
