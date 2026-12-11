@@ -50,6 +50,7 @@ import { useInfiniteCount } from "@/hooks/useInfiniteCount";
 import { archiveNewsItems, readNewsArchive, type ArchivedNews } from "@/lib/newsArchive";
 
 import { API_BASE as API, API_HEADERS } from "@/lib/apiBase";
+import { fetchActus } from "@/lib/actusApi";
 import { translateFree } from "@/lib/freeTranslate";
 const PRIMARY_SITE = getSiteOrigin();
 
@@ -150,6 +151,15 @@ type NewsDetailPayload = {
 // A refused or broken news picture falls back once to the default artwork.
 function onNewsImageError(event: SyntheticEvent<HTMLImageElement>) {
   const img = event.currentTarget;
+  if (img.dataset.proxyFallback !== "1") {
+    const proxyUrl = new URL(img.src);
+    const originalUrl = proxyUrl.searchParams.get("url");
+    if (proxyUrl.pathname.endsWith("/news/image-proxy") && originalUrl) {
+      img.dataset.proxyFallback = "1";
+      img.src = originalUrl;
+      return;
+    }
+  }
   if (img.dataset.fallback === "1") return;
   img.dataset.fallback = "1";
   img.src = "/central-app-512-v33.png";
@@ -913,7 +923,7 @@ function Actualites() {
       setError(null);
       try {
         if (slug) {
-          const detailRes = await fetch(`${API}/news/${slug}`, { signal: controller.signal });
+          const detailRes = await fetchActus(`/news/${slug}`, { signal: controller.signal });
           if (detailRes.status === 404) {
             // Article retiré (source supprimée / flux régénéré) : retour à la liste au lieu d'un écran blanc
             navigate("/actus", { replace: true });
@@ -937,11 +947,11 @@ function Actualites() {
           if (search.trim()) query.set("q", search.trim());
 
           const [homeData, listingData]: [NewsHomePayload, NewsListingPayload] = await Promise.all([
-            fetch(`${API}/news/home`, { signal: controller.signal }).then((res) => {
+            fetchActus("/news/home", { signal: controller.signal }).then((res) => {
               if (!res.ok) throw new Error(`home-${res.status}`);
               return res.json();
             }),
-            fetch(`${API}/news?${query.toString()}`, { signal: controller.signal }).then((res) => {
+            fetchActus(`/news?${query.toString()}`, { signal: controller.signal }).then((res) => {
               if (!res.ok) throw new Error(`listing-${res.status}`);
               return res.json();
             }),
@@ -1005,12 +1015,12 @@ function Actualites() {
         description: `${result.count || 0} éléments ré-ingérés depuis les vraies sources`,
       });
       if (slug) {
-        const refreshed = await fetch(`${API}/news/${slug}`).then((res) => res.json());
+        const refreshed = await fetchActus(`/news/${slug}`).then((res) => res.json());
         setDetail(refreshed);
       } else {
         const [homeData, listingData]: [NewsHomePayload, NewsListingPayload] = await Promise.all([
-          fetch(`${API}/news/home`).then((res) => res.json()),
-          fetch(`${API}/news?limit=${PAGE_SIZE}&offset=${(page - 1) * PAGE_SIZE}&sort=${sort}${category !== "all" ? `&category=${category}` : ""}${source !== "all" ? `&source=${source}` : ""}${search.trim() ? `&q=${encodeURIComponent(search.trim())}` : ""}`).then((res) => res.json()),
+          fetchActus("/news/home").then((res) => res.json()),
+          fetchActus(`/news?limit=${PAGE_SIZE}&offset=${(page - 1) * PAGE_SIZE}&sort=${sort}${category !== "all" ? `&category=${category}` : ""}${source !== "all" ? `&source=${source}` : ""}${search.trim() ? `&q=${encodeURIComponent(search.trim())}` : ""}`).then((res) => res.json()),
         ]);
         setHome(homeData);
         setListing(listingData);

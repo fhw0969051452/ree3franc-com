@@ -12,3 +12,6 @@ project_id = "pvgfxzzwuhjhfqsiylpr"
 
   [functions.delete-account]
     verify_jwt = true
+
+  [functions.actus-backup]
+    verify_jwt = false

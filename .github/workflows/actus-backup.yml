@@ -1,0 +1,29 @@
+name: Refresh Actus backup
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refresh backup RSS cache
+        env:
+          BACKUP_URL: https://yyicrucipesxrjonhjvg.supabase.co
+          BACKUP_PUBLISHABLE_KEY: ${{ vars.ACTUS_BACKUP_PUBLISHABLE_KEY }}
+          REFRESH_SECRET: ${{ secrets.ACTUS_BACKUP_REFRESH_SECRET }}
+        run: |
+          if [ -z "$BACKUP_PUBLISHABLE_KEY" ] || [ -z "$REFRESH_SECRET" ]; then
+            echo "::notice::Set ACTUS_BACKUP_PUBLISHABLE_KEY and ACTUS_BACKUP_REFRESH_SECRET to enable scheduled refreshes."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --max-time 120 \
+            -X POST "$BACKUP_URL/functions/v1/actus-backup/refresh" \
+            -H "apikey: $BACKUP_PUBLISHABLE_KEY" \
+            -H "Authorization: Bearer $BACKUP_PUBLISHABLE_KEY" \
+            -H "x-actus-refresh-secret: $REFRESH_SECRET"
