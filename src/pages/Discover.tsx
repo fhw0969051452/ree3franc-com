@@ -256,12 +256,6 @@ const Discover = () => {
                 castShadow={!shouldDisableHeavyEffects}
                 shadow-mapSize-width={shouldDisableHeavyEffects ? 512 : 2048}
                 shadow-mapSize-height={shouldDisableHeavyEffects ? 512 : 2048}
-                shadow-camera-left={-190}
-                shadow-camera-right={190}
-                shadow-camera-top={190}
-                shadow-camera-bottom={-190}
-                shadow-camera-near={1}
-                shadow-camera-far={520}
               />
               <pointLight position={[-8, 4, 6]} color={scenePalette.cyan} intensity={2.4} distance={26} />
               <pointLight position={[10, 5, -12]} color={scenePalette.rose} intensity={2.1} distance={32} />
