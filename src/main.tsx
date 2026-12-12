@@ -13,6 +13,8 @@ import "./components/UnifiedPearlGlass.css";
 import "./components/PrismSkin.css";
 import "./components/SiteGlassDepth.css";
 import "./components/ImageMenuTheme.css";
+import "./components/AnimatedBackgroundPalette.css";
+import "./components/InteractiveControlText.css";
 import { applyImageTheme } from "./lib/imageMenuTheme";
 import { initTilt3D } from "./lib/tilt3d";
 import { initNavSkin } from "./lib/navSkins";
@@ -24,7 +26,9 @@ import { applyButtonAppearance } from "./lib/buttonAppearance";
 import { applyButtonGlass, applyGlassFinish, applyPrismSkin } from "./lib/glassFinish";
 import { applyMenuMirror } from "./lib/menuMirror";
 import { applyMenuBarPosters } from "./lib/menuBarPosters";
+import { restoreAnimatedBackground } from "./lib/animatedBackgrounds";
 
+restoreAnimatedBackground();
 applyGlassFinish();
 applyPrismSkin();
 applyImageTheme();

@@ -1,0 +1,80 @@
+:root {
+  --interactive-control-ink: #fff;
+  --interactive-control-shadow: 0 1px 2px rgb(0 0 0 / .55);
+}
+
+html:root[data-button-style="white"] {
+  --interactive-control-ink: #111;
+  --interactive-control-shadow: none;
+}
+
+html:root:not(#interactive-control-text-legacy) body :is(
+  button, a[role="button"], [role="button"], .btn-interactive, .glass3d-btn,
+  .capture-pill, .nav-theme-chip, .cinema-chrome-pill, .chrome-rgb-pill,
+  .shop-rgb-button, .site-rgb-control, .nav-primary-links a, .rubrics-grid a,
+  .rubrics-3d-stage a, .quicknav-card, .mnav-item, .mnav-chip-slim,
+  .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card
+):not(:where(
+  .mp3-player *, [data-testid="footer-draggable-video"] *,
+  [data-testid="footer-banner-audio-player"] *, [data-testid="footer-banner-menu"] *,
+  [role="switch"], [role="checkbox"], [role="radio"], [role="slider"],
+  .rgb-color-exclusion, [data-rgb-exclude="true"], [class*="swatch"],
+  [class*="resize"], [class*="drag-handle"]
+)):not(:has(img, video, canvas)) {
+  color: var(--interactive-control-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: var(--interactive-control-shadow) !important;
+}
+
+html:root:not(#interactive-control-text-legacy) body :is(
+  button, a[role="button"], [role="button"], .btn-interactive, .glass3d-btn,
+  .capture-pill, .nav-theme-chip, .cinema-chrome-pill, .chrome-rgb-pill,
+  .shop-rgb-button, .site-rgb-control, .nav-primary-links a, .rubrics-grid a,
+  .rubrics-3d-stage a, .quicknav-card, .mnav-item, .mnav-chip-slim,
+  .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card
+):not(:where(
+  .mp3-player *, [data-testid="footer-draggable-video"] *,
+  [data-testid="footer-banner-audio-player"] *, [data-testid="footer-banner-menu"] *,
+  [role="switch"], [role="checkbox"], [role="radio"], [role="slider"],
+  .rgb-color-exclusion, [data-rgb-exclude="true"], [class*="swatch"],
+  [class*="resize"], [class*="drag-handle"]
+)):not(:has(img, video, canvas)) :is(
+  .nav-rubric-label, .capture-pill-text,
+  span:not(#unpainted-media-control):not(.animated-background-option-label):not([class*="swatch"]):not(:has(svg)):not(.sr-only),
+  [class*="rgb-text"]:not(#unpainted-media-control):not([class*="swatch"]),
+  [class*="rainbow-text"]:not(#unpainted-media-control):not([class*="swatch"])
+) {
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  color: var(--interactive-control-ink) !important;
+  -webkit-text-fill-color: var(--interactive-control-ink) !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: var(--interactive-control-shadow) !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+html:root body [data-no-text-glow] :is(
+  button, a[role="button"], [role="button"], .btn-interactive, .glass3d-btn,
+  .capture-pill, .nav-theme-chip, .cinema-chrome-pill, .chrome-rgb-pill,
+  .shop-rgb-button, .site-rgb-control, .nav-primary-links a, .rubrics-grid a,
+  .rubrics-3d-stage a, .quicknav-card, .mnav-item, .mnav-chip-slim,
+  .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card
+) {
+  text-shadow: none !important;
+}
+
+html:root body [data-no-text-glow] :is(
+  button, a[role="button"], [role="button"], .btn-interactive, .glass3d-btn,
+  .capture-pill, .nav-theme-chip, .cinema-chrome-pill, .chrome-rgb-pill,
+  .shop-rgb-button, .site-rgb-control, .nav-primary-links a, .rubrics-grid a,
+  .rubrics-3d-stage a, .quicknav-card, .mnav-item, .mnav-chip-slim,
+  .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card
+) :is(
+  .nav-rubric-label, .capture-pill-text, span:not(:has(svg)):not(.sr-only),
+  [class*="rgb-text"], [class*="rainbow-text"]
+) {
+  text-shadow: none !important;
+}

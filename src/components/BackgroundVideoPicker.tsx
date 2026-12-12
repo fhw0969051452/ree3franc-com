@@ -5,6 +5,7 @@ import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { LegacyAmbiencePalette } from "@/components/LegacyAmbiencePalette";
+import { AnimatedBackgroundPalette } from "@/components/AnimatedBackgroundPalette";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import "./SettingsPearlPanels.css";
 import BannerMediaManager from "@/components/BannerMediaManager";
@@ -429,6 +430,7 @@ export const BackgroundVideoPicker = () => {
                 <ThemeSwitcher />
               </div>
               <LegacyAmbiencePalette />
+              <AnimatedBackgroundPalette />
               <SlideshowVisibilityToggles />
 
               <div className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-white/15 p-3" data-testid="background-border-section">

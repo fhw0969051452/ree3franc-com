@@ -74,17 +74,19 @@ div:has(+ .rubrics-dialog) { background: transparent !important; backdrop-filter
   border: 1px solid hsl(var(--pill-edge) / .45) !important;
   box-shadow: var(--pill-raised-shadow) !important;
   border-radius: 9999px !important;
-  color: hsl(var(--pill-edge)) !important;
+  color: var(--site-interactive-text, #fff) !important;
   position: relative;
   transition: transform .18s ease, box-shadow .18s ease;
   touch-action: manipulation;
 }
 .capture-pill-text, .glass-clear-panel .nav-theme-chip span {
-  background: var(--pill-label-spectrum) !important;
-  background-clip: text !important;
-  -webkit-background-clip: text !important;
-  color: transparent !important;
-  text-shadow: none !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  color: var(--site-interactive-text, #fff) !important;
+  -webkit-text-fill-color: var(--site-interactive-text, #fff) !important;
+  text-shadow: var(--site-interactive-text-glow, 0 1px 2px rgb(0 0 0 / .55)) !important;
   animation: none !important;
   letter-spacing: 0;
 }
@@ -153,10 +155,14 @@ div:has(+ .rubrics-dialog) { background: transparent !important; backdrop-filter
   box-shadow: var(--pill-raised-shadow) !important;
 }
 :root[data-button-finish] .rubrics-dialog.glass-clear-panel :is(.rubrics-orient, .menu-finish-options) .capture-pill-text {
-  background: var(--pill-label-spectrum) !important;
-  background-clip: text !important;
-  -webkit-background-clip: text !important;
-  color: transparent !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  color: var(--site-interactive-text, #fff) !important;
+  -webkit-text-fill-color: var(--site-interactive-text, #fff) !important;
+  text-shadow: var(--site-interactive-text-glow, 0 1px 2px rgb(0 0 0 / .55)) !important;
+  animation: none !important;
 }
 @media (max-width: 767px) {
   .rubrics-dialog.glass-clear-panel:has(.menu-finish-options) { max-height: none; overflow: visible; }

@@ -157,7 +157,7 @@ export function CookieConsentBanner() {
   const showBanner = choice === null || editing;
 
   return (
-    <div className="cookie-consent-anchor">
+    <div className="cookie-consent-anchor" data-no-text-glow>
       {showBanner ? (
         <section className="cookie-consent-card" aria-label={copy.title}>
           <h2 className="cookie-consent-title">{copy.title}</h2>

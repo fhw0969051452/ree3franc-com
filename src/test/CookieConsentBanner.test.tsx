@@ -31,6 +31,7 @@ describe("CookieConsentBanner", () => {
     expect(screen.getByText("Préférences cookies")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Accepter" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Refuser" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Accepter" }).closest("[data-no-text-glow]")).not.toBeNull();
     expect(document.querySelectorAll('script[data-cookie-optional="true"]')).toHaveLength(0);
   });
 

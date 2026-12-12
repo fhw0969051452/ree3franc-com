@@ -559,16 +559,14 @@ body[data-hide-decors] [data-animated-bg] {
 }
 
 /* Magasin : commandes transparentes avec la signature RGB du menu. */
-.shop-rgb-text,
-.shop-rgb-button {
+.shop-rgb-text {
   font-family: var(--font-display);
   letter-spacing: 0;
   text-shadow: 0 0 4px color-mix(in srgb, var(--nav-theme-accent) 88%, transparent),
     0 0 12px color-mix(in srgb, var(--nav-theme-accent-2) 72%, transparent);
 }
 
-.shop-rgb-text,
-.shop-rgb-button {
+.shop-rgb-text {
   background-image: linear-gradient(
     110deg,
     #00f0ff 0%,
@@ -588,6 +586,14 @@ body[data-hide-decors] [data-animated-bg] {
     0 2px 0 hsl(0 0% 0% / 0.4),
     0 4px 12px hsl(180 100% 60% / 0.35);
   animation: neon-rainbow-shift 12s ease-in-out infinite;
+}
+
+.shop-rgb-button {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+  color: var(--site-interactive-text, #fff) !important;
+  -webkit-text-fill-color: var(--site-interactive-text, #fff) !important;
+  text-shadow: var(--site-interactive-text-glow, 0 1px 2px rgb(0 0 0 / .55)) !important;
 }
 
 .shop-rgb-button,
@@ -6454,7 +6460,7 @@ html[data-nav-carousel] .quicknav-floating a:hover {
 }
 
 /* ================================================================
-   Contrôles publics : même signature Orbitron + RGB que le menu
+   Contrôles publics : verre coordonné au menu et libellés blancs stables.
    `.rgb-color-exclusion` conserve une couleur fonctionnelle (danger,
    alerte, paiement ou identité d'une marque) quand cela est nécessaire.
    ================================================================ */
@@ -6501,14 +6507,14 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   border-color: color-mix(in srgb, var(--nav-theme-accent) 42%, transparent) !important;
   background-color: transparent !important;
   background-image: none !important;
-  color: transparent !important;
+  color: var(--site-interactive-text, #fff) !important;
   font-family: var(--font-display) !important;
   font-weight: 600 !important;
   letter-spacing: 0 !important;
   -webkit-background-clip: padding-box !important;
   background-clip: padding-box !important;
-  -webkit-text-fill-color: transparent;
-  text-shadow: none !important;
+  -webkit-text-fill-color: var(--site-interactive-text, #fff) !important;
+  text-shadow: var(--site-interactive-text-glow, 0 1px 2px rgb(0 0 0 / .55)) !important;
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,0.16),
     0 0 0 1px color-mix(in srgb, var(--nav-theme-accent) 18%, transparent),
@@ -6550,13 +6556,13 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   span[class*="rounded-full"][class*="bg-"]
 ):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) :where(span, strong, em),
 .site-rgb-controls .site-rgb-control:not(.rgb-color-exclusion):not([data-rgb-exclude="true"]) {
-  background-image: linear-gradient(110deg, #00f0ff 0%, #7dff9a 22%, #ffe94a 44%, #ff7ac6 66%, #a06bff 88%, #00f0ff 100%);
-  background-size: 300% 300%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent !important;
-  animation: neon-rainbow-shift 12s ease-in-out infinite;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: var(--site-interactive-text, #fff) !important;
+  color: var(--site-interactive-text, #fff) !important;
+  text-shadow: var(--site-interactive-text-glow, 0 1px 2px rgb(0 0 0 / .55)) !important;
+  animation: none !important;
 }
 
 .site-rgb-controls :where(
@@ -6570,8 +6576,8 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   -webkit-text-fill-color: initial;
 }
 
-/* Les boutons dont le libellé est un nœud texte (langues, compteurs, petits
-   filtres) gardent leur fond verre et utilisent le cycle lumineux RGB. */
+/* Les boutons dont le libellé est un nœud texte gardent leur fond verre et
+   utilisent le même texte blanc stable que les libellés enveloppés. */
 .site-rgb-controls :where(
   .site-rgb-control,
   button[class*="bg-primary"],
@@ -6597,6 +6603,8 @@ html[data-nav-carousel] .quicknav-floating a:hover {
   -webkit-background-clip: padding-box !important;
   -webkit-text-fill-color: rgba(255,255,255,0.96) !important;
   color: rgba(255,255,255,0.96) !important;
+  text-shadow: var(--site-interactive-text-glow, 0 1px 2px rgb(0 0 0 / .55)) !important;
+  animation: none !important;
 }
 
 .site-rgb-controls :where(
@@ -7902,7 +7910,7 @@ html:root[data-menu-bar-posters="on"] body .site-navbar .nav-primary-links .nav-
 /* Menu palettes style surfaces and rims only; interactive lettering stays white. */
 :root {
   --site-interactive-text: #fff;
-  --site-interactive-text-glow: 0 0 4px rgb(255 255 255 / .52), 0 0 12px rgb(255 255 255 / .26), 0 1px 2px rgb(0 0 0 / .55);
+  --site-interactive-text-glow: 0 1px 2px rgb(0 0 0 / .55);
 }
 html body :is(a, button, [role="button"]):not(:where([data-floating-banner], [data-floating-banner] *, .mp3-player, .mp3-player *, .ambience-swatch, .ambience-swatch *, [data-no-text-glow], [data-no-text-glow] *)),
 html body :is(a, button, [role="button"]):not(:where([data-floating-banner], [data-floating-banner] *, .mp3-player, .mp3-player *, .ambience-swatch, .ambience-swatch *, [data-no-text-glow], [data-no-text-glow] *)) :where(:not(svg):not(svg *):not(img):not(video):not(canvas):not(input):not(.auth-field-notice):not(.auth-field-notice *):not([role="alert"]):not([role="alert"] *):not([role="status"]):not([role="status"] *)) {
@@ -7911,11 +7919,11 @@ html body :is(a, button, [role="button"]):not(:where([data-floating-banner], [da
   text-shadow: var(--site-interactive-text-glow) !important;
 }
 html body :is(
-  .shop-rgb-text, .shop-rgb-button, .neon-rgb-text, .neon-rgb-text-soft,
+  .shop-rgb-text, .neon-rgb-text, .neon-rgb-text-soft,
   .neon-rgb-text-mini, .neon-rainbow-text, .chrome-rgb-text,
   .gradient-text, .nav-theme-accent-text, .text-glow-cyan, .text-glow-magenta,
   [class*="rgb-text"], [class*="rainbow-text"]
-):not(:where([data-floating-banner] *, .mp3-player *, .ambience-swatch *)) {
+):not(:where([data-floating-banner] *, .mp3-player *, .ambience-swatch *, [data-no-text-glow], [data-no-text-glow] *, a, a *, button, button *, [role="button"], [role="button"] *)) {
   color: var(--site-interactive-text) !important;
   -webkit-text-fill-color: transparent !important;
   background-image: linear-gradient(90deg, #fff, #fff) !important;
@@ -7924,4 +7932,72 @@ html body :is(
   text-shadow: var(--site-interactive-text-glow) !important;
   -webkit-text-stroke: 0 !important;
   filter: none !important;
+}
+
+/* Keep all site and rubric button lettering neutral without changing control surfaces. */
+html:root body :is(a, button, [role="button"]):not(:where(
+  [data-floating-banner], [data-floating-banner] *,
+  .mp3-player, .mp3-player *,
+  .ambience-swatch, .ambience-swatch *,
+  [data-no-text-glow], [data-no-text-glow] *,
+  .rgb-color-exclusion, .rgb-color-exclusion *,
+  [data-rgb-exclude="true"], [data-rgb-exclude="true"] *,
+  [role="alert"], [role="alert"] *,
+  [role="status"], [role="status"] *
+)),
+html:root body :is(a, button, [role="button"]):not(:where(
+  [data-floating-banner], [data-floating-banner] *,
+  .mp3-player, .mp3-player *,
+  .ambience-swatch, .ambience-swatch *,
+  [data-no-text-glow], [data-no-text-glow] *,
+  .rgb-color-exclusion, .rgb-color-exclusion *,
+  [data-rgb-exclude="true"], [data-rgb-exclude="true"] *,
+  [role="alert"], [role="alert"] *,
+  [role="status"], [role="status"] *
+)) :where(:not(svg):not(svg *):not(img):not(video):not(canvas):not(input):not([role="alert"]):not([role="alert"] *):not([role="status"]):not([role="status"] *)) {
+  color: var(--site-interactive-text) !important;
+  -webkit-text-fill-color: var(--site-interactive-text) !important;
+  text-shadow: var(--site-interactive-text-glow) !important;
+}
+
+html:root body :is(a, button, [role="button"]):not(:where(
+  [data-floating-banner], [data-floating-banner] *,
+  .mp3-player, .mp3-player *,
+  .ambience-swatch, .ambience-swatch *,
+  [data-no-text-glow], [data-no-text-glow] *,
+  .rgb-color-exclusion, .rgb-color-exclusion *,
+  [data-rgb-exclude="true"], [data-rgb-exclude="true"] *,
+  [role="alert"], [role="alert"] *,
+  [role="status"], [role="status"] *
+)) :is(
+  .shop-rgb-button, .shop-rgb-text, .neon-rgb-text, .neon-rgb-text-soft,
+  .neon-rgb-text-mini, .neon-rainbow-text, .chrome-rgb-text, .gradient-text,
+  .nav-theme-accent-text, .text-glow-cyan, .text-glow-magenta,
+  [class*="rgb-text"], [class*="rainbow-text"]
+) {
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  animation: none !important;
+}
+
+html:root body :is(a, button, [role="button"]):not(:where(
+  [data-floating-banner], [data-floating-banner] *,
+  .mp3-player, .mp3-player *,
+  .ambience-swatch, .ambience-swatch *,
+  [data-no-text-glow], [data-no-text-glow] *,
+  .rgb-color-exclusion, .rgb-color-exclusion *,
+  [data-rgb-exclude="true"], [data-rgb-exclude="true"] *,
+  [role="alert"], [role="alert"] *,
+  [role="status"], [role="status"] *
+)) :is(
+  .shop-rgb-button, .shop-rgb-text, .neon-rgb-text, .neon-rgb-text-soft,
+  .neon-rgb-text-mini, .neon-rainbow-text, .chrome-rgb-text, .gradient-text,
+  .nav-theme-accent-text, .text-glow-cyan, .text-glow-magenta,
+  [class*="rgb-text"], [class*="rainbow-text"]
+) {
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  animation: none !important;
 }
