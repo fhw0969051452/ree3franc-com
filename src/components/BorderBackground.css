@@ -16,12 +16,6 @@
   background-size: 180% 180%, 180% 180%, 180% 180%;
   animation: home-video-margin-colors 28s ease-in-out infinite alternate;
 }
-[data-testid="global-video-background"][data-home-page="true"] .generated-background-scene {
-  inset: var(--home-video-gutter);
-  width: calc(100% - var(--home-video-gutter) - var(--home-video-gutter));
-  height: calc(100% - var(--home-video-gutter) - var(--home-video-gutter));
-  border-radius: 14px;
-}
 .generated-background-slideshow::after {
   content: "";
   position: absolute;
@@ -142,10 +136,4 @@ body:has([data-nav-position="right"]) button.site-sound-button { right: 6rem; }
 /* Vertical "Short" framing on touch devices: fills width, thin top/bottom margins; display only, sources untouched. */
 @media (pointer: coarse) and (orientation: portrait) {
   .generated-background-slideshow[data-short-format="true"] .generated-background-scene { inset: 6px 0; height: calc(100% - 12px); object-fit: cover; }
-  [data-testid="global-video-background"][data-home-page="true"] .generated-background-slideshow[data-short-format="true"] .generated-background-scene {
-    inset: 6px 0;
-    width: 100%;
-    height: calc(100% - 12px);
-    border-radius: 12px;
-  }
 }

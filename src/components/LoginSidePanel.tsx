@@ -48,18 +48,20 @@ export function LoginSidePanel({ standalone = false }: { standalone?: boolean })
         </button>}
         {open && !standalone && (
           <div className="login-side-panel-media" role="group" aria-label="Vidéo de présentation de l’espace membre">
-            <video
-              src={LOGIN_SIDE_VIDEO_URL}
-              poster={LOGIN_BRAND_POSTER_URL}
-              className="login-side-panel-video"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              aria-label="Logo et marque GTGWHTE en mouvement"
-              data-testid="login-side-panel-video"
-            />
+            <div className="login-side-panel-video-frame">
+              <video
+                src={LOGIN_SIDE_VIDEO_URL}
+                poster={LOGIN_BRAND_POSTER_URL}
+                className="login-side-panel-video"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                aria-label="Logo et marque GTGWHTE en mouvement"
+                data-testid="login-side-panel-video"
+              />
+            </div>
           </div>
         )}
         <LoginForm />

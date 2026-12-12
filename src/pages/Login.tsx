@@ -150,7 +150,7 @@ export function LoginForm() {
 
   return (
     <div className="auth-form-scope">
-      <h2 className="mb-2"><button type="button" onClick={() => document.getElementById(`${id}-email`)?.focus()} className="glass3d-btn inline-flex items-center gap-2 rounded-full border-2 border-white/80 bg-white/10 px-5 py-2 text-2xl font-semibold text-white shadow-[inset_0_2px_1px_rgba(255,255,255,.9),0_0_14px_hsl(var(--primary)/.5)] backdrop-blur-xl transition hover:scale-[1.03]"><LogIn className="h-5 w-5" />{isRegister ? "Créer un compte" : "a . Accéder à compte."}</button></h2>
+      <h2 className="mb-2"><button type="button" onClick={() => document.getElementById(`${id}-email`)?.focus()} className="glass3d-btn inline-flex items-center gap-2 rounded-full border-2 border-white/80 bg-white/10 px-5 py-2 text-lg font-semibold text-white shadow-[inset_0_2px_1px_rgba(255,255,255,.9),0_0_14px_hsl(var(--primary)/.5)] backdrop-blur-xl transition hover:scale-[1.03]"><LogIn className="h-4 w-4" />{isRegister ? "Créer un compte" : "a . Accéder à compte."}</button></h2>
             <div className="mt-6">
               <form onSubmit={handleSubmit} noValidate className="space-y-6" data-testid="auth-form">
                 <div className="space-y-6">

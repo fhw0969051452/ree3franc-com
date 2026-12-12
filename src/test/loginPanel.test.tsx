@@ -28,8 +28,10 @@ describe("Login panel media and glass controls", () => {
     expect(screen.queryByTestId("login-side-panel-video")).not.toBeInTheDocument();
 
     fireEvent.click(toggle);
-    expect(screen.getByTestId("login-side-panel-video")).toHaveAttribute("src", LOGIN_SIDE_VIDEO_URL);
-    expect(screen.getByTestId("login-side-panel-video")).toHaveAttribute("poster", LOGIN_BRAND_POSTER_URL);
+    const video = screen.getByTestId("login-side-panel-video");
+    expect(video).toHaveAttribute("src", LOGIN_SIDE_VIDEO_URL);
+    expect(video).toHaveAttribute("poster", LOGIN_BRAND_POSTER_URL);
+    expect(video.closest(".login-side-panel-video-frame")).not.toBeNull();
     expect(screen.getAllByTestId("login-side-panel-video")).toHaveLength(1);
 
     fireEvent.click(toggle);
