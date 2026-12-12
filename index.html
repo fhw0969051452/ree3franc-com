@@ -328,12 +328,12 @@
     <script>
       (function(){try{
 var e=document.getElementById("launch-splash"),i=e.querySelector("img"),gl=e.querySelector(".ls-glass"),geo=e.querySelector(".ls-geometry");
-/* 240 distinct launch variations: shuffled per device, with no repeat until the deck completes. */
-var N=240,dk="ls-deck-240",d;try{d=JSON.parse(localStorage.getItem(dk)||"null")}catch(x){}
+/* 160 distinct logo motions, shuffled per device without repeats until the set completes. */
+var N=160,dk="ls-deck-160",d;try{d=JSON.parse(localStorage.getItem(dk)||"null")}catch(x){}
 if(!d||!d.o||d.p>=d.o.length){var o=[];for(var a=0;a<N;a++)o.push(a);for(a=N-1;a>0;a--){var r=Math.floor(Math.random()*(a+1)),t=o[a];o[a]=o[r];o[r]=t}d={o:o,p:0}}
 var n=d.o[d.p++];localStorage.setItem(dk,JSON.stringify(d));
 var shape=n%6,sk="ls-last-shape",lastShape;try{var storedShape=localStorage.getItem(sk);if(storedShape!==null){lastShape=Number(storedShape);if(Number.isInteger(lastShape)&&lastShape>=0&&lastShape<6&&shape===lastShape)shape=(shape+1)%6}localStorage.setItem(sk,String(shape))}catch(x){}
-var B=n%10,P=Math.floor(n/10),h=(P*47+B*13)%360,dark=(P+B)%3!==0;
+var B=n%16,P=Math.floor(n/16),h=(P*47+B*13)%360,dark=(P+B)%3!==0;
 var g=function(o,s,l,al){return"hsla("+((h+o)%360)+","+s+"%,"+l+"%,"+al+")"};
 var bg=[
 "radial-gradient(70% 55% at 8% 18%,"+g(0,100,58,.85)+",transparent 62%),radial-gradient(65% 55% at 95% 22%,"+g(70,100,58,.8)+",transparent 60%),radial-gradient(70% 60% at 22% 96%,"+g(150,95,50,.8)+",transparent 62%),radial-gradient(60% 55% at 88% 88%,"+g(240,95,62,.8)+",transparent 60%)",
@@ -345,25 +345,40 @@ var bg=[
 "radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff,transparent),radial-gradient(2px 2px at 85% 65%,#fff,transparent),radial-gradient(60% 50% at 30% 40%,"+g(0,100,55,.7)+",transparent),radial-gradient(60% 50% at 75% 70%,"+g(140,100,55,.7)+",transparent)",
 "repeating-conic-gradient(from "+(P*7)+"deg,"+g(0,100,60,.45)+" 0 10deg,transparent 10deg 20deg),radial-gradient(circle,"+g(90,100,60,.7)+",transparent 75%)",
 "linear-gradient(0deg,"+g(0,100,55,.85)+","+g(100,100,60,.6)+" 40%,transparent 70%),linear-gradient(90deg,"+g(200,100,60,.7)+","+g(300,100,60,.7)+")",
-"radial-gradient(40% 35% at 50% 50%,"+g(0,100,70,.95)+",transparent),repeating-radial-gradient(ellipse 140% 60% at 50% 115%,"+g(90,100,90,.35)+" 0 2px,transparent 3px 30px),linear-gradient(200deg,"+g(180,100,55,.8)+","+g(300,100,55,.8)+")"];
+"radial-gradient(40% 35% at 50% 50%,"+g(0,100,70,.95)+",transparent),repeating-radial-gradient(ellipse 140% 60% at 50% 115%,"+g(90,100,90,.35)+" 0 2px,transparent 3px 30px),linear-gradient(200deg,"+g(180,100,55,.8)+","+g(300,100,55,.8)+")",
+"radial-gradient(80% 60% at 14% 12%,"+g(20,100,62,.76)+",transparent 64%),radial-gradient(75% 65% at 88% 86%,"+g(175,95,54,.72)+",transparent 66%),linear-gradient(145deg,"+g(250,80,18,1)+","+g(320,72,25,1)+")",
+"conic-gradient(from "+(P*24)+"deg at 24% 72%,"+g(0,96,55,.8)+","+g(90,96,58,.68)+","+g(210,96,50,.72)+","+g(310,96,58,.8)+"),radial-gradient(circle at 78% 24%,"+g(170,100,66,.65)+",transparent 45%)",
+"repeating-linear-gradient("+(32+P*5)+"deg,"+g(25,95,58,.5)+" 0 4px,"+g(150,90,54,.38)+" 4px 8px,transparent 8px 34px),linear-gradient(155deg,"+g(225,70,20,1)+","+g(300,70,25,1)+")",
+"radial-gradient(110% 55% at 50% 0%,"+g(40,100,65,.82)+",transparent 62%),radial-gradient(95% 55% at 50% 100%,"+g(185,95,52,.78)+",transparent 65%),linear-gradient(180deg,"+g(255,66,20,1)+","+g(310,65,24,1)+")",
+"repeating-radial-gradient(ellipse at 50% 44%,transparent 0 26px,"+g(190,100,70,.34)+" 28px 30px),radial-gradient(circle at 48% 52%,"+g(320,100,58,.72)+",transparent 70%),linear-gradient(140deg,"+g(230,70,18,1)+","+g(290,70,25,1)+")",
+"linear-gradient(135deg,transparent 0 28%,"+g(15,100,64,.58)+" 29% 42%,transparent 43% 58%,"+g(185,95,57,.56)+" 59% 72%,transparent 73%),radial-gradient(circle at 50% 50%,"+g(265,85,40,.84)+","+g(320,65,20,1)+")"];
 var base=dark?"linear-gradient(160deg,"+g(0,70,8,1)+","+g(200,60,14,1)+")":"linear-gradient(160deg,"+g(20,95,86,1)+","+g(140,90,82,1)+" 50%,"+g(260,90,85,1)+")";
 e.style.background=bg[B]+","+base;
 gl.style.borderRadius="28%";i.style.borderRadius="24%";
-var A=["ls-float","ls-spin3d","ls-pulse","ls-tilt","ls-swing","ls-breathe","ls-drift","ls-rock","ls-glow","ls-jelly","ls-turn","ls-lift"];
-gl.style.animation="ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both,"+A[P%A.length]+" "+(3+P%5)+"s ease-in-out .7s infinite alternate";
+var amp=4+P*.8,side=2+P*.45,angle=2+P*.45,scale=.014+P*.0035,glow=8+P*1.1;
+gl.style.setProperty("--ls-motion-up",-amp+"px");gl.style.setProperty("--ls-motion-side",side+"px");
+gl.style.setProperty("--ls-motion-angle",angle+"deg");gl.style.setProperty("--ls-motion-angle-negative",-angle+"deg");
+gl.style.setProperty("--ls-motion-tilt",angle*1.5+"deg");gl.style.setProperty("--ls-motion-tilt-negative",-angle*1.5+"deg");
+gl.style.setProperty("--ls-motion-scale",(1+scale).toFixed(3));
+gl.style.setProperty("--ls-jelly-wide",(1+scale).toFixed(3));gl.style.setProperty("--ls-jelly-narrow",(1-scale/2).toFixed(3));
+gl.style.setProperty("--ls-motion-glow",glow+"px");gl.style.setProperty("--ls-motion-glow2",glow*1.7+"px");
+var A=["ls-float","ls-spin3d","ls-pulse","ls-tilt","ls-swing","ls-breathe","ls-drift","ls-rock","ls-glow","ls-jelly","ls-orbit","ls-lift","ls-flip3d","ls-logo-sheen","ls-squash","ls-settle"];
+gl.style.animation="ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both,"+A[B]+" "+(2.8+P*.22)+"s ease-in-out .7s infinite alternate";
 var G=["ls-ring","ls-geometry-breathe","ls-geometry-drift","ls-geometry-sway"];
 geo.style.animation=G[P%G.length]+" "+(6+P%5)+"s "+(P%4===0?"linear":"ease-in-out")+" infinite"+(P%4===0?"":" alternate");
-gl.style.boxShadow="inset 0 3px 4px rgba(255,255,255,.95),inset 0 -7px 12px "+g(30,100,66,.48)+",0 0 0 2px rgba(255,255,255,.95),0 0 34px "+g(60,100,60,.75)+",0 0 80px "+g(180,100,60,.45)+",0 24px 42px -18px "+g(240,90,66,.62);
+i.style.setProperty("--ls-logo-brightness",(1.04+P*.008).toFixed(2));i.style.setProperty("--ls-logo-saturation",(1.02+P*.01).toFixed(2));i.style.setProperty("--ls-logo-glow-size",(6+P*.7)+"px");
+i.style.animation="ls-logo-glow "+(2.2+P*.12)+"s ease-in-out .2s infinite alternate";
+gl.style.boxShadow="inset 0 3px 4px rgba(255,255,255,.95),inset 0 -6px 10px "+g(30,100,66,.42)+",0 0 0 1px rgba(255,255,255,.9),0 0 24px "+g(60,100,60,.68)+",0 0 48px "+g(180,100,60,.38)+",0 18px 30px -14px "+g(240,90,66,.52);
 e.style.setProperty("--ls-neon",g(0,100,62,1));e.style.setProperty("--ls-neon2",g(140,100,60,1));
-e.dataset.decor=String(P%4);e.dataset.shape=String(shape);e.dataset.variant=String(n+1);
+e.dataset.decor=String(P%6);e.dataset.shape=String(shape);e.dataset.variant=String(n+1);
 }catch(x){}})()
     </script>
     <style>
       #launch-splash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:repeating-radial-gradient(ellipse 140% 60% at 50% 115%,rgba(255,255,255,.22) 0 2px,transparent 3px 34px),radial-gradient(70% 55% at 8% 18%,#ff4fa0cc,transparent 62%),radial-gradient(65% 55% at 95% 22%,#ff9a3ccc,transparent 60%),radial-gradient(70% 60% at 22% 96%,#16d6a0cc,transparent 62%),radial-gradient(60% 55% at 88% 88%,#8b5cf6cc,transparent 60%),linear-gradient(160deg,#ffd9c2,#ffc2dc 45%,#c9f5e4);background-size:100% 100%;animation:ls-wave 6s ease-in-out infinite alternate;transition:opacity .35s ease,visibility .35s}
       @keyframes ls-wave{to{background-position:0 -24px,0 0,0 0,0 0,0 0,0 0}}
-      #launch-splash .ls-glass{position:relative;z-index:1;display:block;box-sizing:border-box;max-width:calc(100vw - 24px);padding:10px;border:3px solid rgba(255,255,255,.97);border-radius:28%;background:radial-gradient(ellipse 75% 32% at 50% 6%,rgba(255,255,255,.92),transparent 100%),linear-gradient(155deg,rgba(255,173,94,.38),rgba(255,255,255,.34) 48%,rgba(255,142,106,.3));backdrop-filter:blur(10px) saturate(1.55);box-shadow:inset 0 2px 4px rgba(255,255,255,.9),inset 0 -6px 12px rgba(255,173,94,.42),0 10px 24px rgba(255,137,97,.32),0 0 26px rgba(255,255,255,.38);animation:ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both}
-      #launch-splash .ls-glass img{display:block;width:min(58vw,300px);max-width:calc(100vw - 48px);max-height:min(46vh,300px);height:auto;border-radius:24%;box-shadow:0 2px 12px rgba(255,255,255,.24),0 0 28px rgba(255,255,255,.2);animation:ls-logo-glow 2.4s ease-in-out .2s infinite alternate}
-      #launch-splash .ls-geometry{position:absolute;z-index:0;width:min(92vw,500px,72vh);height:auto;overflow:visible;pointer-events:none;opacity:.62;filter:drop-shadow(0 0 9px var(--ls-neon)) drop-shadow(0 0 20px var(--ls-neon2));animation:ls-ring 24s linear infinite}
+      #launch-splash .ls-glass{position:relative;z-index:1;display:block;box-sizing:border-box;max-width:calc(100vw - 24px);padding:8px;border:3px solid rgba(255,255,255,.97);border-radius:28%;background:radial-gradient(ellipse 75% 32% at 50% 6%,rgba(255,255,255,.92),transparent 100%),linear-gradient(155deg,rgba(255,173,94,.38),rgba(255,255,255,.34) 48%,rgba(255,142,106,.3));backdrop-filter:blur(10px) saturate(1.55);box-shadow:inset 0 2px 4px rgba(255,255,255,.9),inset 0 -6px 12px rgba(255,173,94,.42),0 8px 18px rgba(255,137,97,.28),0 0 20px rgba(255,255,255,.32);animation:ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+      #launch-splash .ls-glass img{display:block;width:min(50vw,260px);max-width:calc(100vw - 52px);max-height:min(39vh,260px);height:auto;border-radius:24%;box-shadow:0 2px 10px rgba(255,255,255,.2),0 0 20px rgba(255,255,255,.16);animation:ls-logo-glow 2.4s ease-in-out .2s infinite alternate}
+      #launch-splash .ls-geometry{position:absolute;z-index:0;width:min(78vw,420px,64vh);height:auto;overflow:visible;pointer-events:none;opacity:.62;filter:drop-shadow(0 0 7px var(--ls-neon)) drop-shadow(0 0 15px var(--ls-neon2));animation:ls-ring 24s linear infinite}
       #launch-splash .ls-geometry :is(rect,polygon,circle){display:none;fill:none;stroke:var(--ls-neon);stroke-width:3;vector-effect:non-scaling-stroke}
       #launch-splash[data-shape="0"] .ls-geometry .ls-square,
       #launch-splash[data-shape="1"] .ls-geometry .ls-rectangle,
@@ -374,32 +389,38 @@ e.dataset.decor=String(P%4);e.dataset.shape=String(shape);e.dataset.variant=Stri
       #launch-splash .ls-name{position:absolute;top:18%;left:50%;width:min(92vw,780px);margin:0;transform:translateX(-50%);text-align:center;white-space:nowrap;font-family:"Orbitron",sans-serif;font-size:clamp(25px,4.8vw,46px);font-weight:800;line-height:1.2;letter-spacing:.055em;color:#fff;-webkit-font-smoothing:antialiased;text-shadow:0 2px 2px rgba(25,8,35,.35),0 0 12px rgba(255,255,255,.48),0 0 30px rgba(255,105,180,.42)}
       @media (max-width:600px){#launch-splash .ls-name{top:17%;font-size:clamp(24px,6.7vw,32px);letter-spacing:.035em}}
       #launch-splash::before,#launch-splash::after{content:"";position:absolute;pointer-events:none}
-      #launch-splash[data-decor="0"]::before{left:-20%;right:-20%;bottom:-10%;height:45%;background:repeating-linear-gradient(90deg,var(--ls-neon) 0 2px,transparent 2px 60px),repeating-linear-gradient(0deg,var(--ls-neon2) 0 2px,transparent 2px 40px);transform:perspective(400px) rotateX(62deg);opacity:.55;animation:ls-grid 2.4s linear infinite}
-      #launch-splash[data-decor="1"]::before{width:min(90vw,560px);aspect-ratio:1;border-radius:50%;border:3px solid var(--ls-neon);box-shadow:0 0 30px var(--ls-neon),inset 0 0 30px var(--ls-neon2);animation:ls-ring 8s linear infinite}
-      #launch-splash[data-decor="2"]::before{width:min(80vw,480px);aspect-ratio:1;transform:rotate(45deg);border:2px solid var(--ls-neon2);box-shadow:0 0 26px var(--ls-neon2);animation:ls-ring 12s linear infinite reverse}
+      #launch-splash[data-decor="0"]::before{left:-14%;right:-14%;bottom:-6%;height:36%;background:repeating-linear-gradient(90deg,var(--ls-neon) 0 2px,transparent 2px 54px),repeating-linear-gradient(0deg,var(--ls-neon2) 0 2px,transparent 2px 36px);transform:perspective(400px) rotateX(62deg);opacity:.4;animation:ls-grid 2.4s linear infinite}
+      #launch-splash[data-decor="1"]::before{width:min(72vw,420px);aspect-ratio:1;border-radius:50%;border:2px solid var(--ls-neon);box-shadow:0 0 22px var(--ls-neon),inset 0 0 22px var(--ls-neon2);animation:ls-ring 8s linear infinite}
+      #launch-splash[data-decor="2"]::before{width:min(64vw,380px);aspect-ratio:1;transform:rotate(45deg);border:2px solid var(--ls-neon2);box-shadow:0 0 20px var(--ls-neon2);animation:ls-ring 12s linear infinite reverse}
       #launch-splash[data-decor="3"]::before{inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);background-size:250% 100%;animation:ls-sheen 3s ease-in-out infinite}
-      #launch-splash::after{inset:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));box-sizing:border-box;border:2px solid rgba(255,255,255,.82);border-radius:clamp(22px,6vw,36px);background:transparent;box-shadow:inset 0 0 16px var(--ls-neon),0 0 16px var(--ls-neon),0 0 32px var(--ls-neon2);opacity:.5;animation:ls-frame-pulse 3.2s ease-in-out infinite alternate,ls-frame-hue 30s linear infinite}
-      @keyframes ls-frame-pulse{to{opacity:.9;box-shadow:inset 0 0 22px var(--ls-neon),0 0 24px var(--ls-neon),0 0 44px var(--ls-neon2)}}
+      #launch-splash[data-decor="4"]::before{width:min(68vw,360px);aspect-ratio:1;border:1px solid var(--ls-neon);border-radius:32%;outline:1px solid var(--ls-neon2);outline-offset:12px;box-shadow:0 0 18px var(--ls-neon);animation:ls-ring 18s linear infinite reverse}
+      #launch-splash[data-decor="5"]::before{width:min(74vw,390px);aspect-ratio:1;border:1px solid var(--ls-neon2);border-radius:50%;background:repeating-conic-gradient(transparent 0 28deg,var(--ls-neon) 29deg 30deg,transparent 31deg 60deg);mask:radial-gradient(circle,transparent 0 62%,#000 63%);opacity:.28;animation:ls-ring 28s linear infinite}
+      #launch-splash::after{inset:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;border:1.5px solid rgba(255,255,255,.82);border-radius:clamp(22px,6vw,36px);background:transparent;box-shadow:inset 0 0 12px var(--ls-neon),0 0 12px var(--ls-neon),0 0 24px var(--ls-neon2);opacity:.5;animation:ls-frame-pulse 3.2s ease-in-out infinite alternate,ls-frame-hue 30s linear infinite}
+      @keyframes ls-frame-pulse{to{opacity:.78;box-shadow:inset 0 0 16px var(--ls-neon),0 0 18px var(--ls-neon),0 0 32px var(--ls-neon2)}}
       @keyframes ls-frame-hue{to{filter:hue-rotate(360deg)}}
       @keyframes ls-grid{to{background-position:60px 40px,60px 40px}}
       @keyframes ls-ring{to{rotate:360deg}}
       @keyframes ls-sheen{from{background-position:120% 0}to{background-position:-120% 0}}
-      @keyframes ls-float{to{translate:0 -14px}}
-      @keyframes ls-spin3d{to{transform:perspective(700px) rotateY(18deg) rotateX(6deg)}}
-      @keyframes ls-pulse{to{scale:1.06}}
-      @keyframes ls-tilt{to{transform:perspective(700px) rotateX(14deg)}}
-      @keyframes ls-swing{to{rotate:4deg}}
-      @keyframes ls-breathe{to{scale:1.045}}
-      @keyframes ls-drift{to{translate:5px -7px}}
-      @keyframes ls-rock{to{rotate:-4deg}}
-      @keyframes ls-glow{to{filter:drop-shadow(0 0 14px var(--ls-neon)) drop-shadow(0 0 28px var(--ls-neon2))}}
-      @keyframes ls-jelly{0%,100%{scale:1}35%{scale:1.05 .97}70%{scale:.97 1.05}}
-      @keyframes ls-turn{to{rotate:8deg}}
-      @keyframes ls-lift{to{translate:0 -9px}}
+      @keyframes ls-float{to{translate:0 var(--ls-motion-up)}}
+      @keyframes ls-spin3d{to{transform:perspective(700px) rotateY(var(--ls-motion-angle)) rotateX(var(--ls-motion-tilt))}}
+      @keyframes ls-pulse{to{scale:var(--ls-motion-scale)}}
+      @keyframes ls-tilt{to{transform:perspective(700px) rotateX(var(--ls-motion-tilt))}}
+      @keyframes ls-swing{to{rotate:var(--ls-motion-angle)}}
+      @keyframes ls-breathe{to{scale:var(--ls-motion-scale)}}
+      @keyframes ls-drift{to{translate:var(--ls-motion-side) var(--ls-motion-up)}}
+      @keyframes ls-rock{to{rotate:var(--ls-motion-angle-negative)}}
+      @keyframes ls-glow{to{filter:drop-shadow(0 0 var(--ls-motion-glow) var(--ls-neon)) drop-shadow(0 0 var(--ls-motion-glow2) var(--ls-neon2))}}
+      @keyframes ls-jelly{0%,100%{scale:1}35%{scale:var(--ls-jelly-wide) var(--ls-jelly-narrow)}70%{scale:var(--ls-jelly-narrow) var(--ls-jelly-wide)}}
+      @keyframes ls-orbit{to{translate:var(--ls-motion-side) var(--ls-motion-up);rotate:var(--ls-motion-angle)}}
+      @keyframes ls-lift{to{translate:0 var(--ls-motion-up);scale:var(--ls-motion-scale)}}
+      @keyframes ls-flip3d{to{transform:perspective(700px) rotateY(var(--ls-motion-angle-negative)) rotateX(var(--ls-motion-tilt-negative))}}
+      @keyframes ls-logo-sheen{to{filter:brightness(var(--ls-logo-brightness,1.1)) saturate(var(--ls-logo-saturation,1.1)) drop-shadow(0 0 var(--ls-logo-glow-size,12px) var(--ls-neon))}}
+      @keyframes ls-squash{0%,100%{scale:1}50%{scale:var(--ls-jelly-wide) var(--ls-jelly-narrow)}}
+      @keyframes ls-settle{to{translate:var(--ls-motion-side) 0;rotate:var(--ls-motion-angle-negative)}}
       @keyframes ls-geometry-breathe{to{scale:1.045;opacity:.8}}
       @keyframes ls-geometry-drift{to{translate:0 -8px}}
       @keyframes ls-geometry-sway{to{rotate:4deg}}
-      @keyframes ls-logo-glow{to{filter:brightness(1.12) saturate(1.12) drop-shadow(0 0 12px rgba(255,255,255,.7))}}
+      @keyframes ls-logo-glow{to{filter:brightness(var(--ls-logo-brightness,1.12)) saturate(var(--ls-logo-saturation,1.12)) drop-shadow(0 0 var(--ls-logo-glow-size,12px) rgba(255,255,255,.7))}}
       @keyframes ls-logo-soft-glow{to{filter:brightness(1.06) drop-shadow(0 0 8px rgba(255,255,255,.45))}}
       @keyframes ls-frame-soft-pulse{to{opacity:.68}}
       @keyframes ls-geometry-soft-pulse{to{opacity:.78}}

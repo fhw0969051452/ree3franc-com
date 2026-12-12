@@ -22,8 +22,8 @@ export const CHANNEL_GALLERY: ShowcaseImage[] = [
 export function ChannelShowcase({ image, items, onOpen }: { image: ShowcaseImage; items: PublicChannelItem[]; onOpen: (item: PublicChannelItem) => void }) {
   const cards = items.map(item => ({ ...item, image: posterFor(item.media_url, item.poster_url) ?? '' }));
   return <figure className={`channel-showcase site-glass-card glass3d-panel glass3d-surface min-w-0 overflow-hidden rounded-xl border border-border ${image.size === 'large' ? 'md:col-span-2' : ''}`}>
-    <img src={image.src} alt={image.alt} loading="lazy" className="aspect-video w-full object-cover" />
-    {cards.length > 0 && <div className="px-2 pb-2"><PosterCoverflow items={cards} onSelect={item => onOpen(item as PublicChannelItem)} infinite /></div>}
+    <img src={image.src} alt={image.alt} loading="lazy" className="aspect-[5/2] w-full object-cover" />
+    {cards.length > 0 && <div className="px-2 pb-2"><PosterCoverflow items={cards} onSelect={item => onOpen(item as PublicChannelItem)} infinite compact /></div>}
   </figure>;
 }
 

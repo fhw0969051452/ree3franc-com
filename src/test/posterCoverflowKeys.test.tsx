@@ -19,4 +19,13 @@ describe("PosterCoverflow", () => {
     expect(after).toBeLessThan(30);
     expect(after).not.toBe(start);
   });
+
+  it("réduit les affiches en mode compact", () => {
+    render(<PosterCoverflow items={items} compact />);
+    const box = screen.getByTestId("poster-coverflow");
+    const card = box.querySelector('[data-testid^="coverflow-card-"]');
+    expect(box.style.height).toBe("500px");
+    expect(card?.getAttribute("style")).toContain("width: 230px");
+    expect(card?.getAttribute("style")).toContain("height: 345px");
+  });
 });
