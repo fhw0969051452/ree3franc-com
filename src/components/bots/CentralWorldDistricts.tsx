@@ -320,6 +320,25 @@ function DistrictFabric({ id, palette, detail }: { id: DistrictId; palette: Stud
   </group>;
 }
 
+function VariantPavilions({ palette, selectedVersion }: { palette: StudioPalette; selectedVersion: number }) {
+  return <group>
+    {Array.from({ length: 5 }, (_, index) => {
+      const version = index + 1;
+      const x = (index - 2) * 7.5;
+      const selected = version === selectedVersion;
+      return <group key={version} position={[x, 0, 20]}>
+        <Box at={[0, 0.22, 0]} size={[5.2, 0.44, 5.4]} color={selected ? palette.gold : palette.stone} />
+        <Box at={[0, 1.65, 0]} size={[3.8, 2.4, 3.8]} color={selected ? palette.white : palette.metal} castShadow />
+        {[-1, 1].map((side) => <Column key={side} at={[side * 1.5, 1.35, 1.55]} height={2.25} radius={0.1} color={palette.cyan} />)}
+        <group position={[0, 2.45, 0]} scale={0.28}>
+          <VariantRoof variant={version} y={0} palette={palette} />
+        </group>
+        <GlowPanel at={[0, 2.95, 1.96]} size={[1.5, 0.16, 0.1]} color={selected ? palette.gold : palette.rose} />
+      </group>;
+    })}
+  </group>;
+}
+
 function District({ district, palette, selected, version, detail }: {
   district: District; palette: StudioPalette; selected: boolean; version: number; detail: number;
 }) {
@@ -335,6 +354,7 @@ function District({ district, palette, selected, version, detail }: {
     </mesh>
     <DistrictFabric id={district.id} palette={palette} detail={detail} />
     <Landmark id={district.id} palette={palette} variant={variant} detail={detail} />
+    <VariantPavilions palette={palette} selectedVersion={selected ? variant : 0} />
     <group position={[0, 0, -18]}>
       {[-4, 4].map((x) => <Column key={x} at={[x, 2, 0]} height={4} radius={0.18} color={palette.metal} />)}
       <Box at={[0, 4.15, 0]} size={[8.5, 0.22, 0.4]} color={selected ? palette.gold : palette.white} />

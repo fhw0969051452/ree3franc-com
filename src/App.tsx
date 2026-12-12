@@ -55,6 +55,7 @@ const Repertoire = lazy(() => import("./pages/Repertoire"));
 const UpcomingDetail = lazy(() => import("./pages/UpcomingDetail"));
 const AnimeCatalog = lazy(() => import("./pages/AnimeCatalog"));
 const Discover = lazy(() => import("./pages/Discover"));
+const CentralWorldHubTour = lazy(() => import("./pages/CentralWorldHubTour"));
 const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
 const SyncDashboard = lazy(() => import("./pages/SyncDashboard"));
 const Actualites = lazy(() => import("./pages/Actualites"));
@@ -104,6 +105,7 @@ const APP_ROUTES: Array<{ path: string; element: JSX.Element }> = [
   { path: "/actus/theme/:themeId", element: <ActusTheme /> },
   { path: "/actus/:slug", element: <Actualites /> },
   { path: "/studio-ia", element: <AiHub /> },
+  { path: "/monde/hubs", element: <CentralWorldHubTour /> },
   { path: "/monde", element: <Discover /> },
   { path: "/thematiques", element: <IndustryTopics /> },
   { path: "/hub/train-station", element: <HubTrainStationStandalone /> },

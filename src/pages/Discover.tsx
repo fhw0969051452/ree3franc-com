@@ -2,7 +2,7 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
-import { AudioLines, Building2, Compass, MessageSquareText, Pause, Play, RotateCw, Sparkles, TreePine, VolumeX, Waves } from "lucide-react";
+import { AudioLines, Building2, Compass, MessageSquareText, Pause, Play, RotateCw, Sparkles, TreePine, Volume2, VolumeX, Waves } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/PageShell";
@@ -61,8 +61,16 @@ const VIEW_COPY = {
     autoZone: "Suivre la zone active",
     station: "Hub gare",
     waterfront: "Hub quai littoral",
+    tour: "Visiter les hubs · rotation 30 s",
     announcement: "Annonce de l’éclaireur",
     next: "Annonce suivante",
+    speechOn: "Activer la lecture vocale",
+    speechOff: "Désactiver la lecture vocale",
+    speechLanguage: "Langue des annonces",
+    automaticLanguage: "Automatique · langue du site",
+    voice: "Voix",
+    defaultVoice: "Voix par défaut du navigateur",
+    voicesUnavailable: "Aucune voix installée pour cette langue",
     hint: "Glisse pour tourner · molette ou pincement pour zoomer",
     description: "Explore Central 20158 : gare, ville, jardins, terrasses et quartiers inspirés des univers du site.",
   },
@@ -84,12 +92,46 @@ const VIEW_COPY = {
     autoZone: "Follow the active district",
     station: "Station hub",
     waterfront: "Coastal hub",
+    tour: "Visit hubs · 30 s rotation",
     announcement: "Scout announcement",
     next: "Next announcement",
+    speechOn: "Enable spoken announcements",
+    speechOff: "Disable spoken announcements",
+    speechLanguage: "Announcement language",
+    automaticLanguage: "Automatic · site language",
+    voice: "Voice",
+    defaultVoice: "Browser default voice",
+    voicesUnavailable: "No installed voices for this language",
     hint: "Drag to rotate · scroll or pinch to zoom",
     description: "Explore Central 20158: station, city, gardens, terraces and districts inspired by the site.",
   },
 } as const;
+
+const ANNOUNCEMENT_LANGUAGE_KEY = "central20158:announcement-language:v1";
+const ANNOUNCEMENT_VOICE_KEY = "central20158:announcement-voice:v1";
+const ANNOUNCEMENT_OFFSET_PREFIX = "central20158:announcement-offset:";
+
+function readStoredPreference(key: string) {
+  try {
+    return localStorage.getItem(key) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function getStoredAnnouncementLanguage() {
+  const stored = readStoredPreference(ANNOUNCEMENT_LANGUAGE_KEY);
+  return stored === "fr" || stored === "en" ? stored : "auto";
+}
+
+function readAnnouncementOffset(key: string) {
+  try {
+    const stored = Number(localStorage.getItem(`${ANNOUNCEMENT_OFFSET_PREFIX}${key}`));
+    return Number.isSafeInteger(stored) && stored >= 0 ? stored : 0;
+  } catch {
+    return 0;
+  }
+}
 
 const WORLD_OPTIONS: Array<{ id: StudioWorld; icon: typeof Building2; label: "atrium" | "terrace" | "garden" }> = [
   { id: "atrium", icon: Building2, label: "atrium" },
@@ -144,7 +186,12 @@ const Discover = () => {
   const [isAnimating, setIsAnimating] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [audioLinked, setAudioLinked] = useState(true);
-  const [announcementIndex, setAnnouncementIndex] = useState(0);
+  const [announcementOffsets, setAnnouncementOffsets] = useState<Record<string, number>>({});
+  const [announcementLanguage, setAnnouncementLanguage] = useState(getStoredAnnouncementLanguage);
+  const [announcementVoice, setAnnouncementVoice] = useState(() => readStoredPreference(ANNOUNCEMENT_VOICE_KEY));
+  const [speechEnabled, setSpeechEnabled] = useState(false);
+  const [speechVoices, setSpeechVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [visitHour] = useState(() => new Date().getHours());
   const { threeDSettings, shouldDisableHeavyEffects } = useMobileOptimization();
 
   const profile = modeId ? getSiteModeProfile(modeId) : null;
@@ -155,7 +202,23 @@ const Discover = () => {
   );
   const sceneActive = isAnimating && !pickerOpen;
   const zoneLabel = ZONE_LABELS[zone]?.[language] ?? ZONE_LABELS.exploration[language];
-  const announcements = useMemo(() => getCentralWorldAnnouncements(zone, locale), [zone, locale]);
+  const speechLanguage = announcementLanguage === "auto"
+    ? (locale.toLowerCase().startsWith("fr") ? "fr" : "en")
+    : announcementLanguage;
+  const announcementCycleKey = `${zone}:${speechLanguage}`;
+  const announcements = useMemo(
+    () => getCentralWorldAnnouncements(zone, speechLanguage, visitHour),
+    [zone, speechLanguage, visitHour],
+  );
+  const announcementIndex = (announcementOffsets[announcementCycleKey] ?? readAnnouncementOffset(announcementCycleKey)) % announcements.length;
+  const currentAnnouncement = announcements[announcementIndex] ?? announcements[0];
+  const availableVoices = useMemo(
+    () => speechVoices
+      .filter((voice) => voice.lang.toLowerCase().startsWith(speechLanguage))
+      .sort((left, right) => left.name.localeCompare(right.name, speechLanguage)),
+    [speechVoices, speechLanguage],
+  );
+  const speechSupported = typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
   const scenePalette = useMemo(() => {
     const styles = getComputedStyle(document.documentElement);
     return {
@@ -188,17 +251,55 @@ const Discover = () => {
 
   useEffect(() => {
     if (autoWorld) setWorld(CATEGORY_WORLDS[zone] ?? "terrace");
-    setAnnouncementIndex(0);
   }, [zone, autoWorld]);
+
+  useEffect(() => {
+    if (!speechSupported) return;
+    const updateVoices = () => setSpeechVoices(window.speechSynthesis.getVoices());
+    updateVoices();
+    window.speechSynthesis.addEventListener("voiceschanged", updateVoices);
+    return () => window.speechSynthesis.removeEventListener("voiceschanged", updateVoices);
+  }, [speechSupported]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(ANNOUNCEMENT_LANGUAGE_KEY, announcementLanguage);
+      localStorage.setItem(ANNOUNCEMENT_VOICE_KEY, announcementVoice);
+    } catch {
+      // Preferences remain usable for the current page if browser storage is unavailable.
+    }
+  }, [announcementLanguage, announcementVoice]);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") {
-        setAnnouncementIndex((current) => (current + 1) % announcements.length);
+        setAnnouncementOffsets((current) => ({
+          ...current,
+          [announcementCycleKey]: ((current[announcementCycleKey] ?? readAnnouncementOffset(announcementCycleKey)) + 1) % announcements.length,
+        }));
       }
     }, 14000);
     return () => window.clearInterval(timer);
-  }, [announcements.length, zone]);
+  }, [announcementCycleKey, announcements.length]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(`${ANNOUNCEMENT_OFFSET_PREFIX}${announcementCycleKey}`, String(announcementIndex));
+    } catch {
+      // The in-memory cycle still prevents repeats while this page remains open.
+    }
+  }, [announcementCycleKey, announcementIndex]);
+
+  useEffect(() => {
+    if (!speechEnabled || !speechSupported || !currentAnnouncement) return;
+    const utterance = new SpeechSynthesisUtterance(currentAnnouncement);
+    utterance.lang = speechLanguage === "fr" ? "fr-FR" : "en-US";
+    utterance.rate = 0.96;
+    utterance.voice = availableVoices.find((voice) => voice.voiceURI === announcementVoice) ?? availableVoices[0] ?? null;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
+    return () => window.speechSynthesis.cancel();
+  }, [announcementVoice, availableVoices, currentAnnouncement, speechEnabled, speechLanguage, speechSupported]);
 
   useEffect(() => {
     document.body.setAttribute("data-hide-decors", "1");
@@ -232,7 +333,12 @@ const Discover = () => {
   }, [copy]);
 
   const openModePicker = () => window.dispatchEvent(new CustomEvent("lovanet:site-mode-open", { detail: { scope: "monde" } }));
-  const nextAnnouncement = () => setAnnouncementIndex((current) => (current + 1) % announcements.length);
+  const nextAnnouncement = () => {
+    setAnnouncementOffsets((current) => ({
+      ...current,
+      [announcementCycleKey]: ((current[announcementCycleKey] ?? readAnnouncementOffset(announcementCycleKey)) + 1) % announcements.length,
+    }));
+  };
 
   return (
     <PageShell className="monde-world-page ai-hub-page" hideSiteModeExperienceBar>
@@ -300,6 +406,9 @@ const Discover = () => {
                 </Link>
                 <Link to="/hub/ferry" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/35 bg-white/10 px-4 text-sm font-medium text-white backdrop-blur-md transition-colors hover:bg-white/20" data-testid="monde-hub-waterfront">
                   <Waves className="h-4 w-4" /> {copy.waterfront}
+                </Link>
+                <Link to="/monde/hubs" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/35 bg-white/10 px-4 text-sm font-medium text-white backdrop-blur-md transition-colors hover:bg-white/20" data-testid="monde-hub-tour-link">
+                  <Compass className="h-4 w-4" /> {copy.tour}
                 </Link>
               </div>
             </header>
@@ -375,12 +484,56 @@ const Discover = () => {
                     <MessageSquareText className="h-3.5 w-3.5" /> {copy.announcement}
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-white/90" role="status" aria-live="polite">
-                    {announcements[announcementIndex] ?? announcements[0]}
+                    {currentAnnouncement}
                   </p>
                 </div>
-                <Button type="button" variant="glass" size="sm" onClick={nextAnnouncement} className="shrink-0" data-testid="monde-next-announcement">
-                  <MessageSquareText className="h-4 w-4" /> {copy.next}
-                </Button>
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  <label className="sr-only" htmlFor="monde-announcement-language">{copy.speechLanguage}</label>
+                  <select
+                    id="monde-announcement-language"
+                    className="min-h-10 max-w-48 rounded-lg border border-white/25 bg-black/50 px-2 text-xs text-white"
+                    value={announcementLanguage}
+                    onChange={(event) => {
+                      setAnnouncementLanguage(event.target.value);
+                      setAnnouncementVoice("");
+                    }}
+                    data-testid="monde-announcement-language"
+                  >
+                    <option value="auto">{copy.automaticLanguage}</option>
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                  </select>
+                  <label className="sr-only" htmlFor="monde-announcement-voice">{copy.voice}</label>
+                  <select
+                    id="monde-announcement-voice"
+                    className="min-h-10 max-w-48 rounded-lg border border-white/25 bg-black/50 px-2 text-xs text-white"
+                    value={announcementVoice}
+                    onChange={(event) => setAnnouncementVoice(event.target.value)}
+                    disabled={!availableVoices.length}
+                    data-testid="monde-announcement-voice"
+                  >
+                    <option value="">{availableVoices.length ? copy.defaultVoice : copy.voicesUnavailable}</option>
+                    {availableVoices.map((voice) => (
+                      <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} · {voice.lang}</option>
+                    ))}
+                  </select>
+                  <Button
+                    type="button"
+                    variant="glass"
+                    size="sm"
+                    onClick={() => setSpeechEnabled((enabled) => !enabled)}
+                    disabled={!speechSupported}
+                    aria-pressed={speechEnabled}
+                    aria-label={speechEnabled ? copy.speechOff : copy.speechOn}
+                    title={speechEnabled ? copy.speechOff : copy.speechOn}
+                    data-testid="monde-announcement-speech"
+                  >
+                    {speechEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+                  </Button>
+                  <Button type="button" variant="glass" size="sm" onClick={nextAnnouncement} data-testid="monde-next-announcement">
+                    <MessageSquareText className="h-4 w-4" /> {copy.next}
+                  </Button>
+                </div>
               </div>
               <p className="text-center text-[11px] text-white/70">{copy.hint}</p>
             </div>

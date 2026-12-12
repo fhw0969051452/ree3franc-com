@@ -34,31 +34,39 @@ describe("SiteModePicker", () => {
     vi.restoreAllMocks();
   });
 
-  it("shows all ten ordered zones but only the selected zone's five versions", () => {
+  it("shows all ten ordered zones as a single scrollable list", () => {
     render(<PickerHarness />);
     fireEvent.click(screen.getByTestId("site-mode-toggle"));
 
     expect(screen.getAllByTestId(/^site-mode-category-/)).toHaveLength(1);
     expect(screen.getAllByTestId(/^site-mode-zone-(gaming|cinema|music|sport|pets|exploration|racing|anime|nature|creation)$/))
       .toHaveLength(10);
-    expect(screen.getAllByTestId(/^site-mode-option-/)).toHaveLength(5);
+    expect(screen.getAllByTestId(/^site-mode-zone-show-/)).toHaveLength(10);
+    expect(screen.queryByTestId(/^site-mode-option-/)).not.toBeInTheDocument();
     expect(screen.getByTestId("site-mode-zone-gaming")).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByTestId("site-mode-zone-cinema")).toHaveAttribute("aria-pressed", "false");
   });
 
-  it("requires an explicit Afficher action and stays in the unified world", () => {
+  it("applies the selected category as one hub in the unified world", () => {
     render(<PickerHarness />);
     fireEvent.click(screen.getByTestId("site-mode-toggle"));
     fireEvent.click(screen.getByTestId("site-mode-zone-cinema"));
-    fireEvent.click(screen.getByTestId("site-mode-select-cinema-2"));
 
     expect(screen.getByTestId("current-path")).toHaveTextContent("/");
     expect(screen.getByTestId("site-mode-picker")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByTestId("site-mode-show-cinema-2"));
+    fireEvent.click(screen.getByTestId("site-mode-apply"));
 
     expect(screen.getByTestId("current-path")).toHaveTextContent("/monde");
-    expect(document.documentElement).toHaveAttribute("data-site-mode", "cinema-2");
+    expect(document.documentElement).toHaveAttribute("data-site-mode", "cinema-1");
+    expect(screen.queryByTestId("site-mode-picker")).not.toBeInTheDocument();
+  });
+
+  it("links to the timed hub tour", () => {
+    render(<PickerHarness />);
+    fireEvent.click(screen.getByTestId("site-mode-toggle"));
+    fireEvent.click(screen.getByTestId("site-mode-hub-tour"));
+    expect(screen.getByTestId("current-path")).toHaveTextContent("/monde/hubs");
     expect(screen.queryByTestId("site-mode-picker")).not.toBeInTheDocument();
   });
 

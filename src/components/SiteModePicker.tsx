@@ -1,49 +1,20 @@
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
-  Activity,
-  Cat,
   Check,
   Compass,
-  Disc3,
-  Film,
-  Gamepad2,
-  Mountain,
-  Palette,
   RotateCcw,
   Sparkles,
-  Trophy,
   X,
-  type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import "./SettingsPearlPanels.css";
-import SiteModePreview from "@/components/SiteModePreview";
+import "./SiteModePreview.css";
 import { SiteModeAppInstall } from "@/components/SiteModeAppInstall";
+import { siteModeCategories as categories } from "@/data/siteModeCategories";
 
 const STORAGE_KEY = "lovanet:site-mode:v1";
-
-type ModeCategory = {
-  id: string;
-  label: string;
-  icon: LucideIcon;
-  presets: number[];
-  colors: [string, string][];
-};
-
-const categories: ModeCategory[] = [
-  { id: "gaming", label: "Gaming", icon: Gamepad2, presets: [1, 2, 3, 4, 5], colors: [["#35f2c1", "#13a6f5"], ["#ffcb52", "#ff5c7a"], ["#a7ff4f", "#37d4b4"], ["#e6a4ff", "#7e83ff"], ["#ff6b42", "#e941a5"]] },
-  { id: "cinema", label: "Cinéma", icon: Film, presets: [1, 2, 3, 4, 5], colors: [["#ffc66d", "#ff725e"], ["#d0d8e6", "#7182a0"], ["#efb85a", "#9b423c"], ["#64d8ff", "#4564df"], ["#ff4f6d", "#f4a848"]] },
-  { id: "music", label: "Musique", icon: Disc3, presets: [1, 2, 3, 4, 5], colors: [["#4fffd2", "#ff54b8"], ["#ffbd65", "#d94a45"], ["#6ce8ff", "#7e83ff"], ["#dc78ff", "#4b7cff"], ["#ffe15c", "#ff754e"]] },
-  { id: "sport", label: "Sport", icon: Trophy, presets: [1, 2, 3, 4, 5], colors: [["#bcff5a", "#24d98b"], ["#ffcf60", "#f06b43"], ["#62eaff", "#4386ec"], ["#ff708d", "#ffb858"], ["#c0a0ff", "#54c8f1"]] },
-  { id: "pets", label: "Animalerie", icon: Cat, presets: [1, 2, 3, 4, 5], colors: [["#ffca88", "#f47b75"], ["#a8e978", "#4eaa74"], ["#f7a6c8", "#c979c7"], ["#60dded", "#4e91dc"], ["#ffe07a", "#83c886"]] },
-  { id: "exploration", label: "Exploration", icon: Compass, presets: [1, 2, 3, 4, 5], colors: [["#83d8ff", "#8c83ff"], ["#c5f2ff", "#5da8d5"], ["#e3b874", "#b86b58"], ["#55dbcd", "#348fc0"], ["#a6ec8b", "#49a99c"]] },
-  { id: "racing", label: "Course", icon: Activity, presets: [1, 2, 3, 4, 5], colors: [["#f9ed66", "#f25357"], ["#ff9a5b", "#db4f60"], ["#6fffd4", "#12a9c6"], ["#7bc7ff", "#a365ff"], ["#f6bd62", "#b75745"]] },
-  { id: "anime", label: "Anime & manga", icon: Sparkles, presets: [1, 2, 3, 4, 5], colors: [["#ff7c77", "#ffc763"], ["#ff9ed7", "#91caff"], ["#d6d1c6", "#ef8c72"], ["#59e8ff", "#7d85ff"], ["#d6a1ff", "#ff8eae"]] },
-  { id: "nature", label: "Nature", icon: Mountain, presets: [1, 2, 3, 4, 5], colors: [["#85db89", "#278e70"], ["#b3ed78", "#42b9a1"], ["#9bc9ff", "#7d8fe8"], ["#ffc878", "#ee875f"], ["#6ce5dc", "#917cff"]] },
-  { id: "creation", label: "Création", icon: Palette, presets: [1, 2, 3, 4, 5], colors: [["#ff8d75", "#ffcf68"], ["#54dfcb", "#858cff"], ["#ffc1d8", "#d499ff"], ["#7cceff", "#58d6aa"], ["#f2e7d5", "#9ca9bd"]] },
-];
 
 const modeCopy: Record<string, { summaries: string[]; links: [{ label: string; to: string }, { label: string; to: string }] }> = {
   gaming: { summaries: ["Une arène lumineuse avec une énergie de tournoi.", "Une salle arcade aux couleurs pop et au rythme rapide.", "Une interface tactique, nette et concentrée.", "Un portail d’aventure aux reflets fantastiques.", "Un plateau de streaming vibrant et personnalisable."], links: [{ label: "Classements", to: "/podium" }, { label: "Explorer le hub", to: "/monde" }] },
@@ -117,7 +88,6 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [activeMode, setActiveMode] = useState(getStoredMode);
-  const [draftMode, setDraftMode] = useState(activeMode);
   const [selectedZone, setSelectedZone] = useState(() => findPreset(getStoredMode())?.category.id ?? categories[0].id);
 
   useEffect(() => {
@@ -150,7 +120,6 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
   const openPicker = useCallback(() => {
     const active = findPreset(activeMode);
     const zone = active?.category.id ?? categories[0].id;
-    setDraftMode(activeMode === "default" ? `${zone}-1` : activeMode);
     setSelectedZone(zone);
     setOpen(true);
   }, [activeMode]);
@@ -158,7 +127,6 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
   const showMode = (id: string) => {
     const preset = findPreset(id);
     if (!preset) return;
-    setDraftMode(id);
     setActiveMode(id);
     setSelectedZone(preset.category.id);
     setOpen(false);
@@ -169,15 +137,12 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
   };
 
   const selectZone = (zoneId: string) => {
-    const zone = categories.find((category) => category.id === zoneId);
-    if (!zone) return;
+    if (!categories.some((category) => category.id === zoneId)) return;
     setSelectedZone(zoneId);
-    if (findPreset(draftMode)?.category.id !== zoneId) setDraftMode(`${zoneId}-${zone.presets[0]}`);
   };
 
   const restoreDefault = () => {
     setActiveMode("default");
-    setDraftMode("default");
     setOpen(false);
   };
 
@@ -234,12 +199,12 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
               </button>
             </header>
 
-            <div className="grid min-h-0 flex-1 md:grid-cols-[250px_minmax(0,1fr)]">
-              <nav aria-label="Quartiers de Central 20158, dans leur ordre d’origine" className="site-mode-zone-list flex gap-2 overflow-x-auto border-b border-white/10 p-3 md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:p-4">
+            <div className="grid min-h-0 flex-1 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+              <nav aria-label="Quartiers de Central 20158, dans leur ordre d’origine" className="site-mode-zone-list flex flex-col gap-2 overflow-y-auto border-b border-white/10 p-3 md:border-b-0 md:border-r md:p-4">
                 <div className="site-mode-category-heading flex shrink-0 items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-3 py-2.5 text-sm" data-testid="site-mode-category-central">
                   <Compass className="h-4 w-4" />
                   <span>Central 20158</span>
-                  <span className="ml-auto text-[10px] text-white/65">10 zones</span>
+                  <span className="ml-auto text-[10px] text-white/65">10 quartiers</span>
                 </div>
                 {categories.map((zone, index) => {
                   const ZoneIcon = zone.icon;
@@ -256,12 +221,11 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
                         <span className="site-mode-zone-order">{String(index + 1).padStart(2, "0")}</span>
                         <ZoneIcon className="h-4 w-4 shrink-0" />
                         <span className="min-w-0 flex-1 truncate">{zone.label}</span>
-                        <span className="site-mode-zone-count">5</span>
                       </button>
                       <button
                         type="button"
                         className="site-mode-zone-show"
-                        onClick={() => showMode(`${zone.id}-${zone.presets[0]}`)}
+                        onClick={() => showMode(`${zone.id}-1`)}
                         aria-label={`Afficher la zone ${zone.label}`}
                         data-testid={`site-mode-zone-show-${zone.id}`}
                       >
@@ -272,61 +236,25 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
                 })}
               </nav>
 
-              <div className="min-h-0 overflow-y-auto p-4 sm:p-6" data-testid="site-mode-zone-content">
-                <div className="mb-5 flex items-end justify-between gap-3">
-                  <div>
-                    <p className="text-xs text-white/65">Quartier {String(categories.indexOf(visibleZone) + 1).padStart(2, "0")} sur 10 · ordre conservé</p>
-                    <h3 className="mt-1 flex items-center gap-2 text-2xl font-semibold">
-                      <VisibleZoneIcon className="h-6 w-6 text-emerald-200" /> Zone {visibleZone.label}
-                    </h3>
-                  </div>
-                  <span className="text-xs text-white/65">{visibleZone.presets.length} versions</span>
+              <div className="flex min-h-0 flex-col justify-between gap-5 overflow-y-auto p-4 sm:p-6" data-testid="site-mode-zone-content">
+                <div>
+                  <p className="text-xs text-white/65">Quartier {String(categories.indexOf(visibleZone) + 1).padStart(2, "0")} sur 10</p>
+                  <h3 className="mt-2 flex items-center gap-2 text-2xl font-semibold">
+                    <VisibleZoneIcon className="h-6 w-6 text-emerald-200" /> {visibleZone.label}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/80">{modeCopy[visibleZone.id].summaries[0]}</p>
+                  <p className="mt-4 text-xs leading-relaxed text-white/65">
+                    Un hub principal rassemble ses cinq pavillons thématiques dans le même quartier.
+                  </p>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                  {visibleZone.presets.map((version, index) => {
-                    const id = `${visibleZone.id}-${version}`;
-                    const [accent, secondary] = visibleZone.colors[index];
-                    const selected = draftMode === id;
-                    return (
-                      <article
-                        key={id}
-                        className={cn("site-mode-option-card overflow-hidden rounded-xl border", selected && "is-selected")}
-                        data-testid={`site-mode-option-${id}`}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => setDraftMode(id)}
-                          className="site-mode-option-select"
-                          aria-pressed={selected}
-                          aria-label={`Sélectionner Central 20158, zone ${visibleZone.label}, version ${version}`}
-                          data-testid={`site-mode-select-${id}`}
-                        >
-                          <span className="site-mode-card-art">
-                            <SiteModePreview categoryId={visibleZone.id} index={index} accent={accent} secondary={secondary} />
-                            <span className="relative flex items-center gap-2 text-xs font-medium text-white/90">
-                              <VisibleZoneIcon className="h-4 w-4" />
-                              Central 20158 · zone {visibleZone.label}
-                            </span>
-                            {selected && <span className="absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full border border-white/50 bg-black/60"><Check className="h-4 w-4" /></span>}
-                          </span>
-                          <span className="site-mode-option-copy block px-3 py-3">
-                            <span className="block text-sm font-semibold">Zone {visibleZone.label}</span>
-                            <span className="mt-1 block text-xs font-medium">Version {version}</span>
-                            <span className="mt-1 block text-xs leading-relaxed">{modeCopy[visibleZone.id].summaries[index]}</span>
-                          </span>
-                        </button>
-                        <button
-                          type="button"
-                          className="site-mode-option-show"
-                          onClick={() => showMode(id)}
-                          data-testid={`site-mode-show-${id}`}
-                        >
-                          Afficher {version}
-                        </button>
-                      </article>
-                    );
-                  })}
-                </div>
+                <Link
+                  to="/monde/hubs"
+                  onClick={() => setOpen(false)}
+                  className="site-mode-tour-link inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold"
+                  data-testid="site-mode-hub-tour"
+                >
+                  <Compass className="h-4 w-4" /> Visiter les hubs · rotation 30 s
+                </Link>
               </div>
             </div>
 
@@ -335,7 +263,7 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
               <button type="button" onClick={restoreDefault} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3 text-sm text-white/85" data-testid="site-mode-reset">
                 <RotateCcw className="h-4 w-4" /> Revenir au site par défaut
               </button>
-              <button type="button" onClick={() => showMode(draftMode)} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-[#101413]" data-testid="site-mode-apply" disabled={!findPreset(draftMode)}>
+              <button type="button" onClick={() => showMode(`${selectedZone}-1`)} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-[#101413]" data-testid="site-mode-apply">
                 Afficher ce pré-site <Check className="h-4 w-4" />
               </button>
             </footer>
