@@ -793,6 +793,22 @@ export const Navbar = () => {
               </Button>
             </div>
 
+            <details className="mobile-menu-details">
+              <summary
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={(event) => event.stopPropagation()}
+              >
+                {menuText(locale, "appearance")}<ChevronRight aria-hidden="true" />
+              </summary>
+              <div className="mobile-menu-detail-body">
+                <div className="mobile-menu-personalization">
+                  <ThemeSwitcher />
+                  <MenuFinishControl />
+                  <MobileMenuSkinBubble />
+                </div>
+              </div>
+            </details>
+
             <section className="mobile-menu-section-block" aria-label={t("categories")}>
               <h3 className="mobile-menu-section-title">{t("categories")}</h3>
               <nav className="mobile-menu-link-grid">
@@ -829,22 +845,6 @@ export const Navbar = () => {
                 })}
               </nav>
             </section>
-
-            <details className="mobile-menu-details">
-              <summary
-                onPointerDown={(event) => event.stopPropagation()}
-                onClick={(event) => event.stopPropagation()}
-              >
-                {menuText(locale, "appearance")}<ChevronRight aria-hidden="true" />
-              </summary>
-              <div className="mobile-menu-detail-body">
-                <div className="mobile-menu-personalization">
-                  <ThemeSwitcher />
-                  <MenuFinishControl />
-                  <MobileMenuSkinBubble />
-                </div>
-              </div>
-            </details>
 
             <details className="mobile-menu-details">
               <summary
