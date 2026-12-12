@@ -819,7 +819,7 @@ export const Footer = () => {
                 {mediaState.playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
               </button>
             )}
-          <button type="button" onClick={toggleProjection} aria-pressed={projectionOn} aria-label={projectionOn ? "Arrêter la projection" : "Lancer la projection"} title={projectionOn ? "Projection : en lecture" : "Projection : arrêtée"} className="absolute -left-10 top-[3.75rem] z-[9] flex h-6 w-6 items-center justify-center rounded-full border border-white/50 bg-black/45 text-white backdrop-blur-md" data-testid="footer-banner-projection-toggle">{projectionOn ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}</button>
+          <button type="button" onClick={toggleProjection} aria-pressed={projectionOn} aria-label={projectionOn ? "Arrêter la projection" : "Lancer la projection"} title={projectionOn ? "Projection : en lecture" : "Projection : arrêtée"} className="absolute -left-10 top-[4.25rem] z-[9] flex h-6 w-6 items-center justify-center rounded-full border border-white/50 bg-black/45 text-white backdrop-blur-md" data-testid="footer-banner-projection-toggle">{projectionOn ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}</button>
           <button type="button" onClick={() => chooseAudioTextColor(audioTextColor === "#000000" ? "#ffffff" : "#000000")} aria-label={audioTextColor === "#000000" ? "Texte des titres en blanc" : "Texte des titres en noir"} title="Texte noir ou blanc" className="absolute -left-10 top-9 z-[9] flex h-6 w-6 items-center justify-center rounded-full border border-white/50 bg-black/45 backdrop-blur-md" data-testid="footer-banner-text-toggle"><span className="h-3 w-3 rounded-full border border-white/70" style={{ background: audioTextColor === "#000000" ? "#000" : "#fff" }} /></button>
           <div className="absolute inset-0 overflow-hidden rounded-2xl" data-banner-depth>
             {!bannerMediaHidden && (
@@ -959,7 +959,7 @@ export const Footer = () => {
                 }}
                 aria-label="Afficher le lecteur MP3"
                 title="Afficher le lecteur MP3"
-                className="absolute bottom-3 left-3 z-[7] flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-black/55 text-white shadow-xl backdrop-blur-xl hover:bg-white/15"
+                className="absolute bottom-3 left-4 z-[7] flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-black/55 text-white shadow-xl backdrop-blur-xl hover:bg-white/15"
                 data-testid="footer-banner-music-restore"
               >
                 <Music2 className="h-4 w-4" />
@@ -1006,7 +1006,7 @@ export const Footer = () => {
           <Button variant="ghost" size="icon"
             type="button"
             onClick={() => setMusicImportOpen((open) => !open)}
-            className="floating-player-neon absolute -left-9 top-[4.25rem] z-[9] h-7 w-7"
+            className="floating-player-neon absolute -left-9 top-[6.25rem] z-[9] h-7 w-7"
             aria-label={t("music")}
             title={t("music")}
             aria-expanded={musicImportOpen}
@@ -1117,7 +1117,7 @@ export const Footer = () => {
           <Button variant="ghost" size="icon"
             type="button"
             onClick={dismissVideo}
-            className="floating-player-neon absolute -left-9 top-[6.25rem] z-[9] h-7 w-7"
+            className="floating-player-neon absolute -left-9 top-[8.5rem] z-[9] h-7 w-7"
             aria-label={t("closeBanner")}
             title={t("closeBanner")}
             data-testid="footer-video-dismiss"
