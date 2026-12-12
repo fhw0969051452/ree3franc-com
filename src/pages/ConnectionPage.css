@@ -87,6 +87,11 @@
   opacity: 1;
 }
 
+.connection-background-video[data-brand-video="true"] {
+  object-fit: contain;
+  background: #080c12;
+}
+
 .connection-background-video[data-current="true"] {
   z-index: 0;
 }

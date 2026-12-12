@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronRight, X } from "lucide-react";
 import { LoginForm } from "@/pages/Login";
 import "@/pages/Login.css";
+import { LOGIN_BRAND_POSTER_URL, LOGIN_BRAND_VIDEO_URL } from "@/lib/loginMedia";
 
-export const LOGIN_SIDE_VIDEO_URL = "/media/connexion/gtgwhte-login-brand-v1.mp4";
-const loginSidePosterUrl = "/media/connexion/gtgwhte-login-brand-v1-poster.jpg";
+export const LOGIN_SIDE_VIDEO_URL = LOGIN_BRAND_VIDEO_URL;
 
 /** Panneau de compte au bord gauche, ouvert/fermé par un chevron. */
 export function LoginSidePanel({ standalone = false }: { standalone?: boolean }) {
@@ -50,7 +50,7 @@ export function LoginSidePanel({ standalone = false }: { standalone?: boolean })
           <div className="login-side-panel-media" role="group" aria-label="Vidéo de présentation de l’espace membre">
             <video
               src={LOGIN_SIDE_VIDEO_URL}
-              poster={loginSidePosterUrl}
+              poster={LOGIN_BRAND_POSTER_URL}
               className="login-side-panel-video"
               autoPlay
               loop

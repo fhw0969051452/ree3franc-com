@@ -59,10 +59,11 @@ if not args.launch_only:
     for size in (192, 512):
         save_maskable_icon(public / f"central-app-maskable-{size}-v37.png", size)
 
-    for size in sizes:
-        save_icon(public / f"central-app-{size}-v33.png", size)
-    for size in (192, 512):
-        save_maskable_icon(public / f"central-app-maskable-{size}-v33.png", size)
+    for version in (28, 31, 32, 33, 35):
+        for size in sizes:
+            save_icon(public / f"central-app-{size}-v{version}.png", size)
+        for size in (192, 512):
+            save_maskable_icon(public / f"central-app-maskable-{size}-v{version}.png", size)
     for name, size in (
         ("favicon.png", 64),
         ("apple-touch-icon.png", 180),

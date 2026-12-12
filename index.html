@@ -315,6 +315,14 @@
     </script>
     <div id="launch-splash" aria-hidden="true">
       <span class="ls-glass"><img src="/central-app-512-v37.png" alt="" width="156" height="156" /></span>
+      <svg class="ls-geometry" viewBox="0 0 480 480" aria-hidden="true">
+        <rect class="ls-square" x="52" y="52" width="376" height="376" rx="20" />
+        <rect class="ls-rectangle" x="18" y="132" width="444" height="216" rx="20" />
+        <polygon class="ls-triangle" points="240,22 454,432 26,432" />
+        <circle class="ls-circle" cx="240" cy="240" r="205" />
+        <polygon class="ls-diamond" points="240,18 462,240 240,462 18,240" />
+        <polygon class="ls-hexagon" points="120,28 360,28 470,240 360,452 120,452 10,240" />
+      </svg>
       <p class="ls-name">GTGWHTE : ↴</p>
     </div>
     <script>
@@ -324,6 +332,7 @@ var e=document.getElementById("launch-splash"),i=e.querySelector("img"),gl=e.que
 var N=200,dk="ls-deck-200",d;try{d=JSON.parse(localStorage.getItem(dk)||"null")}catch(x){}
 if(!d||!d.o||d.p>=d.o.length){var o=[];for(var a=0;a<N;a++)o.push(a);for(a=N-1;a>0;a--){var r=Math.floor(Math.random()*(a+1)),t=o[a];o[a]=o[r];o[r]=t}d={o:o,p:0}}
 var n=d.o[d.p++];localStorage.setItem(dk,JSON.stringify(d));
+var shape=n%6,sk="ls-last-shape",lastShape;try{var storedShape=localStorage.getItem(sk);if(storedShape!==null){lastShape=Number(storedShape);if(Number.isInteger(lastShape)&&lastShape>=0&&lastShape<6&&shape===lastShape)shape=(shape+1)%6}localStorage.setItem(sk,String(shape))}catch(x){}
 var B=n%10,P=Math.floor(n/10),h=(P*47+B*13)%360,dark=(P+B)%3!==0;
 var g=function(o,s,l,al){return"hsla("+((h+o)%360)+","+s+"%,"+l+"%,"+al+")"};
 var bg=[
@@ -344,14 +353,22 @@ var A=["ls-float","ls-spin3d","ls-pulse","ls-tilt","ls-swing"];
 gl.style.animation="ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both,"+A[P%5]+" "+(3+P%4)+"s ease-in-out .7s infinite alternate";
 gl.style.boxShadow="inset 0 3px 4px rgba(255,255,255,.95),inset 0 -7px 12px "+g(30,100,66,.48)+",0 0 0 2px rgba(255,255,255,.95),0 0 34px "+g(60,100,60,.75)+",0 0 80px "+g(180,100,60,.45)+",0 24px 42px -18px "+g(240,90,66,.62);
 e.style.setProperty("--ls-neon",g(0,100,62,1));e.style.setProperty("--ls-neon2",g(140,100,60,1));
-e.dataset.decor=String(P%4);e.dataset.variant=String(n+1);
+e.dataset.decor=String(P%4);e.dataset.shape=String(shape);e.dataset.variant=String(n+1);
 }catch(x){}})()
     </script>
     <style>
       #launch-splash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:repeating-radial-gradient(ellipse 140% 60% at 50% 115%,rgba(255,255,255,.22) 0 2px,transparent 3px 34px),radial-gradient(70% 55% at 8% 18%,#ff4fa0cc,transparent 62%),radial-gradient(65% 55% at 95% 22%,#ff9a3ccc,transparent 60%),radial-gradient(70% 60% at 22% 96%,#16d6a0cc,transparent 62%),radial-gradient(60% 55% at 88% 88%,#8b5cf6cc,transparent 60%),linear-gradient(160deg,#ffd9c2,#ffc2dc 45%,#c9f5e4);background-size:100% 100%;animation:ls-wave 6s ease-in-out infinite alternate;transition:opacity .35s ease,visibility .35s}
       @keyframes ls-wave{to{background-position:0 -24px,0 0,0 0,0 0,0 0,0 0}}
       #launch-splash .ls-glass{position:relative;z-index:1;display:block;box-sizing:border-box;max-width:calc(100vw - 24px);padding:10px;border:3px solid rgba(255,255,255,.97);border-radius:28%;background:radial-gradient(ellipse 75% 32% at 50% 6%,rgba(255,255,255,.92),transparent 100%),linear-gradient(155deg,rgba(255,173,94,.38),rgba(255,255,255,.34) 48%,rgba(255,142,106,.3));backdrop-filter:blur(10px) saturate(1.55);box-shadow:inset 0 2px 4px rgba(255,255,255,.9),inset 0 -6px 12px rgba(255,173,94,.42),0 10px 24px rgba(255,137,97,.32),0 0 26px rgba(255,255,255,.38);animation:ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both}
-      #launch-splash img{display:block;width:min(78vw,420px);max-width:calc(100vw - 48px);max-height:min(62vh,420px);height:auto;border-radius:24%;box-shadow:0 2px 12px rgba(255,255,255,.24),0 0 28px rgba(255,255,255,.2)}
+      #launch-splash .ls-glass img{display:block;width:min(58vw,300px);max-width:calc(100vw - 48px);max-height:min(46vh,300px);height:auto;border-radius:24%;box-shadow:0 2px 12px rgba(255,255,255,.24),0 0 28px rgba(255,255,255,.2)}
+      #launch-splash .ls-geometry{position:absolute;z-index:0;width:min(92vw,500px,72vh);height:auto;overflow:visible;pointer-events:none;opacity:.62;filter:drop-shadow(0 0 9px var(--ls-neon)) drop-shadow(0 0 20px var(--ls-neon2));animation:ls-ring 24s linear infinite}
+      #launch-splash .ls-geometry :is(rect,polygon,circle){display:none;fill:none;stroke:var(--ls-neon);stroke-width:3;vector-effect:non-scaling-stroke}
+      #launch-splash[data-shape="0"] .ls-geometry .ls-square,
+      #launch-splash[data-shape="1"] .ls-geometry .ls-rectangle,
+      #launch-splash[data-shape="2"] .ls-geometry .ls-triangle,
+      #launch-splash[data-shape="3"] .ls-geometry .ls-circle,
+      #launch-splash[data-shape="4"] .ls-geometry .ls-diamond,
+      #launch-splash[data-shape="5"] .ls-geometry .ls-hexagon{display:block}
       #launch-splash .ls-name{position:absolute;top:18%;left:50%;width:min(92vw,780px);margin:0;transform:translateX(-50%);text-align:center;white-space:nowrap;font-family:"Orbitron",sans-serif;font-size:clamp(25px,4.8vw,46px);font-weight:800;line-height:1.2;letter-spacing:.055em;color:#fff;-webkit-font-smoothing:antialiased;text-shadow:0 2px 2px rgba(25,8,35,.35),0 0 12px rgba(255,255,255,.48),0 0 30px rgba(255,105,180,.42)}
       @media (max-width:600px){#launch-splash .ls-name{top:17%;font-size:clamp(24px,6.7vw,32px);letter-spacing:.035em}}
       #launch-splash::before,#launch-splash::after{content:"";position:absolute;pointer-events:none}

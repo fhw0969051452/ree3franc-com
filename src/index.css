@@ -7898,3 +7898,30 @@ html:root[data-menu-bar-posters="on"] body .site-navbar .nav-primary-links .nav-
   -webkit-text-fill-color: currentColor !important;
   text-shadow: 0 1px 3px hsl(220 30% 6% / 0.55);
 }
+
+/* Menu palettes style surfaces and rims only; interactive lettering stays white. */
+:root {
+  --site-interactive-text: #fff;
+  --site-interactive-text-glow: 0 0 4px rgb(255 255 255 / .52), 0 0 12px rgb(255 255 255 / .26), 0 1px 2px rgb(0 0 0 / .55);
+}
+html body :is(a, button, [role="button"]):not(:where([data-floating-banner], [data-floating-banner] *, .mp3-player, .mp3-player *, .ambience-swatch, .ambience-swatch *, [data-no-text-glow], [data-no-text-glow] *)),
+html body :is(a, button, [role="button"]):not(:where([data-floating-banner], [data-floating-banner] *, .mp3-player, .mp3-player *, .ambience-swatch, .ambience-swatch *, [data-no-text-glow], [data-no-text-glow] *)) :where(:not(svg):not(svg *):not(img):not(video):not(canvas):not(input):not(.auth-field-notice):not(.auth-field-notice *):not([role="alert"]):not([role="alert"] *):not([role="status"]):not([role="status"] *)) {
+  color: var(--site-interactive-text) !important;
+  -webkit-text-fill-color: var(--site-interactive-text) !important;
+  text-shadow: var(--site-interactive-text-glow) !important;
+}
+html body :is(
+  .shop-rgb-text, .shop-rgb-button, .neon-rgb-text, .neon-rgb-text-soft,
+  .neon-rgb-text-mini, .neon-rainbow-text, .chrome-rgb-text,
+  .gradient-text, .nav-theme-accent-text, .text-glow-cyan, .text-glow-magenta,
+  [class*="rgb-text"], [class*="rainbow-text"]
+):not(:where([data-floating-banner] *, .mp3-player *, .ambience-swatch *)) {
+  color: var(--site-interactive-text) !important;
+  -webkit-text-fill-color: transparent !important;
+  background-image: linear-gradient(90deg, #fff, #fff) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  text-shadow: var(--site-interactive-text-glow) !important;
+  -webkit-text-stroke: 0 !important;
+  filter: none !important;
+}

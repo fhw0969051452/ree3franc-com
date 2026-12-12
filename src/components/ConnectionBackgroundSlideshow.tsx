@@ -10,22 +10,29 @@ import {
   DEFAULT_BACKGROUND_VIDEO_ID,
   getBackgroundVideoSequence,
 } from "@/lib/backgroundVideos";
+import { LOGIN_BRAND_POSTER_URL, LOGIN_BRAND_VIDEO_URL } from "@/lib/loginMedia";
 import { useLocale } from "@/contexts/LocaleContext";
 
 type Clip = { id: string; url: string; poster?: string };
 
 const CONNECTION_BACKGROUND_CLIPS: Clip[] = [
   {
-    id: "connexion-background-v1",
-    url: "/media/connexion/connexion-background-v1.mp4",
-    poster: "/media/connexion/connexion-background-v1.jpg",
-  },
-  {
-    id: "connexion-background-v2",
-    url: "/media/connexion/connexion-background-v2.mp4",
-    poster: "/media/connexion/connexion-background-v2.jpg",
+    id: "connexion-brand-v2",
+    url: LOGIN_BRAND_VIDEO_URL,
+    poster: LOGIN_BRAND_POSTER_URL,
   },
 ];
+
+const REPLACED_CONNECTION_MEDIA = new Set([
+  "banner-connexion-background-v1",
+  "banner-connexion-background-v2",
+  "/media/connexion/connexion-background-v1.mp4",
+  "/media/connexion/connexion-background-v2.mp4",
+]);
+
+const isReplacedConnectionVideo = (id: string, url?: string) => (
+  REPLACED_CONNECTION_MEDIA.has(id) || (!!url && REPLACED_CONNECTION_MEDIA.has(url))
+);
 
 const shuffle = <T,>(items: T[]) => {
   const result = [...items];
@@ -37,9 +44,11 @@ const shuffle = <T,>(items: T[]) => {
 };
 
 const collectCandidates = (locale: string): BannerMedia[] => {
-  const bannerVideos = getBannerMediaState().items.filter(item => item.kind === "video");
+  const bannerVideos = getBannerMediaState().items.filter(item => (
+    item.kind === "video" && !isReplacedConnectionVideo(item.id, item.url)
+  ));
   const slideshowVideos = getBackgroundVideoSequence(DEFAULT_BACKGROUND_VIDEO_ID, locale)
-    .filter(item => item.mediaType !== "image")
+    .filter(item => item.mediaType !== "image" && !isReplacedConnectionVideo(item.id, item.url))
     .map(item => ({ id: item.id, name: item.label, kind: "video" as const, url: item.url }));
   const seen = new Set<string>();
   return [...bannerVideos, ...slideshowVideos].filter(item => {
@@ -86,9 +95,7 @@ export function ConnectionBackgroundSlideshow() {
     let applied = false;
     const refresh = () => {
       void selectTenClips(locale).then(selected => {
-        const next = selected.length
-          ? [selected[0], ...CONNECTION_BACKGROUND_CLIPS, ...selected.slice(1)]
-          : [...CONNECTION_BACKGROUND_CLIPS];
+        const next = [...CONNECTION_BACKGROUND_CLIPS, ...selected];
         if (!alive || !next.length || applied) return;
         applied = true;
         clearTimeout(timerRef.current);
@@ -235,6 +242,7 @@ export function ConnectionBackgroundSlideshow() {
             className="connection-background-video"
             data-visible={current || (incoming && fading)}
             data-current={current}
+            data-brand-video={clip.id === "connexion-brand-v2" ? "true" : undefined}
             muted
             playsInline
             preload="auto"
