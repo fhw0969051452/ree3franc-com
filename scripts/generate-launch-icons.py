@@ -9,6 +9,8 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--source", required=True, help="Pristine square glass-logo image")
 parser.add_argument("--source-is-tile", action="store_true", help="Source is already cropped to the square logo")
 parser.add_argument("--launch-only", action="store_true", help="Generate iOS launch images without rewriting app icons")
+parser.add_argument("--launch-version", default="v4", help="Version suffix for generated iOS launch images")
+parser.add_argument("--launch-logo-output", type=Path, help="Optional path for a white-backed launch logo")
 args = parser.parse_args()
 
 public = Path("public")
@@ -20,7 +22,7 @@ if args.source_is_tile:
     )
 else:
     side = min(source.size)
-    margin = round(side * 0.12)
+    margin = round(side * (0.15 if args.launch_only else 0.12))
     left = (source.width - side) // 2 + margin
     top = (source.height - side) // 2 + margin
     tile = source.crop((left, top, left + side - 2 * margin, top + side - 2 * margin))
@@ -98,7 +100,7 @@ launch_sizes = (
 
 
 def launch_background(width: int, height: int) -> Image.Image:
-    colors = ((255, 217, 194), (255, 194, 220), (201, 245, 228))
+    colors = ((255, 255, 255), (254, 253, 255), (255, 255, 255))
     gradient = Image.new("RGB", (1, 256))
     draw = ImageDraw.Draw(gradient)
     for y in range(256):
@@ -118,10 +120,10 @@ def launch_background(width: int, height: int) -> Image.Image:
     glows = Image.new("RGBA", size, (0, 0, 0, 0))
     glow_draw = ImageDraw.Draw(glows)
     for center, color in (
-        ((10, 25), (255, 79, 160, 110)),
-        ((86, 35), (255, 154, 60, 105)),
-        ((20, 145), (22, 214, 160, 105)),
-        ((84, 125), (139, 92, 246, 100)),
+        ((10, 25), (255, 133, 186, 24)),
+        ((86, 35), (170, 190, 255, 22)),
+        ((20, 145), (255, 201, 152, 20)),
+        ((84, 125), (170, 239, 220, 18)),
     ):
         glow_draw.ellipse(
             (center[0] - 75, center[1] - 75, center[0] + 75, center[1] + 75),
@@ -134,13 +136,29 @@ def launch_background(width: int, height: int) -> Image.Image:
     return Image.alpha_composite(background, glows)
 
 
+if args.launch_logo_output:
+    logo_size = 1024
+    logo = launch_tile.resize((logo_size, logo_size), Image.Resampling.LANCZOS).convert("RGBA")
+    mask = Image.new("L", (logo_size, logo_size), 0)
+    ImageDraw.Draw(mask).rounded_rectangle(
+        (0, 0, logo_size - 1, logo_size - 1),
+        radius=round(logo_size * 0.30),
+        fill=255,
+    )
+    logo.putalpha(mask)
+    white_backing = Image.new("RGBA", (logo_size, logo_size), (255, 255, 255, 255))
+    white_backing.alpha_composite(logo)
+    args.launch_logo_output.parent.mkdir(parents=True, exist_ok=True)
+    white_backing.convert("RGB").save(args.launch_logo_output, optimize=True)
+
+
 for width, height in launch_sizes:
     logo_size = min(round(width * 0.82), round(height * 0.42))
     logo = launch_tile.resize((logo_size, logo_size), Image.Resampling.LANCZOS).convert("RGBA")
     mask = Image.new("L", (logo_size, logo_size), 0)
     ImageDraw.Draw(mask).rounded_rectangle(
         (0, 0, logo_size - 1, logo_size - 1),
-        radius=round(logo_size * 0.10),
+        radius=round(logo_size * 0.30),
         fill=255,
     )
     logo.putalpha(mask)
@@ -156,17 +174,26 @@ for width, height in launch_sizes:
     draw.rounded_rectangle(
         bounds,
         radius=radius,
-        outline=(52, 226, 255, 90),
-        width=max(6, round(min(width, height) * 0.012)),
+        outline=(255, 255, 255, 190),
+        width=max(10, round(min(width, height) * 0.018)),
     )
     draw.rounded_rectangle(
         bounds,
         radius=radius,
-        outline=(255, 255, 255, 220),
+        outline=(173, 194, 255, 125),
+        width=max(6, round(min(width, height) * 0.009)),
+    )
+    draw.rounded_rectangle(
+        bounds,
+        radius=radius,
+        outline=(255, 255, 255, 240),
         width=max(2, round(min(width, height) * 0.003)),
     )
     canvas.convert("RGB").save(
-        public / f"ios-launch-{width}x{height}-v3.png", optimize=True
+        public / f"ios-launch-{width}x{height}-{args.launch_version}.png", optimize=True
     )
 
-print("Generated v37 install icons and edge-framed v3 iOS launch images.")
+if args.launch_only:
+    print(f"Generated white glass {args.launch_version} iOS launch images.")
+else:
+    print(f"Generated v37 install icons and white glass {args.launch_version} iOS launch images.")

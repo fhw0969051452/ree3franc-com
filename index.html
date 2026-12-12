@@ -26,10 +26,10 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/site-favicon-192-v39.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/site-favicon-512-v39.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/central-app-180-v37.png" />
-    <meta name="msapplication-TileColor" content="#e9ddf5" />
+    <meta name="msapplication-TileColor" content="#ffffff" />
     <meta name="msapplication-TileImage" content="/central-app-192-v37.png" />
     <meta name="msapplication-config" content="none" />
-    <link rel="manifest" href="/manifest.json?v=38" />
+    <link rel="manifest" href="/manifest.json?v=39" />
     <script>
       // Capture l'evenement d'installation avant le montage de React
       // (sinon Chrome/Edge/Samsung le declenchent trop tot et le bouton disparait).
@@ -47,72 +47,72 @@
       })();
     </script>
 
-    <meta name="theme-color" content="#e9ddf5" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta
       name="apple-mobile-web-app-title"
       content="Films ↴ Séries ↴ Répertoire ↴ Actus ↴ Musique ↴ Vidéos ↴ Magasin ↴"
     />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link
       rel="apple-touch-startup-image"
-      href="/ios-launch-1320x2868-v3.png"
+      href="/ios-launch-1320x2868-v4.png"
       media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
     />
     <link
       rel="apple-touch-startup-image"
-      href="/ios-launch-1206x2622-v3.png"
+      href="/ios-launch-1206x2622-v4.png"
       media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
     />
     <link
       rel="apple-touch-startup-image"
-      href="/ios-launch-1290x2796-v3.png"
+      href="/ios-launch-1290x2796-v4.png"
       media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
     />
     <link
       rel="apple-touch-startup-image"
-      href="/ios-launch-1179x2556-v3.png"
+      href="/ios-launch-1179x2556-v4.png"
       media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
     />
     <link
       rel="apple-touch-startup-image"
-      href="/ios-launch-1284x2778-v3.png"
+      href="/ios-launch-1284x2778-v4.png"
       media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
     />
     <link
       rel="apple-touch-startup-image"
-      href="/ios-launch-1170x2532-v3.png"
+      href="/ios-launch-1170x2532-v4.png"
       media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
     />
     <link
       rel="apple-touch-startup-image"
-      href="/ios-launch-1125x2436-v3.png"
+      href="/ios-launch-1125x2436-v4.png"
       media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
     />
     <link
       rel="apple-touch-startup-image"
-      href="/ios-launch-1242x2688-v3.png"
+      href="/ios-launch-1242x2688-v4.png"
       media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
     />
     <link
       rel="apple-touch-startup-image"
-      href="/ios-launch-828x1792-v3.png"
+      href="/ios-launch-828x1792-v4.png"
       media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
     />
     <link
       rel="apple-touch-startup-image"
-      href="/ios-launch-750x1334-v3.png"
+      href="/ios-launch-750x1334-v4.png"
       media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
     />
     <link
       rel="apple-touch-startup-image"
-      href="/ios-launch-1242x2208-v3.png"
+      href="/ios-launch-1242x2208-v4.png"
       media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
     />
     <link
       rel="apple-touch-startup-image"
-      href="/ios-launch-640x1136-v3.png"
+      href="/ios-launch-640x1136-v4.png"
       media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
     />
     <meta name="google-adsense-account" content="ca-pub-6377816269623272" />
@@ -314,7 +314,7 @@
       if(/\/connexion\/?$/.test(location.pathname))document.documentElement.classList.add("ls-dark")
     </script>
     <div id="launch-splash" aria-hidden="true">
-      <span class="ls-glass"><img src="/central-app-512-v37.png" alt="" width="156" height="156" /></span>
+      <span class="ls-glass"><img src="/launch-glass-logo-v1.png" alt="" width="156" height="156" /></span>
       <svg class="ls-geometry" viewBox="0 0 480 480" aria-hidden="true">
         <rect class="ls-square" x="52" y="52" width="376" height="376" rx="20" />
         <rect class="ls-square ls-accent" x="52" y="52" width="376" height="376" rx="20" />
@@ -339,27 +339,19 @@ var N=250,dk="ls-deck-250",d;try{d=JSON.parse(localStorage.getItem(dk)||"null")}
 if(!d||!d.o||d.p>=d.o.length){var o=[];for(var a=0;a<N;a++)o.push(a);for(a=N-1;a>0;a--){var r=Math.floor(Math.random()*(a+1)),t=o[a];o[a]=o[r];o[r]=t}d={o:o,p:0}}
 var n=d.o[d.p++];localStorage.setItem(dk,JSON.stringify(d));
 var legacy=n<200,shape=n%6,sk="ls-last-shape",lastShape;try{var storedShape=localStorage.getItem(sk);if(storedShape!==null){lastShape=Number(storedShape);if(Number.isInteger(lastShape)&&lastShape>=0&&lastShape<6&&shape===lastShape)shape=(shape+1)%6}localStorage.setItem(sk,String(shape))}catch(x){}
-var B=legacy?n%10:n%16,P=legacy?Math.floor(n/10):Math.floor(n/16),h=(P*47+B*13)%360,dark=(P+B)%3!==0;
+var B=legacy?n%10:n%16,P=legacy?Math.floor(n/10):Math.floor(n/16),h=(P*47+B*13)%360;
 var g=function(o,s,l,al){return"hsla("+((h+o)%360)+","+s+"%,"+l+"%,"+al+")"};
 var bg=[
-"radial-gradient(70% 55% at 8% 18%,"+g(0,100,58,.85)+",transparent 62%),radial-gradient(65% 55% at 95% 22%,"+g(70,100,58,.8)+",transparent 60%),radial-gradient(70% 60% at 22% 96%,"+g(150,95,50,.8)+",transparent 62%),radial-gradient(60% 55% at 88% 88%,"+g(240,95,62,.8)+",transparent 60%)",
-"conic-gradient(from "+(P*18)+"deg at 50% 50%,"+g(0,100,60,.9)+","+g(60,100,60,.9)+","+g(120,100,55,.9)+","+g(180,100,60,.9)+","+g(240,100,62,.9)+","+g(300,100,60,.9)+","+g(360,100,60,.9)+")",
-"repeating-linear-gradient("+(30+P*9)+"deg,"+g(0,100,60,.55)+" 0 22px,"+g(90,100,55,.35)+" 22px 44px,transparent 44px 70px)",
-"radial-gradient(120% 60% at 50% -10%,"+g(0,100,65,.9)+",transparent 60%),radial-gradient(90% 50% at 50% 110%,"+g(160,100,55,.9)+",transparent 60%)",
-"repeating-radial-gradient(circle at 50% 50%,"+g(0,100,62,.5)+" 0 3px,transparent 4px 38px),radial-gradient(circle,"+g(200,100,55,.6)+",transparent 70%)",
-"linear-gradient(115deg,"+g(0,100,60,.8)+" 0 33%,"+g(110,100,55,.8)+" 33% 66%,"+g(230,100,62,.8)+" 66%)",
-"radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff,transparent),radial-gradient(2px 2px at 85% 65%,#fff,transparent),radial-gradient(60% 50% at 30% 40%,"+g(0,100,55,.7)+",transparent),radial-gradient(60% 50% at 75% 70%,"+g(140,100,55,.7)+",transparent)",
-"repeating-conic-gradient(from "+(P*7)+"deg,"+g(0,100,60,.45)+" 0 10deg,transparent 10deg 20deg),radial-gradient(circle,"+g(90,100,60,.7)+",transparent 75%)",
-"linear-gradient(0deg,"+g(0,100,55,.85)+","+g(100,100,60,.6)+" 40%,transparent 70%),linear-gradient(90deg,"+g(200,100,60,.7)+","+g(300,100,60,.7)+")",
-"radial-gradient(40% 35% at 50% 50%,"+g(0,100,70,.95)+",transparent),repeating-radial-gradient(ellipse 140% 60% at 50% 115%,"+g(90,100,90,.35)+" 0 2px,transparent 3px 30px),linear-gradient(200deg,"+g(180,100,55,.8)+","+g(300,100,55,.8)+")",
-"radial-gradient(80% 60% at 14% 12%,"+g(20,100,62,.76)+",transparent 64%),radial-gradient(75% 65% at 88% 86%,"+g(175,95,54,.72)+",transparent 66%),linear-gradient(145deg,"+g(250,80,18,1)+","+g(320,72,25,1)+")",
-"conic-gradient(from "+(P*24)+"deg at 24% 72%,"+g(0,96,55,.8)+","+g(90,96,58,.68)+","+g(210,96,50,.72)+","+g(310,96,58,.8)+"),radial-gradient(circle at 78% 24%,"+g(170,100,66,.65)+",transparent 45%)",
-"repeating-linear-gradient("+(32+P*5)+"deg,"+g(25,95,58,.5)+" 0 4px,"+g(150,90,54,.38)+" 4px 8px,transparent 8px 34px),linear-gradient(155deg,"+g(225,70,20,1)+","+g(300,70,25,1)+")",
-"radial-gradient(110% 55% at 50% 0%,"+g(40,100,65,.82)+",transparent 62%),radial-gradient(95% 55% at 50% 100%,"+g(185,95,52,.78)+",transparent 65%),linear-gradient(180deg,"+g(255,66,20,1)+","+g(310,65,24,1)+")",
-"repeating-radial-gradient(ellipse at 50% 44%,transparent 0 26px,"+g(190,100,70,.34)+" 28px 30px),radial-gradient(circle at 48% 52%,"+g(320,100,58,.72)+",transparent 70%),linear-gradient(140deg,"+g(230,70,18,1)+","+g(290,70,25,1)+")",
-"linear-gradient(135deg,transparent 0 28%,"+g(15,100,64,.58)+" 29% 42%,transparent 43% 58%,"+g(185,95,57,.56)+" 59% 72%,transparent 73%),radial-gradient(circle at 50% 50%,"+g(265,85,40,.84)+","+g(320,65,20,1)+")"];
-var base=dark?"linear-gradient(160deg,"+g(0,70,8,1)+","+g(200,60,14,1)+")":"linear-gradient(160deg,"+g(20,95,86,1)+","+g(140,90,82,1)+" 50%,"+g(260,90,85,1)+")";
-e.style.background=bg[B]+","+base;e.style.backgroundSize="160% 160%";e.style.setProperty("--ls-bg-duration",legacy?"6s":(4.8+(n%8)*.35).toFixed(2)+"s");
+"radial-gradient(70% 55% at 8% 18%,"+g(0,82,94,.76)+",transparent 62%),radial-gradient(65% 55% at 95% 22%,"+g(70,78,96,.72)+",transparent 60%),radial-gradient(70% 60% at 22% 96%,"+g(150,74,93,.7)+",transparent 62%),radial-gradient(60% 55% at 88% 88%,"+g(240,82,95,.7)+",transparent 60%)",
+"conic-gradient(from "+(P*18)+"deg at 50% 50%,"+g(0,76,97,.94)+","+g(60,82,94,.94)+","+g(120,76,96,.94)+","+g(180,82,94,.94)+","+g(240,78,96,.94)+","+g(300,80,94,.94)+","+g(360,76,97,.94)+")",
+"radial-gradient(80% 56% at 20% 28%,"+g(0,78,94,.48)+",transparent 60%),radial-gradient(72% 54% at 78% 72%,"+g(90,78,94,.38)+",transparent 64%)",
+"radial-gradient(120% 60% at 50% -10%,"+g(0,80,96,.8)+",transparent 60%),radial-gradient(90% 50% at 50% 110%,"+g(160,78,93,.76)+",transparent 60%)",
+"radial-gradient(circle at 50% 50%,"+g(0,78,95,.42)+",transparent 70%),radial-gradient(circle at 32% 38%,"+g(200,78,95,.62)+",transparent 72%)",
+"linear-gradient(115deg,"+g(0,80,95,.76)+" 0 33%,"+g(110,76,94,.72)+" 33% 66%,"+g(230,80,96,.76)+" 66%)",
+"radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff,transparent),radial-gradient(2px 2px at 85% 65%,#fff,transparent),radial-gradient(60% 50% at 30% 40%,"+g(0,78,94,.66)+",transparent),radial-gradient(60% 50% at 75% 70%,"+g(140,78,94,.66)+",transparent)",
+"conic-gradient(from "+(P*7)+"deg at 50% 50%,"+g(0,80,96,.42)+","+g(120,80,96,.32)+","+g(240,80,96,.42)+","+g(360,80,96,.42)+"),radial-gradient(circle,"+g(90,78,95,.68)+",transparent 75%)"];
+var base="linear-gradient(160deg,#fff,#fbfaff 50%,#fff)";
+e.style.background=bg[B%bg.length]+","+base;e.style.backgroundSize="160% 160%";e.style.setProperty("--ls-bg-duration",legacy?"6s":(4.8+(n%8)*.35).toFixed(2)+"s");
 var S=["28%","50%","18%","38% 62% 55% 45% / 45% 40% 60% 55%","12% 40%","60% 18%","34%","22% 50%","8%","46%"];
 gl.style.borderRadius=legacy?S[(P+B)%10]:"28%";i.style.borderRadius="24%";
 var amp=4+P*.8,side=2+P*.45,angle=2+P*.45,scale=.014+P*.0035,glow=8+P*1.1;
@@ -387,13 +379,10 @@ if(legacy){
 }
 if(!legacy){
  var effect=n-200,geometryModes=["ls-ring","ls-geometry-breathe","ls-geometry-drift","ls-geometry-sway","ls-geometry-orbit","ls-geometry-spark","ls-geometry-wave","ls-geometry-surge","ls-geometry-tilt","ls-geometry-flicker"];
- var geometryMode=geometryModes[effect%geometryModes.length],rotatesContinuously=geometryMode==="ls-ring"||geometryMode==="ls-geometry-surge",dash=14+(effect*7)%36,gap=7+(effect*11)%24;
+ var geometryMode=geometryModes[effect%geometryModes.length],rotatesContinuously=geometryMode==="ls-ring"||geometryMode==="ls-geometry-surge";
  geo.style.animation=geometryMode+" "+(4.2+(effect%9)*.32).toFixed(2)+"s "+(rotatesContinuously?"linear":"ease-in-out")+" infinite"+(rotatesContinuously?"":" alternate");
  e.style.setProperty("--ls-stroke-width",(7+(effect%6)*.75).toFixed(2)+"px");
  e.style.setProperty("--ls-accent-width",(2.5+(effect%4)*.7).toFixed(2)+"px");
- e.style.setProperty("--ls-dash-pattern",dash+" "+gap);
- e.style.setProperty("--ls-dash-duration",(1.7+(effect%10)*.23).toFixed(2)+"s");
- e.style.setProperty("--ls-dash-travel",-(dash+gap)*3+"px");
  e.style.setProperty("--ls-pulse-duration",(1.1+(effect%7)*.21).toFixed(2)+"s");
  e.style.setProperty("--ls-geometry-opacity",(.82+(effect%4)*.045).toFixed(2));
  e.style.setProperty("--ls-glow-strength",(12+(effect%7)*2)+"px");
@@ -410,35 +399,32 @@ e.dataset.decor=String(legacy?P%4:P%6);e.dataset.shape=String(shape);e.dataset.l
 }catch(x){}})()
     </script>
     <style>
-      #launch-splash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:repeating-radial-gradient(ellipse 140% 60% at 50% 115%,rgba(255,255,255,.22) 0 2px,transparent 3px 34px),radial-gradient(70% 55% at 8% 18%,#ff4fa0cc,transparent 62%),radial-gradient(65% 55% at 95% 22%,#ff9a3ccc,transparent 60%),radial-gradient(70% 60% at 22% 96%,#16d6a0cc,transparent 62%),radial-gradient(60% 55% at 88% 88%,#8b5cf6cc,transparent 60%),linear-gradient(160deg,#ffd9c2,#ffc2dc 45%,#c9f5e4);background-size:160% 160%;animation:ls-wave var(--ls-bg-duration,6s) ease-in-out infinite alternate;transition:opacity .35s ease,visibility .35s}
+      #launch-splash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(70% 55% at 8% 18%,rgba(255,170,207,.34),transparent 62%),radial-gradient(65% 55% at 95% 22%,rgba(173,190,255,.3),transparent 60%),radial-gradient(70% 60% at 22% 96%,rgba(255,208,169,.26),transparent 62%),radial-gradient(60% 55% at 88% 88%,rgba(172,239,222,.28),transparent 60%),linear-gradient(160deg,#fff,#fff 50%,#fff);background-size:160% 160%;animation:ls-wave var(--ls-bg-duration,6s) ease-in-out infinite alternate;transition:opacity .35s ease,visibility .35s}
       @keyframes ls-wave{0%{background-position:0% 0%}50%{background-position:100% 35%}100%{background-position:0% 100%}}
-      #launch-splash .ls-glass{position:relative;z-index:1;display:block;box-sizing:border-box;max-width:calc(100vw - 24px);padding:8px;border:3px solid rgba(255,255,255,.97);border-radius:28%;background:radial-gradient(ellipse 75% 32% at 50% 6%,rgba(255,255,255,.92),transparent 100%),linear-gradient(155deg,rgba(255,173,94,.38),rgba(255,255,255,.34) 48%,rgba(255,142,106,.3));backdrop-filter:blur(10px) saturate(1.55);box-shadow:inset 0 2px 4px rgba(255,255,255,.9),inset 0 -6px 12px rgba(255,173,94,.42),0 8px 18px rgba(255,137,97,.28),0 0 20px rgba(255,255,255,.32);animation:ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both}
-      #launch-splash .ls-glass img{display:block;width:min(50vw,260px);max-width:calc(100vw - 52px);max-height:min(39vh,260px);height:auto;border-radius:24%;box-shadow:0 2px 10px rgba(255,255,255,.2),0 0 20px rgba(255,255,255,.16);animation:ls-logo-glow 2.4s ease-in-out .2s infinite alternate}
+      #launch-splash .ls-glass{position:relative;z-index:1;display:block;box-sizing:border-box;max-width:calc(100vw - 24px);padding:8px;border:6px solid rgba(255,255,255,.96);border-radius:28%;background:radial-gradient(ellipse 75% 32% at 50% 6%,rgba(255,255,255,.94),transparent 100%),linear-gradient(155deg,rgba(203,216,255,.3),rgba(255,255,255,.54) 48%,rgba(255,197,221,.25));backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 2px 5px rgba(255,255,255,.98),inset 0 -7px 13px rgba(177,196,255,.32),0 0 0 2px rgba(178,194,255,.34),0 10px 24px rgba(128,145,194,.22),0 0 26px rgba(255,255,255,.56);animation:ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+      #launch-splash .ls-glass img{display:block;width:min(50vw,260px);max-width:calc(100vw - 52px);max-height:min(39vh,260px);height:auto;border-radius:20%;box-shadow:0 2px 10px rgba(255,255,255,.7),0 0 20px rgba(185,202,255,.34);animation:ls-logo-glow 2.4s ease-in-out .2s infinite alternate}
       #launch-splash .ls-geometry{position:absolute;z-index:0;width:min(78vw,420px,64vh);height:auto;overflow:visible;pointer-events:none;opacity:var(--ls-geometry-opacity,.88);filter:drop-shadow(0 0 var(--ls-glow-strength,12px) var(--ls-neon)) drop-shadow(0 0 var(--ls-glow-strength-large,24px) var(--ls-neon2));animation:ls-ring 24s linear infinite}
       #launch-splash .ls-geometry :is(rect,polygon,circle){display:none;fill:none;stroke:var(--ls-neon);stroke-width:var(--ls-stroke-width,7px);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-      #launch-splash .ls-geometry .ls-accent{stroke:var(--ls-neon2);stroke-width:var(--ls-accent-width,3.2px);stroke-dasharray:var(--ls-dash-pattern,24 12);stroke-dashoffset:0;filter:drop-shadow(0 0 var(--ls-accent-glow,8px) var(--ls-neon2));animation:ls-stroke-flow var(--ls-dash-duration,3.2s) linear infinite,ls-stroke-pulse var(--ls-pulse-duration,1.8s) ease-in-out infinite alternate}
+      #launch-splash .ls-geometry .ls-accent{stroke:var(--ls-neon2);stroke-width:var(--ls-accent-width,3.2px);filter:drop-shadow(0 0 var(--ls-accent-glow,8px) var(--ls-neon2));animation:ls-stroke-pulse var(--ls-pulse-duration,1.8s) ease-in-out infinite alternate}
       #launch-splash[data-shape="0"] .ls-geometry .ls-square,
       #launch-splash[data-shape="1"] .ls-geometry .ls-rectangle,
       #launch-splash[data-shape="2"] .ls-geometry .ls-triangle,
       #launch-splash[data-shape="3"] .ls-geometry .ls-circle,
       #launch-splash[data-shape="4"] .ls-geometry .ls-diamond,
       #launch-splash[data-shape="5"] .ls-geometry .ls-hexagon{display:block}
-      #launch-splash .ls-name{position:absolute;top:18%;left:50%;width:min(92vw,780px);margin:0;transform:translateX(-50%);text-align:center;white-space:nowrap;font-family:"Orbitron",sans-serif;font-size:clamp(25px,4.8vw,46px);font-weight:800;line-height:1.2;letter-spacing:.055em;color:#fff;-webkit-font-smoothing:antialiased;text-shadow:0 2px 2px rgba(25,8,35,.35),0 0 12px rgba(255,255,255,.48),0 0 30px rgba(255,105,180,.42)}
+      #launch-splash .ls-name{position:absolute;top:18%;left:50%;width:min(92vw,780px);margin:0;transform:translateX(-50%);text-align:center;white-space:nowrap;font-family:"Orbitron",sans-serif;font-size:clamp(25px,4.8vw,46px);font-weight:800;line-height:1.2;letter-spacing:.055em;color:#4b4760;-webkit-font-smoothing:antialiased;text-shadow:0 2px 5px rgba(255,255,255,.9),0 0 16px rgba(170,190,255,.48),0 0 30px rgba(255,145,192,.34)}
       @media (max-width:600px){#launch-splash .ls-name{top:17%;font-size:clamp(24px,6.7vw,32px);letter-spacing:.035em}}
       #launch-splash::before,#launch-splash::after{content:"";position:absolute;pointer-events:none}
-      #launch-splash[data-decor="0"]::before{left:-14%;right:-14%;bottom:-6%;height:36%;background:repeating-linear-gradient(90deg,var(--ls-neon) 0 3px,transparent 3px 54px),repeating-linear-gradient(0deg,var(--ls-neon2) 0 3px,transparent 3px 36px);transform:perspective(400px) rotateX(62deg);opacity:.48;animation:ls-grid 2.4s linear infinite}
-      #launch-splash[data-decor="1"]::before{width:min(72vw,420px);aspect-ratio:1;border-radius:50%;border:3.5px dashed var(--ls-neon);box-shadow:0 0 26px var(--ls-neon),inset 0 0 24px var(--ls-neon2);animation:ls-ring 8s linear infinite}
+      #launch-splash[data-decor="1"]::before{width:min(72vw,420px);aspect-ratio:1;border-radius:50%;border:3.5px solid var(--ls-neon);box-shadow:0 0 26px var(--ls-neon),inset 0 0 24px var(--ls-neon2);animation:ls-ring 8s linear infinite}
       #launch-splash[data-decor="2"]::before{width:min(64vw,380px);aspect-ratio:1;transform:rotate(45deg);border:3.5px solid var(--ls-neon2);box-shadow:0 0 24px var(--ls-neon2);animation:ls-ring 12s linear infinite reverse}
       #launch-splash[data-decor="3"]::before{inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);background-size:250% 100%;animation:ls-sheen 3s ease-in-out infinite}
       #launch-splash[data-decor="4"]::before{width:min(68vw,360px);aspect-ratio:1;border:2px solid var(--ls-neon);border-radius:32%;outline:2px solid var(--ls-neon2);outline-offset:12px;box-shadow:0 0 22px var(--ls-neon);animation:ls-ring 18s linear infinite reverse}
-      #launch-splash[data-decor="5"]::before{width:min(74vw,390px);aspect-ratio:1;border:2px solid var(--ls-neon2);border-radius:50%;background:repeating-conic-gradient(transparent 0 28deg,var(--ls-neon) 29deg 31deg,transparent 32deg 60deg);mask:radial-gradient(circle,transparent 0 62%,#000 63%);opacity:.36;animation:ls-ring 28s linear infinite}
-      #launch-splash[data-legacy="true"][data-decor="0"]::before{left:-20%;right:-20%;bottom:-10%;height:45%;background:repeating-linear-gradient(90deg,var(--ls-neon) 0 2px,transparent 2px 60px),repeating-linear-gradient(0deg,var(--ls-neon2) 0 2px,transparent 2px 40px);opacity:.55}
+      #launch-splash[data-decor="5"]::before{width:min(74vw,390px);aspect-ratio:1;border:2px solid var(--ls-neon2);border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.28),transparent 70%);opacity:.36;animation:ls-ring 28s linear infinite}
       #launch-splash[data-legacy="true"][data-decor="1"]::before{width:min(90vw,560px);border:3px solid var(--ls-neon);box-shadow:0 0 30px var(--ls-neon),inset 0 0 30px var(--ls-neon2)}
       #launch-splash[data-legacy="true"][data-decor="2"]::before{width:min(80vw,480px);border:2px solid var(--ls-neon2);box-shadow:0 0 26px var(--ls-neon2)}
       #launch-splash::after{inset:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;border:2px solid rgba(255,255,255,.88);border-radius:clamp(22px,6vw,36px);background:transparent;box-shadow:inset 0 0 16px var(--ls-neon),0 0 16px var(--ls-neon),0 0 30px var(--ls-neon2);opacity:.58;animation:ls-frame-pulse 3.2s ease-in-out infinite alternate,ls-frame-hue 30s linear infinite}
       @keyframes ls-frame-pulse{to{opacity:.78;box-shadow:inset 0 0 16px var(--ls-neon),0 0 18px var(--ls-neon),0 0 32px var(--ls-neon2)}}
       @keyframes ls-frame-hue{to{filter:hue-rotate(360deg)}}
-      @keyframes ls-grid{to{background-position:60px 40px,60px 40px}}
       @keyframes ls-ring{to{rotate:360deg}}
       @keyframes ls-sheen{from{background-position:120% 0}to{background-position:-120% 0}}
       @keyframes ls-float{to{translate:0 var(--ls-motion-up)}}
@@ -466,7 +452,6 @@ e.dataset.decor=String(legacy?P%4:P%6);e.dataset.shape=String(shape);e.dataset.l
       @keyframes ls-geometry-surge{0%{scale:.92;rotate:0deg}50%{scale:1.08;rotate:180deg}100%{scale:.92;rotate:360deg}}
       @keyframes ls-geometry-tilt{0%,100%{rotate:-8deg;scale:.96}50%{rotate:8deg;scale:1.04}}
       @keyframes ls-geometry-flicker{0%,100%{opacity:.68;scale:.98}25%{opacity:1;scale:1.04}50%{opacity:.82;scale:1}75%{opacity:1;scale:1.06}}
-      @keyframes ls-stroke-flow{to{stroke-dashoffset:var(--ls-dash-travel,-108px)}}
       @keyframes ls-stroke-pulse{to{opacity:.62}}
       @keyframes ls-text-float{0%,100%{translate:0 0;opacity:.84}50%{translate:0 -7px;opacity:1}}
       @keyframes ls-text-glow{from{text-shadow:0 2px 2px rgba(25,8,35,.35),0 0 8px rgba(255,255,255,.32),0 0 18px rgba(255,105,180,.28)}to{text-shadow:0 3px 4px rgba(25,8,35,.5),0 0 18px rgba(255,255,255,.82),0 0 42px rgba(255,105,180,.7)}}
@@ -478,7 +463,7 @@ e.dataset.decor=String(legacy?P%4:P%6);e.dataset.shape=String(shape);e.dataset.l
       @keyframes ls-geometry-soft-pulse{0%,100%{opacity:.72;rotate:-3deg}50%{opacity:.9;rotate:3deg}}
       @media (display-mode:standalone) and (orientation:portrait),(max-width:600px) and (orientation:portrait){#launch-splash{grid-template-rows:1fr auto 1.2fr;align-content:center}#launch-splash .ls-glass{grid-row:2}#launch-splash .ls-name{top:12%;white-space:normal}}
       #launch-splash.done{opacity:0;visibility:hidden}
-      @media (prefers-reduced-motion:reduce){#launch-splash{animation-duration:12s!important}#launch-splash::before{animation-duration:14s!important}#launch-splash .ls-glass{animation:none!important}#launch-splash .ls-glass img{animation:ls-logo-soft-glow 6s ease-in-out infinite alternate!important}#launch-splash::after{animation:ls-frame-soft-pulse 6s ease-in-out infinite alternate,ls-frame-hue 90s linear infinite!important}#launch-splash .ls-geometry{animation:ls-geometry-soft-pulse 8s ease-in-out infinite alternate!important}#launch-splash .ls-geometry .ls-accent{animation-duration:8s,7s!important}#launch-splash .ls-name{animation:ls-text-glow 7s ease-in-out infinite alternate!important}}
+      @media (prefers-reduced-motion:reduce){#launch-splash{animation-duration:12s!important}#launch-splash::before{animation-duration:14s!important}#launch-splash .ls-glass{animation:none!important}#launch-splash .ls-glass img{animation:ls-logo-soft-glow 6s ease-in-out infinite alternate!important}#launch-splash::after{animation:ls-frame-soft-pulse 6s ease-in-out infinite alternate,ls-frame-hue 90s linear infinite!important}#launch-splash .ls-geometry{animation:ls-geometry-soft-pulse 8s ease-in-out infinite alternate!important}#launch-splash .ls-geometry .ls-accent{animation-duration:8s!important}#launch-splash .ls-name{animation:ls-text-glow 7s ease-in-out infinite alternate!important}}
 
       @keyframes ls-pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
     </style>
