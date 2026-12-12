@@ -79,6 +79,17 @@ const navTestIds: Record<string, string> = {
   "/actus": "navbar-news-link",
 };
 
+const keepMenuOpenForPortal = (event: { target: EventTarget | null; preventDefault: () => void }) => {
+  if (
+    event.target instanceof Element &&
+    event.target.closest(
+      '[data-testid="site-ambience-options"], [data-testid="background-video-carousel"], [data-testid="site-mode-picker"], [data-testid="mobile-menu-skin-panel"]',
+    )
+  ) {
+    event.preventDefault();
+  }
+};
+
 // Static per-rubric font colours (like platform pills), never animated.
 const DESTINATIONS = [
   { to: "/", key: "central", icon: Home, color: "#4ade80" },
@@ -772,6 +783,7 @@ export const Navbar = () => {
           overlayClassName="mobile-menu-overlay"
           closeLabel={catalogText(locale, "close")}
           aria-describedby={undefined}
+          onInteractOutside={keepMenuOpenForPortal}
           data-testid="mobile-navigation-drawer"
         >
           <SheetHeader className="mobile-menu-drawer-header">
@@ -915,6 +927,7 @@ export const Navbar = () => {
           className={cn("rubrics-dialog glass-clear-panel", rubricsMinimized && "is-minimized")}
           aria-describedby={undefined}
           closeLabel={catalogText(locale, "close")}
+          onInteractOutside={keepMenuOpenForPortal}
           plainClose
           style={{ left: rubricsPanel.x, top: rubricsPanel.y, width: rubricsPanel.width, height: rubricsMinimized ? 72 : rubricsPanel.height, maxWidth: "none", transform: "none" }}
           data-testid="rubrics-movable-panel"

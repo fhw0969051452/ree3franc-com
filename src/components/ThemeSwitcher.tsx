@@ -13,6 +13,7 @@ import { Switch } from "@/components/ui/switch";
 import { GLASS_FINISH_EVENT, POLISHED_MENU_CODE, SILVER_MENU_CODE, SAVED_SITE_STYLE_CODE, captureSiteStyle, readSavedSiteStyle, restoreSiteStyle, saveCurrentSiteStyle, newestAppearanceFirst, readButtonGlass, readGlassFinish, readMenuPlate, saveButtonGlass, saveGlassFinish, savePolishedMenu, PRISM_SKIN_CODE, readPrismSkin, savePrismSkin } from "@/lib/glassFinish";
 import { MENU_BAR_POSTERS_EVENT, readMenuBarPosters, saveMenuBarPosters } from "@/lib/menuBarPosters";
 import { ImageThemePicker } from "./ImageThemePicker";
+import { getMenuPopoverPosition } from "./menuPopoverPosition";
 import "./SiteAmbiences.css";
 
 type ThemeDef = {
@@ -132,7 +133,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
   }, []);
   const [activeTheme, setActiveTheme] = useState("aurora");
   const [hovered, setHovered] = useState<ThemeDef | null>(null);
-  const [panelPosition, setPanelPosition] = useState<{ top: number; left: number } | null>(null);
+  const [panelPosition, setPanelPosition] = useState<{ top: number; left: number; width: number; maxHeight: number } | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const autoTimer = useRef<number | null>(null);
@@ -180,16 +181,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
       const trigger = triggerRef.current;
       const panel = panelRef.current;
       if (!trigger || !panel) return;
-      const rect = trigger.getBoundingClientRect();
-      const margin = 12;
-      const width = Math.min(224, window.innerWidth - margin * 2);
-      const height = Math.min(panel.getBoundingClientRect().height, window.innerHeight - margin * 2);
-      const left = Math.min(Math.max(margin, rect.right - width), window.innerWidth - width - margin);
-      const below = rect.bottom + 8;
-      const top = below + height <= window.innerHeight - margin
-        ? below
-        : Math.max(margin, rect.top - height - 8);
-      setPanelPosition({ top, left });
+      setPanelPosition(getMenuPopoverPosition(trigger, panel, 224));
     };
     updatePosition();
     window.addEventListener("resize", updatePosition);
@@ -254,8 +246,13 @@ export function ThemeSwitcher({ className }: { className?: string }) {
         <div
           ref={panelRef}
           id="site-ambience-options"
-          className="site-ambience-menu glass3d-panel glass3d-surface fixed z-[10020] max-h-[75dvh] w-56 overflow-y-auto rounded-lg p-2 shadow-2xl"
-          style={{ top: panelPosition?.top ?? -1000, left: panelPosition?.left ?? -1000 }}
+          className="site-ambience-menu glass3d-panel glass3d-surface pointer-events-auto fixed z-[10020] max-h-[75dvh] w-56 overflow-y-auto rounded-lg p-2 shadow-2xl"
+          style={{
+            top: panelPosition?.top ?? -1000,
+            left: panelPosition?.left ?? -1000,
+            width: panelPosition?.width,
+            maxHeight: panelPosition?.maxHeight,
+          }}
           onMouseLeave={() => setHovered(null)}
           data-testid="site-ambience-options"
         >

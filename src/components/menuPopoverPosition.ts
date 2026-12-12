@@ -1,0 +1,37 @@
+export type MenuPopoverPosition = {
+  top: number;
+  left: number;
+  width: number;
+  maxHeight: number;
+};
+
+export const getMenuPopoverPosition = (
+  trigger: HTMLElement,
+  panel: HTMLElement,
+  preferredWidth: number,
+): MenuPopoverPosition => {
+  const margin = 12;
+  const gap = 8;
+  const triggerRect = trigger.getBoundingClientRect();
+  const menu = trigger.closest<HTMLElement>(".rubrics-dialog, .mobile-menu-drawer");
+  const menuRect = menu?.getBoundingClientRect();
+  const bounds = {
+    top: Math.max(margin, menuRect?.top ?? 0),
+    right: Math.min(window.innerWidth - margin, menuRect?.right ?? window.innerWidth),
+    bottom: Math.min(window.innerHeight - margin, menuRect?.bottom ?? window.innerHeight),
+    left: Math.max(margin, menuRect?.left ?? 0),
+  };
+  const width = Math.max(0, Math.min(preferredWidth, bounds.right - bounds.left));
+  const left = Math.min(
+    Math.max(bounds.left, triggerRect.right - width),
+    bounds.right - width,
+  );
+  const top = triggerRect.bottom + gap;
+
+  return {
+    top,
+    left,
+    width,
+    maxHeight: Math.max(0, Math.min(panel.scrollHeight, bounds.bottom - top)),
+  };
+};

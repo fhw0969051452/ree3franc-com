@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { PanelsTopLeft, X } from "lucide-react";
+import { getMenuPopoverPosition } from "@/components/menuPopoverPosition";
 
 /**
  * Bulle flottante : personnalisation du MENU MOBILE (grand panneau, sections, texte).
@@ -81,6 +83,9 @@ const apply = (p: Preset) => {
 export const MobileMenuSkinBubble = () => {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(DEFAULT_SKIN);
+  const [panelPosition, setPanelPosition] = useState<{ top: number; left: number; width: number; maxHeight: number } | null>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE) ?? DEFAULT_SKIN;
@@ -95,12 +100,51 @@ export const MobileMenuSkinBubble = () => {
     setActive(p.key);
   };
 
+  useLayoutEffect(() => {
+    if (!open) return;
+    const updatePosition = () => {
+      const trigger = triggerRef.current;
+      const panel = panelRef.current;
+      if (!trigger || !panel) return;
+      setPanelPosition(getMenuPopoverPosition(trigger, panel, 300));
+    };
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (triggerRef.current?.contains(target) || panelRef.current?.contains(target)) return;
+      setOpen(false);
+    };
+    window.addEventListener("pointerdown", closeOnOutsidePointer);
+    return () => window.removeEventListener("pointerdown", closeOnOutsidePointer);
+  }, [open]);
+
   const current = PRESETS.find((p) => p.key === active);
 
   return (
-    <div className="relative flex items-center">
-      {open && (
-        <div className="dock-popup absolute bottom-full left-0 mb-3 z-[10000] w-[300px] max-h-[62vh] overflow-y-auto rounded-2xl border border-border bg-card/95 p-3 shadow-2xl backdrop-blur-xl animate-scale-in">
+    <>
+      {open && typeof document !== "undefined" && createPortal(
+        <div
+          ref={panelRef}
+          className="mobile-menu-skin-panel pointer-events-auto fixed z-[10060] overflow-y-auto rounded-2xl border border-border bg-card/95 p-3 shadow-2xl backdrop-blur-xl"
+          style={{
+            top: panelPosition?.top ?? -1000,
+            left: panelPosition?.left ?? 12,
+            width: panelPosition?.width,
+            maxHeight: panelPosition?.maxHeight,
+          }}
+          data-testid="mobile-menu-skin-panel"
+        >
           <p className="mb-2 px-1 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
             Couleurs du menu mobile (50)
           </p>
@@ -130,16 +174,20 @@ export const MobileMenuSkinBubble = () => {
             ))}
           </div>
           <p className="mt-2 px-1 text-[10px] text-muted-foreground">{current?.label}</p>
-        </div>
+        </div>,
+        document.body,
       )}
       <button
+        ref={triggerRef}
+        type="button"
         onClick={() => setOpen((o) => !o)}
         aria-label="Couleurs du menu mobile"
+        aria-expanded={open}
         className="relative flex h-12 w-12 items-center justify-center rounded-full border border-white/35 bg-white/10 text-white shadow-[0_0_18px_rgba(255,255,255,0.18)] backdrop-blur-xl transition-all hover:scale-110 hover:bg-white/16"
       >
         {open ? <X className="h-5 w-5" /> : <PanelsTopLeft className="h-5 w-5" />}
       </button>
-    </div>
+    </>
   );
 };
 

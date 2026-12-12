@@ -77,12 +77,20 @@ const SKINS: Skin[] = [
 ];
 
 const STORAGE = "lovanet:catalog-card-color";
-// v3 key forces refresh from old overlapping positions
-const POSITION_STORAGE = "lovanet:catalog-color-pos-v4";
+// Refresh legacy positions that opened the palette at the top of narrow screens.
+const POSITION_STORAGE = "lovanet:catalog-color-pos-v5";
 
 const PANEL_W = 340;
 const VIEWPORT_MARGIN = 16;
 const SIDE_SAFE_OFFSET = 104;
+
+const getCatalogPanelMaxHeight = () => {
+  const triggerRect = getTriggerAnchor("[aria-label='Couleur des cartes du catalogue']");
+  const availableBelow = triggerRect
+    ? window.innerHeight - triggerRect.bottom - VIEWPORT_MARGIN - 8
+    : Math.round(window.innerHeight * 0.72);
+  return Math.max(120, Math.min(Math.round(window.innerHeight * 0.72), 560, availableBelow));
+};
 
 const getTriggerAnchor = (selector: string) => {
   if (typeof document === "undefined") return null;
@@ -100,19 +108,17 @@ const preferredRightAnchor = (width: number, selector?: string) => {
   if (triggerRect) {
     const gap = 24;
     const x = triggerRect.right + gap;
-    const maxY = Math.max(VIEWPORT_MARGIN, h - 220);
-    const rawY = triggerRect.top + (triggerRect.height - 220) / 2;
 
     return {
       x: Math.min(Math.max(x, VIEWPORT_MARGIN), Math.max(VIEWPORT_MARGIN, w - panelW - VIEWPORT_MARGIN)),
-      y: Math.min(Math.max(rawY, VIEWPORT_MARGIN), maxY),
+      y: triggerRect.bottom + gap,
     };
   }
 
   const rightInset = w >= 1024 ? SIDE_SAFE_OFFSET : w < 600 ? 12 : 18;
   return {
     x: Math.max(VIEWPORT_MARGIN, w - panelW - rightInset),
-    y: w < 600 ? 20 : Math.max(VIEWPORT_MARGIN, Math.round(h * 0.08)),
+    y: w < 600 ? Math.max(VIEWPORT_MARGIN, Math.round(h * 0.36)) : Math.max(VIEWPORT_MARGIN, Math.round(h * 0.08)),
   };
 };
 
@@ -254,7 +260,7 @@ export const CatalogCardColorBubble = () => {
 
   const estimatePanelSize = () => ({
     w: Math.min(Math.round(window.innerWidth * 0.9), PANEL_W),
-    h: Math.min(Math.round(window.innerHeight * 0.8), 560),
+    h: getCatalogPanelMaxHeight(),
   });
 
   const placePanel = (base: { x: number; y: number }) => {
@@ -359,11 +365,12 @@ export const CatalogCardColorBubble = () => {
         createPortal(
           <div
             ref={panelRef}
-            className="detached-bubble-panel detached-bubble-panel--catalog glass3d-panel glass3d-surface"
+            className="detached-bubble-panel detached-bubble-panel--catalog glass3d-panel glass3d-surface pointer-events-auto"
             style={{
               boxSizing: "border-box",
               left: typeof panelPos?.x === "number" ? panelPos.x : undefined,
               top: typeof panelPos?.y === "number" ? panelPos.y : undefined,
+              maxHeight: getCatalogPanelMaxHeight(),
             }}
             onPointerDown={onDown}
             onPointerMove={onMove}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -13,6 +13,7 @@ import "./SettingsPearlPanels.css";
 import "./SiteModePreview.css";
 import { SiteModeAppInstall } from "@/components/SiteModeAppInstall";
 import { siteModeCategories as categories } from "@/data/siteModeCategories";
+import { getMenuPopoverPosition } from "@/components/menuPopoverPosition";
 
 const STORAGE_KEY = "lovanet:site-mode:v1";
 
@@ -87,6 +88,9 @@ const applyMode = (id: string) => {
 export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: { hideTrigger?: boolean; eventScope?: string }) => {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const [panelPosition, setPanelPosition] = useState<{ top: number; left: number; width: number; maxHeight: number } | null>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
   const [activeMode, setActiveMode] = useState(getStoredMode);
   const [selectedZone, setSelectedZone] = useState(() => findPreset(getStoredMode())?.category.id ?? categories[0].id);
 
@@ -115,6 +119,35 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const updatePosition = () => {
+      const trigger = triggerRef.current;
+      const panel = panelRef.current;
+      if (!trigger || !panel) return;
+      setPanelPosition(getMenuPopoverPosition(trigger, panel, Math.min(1152, window.innerWidth - 24)));
+    };
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (triggerRef.current?.contains(target) || panelRef.current?.contains(target)) return;
+      setOpen(false);
+    };
+    window.addEventListener("pointerdown", closeOnOutsidePointer);
+    return () => window.removeEventListener("pointerdown", closeOnOutsidePointer);
   }, [open]);
 
   const openPicker = useCallback(() => {
@@ -164,6 +197,7 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
       {!hideTrigger && (
         <button
           type="button"
+          ref={triggerRef}
           onClick={openPicker}
           className="site-mode-toggle inline-flex h-11 w-11 items-center justify-center rounded-full"
           aria-label="Choisir un mode de site"
@@ -176,13 +210,18 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
 
       {open && createPortal(
         <div
-          className="site-mode-overlay fixed inset-0 flex items-end justify-center p-2 sm:items-center sm:p-5"
-          onClick={() => setOpen(false)}
+          className="site-mode-overlay pointer-events-none fixed inset-0 z-[10030]"
           data-testid="site-mode-picker"
         >
           <section
-            className="site-mode-panel site-mode-pearl-panel flex max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#101413] text-white shadow-2xl"
-            onClick={(event) => event.stopPropagation()}
+            ref={panelRef}
+            className="site-mode-panel site-mode-pearl-panel pointer-events-auto fixed flex flex-col overflow-y-auto rounded-2xl border border-white/15 bg-[#101413] text-white shadow-2xl"
+            style={{
+              top: panelPosition?.top ?? -1000,
+              left: panelPosition?.left ?? 12,
+              width: panelPosition?.width,
+              maxHeight: panelPosition?.maxHeight,
+            }}
             aria-labelledby="site-mode-title"
             aria-modal="true"
             role="dialog"
