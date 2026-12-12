@@ -337,7 +337,7 @@ export const PremiumBorders = () => {
   }, [backgroundVideoId, locale]);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background" data-hidden={centerHidden ? "true" : "false"} style={{ visibility: centerHidden ? "hidden" : "visible" }}>
+    <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background" data-home-page={isHome ? "true" : undefined} data-hidden={centerHidden ? "true" : "false"} style={{ visibility: centerHidden ? "hidden" : "visible" }}>
       {stillBackdrop ? (
         <><img
           src={getPausedStillBackground().url}

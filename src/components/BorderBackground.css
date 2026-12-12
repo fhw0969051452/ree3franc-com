@@ -6,6 +6,22 @@
     radial-gradient(ellipse at 92% 50%, hsl(var(--slideshow-letterbox-pearl) / .96), hsl(var(--slideshow-letterbox-pearl-border) / .65) 72%),
     linear-gradient(145deg, hsl(var(--slideshow-letterbox-pearl)), hsl(var(--slideshow-letterbox-pearl-border) / .5));
 }
+[data-testid="global-video-background"][data-home-page="true"] .generated-background-slideshow {
+  --home-video-gutter: clamp(6px, 1vw, 10px);
+  background-color: #9ca3af;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgb(147 197 253 / 32%), transparent 58%),
+    radial-gradient(ellipse at 88% 100%, rgb(216 180 254 / 28%), transparent 58%),
+    linear-gradient(145deg, #9ca3af, #cbd5e1 52%, #9ca3af);
+  background-size: 180% 180%, 180% 180%, 180% 180%;
+  animation: home-video-margin-colors 28s ease-in-out infinite alternate;
+}
+[data-testid="global-video-background"][data-home-page="true"] .generated-background-scene {
+  inset: var(--home-video-gutter);
+  width: calc(100% - var(--home-video-gutter) - var(--home-video-gutter));
+  height: calc(100% - var(--home-video-gutter) - var(--home-video-gutter));
+  border-radius: 14px;
+}
 .generated-background-slideshow::after {
   content: "";
   position: absolute;
@@ -18,6 +34,25 @@
     inset 0 0 22px hsl(0 0% 100% / .24),
     0 0 18px hsl(var(--slideshow-letterbox-pearl-border) / .45);
   pointer-events: none;
+}
+[data-testid="global-video-background"][data-home-page="true"] .generated-background-slideshow::after {
+  inset: var(--home-video-gutter);
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(transparent, transparent) padding-box,
+    linear-gradient(120deg, #eff6ff, #93c5fd, #c4b5fd, #a7f3d0, #eff6ff) border-box;
+  box-shadow: 0 0 14px rgb(191 219 254 / 34%);
+  animation: home-video-frame-hue 30s linear infinite, home-video-frame-glow 4s ease-in-out infinite alternate;
+}
+@keyframes home-video-margin-colors {
+  to { background-position: 100% 100%, 0% 0%, 100% 100%; }
+}
+@keyframes home-video-frame-hue {
+  to { filter: hue-rotate(360deg); }
+}
+@keyframes home-video-frame-glow {
+  to { opacity: .92; }
 }
 .generated-background-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; opacity: 0; transition: opacity 800ms ease; }
 .generated-background-scene[data-visible="true"] { opacity: 1; }
@@ -79,7 +114,11 @@
 @keyframes border-ribbon-roll { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
 @media (max-width: 600px) { .generated-background-slideshow::after { inset: 6px; border-radius: 13px; }
 .border-background-toolbar button { width: 36px; height: 36px; } }
-@media (prefers-reduced-motion: reduce) { .border-background-ribbon { animation: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .border-background-ribbon { animation: none; transform: none; }
+  [data-testid="global-video-background"][data-home-page="true"] .generated-background-slideshow,
+  [data-testid="global-video-background"][data-home-page="true"] .generated-background-slideshow::after { animation: none; }
+}
 /* Bannière d'avant-plan : fermeture et réglage de taille, cliquables malgré la couche inerte. */
 .central-banner-controls { position: absolute; top: 10px; right: 10px; z-index: 4; display: flex; gap: 6px; pointer-events: auto; }
 .central-banner-controls button { display: inline-flex; height: 32px; width: 32px; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(0, 0, 0, 0.55); color: #fff; backdrop-filter: blur(6px); cursor: pointer; transition: background 150ms ease; }
@@ -103,4 +142,10 @@ body:has([data-nav-position="right"]) button.site-sound-button { right: 6rem; }
 /* Vertical "Short" framing on touch devices: fills width, thin top/bottom margins; display only, sources untouched. */
 @media (pointer: coarse) and (orientation: portrait) {
   .generated-background-slideshow[data-short-format="true"] .generated-background-scene { inset: 6px 0; height: calc(100% - 12px); object-fit: cover; }
+  [data-testid="global-video-background"][data-home-page="true"] .generated-background-slideshow[data-short-format="true"] .generated-background-scene {
+    inset: 6px 0;
+    width: 100%;
+    height: calc(100% - 12px);
+    border-radius: 12px;
+  }
 }
