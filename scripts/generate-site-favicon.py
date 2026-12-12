@@ -5,10 +5,10 @@ from PIL import Image, ImageChops, ImageDraw, ImageOps
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "public" / "launch-glass-logo-v1.png"
+SOURCE = ROOT / "src" / "assets" / "branding" / "central-glass-logo-v42.png"
 PUBLIC = ROOT / "public"
-VERSION = "v40"
-LEGACY_VERSIONS = ("v38", "v39")
+VERSION = "v42"
+LEGACY_VERSIONS = ("v41",)
 SIZES = (16, 32, 48, 64, 192, 512)
 SUPERSAMPLE = 4
 ICON_SCALE = 1.0

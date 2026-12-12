@@ -9,17 +9,14 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--source", required=True, help="Pristine square glass-logo image")
 parser.add_argument("--source-is-tile", action="store_true", help="Source is already cropped to the square logo")
 parser.add_argument("--launch-only", action="store_true", help="Generate iOS launch images without rewriting app icons")
-parser.add_argument("--launch-version", default="v4", help="Version suffix for generated iOS launch images")
+parser.add_argument("--launch-version", default="v6", help="Version suffix for generated iOS launch images")
 parser.add_argument("--launch-logo-output", type=Path, help="Optional path for a white-backed launch logo")
 args = parser.parse_args()
 
 public = Path("public")
 source = Image.open(args.source).convert("RGB")
 if args.source_is_tile:
-    edge_trim = round(min(source.size) * 0.035)
-    tile = source.crop(
-        (edge_trim, edge_trim, source.width - edge_trim, source.height - edge_trim)
-    )
+    tile = source.copy()
 else:
     side = min(source.size)
     margin = round(side * (0.15 if args.launch_only else 0.12))
