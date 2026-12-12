@@ -55,7 +55,7 @@ function documentHead(title, description, url, type = "website", date) {
 <meta property="og:title" content="${escapeHtml(seoTitle)}"><meta property="og:description" content="${escapeHtml(seoDescription)}"><meta property="og:url" content="${escapeHtml(url)}">
 ${date ? `<meta property="article:published_time" content="${escapeHtml(date)}">` : ""}
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="${escapeHtml(seoTitle)}"><meta name="twitter:description" content="${escapeHtml(seoDescription)}">
-<link rel="icon" href="/site-favicon-v39.ico" sizes="any"><link rel="stylesheet" href="/news-pages.css">`;
+<link rel="icon" href="/site-favicon-v40.ico" sizes="any"><link rel="stylesheet" href="/news-pages.css">`;
 }
 
 export function renderArticle(article, related = []) {

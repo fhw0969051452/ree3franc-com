@@ -5,14 +5,14 @@ from PIL import Image, ImageChops, ImageDraw, ImageOps
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "scripts" / "assets" / "site-favicon-source-v38.png"
+SOURCE = ROOT / "public" / "launch-glass-logo-v1.png"
 PUBLIC = ROOT / "public"
-VERSION = "v39"
-LEGACY_VERSIONS = ("v38",)
+VERSION = "v40"
+LEGACY_VERSIONS = ("v38", "v39")
 SIZES = (16, 32, 48, 64, 192, 512)
 SUPERSAMPLE = 4
-ICON_SCALE = 0.84
-CIRCLE_BACKGROUND = (39, 44, 82, 255)
+ICON_SCALE = 1.0
+CIRCLE_BACKGROUND = (255, 255, 255, 255)
 
 
 def circular_icon(size: int) -> Image.Image:
