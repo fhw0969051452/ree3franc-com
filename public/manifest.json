@@ -13,8 +13,8 @@
   "orientation": "portrait",
   "lang": "fr",
   "dir": "ltr",
-  "theme_color": "#1b2140",
-  "background_color": "#1b2140",
+  "theme_color": "#e9ddf5",
+  "background_color": "#e9ddf5",
   "icons": [
     {
       "src": "/central-app-192-v37.png",
