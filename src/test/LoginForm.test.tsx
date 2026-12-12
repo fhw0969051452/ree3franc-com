@@ -48,6 +48,13 @@ describe("LoginForm account and recovery flows", () => {
     expect(auth.signInWithOAuth).not.toHaveBeenCalled();
   });
 
+  it("does not show Apple OAuth while the provider is unavailable", () => {
+    render(<LoginForm />);
+
+    expect(screen.queryByRole("button", { name: /Continuer avec Apple/ })).not.toBeInTheDocument();
+    expect(auth.signInWithOAuth).not.toHaveBeenCalled();
+  });
+
   it("submits the profile name and shows confirmation guidance above the fields", async () => {
     render(<LoginForm />);
     fireEvent.click(screen.getByRole("button", { name: "S'inscrire" }));
