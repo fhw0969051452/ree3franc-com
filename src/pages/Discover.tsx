@@ -1,12 +1,14 @@
 import { Suspense, useEffect, useMemo, useState } from "react";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
+import * as THREE from "three";
 import { AudioLines, Building2, Compass, MessageSquareText, Pause, Play, RotateCw, Sparkles, TreePine, VolumeX, Waves } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/PageShell";
 import SiteModePicker from "@/components/SiteModePicker";
 import { StudioPersonaScene } from "@/components/bots/BotModels";
+import { CentralWorldDistricts, getCentralWorldDistrictTarget } from "@/components/bots/CentralWorldDistricts";
 import { readStudioPalette, type StudioWorld } from "@/components/bots/studioPalette";
 import { getSiteModeProfile } from "@/components/SiteModePicker";
 import { useLocale } from "@/contexts/LocaleContext";
@@ -95,6 +97,41 @@ const WORLD_OPTIONS: Array<{ id: StudioWorld; icon: typeof Building2; label: "at
   { id: "garden", icon: TreePine, label: "garden" },
 ];
 
+function WorldCameraFocus({ target, overview, autoRotate }: {
+  target: [number, number, number];
+  overview: boolean;
+  autoRotate: boolean;
+}) {
+  const { camera } = useThree();
+
+  useEffect(() => {
+    if (overview) {
+      camera.position.set(0, 250, 340);
+    } else {
+      const direction = new THREE.Vector2(target[0], target[2]).normalize();
+      camera.position.set(target[0] + direction.x * 72, target[1] + 74, target[2] + direction.y * 72);
+    }
+    camera.lookAt(...target);
+    if (camera instanceof THREE.PerspectiveCamera) camera.updateProjectionMatrix();
+  }, [camera, overview, target]);
+
+  return (
+    <OrbitControls
+      enablePan={false}
+      enableZoom
+      enableDamping
+      dampingFactor={0.08}
+      minDistance={36}
+      maxDistance={470}
+      minPolarAngle={Math.PI / 4}
+      maxPolarAngle={Math.PI / 2.05}
+      target={target}
+      autoRotate={autoRotate}
+      autoRotateSpeed={0.18}
+    />
+  );
+}
+
 const Discover = () => {
   const { locale } = useLocale();
   const language = locale.toLowerCase().startsWith("fr") ? "fr" : "en";
@@ -105,12 +142,18 @@ const Discover = () => {
   const [autoWorld, setAutoWorld] = useState(true);
   const [autoRotate, setAutoRotate] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [isAnimating, setIsAnimating] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [audioLinked, setAudioLinked] = useState(true);
   const [announcementIndex, setAnnouncementIndex] = useState(0);
   const { threeDSettings, shouldDisableHeavyEffects } = useMobileOptimization();
 
   const profile = modeId ? getSiteModeProfile(modeId) : null;
   const zone = profile?.category.id ?? "exploration";
+  const cameraTarget = useMemo<[number, number, number]>(
+    () => autoWorld ? getCentralWorldDistrictTarget(zone) : [0, 0, 0],
+    [autoWorld, zone],
+  );
+  const sceneActive = isAnimating && !pickerOpen;
   const zoneLabel = ZONE_LABELS[zone]?.[language] ?? ZONE_LABELS.exploration[language];
   const announcements = useMemo(() => getCentralWorldAnnouncements(zone, locale), [zone, locale]);
   const scenePalette = useMemo(() => {
@@ -132,6 +175,15 @@ const Discover = () => {
     const observer = new MutationObserver(syncMode);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-mode"] });
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const syncPickerState = (event: Event) => {
+      const detail = (event as CustomEvent<{ scope?: string; open?: boolean }>).detail;
+      if (detail?.scope === "monde") setPickerOpen(detail.open === true);
+    };
+    window.addEventListener("lovanet:site-mode-picker-state", syncPickerState);
+    return () => window.removeEventListener("lovanet:site-mode-picker-state", syncPickerState);
   }, []);
 
   useEffect(() => {
@@ -183,7 +235,7 @@ const Discover = () => {
   const nextAnnouncement = () => setAnnouncementIndex((current) => (current + 1) % announcements.length);
 
   return (
-    <PageShell className="monde-world-page" hideSiteModeExperienceBar>
+    <PageShell className="monde-world-page ai-hub-page" hideSiteModeExperienceBar>
       <SiteModePicker hideTrigger eventScope="monde" />
       <main className="mx-auto w-full max-w-[1680px] px-3 py-4 sm:px-5 sm:py-6" data-testid="monde-page">
         <section className="relative isolate min-h-[78svh] overflow-hidden rounded-3xl border border-white/15 bg-slate-950 text-white shadow-2xl sm:min-h-[82svh]" aria-label={copy.title}>
@@ -191,17 +243,36 @@ const Discover = () => {
             <Canvas
               shadows={Boolean(threeDSettings.shadows)}
               dpr={threeDSettings.dpr}
-              frameloop={isAnimating ? "always" : "demand"}
+              frameloop={sceneActive ? "always" : "demand"}
               gl={{ antialias: Boolean(threeDSettings.antialias), powerPreference: "low-power" }}
-              camera={{ position: [0, 17, 47], fov: 50 }}
+              camera={{ position: [0, 250, 340], fov: 50, near: 0.1, far: 900 }}
             >
               <color attach="background" args={[scenePalette.white]} />
-              <fog attach="fog" args={[scenePalette.white, 52, 155]} />
+              <fog attach="fog" args={[scenePalette.white, 360, 800]} />
               <hemisphereLight args={[scenePalette.white, scenePalette.stone, 1.6]} />
-              <directionalLight position={[5, 12, 8]} intensity={2.2} castShadow={!shouldDisableHeavyEffects} shadow-mapSize-width={1024} shadow-mapSize-height={1024} />
+              <directionalLight
+                position={[5, 12, 8]}
+                intensity={2.2}
+                castShadow={!shouldDisableHeavyEffects}
+                shadow-mapSize-width={shouldDisableHeavyEffects ? 512 : 2048}
+                shadow-mapSize-height={shouldDisableHeavyEffects ? 512 : 2048}
+                shadow-camera-left={-190}
+                shadow-camera-right={190}
+                shadow-camera-top={190}
+                shadow-camera-bottom={-190}
+                shadow-camera-near={1}
+                shadow-camera-far={520}
+              />
               <pointLight position={[-8, 4, 6]} color={scenePalette.cyan} intensity={2.4} distance={26} />
               <pointLight position={[10, 5, -12]} color={scenePalette.rose} intensity={2.1} distance={32} />
               <Suspense fallback={null}>
+                <CentralWorldDistricts
+                  activeCategory={zone}
+                  version={profile?.version ?? 1}
+                  palette={scenePalette}
+                  animate={sceneActive}
+                  detailScale={shouldDisableHeavyEffects ? 0.65 : 1}
+                />
                 <StudioPersonaScene
                   persona="scout"
                   audioLinked={audioLinked}
@@ -210,18 +281,10 @@ const Discover = () => {
                   crowdCount={shouldDisableHeavyEffects ? 12 : 24}
                 />
               </Suspense>
-              <OrbitControls
-                enablePan={false}
-                enableZoom
-                enableDamping
-                dampingFactor={0.08}
-                minDistance={12}
-                maxDistance={58}
-                minPolarAngle={Math.PI / 3.5}
-                maxPolarAngle={Math.PI / 2.05}
-                target={[0, 1.2, -3]}
-                autoRotate={autoRotate && isAnimating}
-                autoRotateSpeed={0.24}
+              <WorldCameraFocus
+                target={cameraTarget}
+                overview={!autoWorld}
+                autoRotate={autoRotate && sceneActive}
               />
             </Canvas>
           </div>

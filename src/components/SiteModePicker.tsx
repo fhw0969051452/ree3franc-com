@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import {
@@ -118,10 +118,25 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
   const [open, setOpen] = useState(false);
   const [activeMode, setActiveMode] = useState(getStoredMode);
   const [draftMode, setDraftMode] = useState(activeMode);
+  const [selectedZone, setSelectedZone] = useState(() => findPreset(getStoredMode())?.category.id ?? categories[0].id);
 
   useEffect(() => {
     applyMode(activeMode);
   }, [activeMode]);
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("lovanet:site-mode-picker-state", {
+      detail: { scope: eventScope, open },
+    }));
+  }, [eventScope, open]);
+
+  useEffect(() => {
+    return () => {
+      window.dispatchEvent(new CustomEvent("lovanet:site-mode-picker-state", {
+        detail: { scope: eventScope, open: false },
+      }));
+    };
+  }, [eventScope]);
 
   useEffect(() => {
     if (!open) return;
@@ -132,25 +147,32 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  const openPicker = () => {
-    setDraftMode(activeMode);
+  const openPicker = useCallback(() => {
+    const active = findPreset(activeMode);
+    const zone = active?.category.id ?? categories[0].id;
+    setDraftMode(activeMode === "default" ? `${zone}-1` : activeMode);
+    setSelectedZone(zone);
     setOpen(true);
-  };
+  }, [activeMode]);
 
-  const confirmMode = () => {
-    setActiveMode(draftMode);
-    setOpen(false);
-  };
-
-  const openPreSite = (id: string) => {
-    const target = modeCopy[findPreset(id)?.category.id ?? ""]?.links[0].to;
+  const showMode = (id: string) => {
+    const preset = findPreset(id);
+    if (!preset) return;
     setDraftMode(id);
     setActiveMode(id);
+    setSelectedZone(preset.category.id);
     setOpen(false);
-    if (target && window.location.pathname !== target) {
-      navigate(target);
+    if (window.location.pathname !== "/monde") {
+      navigate("/monde");
       window.scrollTo({ top: 0 });
     }
+  };
+
+  const selectZone = (zoneId: string) => {
+    const zone = categories.find((category) => category.id === zoneId);
+    if (!zone) return;
+    setSelectedZone(zoneId);
+    if (findPreset(draftMode)?.category.id !== zoneId) setDraftMode(`${zoneId}-${zone.presets[0]}`);
   };
 
   const restoreDefault = () => {
@@ -166,9 +188,11 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
     };
     window.addEventListener("lovanet:site-mode-open", showPicker);
     return () => window.removeEventListener("lovanet:site-mode-open", showPicker);
-  }, [activeMode, eventScope]);
+  }, [eventScope, openPicker]);
 
   const activePreset = findPreset(activeMode);
+  const visibleZone = categories.find((zone) => zone.id === selectedZone) ?? categories[0];
+  const VisibleZoneIcon = visibleZone.icon;
 
   return (
     <>
@@ -201,7 +225,7 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
             <header className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-4 sm:px-6">
               <div>
                 <p className="mb-1 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-200/75">
-                  <Sparkles className="h-3.5 w-3.5" />                   10 zones à explorer · un seul monde
+                  <Sparkles className="h-3.5 w-3.5" /> 10 zones à explorer · un seul monde
                 </p>
                 <h2 id="site-mode-title" className="text-lg font-semibold sm:text-xl">Central 20158</h2>
               </div>
@@ -210,84 +234,109 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
               </button>
             </header>
 
-            <div className="grid min-h-0 flex-1 md:grid-cols-[210px_minmax(0,1fr)]">
-              <nav aria-label="Rubriques de modes" className="flex gap-2 overflow-x-auto border-b border-white/10 p-3 md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:p-4">
-                <button
-                  type="button"
-                  onClick={() => { if (!findPreset(draftMode)) setDraftMode("gaming-1"); }}
-                  data-testid="site-mode-category-central"
-                  className="flex shrink-0 items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-3 py-2.5 text-left text-sm text-white md:w-full"
-                  aria-pressed="true"
-                >
+            <div className="grid min-h-0 flex-1 md:grid-cols-[250px_minmax(0,1fr)]">
+              <nav aria-label="Quartiers de Central 20158, dans leur ordre d’origine" className="site-mode-zone-list flex gap-2 overflow-x-auto border-b border-white/10 p-3 md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:p-4">
+                <div className="site-mode-category-heading flex shrink-0 items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-3 py-2.5 text-sm" data-testid="site-mode-category-central">
                   <Compass className="h-4 w-4" />
                   <span>Central 20158</span>
-                  <span className="ml-auto hidden text-[10px] text-white/50 md:inline">10 zones</span>
-                </button>
-              </nav>
-
-              <div className="min-h-0 overflow-y-auto p-4 sm:p-6">
-                <div className="mb-5 flex items-end justify-between gap-3">
-                  <div>
-                    <p className="text-xs text-white/45">Les anciens univers deviennent des quartiers</p>
-                    <h3 className="mt-1 text-2xl font-semibold">Un seul monde, 50 expériences</h3>
-                  </div>
-                  <span className="text-xs text-white/45">{categories.reduce((total, item) => total + item.presets.length, 0)} modes</span>
+                  <span className="ml-auto text-[10px] text-white/65">10 zones</span>
                 </div>
-                {categories.map((zone) => {
+                {categories.map((zone, index) => {
                   const ZoneIcon = zone.icon;
+                  const selected = selectedZone === zone.id;
                   return (
-                    <section key={zone.id} className="mb-8" aria-labelledby={`site-mode-zone-${zone.id}`}>
-                      <div className="mb-3 flex items-center justify-between gap-3">
-                        <h4 id={`site-mode-zone-${zone.id}`} className="flex items-center gap-2 text-sm font-semibold text-white/85">
-                          <ZoneIcon className="h-4 w-4 text-emerald-200" /> Zone {zone.label}
-                        </h4>
-                        <span className="text-xs text-white/40">{zone.presets.length} expériences</span>
-                      </div>
-                      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                        {zone.presets.map((version, index) => {
-                          const id = `${zone.id}-${index + 1}`;
-                          const [accent, secondary] = zone.colors[index];
-                          const selected = draftMode === id;
-                          return (
-                            <button
-                              key={id}
-                              type="button"
-                              onClick={() => openPreSite(id)}
-                              className={cn("site-mode-option-card group overflow-hidden rounded-xl border text-left transition duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white", selected ? "border-white/60 ring-1 ring-white/40" : "border-white/10 hover:border-white/30")}
-                              aria-pressed={selected}
-                              aria-label={`Central 20158, zone ${zone.label}, version ${version}`}
-                              data-testid={`site-mode-option-${id}`}
-                            >
-                              <span className="site-mode-card-art">
-                                <SiteModePreview categoryId={zone.id} index={index} accent={accent} secondary={secondary} />
-                                <span className="relative flex items-center gap-2 text-xs font-medium text-white/85">
-                                  <ZoneIcon className="h-4 w-4" />
-                                  Central 20158 · zone {zone.label}
-                                </span>
-                                {selected && <span className="absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full border border-white/40 bg-black/30"><Check className="h-4 w-4" /></span>}
-                              </span>
-                              <span className="site-mode-option-copy block bg-[#171c1b] px-3 py-3">
-                                <span className="block text-sm font-semibold">Zone {zone.label}</span>
-                                <span className="mt-1 block text-xs font-medium text-white/65">Version {version}</span>
-                                <span className="mt-1 block text-xs leading-relaxed text-white/50">{modeCopy[zone.id].summaries[index]}</span>
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </section>
+                    <div className="site-mode-zone-row" key={zone.id}>
+                      <button
+                        type="button"
+                        onClick={() => selectZone(zone.id)}
+                        className={cn("site-mode-zone-select", selected && "is-selected")}
+                        aria-pressed={selected}
+                        data-testid={`site-mode-zone-${zone.id}`}
+                      >
+                        <span className="site-mode-zone-order">{String(index + 1).padStart(2, "0")}</span>
+                        <ZoneIcon className="h-4 w-4 shrink-0" />
+                        <span className="min-w-0 flex-1 truncate">{zone.label}</span>
+                        <span className="site-mode-zone-count">5</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="site-mode-zone-show"
+                        onClick={() => showMode(`${zone.id}-${zone.presets[0]}`)}
+                        aria-label={`Afficher la zone ${zone.label}`}
+                        data-testid={`site-mode-zone-show-${zone.id}`}
+                      >
+                        Afficher
+                      </button>
+                    </div>
                   );
                 })}
+              </nav>
+
+              <div className="min-h-0 overflow-y-auto p-4 sm:p-6" data-testid="site-mode-zone-content">
+                <div className="mb-5 flex items-end justify-between gap-3">
+                  <div>
+                    <p className="text-xs text-white/65">Quartier {String(categories.indexOf(visibleZone) + 1).padStart(2, "0")} sur 10 · ordre conservé</p>
+                    <h3 className="mt-1 flex items-center gap-2 text-2xl font-semibold">
+                      <VisibleZoneIcon className="h-6 w-6 text-emerald-200" /> Zone {visibleZone.label}
+                    </h3>
+                  </div>
+                  <span className="text-xs text-white/65">{visibleZone.presets.length} versions</span>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  {visibleZone.presets.map((version, index) => {
+                    const id = `${visibleZone.id}-${version}`;
+                    const [accent, secondary] = visibleZone.colors[index];
+                    const selected = draftMode === id;
+                    return (
+                      <article
+                        key={id}
+                        className={cn("site-mode-option-card overflow-hidden rounded-xl border", selected && "is-selected")}
+                        data-testid={`site-mode-option-${id}`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setDraftMode(id)}
+                          className="site-mode-option-select"
+                          aria-pressed={selected}
+                          aria-label={`Sélectionner Central 20158, zone ${visibleZone.label}, version ${version}`}
+                          data-testid={`site-mode-select-${id}`}
+                        >
+                          <span className="site-mode-card-art">
+                            <SiteModePreview categoryId={visibleZone.id} index={index} accent={accent} secondary={secondary} />
+                            <span className="relative flex items-center gap-2 text-xs font-medium text-white/90">
+                              <VisibleZoneIcon className="h-4 w-4" />
+                              Central 20158 · zone {visibleZone.label}
+                            </span>
+                            {selected && <span className="absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full border border-white/50 bg-black/60"><Check className="h-4 w-4" /></span>}
+                          </span>
+                          <span className="site-mode-option-copy block px-3 py-3">
+                            <span className="block text-sm font-semibold">Zone {visibleZone.label}</span>
+                            <span className="mt-1 block text-xs font-medium">Version {version}</span>
+                            <span className="mt-1 block text-xs leading-relaxed">{modeCopy[visibleZone.id].summaries[index]}</span>
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          className="site-mode-option-show"
+                          onClick={() => showMode(id)}
+                          data-testid={`site-mode-show-${id}`}
+                        >
+                          Afficher {version}
+                        </button>
+                      </article>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
             <SiteModeAppInstall />
             <footer className="flex flex-col-reverse gap-2 border-t border-white/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-              <button type="button" onClick={restoreDefault} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3 text-sm text-white/65 transition hover:bg-white/5 hover:text-white" data-testid="site-mode-reset">
+              <button type="button" onClick={restoreDefault} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3 text-sm text-white/85" data-testid="site-mode-reset">
                 <RotateCcw className="h-4 w-4" /> Revenir au site par défaut
               </button>
-              <button type="button" onClick={confirmMode} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-[#101413] transition hover:bg-emerald-100" data-testid="site-mode-apply">
-                Appliquer ce mode <Check className="h-4 w-4" />
+              <button type="button" onClick={() => showMode(draftMode)} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-[#101413]" data-testid="site-mode-apply" disabled={!findPreset(draftMode)}>
+                Afficher ce pré-site <Check className="h-4 w-4" />
               </button>
             </footer>
           </section>

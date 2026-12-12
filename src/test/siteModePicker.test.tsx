@@ -34,21 +34,46 @@ describe("SiteModePicker", () => {
     vi.restoreAllMocks();
   });
 
-  it("offers one unified category while keeping all 50 zone experiences", () => {
+  it("shows all ten ordered zones but only the selected zone's five versions", () => {
     render(<PickerHarness />);
     fireEvent.click(screen.getByTestId("site-mode-toggle"));
 
     expect(screen.getAllByTestId(/^site-mode-category-/)).toHaveLength(1);
-    expect(screen.getAllByTestId(/^site-mode-option-/)).toHaveLength(50);
+    expect(screen.getAllByTestId(/^site-mode-zone-(gaming|cinema|music|sport|pets|exploration|racing|anime|nature|creation)$/))
+      .toHaveLength(10);
+    expect(screen.getAllByTestId(/^site-mode-option-/)).toHaveLength(5);
+    expect(screen.getByTestId("site-mode-zone-gaming")).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByTestId("site-mode-zone-cinema")).toHaveAttribute("aria-pressed", "false");
   });
 
-  it("navigates through React Router as soon as a mode is selected", () => {
+  it("requires an explicit Afficher action and stays in the unified world", () => {
     render(<PickerHarness />);
     fireEvent.click(screen.getByTestId("site-mode-toggle"));
-    fireEvent.click(screen.getByTestId("site-mode-option-cinema-2"));
+    fireEvent.click(screen.getByTestId("site-mode-zone-cinema"));
+    fireEvent.click(screen.getByTestId("site-mode-select-cinema-2"));
 
-    expect(screen.getByTestId("current-path")).toHaveTextContent("/cinema");
+    expect(screen.getByTestId("current-path")).toHaveTextContent("/");
+    expect(screen.getByTestId("site-mode-picker")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("site-mode-show-cinema-2"));
+
+    expect(screen.getByTestId("current-path")).toHaveTextContent("/monde");
+    expect(document.documentElement).toHaveAttribute("data-site-mode", "cinema-2");
     expect(screen.queryByTestId("site-mode-picker")).not.toBeInTheDocument();
+  });
+
+  it("announces picker visibility so the world can pause its WebGL scene", () => {
+    const pickerStates: boolean[] = [];
+    const onState = (event: Event) => pickerStates.push((event as CustomEvent<{ open: boolean }>).detail.open);
+    window.addEventListener("lovanet:site-mode-picker-state", onState);
+    render(<PickerHarness />);
+
+    fireEvent.click(screen.getByTestId("site-mode-toggle"));
+    fireEvent.click(screen.getByRole("button", { name: "Fermer" }));
+
+    expect(pickerStates).toContain(true);
+    expect(pickerStates.at(-1)).toBe(false);
+    window.removeEventListener("lovanet:site-mode-picker-state", onState);
   });
 
   it("opens from a scoped world action without adding a second visible trigger", () => {

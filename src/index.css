@@ -7565,8 +7565,8 @@ body [data-testid="catalog-floating-player-resize"] {
   --mode-panel-text-shadow: 0 1px 3px rgb(0 0 0 / 0.9), 0 0 6px rgb(0 0 0 / 0.55);
   --mode-panel-shadow: 0 16px 60px rgb(0 0 0 / 0.3);
 }
-.site-mode-overlay { z-index: 10030; background: transparent; }
-body .site-mode-panel { background: var(--mode-panel-glass) !important; border-color: var(--mode-panel-border) !important; box-shadow: var(--mode-panel-shadow); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.site-mode-overlay { z-index: 10030; isolation: isolate; background: rgb(3 8 16 / 0.72) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+body .site-mode-panel { background: var(--mode-panel-glass) !important; border-color: var(--mode-panel-border) !important; box-shadow: var(--mode-panel-shadow); backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 body .site-mode-panel, body .site-mode-panel :is(h2,h3,p,span,button,a) { color: var(--mode-panel-text) !important; -webkit-text-fill-color: var(--mode-panel-text) !important; text-shadow: var(--mode-panel-text-shadow); opacity: 1; }
 body .site-mode-panel :is(header,footer,nav) { background: transparent !important; border-color: var(--mode-panel-border) !important; }
 body .site-mode-panel button, body .site-mode-panel a { background: var(--mode-panel-surface) !important; border-color: var(--mode-panel-border) !important; min-height: 44px; }
