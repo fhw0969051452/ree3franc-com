@@ -45,11 +45,11 @@ export const SiteModeExperienceBar = () => {
   const openModePicker = () => window.dispatchEvent(new Event("lovanet:site-mode-open"));
 
   return (
-    <section className="site-mode-experience" aria-label={`Pré-site ${profile.title}, version ${profile.version}`} data-testid="site-mode-experience">
+    <section className="site-mode-experience" aria-label={`${profile.title}, zone ${profile.category.label}, version ${profile.version}`} data-testid="site-mode-experience">
       <div className="site-mode-identity">
         <p className="site-mode-eyebrow"><Icon className="h-3.5 w-3.5" /> Pré-site actif</p>
-        <h2>{profile.category.label}</h2>
-        <p className="site-mode-summary"><span className="site-mode-preset-label">Version {profile.version} :</span> {profile.summary}</p>
+        <h2>{profile.title}</h2>
+        <p className="site-mode-summary"><span className="site-mode-preset-label">Zone {profile.category.label} · version {profile.version} :</span> {profile.summary}</p>
         {profile.category.id === "music" && (
           <div className={cn("site-mode-equalizer", !isAnimating && "is-paused")} aria-hidden="true">
             {Array.from({ length: 18 }, (_, index) => <span key={index} style={{ "--bar-index": index } as React.CSSProperties} />)}
@@ -82,7 +82,7 @@ export const SiteModeExperienceBar = () => {
       </div>
       <div className="site-mode-stage" data-testid="site-mode-3d-stage" data-category={profile.category.id} data-version={profile.version} data-layout={MODE_LAYOUTS[profile.category.id]?.[profile.index]}>
         <ErrorBoundary fallback={<div className="site-mode-object-fallback"><Icon className="h-8 w-8" /></div>}>
-          <Canvas key={`${mode.id}-${resetKey}`} camera={{ position: [0, 4.2, 15], fov: 48 }} dpr={[.7, 1.25]} frameloop={isAnimating ? "always" : "demand"} gl={{ antialias: true, powerPreference: "low-power" }}>
+          <Canvas key={resetKey} camera={{ position: [0, 4.2, 15], fov: 48 }} dpr={[.7, 1.25]} frameloop={isAnimating ? "always" : "demand"} gl={{ antialias: true, powerPreference: "low-power" }}>
             <SiteModeScene category={profile.category.id} version={profile.version} accent={mode.accent} secondary={mode.secondary} animate={isAnimating} intensity={intensity} />
             <OrbitControls target={[0, 1.4, -1]} minDistance={6} maxDistance={25} maxPolarAngle={Math.PI / 2.05} enablePan />
           </Canvas>

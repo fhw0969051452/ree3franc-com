@@ -1,5 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import { useEffect, useLayoutEffect } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { initPanelDrag } from "@/lib/panelDrag";
 import { initPanelTint } from "@/lib/panelTint";
 import { applyButtonAppearance } from "@/lib/buttonAppearance";
@@ -8,34 +8,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { PerformanceProvider } from "@/contexts/PerformanceContext";
-import Index from "./pages/Index";
-import RootLandingPage from "./pages/RootLandingPage";
-import PrimeVideo from "./pages/PrimeVideo";
-import Shop from "./pages/Shop";
-import ShopAdmin from "./pages/ShopAdmin";
-import StorePage from "./pages/StorePage";
-import HubGare from "./pages/HubGare";
-import Contact from "./pages/Contact";
-import Legals from "./pages/Legals";
-import NotFound from "./pages/NotFound";
-import AnimeCountdown from "./pages/AnimeCountdown";
-import VerticalVideos from "./pages/VerticalVideos";
-import TrailerPlay from "./pages/TrailerPlay";
-import Repertoire from "./pages/Repertoire";
-import UpcomingDetail from "./pages/UpcomingDetail";
-import AnimeCatalog from "./pages/AnimeCatalog";
-import Discover from "./pages/Discover";
-import OAuthConsent from "./pages/OAuthConsent";
-import SyncDashboard from "./pages/SyncDashboard";
-import Actualites from "./pages/Actualites";
-import ActusTheme from "./pages/ActusTheme";
-import HubTrainStationStandalone from "./pages/HubTrainStationStandalone";
-import Podium from "./pages/Leaderboard";
-import HubFerryStandalone from "./pages/HubFerryStandalone";
-import Profile from "./pages/Profile";
 import ResetPassword from "./pages/ResetPassword";
 import Login from "./pages/Login";
-import Channels from "./pages/Channels";
 import { CartProvider } from "./context/CartContext";
 import { CartDrawer } from "./components/CartDrawer";
 import { LocalizedHead } from "./components/LocalizedHead";
@@ -43,11 +17,8 @@ import { AuthProvider } from "./contexts/AuthContext";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import AuthCallback from "./pages/AuthCallback";
 import { getLaunchFormat } from "./components/LaunchFormatPicker";
-import { AiHub } from "./pages/AiHub";
 import { LoginSidePanel } from "./components/LoginSidePanel";
 import { CookieConsentBanner } from "./components/CookieConsentBanner";
-import AnnouncementManager from "./pages/AnnouncementManager";
-import BackgroundSlideshowAdmin from "./pages/BackgroundSlideshowAdmin";
 import { LocaleProvider } from "./contexts/LocaleContext";
 
 import { PiPProvider } from "./contexts/PiPContext";
@@ -57,8 +28,6 @@ import { OfflineIndicator } from "./components/OfflineIndicator";
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from "@/lib/seoI18n";
 import { usePushNotifications } from "./hooks/usePushNotifications";
 import { Footer } from "./components/Footer";
-import IndustryTopics from "./pages/IndustryTopics";
-import Partners from "./pages/Partners";
 import ConnectionPage from "./pages/ConnectionPage";
 import AccountPaused from "./pages/AccountPaused";
 import { AutoTranslateScope } from "@/components/AutoTranslateScope";
@@ -70,6 +39,36 @@ import { useAuth } from "@/contexts/AuthContext";
 
 const queryClient = new QueryClient();
 const LOCALE_PREFIXES = SUPPORTED_LOCALES.filter((l) => l !== DEFAULT_LOCALE);
+const Index = lazy(() => import("./pages/Index"));
+const PrimeVideo = lazy(() => import("./pages/PrimeVideo"));
+const Shop = lazy(() => import("./pages/Shop"));
+const ShopAdmin = lazy(() => import("./pages/ShopAdmin"));
+const StorePage = lazy(() => import("./pages/StorePage"));
+const HubGare = lazy(() => import("./pages/HubGare"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Legals = lazy(() => import("./pages/Legals"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const AnimeCountdown = lazy(() => import("./pages/AnimeCountdown"));
+const VerticalVideos = lazy(() => import("./pages/VerticalVideos"));
+const TrailerPlay = lazy(() => import("./pages/TrailerPlay"));
+const Repertoire = lazy(() => import("./pages/Repertoire"));
+const UpcomingDetail = lazy(() => import("./pages/UpcomingDetail"));
+const AnimeCatalog = lazy(() => import("./pages/AnimeCatalog"));
+const Discover = lazy(() => import("./pages/Discover"));
+const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
+const SyncDashboard = lazy(() => import("./pages/SyncDashboard"));
+const Actualites = lazy(() => import("./pages/Actualites"));
+const ActusTheme = lazy(() => import("./pages/ActusTheme"));
+const HubTrainStationStandalone = lazy(() => import("./pages/HubTrainStationStandalone"));
+const Podium = lazy(() => import("./pages/Leaderboard"));
+const HubFerryStandalone = lazy(() => import("./pages/HubFerryStandalone"));
+const Profile = lazy(() => import("./pages/Profile"));
+const Channels = lazy(() => import("./pages/Channels"));
+const IndustryTopics = lazy(() => import("./pages/IndustryTopics"));
+const Partners = lazy(() => import("./pages/Partners"));
+const AnnouncementManager = lazy(() => import("./pages/AnnouncementManager"));
+const BackgroundSlideshowAdmin = lazy(() => import("./pages/BackgroundSlideshowAdmin"));
+const AiHub = lazy(() => import("./pages/AiHub").then(({ AiHub }) => ({ default: AiHub })));
 
 const ButtonAppearanceRouteSync = () => {
   const { pathname } = useLocation();
@@ -229,31 +228,33 @@ const AppShell = () => {
           {!isHubPreviewRoute && <GlobalPiPWidget />}
           <OfflineIndicator />
           <>
-            <Routes location={location} key={location.pathname}>
-              {APP_ROUTES.map((r) => (
-                <Route key={r.path} path={r.path} element={<div className="w-full h-full">{r.element}</div>} />
-              ))}
-              {LOCALE_PREFIXES.flatMap((lang) =>
-                APP_ROUTES.map((r) => (
-                  <Route
-                    key={`${lang}-${r.path}`}
-                    path={r.path === "/" ? `/${lang}` : `/${lang}${r.path}`}
-                    element={<div className="w-full h-full">{r.element}</div>}
-                  />
-                )),
-              )}
-              {REDIRECTS.map((r) => (
-                <Route key={`redir-${r.from}`} path={r.from} element={<Navigate to={r.to} replace />} />
-              ))}
-              <Route path="/admin/sync" element={<div className="w-full h-full"><SyncDashboard /></div>} />
-              <Route path="/admin/annonces" element={<div className="w-full h-full"><AnnouncementManager /></div>} />
-              <Route path="/admin/diaporama" element={<div className="w-full h-full"><BackgroundSlideshowAdmin /></div>} />
-              <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
-              <Route path={`/${DEFAULT_LOCALE}`} element={<Navigate to="/" replace />} />
-              <Route path="/login" element={<div className="w-full h-full"><Login /></div>} />
-              <Route path="/reset-password" element={<ResetPassword />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+            <Suspense fallback={<div className="grid min-h-[60vh] place-items-center" role="status" aria-live="polite"><span className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-muted-foreground">Chargement de la page…</span></div>}>
+              <Routes location={location}>
+                {APP_ROUTES.map((r) => (
+                  <Route key={r.path} path={r.path} element={<div className="w-full h-full">{r.element}</div>} />
+                ))}
+                {LOCALE_PREFIXES.flatMap((lang) =>
+                  APP_ROUTES.map((r) => (
+                    <Route
+                      key={`${lang}-${r.path}`}
+                      path={r.path === "/" ? `/${lang}` : `/${lang}${r.path}`}
+                      element={<div className="w-full h-full">{r.element}</div>}
+                    />
+                  )),
+                )}
+                {REDIRECTS.map((r) => (
+                  <Route key={`redir-${r.from}`} path={r.from} element={<Navigate to={r.to} replace />} />
+                ))}
+                <Route path="/admin/sync" element={<div className="w-full h-full"><SyncDashboard /></div>} />
+                <Route path="/admin/annonces" element={<div className="w-full h-full"><AnnouncementManager /></div>} />
+                <Route path="/admin/diaporama" element={<div className="w-full h-full"><BackgroundSlideshowAdmin /></div>} />
+                <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
+                <Route path={`/${DEFAULT_LOCALE}`} element={<Navigate to="/" replace />} />
+                <Route path="/login" element={<div className="w-full h-full"><Login /></div>} />
+                <Route path="/reset-password" element={<ResetPassword />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
           </>
       {!isHubPreviewRoute && <LoginSidePanel />}
       {!isHubPreviewRoute && <CartDrawer />}
