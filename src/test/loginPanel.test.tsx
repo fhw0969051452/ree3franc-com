@@ -17,7 +17,7 @@ describe("Login panel media and glass controls", () => {
     expect(panel).toHaveAttribute("aria-hidden", "false");
     vi.useRealTimers();
   });
-  it("shows the replacement video on the left only when open and uses a translucent white glass chevron", () => {
+  it("shows the replacement video on the left only when open and uses an interactive glass down-chevron", () => {
     render(<LoginSidePanel />);
 
     expect(LOGIN_SIDE_VIDEO_URL).toBe("/media/connexion/gtgwhte-login-brand-v2.mp4");
@@ -25,9 +25,11 @@ describe("Login panel media and glass controls", () => {
     const toggle = screen.getByTestId("login-side-panel-toggle");
     expect(panel).toHaveClass("login-side-panel-glass");
     expect(toggle).toHaveClass("login-side-panel-toggle");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByTestId("login-side-panel-video")).not.toBeInTheDocument();
 
     fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
     const video = screen.getByTestId("login-side-panel-video");
     expect(video).toHaveAttribute("src", LOGIN_SIDE_VIDEO_URL);
     expect(video).toHaveAttribute("poster", LOGIN_BRAND_POSTER_URL);

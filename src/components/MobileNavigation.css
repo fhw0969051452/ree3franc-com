@@ -587,3 +587,126 @@ html:root[data-menu-mirror="on"] body .site-navbar:is([data-nav-position="top"],
   html:root body .rubrics-dialog .rubrics-panel-settings { max-height: 44%; flex-shrink: 0; scrollbar-width: none; }
   html:root body .rubrics-dialog .rubrics-panel-body > .rubrics-app-stage { flex: 1 1 auto; height: auto; min-height: 120px; }
 }
+
+/* Deep glass plates for titled mobile-menu groups and their controls. */
+.mobile-menu-drawer .mobile-menu-section-block,
+.mobile-menu-drawer .mobile-menu-details,
+.mobile-menu-drawer .mobile-menu-settings-block {
+  position: relative;
+  border: 2px solid hsl(0 0% 100% / .62);
+  border-radius: 22px;
+  background:
+    linear-gradient(150deg, hsl(0 0% 100% / .16), hsl(0 0% 100% / .04) 48%, hsl(var(--primary) / .12)),
+    var(--mnav-panel, hsl(220 32% 12% / .72));
+  box-shadow:
+    inset 0 2px 0 hsl(0 0% 100% / .78),
+    inset 0 0 0 2px hsl(0 0% 100% / .12),
+    inset 0 -12px 22px hsl(220 35% 4% / .38),
+    0 0 0 1px hsl(0 0% 100% / .3),
+    0 12px 26px hsl(220 35% 4% / .42),
+    0 0 22px hsl(var(--primary) / .2);
+  backdrop-filter: blur(20px) saturate(1.35);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.mobile-menu-drawer .mobile-menu-section-block,
+.mobile-menu-drawer .mobile-menu-settings-block {
+  padding: 12px;
+}
+
+.mobile-menu-drawer :is(.mobile-menu-section-block, .mobile-menu-details, .mobile-menu-settings-block):is(:hover, :focus-within) {
+  border-color: hsl(0 0% 100% / .9);
+  box-shadow:
+    inset 0 2px 0 hsl(0 0% 100% / .9),
+    inset 0 0 0 2px hsl(0 0% 100% / .18),
+    inset 0 -12px 22px hsl(220 35% 4% / .4),
+    0 0 0 1px hsl(0 0% 100% / .48),
+    0 14px 30px hsl(220 35% 4% / .48),
+    0 0 28px hsl(var(--primary) / .32);
+}
+
+.mobile-menu-drawer .mobile-menu-section-title {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  margin: 0 0 12px;
+  padding: 7px 10px;
+  border: 1px solid hsl(0 0% 100% / .42);
+  border-radius: 13px;
+  background: linear-gradient(180deg, hsl(0 0% 100% / .16), hsl(0 0% 100% / .04));
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / .56), inset 0 -3px 6px hsl(220 35% 4% / .22);
+  opacity: 1;
+  text-shadow: 0 1px 3px hsl(220 35% 4% / .65);
+}
+
+.mobile-menu-drawer .mobile-menu-details {
+  overflow: hidden;
+}
+
+.mobile-menu-drawer .mobile-menu-details > summary {
+  min-height: 54px;
+  padding-inline: 16px;
+  text-shadow: 0 1px 3px hsl(220 35% 4% / .65);
+}
+
+.mobile-menu-drawer .mobile-menu-details > summary > svg {
+  filter: drop-shadow(0 2px 3px hsl(0 0% 100% / .48));
+  transform-style: preserve-3d;
+}
+
+.mobile-menu-drawer .mobile-menu-details[open] > summary {
+  border-bottom: 1px solid hsl(0 0% 100% / .28);
+}
+
+.mobile-menu-drawer .mobile-menu-detail-body {
+  margin: 10px;
+  padding: 12px;
+  border: 1px solid hsl(0 0% 100% / .36);
+  border-radius: 16px;
+  background: linear-gradient(155deg, hsl(0 0% 100% / .1), hsl(220 35% 4% / .2));
+  box-shadow: inset 0 2px 0 hsl(0 0% 100% / .48), inset 0 -6px 12px hsl(220 35% 4% / .26);
+}
+
+.mobile-menu-drawer :is(.mobile-menu-utility, .mobile-menu-link, .mobile-menu-directory-link, .mobile-menu-position-button) {
+  border-width: 2px !important;
+  border-color: hsl(0 0% 100% / .54) !important;
+  background: linear-gradient(145deg, hsl(0 0% 100% / .16), hsl(0 0% 100% / .04) 56%, hsl(var(--primary) / .12)) !important;
+  box-shadow:
+    inset 0 2px 0 hsl(0 0% 100% / .64),
+    inset 0 0 0 1px hsl(0 0% 100% / .12),
+    inset 0 -5px 8px hsl(220 35% 4% / .28),
+    0 7px 14px hsl(220 35% 4% / .3) !important;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.mobile-menu-drawer :is(.mobile-menu-utility, .mobile-menu-link, .mobile-menu-directory-link, .mobile-menu-position-button):is(:hover, :focus-visible, :active) {
+  border-color: hsl(0 0% 100% / .92) !important;
+  box-shadow:
+    inset 0 2px 0 hsl(0 0% 100% / .86),
+    inset 0 0 0 1px hsl(0 0% 100% / .22),
+    inset 0 -5px 8px hsl(220 35% 4% / .3),
+    0 0 0 1px hsl(0 0% 100% / .36),
+    0 9px 18px hsl(220 35% 4% / .38),
+    0 0 18px hsl(var(--primary) / .28) !important;
+}
+
+.mobile-menu-drawer :is(.mobile-menu-utility, .mobile-menu-link, .mobile-menu-directory-link, .mobile-menu-position-button) > svg:first-child {
+  transform-style: preserve-3d;
+  transition: transform .24s cubic-bezier(.2, .8, .2, 1), filter .24s ease;
+}
+
+.mobile-menu-drawer :is(.mobile-menu-utility, .mobile-menu-link, .mobile-menu-directory-link, .mobile-menu-position-button):is(:hover, :focus-visible, :active) > svg:first-child {
+  transform: perspective(520px) rotateY(24deg) rotateX(-16deg) translateZ(8px) scale(1.16);
+  filter: drop-shadow(0 4px 5px hsl(var(--primary) / .52));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-drawer :is(.mobile-menu-utility, .mobile-menu-link, .mobile-menu-directory-link, .mobile-menu-position-button) > svg:first-child,
+  .mobile-menu-drawer .mobile-menu-details > summary > svg {
+    transition: none;
+  }
+  .mobile-menu-drawer :is(.mobile-menu-utility, .mobile-menu-link, .mobile-menu-directory-link, .mobile-menu-position-button):is(:hover, :focus-visible, :active) > svg:first-child {
+    transform: none;
+  }
+}

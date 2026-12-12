@@ -83,8 +83,7 @@ html[data-animated-background] body {
   animation: animated-background-aurora 24s ease-in-out infinite alternate !important;
 }
 
-html[data-animated-background] [data-testid="global-video-background"],
-html[data-animated-background] .generated-background-slideshow {
+html[data-animated-background] [data-testid="global-video-background"] {
   background-color: color-mix(in srgb, #9ca3af 72%, var(--animated-backdrop-base) 28%) !important;
   background-image:
     radial-gradient(ellipse at 16% 28%, color-mix(in srgb, var(--animated-backdrop-primary) 24%, transparent), transparent 58%),
@@ -97,8 +96,7 @@ html[data-animated-background] .generated-background-slideshow {
 }
 
 html[data-animated-background-style="liquid"] body,
-html[data-animated-background-style="liquid"] [data-testid="global-video-background"],
-html[data-animated-background-style="liquid"] .generated-background-slideshow {
+html[data-animated-background-style="liquid"] [data-testid="global-video-background"] {
   background-image:
     radial-gradient(ellipse at 20% 25%, color-mix(in srgb, var(--animated-backdrop-primary) 25%, transparent), transparent 55%),
     radial-gradient(ellipse at 82% 72%, color-mix(in srgb, var(--animated-backdrop-accent) 24%, transparent), transparent 58%),
@@ -108,8 +106,7 @@ html[data-animated-background-style="liquid"] .generated-background-slideshow {
 }
 
 html[data-animated-background-style="prism"] body,
-html[data-animated-background-style="prism"] [data-testid="global-video-background"],
-html[data-animated-background-style="prism"] .generated-background-slideshow {
+html[data-animated-background-style="prism"] [data-testid="global-video-background"] {
   background-image:
     conic-gradient(from 25deg at 50% 50%, color-mix(in srgb, var(--animated-backdrop-primary) 20%, transparent), color-mix(in srgb, var(--animated-backdrop-accent) 20%, transparent), color-mix(in srgb, var(--animated-backdrop-tertiary) 20%, transparent), color-mix(in srgb, var(--animated-backdrop-primary) 20%, transparent)),
     radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--animated-backdrop-accent) 16%, transparent), transparent 70%),
@@ -118,8 +115,7 @@ html[data-animated-background-style="prism"] .generated-background-slideshow {
 }
 
 html[data-animated-background-style="halo"] body,
-html[data-animated-background-style="halo"] [data-testid="global-video-background"],
-html[data-animated-background-style="halo"] .generated-background-slideshow {
+html[data-animated-background-style="halo"] [data-testid="global-video-background"] {
   background-image:
     radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--animated-backdrop-primary) 24%, transparent), transparent 35%),
     radial-gradient(ellipse at 18% 18%, color-mix(in srgb, var(--animated-backdrop-accent) 22%, transparent), transparent 50%),
@@ -129,8 +125,7 @@ html[data-animated-background-style="halo"] .generated-background-slideshow {
 }
 
 html[data-animated-background-style="silk"] body,
-html[data-animated-background-style="silk"] [data-testid="global-video-background"],
-html[data-animated-background-style="silk"] .generated-background-slideshow {
+html[data-animated-background-style="silk"] [data-testid="global-video-background"] {
   background-image:
     linear-gradient(125deg, transparent 5%, color-mix(in srgb, var(--animated-backdrop-primary) 18%, transparent) 34%, color-mix(in srgb, var(--animated-backdrop-accent) 18%, transparent) 62%, color-mix(in srgb, var(--animated-backdrop-tertiary) 18%, transparent) 82%, transparent),
     repeating-linear-gradient(0deg, rgb(255 255 255 / 6%) 0 1px, transparent 1px 36px) !important;
@@ -144,6 +139,5 @@ html[data-animated-background-style="silk"] .generated-background-slideshow {
 @media (prefers-reduced-motion: reduce) {
   .animated-background-option,
   html[data-animated-background] body,
-  html[data-animated-background] [data-testid="global-video-background"],
-  html[data-animated-background] .generated-background-slideshow { animation: none !important; }
+  html[data-animated-background] [data-testid="global-video-background"] { animation: none !important; }
 }

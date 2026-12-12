@@ -46,6 +46,7 @@
 
 .connection-page .auth-form-scope {
   --auth-label-text: 0 0% 100%;
+  font-size: .95rem;
 }
 
 .connection-page .auth-form-scope :is(h2, label, p, span, button) {
@@ -55,7 +56,11 @@
 }
 
 .connection-page .auth-form-scope > h2 > button {
-  font-size: 1.125rem;
+  font-size: .95rem;
+}
+
+.connection-page .auth-form-scope label {
+  font-size: .82rem;
 }
 
 .connection-page .auth-form-scope .auth-field-notice,
