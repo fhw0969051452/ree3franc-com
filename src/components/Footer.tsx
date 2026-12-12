@@ -101,6 +101,7 @@ export const Footer = () => {
   const audioHistory = useRef<string[]>([]);
   const loadedAudioId = useRef("");
   const bannerAudioRef = useRef<HTMLAudioElement | null>(null);
+  const bannerAudioPlayRequestRef = useRef(0);
   const bannerAudioEngineRef = useRef<MixerEngine | null>(null);
   const bannerAudioContextRef = useRef<AudioContext | null>(null);
   const bannerAudioScrubbingRef = useRef(false);
@@ -121,6 +122,7 @@ export const Footer = () => {
   const audioFileInputRef = useRef<HTMLInputElement>(null);
   const importedAudioUrlRef = useRef<string | null>(null);
   const bannerAudioTrack = BANNER_AUDIO_TRACKS.find((track) => track.id === bannerAudioTrackId);
+  const bannerAudioIsActive = bannerAudioStatus === "playing" || bannerAudioStatus === "loading";
 
   const getBannerAudioEngine = useCallback(() => {
     const player = bannerAudioRef.current;
@@ -150,6 +152,7 @@ export const Footer = () => {
   }, []);
 
   useEffect(() => () => {
+    bannerAudioPlayRequestRef.current += 1;
     const context = bannerAudioContextRef.current;
     bannerAudioContextRef.current = null;
     bannerAudioEngineRef.current = null;
@@ -174,18 +177,27 @@ export const Footer = () => {
 
   const startBannerAudio = useCallback((player = bannerAudioRef.current) => {
     if (!player || isVideoDismissed) return;
+    const requestId = ++bannerAudioPlayRequestRef.current;
     player.muted = bannerAudioMutedRef.current;
     player.volume = bannerAudioVolumeRef.current;
     setBannerAudioError("");
     setBannerAudioStatus("loading");
     void player.play().then(
-      () => setBannerAudioStatus("playing"),
+      () => {
+        if (requestId === bannerAudioPlayRequestRef.current) {
+          setBannerAudioStatus(player.paused ? "paused" : "playing");
+        }
+      },
       (error: unknown) => {
+        if (requestId !== bannerAudioPlayRequestRef.current) return;
         if (error instanceof DOMException && error.name === "NotAllowedError") {
           setBannerAudioStatus("blocked");
           return;
         }
-        if (error instanceof DOMException && error.name === "AbortError") return;
+        if (error instanceof DOMException && error.name === "AbortError") {
+          setBannerAudioStatus(player.paused ? "paused" : "playing");
+          return;
+        }
         console.error("La musique de la bannière flottante n’a pas pu démarrer.", error);
         setBannerAudioError("La lecture de cette piste a échoué. Vérifiez l’accès au fichier puis réessayez.");
         setBannerAudioStatus("error");
@@ -233,10 +245,13 @@ export const Footer = () => {
   const toggleBannerAudioPlayback = () => {
     const player = bannerAudioRef.current;
     if (!player) return;
-    if (player.paused) startBannerAudio(player);
-    else {
+    if (bannerAudioIsActive || !player.paused) {
+      bannerAudioPlayRequestRef.current += 1;
       player.pause();
       setBannerAudioStatus("paused");
+    }
+    else {
+      startBannerAudio(player);
     }
   };
 
@@ -278,6 +293,7 @@ export const Footer = () => {
       setBannerAudioDuration(0);
     }
     if (!bannerAudioVisible || isVideoDismissed) {
+      bannerAudioPlayRequestRef.current += 1;
       player.pause();
       setBannerAudioStatus("paused");
       return;
@@ -761,9 +777,10 @@ export const Footer = () => {
             controls={false}
             controlsList="nodownload"
             className="hidden"
-            onPlay={() => setBannerAudioStatus("playing")}
-            onPause={() => setBannerAudioStatus("paused")}
-            onWaiting={() => setBannerAudioStatus("loading")}
+            onPlay={(event) => setBannerAudioStatus(event.currentTarget.paused ? "paused" : "playing")}
+            onPlaying={(event) => setBannerAudioStatus(event.currentTarget.paused ? "paused" : "playing")}
+            onPause={(event) => setBannerAudioStatus(event.currentTarget.paused ? "paused" : "playing")}
+            onWaiting={(event) => setBannerAudioStatus(event.currentTarget.paused ? "paused" : "loading")}
             onLoadedMetadata={(event) => setBannerAudioDuration(event.currentTarget.duration)}
             onDurationChange={(event) => setBannerAudioDuration(event.currentTarget.duration)}
             onTimeUpdate={(event) => {
@@ -778,6 +795,7 @@ export const Footer = () => {
             }}
             onEnded={nextBannerAudio}
             onError={() => {
+              bannerAudioPlayRequestRef.current += 1;
               const code = bannerAudioRef.current?.error?.code;
               console.error(`La piste MP3 n’a pas pu être lue (erreur média ${code ?? "inconnue"}).`);
               setBannerAudioError(code === 2
@@ -886,12 +904,12 @@ export const Footer = () => {
                   <button
                     type="button"
                     onClick={toggleBannerAudioPlayback}
-                    aria-label={bannerAudioStatus === "playing" ? "Mettre en pause" : bannerAudioStatus === "error" ? "Réessayer la lecture" : "Lire la musique"}
-                    title={bannerAudioStatus === "playing" ? "Pause" : "Lecture"}
+                    aria-label={bannerAudioIsActive ? "Mettre en pause" : bannerAudioStatus === "error" ? "Réessayer la lecture" : "Lire la musique"}
+                    title={bannerAudioIsActive ? "Pause" : "Lecture"}
                     className="flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_4px_12px_rgba(0,0,0,0.4)] hover:bg-white/25"
                     data-testid="footer-banner-audio-play"
                   >
-                    {bannerAudioStatus === "playing" ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                    {bannerAudioIsActive ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                   </button>
                   <button
                     type="button"
