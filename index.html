@@ -314,7 +314,10 @@
       if(/\/connexion\/?$/.test(location.pathname))document.documentElement.classList.add("ls-dark")
     </script>
     <div id="launch-splash" aria-hidden="true">
-      <span class="ls-glass"><img src="/launch-glass-logo-v2.png" alt="" width="156" height="156" /></span>
+      <div class="ls-content">
+        <span class="ls-glass"><img src="/launch-glass-logo-v2.png" alt="" width="156" height="156" /></span>
+        <p class="ls-name">GTGWHTE : ↴</p>
+      </div>
       <svg class="ls-geometry" viewBox="0 0 480 480" aria-hidden="true">
         <rect class="ls-square" x="52" y="52" width="376" height="376" rx="20" />
         <rect class="ls-square ls-accent" x="52" y="52" width="376" height="376" rx="20" />
@@ -329,15 +332,14 @@
         <polygon class="ls-hexagon" points="120,28 360,28 470,240 360,452 120,452 10,240" />
         <polygon class="ls-hexagon ls-accent" points="120,28 360,28 470,240 360,452 120,452 10,240" />
       </svg>
-      <p class="ls-name">GTGWHTE : ↴</p>
     </div>
     <script>
       (function(){try{
 var e=document.getElementById("launch-splash"),i=e.querySelector("img"),gl=e.querySelector(".ls-glass"),geo=e.querySelector(".ls-geometry"),label=e.querySelector(".ls-name");
-/* Keep the original 200 launch variations, add 50 newer effects, then 400 unique animated backgrounds (20 styles x 20 variants). */
+/* Preserve the launch styles and 400 animated backgrounds; cycle 400 text colours across 100 motions. */
 var N=650,dk="ls-deck-650",d;try{d=JSON.parse(localStorage.getItem(dk)||"null")}catch(x){}
-if(!d||!d.o||d.p>=d.o.length){var o=[];for(var a=0;a<N;a++)o.push(a);for(a=N-1;a>0;a--){var r=Math.floor(Math.random()*(a+1)),t=o[a];o[a]=o[r];o[r]=t}d={o:o,p:0}}
-var n=d.o[d.p++];localStorage.setItem(dk,JSON.stringify(d));
+if(!d||!Array.isArray(d.o)||d.o.length!==N||!Number.isInteger(d.p)||d.p<0||d.p>=d.o.length){var o=[];for(var a=0;a<N;a++)o.push(a);for(a=N-1;a>0;a--){var r=Math.floor(Math.random()*(a+1)),t=o[a];o[a]=o[r];o[r]=t}d={o:o,p:0}}
+var n=d.o[d.p++];try{localStorage.setItem(dk,JSON.stringify(d))}catch(x){}
 var legacy=n<200,shape=n%6,sk="ls-last-shape",lastShape;try{var storedShape=localStorage.getItem(sk);if(storedShape!==null){lastShape=Number(storedShape);if(Number.isInteger(lastShape)&&lastShape>=0&&lastShape<6&&shape===lastShape)shape=(shape+1)%6}localStorage.setItem(sk,String(shape))}catch(x){}
 var B=legacy?n%10:n%16,P=legacy?Math.floor(n/10):Math.floor(n/16),h=(P*47+B*13)%360,dark=(P+B)%3!==0;
 var g=function(o,s,l,al){return"hsla("+((h+o)%360)+","+s+"%,"+l+"%,"+al+")"};
@@ -398,8 +400,31 @@ var oldA=["ls-float","ls-spin3d","ls-pulse","ls-tilt","ls-swing"];
 gl.style.animation="ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both,"+(legacy?oldA[P%5]+" "+(3+P%4):A[B]+" "+(2.8+P*.22))+"s ease-in-out .7s infinite alternate";
 var G=["ls-ring","ls-geometry-orbit","ls-geometry-surge","ls-geometry-wave"],GM=G[P%G.length],isLinear=GM==="ls-ring"||GM==="ls-geometry-surge";
 geo.style.animation=GM+" "+(4.2+P%5*.55).toFixed(2)+"s "+(isLinear?"linear":"ease-in-out")+" infinite"+(isLinear?"":" alternate");
-var T=["ls-text-float","ls-text-glow","ls-text-tracking","ls-text-rise"];
-label.style.animation=T[(B+P)%T.length]+" "+(2.6+P%5*.38).toFixed(2)+"s ease-in-out .2s infinite alternate";
+var textAnimationIndex=n%100,textHue=(n%40)*9,textSaturation=[48,61,74,87,100][Math.floor(n/40)%5],textLightness=dark?(n<200?82:88):(n<200?18:23);
+label.style.color="hsl("+textHue+","+textSaturation+"%,"+textLightness+"%)";
+var animateText=function(index){
+ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){label.style.animation="none";return}
+ if(typeof label.animate!=="function"){
+  var oldT=["ls-text-float","ls-text-glow","ls-text-tracking","ls-text-rise"];
+  label.style.animation=oldT[index%4]+" "+(2.6+index%5*.38).toFixed(2)+"s ease-in-out .2s infinite alternate";return
+ }
+ var family=index%10,level=Math.floor(index/10),distance=2+level*.48,angle=1.2+level*.34,scale=1.012+level*.0024;
+ var glow="hsla("+((textHue+180+index*7)%360)+","+textSaturation+"%,55%,.68)";
+ var base={opacity:.88,translate:"0 0",rotate:"0deg",scale:"1",filter:"none",letterSpacing:".055em",textShadow:"0 2px 5px rgba(255,255,255,.9),0 0 16px rgba(170,190,255,.48),0 0 30px rgba(255,145,192,.34)"};
+ var peak=Object.assign({},base),frames;
+ if(family===0)peak.translate="0 -"+distance.toFixed(1)+"px";
+ else if(family===1){peak.translate=(level%2?1:-1)*distance+"px 0";peak.rotate=(level%2?1:-1)*angle.toFixed(1)+"deg"}
+ else if(family===2)peak.rotate=(level%2?1:-1)*angle.toFixed(1)+"deg";
+ else if(family===3)peak.scale=scale.toFixed(3);
+ else if(family===4)peak.opacity=(.8+level*.02).toFixed(2);
+ else if(family===5)peak.textShadow="0 1px 4px rgba(0,0,0,.18),0 0 "+(5+level*1.2).toFixed(1)+"px "+glow+",0 0 "+(10+level*2.4).toFixed(1)+"px "+glow;
+ else if(family===6)peak.letterSpacing=(.065+level*.0035).toFixed(3)+"em";
+ else if(family===7){peak.translate=(level%2?1:-1)*distance.toFixed(1)+"px -"+distance.toFixed(1)+"px";peak.rotate=(level%2?1:-1)*(angle*.7).toFixed(1)+"deg"}
+ else if(family===8){peak.translate="0 -"+(distance*1.35).toFixed(1)+"px";peak.scale=scale.toFixed(3);frames=[base,peak,Object.assign({},base,{translate:"0 -"+(distance*.35).toFixed(1)+"px"})]}
+ else {peak.rotate=(level%2?1:-1)*(angle*.6).toFixed(1)+"deg";peak.filter="drop-shadow(0 0 "+(2+level*.6).toFixed(1)+"px "+gl+")";peak.opacity=(.88+level*.012).toFixed(2)}
+ if(!frames)frames=[base,peak];
+ label.animate(frames,{duration:1800+(index*137)%1600,easing:["ease-in-out","ease-in","ease-out","cubic-bezier(.45,0,.55,1)"][level%4],direction:"alternate",iterations:Infinity})
+};
 if(legacy){
  var F=['"Orbitron",sans-serif','"Audiowide",sans-serif','"Michroma",sans-serif','"Chakra Petch",sans-serif','"Syncopate",sans-serif','"Exo 2",sans-serif'];
  var oldT=["GTGWHTE : ↴","GTGWHTE","GTGWHTE ↴ Films · Séries","GTGWHTE ↴ Actus · Musique","GTGWHTE ↴ Répertoire","GTGWHTE ↴ Vidéos · Magasin","GTGWHTE · ↴ ·","G T G W H T E","GTGWHTE ✦","GTGWHTE ↴ Connexion"];
@@ -427,11 +452,13 @@ gl.style.boxShadow=legacy
  :"inset 0 3px 4px rgba(255,255,255,.95),inset 0 -6px 10px "+g(30,100,66,.42)+",0 0 0 1px rgba(255,255,255,.9),0 0 24px "+g(60,100,60,.68)+",0 0 48px "+g(180,100,60,.38)+",0 18px 30px -14px "+g(240,90,66,.52);
 e.style.setProperty("--ls-neon",g(0,100,62,1));e.style.setProperty("--ls-neon2",g(140,100,60,1));
 e.dataset.decor=String(legacy?P%4:P%6);e.dataset.shape=String(shape);e.dataset.legacy=legacy?"true":"false";e.dataset.variant=String(n+1);
+animateText(textAnimationIndex);
 }catch(x){}})()
     </script>
     <style>
-      #launch-splash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(70% 55% at 8% 18%,rgba(255,170,207,.34),transparent 62%),radial-gradient(65% 55% at 95% 22%,rgba(173,190,255,.3),transparent 60%),radial-gradient(70% 60% at 22% 96%,rgba(255,208,169,.26),transparent 62%),radial-gradient(60% 55% at 88% 88%,rgba(172,239,222,.28),transparent 60%),linear-gradient(160deg,#fff,#fff 50%,#fff);background-size:160% 160%;animation:ls-wave var(--ls-bg-duration,6s) ease-in-out infinite alternate;transition:opacity .35s ease,visibility .35s}
+      #launch-splash{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:radial-gradient(70% 55% at 8% 18%,rgba(255,170,207,.34),transparent 62%),radial-gradient(65% 55% at 95% 22%,rgba(173,190,255,.3),transparent 60%),radial-gradient(70% 60% at 22% 96%,rgba(255,208,169,.26),transparent 62%),radial-gradient(60% 55% at 88% 88%,rgba(172,239,222,.28),transparent 60%),linear-gradient(160deg,#fff,#fff 50%,#fff);background-size:160% 160%;animation:ls-wave var(--ls-bg-duration,6s) ease-in-out infinite alternate;transition:opacity .35s ease,visibility .35s}
       @keyframes ls-wave{0%{background-position:0% 0%}50%{background-position:100% 35%}100%{background-position:0% 100%}}
+      #launch-splash .ls-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,22px);width:min(92vw,780px)}
       #launch-splash .ls-glass{position:relative;z-index:1;display:block;box-sizing:border-box;max-width:calc(100vw - 24px);padding:8px;border:6px solid rgba(255,255,255,.96);border-radius:28%;background:radial-gradient(ellipse 75% 32% at 50% 6%,rgba(255,255,255,.94),transparent 100%),linear-gradient(155deg,rgba(203,216,255,.3),rgba(255,255,255,.54) 48%,rgba(255,197,221,.25));backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 2px 5px rgba(255,255,255,.98),inset 0 -7px 13px rgba(177,196,255,.32),0 0 0 2px rgba(178,194,255,.34),0 10px 24px rgba(128,145,194,.22),0 0 26px rgba(255,255,255,.56);animation:ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both}
       #launch-splash .ls-glass img{display:block;width:min(50vw,260px);max-width:calc(100vw - 52px);max-height:min(39vh,260px);height:auto;border-radius:20%;box-shadow:0 2px 10px rgba(255,255,255,.7),0 0 20px rgba(185,202,255,.34);animation:ls-logo-glow 2.4s ease-in-out .2s infinite alternate}
       #launch-splash .ls-geometry{position:absolute;z-index:0;width:min(78vw,420px,64vh);height:auto;overflow:visible;pointer-events:none;opacity:var(--ls-geometry-opacity,.88);filter:drop-shadow(0 0 var(--ls-glow-strength,12px) var(--ls-neon)) drop-shadow(0 0 var(--ls-glow-strength-large,24px) var(--ls-neon2));animation:ls-ring 24s linear infinite}
@@ -443,8 +470,8 @@ e.dataset.decor=String(legacy?P%4:P%6);e.dataset.shape=String(shape);e.dataset.l
       #launch-splash[data-shape="3"] .ls-geometry .ls-circle,
       #launch-splash[data-shape="4"] .ls-geometry .ls-diamond,
       #launch-splash[data-shape="5"] .ls-geometry .ls-hexagon{display:block}
-      #launch-splash .ls-name{position:absolute;top:18%;left:50%;width:min(92vw,780px);margin:0;transform:translateX(-50%);text-align:center;white-space:nowrap;font-family:"Orbitron",sans-serif;font-size:clamp(25px,4.8vw,46px);font-weight:800;line-height:1.2;letter-spacing:.055em;color:#4b4760;-webkit-font-smoothing:antialiased;text-shadow:0 2px 5px rgba(255,255,255,.9),0 0 16px rgba(170,190,255,.48),0 0 30px rgba(255,145,192,.34)}
-      @media (max-width:600px){#launch-splash .ls-name{top:17%;font-size:clamp(24px,6.7vw,32px);letter-spacing:.035em}}
+      #launch-splash .ls-name{position:relative;width:100%;margin:0;text-align:center;white-space:normal;font-family:"Orbitron",sans-serif;font-size:clamp(25px,4.8vw,46px);font-weight:800;line-height:1.2;letter-spacing:.055em;color:#4b4760;-webkit-font-smoothing:antialiased;text-shadow:0 2px 5px rgba(255,255,255,.9),0 0 16px rgba(170,190,255,.48),0 0 30px rgba(255,145,192,.34)}
+      @media (max-width:600px){#launch-splash .ls-name{font-size:clamp(24px,6.7vw,32px);letter-spacing:.035em}}
       #launch-splash::before,#launch-splash::after{content:"";position:absolute;pointer-events:none}
       #launch-splash[data-decor="1"]::before{width:min(72vw,420px);aspect-ratio:1;border-radius:50%;border:3.5px solid var(--ls-neon);box-shadow:0 0 26px var(--ls-neon),inset 0 0 24px var(--ls-neon2);animation:ls-ring 8s linear infinite}
       #launch-splash[data-decor="2"]::before{width:min(64vw,380px);aspect-ratio:1;transform:rotate(45deg);border:3.5px solid var(--ls-neon2);box-shadow:0 0 24px var(--ls-neon2);animation:ls-ring 12s linear infinite reverse}
@@ -492,9 +519,9 @@ e.dataset.decor=String(legacy?P%4:P%6);e.dataset.shape=String(shape);e.dataset.l
       @keyframes ls-logo-soft-glow{to{filter:brightness(1.06) drop-shadow(0 0 8px rgba(255,255,255,.45))}}
       @keyframes ls-frame-soft-pulse{to{opacity:.68}}
       @keyframes ls-geometry-soft-pulse{0%,100%{opacity:.72;rotate:-3deg}50%{opacity:.9;rotate:3deg}}
-      @media (display-mode:standalone) and (orientation:portrait),(max-width:600px) and (orientation:portrait){#launch-splash{grid-template-rows:1fr auto 1.2fr;align-content:center}#launch-splash .ls-glass{grid-row:2}#launch-splash .ls-name{top:12%;white-space:normal}}
+      @media (display-mode:standalone) and (orientation:portrait),(max-width:600px) and (orientation:portrait){#launch-splash .ls-content{gap:clamp(8px,1.8vh,16px)}}
       #launch-splash.done{opacity:0;visibility:hidden}
-      @media (prefers-reduced-motion:reduce){#launch-splash{animation-duration:12s!important}#launch-splash::before{animation-duration:14s!important}#launch-splash .ls-glass{animation:none!important}#launch-splash .ls-glass img{animation:ls-logo-soft-glow 6s ease-in-out infinite alternate!important}#launch-splash::after{animation:ls-frame-soft-pulse 6s ease-in-out infinite alternate,ls-frame-hue 90s linear infinite!important}#launch-splash .ls-geometry{animation:ls-geometry-soft-pulse 8s ease-in-out infinite alternate!important}#launch-splash .ls-geometry .ls-accent{animation-duration:8s!important}#launch-splash .ls-name{animation:ls-text-glow 7s ease-in-out infinite alternate!important}}
+      @media (prefers-reduced-motion:reduce){#launch-splash{animation-duration:12s!important}#launch-splash::before{animation-duration:14s!important}#launch-splash .ls-glass{animation:none!important}#launch-splash .ls-glass img{animation:ls-logo-soft-glow 6s ease-in-out infinite alternate!important}#launch-splash::after{animation:ls-frame-soft-pulse 6s ease-in-out infinite alternate,ls-frame-hue 90s linear infinite!important}#launch-splash .ls-geometry{animation:ls-geometry-soft-pulse 8s ease-in-out infinite alternate!important}#launch-splash .ls-geometry .ls-accent{animation-duration:8s!important}#launch-splash .ls-name{animation:none!important}}
 
       @keyframes ls-pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
     </style>
