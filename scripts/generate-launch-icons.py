@@ -1,4 +1,4 @@
-"""Generate app icons and colorful, framed iOS launch images from the glass logo."""
+"""Generate rounded-square app icons and framed iOS launch images from the glass logo."""
 import argparse
 from pathlib import Path
 
@@ -14,7 +14,10 @@ args = parser.parse_args()
 public = Path("public")
 source = Image.open(args.source).convert("RGB")
 if args.source_is_tile:
-    tile = source
+    edge_trim = round(min(source.size) * 0.035)
+    tile = source.crop(
+        (edge_trim, edge_trim, source.width - edge_trim, source.height - edge_trim)
+    )
 else:
     side = min(source.size)
     margin = round(side * 0.12)
@@ -22,19 +25,44 @@ else:
     top = (source.height - side) // 2 + margin
     tile = source.crop((left, top, left + side - 2 * margin, top + side - 2 * margin))
 
+launch_tile = tile
+icon_tile = tile
+
+
+def render_icon(size: int) -> Image.Image:
+    icon = icon_tile.resize((size, size), Image.Resampling.LANCZOS).convert("RGBA")
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).rounded_rectangle(
+        (0, 0, size - 1, size - 1),
+        radius=round(size * 0.10),
+        fill=255,
+    )
+    icon.putalpha(mask)
+    return icon
+
 
 def save_icon(path: Path, size: int) -> None:
-    tile.resize((size, size), Image.Resampling.LANCZOS).save(path, optimize=True)
+    render_icon(size).save(path, optimize=True)
+
+def save_maskable_icon(path: Path, size: int) -> None:
+    padded = Image.new("RGB", (size, size), icon_tile.getpixel((0, 0)))
+    inner_size = round(size * 0.8)
+    inner = render_icon(inner_size)
+    padded.paste(inner, ((size - inner_size) // 2,) * 2, inner)
+    padded.save(path, optimize=True)
 
 
 if not args.launch_only:
     sizes = (16, 32, 48, 64, 96, 128, 180, 192, 256, 384, 512, 1024)
     for size in sizes:
-        save_icon(public / f"central-app-{size}-v34.png", size)
+        save_icon(public / f"central-app-{size}-v37.png", size)
     for size in (192, 512):
-        save_icon(public / f"central-app-maskable-{size}-v34.png", size)
+        save_maskable_icon(public / f"central-app-maskable-{size}-v37.png", size)
 
-    # Keep legacy, unversioned paths current while older static pages are regenerated.
+    for size in sizes:
+        save_icon(public / f"central-app-{size}-v33.png", size)
+    for size in (192, 512):
+        save_maskable_icon(public / f"central-app-maskable-{size}-v33.png", size)
     for name, size in (
         ("favicon.png", 64),
         ("apple-touch-icon.png", 180),
@@ -55,7 +83,7 @@ if not args.launch_only:
         save_icon(public / f"ree3franc-icon-{size}.png", size)
     for size in (180, 192, 512):
         save_icon(public / f"ree3franc-pwa-icon-{size}.png", size)
-    save_icon(public / "ree3franc-icon-maskable-512.png", 512)
+    save_maskable_icon(public / "ree3franc-icon-maskable-512.png", 512)
     for path in (public / "favicon.ico", public / "icons" / "favicon.ico"):
         tile.resize((64, 64), Image.Resampling.LANCZOS).save(
             path, sizes=[(16, 16), (32, 32), (48, 48), (64, 64)]
@@ -106,33 +134,38 @@ def launch_background(width: int, height: int) -> Image.Image:
 
 
 for width, height in launch_sizes:
-    logo_size = min(round(width * 0.72), round(height * 0.38))
-    logo = tile.resize((logo_size, logo_size), Image.Resampling.LANCZOS).convert("RGBA")
+    logo_size = min(round(width * 0.82), round(height * 0.42))
+    logo = launch_tile.resize((logo_size, logo_size), Image.Resampling.LANCZOS).convert("RGBA")
     mask = Image.new("L", (logo_size, logo_size), 0)
     ImageDraw.Draw(mask).rounded_rectangle(
         (0, 0, logo_size - 1, logo_size - 1),
-        radius=round(logo_size * 0.23),
+        radius=round(logo_size * 0.10),
         fill=255,
     )
     logo.putalpha(mask)
-    padding = round(logo_size * 0.045)
-    frame_size = logo_size + padding * 2
-    frame = Image.new("RGBA", (frame_size, frame_size), (0, 0, 0, 0))
-    ImageDraw.Draw(frame).rounded_rectangle(
-        (0, 0, frame_size - 1, frame_size - 1),
-        radius=round(frame_size * 0.27),
-        fill=(0, 0, 0, 235),
-        outline=(255, 255, 255, 220),
-        width=max(4, round(logo_size * 0.012)),
-    )
-    frame.alpha_composite(logo, (padding, padding))
     canvas = launch_background(width, height)
     canvas.alpha_composite(
-        frame,
-        ((width - frame_size) // 2, (height - frame_size) // 2),
+        logo,
+        ((width - logo_size) // 2, (height - logo_size) // 2),
+    )
+    inset = max(12, round(min(width, height) * 0.02))
+    bounds = (inset, inset, width - inset - 1, height - inset - 1)
+    radius = max(18, round(min(width, height) * 0.06))
+    draw = ImageDraw.Draw(canvas, "RGBA")
+    draw.rounded_rectangle(
+        bounds,
+        radius=radius,
+        outline=(52, 226, 255, 90),
+        width=max(6, round(min(width, height) * 0.012)),
+    )
+    draw.rounded_rectangle(
+        bounds,
+        radius=radius,
+        outline=(255, 255, 255, 220),
+        width=max(2, round(min(width, height) * 0.003)),
     )
     canvas.convert("RGB").save(
         public / f"ios-launch-{width}x{height}-v3.png", optimize=True
     )
 
-print("Generated colorful, black-framed v3 iOS launch images.")
+print("Generated v37 install icons and edge-framed v3 iOS launch images.")

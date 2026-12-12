@@ -45,6 +45,7 @@ import AuthCallback from "./pages/AuthCallback";
 import { getLaunchFormat } from "./components/LaunchFormatPicker";
 import { AiHub } from "./pages/AiHub";
 import { LoginSidePanel } from "./components/LoginSidePanel";
+import { CookieConsentBanner } from "./components/CookieConsentBanner";
 import AnnouncementManager from "./pages/AnnouncementManager";
 import BackgroundSlideshowAdmin from "./pages/BackgroundSlideshowAdmin";
 import { LocaleProvider } from "./contexts/LocaleContext";
@@ -275,6 +276,7 @@ const App = () => (
             <AuthProvider>
               <PerformanceProvider>
                 <AppShell />
+                <CookieConsentBanner />
               </PerformanceProvider>
             </AuthProvider>
           </LocaleProvider>

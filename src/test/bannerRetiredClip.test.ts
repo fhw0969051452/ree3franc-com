@@ -19,6 +19,21 @@ describe("bannière flottante sans la vidéo du panneau de connexion", () => {
     expect(items.length).toBeGreaterThan(1);
   });
 
+  it("propose les deux vidéos de connexion dans la bannière flottante", async () => {
+    const lib = await import("@/lib/footerBannerMedia");
+    const items = lib.getBannerMediaState().items;
+    expect(items).toContainEqual(expect.objectContaining({
+      id: "banner-connexion-background-v1",
+      kind: "video",
+      url: "/media/connexion/connexion-background-v1.mp4",
+    }));
+    expect(items).toContainEqual(expect.objectContaining({
+      id: "banner-connexion-background-v2",
+      kind: "video",
+      url: "/media/connexion/connexion-background-v2.mp4",
+    }));
+  });
+
   it("retire cette vidéo d'un appareil qui l'avait en mémoire", async () => {
     localStorage.setItem("central20158.banner-media.shared.v7", JSON.stringify({
       items: [

@@ -5457,6 +5457,7 @@ html[data-menu-bar-posters="on"] .site-navbar .nav-primary-links {
 /* ===== Logo : badge pins bombé, verre épais et clair (effet loupe) ===== */
 .nav-logo-pin {
   isolation: isolate;
+  border-radius: 24%;
   /* no black slab: translucent ambience glass, the page shows through */
   background:
     radial-gradient(circle at 42% 32%, rgba(255,255,255,0.20), transparent 34%),
@@ -5469,16 +5470,12 @@ html[data-menu-bar-posters="on"] .site-navbar .nav-primary-links {
   transform: none !important;
   animation: none !important;
   box-shadow:
-    /* épaisseur du verre */
-    inset 0 3px 5px rgba(255,255,255,0.85),
-    inset 0 -5px 9px rgba(255,255,255,0.28),
-    inset 0 0 0 2px rgba(255,255,255,0.22),
-    inset 0 -12px 16px rgba(0,0,0,0.26),
-    /* relief extérieur du pins */
-    0 2px 3px rgba(255,255,255,0.30),
-    0 10px 20px rgba(0,0,0,0.55),
-    0 18px 34px rgba(0,0,0,0.35),
-    0 0 22px color-mix(in srgb, var(--nav-theme-accent, #00ff9d) 30%, transparent);
+    inset 0 3px 5px rgba(255,255,255,0.9),
+    inset 0 -4px 9px rgba(255,255,255,0.34),
+    inset 0 0 0 2px rgba(255,255,255,0.26),
+    0 2px 5px rgba(255,255,255,0.34),
+    0 10px 24px rgba(36,48,70,0.22),
+    0 0 22px rgba(255,255,255,0.28);
 }
 /* Anneau spectral complet, placé sous le dôme de verre immobile. */
 .nav-logo-pin::before {
@@ -5486,7 +5483,7 @@ html[data-menu-bar-posters="on"] .site-navbar .nav-primary-links {
   position: absolute;
   inset: -2px;
   z-index: 0;
-  border-radius: 999px;
+  border-radius: inherit;
   pointer-events: none;
   background: conic-gradient(
     from 0deg,
@@ -5517,7 +5514,7 @@ html[data-menu-bar-posters="on"] .site-navbar .nav-primary-links {
   /* l'identité panoramique remplit la bulle sans déformation */
   transform: scale(1) !important;
   animation: none !important;
-  border-radius: 0;
+  border-radius: 10%;
   object-fit: contain;
   object-position: center;
   filter: none;
@@ -5529,12 +5526,12 @@ html[data-menu-bar-posters="on"] .site-navbar .nav-primary-links {
   position: absolute;
   inset: 0;
   z-index: 15;
-  border-radius: 999px;
+  border-radius: inherit;
   pointer-events: none;
   background:
     radial-gradient(circle at 50% 122%, rgba(255,255,255,0.18), transparent 34%),
     radial-gradient(circle at 50% 50%, transparent 66%, rgba(255,255,255,0.16) 84%, rgba(255,255,255,0.55) 98%);
-  box-shadow: inset 0 0 8px rgba(255,255,255,0.30), inset 0 -6px 10px rgba(0,0,0,0.22);
+  box-shadow: inset 0 0 8px rgba(255,255,255,0.42), inset 0 -6px 10px rgba(255,255,255,0.18);
 }
 .nav-logo-pin-gloss {
   position: absolute;
@@ -7801,8 +7798,11 @@ body .site-mode-panel .site-mode-card-art { text-shadow: var(--mode-panel-text-s
 .magnifier-lens--active { border-color: hsl(var(--control-rim, 0 0% 100%) / 1); }
 .magnifier-lens--active::after { opacity: 1; }
 
-/* ===== Barre de menu libre : glissable et ajustable en largeur ===== */
-:root { --nav-grip-surface: hsl(215 14% 30% / .78); --nav-grip-dots: hsl(0 0% 100%); }
+/* ===== Navbar grip and edge resizing ===== */
+:root {
+  --nav-grip-surface: linear-gradient(155deg, hsl(0 0% 100% / .99), hsl(215 45% 97% / .98) 55%, hsl(212 35% 86% / .99));
+  --nav-grip-dots: hsl(215 28% 42%);
+}
 .nav-float-grip {
   position: absolute;
   left: 50%;
@@ -7817,13 +7817,13 @@ body .site-mode-panel .site-mode-card-art { text-shadow: var(--mode-panel-text-s
   border: 1px solid hsl(0 0% 100% / .7);
   background: var(--nav-grip-surface);
   color: var(--nav-grip-dots);
-  cursor: grab;
-  touch-action: none;
-  opacity: .55;
+  cursor: pointer;
+  touch-action: manipulation;
+  opacity: 1;
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / .95), 0 3px 0 hsl(215 22% 72% / .8), 0 6px 12px hsl(220 28% 10% / .3);
   transition: opacity 160ms ease;
 }
 .nav-float-grip:hover, .nav-float-grip:active, .site-navbar[data-nav-free="true"] .nav-float-grip { opacity: 1; }
-.nav-float-grip:active { cursor: grabbing; }
 .site-navbar[data-nav-position="left"] .nav-float-grip,
 .site-navbar[data-nav-position="right"] .nav-float-grip { display: none; }
 .site-navbar[data-nav-free="true"] { inset-inline: auto; transition: none; }
@@ -7845,6 +7845,9 @@ body .site-mode-panel .site-mode-card-art { text-shadow: var(--mode-panel-text-s
 .nav-float-resize-se::after { content: ''; position: absolute; inset: 7px; border-right: 2px solid hsl(var(--foreground) / .7); border-bottom: 2px solid hsl(var(--foreground) / .7); border-radius: 0 0 3px 0; }
 @media (max-width: 767px) {
   .nav-float-grip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-float-grip { transition: none; }
 }
 
 /* Decorative lettering stays white independently of surface palettes/finishes. */

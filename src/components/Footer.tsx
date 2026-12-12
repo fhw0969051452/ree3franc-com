@@ -701,16 +701,31 @@ export const Footer = () => {
     <footer className="mt-24 h-20 px-4 pb-10 sm:px-6 lg:px-8" data-testid="site-footer-shell">
       <div ref={inlineVideoRef} className="ml-auto h-1 w-1" aria-hidden="true" />
       {isVideoDismissed && typeof document !== "undefined" && createPortal(
-        <button
-          type="button"
-          onClick={restoreVideo}
-          className="glass3d-panel fixed bottom-4 right-[4.25rem] z-[100] flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white shadow-xl"
-          aria-label={t("openBanner")}
-          title={t("openBanner")}
-          data-testid="footer-video-restore"
-        >
-          <Video className="h-4 w-4" />
-        </button>,
+        <>
+          <button
+            type="button"
+            onClick={restoreVideo}
+            className="glass3d-panel fixed bottom-4 right-[4.25rem] z-[100] flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white shadow-xl"
+            aria-label={t("openBanner")}
+            title={t("openBanner")}
+            data-testid="footer-video-restore"
+          >
+            <Video className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setBannerAudioVisible(true);
+              restoreVideo();
+            }}
+            className="glass3d-panel fixed bottom-4 right-4 z-[100] flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white shadow-xl"
+            aria-label={`${t("openBanner")} — ${t("music")}`}
+            title={`${t("openBanner")} — ${t("music")}`}
+            data-testid="footer-banner-music-restore-hidden"
+          >
+            <Music2 className="h-4 w-4" />
+          </button>
+        </>,
         document.body,
       )}
       {showDismissHint && typeof document !== "undefined" && createPortal(

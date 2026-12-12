@@ -36,7 +36,7 @@ export const CentralStorefront = ({ products, look, isAdmin, onOpen, onAdd, onAd
   return (
     <section id="own" className="space-y-6 px-3 py-4 sm:px-5" data-testid="storefront-own" style={{ ["--shop-accent" as string]: look.accent }}>
       <header className="central-store-hero relative flex min-h-[180px] flex-wrap items-center gap-5 overflow-hidden rounded-2xl p-5 text-white sm:min-h-[240px] sm:p-8">
-        <img src="/central-app-512-v33.png" alt="Logo Central 20158" width={112} height={112} className="central-store-logo h-20 w-20 rounded-[26%] sm:h-28 sm:w-28" />
+        <img src="/central-app-512-v37.png" alt="Logo Central 20158" width={112} height={112} className="central-store-logo h-20 w-20 rounded-[10%] sm:h-28 sm:w-28" />
         <div className="min-w-0 flex-1">
           <h2 className="central-store-title font-display text-3xl font-black tracking-wide sm:text-5xl">{look.storeTitle}</h2>
           <p className="central-store-subtitle mt-1 text-sm font-bold sm:text-base">{look.storeSubtitle}</p>

@@ -1,0 +1,64 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { CookieConsentBanner } from "@/components/CookieConsentBanner";
+
+const CONSENT_KEY = "gtgwhte.cookie-consent.v1";
+
+function renderBanner() {
+  return render(
+    <MemoryRouter>
+      <CookieConsentBanner />
+    </MemoryRouter>,
+  );
+}
+
+describe("CookieConsentBanner", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    document.querySelectorAll('script[data-cookie-optional="true"]').forEach((script) => script.remove());
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    localStorage.clear();
+    document.querySelectorAll('script[data-cookie-optional="true"]').forEach((script) => script.remove());
+  });
+
+  it("offers accept and refuse before optional scripts load", () => {
+    renderBanner();
+
+    expect(screen.getByText("Préférences cookies")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Accepter" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Refuser" })).toBeInTheDocument();
+    expect(document.querySelectorAll('script[data-cookie-optional="true"]')).toHaveLength(0);
+  });
+
+  it("loads optional scripts only after acceptance and remembers the choice", () => {
+    renderBanner();
+    fireEvent.click(screen.getByRole("button", { name: "Accepter" }));
+
+    expect(localStorage.getItem(CONSENT_KEY)).toBe("accepted");
+    expect(document.querySelectorAll('script[data-cookie-optional="true"]')).toHaveLength(2);
+    expect(screen.getByRole("button", { name: "Préférences cookies" })).toBeInTheDocument();
+  });
+
+  it("remembers a refusal without loading optional scripts", () => {
+    renderBanner();
+    fireEvent.click(screen.getByRole("button", { name: "Refuser" }));
+
+    expect(localStorage.getItem(CONSENT_KEY)).toBe("refused");
+    expect(document.querySelectorAll('script[data-cookie-optional="true"]')).toHaveLength(0);
+  });
+
+  it("keeps optional scripts disabled when the choice cannot be saved", () => {
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("Storage is unavailable", "QuotaExceededError");
+    });
+    renderBanner();
+    fireEvent.click(screen.getByRole("button", { name: "Accepter" }));
+
+    expect(screen.getByRole("alert")).toHaveTextContent("Les services facultatifs restent désactivés.");
+    expect(document.querySelectorAll('script[data-cookie-optional="true"]')).toHaveLength(0);
+  });
+});

@@ -22,7 +22,7 @@
 .login-side-panel-video {
   display: block;
   width: calc(50% - 0.275rem);
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   border: 1px solid rgba(255, 255, 255, 0.52);
   border-radius: 1.25rem;
   background: rgba(255, 255, 255, 0.06);

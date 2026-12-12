@@ -16,6 +16,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { Slider } from "@/components/ui/slider";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
+  ChevronDown,
   ChevronRight,
   Compass,
   Film,
@@ -62,7 +63,6 @@ import { MENU_BUTTON_CLIP, rubricClip } from "@/lib/rubricClips";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { MobileNavFloater } from "@/components/MobileNavFloater";
 import { NavSuggestionsBar } from "@/components/NavSuggestionsBar";
-import siteLogoAsset from "@/assets/branding/central-prism-logo-v33.jpg.asset.json";
 import { UI_LANGUAGES, type UiKey } from "@/lib/uiI18n";
 import { pageCopy } from "@/lib/pageCopy";
 import { Button } from "@/components/ui/button";
@@ -184,12 +184,9 @@ export const Navbar = () => {
   const floatGesture = useRef<{ mode: "move" | "resize"; edge: NavResizeEdge; sx: number; sy: number; start: NavFloat; moved: boolean } | null>(null);
   const gripTapRef = useRef<{ time: number; pointerType: string } | null>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const [gripAnchor, setGripAnchor] = useState({ x: 24, y: 24 });
   const { visible: navVisible, reveal: revealNav, schedule: scheduleNavCollapse } = useMenuRetraction(() => {
     if (floatGesture.current || panelGestureRef.current || rubricsOpen || floatingMenuOpen || mobileMenuOpen) return false;
     if (headerRef.current?.querySelector(":focus-visible") || document.querySelector('[role="dialog"][data-state="open"], [role="menu"][data-state="open"], [data-nav-position-panel]')) return false;
-    const grip = headerRef.current?.querySelector('[data-testid="nav-float-grip"]')?.getBoundingClientRect();
-    if (grip) setGripAnchor({ x: Math.max(24, Math.min(window.innerWidth - 24, grip.left + grip.width / 2)), y: Math.max(24, Math.min(window.innerHeight - 24, grip.top + grip.height / 2)) });
     return true;
   }, MENU_RETRACT_DELAY_MS);
   const startFloat = (mode: "move" | "resize", edge: NavResizeEdge = "se") => (event: ReactPointerEvent<HTMLElement>) => {
@@ -497,10 +494,10 @@ export const Navbar = () => {
     >
       <span className="nav-logo-pin relative inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl p-1 sm:h-14 sm:w-14">
         <img
-          src={siteLogoAsset.url}
+          src="/central-app-512-v37.png"
           onError={(event) => {
             event.currentTarget.onerror = null;
-            event.currentTarget.src = "/central-app-512-v33.png";
+            event.currentTarget.src = "/central-app-512-v37.png";
           }}
           alt="Central 20158"
           width={48}
@@ -522,7 +519,6 @@ export const Navbar = () => {
         onPointerEnter={(event) => { if (event.pointerType === "mouse") revealNav(); }}
         onFocus={revealNav}
         className={cn("nav-auto-reveal-trigger nav-grip-reveal", navVisible && "nav-grip-reveal--hidden")}
-        style={{ left: gripAnchor.x, top: gripAnchor.y }}
         data-no-glass
         aria-label={menuText(locale, "showNavigation")}
         aria-hidden={navVisible}
@@ -530,7 +526,7 @@ export const Navbar = () => {
         tabIndex={navVisible ? -1 : 0}
         data-testid="nav-auto-reveal-trigger"
       >
-        <GripHorizontal className="h-4 w-4" aria-hidden="true" />
+        <ChevronDown className="h-5 w-5" aria-hidden="true" />
       </Button>
 
       <header data-nosnippet ref={headerRef}
@@ -558,18 +554,14 @@ export const Navbar = () => {
               title={menuText(locale, "mirror")}
               data-testid="nav-float-grip"
               data-no-glass
-              onPointerDown={startFloat("move")}
-              onPointerMove={moveFloat}
+              onClick={revealNav}
               onPointerUp={(event) => {
-                const moved = floatGesture.current?.moved;
-                endFloat();
-                if (moved) { gripTapRef.current = null; return; }
                 const previous = gripTapRef.current;
                 const tap = advanceMirrorTap(previous?.pointerType === event.pointerType ? previous.time : null, event.timeStamp);
                 gripTapRef.current = tap.lastTap === null ? null : { time: tap.lastTap, pointerType: event.pointerType };
                 if (tap.double) flipMenuMirror();
               }}
-              onPointerCancel={() => { gripTapRef.current = null; endFloat(); }}
+              onPointerCancel={() => { gripTapRef.current = null; }}
             ><GripHorizontal className="h-4 w-4" aria-hidden="true" /></Button>
             {(["n", "s", "e", "w", "ne", "nw", "se", "sw"] as NavResizeEdge[]).map(edge => (
               <div

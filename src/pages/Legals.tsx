@@ -58,8 +58,10 @@ const Legals = () => {
               fonctionnement du service (compte client, commandes via la magasin,
               formulaire de contact). Conformément au RGPD, vous disposez d’un droit
               d’accès, de rectification et de suppression de vos données en nous
-              contactant. Des cookies techniques peuvent être déposés pour la session
-              et la lecture des médias intégrés.
+              contactant. Les cookies nécessaires assurent le fonctionnement du site.
+              Les publicités et la mesure d’audience ne sont activées qu’avec votre
+              accord. Vous pouvez modifier votre choix avec le bouton « Cookies » en
+              bas à gauche.
             </p>
           </div>
 

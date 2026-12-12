@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, X } from "lucide-react";
 import { LoginForm } from "@/pages/Login";
-import loginSideVideo from "@/assets/branding/prisme-vivant-connexion-v2.mp4.asset.json";
-import loginSidePoster from "@/assets/branding/central-prism-logo-v33.jpg.asset.json";
 import "@/pages/Login.css";
+
+export const LOGIN_SIDE_VIDEO_URL = "/media/connexion/gtgwhte-login-brand-v1.mp4";
+const loginSidePosterUrl = "/media/connexion/gtgwhte-login-brand-v1-poster.jpg";
 
 /** Panneau de compte au bord gauche, ouvert/fermé par un chevron. */
 export function LoginSidePanel({ standalone = false }: { standalone?: boolean }) {
@@ -48,15 +49,15 @@ export function LoginSidePanel({ standalone = false }: { standalone?: boolean })
         {open && !standalone && (
           <div className="login-side-panel-media" role="group" aria-label="Vidéo de présentation de l’espace membre">
             <video
-              src={loginSideVideo.url}
-              poster={loginSidePoster.url}
+              src={LOGIN_SIDE_VIDEO_URL}
+              poster={loginSidePosterUrl}
               className="login-side-panel-video"
               autoPlay
               loop
               muted
               playsInline
               preload="metadata"
-              aria-label="Vidéo de présentation"
+              aria-label="Logo et marque GTGWHTE en mouvement"
               data-testid="login-side-panel-video"
             />
           </div>

@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { vi } from "vitest";
-import { LoginSidePanel } from "@/components/LoginSidePanel";
-import loginClip from "@/assets/branding/prisme-vivant-connexion-v2.mp4.asset.json";
+import { LOGIN_SIDE_VIDEO_URL, LoginSidePanel } from "@/components/LoginSidePanel";
 
 vi.mock("@/pages/Login", () => ({ LoginForm: () => <div data-testid="login-form-mock" /> }));
 
@@ -27,7 +26,7 @@ describe("Login panel media and glass controls", () => {
     expect(screen.queryByTestId("login-side-panel-video")).not.toBeInTheDocument();
 
     fireEvent.click(toggle);
-    expect(screen.getByTestId("login-side-panel-video")).toHaveAttribute("src", loginClip.url);
+    expect(screen.getByTestId("login-side-panel-video")).toHaveAttribute("src", LOGIN_SIDE_VIDEO_URL);
     expect(screen.getAllByTestId("login-side-panel-video")).toHaveLength(1);
 
     fireEvent.click(toggle);

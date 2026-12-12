@@ -502,10 +502,64 @@ html:root body .rubrics-dialog .rubrics-app-card:not(#app-grid-rim):not(#app-gri
 html:root body .site-navbar .nav-float-grip { background: var(--nav-grip-surface) !important; color: var(--nav-grip-dots) !important; border: 1px solid hsl(0 0% 100% / .7) !important; opacity: .9; }
 .site-navbar { transition: opacity .35s ease, visibility .35s ease !important; }
 html:root body .site-navbar.site-navbar--grip-retracted { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
-html:root body .nav-grip-reveal { z-index: 10001; translate: -50% -50%; display: grid !important; place-items: center; width: 44px !important; height: 18px !important; min-width: 44px !important; min-height: 18px !important; padding: 0 !important; border-radius: 999px !important; border: 1px solid hsl(0 0% 100% / .7) !important; background: var(--nav-grip-surface) !important; color: var(--nav-grip-dots) !important; box-shadow: none !important; touch-action: manipulation; }
-html:root body .nav-grip-reveal svg { width: 16px; height: 16px; color: var(--nav-grip-dots); }
+html:root body .nav-grip-reveal {
+  position: fixed !important;
+  z-index: 10001 !important;
+  top: max(0px, env(safe-area-inset-top, 0px)) !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  translate: 0 0;
+  display: grid !important;
+  place-items: start center;
+  width: 58px !important;
+  height: 42px !important;
+  min-width: 58px !important;
+  min-height: 42px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--nav-grip-dots) !important;
+  box-shadow: none !important;
+  touch-action: manipulation;
+  animation: nav-grip-levitate 2.8s ease-in-out infinite;
+}
+html:root body .nav-grip-reveal::before {
+  content: "" !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 27px;
+  box-sizing: border-box;
+  border: 1px solid hsl(0 0% 100% / .95);
+  border-radius: 0 0 12px 12px;
+  background: var(--nav-grip-surface);
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / .95), 0 3px 0 hsl(215 22% 72% / .8), 0 6px 12px hsl(220 28% 10% / .3);
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
+  filter: drop-shadow(0 0 7px hsl(202 85% 96% / .65));
+  pointer-events: none;
+}
+html:root body .nav-grip-reveal svg {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--nav-grip-dots);
+  filter: drop-shadow(0 1px 1px hsl(0 0% 100% / .9));
+}
 .nav-grip-reveal.nav-grip-reveal--hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { .site-navbar, .nav-grip-reveal { transition: none !important; } }
+@keyframes nav-grip-levitate {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-navbar, .nav-grip-reveal { transition: none !important; }
+  .nav-grip-reveal { animation: none !important; }
+}
 html:root[data-menu-mirror="on"] body .site-navbar:is([data-nav-position="top"], [data-nav-position="bottom"]) .nav-bar-shell { flex-direction: row-reverse !important; }
 @media (max-width: 767px) {
   html:root body .site-navbar[data-nav-position] .nav-bar-shell { flex-wrap: nowrap !important; gap: 8px !important; padding: 6px !important; overflow: visible !important; min-height: 60px !important; }

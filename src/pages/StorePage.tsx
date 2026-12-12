@@ -97,7 +97,7 @@ const StorePage = () => {
                 {config.banner && <img src={config.banner} alt="" className="absolute inset-0 h-full w-full object-cover" />}
                 <div className="absolute inset-0 bg-gradient-to-r from-black/55 to-transparent" />
                 <div className="relative flex min-h-[280px] flex-wrap items-center gap-6 p-6 sm:min-h-[420px] sm:p-12">
-                  {storeId === "own" ? <img src="/central-app-512-v33.png" alt="Logo Central 20158" width={128} height={128} className="h-24 w-24 rounded-[26%] shadow-lg sm:h-32 sm:w-32" /> : <MarketplaceLogo m={meta} size={120} />}
+                  {storeId === "own" ? <img src="/central-app-512-v37.png" alt="Logo Central 20158" width={128} height={128} className="h-24 w-24 rounded-[10%] shadow-[0_8px_24px_rgba(255,255,255,0.18)] sm:h-32 sm:w-32" /> : <MarketplaceLogo m={meta} size={120} />}
                   <div><h1 className="font-display text-4xl font-extrabold drop-shadow sm:text-6xl">{meta.label}</h1><p className="text-sm drop-shadow">{config.tagline || meta.tagline}</p></div>
                 </div>
               </header>);

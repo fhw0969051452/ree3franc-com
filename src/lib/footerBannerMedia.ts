@@ -62,6 +62,8 @@ export const DEFAULT_BANNER_MEDIA: BannerMedia = {
 type Shared = { items: BannerMedia[]; auto: boolean; deleted?: string[] };
 /** Vidéos du lecteur flottant, de la plus récente à la plus ancienne (l'image des loups reste en tête). */
 export const PLAYER_CLIPS: BannerMedia[] = [
+  { id: "banner-connexion-background-v2", kind: "video", name: "Connexion — néons 02", url: "/media/connexion/connexion-background-v2.mp4" },
+  { id: "banner-connexion-background-v1", kind: "video", name: "Connexion — néons 01", url: "/media/connexion/connexion-background-v1.mp4" },
   { id: "banner-relique-glace", kind: "video", name: "Relique des étoiles", url: relicClip.url },
 ];
 /** Anciennes vidéos du lecteur, retirées le 8 décembre : rejouées sur la page Moments. */

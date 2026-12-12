@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/** The owner wants the menu to stay open for three idle minutes before folding into its grip. */
-export const MENU_RETRACT_DELAY_MS = 3 * 60 * 1000;
+/** Keep the menu available briefly before folding it into its fixed grip. */
+export const MENU_RETRACT_DELAY_MS = 5 * 1000;
 
 /** Only menu activity wakes the bar; reading or playing media elsewhere does not. */
 export function useMenuRetraction(beforeCollapse: () => boolean, delay = 5000) {

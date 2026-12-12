@@ -66,6 +66,25 @@ describe("E2E — footer navigation", () => {
     expect(screen.getByTestId("footer-draggable-video").querySelector("img")?.getAttribute("src")).toBe(playerArtwork.url);
   });
 
+  it("keeps an MP3 restore control visible when the floating banner is dismissed", () => {
+    localStorage.setItem("ree3franc.footer-banner.floating-v3", "1");
+    localStorage.setItem("ree3franc.footer-video.dismissed.v1", "1");
+    const { unmount } = render(<AppUnderTest path="/" />);
+    try {
+      const banner = screen.getByTestId("footer-draggable-video");
+      expect(banner).toHaveClass("opacity-0");
+      fireEvent.click(screen.getByTestId("footer-banner-music-restore-hidden"));
+
+      expect(banner).toHaveClass("opacity-100");
+      expect(screen.queryByTestId("footer-banner-music-restore-hidden")).not.toBeInTheDocument();
+      expect(screen.getByTestId("footer-banner-audio-player")).toBeInTheDocument();
+    } finally {
+      unmount();
+      localStorage.removeItem("ree3franc.footer-banner.floating-v3");
+      localStorage.removeItem("ree3franc.footer-video.dismissed.v1");
+    }
+  });
+
   it("seeks the public playlist and exposes volume, mute, and dismissal controls", () => {
     render(<AppUnderTest path="/" />);
     const audio = screen.getByTestId("footer-banner-music") as HTMLAudioElement;

@@ -32,11 +32,11 @@ describe("menu retraction", () => {
     act(() => vi.advanceTimersByTime(5000));
     expect(result.current.visible).toBe(false);
   });
-  it("waits three idle minutes in the site menu", () => {
+  it("uses the shared short idle delay in the site menu", () => {
     const { result } = renderHook(() => useMenuRetraction(() => true, MENU_RETRACT_DELAY_MS));
-    act(() => vi.advanceTimersByTime(179_000));
+    act(() => vi.advanceTimersByTime(MENU_RETRACT_DELAY_MS - 1));
     expect(result.current.visible).toBe(true);
-    act(() => vi.advanceTimersByTime(1_000));
+    act(() => vi.advanceTimersByTime(1));
     expect(result.current.visible).toBe(false);
   });
 });
