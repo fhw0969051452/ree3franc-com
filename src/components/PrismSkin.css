@@ -1,7 +1,6 @@
 /* Launch-screen skin: warm coloured glass with wavy smooth-stone relief, scoped to html[data-prism-skin="on"]. */
 :root {
   --prism-waves:
-    repeating-radial-gradient(ellipse 140% 60% at 50% 115%, rgba(255,255,255,.16) 0 2px, transparent 3px 34px),
     radial-gradient(70% 55% at 8% 18%, rgba(255,79,160,.42), transparent 62%),
     radial-gradient(65% 55% at 95% 22%, rgba(255,154,60,.40), transparent 60%),
     radial-gradient(70% 60% at 22% 96%, rgba(22,214,160,.38), transparent 62%),
@@ -27,5 +26,5 @@ html[data-prism-skin="on"] :is(.glass3d-panel, .login-side-panel-glass, [role="d
 
 /* Menu bar and rubric plates share the launch-screen coloured glass (code #FF7A9C) through the plate media token. */
 html:root[data-prism-skin="on"]:not([data-glass-finish="legacy"]):not(#prism-a):not(#prism-b) {
-  --rubric-polished-media: radial-gradient(70% 60% at 12% 15%, #ff4fa0, transparent 65%), radial-gradient(65% 60% at 92% 20%, #ff9a3c, transparent 62%), radial-gradient(70% 60% at 25% 100%, #16d6a0, transparent 65%), radial-gradient(60% 60% at 90% 92%, #8b5cf6, transparent 62%), repeating-radial-gradient(ellipse 140% 60% at 50% 115%, rgba(255,255,255,.22) 0 2px, transparent 3px 14px), linear-gradient(135deg, #ff7a9c, #ffb36b 50%, #6ee7c8) !important;
+  --rubric-polished-media: radial-gradient(70% 60% at 12% 15%, #ff4fa0, transparent 65%), radial-gradient(65% 60% at 92% 20%, #ff9a3c, transparent 62%), radial-gradient(70% 60% at 25% 100%, #16d6a0, transparent 65%), radial-gradient(60% 60% at 90% 92%, #8b5cf6, transparent 62%), linear-gradient(135deg, #ff7a9c, #ffb36b 50%, #6ee7c8) !important;
 }

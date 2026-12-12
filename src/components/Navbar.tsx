@@ -494,10 +494,10 @@ export const Navbar = () => {
     >
       <span className="nav-logo-pin relative inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl p-1 sm:h-14 sm:w-14">
         <img
-          src="/central-app-512-v37.png"
+          src="/central-app-512-v41.png"
           onError={(event) => {
             event.currentTarget.onerror = null;
-            event.currentTarget.src = "/central-app-512-v37.png";
+            event.currentTarget.src = "/central-app-512-v41.png";
           }}
           alt="Central 20158"
           width={48}

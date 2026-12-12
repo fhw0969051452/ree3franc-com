@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
+import { ErrorBoundary } from "react-error-boundary";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { StudioPalette } from "./studioPalette";
@@ -25,6 +26,10 @@ function DistrictModel({ name, at, length, height, depth, yaw = 0 }: { name: str
     return object;
   }, [scene, length, height, depth]);
   return <group position={at} rotation-y={yaw}><primitive object={model} /></group>;
+}
+
+function OptionalDistrictModel(props: React.ComponentProps<typeof DistrictModel>) {
+  return <ErrorBoundary fallback={null}><DistrictModel {...props} /></ErrorBoundary>;
 }
 
 function FountainJets({ palette }: { palette: StudioPalette }) {
@@ -71,10 +76,10 @@ export function StudioDistrict({ palette }: { palette: StudioPalette }) {
     {parkingMarks && <mesh geometry={parkingMarks}><meshStandardMaterial color={palette.white} roughness={.8} /></mesh>}
     <FountainJets palette={palette} />
     <Suspense fallback={null}>
-      <DistrictModel name="race" at={[-9, 0, 1]} length={3.7} yaw={Math.PI / 2} />
-      <DistrictModel name="sedan-sports" at={[9, 0, 1]} length={3.8} yaw={-Math.PI / 2} />
-      <DistrictModel name="suv" at={[9, 0, -4.4]} length={3.8} yaw={-Math.PI / 2} />
-      {BENCH_SPOTS.map((spot, index) => <DistrictModel key={index} name="bench" at={[spot.x, .08, spot.z]} length={2.6} height={1.05} depth={.75} yaw={spot.facing + Math.PI} />)}
+      <OptionalDistrictModel name="race" at={[-9, 0, 1]} length={3.7} yaw={Math.PI / 2} />
+      <OptionalDistrictModel name="sedan-sports" at={[9, 0, 1]} length={3.8} yaw={-Math.PI / 2} />
+      <OptionalDistrictModel name="suv" at={[9, 0, -4.4]} length={3.8} yaw={-Math.PI / 2} />
+      {BENCH_SPOTS.map((spot, index) => <OptionalDistrictModel key={index} name="bench" at={[spot.x, .08, spot.z]} length={2.6} height={1.05} depth={.75} yaw={spot.facing + Math.PI} />)}
     </Suspense>
   </group>;
 }

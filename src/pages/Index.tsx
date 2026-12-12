@@ -10,7 +10,7 @@ const momentsJsonLd = JSON.stringify({
   name: cleanSearchMetadata("Moments — Central 20158 · gtgwhte.com"),
   itemListElement: MOMENTS_VIDEOS.map((v, i) => ({
     "@type": "VideoObject", position: i + 1, name: cleanSearchMetadata(v.name), description: cleanSearchMetadata(v.description),
-    thumbnailUrl: abs(v.poster ?? "/central-app-1024-v37.png"), contentUrl: abs(v.url), uploadDate: "2026-12-08",
+    thumbnailUrl: abs(v.poster ?? "/central-app-1024-v41.png"), contentUrl: abs(v.url), uploadDate: "2026-12-08",
     embedUrl: "https://gtgwhte.com/moments", publisher: { "@type": "Organization", name: "Central 20158", url: "https://gtgwhte.com" },
   })),
 });

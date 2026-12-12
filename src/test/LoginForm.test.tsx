@@ -48,6 +48,14 @@ describe("LoginForm account and recovery flows", () => {
     expect(auth.signInWithOAuth).not.toHaveBeenCalled();
   });
 
+  it("uses the compact account-access and sign-in controls", () => {
+    render(<LoginForm />);
+
+    expect(screen.getByRole("button", { name: "Accéder à mon compte" })).toHaveClass("login-access-button");
+    expect(screen.getByTestId("submit-auth-btn")).toHaveClass("auth-compact-action");
+    expect(screen.getByRole("button", { name: /Continuer avec Google/ })).toHaveClass("auth-compact-action");
+  });
+
   it("does not show Apple OAuth while the provider is unavailable", () => {
     render(<LoginForm />);
 

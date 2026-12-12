@@ -134,7 +134,7 @@ export function LoginForm() {
 
   return (
     <div className="auth-form-scope">
-      <h2 className="mb-2"><button type="button" onClick={() => document.getElementById(`${id}-email`)?.focus()} className="glass3d-btn inline-flex items-center gap-2 rounded-full border-2 border-white/80 bg-white/10 px-5 py-2 text-lg font-semibold text-white shadow-[inset_0_2px_1px_rgba(255,255,255,.9),0_0_14px_hsl(var(--primary)/.5)] backdrop-blur-xl transition hover:scale-[1.03]"><LogIn className="h-4 w-4" />{isRegister ? "Créer un compte" : "a . Accéder à compte."}</button></h2>
+      <h2 className="mb-2"><button type="button" onClick={() => document.getElementById(`${id}-email`)?.focus()} className="login-access-button glass3d-btn inline-flex items-center gap-1.5 rounded-full border-2 border-white/80 bg-white/10 px-4 py-1.5 text-base font-semibold text-white shadow-[inset_0_2px_1px_rgba(255,255,255,.9),0_0_14px_hsl(var(--primary)/.5)] backdrop-blur-xl transition hover:scale-[1.03]"><LogIn className="h-4 w-4" />{isRegister ? "Créer un compte" : "Accéder à mon compte"}</button></h2>
             <div className="mt-6">
               <form onSubmit={handleSubmit} noValidate className="space-y-6" data-testid="auth-form">
                 <div className="space-y-6">
@@ -233,7 +233,7 @@ export function LoginForm() {
                     type="submit"
                     disabled={isLoading || sending}
                     variant="glass"
-                    className="w-full shop-rgb-button font-medium py-3 rounded-lg transition-all mt-2 disabled:opacity-50"
+                    className="auth-compact-action w-full shop-rgb-button font-medium py-2 rounded-lg transition-all mt-2 disabled:opacity-50"
                     data-testid="submit-auth-btn"
                   >
                     {isLoading ? "Patientez..." : isRegister ? "S'inscrire" : "Se connecter"}
@@ -265,8 +265,8 @@ export function LoginForm() {
               </div>
 
               <div className="mt-6 flex flex-col items-center gap-3">
-                <Button variant="glass" disabled={isLoading || sending} onClick={() => googleLogin()} className="flex items-center gap-3 w-full justify-center shop-rgb-button rounded-lg py-3 transition-all">
-                  <GoogleLogo className="h-6 w-6" />
+                <Button variant="glass" disabled={isLoading || sending} onClick={() => googleLogin()} className="auth-compact-action flex items-center gap-2 w-full justify-center shop-rgb-button rounded-lg py-2 transition-all">
+                  <GoogleLogo className="h-5 w-5" />
                   <span className="text-sm font-medium">Continuer avec Google</span>
                 </Button>
               </div>

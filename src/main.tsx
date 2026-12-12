@@ -13,6 +13,8 @@ import "./components/UnifiedPearlGlass.css";
 import "./components/PrismSkin.css";
 import "./components/SiteGlassDepth.css";
 import "./components/ImageMenuTheme.css";
+import "./components/AnimatedBackgroundPalette.css";
+import "./components/InteractiveControlText.css";
 import { applyImageTheme } from "./lib/imageMenuTheme";
 import { initTilt3D } from "./lib/tilt3d";
 import { initNavSkin } from "./lib/navSkins";
@@ -24,7 +26,9 @@ import { applyButtonAppearance } from "./lib/buttonAppearance";
 import { applyButtonGlass, applyGlassFinish, applyPrismSkin } from "./lib/glassFinish";
 import { applyMenuMirror } from "./lib/menuMirror";
 import { applyMenuBarPosters } from "./lib/menuBarPosters";
+import { restoreAnimatedBackground } from "./lib/animatedBackgrounds";
 
+restoreAnimatedBackground();
 applyGlassFinish();
 applyPrismSkin();
 applyImageTheme();
@@ -49,6 +53,7 @@ createRoot(rootElement).render(
 const LAUNCH_FORMAT_KEY = "lovanet.launch.format.v1";
 const VIDEO_PREF_KEY = "site_disable_videos";
 const VIDEO_PREF_MANUAL_KEY = "site_disable_videos_manual";
+const LAUNCH_SPLASH_DURATION_MS = 8000;
 
 const forcePreviewVideoVisibility = () => {
   if (typeof window === "undefined") return;
@@ -129,10 +134,10 @@ if (splash) {
     window.setTimeout(() => splash.remove(), 450);
   };
   const hideAfterLoad = () => {
-    const remaining = Math.max(0, 1800 - (performance.now() - startedAt));
+    const remaining = Math.max(0, LAUNCH_SPLASH_DURATION_MS - (performance.now() - startedAt));
     window.setTimeout(hide, remaining);
   };
   if (document.readyState === "complete") hideAfterLoad();
   else window.addEventListener("load", hideAfterLoad, { once: true });
-  window.setTimeout(hide, 3500);
+  window.setTimeout(hide, LAUNCH_SPLASH_DURATION_MS);
 }

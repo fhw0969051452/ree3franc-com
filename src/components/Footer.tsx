@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { ArrowDownToLine, Eye, EyeOff, Bot, Compass, Film, Home, Mail, Music2, Newspaper, Pause, Play, ShoppingBag, SkipBack, SkipForward, SlidersHorizontal, Trophy, HeartHandshake, Upload, UserRound, Video, Volume2, VolumeX, X } from "lucide-react";
 import { setBannerPlaying, BANNER_IMAGE_DURATION_MS, BANNER_AUDIO_TRACKS, BANNER_MEDIA_EVENT, countBannerVideos, getBannerMediaState, loadBannerMedia, pickMultiVideos, resolveBannerMediaUrl, stepBannerMedia, peekNextBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
 import { pickNextWithoutRepeats } from "@/lib/bannerPlaylist";
-import { bannerAboveProjections, bannerProjectionCount, bannerVariedLayout } from "@/lib/bannerMultiLayout";
+import { bannerProjectionCount } from "@/lib/bannerMultiLayout";
 import { createMixer, type MixerEngine } from "@/lib/studioMixer";
 import { FloatingBannerAudioConsole } from "@/components/FloatingBannerAudioConsole";
 import { CrossfadeMedia } from '@/components/CrossfadeMedia';
@@ -22,6 +22,7 @@ import {
   FOOTER_BANNER_SIZE_KEY,
   bannerRatioHeight,
   clampFooterBannerBox,
+  footerBannerPreset,
   getFooterBannerBox,
   isDragDismissEnabled,
   setFooterBannerBox,
@@ -84,7 +85,7 @@ export const Footer = () => {
       if (localStorage.getItem(FOOTER_BANNER_DEFAULT_KEY) !== "1") {
         localStorage.setItem(FOOTER_BANNER_DEFAULT_KEY, "1");
         localStorage.setItem(FOOTER_VIDEO_DISMISSED_KEY, "1");
-        localStorage.setItem(FOOTER_BANNER_SIZE_KEY, "normal");
+        localStorage.setItem(FOOTER_BANNER_SIZE_KEY, "compact");
         localStorage.removeItem(FOOTER_BANNER_BOX_KEY);
         return true;
       }
@@ -322,7 +323,18 @@ export const Footer = () => {
   const [floatingVideoPosition, setFloatingVideoPosition] = useState<FooterVideoPosition | null>(() => {
     try {
       const saved = localStorage.getItem(FOOTER_VIDEO_POSITION_KEY);
-      return saved ? clampFooterVideoPosition(JSON.parse(saved) as FooterVideoPosition, getFooterBannerBox()) : null;
+      if (!saved) return null;
+      const position = JSON.parse(saved) as FooterVideoPosition;
+      if (!localStorage.getItem(FOOTER_BANNER_BOX_KEY)) {
+        const previousDefaultBox = footerBannerPreset("normal");
+        const previousDefaultPosition = {
+          left: Math.max(8, (window.innerWidth - previousDefaultBox.width) / 2),
+          top: Math.max(8, window.innerHeight - previousDefaultBox.height - (window.innerWidth < 768 ? 100 : 8)),
+        };
+        if (Math.abs(position.left - previousDefaultPosition.left) < 1 &&
+          Math.abs(position.top - previousDefaultPosition.top) < 1) return null;
+      }
+      return clampFooterVideoPosition(position, getFooterBannerBox());
     } catch {
       return null;
     }
@@ -630,11 +642,8 @@ export const Footer = () => {
     }
   };
 
-  // ---- Mode multi-lecteurs de la bannière ----
-  // La bannière alterne automatiquement : après un délai, elle déploie deux
-  // lecteurs simultanés sur la page, chacun avec sa propre vidéo de l'ordre
-  // aléatoire. Quand les lectures sont terminées, les lecteurs se ferment
-  // ensemble et les vidéos reviennent dans la bannière, sans répétition.
+  // ---- Vidéos secondaires dans la bannière ----
+  // Les deux clips restent dans le lecteur flottant et se ferment ensemble.
   const MULTI_FIRST_DELAY_MS = 90000;
   const MULTI_INTERVAL_MS = 150000;
   const MULTI_SAFETY_MS = 90000;
@@ -642,23 +651,10 @@ export const Footer = () => {
   const [multiActive, setMultiActive] = useState(false);
   const [projectionOn, setProjectionOn] = useState(() => { try { return localStorage.getItem("banner-projection-on") === "1"; } catch { return false; } });
   const toggleProjection = () => setProjectionOn((on) => { const next = !on; try { localStorage.setItem("banner-projection-on", next ? "1" : "0"); } catch { /* ignore */ } if (!next) { setMultiPlayers([]); setMultiActive(false); } return next; });
-  const [multiAdjust, setMultiAdjust] = useState<Record<string, { dx: number; dy: number; scale: number }>>({});
-  const resizeMulti = (id: string, f: number) => setMultiAdjust((m) => { const c = m[id] ?? { dx: 0, dy: 0, scale: 1 }; return { ...m, [id]: { ...c, scale: Math.min(2.5, Math.max(0.4, c.scale * f)) } }; });
-  const startMultiGesture = (e: React.PointerEvent, id: string, mode: "move" | "resize") => {
-    e.stopPropagation(); e.preventDefault();
-    const sx = e.clientX, sy = e.clientY;
-    const start = multiAdjustRef.current[id] ?? { dx: 0, dy: 0, scale: 1 };
-    const move = (ev: MouseEvent) => {
-      const ddx = ev.clientX - sx, ddy = ev.clientY - sy;
-      setMultiAdjust((m) => ({ ...m, [id]: mode === "move" ? { ...start, dx: start.dx + ddx, dy: start.dy + ddy } : { ...start, scale: Math.min(2.5, Math.max(0.4, start.scale * (1 + (ddx + ddy) / 300))) } }));
-    };
-    const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
-    window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
-  };
-  const multiAdjustRef = useRef(multiAdjust); multiAdjustRef.current = multiAdjust;
   const [multiDue, setMultiDue] = useState<number>(() => Date.now() + MULTI_FIRST_DELAY_MS);
   const multiEndedCount = useRef(0);
   const multiPlayersRef = useRef<Array<{ media: BannerMedia; url: string }>>([]);
+  const multiVideoRefs = useRef(new Map<string, HTMLVideoElement>());
   multiPlayersRef.current = multiPlayers;
 
   const closeMultiPlayers = useCallback(() => {
@@ -695,13 +691,26 @@ export const Footer = () => {
   }, []);
 
   useEffect(() => {
-    if (!projectionOn || multiActive || isVideoDismissed || mediaPreferences.tranquil || !mediaState.auto || mediaState.items.length < 4) return;
+    if (!projectionOn || multiActive || isVideoDismissed || mediaPreferences.tranquil || !mediaState.playing || !pageVisible || !mediaState.auto || mediaState.items.length < 4) return;
     const wait = Math.max(5000, multiDue - Date.now());
     const timer = window.setTimeout(() => { void startMultiPlayers(); }, wait);
     return () => window.clearTimeout(timer);
-  }, [projectionOn, multiDue, multiActive, isVideoDismissed, mediaPreferences.tranquil, mediaState.auto, mediaState.items.length, startMultiPlayers]);
+  }, [projectionOn, multiDue, multiActive, isVideoDismissed, mediaPreferences.tranquil, mediaState.playing, pageVisible, mediaState.auto, mediaState.items.length, startMultiPlayers]);
 
-  // Filet de sécurité : si une vidéo bloque, les lecteurs se ferment quand même.
+  useEffect(() => {
+    multiVideoRefs.current.forEach((video) => {
+      if (!multiActive || !mediaState.playing || isVideoDismissed || bannerMediaHidden || mediaPreferences.tranquil || !pageVisible) {
+        video.pause();
+      } else {
+        void video.play().catch((error: unknown) => {
+          if (error instanceof DOMException && ["AbortError", "NotAllowedError"].includes(error.name)) return;
+          console.error("La vidéo secondaire de la bannière n’a pas pu démarrer.", error);
+        });
+      }
+    });
+  }, [multiPlayers, multiActive, mediaState.playing, isVideoDismissed, bannerMediaHidden, mediaPreferences.tranquil, pageVisible]);
+
+  // Filet de sécurité : si une vidéo bloque, les deux fenêtres se ferment quand même.
   useEffect(() => {
     if (!multiActive) return;
     const timer = window.setTimeout(closeMultiPlayers, MULTI_SAFETY_MS);
@@ -709,9 +718,7 @@ export const Footer = () => {
   }, [multiActive, closeMultiPlayers]);
 
   const showDismissHint = dragDismiss && !isVideoDismissed && dismissProgress > 0.05;
-  const projectedBanner = typeof window !== "undefined" && floatingVideoPosition
-    ? bannerAboveProjections(window.innerWidth, window.innerHeight, 0, box.height, floatingVideoPosition.top)
-    : { height: box.height, top: floatingVideoPosition?.top };
+  const projectedBanner = { height: box.height, top: floatingVideoPosition?.top };
 
   return (
     <footer className="mt-24 h-20 px-4 pb-10 sm:px-6 lg:px-8" data-testid="site-footer-shell">
@@ -823,9 +830,39 @@ export const Footer = () => {
           <button type="button" onClick={() => chooseAudioTextColor(audioTextColor === "#000000" ? "#ffffff" : "#000000")} aria-label={audioTextColor === "#000000" ? "Texte des titres en blanc" : "Texte des titres en noir"} title="Texte noir ou blanc" className="absolute -left-10 top-9 z-[9] flex h-6 w-6 items-center justify-center rounded-full border border-white/50 bg-black/45 backdrop-blur-md" data-testid="footer-banner-text-toggle"><span className="h-3 w-3 rounded-full border border-white/70" style={{ background: audioTextColor === "#000000" ? "#000" : "#fff" }} /></button>
           <div className="absolute inset-0 overflow-hidden rounded-2xl" data-banner-depth>
             {!bannerMediaHidden && (
-              <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} id={resolvedMedia?.media.id || 'fallback'} src={resolvedMedia?.url || FOOTER_BACKGROUND_IMAGE} kind={resolvedMedia?.media.kind || 'image'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed && mediaState.playing} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} preloadSrc={mediaState.auto && currentMedia?.kind === 'video' ? peekNextBannerMedia()?.url : undefined} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={!resolvedMedia || resolvedMedia.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
+              <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} id={resolvedMedia?.media.id || 'fallback'} src={resolvedMedia?.url || FOOTER_BACKGROUND_IMAGE} kind={resolvedMedia?.media.kind || 'image'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed && mediaState.playing && !multiActive} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} preloadSrc={mediaState.auto && currentMedia?.kind === 'video' ? peekNextBannerMedia()?.url : undefined} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={!resolvedMedia || resolvedMedia.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
             )}
-            
+            {multiActive && !bannerMediaHidden && !isVideoDismissed && (
+              <div
+                className="pointer-events-none absolute inset-0 z-[1] grid grid-rows-2 gap-1 overflow-hidden rounded-2xl p-1"
+                aria-hidden="true"
+                data-testid="footer-banner-projection-pair"
+              >
+                {multiPlayers.map((player, index) => (
+                  <div key={player.media.id} className="min-h-0 overflow-hidden rounded-xl border border-white/30 bg-slate-950/80 shadow-lg">
+                    <video
+                      ref={(node) => {
+                        if (node) multiVideoRefs.current.set(player.media.id, node);
+                        else multiVideoRefs.current.delete(player.media.id);
+                      }}
+                      src={player.url}
+                      muted
+                      playsInline
+                      controls={false}
+                      disableRemotePlayback
+                      preload="auto"
+                      onEnded={handleMultiEnded}
+                      onError={handleMultiEnded}
+                      controlsList="nodownload noremoteplayback"
+                      disablePictureInPicture
+                      className="h-full w-full object-contain"
+                      data-testid={`banner-multi-video-${index}`}
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+
             {bannerAudioVisible ? (
               <section
                 className="absolute inset-x-2 bottom-2 z-[7] rounded-xl border border-white/30 bg-gradient-to-r from-[hsl(var(--primary)/0.55)] to-[hsl(var(--accent)/0.45)] p-3 text-white shadow-lg backdrop-blur-md"
@@ -1125,40 +1162,6 @@ export const Footer = () => {
             <X className="h-4 w-4" />
           </Button>
         </div>,
-        document.body,
-      )}
-      {typeof document !== "undefined" && createPortal(
-        multiPlayers.map((player, i) => {
-          const { shape, ...base } = bannerVariedLayout(window.innerWidth, window.innerHeight, multiPlayers.length, i);
-          const adj = multiAdjust[player.media.id] ?? { dx: 0, dy: 0, scale: 1 };
-          const width = Math.round(base.width * adj.scale), height = Math.round(base.height * adj.scale);
-          return (
-            <div
-              key={player.media.id}
-              className={`glass3d-panel fixed z-[98] cursor-grab touch-none overflow-hidden border border-white/30 bg-white/10 shadow-2xl ${shape === "circle" ? "rounded-full" : "rounded-2xl"}`}
-              style={{ width, height, left: base.left + adj.dx - (width - base.width) / 2, top: base.top + adj.dy - (height - base.height) / 2 }}
-              onPointerDown={(e) => startMultiGesture(e, player.media.id, "move")}
-              onWheel={(e) => resizeMulti(player.media.id, e.deltaY < 0 ? 1.08 : 1 / 1.08)}
-              data-testid={`banner-multi-player-${i}`}
-            >
-              <video
-                src={player.url}
-                autoPlay
-                muted
-                playsInline
-                controls={false}
-                disableRemotePlayback
-                preload="auto"
-                onEnded={handleMultiEnded}
-                onError={handleMultiEnded}
-                controlsList="nodownload noremoteplayback"
-                disablePictureInPicture
-                className="absolute inset-0 h-full w-full object-cover"
-                data-testid={`banner-multi-video-${i}`}
-              />
-            </div>
-          );
-        }),
         document.body,
       )}
     </footer>
