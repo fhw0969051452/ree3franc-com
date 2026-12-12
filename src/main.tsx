@@ -120,7 +120,19 @@ registerServiceWorker();
 
 const splash = document.getElementById("launch-splash");
 if (splash) {
-  const hide = () => { splash.classList.add("done"); window.setTimeout(() => splash.remove(), 450); };
-  window.setTimeout(hide, 700);
+  const startedAt = performance.now();
+  let hidden = false;
+  const hide = () => {
+    if (hidden) return;
+    hidden = true;
+    splash.classList.add("done");
+    window.setTimeout(() => splash.remove(), 450);
+  };
+  const hideAfterLoad = () => {
+    const remaining = Math.max(0, 1800 - (performance.now() - startedAt));
+    window.setTimeout(hide, remaining);
+  };
+  if (document.readyState === "complete") hideAfterLoad();
+  else window.addEventListener("load", hideAfterLoad, { once: true });
   window.setTimeout(hide, 3500);
 }

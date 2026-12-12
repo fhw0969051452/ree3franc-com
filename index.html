@@ -352,7 +352,7 @@ gl.style.borderRadius="28%";i.style.borderRadius="24%";
 var A=["ls-float","ls-spin3d","ls-pulse","ls-tilt","ls-swing","ls-breathe","ls-drift","ls-rock","ls-glow","ls-jelly","ls-turn","ls-lift"];
 gl.style.animation="ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both,"+A[P%A.length]+" "+(3+P%5)+"s ease-in-out .7s infinite alternate";
 var G=["ls-ring","ls-geometry-breathe","ls-geometry-drift","ls-geometry-sway"];
-geo.style.animation=G[P%G.length]+" "+(12+P%13)+"s "+(P%4===0?"linear":"ease-in-out")+" infinite"+(P%4===0?"":" alternate");
+geo.style.animation=G[P%G.length]+" "+(6+P%5)+"s "+(P%4===0?"linear":"ease-in-out")+" infinite"+(P%4===0?"":" alternate");
 gl.style.boxShadow="inset 0 3px 4px rgba(255,255,255,.95),inset 0 -7px 12px "+g(30,100,66,.48)+",0 0 0 2px rgba(255,255,255,.95),0 0 34px "+g(60,100,60,.75)+",0 0 80px "+g(180,100,60,.45)+",0 24px 42px -18px "+g(240,90,66,.62);
 e.style.setProperty("--ls-neon",g(0,100,62,1));e.style.setProperty("--ls-neon2",g(140,100,60,1));
 e.dataset.decor=String(P%4);e.dataset.shape=String(shape);e.dataset.variant=String(n+1);
@@ -399,9 +399,11 @@ e.dataset.decor=String(P%4);e.dataset.shape=String(shape);e.dataset.variant=Stri
       @keyframes ls-geometry-breathe{to{scale:1.045;opacity:.8}}
       @keyframes ls-geometry-drift{to{translate:0 -8px}}
       @keyframes ls-geometry-sway{to{rotate:4deg}}
+      @keyframes ls-frame-soft-pulse{to{opacity:.68}}
+      @keyframes ls-geometry-soft-pulse{to{opacity:.78}}
       @media (display-mode:standalone) and (orientation:portrait),(max-width:600px) and (orientation:portrait){#launch-splash{grid-template-rows:1fr auto 1.2fr;align-content:center}#launch-splash .ls-glass{grid-row:2}#launch-splash .ls-name{top:12%;white-space:normal}}
       #launch-splash.done{opacity:0;visibility:hidden}
-      @media (prefers-reduced-motion:reduce){#launch-splash,#launch-splash::before,#launch-splash::after,#launch-splash .ls-glass,#launch-splash .ls-geometry{animation:none!important}}
+      @media (prefers-reduced-motion:reduce){#launch-splash,#launch-splash::before,#launch-splash .ls-glass{animation:none!important}#launch-splash::after{animation:ls-frame-soft-pulse 4s ease-in-out infinite alternate!important}#launch-splash .ls-geometry{animation:ls-geometry-soft-pulse 4s ease-in-out infinite alternate!important}}
 
       @keyframes ls-pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
     </style>
