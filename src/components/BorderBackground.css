@@ -32,10 +32,11 @@
 [data-testid="global-video-background"][data-home-page="true"] .generated-background-slideshow::after {
   inset: var(--home-video-gutter);
   border-radius: 14px;
-  border: 1px solid transparent;
-  background:
-    linear-gradient(transparent, transparent) padding-box,
-    linear-gradient(120deg, #eff6ff, #93c5fd, #c4b5fd, #a7f3d0, #eff6ff) border-box;
+  padding: 1px;
+  background: linear-gradient(120deg, #eff6ff, #93c5fd, #c4b5fd, #a7f3d0, #eff6ff);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
   box-shadow: 0 0 14px rgb(191 219 254 / 34%);
   animation: home-video-frame-hue 30s linear infinite, home-video-frame-glow 4s ease-in-out infinite alternate;
 }
