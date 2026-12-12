@@ -367,6 +367,10 @@ div:has(+ .rubrics-dialog) { background: transparent !important; backdrop-filter
   font-weight: 750;
   list-style: none;
   touch-action: manipulation;
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .mobile-menu-details > summary::-webkit-details-marker { display: none; }

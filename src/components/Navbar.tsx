@@ -830,8 +830,13 @@ export const Navbar = () => {
               </nav>
             </section>
 
-            <details className="mobile-menu-details" open>
-              <summary>{menuText(locale, "appearance")}<ChevronRight aria-hidden="true" /></summary>
+            <details className="mobile-menu-details">
+              <summary
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={(event) => event.stopPropagation()}
+              >
+                {menuText(locale, "appearance")}<ChevronRight aria-hidden="true" />
+              </summary>
               <div className="mobile-menu-detail-body">
                 <div className="mobile-menu-personalization">
                   <ThemeSwitcher />
@@ -842,17 +847,32 @@ export const Navbar = () => {
             </details>
 
             <details className="mobile-menu-details">
-              <summary>{menuText(locale, "backgroundMedia")}<ChevronRight aria-hidden="true" /></summary>
+              <summary
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={(event) => event.stopPropagation()}
+              >
+                {menuText(locale, "backgroundMedia")}<ChevronRight aria-hidden="true" />
+              </summary>
               <div className="mobile-menu-detail-body"><BackgroundVideoPicker /></div>
             </details>
 
             <details className="mobile-menu-details">
-              <summary>{menuText(locale, "siteMode")}<ChevronRight aria-hidden="true" /></summary>
+              <summary
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={(event) => event.stopPropagation()}
+              >
+                {menuText(locale, "siteMode")}<ChevronRight aria-hidden="true" />
+              </summary>
               <div className="mobile-menu-detail-body"><SiteModePicker /></div>
             </details>
 
             <details className="mobile-menu-details">
-              <summary>{menuText(locale, "position")}<ChevronRight aria-hidden="true" /></summary>
+              <summary
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={(event) => event.stopPropagation()}
+              >
+                {menuText(locale, "position")}<ChevronRight aria-hidden="true" />
+              </summary>
               <div className="mobile-menu-detail-body">
                 <div className="mobile-menu-position-options" role="group" aria-label={menuText(locale, "position")}>
                   {navPositions.map((position) => {
