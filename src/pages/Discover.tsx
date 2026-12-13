@@ -69,6 +69,7 @@ const VIEW_COPY = {
     speechLanguage: "Langue des annonces",
     automaticLanguage: "Automatique · langue du site",
     voice: "Voix",
+    systemVoice: "Voix installée",
     defaultVoice: "Voix par défaut du navigateur",
     voicesUnavailable: "Aucune voix installée pour cette langue",
     hint: "Glisse pour tourner · molette ou pincement pour zoomer",
@@ -100,6 +101,7 @@ const VIEW_COPY = {
     speechLanguage: "Announcement language",
     automaticLanguage: "Automatic · site language",
     voice: "Voice",
+    systemVoice: "Installed voice",
     defaultVoice: "Browser default voice",
     voicesUnavailable: "No installed voices for this language",
     hint: "Drag to rotate · scroll or pinch to zoom",
@@ -215,7 +217,7 @@ const Discover = () => {
   const availableVoices = useMemo(
     () => speechVoices
       .filter((voice) => voice.lang.toLowerCase().startsWith(speechLanguage))
-      .sort((left, right) => left.name.localeCompare(right.name, speechLanguage)),
+      .sort((left, right) => left.voiceURI.localeCompare(right.voiceURI)),
     [speechVoices, speechLanguage],
   );
   const speechSupported = typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
@@ -513,8 +515,10 @@ const Discover = () => {
                     data-testid="monde-announcement-voice"
                   >
                     <option value="">{availableVoices.length ? copy.defaultVoice : copy.voicesUnavailable}</option>
-                    {availableVoices.map((voice) => (
-                      <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} · {voice.lang}</option>
+                    {availableVoices.map((voice, index) => (
+                      <option key={voice.voiceURI} value={voice.voiceURI}>
+                        {copy.systemVoice} {String(index + 1).padStart(2, "0")} · {voice.lang}
+                      </option>
                     ))}
                   </select>
                   <Button

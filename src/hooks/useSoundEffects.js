@@ -1,6 +1,6 @@
 // Sound Effects Hook for Interactive Hubs - PREMIUM AUDIO
 import { useCallback, useRef, useState, useEffect } from 'react';
-import { getHubAnnouncementSequence, getRandomHubAnnouncement, getRandomTrainAnnouncement } from '../data/trainAnnouncements';
+import { getHubAnnouncementSequence, getRandomHubAnnouncement } from '../data/trainAnnouncements';
 
 const HUB_MUTE_KEY = 'Central 20158-hub-audio-muted-v3';
 const HUB_VOLUME_KEY = 'Central 20158-hub-audio-volume-v100';
@@ -278,7 +278,7 @@ export function useSoundEffects() {
   }, []);
 
   const playStationAnnouncement = useCallback((announcementType = 'arrival', selectedAnnouncement = null, options = {}) => {
-    const announcement = selectedAnnouncement || getRandomTrainAnnouncement(announcementType, options);
+    const announcement = selectedAnnouncement || getRandomHubAnnouncement(announcementType, options.hubType || 'train', options);
 
     if (!announcement) {
       return null;

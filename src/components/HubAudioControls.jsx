@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiVolumeX, FiMusic, FiRadio, FiMic } from 'react-icons/fi';
 import { AudioLines } from 'lucide-react';
-import { ANNOUNCEMENT_LANGUAGES, VOICE_PROFILES, getAnnouncementPreferences, setAnnouncementPreferences } from '../data/trainAnnouncements';
+import { ANNOUNCEMENT_LANGUAGES, getHubVoiceProfiles, getVoiceProfileOptionLabel, getAnnouncementPreferences, setAnnouncementPreferences } from '../data/trainAnnouncements';
 
 const HubAudioControls = ({ 
   hubType = 'default', // 'train', 'ferry', 'urban', 'cinema'
@@ -16,7 +16,7 @@ const HubAudioControls = ({
   const [isExpanded, setIsExpanded] = useState(false);
   const [ambientOn, setAmbientOn] = useState(false);
   const [isAnnouncing, setIsAnnouncing] = useState(false);
-  const initialPreferences = getAnnouncementPreferences();
+  const initialPreferences = getAnnouncementPreferences(hubType);
   const [language, setLanguage] = useState(initialPreferences.language);
   const [voiceId, setVoiceId] = useState(initialPreferences.voiceId);
   const [lastAnnouncement, setLastAnnouncement] = useState(null);
@@ -59,7 +59,7 @@ const HubAudioControls = ({
     if (type === 'fun') {
       announcement = playHubAnnouncementSequence?.(type, hubType, options);
     } else {
-      announcement = playStationAnnouncement?.(type, null, options);
+      announcement = playStationAnnouncement?.(type, null, { ...options, hubType });
     }
     if (announcement) {
       setLastAnnouncement(announcement);
@@ -72,15 +72,17 @@ const HubAudioControls = ({
   const updateLanguage = (nextLanguage) => {
     setLanguage(nextLanguage);
     setVoiceId('auto');
-    setAnnouncementPreferences({ language: nextLanguage, voiceId: 'auto' });
+    setAnnouncementPreferences({ language: nextLanguage, voiceId: 'auto' }, hubType);
   };
 
   const updateVoice = (nextVoiceId) => {
     setVoiceId(nextVoiceId);
-    setAnnouncementPreferences({ language, voiceId: nextVoiceId });
+    setAnnouncementPreferences({ language, voiceId: nextVoiceId }, hubType);
   };
 
-  const availableVoices = VOICE_PROFILES.filter((voice) => language === 'auto' || voice.lang === language);
+  const availableVoices = getHubVoiceProfiles(hubType)
+    .filter((voice) => language === 'auto' || voice.lang === language);
+  const selectedVoiceId = availableVoices.some((voice) => voice.id === voiceId) ? voiceId : 'auto';
 
   const toggleMute = () => {
     const nextMuted = !isMuted;
@@ -211,13 +213,15 @@ const HubAudioControls = ({
                 <label className="grid gap-1 text-xs text-white/70">
                   Voix
                   <select
-                    value={voiceId}
+                    value={selectedVoiceId}
                     onChange={(event) => updateVoice(event.target.value)}
                     className="hub-audio-select rounded-lg border border-cyan-200/40 bg-slate-950 px-2 py-2 text-xs font-semibold text-white"
                     data-testid={`hub-announcement-voice-${hubType}`}
                   >
                     <option value="auto">Rotation automatique</option>
-                    {availableVoices.map((voice) => <option key={voice.id} value={voice.id}>{voice.label}</option>)}
+                    {availableVoices.map((voice, index) => (
+                      <option key={voice.id} value={voice.id}>{getVoiceProfileOptionLabel(voice, index)}</option>
+                    ))}
                   </select>
                 </label>
               </div>

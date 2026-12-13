@@ -11,7 +11,7 @@ import { IMPORTED_VIDEOS } from './importedVideos';
 
 // Profils internationaux : la langue guide le choix de la meilleure voix système
 // disponible, le débit et la hauteur donnent des timbres distincts et naturels.
-export const VOICE_PROFILES = [
+const BASE_VOICE_PROFILES = [
   { id: 'lina-fr', lang: 'fr-FR', label: 'Lina (jeune)', gender: 'female', age: 'young', tone: 'energetic', rate: 1.02, pitch: 1.16 },
   { id: 'claire-fr', lang: 'fr-FR', label: 'Claire (Paris)', gender: 'female', tone: 'warm', rate: 0.93, pitch: 1.06 },
   { id: 'marc-fr', lang: 'fr-FR', label: 'Marc (Lyon)', gender: 'male', tone: 'proud', rate: 0.9, pitch: 0.86 },
@@ -40,6 +40,66 @@ export const VOICE_PROFILES = [
   { id: 'mikhail-ru', lang: 'ru-RU', label: 'Mikhail (Sankt-Peterburg)', gender: 'male', tone: 'warm', rate: 0.88, pitch: 0.87 },
 ];
 
+const EXTRA_VOICE_LANGUAGES = [
+  'fr-FR', 'en-GB', 'en-US', 'de-DE', 'es-ES', 'it-IT', 'nl-NL', 'ja-JP',
+  'pt-PT', 'zh-CN', 'ko-KR', 'ar-SA', 'hi-IN', 'pl-PL', 'ru-RU',
+];
+
+const VOICE_PERSONAS = [
+  { gender: 'female', age: 'child', rate: 1.02, pitch: 1.18 },
+  { gender: 'male', age: 'child', rate: 1.01, pitch: 1.16 },
+  { gender: 'female', age: 'young', rate: 1.01, pitch: 1.1 },
+  { gender: 'male', age: 'young', rate: 0.99, pitch: 0.96 },
+  { gender: 'female', age: 'adult', rate: 0.96, pitch: 1.04 },
+  { gender: 'male', age: 'adult', rate: 0.94, pitch: 0.9 },
+  { gender: 'female', age: 'senior', rate: 0.88, pitch: 0.98 },
+  { gender: 'male', age: 'senior', rate: 0.85, pitch: 0.8 },
+];
+
+const VOICE_TONES = ['warm', 'proud', 'soft', 'energetic', 'calm'];
+
+const createHubVoiceProfiles = (hubType) => {
+  const hubOffset = hubType === 'ferry' ? 7 : 0;
+  return Array.from({ length: 50 }, (_, index) => {
+    const persona = VOICE_PERSONAS[index % VOICE_PERSONAS.length];
+    const rateVariation = ((index % 5) - 2) * 0.025;
+    const pitchVariation = (((index * 3) % 5) - 2) * 0.035;
+    return {
+      id: `${hubType}-voice-${String(index + 1).padStart(2, '0')}`,
+      lang: EXTRA_VOICE_LANGUAGES[(index + hubOffset) % EXTRA_VOICE_LANGUAGES.length],
+      label: `Profil ${String(index + 1).padStart(2, '0')} (${persona.gender} ${persona.age})`,
+      gender: persona.gender,
+      age: persona.age,
+      tone: VOICE_TONES[(index * 3 + hubOffset) % VOICE_TONES.length],
+      rate: Math.max(0.78, Math.min(1.12, Number((persona.rate + rateVariation).toFixed(2)))),
+      pitch: Math.max(0.72, Math.min(1.3, Number((persona.pitch + pitchVariation).toFixed(2)))),
+      hubType,
+    };
+  });
+};
+
+export const VOICE_PROFILES = [
+  ...BASE_VOICE_PROFILES,
+  ...createHubVoiceProfiles('train'),
+  ...createHubVoiceProfiles('ferry'),
+];
+
+export const getHubVoiceProfiles = (hubType) =>
+  !hubType || hubType === 'both'
+    ? VOICE_PROFILES
+    : VOICE_PROFILES.filter((profile) => !profile.hubType || profile.hubType === hubType);
+
+const VOICE_GENDER_LABELS = { female: 'féminine', male: 'masculine' };
+const VOICE_AGE_LABELS = { child: 'enfant', young: 'jeune adulte', adult: 'adulte', senior: 'senior' };
+const VOICE_TONE_LABELS = { warm: 'chaleureuse', proud: 'assurée', soft: 'douce', energetic: 'énergique', calm: 'calme' };
+
+export const getVoiceProfileOptionLabel = (profile, index) => [
+  `Voix ${String(index + 1).padStart(2, '0')}`,
+  VOICE_GENDER_LABELS[profile.gender] || 'neutre',
+  VOICE_AGE_LABELS[profile.age] || 'adulte',
+  VOICE_TONE_LABELS[profile.tone] || 'naturelle',
+].join(' · ');
+
 export const ANNOUNCEMENT_LANGUAGES = [
   ['auto', 'Automatique'], ['fr-FR', 'Français'], ['en-GB', 'English UK'], ['en-US', 'English US'],
   ['de-DE', 'Deutsch'], ['es-ES', 'Español'], ['it-IT', 'Italiano'], ['nl-NL', 'Nederlands'],
@@ -48,19 +108,33 @@ export const ANNOUNCEMENT_LANGUAGES = [
 ].map(([code, label]) => ({ code, label }));
 
 const PREFERENCES_KEY = 'Central 20158-hub-announcement-preferences';
-let announcementPreferences = { language: 'auto', voiceId: 'auto' };
+let announcementPreferences = { language: 'auto', voiceId: 'auto', voiceIds: {} };
 
 try {
   const saved = JSON.parse(globalThis.localStorage?.getItem(PREFERENCES_KEY) || '{}');
-  announcementPreferences = { ...announcementPreferences, ...saved };
+  announcementPreferences = {
+    ...announcementPreferences,
+    ...saved,
+    voiceIds: saved.voiceIds && typeof saved.voiceIds === 'object' && !Array.isArray(saved.voiceIds)
+      ? saved.voiceIds
+      : {},
+  };
 } catch { /* stockage facultatif */ }
 
-export const setAnnouncementPreferences = (next) => {
-  announcementPreferences = { ...announcementPreferences, ...next };
+export const setAnnouncementPreferences = (next, hubType) => {
+  const voiceIds = hubType && Object.prototype.hasOwnProperty.call(next, 'voiceId')
+    ? { ...announcementPreferences.voiceIds, [hubType]: next.voiceId }
+    : announcementPreferences.voiceIds;
+  announcementPreferences = { ...announcementPreferences, ...next, voiceIds };
   try { globalThis.localStorage?.setItem(PREFERENCES_KEY, JSON.stringify(announcementPreferences)); } catch { /* stockage facultatif */ }
 };
 
-export const getAnnouncementPreferences = () => ({ ...announcementPreferences });
+export const getAnnouncementPreferences = (hubType) => ({
+  ...announcementPreferences,
+  voiceId: hubType
+    ? announcementPreferences.voiceIds?.[hubType] ?? announcementPreferences.voiceId
+    : announcementPreferences.voiceId,
+});
 
 const CONTENT_SPOTLIGHTS = [
   ...SEO_NEWS.slice(0, 24).map((item) => ({ title: item.title, kind: 'actualité' })),
@@ -416,6 +490,28 @@ const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
 const langOf = (profile) => (DESTINATIONS[profile.lang] ? profile.lang : 'en-GB');
 
+const HUB_SPOKEN_NAMES = {
+  'fr-FR': 'notre équipe locale',
+  'en-GB': 'our local team',
+  'en-US': 'our local team',
+  'de-DE': 'unser lokales Team',
+  'es-ES': 'nuestro equipo local',
+  'it-IT': 'il nostro team locale',
+  'nl-NL': 'ons lokale team',
+  'ja-JP': '運営チーム',
+  'pt-PT': 'a nossa equipa local',
+  'zh-CN': '本地团队',
+  'ko-KR': '지역 안내팀',
+  'ar-SA': 'فريقنا المحلي',
+  'hi-IN': 'हमारी स्थानीय टीम',
+  'pl-PL': 'nasz lokalny zespół',
+  'ru-RU': 'наша местная команда',
+};
+
+const spokenName = (profile) => profile.hubType
+  ? HUB_SPOKEN_NAMES[langOf(profile)] || HUB_SPOKEN_NAMES['en-GB']
+  : profile.label.split(' (')[0];
+
 const fillTemplate = (template, values) => template
   .replace(/\{p\}/g, values.prefix)
   .replace(/\{n\}/g, String(values.number))
@@ -452,10 +548,11 @@ const buildAnnouncement = (type, profile, hubType = 'train') => {
   const positive = pick(POSITIVE_THEMES);
   const event = pick(PARK_EVENTS);
   const localPlace = pick(HUB_PLACES[hubType] || HUB_PLACES.train);
-  const sameLanguagePartners = VOICE_PROFILES.filter((candidate) => candidate.id !== profile.id && candidate.lang === profile.lang);
-  const partner = pick(sameLanguagePartners.length ? sameLanguagePartners : VOICE_PROFILES.filter((candidate) => candidate.id !== profile.id));
-  const announcerName = profile.label.split(' (')[0];
-  const partnerName = partner.label.split(' (')[0];
+  const hubVoiceProfiles = getHubVoiceProfiles(hubType);
+  const sameLanguagePartners = hubVoiceProfiles.filter((candidate) => candidate.id !== profile.id && candidate.lang === profile.lang);
+  const partner = pick(sameLanguagePartners.length ? sameLanguagePartners : hubVoiceProfiles.filter((candidate) => candidate.id !== profile.id));
+  const announcerName = spokenName(profile);
+  const partnerName = spokenName(partner);
   const toneLabels = { warm: 'chaleureuse', proud: 'fière', soft: 'douce', energetic: 'énergique', calm: 'calme' };
   const hour = new Date().getHours();
   const eventTime = hour < event.startHour ? `à ${String(event.startHour).padStart(2, '0')}:00` : hour < event.endHour ? `ouvert maintenant jusqu’à ${String(event.endHour).padStart(2, '0')}:00` : `demain à ${String(event.startHour).padStart(2, '0')}:00`;
@@ -511,17 +608,18 @@ const recent = [];
 const recentSignatures = [];
 const REMEMBER = 400;
 
-const profilesForPreference = (options = {}) => {
+const profilesForPreference = (options = {}, hubType = 'train') => {
   const preferences = { ...announcementPreferences, ...options };
+  const hubVoiceProfiles = getHubVoiceProfiles(hubType);
   if (preferences.voiceId && preferences.voiceId !== 'auto') {
-    const selected = VOICE_PROFILES.find((profile) => profile.id === preferences.voiceId);
-    if (selected) return [selected];
+    const selected = hubVoiceProfiles.find((profile) => profile.id === preferences.voiceId);
+    if (selected && (preferences.language === 'auto' || selected.lang === preferences.language)) return [selected];
   }
   if (preferences.language && preferences.language !== 'auto') {
-    const selected = VOICE_PROFILES.filter((profile) => profile.lang === preferences.language);
+    const selected = hubVoiceProfiles.filter((profile) => profile.lang === preferences.language);
     if (selected.length) return selected;
   }
-  return VOICE_PROFILES;
+  return hubVoiceProfiles;
 };
 
 export const getRandomHubAnnouncement = (type, hubType = 'train', options = {}) => {
@@ -532,7 +630,7 @@ export const getRandomHubAnnouncement = (type, hubType = 'train', options = {}) 
   for (let attempt = 0; attempt < 12; attempt += 1) {
     // Une annonce sur quatre est humoristique, même pour un type demandé.
     const finalType = attempt === 0 && wantedType !== 'fun' && Math.random() < 0.25 ? 'fun' : wantedType;
-    const profile = pick(profilesForPreference(options));
+    const profile = pick(profilesForPreference(options, hubType));
     const announcement = buildAnnouncement(finalType, profile, hubType);
     const signature = `${announcement.theme}:${announcement.voiceProfile.id}:${announcement.text.slice(0, 42)}`;
     if (!recent.includes(announcement.text) && !recentSignatures.includes(signature)) {
@@ -544,7 +642,7 @@ export const getRandomHubAnnouncement = (type, hubType = 'train', options = {}) 
     }
   }
 
-  return buildAnnouncement(wantedType, pick(profilesForPreference(options)), hubType);
+  return buildAnnouncement(wantedType, pick(profilesForPreference(options, hubType)), hubType);
 };
 
 export const getRandomTrainAnnouncement = (type, options = {}) => getRandomHubAnnouncement(type, 'train', options);
