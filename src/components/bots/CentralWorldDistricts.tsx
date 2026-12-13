@@ -1,6 +1,10 @@
-import { useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { siteModeCategories } from "@/data/siteModeCategories";
+import FerryTrainCityPlaza from "@/components/FerryTrainCityPlaza";
+import { Foam, Ocean } from "@/components/FerryOcean";
+import { StudioPeople } from "./StudioPeople";
 import type { StudioPalette } from "./studioPalette";
 
 type Props = {
@@ -9,6 +13,7 @@ type Props = {
   palette: StudioPalette;
   animate: boolean;
   detailScale?: number;
+  onSelectCategory?: (categoryId: string) => void;
 };
 
 type DistrictId = "gaming" | "cinema" | "music" | "sport" | "pets" | "exploration" | "racing" | "anime" | "nature" | "creation";
@@ -17,7 +22,9 @@ type Vec3 = [number, number, number];
 
 const CITY_RADIUS = 145;
 const ROAD_END = 120;
+const ROAD_START = 84;
 const RING_RADIUS = 108;
+const ISLAND_RADIUS = 240;
 const DISTRICTS: District[] = [
   { id: "gaming", angle: 0, name: "gaming" },
   { id: "cinema", angle: 36, name: "cinema" },
@@ -46,6 +53,123 @@ export function getCentralWorldDistrictTarget(categoryId: string): [number, numb
   return target ? [target[0], 8, target[2]] : [0, 0, 0];
 }
 
+function blendHex(from: string, to: string, amount: number) {
+  return `#${new THREE.Color(from).lerp(new THREE.Color(to), amount).getHexString()}`;
+}
+
+function getDistrictPalette(palette: StudioPalette, id: DistrictId): StudioPalette {
+  const category = siteModeCategories.find((item) => item.id === id);
+  if (!category) return palette;
+  const [accent, secondary] = category.colors[0];
+  return {
+    ...palette,
+    white: blendHex(palette.white, accent, 0.28),
+    stone: blendHex(palette.stone, secondary, 0.42),
+    joint: blendHex(palette.joint, secondary, 0.22),
+    metal: blendHex(palette.metal, accent, 0.34),
+    mint: secondary,
+    cyan: accent,
+    rose: secondary,
+    gold: blendHex(palette.gold, accent, 0.52),
+    ink: blendHex(palette.ink, accent, 0.2),
+    grass: blendHex(palette.grass, secondary, 0.3),
+  };
+}
+
+function SkyDome({ palette }: { palette: StudioPalette }) {
+  const material = useMemo(() => new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    fog: false,
+    uniforms: {
+      topColor: { value: new THREE.Color(palette.cyan).lerp(new THREE.Color(palette.white), 0.32) },
+      horizonColor: { value: new THREE.Color(palette.gold).lerp(new THREE.Color(palette.rose), 0.36) },
+      lowerColor: { value: new THREE.Color(palette.grass).lerp(new THREE.Color(palette.white), 0.58) },
+    },
+    vertexShader: `
+      varying vec3 vDirection;
+      void main() {
+        vDirection = normalize(position);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 topColor;
+      uniform vec3 horizonColor;
+      uniform vec3 lowerColor;
+      varying vec3 vDirection;
+      void main() {
+        float height = clamp((vDirection.y + 0.22) / 1.05, 0.0, 1.0);
+        vec3 color = mix(lowerColor, horizonColor, smoothstep(0.0, 0.43, height));
+        color = mix(color, topColor, smoothstep(0.43, 1.0, height));
+        gl_FragColor = vec4(color, 1.0);
+      }
+    `,
+  }), [palette.cyan, palette.gold, palette.grass, palette.rose, palette.white]);
+
+  return (
+    <mesh material={material} renderOrder={-1000} frustumCulled={false}>
+      <sphereGeometry args={[850, 32, 24]} />
+    </mesh>
+  );
+}
+
+type CloudPuff = { x: number; y: number; z: number; size: number; speed: number; offset: Vec3; puffScale: number };
+
+function MovingClouds({ palette, animate }: { palette: StudioPalette; animate: boolean }) {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const puffs = useMemo<CloudPuff[]>(() => {
+    const offsets: Array<[number, number, number, number]> = [
+      [0, 0, 0, 1.25], [1.1, 0.04, 0.06, 0.88], [-1.05, -0.02, -0.08, 0.96],
+      [0.42, 0.28, 0.03, 0.82], [-0.38, 0.25, -0.04, 0.75],
+    ];
+    return Array.from({ length: 10 }, (_, cloudIndex) => {
+      const x = -480 + ((cloudIndex * 191) % 960);
+      const z = -430 + ((cloudIndex * 317) % 860);
+      const size = 8 + (cloudIndex % 4) * 2.4;
+      return offsets.map(([ox, oy, oz, puffScale]) => ({
+        x, y: 76 + (cloudIndex % 3) * 11, z, size,
+        speed: 0.7 + (cloudIndex % 4) * 0.16,
+        offset: [ox, oy, oz] as Vec3,
+        puffScale,
+      }));
+    }).flat();
+  }, []);
+
+  const updateClouds = useCallback((time: number) => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    puffs.forEach((puff, index) => {
+      const driftX = ((puff.x + time * puff.speed + 520) % 1040) - 520;
+      dummy.position.set(
+        driftX + puff.offset[0] * puff.size,
+        puff.y + puff.offset[1] * puff.size,
+        puff.z + puff.offset[2] * puff.size,
+      );
+      dummy.scale.set(puff.size * 1.25 * puff.puffScale, puff.size * 0.56 * puff.puffScale, puff.size * 0.82 * puff.puffScale);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(index, dummy.matrix);
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+  }, [dummy, puffs]);
+
+  useEffect(() => {
+    updateClouds(0);
+  }, [updateClouds]);
+
+  useFrame(({ clock }) => {
+    if (animate) updateClouds(clock.elapsedTime);
+  });
+
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, puffs.length]} frustumCulled={false}>
+      <sphereGeometry args={[1, 10, 8]} />
+      <meshStandardMaterial color={palette.white} roughness={1} transparent opacity={0.78} depthWrite={false} />
+    </instancedMesh>
+  );
+}
+
 function Box({ at, size, color, roughness = 0.68, metalness = 0.08, castShadow = false }: {
   at: Vec3; size: Vec3; color: string; roughness?: number; metalness?: number; castShadow?: boolean;
 }) {
@@ -66,6 +190,76 @@ function GlowPanel({ at, size, color }: { at: Vec3; size: Vec3; color: string })
   return <mesh position={at}>
     <boxGeometry args={size} />
     <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.65} metalness={0.24} roughness={0.3} />
+  </mesh>;
+}
+
+function IslandTerrain({ palette }: { palette: StudioPalette }) {
+  const geometry = useMemo(() => {
+    const segments = 160;
+    const rings = 48;
+    const vertices = [0, 0, 0];
+    const indices: number[] = [];
+    const ridgePeaks = [
+      [-76, -205, 3.2, 36, 30],
+      [76, -207, 3.5, 36, 32],
+      [-184, -120, 3, 32, 40],
+      [186, -116, 3.2, 34, 42],
+      [-74, 205, 3.4, 40, 34],
+      [165, 160, 2.8, 38, 42],
+    ];
+
+    const terrainHeight = (x: number, z: number, radius: number) => {
+      const coast = THREE.MathUtils.smoothstep(radius, 174, ISLAND_RADIUS);
+      const shoulder = 0.42 * coast;
+      const ridges = ridgePeaks.reduce((height, [peakX, peakZ, peak, width, depth]) => {
+        const dx = (x - peakX) / width;
+        const dz = (z - peakZ) / depth;
+        return height + peak * Math.exp(-(dx * dx + dz * dz));
+      }, 0);
+      const rolling = coast * (0.12 + Math.sin(x * 0.035 + z * 0.022) * 0.12);
+      return shoulder + ridges + rolling;
+    };
+
+    for (let ring = 1; ring <= rings; ring++) {
+      const radius = ISLAND_RADIUS * ring / rings;
+      for (let segment = 0; segment < segments; segment++) {
+        const angle = segment / segments * Math.PI * 2;
+        const x = Math.sin(angle) * radius;
+        const z = Math.cos(angle) * radius;
+        vertices.push(x, terrainHeight(x, z, radius), z);
+      }
+    }
+
+    const firstRing = 1;
+    for (let segment = 0; segment < segments; segment++) {
+      const next = (segment + 1) % segments;
+      indices.push(0, firstRing + segment, firstRing + next);
+    }
+    for (let ring = 1; ring < rings; ring++) {
+      const innerStart = 1 + (ring - 1) * segments;
+      const outerStart = 1 + ring * segments;
+      for (let segment = 0; segment < segments; segment++) {
+        const next = (segment + 1) % segments;
+        const inner = innerStart + segment;
+        const innerNext = innerStart + next;
+        const outer = outerStart + segment;
+        const outerNext = outerStart + next;
+        indices.push(inner, outer, outerNext, inner, outerNext, innerNext);
+      }
+    }
+
+    const terrain = new THREE.BufferGeometry();
+    terrain.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
+    terrain.setIndex(indices);
+    terrain.computeVertexNormals();
+    terrain.computeBoundingSphere();
+    return terrain;
+  }, []);
+
+  useEffect(() => () => geometry.dispose(), [geometry]);
+
+  return <mesh geometry={geometry} position={[0, -0.18, 0]} receiveShadow>
+    <meshStandardMaterial color={palette.grass} roughness={0.96} />
   </mesh>;
 }
 
@@ -302,6 +496,42 @@ function Landmark({ id, palette, variant, detail }: { id: DistrictId; palette: S
   }
 }
 
+function BuildingWindows({ width, height, color }: { width: number; height: number; color: string }) {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const windows = useMemo(() => {
+    const columns = Math.max(2, Math.min(4, Math.floor(width / 2.6)));
+    const rows = Math.max(1, Math.min(5, Math.floor(height / 3.2)));
+    return Array.from({ length: columns * rows }, (_, index) => {
+      const column = index % columns;
+      const row = Math.floor(index / columns);
+      return {
+        x: (column - (columns - 1) / 2) * (width / (columns + 1)),
+        y: 1.7 + row * Math.max(2.1, (height - 3.4) / Math.max(1, rows - 1)),
+      };
+    });
+  }, [height, width]);
+
+  useEffect(() => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    const dummy = new THREE.Object3D();
+    windows.forEach((window, index) => {
+      dummy.position.set(window.x, window.y, 3.57);
+      dummy.scale.set(0.72, 0.9, 0.06);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(index, dummy.matrix);
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+  }, [windows]);
+
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, windows.length]}>
+      <boxGeometry args={[1, 1, 1]} />
+      <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.16} roughness={0.38} />
+    </instancedMesh>
+  );
+}
+
 function DistrictFabric({ id, palette, detail }: { id: DistrictId; palette: StudioPalette; detail: number }) {
   const buildings = useMemo(() => Array.from({ length: Math.max(2, Math.round(4 * detail)) }, (_, i) => {
     const side = i % 2 ? 1 : -1;
@@ -315,9 +545,78 @@ function DistrictFabric({ id, palette, detail }: { id: DistrictId; palette: Stud
     {buildings.map((building, i) => <group key={`${id}-block-${i}`} position={[building.x, 0, building.z]}>
       <Box at={[0, building.height / 2, 0]} size={[building.width, building.height, 7]} color={building.color} castShadow />
       <Box at={[0, building.height + 0.35, 0]} size={[building.width + 0.6, 0.7, 7.6]} color={palette.metal} />
-      <GlowPanel at={[0, building.height * 0.52, 3.56]} size={[building.width * 0.72, 0.24, 0.08]} color={i % 2 ? palette.gold : palette.cyan} />
+      <BuildingWindows width={building.width} height={building.height} color={i % 2 ? palette.gold : palette.cyan} />
     </group>)}
   </group>;
+}
+
+type Visitor = { phase: number; radius: number; pace: number };
+
+function DistrictVisitors({ palette, count, animate }: { palette: StudioPalette; count: number; animate: boolean }) {
+  const bodies = useRef<THREE.InstancedMesh>(null);
+  const heads = useRef<THREE.InstancedMesh>(null);
+  const visitors = useMemo<Visitor[]>(
+    () => Array.from({ length: count }, (_, index) => ({
+      phase: index * Math.PI * 2 / count,
+      radius: 11 + (index % 3) * 2.2,
+      pace: 0.1 + (index % 4) * 0.018,
+    })),
+    [count],
+  );
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+
+  const updateVisitors = useCallback((time: number) => {
+    const bodyMesh = bodies.current;
+    const headMesh = heads.current;
+    if (!bodyMesh || !headMesh) return;
+    visitors.forEach((visitor, index) => {
+      const angle = visitor.phase + time * visitor.pace;
+      const x = Math.cos(angle) * visitor.radius;
+      const z = Math.sin(angle) * visitor.radius + 2;
+      dummy.position.set(x, 0.88, z);
+      dummy.rotation.set(0, -angle + Math.PI / 2, 0);
+      dummy.scale.set(0.82, 0.92, 0.68);
+      dummy.updateMatrix();
+      bodyMesh.setMatrixAt(index, dummy.matrix);
+      dummy.position.set(x, 1.72 + Math.sin(angle * 2) * 0.025, z);
+      dummy.scale.setScalar(0.34);
+      dummy.updateMatrix();
+      headMesh.setMatrixAt(index, dummy.matrix);
+    });
+    bodyMesh.instanceMatrix.needsUpdate = true;
+    headMesh.instanceMatrix.needsUpdate = true;
+  }, [dummy, visitors]);
+
+  useEffect(() => {
+    const bodyMesh = bodies.current;
+    const headMesh = heads.current;
+    if (!bodyMesh || !headMesh) return;
+    const outfits = [palette.cyan, palette.rose, palette.gold, palette.mint, palette.metal];
+    visitors.forEach((_, index) => {
+      bodyMesh.setColorAt(index, new THREE.Color(outfits[index % outfits.length]));
+      headMesh.setColorAt(index, new THREE.Color([palette.skin, palette.skinLight, palette.skinWarm, palette.skinDeep][index % 4]));
+    });
+    if (bodyMesh.instanceColor) bodyMesh.instanceColor.needsUpdate = true;
+    if (headMesh.instanceColor) headMesh.instanceColor.needsUpdate = true;
+    updateVisitors(0);
+  }, [palette, updateVisitors, visitors]);
+
+  useFrame(({ clock }) => {
+    if (animate) updateVisitors(clock.elapsedTime);
+  });
+
+  return (
+    <group>
+      <instancedMesh ref={bodies} args={[undefined, undefined, count]} frustumCulled={false}>
+        <capsuleGeometry args={[0.45, 0.72, 3, 7]} />
+        <meshStandardMaterial roughness={0.76} />
+      </instancedMesh>
+      <instancedMesh ref={heads} args={[undefined, undefined, count]} frustumCulled={false}>
+        <sphereGeometry args={[0.5, 10, 8]} />
+        <meshStandardMaterial roughness={0.82} />
+      </instancedMesh>
+    </group>
+  );
 }
 
 function VariantPavilions({ palette, selectedVersion }: { palette: StudioPalette; selectedVersion: number }) {
@@ -339,11 +638,22 @@ function VariantPavilions({ palette, selectedVersion }: { palette: StudioPalette
   </group>;
 }
 
-function District({ district, palette, selected, version, detail }: {
-  district: District; palette: StudioPalette; selected: boolean; version: number; detail: number;
+function District({ district, palette, selected, version, detail, animate, onSelectCategory }: {
+  district: District; palette: StudioPalette; selected: boolean; version: number; detail: number; animate: boolean; onSelectCategory?: (id: string) => void;
 }) {
   const variant = selected ? THREE.MathUtils.clamp(Math.trunc(version), 1, 5) : 0;
-  return <group position={getDistrictCenter(district.angle)} rotation-y={(district.angle + 180) * Math.PI / 180}>
+  return <group
+    position={getDistrictCenter(district.angle)}
+    rotation-y={(district.angle + 180) * Math.PI / 180}
+    onClick={onSelectCategory ? (event) => {
+      event.stopPropagation();
+      onSelectCategory(district.id);
+    } : undefined}
+  >
+    <mesh position={[0, -0.205, 0]} receiveShadow>
+      <boxGeometry args={[48, 0.15, 52]} />
+      <meshStandardMaterial color={palette.joint} roughness={0.88} />
+    </mesh>
     <mesh position={[0, -0.02, 0]} receiveShadow>
       <boxGeometry args={[46, 0.22, 50]} />
       <meshStandardMaterial color={selected ? palette.white : palette.stone} roughness={0.82} />
@@ -355,6 +665,8 @@ function District({ district, palette, selected, version, detail }: {
     <DistrictFabric id={district.id} palette={palette} detail={detail} />
     <Landmark id={district.id} palette={palette} variant={variant} detail={detail} />
     <VariantPavilions palette={palette} selectedVersion={selected ? variant : 0} />
+    <DistrictVisitors palette={palette} count={selected ? 2 : Math.max(2, Math.round(3 * detail))} animate={animate} />
+    {selected && <StudioPeople count={3} audioLinked={false} palette={palette} variant={version} animate={animate} living />}
     <group position={[0, 0, -18]}>
       {[-4, 4].map((x) => <Column key={x} at={[x, 2, 0]} height={4} radius={0.18} color={palette.metal} />)}
       <Box at={[0, 4.15, 0]} size={[8.5, 0.22, 0.4]} color={selected ? palette.gold : palette.white} />
@@ -365,18 +677,15 @@ function District({ district, palette, selected, version, detail }: {
 function CityRoads({ palette, districts }: { palette: StudioPalette; districts: District[] }) {
   const avenueSegments = useMemo(() => districts.map(({ id, angle }) => {
     const radians = angle * Math.PI / 180;
-    const length = ROAD_END - RING_RADIUS;
-    const centerRadius = (ROAD_END + RING_RADIUS) / 2;
+    const length = ROAD_END - ROAD_START;
+    const centerRadius = (ROAD_END + ROAD_START) / 2;
     const yaw = radians;
     const x = Math.sin(radians) * centerRadius;
     const z = Math.cos(radians) * centerRadius;
     return { id, x, z, yaw, length };
   }), [districts]);
   return <group>
-    <mesh position={[0, -0.18, 0]} receiveShadow>
-      <planeGeometry args={[360, 360]} />
-      <meshStandardMaterial color={palette.grass} roughness={0.96} />
-    </mesh>
+    <IslandTerrain palette={palette} />
     {avenueSegments.map((road) => <group key={road.id} position={[road.x, -0.04, road.z]} rotation-y={road.yaw}>
       <Box at={[0, 0, 0]} size={[8, 0.14, road.length]} color={palette.ink} roughness={0.92} />
       <Box at={[-5.5, 0.01, 0]} size={[2.2, 0.16, road.length]} color={palette.stone} />
@@ -397,6 +706,10 @@ function CityRoads({ palette, districts }: { palette: StudioPalette; districts: 
       <ringGeometry args={[RING_RADIUS - 0.18, RING_RADIUS + 0.18, 160]} />
       <meshStandardMaterial color={palette.white} roughness={0.75} />
     </mesh>
+    {[107.1, 108.9].map((radius) => <mesh key={radius} position={[0, 0.06, 0]} rotation-x={-Math.PI / 2}>
+      <ringGeometry args={[radius - 0.09, radius + 0.09, 160]} />
+      <meshStandardMaterial color={palette.metal} metalness={0.82} roughness={0.28} />
+    </mesh>)}
     <mesh position={[0, 0.005, 0]} rotation-x={-Math.PI / 2}>
       <ringGeometry args={[RING_RADIUS - 7, RING_RADIUS - 4, 160]} />
       <meshStandardMaterial color={palette.stone} roughness={0.88} />
@@ -404,14 +717,6 @@ function CityRoads({ palette, districts }: { palette: StudioPalette; districts: 
     <mesh position={[0, 0.005, 0]} rotation-x={-Math.PI / 2}>
       <ringGeometry args={[RING_RADIUS + 4, RING_RADIUS + 7, 160]} />
       <meshStandardMaterial color={palette.stone} roughness={0.88} />
-    </mesh>
-    <mesh position={[0, -0.01, 0]} receiveShadow>
-      <cylinderGeometry args={[15, 15, 0.28, 64]} />
-      <meshStandardMaterial color={palette.white} roughness={0.68} />
-    </mesh>
-    <mesh position={[0, 0.15, 0]} rotation-x={-Math.PI / 2}>
-      <ringGeometry args={[9.5, 10, 64]} />
-      <meshStandardMaterial color={palette.gold} metalness={0.5} roughness={0.28} />
     </mesh>
   </group>;
 }
@@ -428,57 +733,117 @@ function MovingShuttle({ palette, animate }: { palette: StudioPalette; animate: 
   });
   return <group ref={ref} position={[0, 0.08, RING_RADIUS]}>
     <Box at={[0, 0.8, 0]} size={[2.8, 1.3, 4.8]} color={palette.white} castShadow />
-    <Box at={[0, 1.3, 2.43]} size={[2.2, 0.55, 0.08]} color={palette.cyan} metalness={0.25} />
+    <Box at={[0, 0.92, 0]} size={[2.86, 0.52, 4.15]} color={palette.white} roughness={0.34} />
+    <Box at={[0, 0.82, 2.43]} size={[2.2, 0.62, 0.08]} color={palette.cyan} metalness={0.25} />
     <Box at={[0, 0.2, 0]} size={[2.2, 0.22, 4]} color={palette.rose} />
-    {[-1, 1].map((side) => <Box key={side} at={[side * 1.45, 0.32, 0]} size={[0.18, 0.42, 3.2]} color={palette.ink} />)}
+    {[-1, 1].map((side) => <group key={side}>
+      <Box at={[side * 1.42, 1.04, -0.3]} size={[0.08, 0.52, 2.7]} color={palette.cyan} roughness={0.18} metalness={0.2} />
+      {[-1.45, 1.45].map((wheel) => <mesh key={wheel} position={[side * 1.35, 0.25, wheel]} rotation-z={Math.PI / 2}>
+        <cylinderGeometry args={[0.29, 0.29, 0.16, 12]} />
+        <meshStandardMaterial color={palette.ink} roughness={0.7} />
+      </mesh>)}
+    </group>)}
+    <Box at={[-0.72, 1.48, 2.46]} size={[0.26, 0.18, 0.08]} color={palette.gold} />
+    <Box at={[0.72, 1.48, 2.46]} size={[0.26, 0.18, 0.08]} color={palette.gold} />
   </group>;
 }
 
-function ForumFountain({ palette, animate }: { palette: StudioPalette; animate: boolean }) {
-  const ref = useRef<THREE.InstancedMesh>(null);
-  const dummy = useMemo(() => new THREE.Object3D(), []);
+function Harbor({ palette, animate }: { palette: StudioPalette; animate: boolean }) {
+  const boat = useRef<THREE.Group>(null);
+
   useFrame(({ clock }) => {
-    const mesh = ref.current;
-    if (!animate || !mesh) return;
-    for (let i = 0; i < 24; i++) {
-      const cycle = (clock.elapsedTime * 0.28 + i / 24) % 1;
-      const angle = i * Math.PI / 12;
-      const radius = 0.5 + cycle * 4.2;
-      dummy.position.set(Math.sin(angle) * radius, 0.3 + Math.sin(cycle * Math.PI) * 1.9, Math.cos(angle) * radius);
-      dummy.scale.set(0.09, 0.15, 0.09);
-      dummy.updateMatrix();
-      mesh.setMatrixAt(i, dummy.matrix);
-    }
-    mesh.instanceMatrix.needsUpdate = true;
+    if (!animate || !boat.current) return;
+    const time = clock.elapsedTime;
+    boat.current.position.set(Math.sin(time * 0.12) * 3.2, -3.05 + Math.sin(time * 0.9) * 0.09, -49 + Math.cos(time * 0.12) * 2.5);
+    boat.current.rotation.y = 0.16 + Math.sin(time * 0.12) * 0.08;
   });
-  return <group>
-    <mesh position={[0, 0.28, 0]}><cylinderGeometry args={[5.4, 5.9, 0.55, 48]} /><meshStandardMaterial color={palette.metal} metalness={0.52} roughness={0.28} /></mesh>
-    <mesh position={[0, 0.57, 0]} rotation-x={-Math.PI / 2}><circleGeometry args={[4.9, 48]} /><meshStandardMaterial color={palette.cyan} metalness={0.35} roughness={0.2} /></mesh>
-    <mesh position={[0, 1.3, 0]}><cylinderGeometry args={[0.35, 0.65, 1.5, 16]} /><meshStandardMaterial color={palette.white} metalness={0.4} /></mesh>
-    <instancedMesh ref={ref} args={[undefined, undefined, 24]} frustumCulled={false}>
-      <sphereGeometry args={[1, 6, 5]} />
-      <meshStandardMaterial color={palette.cyan} emissive={palette.cyan} emissiveIntensity={0.12} roughness={0.16} />
-    </instancedMesh>
+
+  return <group position={[0, 0, -232]}>
+    <Box at={[0, -1.82, -5]} size={[86, 3.75, 4]} color={palette.stone} castShadow />
+    <Box at={[0, 0.04, 25]} size={[84, 0.22, 16]} color={palette.gold} />
+    <Box at={[0, 0.2, 21]} size={[14, 0.18, 11]} color={palette.white} />
+    {Array.from({ length: 7 }, (_, index) => (
+      <Box
+        key={`harbor-step-${index}`}
+        at={[0, 0.08 - index * 0.48, 17 - index * 6]}
+        size={[12, 0.28, 7]}
+        color={index % 2 ? palette.stone : palette.metal}
+      />
+    ))}
+    <Box at={[0, -3.05, -31]} size={[20, 0.42, 12]} color={palette.stone} castShadow />
+    <Box at={[0, -3.34, -54]} size={[13, 0.35, 32]} color={palette.gold} castShadow />
+    {[-7.5, 7.5].map((x) => <group key={`pier-${x}`}>
+      <Box at={[x, -3.05, -39]} size={[0.34, 0.28, 19]} color={palette.metal} />
+      {[-35, -44, -55, -66].map((z) => <Column key={z} at={[x, -5.15, z]} height={2.9} radius={0.3} color={palette.ink} />)}
+      <Column at={[x, -3.05, -66]} height={0.9} radius={0.62} color={palette.gold} />
+    </group>)}
+    <group position={[23, 0.2, 19]}>
+      <Box at={[0, 2.1, 0]} size={[13, 4.2, 9]} color={palette.white} castShadow />
+      <Box at={[0, 4.35, 0]} size={[14, 0.4, 10]} color={palette.rose} />
+      <Box at={[0, 2.15, 4.58]} size={[5.2, 1.8, 0.14]} color={palette.cyan} roughness={0.2} />
+      <Box at={[-4.5, 2.1, 4.58]} size={[2.1, 2.6, 0.14]} color={palette.metal} />
+      <Box at={[4.5, 2.1, 4.58]} size={[2.1, 2.6, 0.14]} color={palette.metal} />
+      <Box at={[0, 4.7, 0]} size={[1.8, 0.3, 1.8]} color={palette.gold} />
+    </group>
+    <group position={[16, -3.05, -27]}>
+      <Column at={[0, 3.5, 0]} height={7} radius={0.32} color={palette.metal} />
+      <Box at={[0, 7.1, 0]} size={[13, 0.42, 0.5]} color={palette.gold} />
+      <Box at={[5.6, 5.2, 0]} size={[0.38, 4.2, 0.38]} color={palette.metal} />
+      <Box at={[13, -0.45, -8]} size={[6, 1.2, 7]} color={palette.rose} />
+      <Box at={[13, -0.45, -1]} size={[6, 1.2, 7]} color={palette.cyan} />
+    </group>
+    <group ref={boat} position={[0, -3.05, -49]}>
+      <mesh position={[0, 0.27, 0]} scale={[3.5, 0.46, 1.28]} castShadow>
+        <sphereGeometry args={[1, 16, 10]} />
+        <meshStandardMaterial color={palette.rose} metalness={0.28} roughness={0.35} />
+      </mesh>
+      <Box at={[0, 0.58, 0]} size={[5.3, 0.18, 2.2]} color={palette.white} />
+      <Box at={[0, 1.12, -0.32]} size={[2.6, 0.92, 1.72]} color={palette.white} castShadow />
+      <Box at={[0, 1.13, 0.56]} size={[1.8, 0.46, 0.1]} color={palette.cyan} roughness={0.2} />
+      <Box at={[-1.85, 0.9, 0.04]} size={[0.12, 0.45, 1.2]} color={palette.gold} />
+      <Box at={[1.85, 0.9, 0.04]} size={[0.12, 0.45, 1.2]} color={palette.gold} />
+      <Column at={[0, 1.95, -0.55]} height={0.9} radius={0.07} color={palette.gold} />
+    </group>
+    {[-29, -21, 21, 29].map((x) => <group key={`mooring-${x}`} position={[x, -3.15, -33]}>
+      <Column at={[0, 0.7, 0]} height={1.4} radius={0.34} color={palette.ink} />
+      <mesh position={[0, 1.5, 0]}><torusGeometry args={[0.42, 0.12, 8, 18]} /><meshStandardMaterial color={palette.rose} /></mesh>
+    </group>)}
   </group>;
 }
 
-export function CentralWorldDistricts({ activeCategory, version, palette, animate, detailScale = 1 }: Props) {
+export function CentralWorldDistricts({ activeCategory, version, palette, animate, detailScale = 1, onSelectCategory }: Props) {
   const detail = THREE.MathUtils.clamp(detailScale, 0, 1);
   const districts = useMemo(() => DISTRICTS, []);
+  const districtPalettes = useMemo(
+    () => new Map(districts.map((district) => [district.id, getDistrictPalette(palette, district.id)])),
+    [districts, palette],
+  );
+  const activePalette = districtPalettes.get(activeCategory as DistrictId) ?? palette;
   return <group>
-    <CityRoads palette={palette} districts={districts} />
-    <Box at={[60, -0.04, 25.5]} size={[4, 0.12, 29]} color={palette.stone} />
-    <group position={[60, 0, 40]}>
-      <ForumFountain palette={palette} animate={animate} />
-    </group>
+    <Ocean tod={0.5} qualityBoost={detail > 0.85} animate={animate} />
+    <Foam position={[0, 0, -ISLAND_RADIUS]} qualityBoost={detail > 0.85} animate={animate} />
+    <SkyDome palette={activePalette} />
+    <MovingClouds palette={activePalette} animate={animate} />
+    <CityRoads palette={activePalette} districts={districts} />
+    <Harbor palette={activePalette} animate={animate} />
+    <FerryTrainCityPlaza
+      night={false}
+      position={[0, -0.73, 65]}
+      scale={[0.65, 0.65, 0.65]}
+      isMobile={detail < 0.68}
+      compactScene={detail < 0.9}
+      animationsEnabled={false}
+    />
     {districts.map((district) => <District
       key={district.id}
       district={district}
-      palette={palette}
+      palette={districtPalettes.get(district.id) ?? palette}
       selected={district.id === activeCategory}
       version={version}
       detail={detail}
+      animate={animate}
+      onSelectCategory={onSelectCategory}
     />)}
-    <MovingShuttle palette={palette} animate={animate} />
+    <MovingShuttle palette={activePalette} animate={animate} />
   </group>;
 }
