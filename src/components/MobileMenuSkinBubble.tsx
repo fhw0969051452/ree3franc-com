@@ -155,21 +155,29 @@ export const MobileMenuSkinBubble = () => {
                 onClick={() => pick(p)}
                 title={p.label}
                 aria-label={p.label}
-                className={`relative h-11 w-full overflow-hidden rounded-lg border transition-transform hover:scale-105 ${
+                data-no-glass
+                data-rgb-exclude="true"
+                className={`mobile-menu-skin-swatch relative h-11 w-full overflow-hidden rounded-lg border transition-transform hover:scale-105 ${
                   active === p.key ? "ring-2 ring-primary ring-offset-1 ring-offset-card" : ""
                 }`}
                 style={{
-                  background: `${p.panel}, repeating-conic-gradient(hsl(var(--muted)) 0% 25%, hsl(var(--background)) 0% 50%) 0 0 / 10px 10px`,
+                  backgroundImage: "repeating-conic-gradient(hsl(var(--muted)) 0% 25%, hsl(var(--background)) 0% 50%)",
+                  backgroundSize: "10px 10px",
                   borderColor: p.border,
                 }}
               >
+                <span
+                  className="mobile-menu-skin-swatch-preview pointer-events-none absolute inset-0"
+                  style={{ background: p.panel }}
+                  aria-hidden="true"
+                />
                 {/* Miniature : mini-section + lignes de texte */}
                 <span
-                  className="absolute inset-x-1 top-1 h-3 rounded-[3px]"
+                  className="mobile-menu-skin-swatch-section pointer-events-none absolute inset-x-1 top-1 z-10 h-3 rounded-[3px]"
                   style={{ background: p.section, border: `1px solid ${p.border}` }}
                 />
-                <span className="absolute inset-x-2 bottom-2 h-[3px] rounded-full" style={{ background: p.text }} />
-                <span className="absolute inset-x-2 bottom-4 h-[3px] w-1/2 rounded-full opacity-70" style={{ background: p.text }} />
+                <span className="mobile-menu-skin-swatch-line pointer-events-none absolute inset-x-2 bottom-2 z-10 h-[3px] rounded-full" style={{ background: p.text }} />
+                <span className="mobile-menu-skin-swatch-line pointer-events-none absolute inset-x-2 bottom-4 z-10 h-[3px] w-1/2 rounded-full opacity-70" style={{ background: p.text }} />
               </button>
             ))}
           </div>

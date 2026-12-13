@@ -672,6 +672,7 @@ export const Navbar = () => {
                 <HelpBubble label={menuText(locale, "appearance")} hint={menuText(locale, "appearance")}>
                   <ThemeSwitcher />
                 </HelpBubble>
+                <MobileMenuSkinBubble />
               </div>
               <HelpBubble
                 label={menuText(locale, "backgroundMedia")}

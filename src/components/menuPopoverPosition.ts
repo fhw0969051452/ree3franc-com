@@ -26,12 +26,18 @@ export const getMenuPopoverPosition = (
     Math.max(bounds.left, triggerRect.right - width),
     bounds.right - width,
   );
-  const top = triggerRect.bottom + gap;
+  const belowTop = triggerRect.bottom + gap;
+  const availableBelow = Math.max(0, bounds.bottom - belowTop);
+  const availableAbove = Math.max(0, triggerRect.top - gap - bounds.top);
+  const contentHeight = Math.max(panel.scrollHeight, panel.getBoundingClientRect().height);
+  const placeAbove = availableBelow < contentHeight && availableAbove > availableBelow;
+  const availableHeight = placeAbove ? availableAbove : availableBelow;
+  const maxHeight = Math.max(0, Math.min(contentHeight, availableHeight));
 
   return {
-    top,
+    top: placeAbove ? triggerRect.top - gap - maxHeight : belowTop,
     left,
     width,
-    maxHeight: Math.max(0, Math.min(panel.scrollHeight, bounds.bottom - top)),
+    maxHeight,
   };
 };

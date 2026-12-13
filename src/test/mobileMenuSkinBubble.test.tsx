@@ -46,6 +46,10 @@ it("renders the palette outside clipping containers and applies a selected menu 
   expect(Number.parseFloat(panel.style.top)).toBe(256);
   expect(Number.parseFloat(panel.style.left)).toBe(12);
   expect(Number.parseFloat(panel.style.width)).toBe(300);
+  const pearlSwatch = screen.getByRole("button", { name: "Perle" });
+  expect(pearlSwatch.dataset.noGlass).toBe("true");
+  expect(pearlSwatch.className).toContain("swatch");
+  expect(pearlSwatch.querySelector<HTMLElement>(".mobile-menu-skin-swatch-preview")?.style.background).toContain("rgba");
   fireEvent.click(screen.getByRole("button", { name: "Perle" }));
   expect(document.documentElement.style.getPropertyValue("--mnav-panel")).toBe("rgba(255,255,255,0.20)");
 });
