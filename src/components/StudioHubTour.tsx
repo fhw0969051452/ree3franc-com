@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
-import { Building2, Pause, Play, RotateCw } from "lucide-react";
+import { Building2, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CentralWorldDistricts, getCentralWorldDistrictTarget } from "@/components/bots/CentralWorldDistricts";
 import { readStudioPalette } from "@/components/bots/studioPalette";
@@ -19,24 +19,20 @@ const COPY = {
   fr: {
     title: "Hubs importants",
     intro: "Explorez les univers de Central 20158 directement depuis le Studio IA.",
-    current: "Hub à l’écran",
     selection: "Choisir un hub",
     auto: "Défilement auto · 30 s",
     free: "Défilement libre",
     stop: "Arrêter le défilement automatique",
     resume: "Reprendre le défilement automatique",
-    interval: "Un autre hub est choisi toutes les 30 secondes.",
   },
   en: {
     title: "Featured hubs",
     intro: "Explore the Central 20158 worlds directly from AI Studio.",
-    current: "Hub on screen",
     selection: "Choose a hub",
     auto: "Auto-scroll · 30 s",
     free: "Free selection",
     stop: "Stop automatic scrolling",
     resume: "Resume automatic scrolling",
-    interval: "Another hub is selected every 30 seconds.",
   },
 } as const;
 
@@ -54,9 +50,11 @@ function FocusedHubCamera({ target }: { target: [number, number, number] }) {
     <OrbitControls
       target={target}
       enablePan={false}
+      enableRotate
       enableZoom
       enableDamping
-      dampingFactor={0.08}
+      dampingFactor={0.16}
+      rotateSpeed={1.2}
       minDistance={36}
       maxDistance={220}
       minPolarAngle={Math.PI / 4}
@@ -92,10 +90,16 @@ export function StudioHubTour() {
   const [activeIndex, setActiveIndex] = useState(() => Math.floor(Math.random() * siteModeCategories.length));
   const [autoScroll, setAutoScroll] = useState(true);
   const buttonRefs = useRef(new Map<string, HTMLButtonElement>());
-  const [palette] = useState(() => readStudioPalette());
-  const { threeDSettings, shouldDisableHeavyEffects } = useMobileOptimization();
+  const [palette, setPalette] = useState(readStudioPalette);
+  const { threeDSettings, shouldDisableHeavyEffects, isLowEndDevice, isLowPower, isMobile, isTablet, pixelRatio } = useMobileOptimization();
   const category = siteModeCategories[activeIndex];
   const target = useMemo(() => getCentralWorldDistrictTarget(category.id), [category.id]);
+  const detailScale = isLowEndDevice || isLowPower ? 0.5 : isMobile ? 0.65 : shouldDisableHeavyEffects ? 0.68 : 0.85;
+  const hubDpr = isLowEndDevice ? Math.min(pixelRatio, 0.85) : isLowPower ? Math.min(pixelRatio, 1) : Math.min(pixelRatio, isMobile ? 1.35 : isTablet ? 1.4 : 1.5);
+
+  useEffect(() => {
+    setPalette(readStudioPalette());
+  }, []);
 
   useEffect(() => {
     if (!autoScroll) return;
@@ -139,37 +143,44 @@ export function StudioHubTour() {
       <div className="studio-hub-tour-stage" data-testid="studio-hub-tour-canvas">
         <Canvas
           shadows={Boolean(threeDSettings.shadows)}
-          dpr={threeDSettings.dpr}
+          dpr={hubDpr}
           frameloop="always"
-          gl={{ antialias: Boolean(threeDSettings.antialias), powerPreference: "low-power" }}
+          gl={{ antialias: !isLowEndDevice && !isLowPower, alpha: false, powerPreference: "high-performance" }}
           camera={{ position: [0, 250, 340], fov: 50, near: 0.1, far: 900 }}
+          onCreated={({ gl, scene }) => {
+            gl.setClearColor(palette.white, 1);
+            scene.background = new THREE.Color(palette.white);
+          }}
         >
           <color attach="background" args={[palette.white]} />
           <fog attach="fog" args={[palette.white, 360, 800]} />
-          <hemisphereLight args={[palette.white, palette.stone, 1.6]} />
+          <hemisphereLight args={[palette.white, palette.stone, 1.2]} />
           <directionalLight
             position={[5, 12, 8]}
-            intensity={2.2}
+            intensity={1.6}
             castShadow={!shouldDisableHeavyEffects}
             shadow-mapSize-width={shouldDisableHeavyEffects ? 512 : 1024}
             shadow-mapSize-height={shouldDisableHeavyEffects ? 512 : 1024}
           />
-          <pointLight position={[-8, 4, 6]} color={palette.cyan} intensity={2.4} distance={26} />
-          <pointLight position={[10, 5, -12]} color={palette.rose} intensity={2.1} distance={32} />
-          <CentralWorldDistricts
-            activeCategory={category.id}
-            version={1}
-            palette={palette}
-            animate
-            detailScale={shouldDisableHeavyEffects ? 0.5 : 0.75}
-          />
+          <pointLight position={[-8, 4, 6]} color={palette.cyan} intensity={1.7} distance={26} />
+          <pointLight position={[10, 5, -12]} color={palette.rose} intensity={1.6} distance={32} />
+          <Suspense fallback={null}>
+            <CentralWorldDistricts
+              activeCategory={category.id}
+              version={1}
+              palette={palette}
+              animate
+              detailScale={detailScale}
+              onSelectCategory={(categoryId) => {
+                const selectedIndex = siteModeCategories.findIndex((item) => item.id === categoryId);
+                if (selectedIndex < 0) return;
+                setActiveIndex(selectedIndex);
+                setAutoScroll(false);
+              }}
+            />
+          </Suspense>
           <FocusedHubCamera target={target} />
         </Canvas>
-        <div className="studio-hub-tour-caption" aria-live="polite">
-          <span>{text.current}</span>
-          <strong>{HUB_LABELS[language][activeIndex]}</strong>
-          {autoScroll && <span className="studio-hub-tour-interval"><RotateCw className="h-3.5 w-3.5" /> {text.interval}</span>}
-        </div>
       </div>
 
       <div className="studio-hub-tour-list-wrap">

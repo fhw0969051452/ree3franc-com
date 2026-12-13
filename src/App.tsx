@@ -215,6 +215,7 @@ const AppShell = () => {
 
   const pathname = location.pathname;
   const isHubPreviewRoute = pathname.startsWith("/hub/") || LOCALE_PREFIXES.some((lang) => pathname.startsWith(`/${lang}/hub/`));
+  const isStudioRoute = normalizeRoute(pathname) === "/studio-ia";
   const rootPaths = new Set(["/", ...LOCALE_PREFIXES.map((lang) => `/${lang}`)]);
   const isRootLandingRoute = rootPaths.has(pathname);
   const isCatalogLikeRoute = pathname.startsWith("/selection") || pathname.startsWith("/prochainement") || LOCALE_PREFIXES.some((lang) => pathname.startsWith(`/${lang}/selection`) || pathname.startsWith(`/${lang}/prochainement`));
@@ -230,7 +231,10 @@ const AppShell = () => {
           {!isHubPreviewRoute && <GlobalPiPWidget />}
           <OfflineIndicator />
           <>
-            <Suspense fallback={<div className="grid min-h-[60vh] place-items-center" role="status" aria-live="polite"><span className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-muted-foreground">Chargement de la page…</span></div>}>
+            <Suspense fallback={isStudioRoute
+              ? <div className="studio-route-fallback" aria-hidden="true" />
+              : <div className="grid min-h-[60vh] place-items-center" role="status" aria-live="polite"><span className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-muted-foreground">Chargement de la page…</span></div>
+            }>
               <Routes location={location}>
                 {APP_ROUTES.map((r) => (
                   <Route key={r.path} path={r.path} element={<div className="w-full h-full">{r.element}</div>} />
