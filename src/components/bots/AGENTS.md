@@ -1,1 +1,3 @@
 - Build the hub city procedurally in StudioCity with stops from CITY_SPOTS (studioMotion); dance styles stay local pose functions, so the scene needs no runtime AI.
+- Keep Studio geometry outside asset Suspense and provide palette fallbacks before scoped CSS mounts, so initial rendering cannot wait on optional models or start black.
+- Install development-only source metadata paths on Three host objects when Studio loads; preview-injected hyphenated source markers must not crash R3F, and production objects remain untouched.

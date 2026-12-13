@@ -2,9 +2,11 @@ import * as THREE from "three";
 
 export type StudioWorld = "atrium" | "terrace" | "garden";
 export function readStudioPalette(selector = ".ai-hub-page") {
+  // The route may not have mounted its scoped tokens on the first render yet.
+  const defaults: Record<string, string> = { white: "#ffffff", stone: "#e4e8e5", joint: "#65716f", metal: "#b8c5c1", mint: "#00d99a", cyan: "#20bfcf", rose: "#f09daf", gold: "#e3c176", skin: "#dba985", "skin-light": "#f0d1b5", "skin-deep": "#815239", "skin-warm": "#b87e56", "hair-brown": "#705140", ink: "#293c38", grass: "#86ab8c" };
   const element = document.querySelector(selector);
   const css = getComputedStyle(element ?? document.documentElement);
-  const read = (name: string) => css.getPropertyValue(`--studio-${name}`).trim();
+  const read = (name: string) => css.getPropertyValue(`--studio-${name}`).trim() || defaults[name];
   return {
     white: read("white"), stone: read("stone"), joint: read("joint"), metal: read("metal"),
     mint: read("mint"), cyan: read("cyan"), rose: read("rose"), gold: read("gold"),

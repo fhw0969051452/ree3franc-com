@@ -9,6 +9,7 @@ import { readStudioPalette } from "@/components/bots/studioPalette";
 import { siteModeCategories } from "@/data/siteModeCategories";
 import { useLocale } from "@/contexts/LocaleContext";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
+import { useInView } from "framer-motion";
 
 const HUB_LABELS = {
   fr: ["Jeux vidéo", "Cinéma", "Musique", "Sport", "Animalerie", "Exploration", "Course", "Anime & manga", "Nature", "Création"],
@@ -92,6 +93,8 @@ export function StudioHubTour() {
   const [activeIndex, setActiveIndex] = useState(() => Math.floor(Math.random() * siteModeCategories.length));
   const [autoScroll, setAutoScroll] = useState(true);
   const buttonRefs = useRef(new Map<string, HTMLButtonElement>());
+  const stageRef = useRef<HTMLDivElement>(null);
+  const stageVisible = useInView(stageRef);
   const [palette] = useState(() => readStudioPalette());
   const { threeDSettings, shouldDisableHeavyEffects } = useMobileOptimization();
   const category = siteModeCategories[activeIndex];
@@ -136,11 +139,11 @@ export function StudioHubTour() {
         </Button>
       </header>
 
-      <div className="studio-hub-tour-stage" data-testid="studio-hub-tour-canvas">
+      <div ref={stageRef} className="studio-hub-tour-stage" data-testid="studio-hub-tour-canvas">
         <Canvas
           shadows={Boolean(threeDSettings.shadows)}
           dpr={threeDSettings.dpr}
-          frameloop="always"
+          frameloop={stageVisible ? "always" : "demand"}
           gl={{ antialias: Boolean(threeDSettings.antialias), powerPreference: "low-power" }}
           camera={{ position: [0, 250, 340], fov: 50, near: 0.1, far: 900 }}
         >

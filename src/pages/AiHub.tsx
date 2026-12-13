@@ -2,10 +2,10 @@ import "@fontsource/sora/600.css";
 import "@fontsource/sora/700.css";
 import "@fontsource/manrope/400.css";
 import "@fontsource/manrope/600.css";
-import { Suspense, useEffect, useState } from "react";
-import { Canvas } from "@react-three/fiber";
-import { Lightformer, Environment, OrbitControls } from "@react-three/drei";
-import { AnimatePresence, motion } from "framer-motion";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { AdaptiveDpr, Lightformer, Environment, OrbitControls } from "@react-three/drei";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import { AudioLines, Boxes, CheckCircle2, Compass, LockKeyhole, PlayCircle, Shield, VolumeX, Building2, Waves, TreePine, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StudioPersonaScene, type StudioPersona } from "@/components/bots/BotModels";
@@ -16,6 +16,9 @@ import { readStudioPalette, type StudioPalette, type StudioWorld } from "@/compo
 import { useLocale } from "@/contexts/LocaleContext";
 import { studioSceneText } from "@/lib/studioSceneI18n";
 import { StudioHubTour } from "@/components/StudioHubTour";
+import { installPreviewSourceMetadata } from "@/components/bots/previewSourceMetadata";
+
+installPreviewSourceMetadata();
 
 const PERSONAS: Array<{
   id: StudioPersona;
@@ -36,8 +39,11 @@ export const AiHub = () => {
   const [audioLinked, setAudioLinked] = useState(true);
   const [world, setWorld] = useState<StudioWorld>("atrium");
   const [autoWorld, setAutoWorld] = useState(true);
-  const [palette, setPalette] = useState<StudioPalette | null>(null);
-  useEffect(() => { setPalette(readStudioPalette()); }, []);
+  const [palette] = useState<StudioPalette>(() => readStudioPalette());
+  const [sceneReady, setSceneReady] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const stageVisible = useInView(stageRef);
+  const compactScreen = window.matchMedia("(max-width: 1179px)").matches;
   useEffect(() => {
     if (!autoWorld || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const interval = window.setInterval(() => setWorld(current => current === "atrium" ? "terrace" : current === "terrace" ? "garden" : "atrium"), 35000);
@@ -76,7 +82,7 @@ export const AiHub = () => {
         </div>
 
         <div className="ai-studio-stage">
-          <div className="ai-studio-canvas" data-testid="studio-3d-canvas">
+          <div ref={stageRef} className="ai-studio-canvas" data-testid="studio-3d-canvas" data-scene-ready={sceneReady}>
             <div className="ai-studio-world-controls" role="group" aria-label={sceneText("decors")}>
               {([{ id: "atrium", icon: Building2 }, { id: "terrace", icon: Waves }, { id: "garden", icon: TreePine }] as const).map(place => <Button key={place.id} variant="ghost" size="icon" className={`ai-studio-portal ${world === place.id ? "is-active" : ""}`} title={sceneText(place.id)} aria-label={sceneText(place.id)} aria-pressed={world === place.id} data-testid={`studio-world-${place.id}`} onClick={() => { setWorld(place.id); setAutoWorld(false); }}><place.icon className="h-5 w-5" /></Button>)}
               <Button variant="ghost" size="icon" className={`ai-studio-portal ${autoWorld ? "is-active" : ""}`} title={sceneText("rotate")} aria-label={sceneText("rotate")} aria-pressed={autoWorld} onClick={() => setAutoWorld(value => !value)} data-testid="studio-world-auto"><RotateCw className="h-5 w-5" /></Button>
@@ -84,22 +90,24 @@ export const AiHub = () => {
             <Button type="button" variant="ghost" size="icon" className="ai-studio-audio-link" aria-label={sceneText(audioLinked ? "unlink" : "link")} title={sceneText(audioLinked ? "unlink" : "link")} aria-pressed={audioLinked} onClick={() => setAudioLinked((value) => !value)} data-testid="studio-audio-link">
               {audioLinked ? <AudioLines className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
             </Button>
-            {palette && <Canvas
+            <Canvas
               shadows={Boolean(threeDSettings.shadows)}
-              dpr={threeDSettings.dpr}
-              frameloop="always"
-              gl={{ antialias: Boolean(threeDSettings.antialias), powerPreference: "high-performance" }}
+              dpr={Math.min(threeDSettings.dpr, compactScreen ? 1 : 1.15)}
+              performance={{ min: 0.75 }}
+              frameloop={stageVisible ? "always" : "demand"}
+              gl={{ alpha: true, antialias: !compactScreen && !shouldDisableHeavyEffects, powerPreference: "high-performance" }}
               camera={{ position: [0, 7.5, 23], fov: 52 }}
             >
               <color attach="background" args={[palette.white]} />
               <fog attach="fog" args={[palette.white, 45, 150]} />
               <hemisphereLight args={[palette.white, palette.stone, 1.6]} />
-              <directionalLight position={[5, 10, 6]} intensity={2.4} castShadow={!shouldDisableHeavyEffects} shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={12} shadow-camera-bottom={-12} shadow-bias={-.0003} />
+              <directionalLight position={[5, 10, 6]} intensity={2.4} castShadow={Boolean(threeDSettings.shadows)} shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={12} shadow-camera-bottom={-12} shadow-bias={-.0003} />
               <pointLight position={[-4, 2, 4]} color={palette.mint} intensity={3} distance={12} />
               <pointLight position={[4, 3, 3]} color={palette.rose} intensity={3} distance={12} />
+              <StudioPersonaScene persona={activeTab} audioLinked={audioLinked} palette={palette} world={world} crowdCount={compactScreen || shouldDisableHeavyEffects ? 16 : 28} />
+              <StudioFirstFrame onReady={() => setSceneReady(true)} />
               <Suspense fallback={null}>
-                <StudioPersonaScene persona={activeTab} audioLinked={audioLinked} palette={palette} world={world} crowdCount={shouldDisableHeavyEffects ? 16 : 28} />
-                {!shouldDisableHeavyEffects && (
+                {!compactScreen && !shouldDisableHeavyEffects && (
                   <Environment resolution={64}>
                     <Lightformer intensity={2.2} position={[0, 5, 2]} scale={[8, 2, 1]} />
                     <Lightformer intensity={1.5} color={palette.white} position={[-5, 1, -1]} rotation-y={Math.PI / 2} scale={[12, 1, 1]} />
@@ -107,8 +115,9 @@ export const AiHub = () => {
                   </Environment>
                 )}
               </Suspense>
-              <OrbitControls enablePan={false} enableZoom minDistance={7} maxDistance={36} minPolarAngle={Math.PI / 4} maxPolarAngle={Math.PI / 2.05} minAzimuthAngle={-1.3} maxAzimuthAngle={1.3} target={[0, 1.1, -2.5]} />
-            </Canvas>}
+              <OrbitControls makeDefault enablePan={false} enableZoom enableDamping dampingFactor={0.18} rotateSpeed={1.35} regress minDistance={7} maxDistance={36} minPolarAngle={Math.PI / 4} maxPolarAngle={Math.PI / 2.05} minAzimuthAngle={-1.3} maxAzimuthAngle={1.3} target={[0, 1.1, -2.5]} />
+              <AdaptiveDpr />
+            </Canvas>
           </div>
 
           {active.id !== "scout" && <AnimatePresence mode="wait">
@@ -126,6 +135,14 @@ export const AiHub = () => {
     </PageShell>
   );
 };
+
+function StudioFirstFrame({ onReady }: { onReady: () => void }) {
+  const ready = useRef(false);
+  useFrame(() => {
+    if (!ready.current) { ready.current = true; onReady(); }
+  });
+  return null;
+}
 
 function PlaylistFeature() {
   const [playlist, setPlaylist] = useState<string[]>([]);
@@ -145,7 +162,6 @@ function PlaylistFeature() {
         <Button onClick={() => generate("sad")} variant="glass">Émotion</Button>
       </div>
       <div className="ai-studio-results">
-        {loading && <span className="ai-studio-scanning">Analyse des flux…</span>}
         {!loading && playlist.length === 0 && <span>Choisis une ambiance pour composer le passage.</span>}
         {playlist.map((title) => <div key={title}><span>{title}</span><PlayCircle /></div>)}
       </div>

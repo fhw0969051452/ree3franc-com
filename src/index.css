@@ -380,7 +380,7 @@ body[data-hide-decors] [data-animated-bg] {
   box-shadow: none;
 }
 
-.ai-studio-canvas canvas { display: block; width: 100% !important; height: 100% !important; }
+.ai-studio-canvas canvas { display: block; width: 100% !important; height: 100% !important; background: var(--studio-white); touch-action: none; }
 .ai-studio-audio-link { position: absolute; z-index: 4; top: 1rem; right: 1rem; }
 .ai-studio-world-controls { position: absolute; z-index: 4; top: 1rem; left: 1rem; display: flex; gap: .5rem; }
 .ai-studio-world-controls .ai-studio-portal { color: var(--studio-ink); background: var(--studio-white); }

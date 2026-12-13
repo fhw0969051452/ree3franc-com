@@ -230,7 +230,7 @@ const AppShell = () => {
           {!isHubPreviewRoute && <GlobalPiPWidget />}
           <OfflineIndicator />
           <>
-            <Suspense fallback={<div className="grid min-h-[60vh] place-items-center" role="status" aria-live="polite"><span className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-muted-foreground">Chargement de la page…</span></div>}>
+            <Suspense fallback={normalizeRoute(pathname) === "/studio-ia" ? <div className="ai-hub-page min-h-screen" aria-hidden="true" /> : <div className="grid min-h-[60vh] place-items-center" role="status" aria-live="polite"><span className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-muted-foreground">Chargement de la page…</span></div>}>
               <Routes location={location}>
                 {APP_ROUTES.map((r) => (
                   <Route key={r.path} path={r.path} element={<div className="w-full h-full">{r.element}</div>} />

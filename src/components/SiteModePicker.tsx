@@ -292,7 +292,7 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
                   className="site-mode-tour-link inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold"
                   data-testid="site-mode-hub-tour"
                 >
-                  <Compass className="h-4 w-4" /> Visiter les hubs · rotation 30 s
+                  <Compass className="h-4 w-4" /> Visiter les hubs
                 </Link>
               </div>
             </div>
