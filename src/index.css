@@ -199,6 +199,171 @@ body[data-hide-decors] [data-animated-bg] {
 .ai-studio-portal-icon { display: inline-flex; }
 .ai-studio-portal svg { width: 1.25rem; height: 1.25rem; }
 
+.studio-hub-tour {
+  position: relative;
+  margin: 0 auto 2rem;
+  padding: 1.25rem clamp(1rem, 3vw, 2.5rem);
+  color: var(--studio-ink);
+}
+
+.studio-hub-tour-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1440px;
+  margin: 0 auto 1rem;
+}
+
+.studio-hub-tour-heading h1 {
+  margin: .35rem 0;
+  font-size: clamp(1.45rem, 3vw, 2.25rem);
+  font-weight: 750;
+  letter-spacing: -.035em;
+}
+
+.studio-hub-tour-heading > div > p:last-child {
+  margin: 0;
+  color: hsl(var(--foreground) / .72);
+  font-size: .9rem;
+}
+
+.studio-hub-tour-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin: 0;
+  color: hsl(var(--primary));
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.studio-hub-tour-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  height: clamp(21rem, 44svh, 36rem);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border) / .72);
+  border-radius: 1.5rem;
+  background: var(--studio-white);
+  box-shadow: inset 0 1px 0 hsl(var(--foreground) / .18), 0 18px 48px hsl(var(--background) / .16);
+}
+
+.studio-hub-tour-stage canvas { display: block; width: 100% !important; height: 100% !important; }
+
+.studio-hub-tour-caption {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  padding: .65rem .9rem;
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: 1rem;
+  color: white;
+  background: rgba(8, 14, 20, .68);
+  box-shadow: 0 8px 26px rgba(0,0,0,.18);
+  backdrop-filter: blur(16px);
+}
+
+.studio-hub-tour-caption > span:first-child { color: rgba(255,255,255,.72); font-size: .76rem; }
+.studio-hub-tour-caption strong { font-size: .95rem; }
+.studio-hub-tour-interval { display: inline-flex; align-items: center; gap: .35rem; color: rgba(255,255,255,.7); font-size: .7rem; }
+
+.studio-hub-tour-list-wrap { max-width: 1440px; margin: 1rem auto 0; }
+.studio-hub-tour-list-label { margin: 0 0 .55rem; font-size: .78rem; font-weight: 700; }
+.studio-hub-tour-list {
+  display: flex;
+  gap: .65rem;
+  overflow-x: auto;
+  padding: .2rem .1rem .7rem;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.studio-hub-tour-option {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .55rem;
+  min-height: 3.75rem;
+  max-width: 15rem;
+  padding: .45rem .55rem .45rem .75rem;
+  border: 1px solid hsl(var(--border) / .78);
+  border-radius: 1rem;
+  color: var(--studio-ink);
+  background: hsl(var(--surface) / .72);
+  box-shadow: inset 0 1px 0 hsl(var(--foreground) / .15), 0 6px 16px hsl(var(--background) / .1);
+  cursor: pointer;
+  scroll-snap-align: center;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.studio-hub-tour-option:hover,
+.studio-hub-tour-option:focus-visible,
+.studio-hub-tour-option.is-active {
+  border-color: hsl(var(--primary) / .82);
+  box-shadow: 0 0 0 2px hsl(var(--primary) / .18), 0 8px 22px hsl(var(--background) / .16);
+}
+
+.studio-hub-tour-option.is-active { transform: translateY(-2px); }
+.studio-hub-tour-option-icon { width: 1rem; height: 1rem; flex: 0 0 auto; color: hsl(var(--primary)); }
+.studio-hub-tour-option-name { overflow: hidden; min-width: 0; font-size: .78rem; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+
+.studio-hub-preview {
+  position: relative;
+  display: grid;
+  flex: 0 0 3.6rem;
+  place-items: center;
+  width: 3.6rem;
+  height: 2.35rem;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: .65rem;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.28);
+}
+
+.studio-hub-preview::before,
+.studio-hub-preview::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.studio-hub-preview::before {
+  background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,.5) 48%, transparent 76%);
+  transform: translateX(-120%);
+  animation: studio-hub-preview-glide 4.8s ease-in-out infinite;
+}
+
+.studio-hub-preview::after {
+  background: linear-gradient(0deg, rgba(5,11,18,.58), transparent 70%);
+}
+
+.studio-hub-preview-icon { z-index: 1; width: 1.15rem; height: 1.15rem; color: white; filter: drop-shadow(0 1px 3px rgba(0,0,0,.55)); }
+.studio-hub-preview-scan { position: absolute; z-index: 2; right: 0; bottom: 0; left: 0; height: 2px; background: rgba(255,255,255,.85); box-shadow: 0 0 8px rgba(255,255,255,.8); animation: studio-hub-preview-scan 3.8s ease-in-out infinite; }
+.studio-hub-preview-glint { position: absolute; z-index: 2; top: .25rem; right: .3rem; width: .3rem; height: .3rem; border-radius: 50%; background: white; box-shadow: 0 0 7px white; opacity: .8; }
+
+@keyframes studio-hub-preview-glide {
+  0%, 62% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+@keyframes studio-hub-preview-scan {
+  0%, 100% { transform: translateY(0); opacity: .55; }
+  50% { transform: translateY(-1.9rem); opacity: .95; }
+}
+
 .ai-studio-stage {
   position: relative;
   width: 100%;
@@ -282,6 +447,13 @@ body[data-hide-decors] [data-animated-bg] {
 
 @media (max-width: 767px) {
   .ai-studio-shell { padding-inline: 0; }
+  .studio-hub-tour { padding: .8rem .75rem; }
+  .studio-hub-tour-heading { align-items: flex-start; flex-direction: column; }
+  .studio-hub-tour-heading > button { min-height: 2.6rem; }
+  .studio-hub-tour-stage { height: 34svh; min-height: 18rem; border-radius: 1rem; }
+  .studio-hub-tour-caption { right: .65rem; bottom: .65rem; left: .65rem; flex-wrap: wrap; gap: .35rem .55rem; }
+  .studio-hub-tour-interval { flex-basis: 100%; }
+  .studio-hub-tour-option { max-width: 12rem; }
   .ai-studio-stage { min-height: 72dvh; }
   .ai-studio-canvas { border-radius: 0; }
   .ai-studio-player-banner { border-radius: 2rem; }
@@ -292,6 +464,8 @@ body[data-hide-decors] [data-animated-bg] {
 @media (prefers-reduced-motion: reduce) {
   .ai-studio-portal, .ai-studio-audio-link { transition: none; }
   .ai-studio-player-banner::before { animation: none; }
+  .studio-hub-preview::before, .studio-hub-preview-scan { animation: none; }
+  .studio-hub-tour-option { transition: none; }
 }
 
 .ai-hub-bg-video {

@@ -15,6 +15,7 @@ import { useMobileOptimization } from "@/hooks/useMobileOptimization";
 import { readStudioPalette, type StudioPalette, type StudioWorld } from "@/components/bots/studioPalette";
 import { useLocale } from "@/contexts/LocaleContext";
 import { studioSceneText } from "@/lib/studioSceneI18n";
+import { StudioHubTour } from "@/components/StudioHubTour";
 
 const PERSONAS: Array<{
   id: StudioPersona;
@@ -48,6 +49,8 @@ export const AiHub = () => {
   return (
     <PageShell className="ai-hub-page page-nav-glass">
       <section className="ai-studio-shell" data-testid="studio-ia-gallery">
+        <StudioHubTour />
+
         <div className="ai-studio-portals" role="tablist" aria-label="Personnages de Centralc20158">
           {PERSONAS.map((persona) => {
             const Icon = persona.icon;
