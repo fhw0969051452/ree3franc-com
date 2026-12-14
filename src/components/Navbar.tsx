@@ -69,6 +69,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import MobileMenuSkinBubble from "@/components/MobileMenuSkinBubble";
+import { MENU_POPOVER_SELECTOR } from "@/components/menuPopoverPosition";
 import "./MobileNavigation.css";
 
 const navTestIds: Record<string, string> = {
@@ -83,7 +84,7 @@ const keepMenuOpenForPortal = (event: { target: EventTarget | null; preventDefau
   if (
     event.target instanceof Element &&
     event.target.closest(
-      '[data-testid="site-ambience-options"], [data-testid="background-video-carousel"], [data-testid="site-mode-picker"], [data-testid="mobile-menu-skin-panel"]',
+      MENU_POPOVER_SELECTOR,
     )
   ) {
     event.preventDefault();
@@ -196,7 +197,7 @@ export const Navbar = () => {
   const gripTapRef = useRef<{ time: number; pointerType: string } | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const { visible: navVisible, reveal: revealNav, schedule: scheduleNavCollapse } = useMenuRetraction(() => {
-    if (floatGesture.current || panelGestureRef.current || rubricsOpen || floatingMenuOpen || mobileMenuOpen) return false;
+    if (floatGesture.current || panelGestureRef.current || rubricsOpen || floatingMenuOpen || mobileMenuOpen || document.querySelector(MENU_POPOVER_SELECTOR)) return false;
     if (headerRef.current?.querySelector(":focus-visible") || document.querySelector('[role="dialog"][data-state="open"], [role="menu"][data-state="open"], [data-nav-position-panel]')) return false;
     return true;
   }, MENU_RETRACT_DELAY_MS);

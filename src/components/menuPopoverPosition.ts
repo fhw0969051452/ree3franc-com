@@ -1,3 +1,6 @@
+/** Body-portalled menu controls must remain interactive while the navbar is idle. */
+export const MENU_POPOVER_SELECTOR = '[data-testid="site-ambience-options"], [data-testid="background-video-carousel"], [data-testid="site-mode-picker"], [data-testid="mobile-menu-skin-panel"]';
+
 export type MenuPopoverPosition = {
   top: number;
   left: number;

@@ -126,3 +126,5 @@
 - [x] Lettres du menu catégories en graisse normale et libellés français conservés sans traduction inutile, même avec un ancien cache
 - Import trailers officiels (en cours)
 - Shorts/verticaux des chaînes officielles : section à mettre en avant
+
+- [x] Menu mobile : véritables palettes et codes du panneau ordinateur dans les bordures brillantes ; ouverture Actus tactile/ordinateur et persistance vérifiées, repli suspendu pendant les panneaux (11 tests).

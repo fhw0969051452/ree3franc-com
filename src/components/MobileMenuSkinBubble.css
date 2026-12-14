@@ -1,43 +1,13 @@
-/* These miniature panels preview their own preset, never the active site skin. */
-html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch {
-  isolation: isolate;
-  background: linear-gradient(180deg, #fff 0%, #e9edf3 22%, #697382 48%, #f8fbff 66%, #aeb7c4 100%) !important;
-  border: 2px solid #fff !important;
-  border-radius: 14px;
-  box-shadow: inset 0 2px 1px #fff, inset 0 -3px 2px #546070,
-    0 0 0 1px #8390a3, 0 2px 0 1px #dce2ed, 0 4px 3px rgb(14 20 32 / .4);
+/* Real desktop palette gradients with their codes, inside the original glossy rims. */
+.mobile-coded-palette-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 6px 2px; }
+html:root body .mobile-coded-palettes .mobile-coded-palette-choice {
+  position: relative; isolation: isolate; min-width: 0; padding: 6px; border: 2px solid white !important;
+  border-radius: 14px; background: linear-gradient(180deg,#fff,#697382 48%,#f8fbff 66%,#aeb7c4) !important;
+  box-shadow: inset 0 2px 1px #fff,inset 0 -3px 2px #546070,0 2px 0 #dce2ed,0 4px 3px rgb(14 20 32 / .4);
 }
-
-html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch::before,
-html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch::after {
-  content: none !important;
-  display: none !important;
-}
-
-html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch > span {
-  background-clip: border-box !important;
-  -webkit-background-clip: border-box !important;
-  filter: none !important;
-  animation: none !important;
-}
-
-html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch-preview {
-  inset: 5px;
-  border-radius: 8px;
-  border: 1px solid var(--mnav-swatch-border);
-  background: var(--mnav-swatch-panel) !important;
-  box-shadow: inset 0 1px 1px rgb(255 255 255 / .6), inset 0 -1px 2px rgb(0 0 0 / .3);
-}
-
-html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch-section {
-  top: 8px;
-  left: 8px;
-  right: 8px;
-  height: 8px;
-  background: var(--mnav-swatch-section) !important;
-  border: 1px solid var(--mnav-swatch-border) !important;
-}
-
-html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch-line {
-  background: var(--mnav-swatch-text) !important;
-}
+html:root body .mobile-coded-palettes .mobile-coded-palette-choice::before,
+html:root body .mobile-coded-palettes .mobile-coded-palette-choice::after { content: none !important; display: none !important; }
+.mobile-coded-palette-choice > span { flex-direction: column; width: 100%; gap: 4px; }
+html:root body .mobile-coded-palettes .mobile-coded-palette-choice .ambience-swatch { width: 100%; height: 30px; flex: 0 0 30px; border-radius: 8px; }
+html:root body .mobile-coded-palettes .mobile-coded-palette-choice .ambience-label { font-size: 10px; color: #fff !important; -webkit-text-fill-color: #fff !important; background: #26303c !important; border-radius: 5px; padding: 2px 4px; }
+.mobile-coded-palette-choice > svg { position: absolute; right: 5px; top: 5px; }

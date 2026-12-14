@@ -1,7 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { createPortal } from "react-dom";
-import { PanelsTopLeft, X } from "lucide-react";
-import { getMenuPopoverPosition } from "@/components/menuPopoverPosition";
+import { useEffect } from "react";
+import { ThemeSwitcher } from "./ThemeSwitcher";
 import "./MobileMenuSkinBubble.css";
 
 /**
@@ -71,7 +69,6 @@ const PRESETS: Preset[] = [
 ];
 
 const STORAGE = "lovanet:mobile-menu-skin";
-const DEFAULT_SKIN = "glass";
 
 const apply = (p: Preset) => {
   const r = document.documentElement.style;
@@ -81,124 +78,15 @@ const apply = (p: Preset) => {
   r.setProperty("--mnav-border", p.border);
 };
 
+/** Use the same coded palettes as desktop; retain earlier device-local drawer colours. */
 export const MobileMenuSkinBubble = () => {
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(DEFAULT_SKIN);
-  const [panelPosition, setPanelPosition] = useState<{ top: number; left: number; width: number; maxHeight: number } | null>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE) ?? DEFAULT_SKIN;
-    const p = PRESETS.find((x) => x.key === saved) ?? PRESETS[0];
-    apply(p);
-    setActive(p.key);
+    const saved = localStorage.getItem(STORAGE);
+    const preset = PRESETS.find((item) => item.key === saved);
+    if (preset) apply(preset);
   }, []);
 
-  const pick = (p: Preset) => {
-    apply(p);
-    localStorage.setItem(STORAGE, p.key);
-    setActive(p.key);
-  };
-
-  useLayoutEffect(() => {
-    if (!open) return;
-    const updatePosition = () => {
-      const trigger = triggerRef.current;
-      const panel = panelRef.current;
-      if (!trigger || !panel) return;
-      setPanelPosition(getMenuPopoverPosition(trigger, panel, 300));
-    };
-    updatePosition();
-    window.addEventListener("resize", updatePosition);
-    window.addEventListener("scroll", updatePosition, true);
-    return () => {
-      window.removeEventListener("resize", updatePosition);
-      window.removeEventListener("scroll", updatePosition, true);
-    };
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const closeOnOutsidePointer = (event: PointerEvent) => {
-      const target = event.target;
-      if (!(target instanceof Node)) return;
-      if (triggerRef.current?.contains(target) || panelRef.current?.contains(target)) return;
-      setOpen(false);
-    };
-    window.addEventListener("pointerdown", closeOnOutsidePointer);
-    return () => window.removeEventListener("pointerdown", closeOnOutsidePointer);
-  }, [open]);
-
-  const current = PRESETS.find((p) => p.key === active);
-
-  return (
-    <>
-      {open && typeof document !== "undefined" && createPortal(
-        <div
-          ref={panelRef}
-          className="mobile-menu-skin-panel pointer-events-auto fixed z-[10060] overflow-y-auto rounded-2xl border border-border bg-card/95 p-3 shadow-2xl backdrop-blur-xl"
-          style={{
-            top: panelPosition?.top ?? -1000,
-            left: panelPosition?.left ?? 12,
-            width: panelPosition?.width,
-            maxHeight: panelPosition?.maxHeight,
-          }}
-          data-testid="mobile-menu-skin-panel"
-        >
-          <p className="mb-2 px-1 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-            Couleurs du menu mobile (50)
-          </p>
-          <div className="grid grid-cols-5 gap-2">
-            {PRESETS.map((p) => (
-              <button
-                key={p.key}
-                type="button"
-                onClick={() => pick(p)}
-                title={p.label}
-                aria-label={p.label}
-                data-no-glass
-                data-rgb-exclude="true"
-                className={`mobile-menu-skin-swatch relative h-11 w-full overflow-hidden rounded-lg border transition-transform hover:scale-105 ${
-                  active === p.key ? "ring-2 ring-primary ring-offset-1 ring-offset-card" : ""
-                }`}
-                style={{
-                  "--mnav-swatch-panel": p.panel,
-                  "--mnav-swatch-section": p.section,
-                  "--mnav-swatch-text": p.text,
-                  "--mnav-swatch-border": p.border,
-                } as CSSProperties}
-              >
-                <span
-                  className="mobile-menu-skin-swatch-preview pointer-events-none absolute inset-0"
-                  aria-hidden="true"
-                />
-                {/* Miniature : mini-section + lignes de texte */}
-                <span
-                  className="mobile-menu-skin-swatch-section pointer-events-none absolute inset-x-1 top-1 z-10 h-3 rounded-[3px]"
-                  aria-hidden="true"
-                />
-                <span className="mobile-menu-skin-swatch-line pointer-events-none absolute inset-x-2 bottom-2 z-10 h-[3px] rounded-full" aria-hidden="true" />
-                <span className="mobile-menu-skin-swatch-line pointer-events-none absolute inset-x-2 bottom-4 z-10 h-[3px] w-1/2 rounded-full opacity-70" aria-hidden="true" />
-              </button>
-            ))}
-          </div>
-          <p className="mt-2 px-1 text-[10px] text-muted-foreground">{current?.label}</p>
-        </div>,
-        document.body,
-      )}
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-label="Couleurs du menu mobile"
-        aria-expanded={open}
-        className="relative flex h-12 w-12 items-center justify-center rounded-full border border-white/35 bg-white/10 text-white shadow-[0_0_18px_rgba(255,255,255,0.18)] backdrop-blur-xl transition-all hover:scale-110 hover:bg-white/16"
-      >
-        {open ? <X className="h-5 w-5" /> : <PanelsTopLeft className="h-5 w-5" />}
-      </button>
-    </>
-  );
+  return <ThemeSwitcher compact triggerLabel="Couleurs du menu mobile" />;
 };
 
 export default MobileMenuSkinBubble;
