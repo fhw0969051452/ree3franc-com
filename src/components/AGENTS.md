@@ -1,4 +1,5 @@
 # Presentation rules
+- Paint mobile-menu colour thumbnails from preset-local tokens in MobileMenuSkinBubble.css, excluding global image/glass overlays so every choice remains distinguishable without changing saved menu colours.
 - Preload the default opening background poster in index.html with high priority, ahead of the lightweight splash logo; keep this hint aligned with the opening clip without changing saved playlists or playback.
 - Keep shared help time-bounded and dismiss it on page interaction; touch-generated focus must not leave sticky labels.
 - Fit the entire projected video row before positioning players and reserve a temporary strip below the phone banner; restore saved banner geometry when projections close.

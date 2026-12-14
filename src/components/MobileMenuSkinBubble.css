@@ -1,0 +1,32 @@
+/* These miniature panels preview their own preset, never the active site skin. */
+html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch {
+  isolation: isolate;
+  background: repeating-conic-gradient(#cbd5e1 0% 25%, #f8fafc 0% 50%) 0 0 / 10px 10px !important;
+  border-color: var(--mnav-swatch-border) !important;
+}
+
+html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch::before,
+html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch::after {
+  content: none !important;
+  display: none !important;
+}
+
+html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch > span {
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch-preview {
+  background: var(--mnav-swatch-panel) !important;
+}
+
+html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch-section {
+  background: var(--mnav-swatch-section) !important;
+  border: 1px solid var(--mnav-swatch-border) !important;
+}
+
+html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch-line {
+  background: var(--mnav-swatch-text) !important;
+}
