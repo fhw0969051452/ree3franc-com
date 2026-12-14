@@ -1,11 +1,14 @@
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { siteModeCategories } from "@/data/siteModeCategories";
-import FerryTrainCityPlaza from "@/components/FerryTrainCityPlaza";
 import { Foam, Ocean } from "@/components/FerryOcean";
 import { StudioPeople } from "./StudioPeople";
 import type { StudioPalette } from "./studioPalette";
+
+const FerryTrainCityPlaza = lazy(() =>
+  import("@/components/FerryTrainCityPlaza").then(({ FerryTrainCityPlaza: scene }) => ({ default: scene })),
+);
 
 type Props = {
   activeCategory: string;
@@ -813,12 +816,19 @@ function Harbor({ palette, animate }: { palette: StudioPalette; animate: boolean
 
 export function CentralWorldDistricts({ activeCategory, version, palette, animate, detailScale = 1, onSelectCategory }: Props) {
   const detail = THREE.MathUtils.clamp(detailScale, 0, 1);
+  const [stationReady, setStationReady] = useState(false);
   const districts = useMemo(() => DISTRICTS, []);
   const districtPalettes = useMemo(
     () => new Map(districts.map((district) => [district.id, getDistrictPalette(palette, district.id)])),
     [districts, palette],
   );
   const activePalette = districtPalettes.get(activeCategory as DistrictId) ?? palette;
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setStationReady(true), 400);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return <group>
     <Ocean tod={0.5} qualityBoost={detail > 0.85} animate={animate} />
     <Foam position={[0, 0, -ISLAND_RADIUS]} qualityBoost={detail > 0.85} animate={animate} />
@@ -826,14 +836,18 @@ export function CentralWorldDistricts({ activeCategory, version, palette, animat
     <MovingClouds palette={activePalette} animate={animate} />
     <CityRoads palette={activePalette} districts={districts} />
     <Harbor palette={activePalette} animate={animate} />
-    <FerryTrainCityPlaza
-      night={false}
-      position={[0, -0.73, 65]}
-      scale={[0.65, 0.65, 0.65]}
-      isMobile={detail < 0.68}
-      compactScene={detail < 0.9}
-      animationsEnabled={false}
-    />
+    {stationReady && (
+      <Suspense fallback={null}>
+        <FerryTrainCityPlaza
+          night={false}
+          position={[0, -0.73, 65]}
+          scale={[0.65, 0.65, 0.65]}
+          isMobile={detail < 0.68}
+          compactScene={detail < 0.9}
+          animationsEnabled={false}
+        />
+      </Suspense>
+    )}
     {districts.map((district) => <District
       key={district.id}
       district={district}

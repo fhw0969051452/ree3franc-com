@@ -1,19 +1,42 @@
 import * as THREE from "three";
 
 export type StudioWorld = "atrium" | "terrace" | "garden";
+export type StudioPalette = Record<
+  "white" | "stone" | "joint" | "metal" | "mint" | "cyan" | "rose" | "gold" |
+  "skin" | "skinLight" | "skinDeep" | "skinWarm" | "hairBrown" | "ink" | "grass",
+  string
+>;
+
+const DEFAULT_STUDIO_PALETTE: StudioPalette = {
+  white: "#ffffff",
+  stone: "#e4e8e5",
+  joint: "#65716f",
+  metal: "#b8c5c1",
+  mint: "#00d99a",
+  cyan: "#20bfcf",
+  rose: "#f09daf",
+  gold: "#e3c176",
+  skin: "#dba985",
+  skinLight: "#f0d1b5",
+  skinDeep: "#815239",
+  skinWarm: "#b87e56",
+  hairBrown: "#705140",
+  ink: "#293c38",
+  grass: "#86ab8c",
+};
+
 export function readStudioPalette(selector = ".ai-hub-page") {
-  // The route may not have mounted its scoped tokens on the first render yet.
-  const defaults: Record<string, string> = { white: "#ffffff", stone: "#e4e8e5", joint: "#65716f", metal: "#b8c5c1", mint: "#00d99a", cyan: "#20bfcf", rose: "#f09daf", gold: "#e3c176", skin: "#dba985", "skin-light": "#f0d1b5", "skin-deep": "#815239", "skin-warm": "#b87e56", "hair-brown": "#705140", ink: "#293c38", grass: "#86ab8c" };
   const element = document.querySelector(selector);
   const css = getComputedStyle(element ?? document.documentElement);
-  const read = (name: string) => css.getPropertyValue(`--studio-${name}`).trim() || defaults[name];
+  const read = (name: keyof StudioPalette, cssName = name) =>
+    css.getPropertyValue(`--studio-${cssName}`).trim() || DEFAULT_STUDIO_PALETTE[name];
   return {
     white: read("white"), stone: read("stone"), joint: read("joint"), metal: read("metal"),
     mint: read("mint"), cyan: read("cyan"), rose: read("rose"), gold: read("gold"),
-    skin: read("skin"), skinLight: read("skin-light"), skinDeep: read("skin-deep"), skinWarm: read("skin-warm"), hairBrown: read("hair-brown"), ink: read("ink"), grass: read("grass"),
+    skin: read("skin"), skinLight: read("skinLight", "skin-light"), skinDeep: read("skinDeep", "skin-deep"),
+    skinWarm: read("skinWarm", "skin-warm"), hairBrown: read("hairBrown", "hair-brown"), ink: read("ink"), grass: read("grass"),
   };
 }
-export type StudioPalette = ReturnType<typeof readStudioPalette>;
 
 export function createStoneTexture(palette: StudioPalette, garden: boolean) {
   const canvas = document.createElement("canvas");

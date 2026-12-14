@@ -249,34 +249,20 @@ body[data-hide-decors] [data-animated-bg] {
   overflow: hidden;
   border: 1px solid hsl(var(--border) / .72);
   border-radius: 1.5rem;
-  background: var(--studio-white);
+  background: #fff;
+  touch-action: none;
   box-shadow: inset 0 1px 0 hsl(var(--foreground) / .18), 0 18px 48px hsl(var(--background) / .16);
 }
 
 .studio-hub-tour-stage canvas { display: block; width: 100% !important; height: 100% !important; }
 
-.studio-hub-tour-caption {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  left: 1rem;
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  width: fit-content;
-  max-width: calc(100% - 2rem);
-  padding: .65rem .9rem;
-  border: 1px solid rgba(255,255,255,.32);
-  border-radius: 1rem;
-  color: white;
-  background: rgba(8, 14, 20, .68);
-  box-shadow: 0 8px 26px rgba(0,0,0,.18);
-  backdrop-filter: blur(16px);
+.studio-route-fallback {
+  min-height: 60vh;
+  background:
+    radial-gradient(55% 60% at 18% 24%, rgba(32, 191, 207, .14), transparent 72%),
+    radial-gradient(55% 60% at 82% 70%, rgba(227, 193, 118, .14), transparent 72%),
+    linear-gradient(135deg, #f8fbfa, #edf5f2);
 }
-
-.studio-hub-tour-caption > span:first-child { color: rgba(255,255,255,.72); font-size: .76rem; }
-.studio-hub-tour-caption strong { font-size: .95rem; }
-.studio-hub-tour-interval { display: inline-flex; align-items: center; gap: .35rem; color: rgba(255,255,255,.7); font-size: .7rem; }
 
 .studio-hub-tour-list-wrap { max-width: 1440px; margin: 1rem auto 0; }
 .studio-hub-tour-list-label { margin: 0 0 .55rem; font-size: .78rem; font-weight: 700; }
@@ -451,8 +437,6 @@ body[data-hide-decors] [data-animated-bg] {
   .studio-hub-tour-heading { align-items: flex-start; flex-direction: column; }
   .studio-hub-tour-heading > button { min-height: 2.6rem; }
   .studio-hub-tour-stage { height: 34svh; min-height: 18rem; border-radius: 1rem; }
-  .studio-hub-tour-caption { right: .65rem; bottom: .65rem; left: .65rem; flex-wrap: wrap; gap: .35rem .55rem; }
-  .studio-hub-tour-interval { flex-basis: 100%; }
   .studio-hub-tour-option { max-width: 12rem; }
   .ai-studio-stage { min-height: 72dvh; }
   .ai-studio-canvas { border-radius: 0; }
