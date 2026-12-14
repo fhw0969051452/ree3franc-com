@@ -1002,7 +1002,7 @@ async function fetchRemoteImage(parsed: URL): Promise<{ body: ArrayBuffer; conte
   if (!res.ok) {
     await res.body?.cancel();
     // Let the browser load approved originals when the proxy cannot serve them.
-    return redirectToImage(current);
+    return redirectToImage(current, corsHeaders);
   }
 
   const contentType = String(res.headers.get("content-type") || "").toLowerCase();
@@ -1014,7 +1014,7 @@ async function fetchRemoteImage(parsed: URL): Promise<{ body: ArrayBuffer; conte
   const declaredLength = Number(res.headers.get("content-length") || 0);
   if (declaredLength && declaredLength > MAX_IMAGE_BYTES) {
     await res.body?.cancel();
-    return redirectToImage(current);
+    return redirectToImage(current, corsHeaders);
   }
 
   let body: ArrayBuffer | null;
@@ -1023,7 +1023,7 @@ async function fetchRemoteImage(parsed: URL): Promise<{ body: ArrayBuffer; conte
   } catch {
     return json({ error: "fetch-failed" }, 502);
   }
-  if (body === null) return redirectToImage(current);
+  if (body === null) return redirectToImage(current, corsHeaders);
   return { body, contentType };
 }
 
