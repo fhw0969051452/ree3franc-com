@@ -1,8 +1,11 @@
 /* These miniature panels preview their own preset, never the active site skin. */
 html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch {
   isolation: isolate;
-  background: repeating-conic-gradient(#cbd5e1 0% 25%, #f8fafc 0% 50%) 0 0 / 10px 10px !important;
-  border-color: var(--mnav-swatch-border) !important;
+  background: linear-gradient(180deg, #fff 0%, #e9edf3 22%, #697382 48%, #f8fbff 66%, #aeb7c4 100%) !important;
+  border: 2px solid #fff !important;
+  border-radius: 14px;
+  box-shadow: inset 0 2px 1px #fff, inset 0 -3px 2px #546070,
+    0 0 0 1px #8390a3, 0 2px 0 1px #dce2ed, 0 4px 3px rgb(14 20 32 / .4);
 }
 
 html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch::before,
@@ -19,10 +22,18 @@ html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch > span {
 }
 
 html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch-preview {
+  inset: 5px;
+  border-radius: 8px;
+  border: 1px solid var(--mnav-swatch-border);
   background: var(--mnav-swatch-panel) !important;
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / .6), inset 0 -1px 2px rgb(0 0 0 / .3);
 }
 
 html:root body .mobile-menu-skin-panel .mobile-menu-skin-swatch-section {
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  height: 8px;
   background: var(--mnav-swatch-section) !important;
   border: 1px solid var(--mnav-swatch-border) !important;
 }
