@@ -85,7 +85,6 @@ export const FORMER_PLAYER_CLIPS: BannerMedia[] = [
 ];
 /** Images de la bannière, placées après les vidéos (noms numérotés, sans texte de source). */
 export const PLAYER_IMAGES: BannerMedia[] = [
-  { id: "banner-image-0612-1", kind: "image", name: "Portrait nacré", url: img0612_1.url },
   { id: "banner-image-0612-2", kind: "image", name: "Héros en pied", url: img0612_2.url },
   ...[bannerImg1, bannerImg2, bannerImg3, bannerImg4, bannerImg5].map((img, i) => ({
   id: `player-image-2612-${i + 1}`, kind: "image", name: `Image ${String(i + 1).padStart(2, "0")}`, url: img.url,
@@ -131,6 +130,7 @@ export const BANNER_AUDIO_TRACKS = bannerMedia.audio.map((track) => ({
 export const RETIRED_FROM_PLAYER = [
   { id: undefined, url: retiredWalker.url },
   ...[...importedBackgroundVideos, ...additionalFloatingVideos, ...MIX_BANNER, ...DRIVE_MIX_VIDEOS].map(clip => ({ id: clip.id, url: clip.url })),
+  { id: "banner-image-0612-1", url: img0612_1.url },
   { id: "banner-5865856868638", url: undefined },
   { id: "banner-7856586868", url: undefined },
   { id: "banner-455555223", url: undefined },

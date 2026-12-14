@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@600;700&family=Exo+2:wght@700;800&family=Inter:wght@300;400;500;600&family=Michroma&family=Orbitron:wght@400;500;600;700;800;900&family=Syncopate:wght@700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@600;700&family=Exo+2:wght@700;800&family=Inter:wght@300;400;500;600&family=Michroma&family=Orbitron:wght@400;500;600;700;800;900&family=Syncopate:wght@700&family=Monoton&family=Bungee&family=Righteous&family=Russo+One&family=Bebas+Neue&family=Pacifico&family=Press+Start+2P&family=Rubik+Glitch&display=swap"
     />
     <link rel="stylesheet" href="/repertoire-theme.css" />
     <link rel="preconnect" href="https://s4.anilist.co" crossorigin />
@@ -454,7 +454,32 @@ gl.style.boxShadow=legacy
  :"inset 0 3px 4px rgba(255,255,255,.95),inset 0 -6px 10px "+g(30,100,66,.42)+",0 0 0 1px rgba(255,255,255,.9),0 0 24px "+g(60,100,60,.68)+",0 0 48px "+g(180,100,60,.38)+",0 18px 30px -14px "+g(240,90,66,.52);
 e.style.setProperty("--ls-neon",g(0,100,62,1));e.style.setProperty("--ls-neon2",g(140,100,60,1));
 e.dataset.decor=String(legacy?P%4:P%6);e.dataset.shape=String(shape);e.dataset.legacy=legacy?"true":"false";e.dataset.variant=String(n+1);
-animateText(textAnimationIndex);
+(function(){var NF=['"Orbitron",sans-serif','"Audiowide",sans-serif','"Michroma",sans-serif','"Chakra Petch",sans-serif','"Syncopate",sans-serif','"Exo 2",sans-serif','"Monoton",cursive','"Bungee",cursive','"Righteous",cursive','"Russo One",sans-serif','"Bebas Neue",sans-serif','"Pacifico",cursive','"Press Start 2P",monospace','"Rubik Glitch",cursive'];
+var NC=[[165,100,62],[185,100,60],[300,100,68],[320,100,66],[90,100,60],[55,100,60],[275,100,72],[140,100,58],[20,100,64],[340,100,70],[200,100,66],[115,100,64]];
+var c1=NC[n%NC.length],c2=NC[(n*7+3)%NC.length],c3=NC[(n*5+5)%NC.length];
+var hc=function(c,l){return"hsl("+c[0]+","+c[1]+"%,"+(l||c[2])+"%)"};
+label.style.fontFamily=NF[(n*11)%NF.length];label.style.fontWeight="800";
+label.style.color=hc(c1,78);
+var sh=function(a,b){return"0 0 4px #fff,0 0 10px "+hc(a)+",0 0 22px "+hc(a)+",0 0 44px "+hc(b)+",0 0 80px "+hc(b)};
+if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){label.style.textShadow=sh(c1,c2);return}
+if(typeof label.animate!=="function"){label.style.textShadow=sh(c1,c2);animateText(textAnimationIndex);return}
+var k=n%10,dur=1400+(n*97)%1400,f;
+var A={textShadow:sh(c1,c2),color:hc(c1,80)},Bk={textShadow:sh(c2,c3),color:hc(c2,82)},C={textShadow:sh(c3,c1),color:hc(c3,80)};
+var M=[
+ [{translate:"0 0",scale:"1"},{translate:"0 -10px",scale:"1.08"},{translate:"0 0",scale:"1"}],
+ [{rotate:"-4deg"},{rotate:"4deg"}],
+ [{letterSpacing:".02em"},{letterSpacing:".2em"}],
+ [{scale:"1",opacity:1},{scale:"1.14",opacity:.85},{scale:"1",opacity:1}],
+ [{translate:"-14px 0",skewX:"0"},{translate:"14px 0"}],
+ [{opacity:1},{opacity:.35},{opacity:1},{opacity:.75},{opacity:1}],
+ [{transform:"perspective(500px) rotateX(0)"},{transform:"perspective(500px) rotateX(24deg)"},{transform:"perspective(500px) rotateX(-18deg)"}],
+ [{transform:"perspective(500px) rotateY(-22deg)"},{transform:"perspective(500px) rotateY(22deg)"}],
+ [{filter:"blur(0)"},{filter:"blur(2px) brightness(1.6)"},{filter:"blur(0)"}],
+ [{transform:"skewX(-10deg)"},{transform:"skewX(10deg) scale(1.06)"}]
+][k];
+var cols=[A,Bk,C,A];f=M.map(function(m,i){return Object.assign({},cols[i%cols.length],m)});
+label.animate(f,{duration:dur,easing:"ease-in-out",direction:"alternate",iterations:Infinity});
+})();
 }catch(x){}})()
     </script>
     <style>
