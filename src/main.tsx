@@ -27,6 +27,7 @@ import { applyButtonGlass, applyGlassFinish, applyPrismSkin } from "./lib/glassF
 import { applyMenuMirror } from "./lib/menuMirror";
 import { applyMenuBarPosters } from "./lib/menuBarPosters";
 import { restoreAnimatedBackground } from "./lib/animatedBackgrounds";
+import { dismissLaunchSplashWhenReady } from "./lib/launchSplash";
 
 restoreAnimatedBackground();
 applyGlassFinish();
@@ -53,7 +54,6 @@ createRoot(rootElement).render(
 const LAUNCH_FORMAT_KEY = "lovanet.launch.format.v1";
 const VIDEO_PREF_KEY = "site_disable_videos";
 const VIDEO_PREF_MANUAL_KEY = "site_disable_videos_manual";
-const LAUNCH_SPLASH_DURATION_MS = 8000;
 
 const forcePreviewVideoVisibility = () => {
   if (typeof window === "undefined") return;
@@ -125,19 +125,5 @@ registerServiceWorker();
 
 const splash = document.getElementById("launch-splash");
 if (splash) {
-  const startedAt = performance.now();
-  let hidden = false;
-  const hide = () => {
-    if (hidden) return;
-    hidden = true;
-    splash.classList.add("done");
-    window.setTimeout(() => splash.remove(), 450);
-  };
-  const hideAfterLoad = () => {
-    const remaining = Math.max(0, LAUNCH_SPLASH_DURATION_MS - (performance.now() - startedAt));
-    window.setTimeout(hide, remaining);
-  };
-  if (document.readyState === "complete") hideAfterLoad();
-  else window.addEventListener("load", hideAfterLoad, { once: true });
-  window.setTimeout(hide, LAUNCH_SPLASH_DURATION_MS);
+  dismissLaunchSplashWhenReady(rootElement, splash);
 }

@@ -28,7 +28,7 @@ const DEFAULT_STUDIO_PALETTE: StudioPalette = {
 export function readStudioPalette(selector = ".ai-hub-page") {
   const element = document.querySelector(selector);
   const css = getComputedStyle(element ?? document.documentElement);
-  const read = (name: keyof StudioPalette, cssName = name) =>
+  const read = (name: keyof StudioPalette, cssName: string = name) =>
     css.getPropertyValue(`--studio-${cssName}`).trim() || DEFAULT_STUDIO_PALETTE[name];
   return {
     white: read("white"), stone: read("stone"), joint: read("joint"), metal: read("metal"),

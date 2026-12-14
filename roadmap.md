@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Accueil : attente fixe supprimée, logo 78 % plus léger et miniature du premier fond prioritaire ; 21 tests, lancement et lecture vidéo vérifiés sur ordinateur/téléphone simulé. Gain du LCP réel à confirmer après publication.
 - [ ] Retirer la mention de rotation du lien des hubs en français/anglais sans changer la cadence
 - [ ] Studio : arrivée sans texte/noir, rotation réactive et rendu mobile optimisé ; vérifier scène et médias
 - [x] Nettoyer les mots et séparateurs du référencement des rubriques, compléter Thématiques et vérifier les textes blancs d’Actus et des thèmes (navigateur et 11 tests).

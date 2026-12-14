@@ -1,4 +1,5 @@
 # Presentation rules
+- Preload the default opening background poster in index.html with high priority, ahead of the lightweight splash logo; keep this hint aligned with the opening clip without changing saved playlists or playback.
 - Keep shared help time-bounded and dismiss it on page interaction; touch-generated focus must not leave sticky labels.
 - Fit the entire projected video row before positioning players and reserve a temporary strip below the phone banner; restore saved banner geometry when projections close.
 - Keep phone menu gestures device-local and separate phone layout preferences from desktop preferences; native scroll cancellation must not suppress the next link tap.
