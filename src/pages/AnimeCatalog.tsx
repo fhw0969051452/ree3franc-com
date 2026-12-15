@@ -1164,8 +1164,9 @@ export default function AnimeCatalog() {
         return;
       }
 
-      if (window.documentPictureInPicture?.requestWindow) {
-        const pipWindow = await window.documentPictureInPicture.requestWindow({ width: 430, height: 260 });
+      const docPip = (window as Window & { documentPictureInPicture?: { requestWindow: (o: { width: number; height: number }) => Promise<Window> } }).documentPictureInPicture;
+      if (docPip?.requestWindow) {
+        const pipWindow = await docPip.requestWindow({ width: 430, height: 260 });
         pipWindowRef.current = pipWindow;
         pipWindow.document.head.innerHTML = `<style>
           body{margin:0;background:#050b16;color:#f7faff;font-family:Inter,Arial,sans-serif;display:flex;height:100vh;}
