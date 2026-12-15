@@ -130,3 +130,4 @@
 - [x] Menu mobile : véritables palettes et codes du panneau ordinateur dans les bordures brillantes ; ouverture Actus tactile/ordinateur et persistance vérifiées, repli suspendu pendant les panneaux (11 tests).
 
 - [x] Image Actus IGN : traitement borné publié, original affiché à 3840 px dans l’article sans erreur 413 ; adresses privées bloquées et 4 tests validés.
+- Intégrer les hubs de salle (aperçus) dans les scènes des hubs du Studio IA, puis retirer les aperçus
