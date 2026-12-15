@@ -10,6 +10,7 @@ import { siteModeCategories } from "@/data/siteModeCategories";
 import { useLocale } from "@/contexts/LocaleContext";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
 import { useInView } from "framer-motion";
+import { SiteModeScene } from "@/components/bots/SiteModeScene";
 
 const HUB_LABELS = {
   fr: ["Jeux vidéo", "Cinéma", "Musique", "Sport", "Animalerie", "Exploration", "Course", "Anime & manga", "Nature", "Création"],
@@ -96,6 +97,9 @@ export function StudioHubTour() {
   const [palette, setPalette] = useState(readStudioPalette);
   const { threeDSettings, shouldDisableHeavyEffects, isLowEndDevice, isLowPower, isMobile, isTablet, pixelRatio } = useMobileOptimization();
   const category = siteModeCategories[activeIndex];
+  const [roomVersion, setRoomVersion] = useState(1);
+  useEffect(() => { setRoomVersion(1); }, [category.id]);
+  const [roomAccent, roomSecondary] = category.colors[roomVersion - 1] ?? category.colors[0];
   const target = useMemo(() => getCentralWorldDistrictTarget(category.id), [category.id]);
   const detailScale = isLowEndDevice || isLowPower ? 0.5 : isMobile ? 0.65 : shouldDisableHeavyEffects ? 0.68 : 0.85;
   const hubDpr = isLowEndDevice ? Math.min(pixelRatio, 0.85) : isLowPower ? Math.min(pixelRatio, 1) : Math.min(pixelRatio, isMobile ? 1.35 : isTablet ? 1.4 : 1.5);
@@ -181,12 +185,29 @@ export function StudioHubTour() {
                 setAutoScroll(false);
               }}
             />
+            <group position={[target[0], target[1] + 6, target[2]]} scale={2.4}>
+              <SiteModeScene category={category.id} version={roomVersion} accent={roomAccent} secondary={roomSecondary} animate={stageVisible} intensity={62} />
+            </group>
           </Suspense>
           <FocusedHubCamera target={target} />
         </Canvas>
       </div>
 
       <div className="studio-hub-tour-list-wrap">
+        <div className="studio-hub-tour-list" role="group" aria-label={language === "fr" ? "Salles du hub" : "Hub rooms"}>
+          {category.presets.map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              className={`studio-hub-tour-option${roomVersion === index + 1 ? " is-active" : ""}`}
+              aria-pressed={roomVersion === index + 1}
+              onClick={() => { setRoomVersion(index + 1); setAutoScroll(false); }}
+              data-testid={`studio-hub-room-${index + 1}`}
+            >
+              <span className="studio-hub-tour-option-name">{language === "fr" ? "Salle" : "Room"} {index + 1}</span>
+            </button>
+          ))}
+        </div>
         <p className="studio-hub-tour-list-label">{text.selection}</p>
         <div className="studio-hub-tour-list" role="group" aria-label={text.selection}>
           {siteModeCategories.map((item, index) => {
