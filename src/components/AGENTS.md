@@ -21,3 +21,4 @@
 - Scope visible editorial translation to Actus, archive and theme wrappers using browser-only free providers and cached original text, so hidden archive entries do not trigger server translation work.
 - Theme pages append daily Cloud-collected rows (theme_news_articles, function news-themes-daily, once a day, RSS only, no AI) before the published archive, deduplicated by link; counts are approximate since overlap with static files is resolved per page.
 - Site-wide glass depth (white rims, recessed text panel, button sheen) lives in SiteGlassDepth.css with media/MP3/floating-banner/swatch exclusions.
+- Pre-site hub rooms render only inside Studio IA hub scenes (StudioHubTour), never as a per-page bar.
