@@ -184,7 +184,7 @@ const Shop = () => {
 
       {/* Sélecteur de vitrines : Central 20158 puis les marketplaces */}
       <div className="space-y-2 px-3 pt-4 sm:px-5" data-testid="shop-tabs">
-        {([["own", "Boutique principale"], ["physical", "Marketplaces — Produits"], ["digital", "Marketplaces — Contenu numérique"]] as const).map(([kind, title]) => (
+        {([["own", "Boutique principale"], ["physical", "Marketplaces — Produits"], ["digital", "Marketplaces — Contenu numérique"]] as const).filter(([kind]) => kind === "own" || marketplacesOfKind(kind).length > 0).map(([kind, title]) => (
           <div key={kind} className="flex flex-wrap items-center gap-2">
             <span className="w-full shop-pearl-text text-[11px] uppercase tracking-wide sm:w-auto sm:min-w-[210px]">{title}</span>
             {kind === "own" ? (
