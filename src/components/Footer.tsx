@@ -1,11 +1,10 @@
 import { SOUND_PRIORITY } from "@/lib/siteSound";
 import { Button } from "@/components/ui/button";
-import playerArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDownToLine, Eye, EyeOff, Bot, Compass, Film, Home, Mail, Music2, Newspaper, Pause, Play, ShoppingBag, SkipBack, SkipForward, SlidersHorizontal, Trophy, HeartHandshake, Upload, UserRound, Video, Volume2, VolumeX, X } from "lucide-react";
-import { setBannerPlaying, BANNER_IMAGE_DURATION_MS, BANNER_AUDIO_TRACKS, BANNER_MEDIA_EVENT, countBannerVideos, getBannerMediaState, loadBannerMedia, pickMultiVideos, resolveBannerMediaUrl, stepBannerMedia, peekNextBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
+import { setBannerPlaying, BANNER_IMAGE_DURATION_MS, BANNER_AUDIO_TRACKS, BANNER_MEDIA_EVENT, countBannerVideos, DEFAULT_BANNER_MEDIA, getBannerMediaState, loadBannerMedia, pickMultiVideos, resolveBannerMediaUrl, stepBannerMedia, peekNextBannerMedia, type BannerMedia } from "@/lib/footerBannerMedia";
 import { pickNextWithoutRepeats } from "@/lib/bannerPlaylist";
 import { bannerProjectionCount } from "@/lib/bannerMultiLayout";
 import { createMixer, type MixerEngine } from "@/lib/studioMixer";
@@ -15,7 +14,7 @@ import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
 import { loadSiteTheme } from "@/lib/siteAppearance";
 import { useLocale } from "@/contexts/LocaleContext";
 import type { UiKey } from "@/lib/uiI18n";
-import { clearFloatingBannerAudio, saveFloatingBannerAudio } from "@/lib/floatingBannerAudio";
+import { clearFloatingBannerAudio, loadFloatingBannerAudio, saveFloatingBannerAudio } from "@/lib/floatingBannerAudio";
 import {
   FOOTER_BANNER_BOX_KEY,
   FOOTER_BANNER_EVENT,
@@ -28,8 +27,6 @@ import {
   setFooterBannerBox,
   type FooterBannerBox,
 } from "@/lib/footerBannerPrefs";
-
-const FOOTER_BACKGROUND_IMAGE = playerArtwork.url;
 
 const ALL_DESTINATIONS = [
   { to: "/", key: "central", icon: Home }, { to: "/moments", key: "moments", icon: Film },
@@ -354,7 +351,22 @@ export const Footer = () => {
   const navRef = useRef<HTMLElement>(null);
   const inlineVideoRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    let active = true;
+    let objectUrl: string | undefined;
+    loadFloatingBannerAudio().then((track) => {
+      if (!track) return;
+      objectUrl = URL.createObjectURL(track.blob);
+      importedAudioUrlRef.current = objectUrl;
+      if (active) setUploadedAudio({ url: objectUrl });
+      else {
+        URL.revokeObjectURL(objectUrl);
+        importedAudioUrlRef.current = null;
+      }
+    }).catch((error: unknown) => {
+      if (active) setUploadedAudioError(error instanceof Error ? error.message : "Impossible de charger la piste audio locale.");
+    });
     return () => {
+      active = false;
       if (importedAudioUrlRef.current) URL.revokeObjectURL(importedAudioUrlRef.current);
       importedAudioUrlRef.current = null;
     };
@@ -404,6 +416,11 @@ export const Footer = () => {
   useEffect(() => {
     let alive = true;
     if (!currentMedia) { setResolvedMedia(undefined); return; }
+    if (currentMedia.id === DEFAULT_BANNER_MEDIA.id) {
+      setResolvedMedia({ media: currentMedia, url: "" });
+      setReadyMediaId(currentMedia.id);
+      return () => { alive = false; };
+    }
     resolveBannerMediaUrl(currentMedia).then((u) => {
       if (!alive) return;
       if (u) setResolvedMedia({ media: currentMedia, url: u });
@@ -813,9 +830,12 @@ export const Footer = () => {
             )}
           <button type="button" onClick={toggleProjection} aria-pressed={projectionOn} aria-label={projectionOn ? "Arrêter la projection" : "Lancer la projection"} title={projectionOn ? "Projection : en lecture" : "Projection : arrêtée"} className="absolute -left-10 top-[4.25rem] z-[9] flex h-6 w-6 items-center justify-center rounded-full border border-white/50 bg-black/45 text-white backdrop-blur-md" data-testid="footer-banner-projection-toggle">{projectionOn ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}</button>
           <button type="button" onClick={() => chooseAudioTextColor(audioTextColor === "#000000" ? "#ffffff" : "#000000")} aria-label={audioTextColor === "#000000" ? "Texte des titres en blanc" : "Texte des titres en noir"} title="Texte noir ou blanc" className="absolute -left-10 top-9 z-[9] flex h-6 w-6 items-center justify-center rounded-full border border-white/50 bg-black/45 backdrop-blur-md" data-testid="footer-banner-text-toggle"><span className="h-3 w-3 rounded-full border border-white/70" style={{ background: audioTextColor === "#000000" ? "#000" : "#fff" }} /></button>
-          <div className="absolute inset-0 overflow-hidden rounded-2xl" data-banner-depth>
-            {!bannerMediaHidden && (
-              <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} id={resolvedMedia?.media.id || 'fallback'} src={resolvedMedia?.url || FOOTER_BACKGROUND_IMAGE} kind={resolvedMedia?.media.kind || 'image'} alt={t('bannerTitle')} poster={FOOTER_BACKGROUND_IMAGE} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed && mediaState.playing && !multiActive} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} preloadSrc={mediaState.auto && currentMedia?.kind === 'video' ? peekNextBannerMedia()?.url : undefined} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia?.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={!resolvedMedia || resolvedMedia.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
+          <div className="absolute inset-0 overflow-hidden rounded-2xl bg-gradient-to-br from-background via-muted to-background" data-banner-depth>
+            {!bannerMediaHidden && currentMedia?.id === DEFAULT_BANNER_MEDIA.id && (
+              <div className="absolute inset-0 bg-gradient-to-br from-background via-muted to-background" aria-hidden="true" data-testid="footer-menu-default-surface" />
+            )}
+            {!bannerMediaHidden && currentMedia?.id !== DEFAULT_BANNER_MEDIA.id && resolvedMedia?.url && (
+              <CrossfadeMedia smoothFade soundPriority={SOUND_PRIORITY.floatingBanner} id={resolvedMedia.media.id} src={resolvedMedia.url} kind={resolvedMedia.media.kind} alt={t('bannerTitle')} className="absolute inset-0 h-full w-full object-cover" playing={!isVideoDismissed && mediaState.playing && !multiActive} loop={!mediaState.auto || mediaState.items.length < 2} onReady={mediaReady} onUnavailable={skipUnavailable} preloadSrc={mediaState.auto && currentMedia?.kind === 'video' ? peekNextBannerMedia()?.url : undefined} onEnded={() => { failedMedia.current.clear(); if (mediaState.auto && resolvedMedia.media.id === currentMedia?.id) stepBannerMedia(1); }} testId={resolvedMedia.media.kind === 'image' ? 'footer-menu-image' : 'footer-menu-video'} />
             )}
             {multiActive && !bannerMediaHidden && !isVideoDismissed && (
               <div

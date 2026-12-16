@@ -1,9 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { Footer } from "@/components/Footer";
 import { LocaleProvider } from "@/contexts/LocaleContext";
-import playerArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
 
 vi.mock("@/lib/siteAppearance", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/siteAppearance")>();
@@ -30,19 +29,22 @@ const InternalSitelinks: Array<[RegExp, string]> = [
 function AppUnderTest({ path }: { path: string }) {
   return (
     <MemoryRouter initialEntries={[path]}>
-      <LocaleProvider><Routes>
-        <Route path="/" element={<div><h1>route:/</h1><Footer /></div>} />
-        <Route path="/monde" element={<div><h1>route:/monde</h1><Footer /></div>} />
-        <Route path="/magasin" element={<div><h1>route:/magasin</h1><Footer /></div>} />
-        <Route path="/prochainement" element={<div><h1>route:/prochainement</h1><Footer /></div>} />
-        <Route path="/moments" element={<div><h1>route:/moments</h1><Footer /></div>} />
-        <Route path="/cinema" element={<div><h1>route:/cinema</h1><Footer /></div>} />
-        <Route path="/actus" element={<div><h1>route:/actus</h1><Footer /></div>} />
-        <Route path="/selection" element={<div><h1>route:/selection</h1><Footer /></div>} />
-        <Route path="/studio-ia" element={<div><h1>route:/studio-ia</h1><Footer /></div>} />
-        <Route path="/nous-ecrire" element={<div><h1>route:/nous-ecrire</h1><Footer /></div>} />
-        <Route path="/podium" element={<div><h1>route:/podium</h1><Footer /></div>} />
-      </Routes></LocaleProvider>
+      <LocaleProvider>
+        <Footer />
+        <Routes>
+          <Route path="/" element={<h1>route:/</h1>} />
+          <Route path="/monde" element={<h1>route:/monde</h1>} />
+          <Route path="/magasin" element={<h1>route:/magasin</h1>} />
+          <Route path="/prochainement" element={<h1>route:/prochainement</h1>} />
+          <Route path="/moments" element={<h1>route:/moments</h1>} />
+          <Route path="/cinema" element={<h1>route:/cinema</h1>} />
+          <Route path="/actus" element={<h1>route:/actus</h1>} />
+          <Route path="/selection" element={<h1>route:/selection</h1>} />
+          <Route path="/studio-ia" element={<h1>route:/studio-ia</h1>} />
+          <Route path="/nous-ecrire" element={<h1>route:/nous-ecrire</h1>} />
+          <Route path="/podium" element={<h1>route:/podium</h1>} />
+        </Routes>
+      </LocaleProvider>
     </MemoryRouter>
   );
 }
@@ -59,11 +61,16 @@ describe("E2E — footer navigation", () => {
     unmount();
   });
 
-  it("uses Loups nacrés inside the movable footer banner", () => {
+  it("removes the default artwork image from the movable footer banner", async () => {
+    const media = await import("@/lib/footerBannerMedia");
+    const defaultIndex = media.getBannerMediaState().items.findIndex(item => item.id === "default-video");
+    media.setBannerMediaIndex(defaultIndex);
     render(<AppUnderTest path="/" />);
     const restore = screen.queryByTestId("footer-video-restore");
     if (restore) fireEvent.click(restore);
-    expect(screen.getByTestId("footer-draggable-video").querySelector("img")?.getAttribute("src")).toBe(playerArtwork.url);
+    const banner = screen.getByTestId("footer-draggable-video");
+    expect(banner.querySelector("img")).not.toBeInTheDocument();
+    expect(screen.getByTestId("footer-menu-default-surface")).toBeInTheDocument();
   });
 
   it("keeps an MP3 restore control visible when the floating banner is dismissed", () => {
@@ -82,6 +89,62 @@ describe("E2E — footer navigation", () => {
       unmount();
       localStorage.removeItem("ree3franc.footer-banner.floating-v3");
       localStorage.removeItem("ree3franc.footer-video.dismissed.v1");
+    }
+  });
+
+  it("keeps video and music playback positions across navigation and banner close/restore", async () => {
+    localStorage.setItem("ree3franc.footer-banner.floating-v3", "1");
+    localStorage.setItem("ree3franc.footer-video.dismissed.v1", "0");
+    localStorage.removeItem("central20158.banner-playing.v2");
+    const media = await import("@/lib/footerBannerMedia");
+    const videoIndex = media.getBannerMediaState().items.findIndex(item => item.kind === "video");
+    expect(videoIndex).toBeGreaterThanOrEqual(0);
+    media.setBannerMediaIndex(videoIndex);
+
+    let activeVideo: HTMLVideoElement | null = null;
+    let videoPlayCalls = 0;
+    const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(function (this: HTMLMediaElement) {
+      if (this === activeVideo) videoPlayCalls += 1;
+      return Promise.resolve();
+    });
+    const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+    const { unmount } = render(<AppUnderTest path="/" />);
+    try {
+      const banner = screen.getByTestId("footer-draggable-video");
+      const video = await waitFor(() => {
+        const element = banner.querySelector("video");
+        if (!element) throw new Error("Floating video has not mounted.");
+        return element;
+      });
+      activeVideo = video;
+      fireEvent.loadedData(video);
+      await waitFor(() => expect(videoPlayCalls).toBeGreaterThan(0));
+      Object.defineProperty(video, "currentTime", { configurable: true, value: 7.5 });
+
+      const audio = screen.getByTestId("footer-banner-music") as HTMLAudioElement;
+      Object.defineProperty(audio, "currentTime", { configurable: true, value: 38 });
+      const videoCallsBeforeNavigation = videoPlayCalls;
+      fireEvent.click(screen.getAllByRole("link", { name: /^\^\^=\^\^$/i })[0]);
+      expect(await screen.findByRole("heading", { name: "route:/moments" })).toBeInTheDocument();
+      expect(banner.querySelector("video")).toBe(video);
+      expect(screen.getByTestId("footer-banner-music")).toBe(audio);
+      expect(videoPlayCalls).toBe(videoCallsBeforeNavigation);
+
+      fireEvent.click(screen.getByTestId("footer-video-dismiss"));
+      expect(screen.getByTestId("footer-video-restore")).toBeInTheDocument();
+      expect(banner.querySelector("video")).toBe(video);
+      fireEvent.click(screen.getByTestId("footer-video-restore"));
+      await waitFor(() => expect(videoPlayCalls).toBeGreaterThan(videoCallsBeforeNavigation));
+      expect(video.currentTime).toBe(7.5);
+      expect(screen.getByTestId("footer-banner-music")).toBe(audio);
+      expect(audio.currentTime).toBe(38);
+    } finally {
+      unmount();
+      play.mockRestore();
+      pause.mockRestore();
+      localStorage.removeItem("ree3franc.footer-banner.floating-v3");
+      localStorage.removeItem("ree3franc.footer-video.dismissed.v1");
+      media.setBannerMediaIndex(0);
     }
   });
 

@@ -10,7 +10,7 @@ import { importedBackgroundVideos } from "@/lib/importedBackgroundVideos";
 import { additionalFloatingVideos } from "@/lib/additionalFloatingVideos";
 import { MIX_BANNER } from "@/lib/mixedVideos";
 import { DRIVE_MIX_VIDEOS } from "@/lib/driveMixVideos";
-import playerArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
+import retiredWolfArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
 import lionClip from "@/assets/player/lion-samourai-marche.mp4.asset.json";
 import heroineClip from "@/assets/player/heroine-ville-energie.mp4.asset.json";
 import squirrelClip from "@/assets/player/ecureuil-ville-neon.mp4.asset.json";
@@ -55,15 +55,12 @@ const ROW = "banner_media";
 export const DEFAULT_BANNER_MEDIA: BannerMedia = {
   id: "default-video",
   kind: "image",
-  name: "Loups nacrés",
-  url: playerArtwork.url,
+  name: "Fond neutre",
 };
 
 type Shared = { items: BannerMedia[]; auto: boolean; deleted?: string[] };
-/** Vidéos du lecteur flottant, de la plus récente à la plus ancienne (l’image des loups est retirée). */
+/** Vidéos du lecteur flottant, de la plus récente à la plus ancienne. */
 export const PLAYER_CLIPS: BannerMedia[] = [
-  { id: "banner-connexion-background-v2", kind: "video", name: "Connexion — néons 02", url: "/media/connexion/connexion-background-v2.mp4" },
-  { id: "banner-connexion-background-v1", kind: "video", name: "Connexion — néons 01", url: "/media/connexion/connexion-background-v1.mp4" },
   { id: "banner-relique-glace", kind: "video", name: "Relique des étoiles", url: relicClip.url },
 ];
 /** Anciennes vidéos du lecteur, retirées le 8 décembre : rejouées sur la page Moments. */
@@ -85,13 +82,16 @@ export const FORMER_PLAYER_CLIPS: BannerMedia[] = [
 ];
 /** Images de la bannière, placées après les vidéos (noms numérotés, sans texte de source). */
 export const PLAYER_IMAGES: BannerMedia[] = [
+  { id: "banner-image-0612-1", kind: "image", name: "Portrait nacré", url: img0612_1.url },
   { id: "banner-image-0612-2", kind: "image", name: "Héros en pied", url: img0612_2.url },
   ...[bannerImg1, bannerImg2, bannerImg3, bannerImg4, bannerImg5].map((img, i) => ({
   id: `player-image-2612-${i + 1}`, kind: "image", name: `Image ${String(i + 1).padStart(2, "0")}`, url: img.url,
 }) as BannerMedia),
 ];
-/** Vidéos et clips retirés du lecteur le 1er décembre : gardés dans le panneau des fonds. */
+/** Clips retirés du lecteur flottant, mais conservés dans le panneau des fonds. */
 export const RETIRED_PLAYER_CLIPS = [
+  { id: "banner-connexion-background-v1", name: "Connexion — néons 01", url: "/media/connexion/connexion-background-v1.mp4" },
+  { id: "banner-connexion-background-v2", name: "Connexion — néons 02", url: "/media/connexion/connexion-background-v2.mp4" },
   { id: "player-lion-samourai", name: "Lion samouraï", url: lionClip.url },
   { id: "player-heroine-ville", name: "Héroïne ville", url: heroineClip.url },
   { id: "player-ecureuil-neon", name: "Écureuil néon", url: squirrelClip.url },
@@ -117,18 +117,16 @@ export const RETIRED_DRIVE_BANNER_VIDEOS = DRIVE_BANNER_MEDIA.filter((item) => i
 /** Images Drive portant le titre « yinwinwlo / Tokyo Squad » : retirées du lecteur. */
 export const RETIRED_DRIVE_BANNER_IMAGES = DRIVE_BANNER_MEDIA.filter((item) => item.kind === "image");
 
-export const BANNER_AUDIO_TRACKS: (typeof bannerMedia.audio[number] & { url: string })[] = [];
+export const BANNER_AUDIO_TRACKS = bannerMedia.audio.map((track) => ({
+  ...track,
+  url: getBannerAudioStaticUrl(track.id),
+}));
 
-/**
- * Anciens médias intégrés retirés du lecteur flottant (dont l’image des loups) :
- * ils restent proposés dans le panneau des fonds, mais disparaissent aussi du
- * lecteur sur les appareils qui les avaient gardés en mémoire.
- */
+/** Anciens médias retirés du lecteur flottant; les fichiers restent conservés. */
 export const RETIRED_FROM_PLAYER = [
-  { id: DEFAULT_BANNER_MEDIA.id, url: DEFAULT_BANNER_MEDIA.url },
+  { id: undefined, url: retiredWolfArtwork.url },
   { id: undefined, url: retiredWalker.url },
   ...[...importedBackgroundVideos, ...additionalFloatingVideos, ...MIX_BANNER, ...DRIVE_MIX_VIDEOS].map(clip => ({ id: clip.id, url: clip.url })),
-  { id: "banner-image-0612-1", url: img0612_1.url },
   { id: "banner-5865856868638", url: undefined },
   { id: "banner-7856586868", url: undefined },
   { id: "banner-455555223", url: undefined },
@@ -138,14 +136,13 @@ export const RETIRED_FROM_PLAYER = [
 ];
 const retiredIds = new Set([...RETIRED_BANNER_IDS, ...RETIRED_FROM_PLAYER.map(item => item.id)]);
 const retiredUrls = new Set(RETIRED_FROM_PLAYER.map(item => item.url).filter(Boolean));
-const BUILT_IN_MEDIA = [...PLAYER_CLIPS];
+const BUILT_IN_MEDIA = [...PLAYER_CLIPS, ...PLAYER_IMAGES];
 const builtInIds = new Set(BUILT_IN_MEDIA.map((item) => item.id));
 const builtInUrls = new Set(BUILT_IN_MEDIA.map((item) => item.url));
-const fallback: Shared = { items: [...BUILT_IN_MEDIA], auto: true };
+const fallback: Shared = { items: [DEFAULT_BANNER_MEDIA, ...BUILT_IN_MEDIA], auto: true };
 
 export const reconcileBuiltIns = (state: Shared): Shared => {
   const kept = state.items
-    .filter((item) => item.kind !== "image")
     .filter((item) => !retiredIds.has(item.id) && !(item.url && retiredUrls.has(item.url)))
     .filter((item) =>
       item.id !== "default-video"
@@ -154,7 +151,7 @@ export const reconcileBuiltIns = (state: Shared): Shared => {
       && !builtInUrls.has(item.url),
     );
   const seen = new Set<string>();
-  const unique = [...BUILT_IN_MEDIA, ...kept].filter((item) => {
+  const unique = [{ ...DEFAULT_BANNER_MEDIA }, ...BUILT_IN_MEDIA, ...kept].filter((item) => {
     const keys = [item.id, item.url, item.path, item.path?.split("/").pop()?.replace(/^\d+[-_]/, "")].filter(Boolean) as string[];
     if (keys.some((k) => seen.has(k))) return false;
     keys.forEach((k) => seen.add(k));
@@ -257,7 +254,7 @@ const emit = () => window.dispatchEvent(new Event(BANNER_MEDIA_EVENT));
 const norm = (i: number) => (shared.items.length ? ((i % shared.items.length) + shared.items.length) % shared.items.length : 0);
 
 const PLAYING_KEY = "central20158.banner-playing.v2";
-export const getBannerMediaState = (): BannerMediaState => ({ items: shared.items, auto: shared.auto, index: norm(index), playing: localStorage.getItem(PLAYING_KEY) === "playing" });
+export const getBannerMediaState = (): BannerMediaState => ({ items: shared.items, auto: shared.auto, index: norm(index), playing: localStorage.getItem(PLAYING_KEY) !== "paused" });
 export const setBannerPlaying = (playing: boolean) => { localStorage.setItem(PLAYING_KEY, playing ? "playing" : "paused"); window.dispatchEvent(new Event(BANNER_MEDIA_EVENT)); };
 
 const applyShared = (next: Shared) => {

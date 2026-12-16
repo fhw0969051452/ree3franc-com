@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Film, ImageIcon, Moon, P
 import { cn } from "@/lib/utils";
 import {
   BANNER_MEDIA_EVENT,
+  DEFAULT_BANNER_MEDIA,
   addBannerFile,
   getBannerMediaState,
   loadBannerMedia,
@@ -91,6 +92,7 @@ export default function BannerMediaManager() {
     setNote(await setBannerMediaShared({ items }));
   };
 
+  const hasDefault = state.items.some((m) => m.id === DEFAULT_BANNER_MEDIA.id);
 
   return (
     <>
@@ -100,7 +102,7 @@ export default function BannerMediaManager() {
         </Link>
       )}
       <SiteThemeOptions onNote={(m) => setNote({ message: m, localOnly: false })} />
-      <MediaPreferenceControls mediaId={state.items[state.index]?.id} image={state.items[state.index]?.kind === "image"} />
+      <MediaPreferenceControls mediaId={state.items[state.index]?.id} image={state.items[state.index]?.kind === "image" && Boolean(state.items[state.index]?.url || state.items[state.index]?.path)} />
       <div className="mb-4 rounded-2xl border border-white/15 p-3" data-testid="banner-media-manager">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <p className="mr-auto text-xs uppercase tracking-[0.16em]">Vidéos et images de la bannière ({state.items.length})</p>
@@ -114,6 +116,11 @@ export default function BannerMediaManager() {
           <button type="button" className={chip} onClick={() => inputRef.current?.click()} disabled={busy} data-testid="banner-media-add">
             <Plus className="h-3.5 w-3.5" /> {busy ? "Envoi…" : "Ajouter"}
           </button>
+          {!hasDefault && (
+            <button type="button" className={chip} onClick={async () => setNote(await setBannerMediaShared({ items: [DEFAULT_BANNER_MEDIA, ...state.items] }))}>
+              <RotateCcw className="h-3.5 w-3.5" /> Fond neutre
+            </button>
+          )}
           <input ref={inputRef} type="file" accept="image/*,video/*" multiple className="hidden" onChange={onFiles} data-testid="banner-media-input" />
         </div>
         <p className="mb-2 text-[0.65rem] opacity-80">Les médias publiés sont les mêmes pour tous les visiteurs. Sans droit administrateur, vos changements restent sur votre appareil.</p>
@@ -122,7 +129,7 @@ export default function BannerMediaManager() {
             {note.message}
           </p>
         )}
-        {state.items.length === 0 && <p className="text-xs opacity-80">Aucun média : la bannière affiche son image de fond.</p>}
+        {state.items.length === 0 && <p className="text-xs opacity-80">Aucun média : la bannière affiche un fond neutre.</p>}
         <ul className="flex gap-3 overflow-x-auto pb-3">
           {state.items.map((m, i) => (
             <li key={m.id} className={cn("flex w-44 shrink-0 flex-wrap items-center gap-2 rounded-lg border border-border p-2", i === state.index && "ring-1 ring-primary")}>
