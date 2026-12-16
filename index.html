@@ -3,13 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <link rel="preload" as="image" href="/__l5e/assets-v1/405fc1da-2df5-4a69-a59d-48f75de4dc00/colosse-urbain.jpg" fetchpriority="high" />
-    <link rel="preload" as="image" href="/launch-glass-logo-fast.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@600;700&family=Exo+2:wght@700;800&family=Inter:wght@300;400;500;600&family=Michroma&family=Orbitron:wght@400;500;600;700;800;900&family=Syncopate:wght@700&family=Monoton&family=Bungee&family=Righteous&family=Russo+One&family=Bebas+Neue&family=Pacifico&family=Press+Start+2P&family=Rubik+Glitch&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@600;700&family=Exo+2:wght@700;800&family=Inter:wght@300;400;500;600&family=Michroma&family=Orbitron:wght@400;500;600;700;800;900&family=Syncopate:wght@700&display=swap"
     />
     <link rel="stylesheet" href="/repertoire-theme.css" />
     <link rel="preconnect" href="https://s4.anilist.co" crossorigin />
@@ -125,10 +123,11 @@
     <meta name="google-site-verification" content="TOKs-9g0KkRyiYhRWr-ajAaCX2UXJENwcDL5fBwxC5c" />
     <meta name="naver-site-verification" content="1fbbdbcf7744eb4e111381c6fbb8f51be9350494c" />
 
-    <title>GTGWHTE : Films ↴ Séries ↴ Actus ↴ Musique ↴ Vidéos ↴ Magasin ↴ Connexion.</title>
+    <title>Central 20158 : films, séries, anime et actus</title>
     <meta
       name="description"
-      content="gtgwhte.com : Films ↴ Séries ↴ Actus ↴ Musique ↴ Vidéos ↴ Magasin ↴ Connexion."
+      content="Central 20158 : films, séries et anime, actus anime et manga, musique, vidéos et magasin en ligne : achat, vente et nouveautés. gtgwhte.com"
+      data-rh="true"
     />
     <meta name="author" content="gtgwhte.com" />
     <meta name="application-name" content="Films ↴ Séries ↴ Répertoire ↴ Actus ↴ Musique ↴ Vidéos ↴ Magasin ↴" />
@@ -227,19 +226,19 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="GTGWHTE : Films ↴ Séries ↴ Actus ↴ Musique ↴ Vidéos ↴ Magasin ↴ Connexion."
+      content="Central 20158 : films, séries, anime et actus"
     />
     <meta
       property="og:description"
-      content="gtgwhte.com : Films ↴ Séries ↴ Actus ↴ Musique ↴ Vidéos ↴ Magasin ↴ Connexion."
+      content="Central 20158 : films, séries et anime, actus anime et manga, musique, vidéos et magasin en ligne : achat, vente et nouveautés. gtgwhte.com"
     />
     <meta
       name="twitter:title"
-      content="GTGWHTE : Films ↴ Séries ↴ Actus ↴ Musique ↴ Vidéos ↴ Magasin ↴ Connexion."
+      content="Central 20158 : films, séries, anime et actus"
     />
     <meta
       name="twitter:description"
-      content="gtgwhte.com : Films ↴ Séries ↴ Actus ↴ Musique ↴ Vidéos ↴ Magasin ↴ Connexion."
+      content="Central 20158 : films, séries et anime, actus anime et manga, musique, vidéos et magasin en ligne : achat, vente et nouveautés. gtgwhte.com"
     />
     <meta property="og:site_name" content="gtgwhte.com" />
     <meta
@@ -317,7 +316,7 @@
     </script>
     <div id="launch-splash" aria-hidden="true">
       <div class="ls-content">
-        <span class="ls-glass"><img src="/launch-glass-logo-fast.webp" alt="" width="512" height="512" /></span>
+        <span class="ls-glass"><img src="/launch-glass-logo-v3.png" alt="" width="512" height="512" /></span>
         <p class="ls-name">GTGWHTE : ↴</p>
       </div>
       <svg class="ls-geometry" viewBox="0 0 480 480" aria-hidden="true">
@@ -338,6 +337,12 @@
     <script>
       (function(){try{
 var e=document.getElementById("launch-splash"),i=e.querySelector("img"),gl=e.querySelector(".ls-glass"),geo=e.querySelector(".ls-geometry"),label=e.querySelector(".ls-name");
+var logoVariants=["/launch-glass-logo-v1.png","/launch-glass-logo-v2.png","/launch-glass-logo-v3.png","/launch-glass-logo-v4.jpg","/launch-glass-logo-v5.jpg","/launch-glass-logo-v6.jpg","/launch-glass-logo-v7.jpg"],logoKey="ls-logo-variant",lastLogo=-1;
+try{var storedLogo=localStorage.getItem(logoKey);if(storedLogo!==null)lastLogo=Number(storedLogo)}catch(x){}
+var logoIndex=Number.isInteger(lastLogo)&&lastLogo>=0&&lastLogo<logoVariants.length
+ ?(lastLogo+1+Math.floor(Math.random()*(logoVariants.length-1)))%logoVariants.length
+ :Math.floor(Math.random()*logoVariants.length);
+i.src=logoVariants[logoIndex];try{localStorage.setItem(logoKey,String(logoIndex))}catch(x){}
 /* Preserve the launch styles and 400 animated backgrounds; cycle 400 text colours across 100 motions. */
 var N=650,dk="ls-deck-650",d;try{d=JSON.parse(localStorage.getItem(dk)||"null")}catch(x){}
 if(!d||!Array.isArray(d.o)||d.o.length!==N||!Number.isInteger(d.p)||d.p<0||d.p>=d.o.length){var o=[];for(var a=0;a<N;a++)o.push(a);for(a=N-1;a>0;a--){var r=Math.floor(Math.random()*(a+1)),t=o[a];o[a]=o[r];o[r]=t}d={o:o,p:0}}
@@ -388,7 +393,7 @@ var X=[
 "radial-gradient(circle at 15% 25%,"+q(0,100,70,.6)+" 0 6%,transparent 12%),radial-gradient(circle at 75% 35%,"+q(60,100,70,.5)+" 0 8%,transparent 15%),radial-gradient(circle at 40% 75%,"+q(120,100,70,.5)+" 0 5%,transparent 11%),radial-gradient(circle at 85% 80%,"+q(200,100,70,.5)+" 0 7%,transparent 13%),linear-gradient("+ang+"deg,"+q(0,50,10,1)+","+q(40,50,18,1)+")"];
 e.style.background=X[F];e.style.backgroundSize=(140+V*6)+"% "+(140+V*4)+"%";e.style.setProperty("--ls-bg-duration",(3.6+(V%10)*.55+(F%4)*.4).toFixed(2)+"s");e.dataset.bgFamily=String(F);}
 var S=["28%","50%","18%","38% 62% 55% 45% / 45% 40% 60% 55%","12% 40%","60% 18%","34%","22% 50%","8%","46%"];
-gl.style.borderRadius="26%";i.style.borderRadius="22.5%";
+gl.style.borderRadius=legacy?S[(P+B)%10]:"28%";i.style.borderRadius="24%";
 var amp=4+P*.8,side=2+P*.45,angle=2+P*.45,scale=.014+P*.0035,glow=8+P*1.1;
 gl.style.setProperty("--ls-motion-up",legacy?"-14px":-amp+"px");gl.style.setProperty("--ls-motion-side",side+"px");
 gl.style.setProperty("--ls-motion-angle",legacy?"18deg":angle+"deg");gl.style.setProperty("--ls-motion-angle-negative",legacy?"-18deg":-angle+"deg");
@@ -454,40 +459,15 @@ gl.style.boxShadow=legacy
  :"inset 0 3px 4px rgba(255,255,255,.95),inset 0 -6px 10px "+g(30,100,66,.42)+",0 0 0 1px rgba(255,255,255,.9),0 0 24px "+g(60,100,60,.68)+",0 0 48px "+g(180,100,60,.38)+",0 18px 30px -14px "+g(240,90,66,.52);
 e.style.setProperty("--ls-neon",g(0,100,62,1));e.style.setProperty("--ls-neon2",g(140,100,60,1));
 e.dataset.decor=String(legacy?P%4:P%6);e.dataset.shape=String(shape);e.dataset.legacy=legacy?"true":"false";e.dataset.variant=String(n+1);
-(function(){var NF=['"Orbitron",sans-serif','"Audiowide",sans-serif','"Michroma",sans-serif','"Chakra Petch",sans-serif','"Syncopate",sans-serif','"Exo 2",sans-serif','"Monoton",cursive','"Bungee",cursive','"Righteous",cursive','"Russo One",sans-serif','"Bebas Neue",sans-serif','"Pacifico",cursive','"Press Start 2P",monospace','"Rubik Glitch",cursive'];
-var NC=[[165,100,62],[185,100,60],[300,100,68],[320,100,66],[90,100,60],[55,100,60],[275,100,72],[140,100,58],[20,100,64],[340,100,70],[200,100,66],[115,100,64]];
-var c1=NC[n%NC.length],c2=NC[(n*7+3)%NC.length],c3=NC[(n*5+5)%NC.length];
-var hc=function(c,l){return"hsl("+c[0]+","+c[1]+"%,"+(l||c[2])+"%)"};
-label.style.fontFamily=NF[(n*11)%NF.length];label.style.fontWeight="800";
-label.style.color=hc(c1,78);
-var sh=function(a,b){return"0 0 4px #fff,0 0 10px "+hc(a)+",0 0 22px "+hc(a)+",0 0 44px "+hc(b)+",0 0 80px "+hc(b)};
-if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){label.style.textShadow=sh(c1,c2);return}
-if(typeof label.animate!=="function"){label.style.textShadow=sh(c1,c2);animateText(textAnimationIndex);return}
-var k=n%10,dur=1400+(n*97)%1400,f;
-var A={textShadow:sh(c1,c2),color:hc(c1,80)},Bk={textShadow:sh(c2,c3),color:hc(c2,82)},C={textShadow:sh(c3,c1),color:hc(c3,80)};
-var M=[
- [{translate:"0 0",scale:"1"},{translate:"0 -10px",scale:"1.08"},{translate:"0 0",scale:"1"}],
- [{rotate:"-4deg"},{rotate:"4deg"}],
- [{letterSpacing:".02em"},{letterSpacing:".2em"}],
- [{scale:"1",opacity:1},{scale:"1.14",opacity:.85},{scale:"1",opacity:1}],
- [{translate:"-14px 0",skewX:"0"},{translate:"14px 0"}],
- [{opacity:1},{opacity:.35},{opacity:1},{opacity:.75},{opacity:1}],
- [{transform:"perspective(500px) rotateX(0)"},{transform:"perspective(500px) rotateX(24deg)"},{transform:"perspective(500px) rotateX(-18deg)"}],
- [{transform:"perspective(500px) rotateY(-22deg)"},{transform:"perspective(500px) rotateY(22deg)"}],
- [{filter:"blur(0)"},{filter:"blur(2px) brightness(1.6)"},{filter:"blur(0)"}],
- [{transform:"skewX(-10deg)"},{transform:"skewX(10deg) scale(1.06)"}]
-][k];
-var cols=[A,Bk,C,A];f=M.map(function(m,i){return Object.assign({},cols[i%cols.length],m)});
-label.animate(f,{duration:dur,easing:"ease-in-out",direction:"alternate",iterations:Infinity});
-})();
+animateText(textAnimationIndex);
 }catch(x){}})()
     </script>
     <style>
       #launch-splash{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:radial-gradient(70% 55% at 8% 18%,rgba(255,170,207,.34),transparent 62%),radial-gradient(65% 55% at 95% 22%,rgba(173,190,255,.3),transparent 60%),radial-gradient(70% 60% at 22% 96%,rgba(255,208,169,.26),transparent 62%),radial-gradient(60% 55% at 88% 88%,rgba(172,239,222,.28),transparent 60%),linear-gradient(160deg,#fff,#fff 50%,#fff);background-size:160% 160%;animation:ls-wave var(--ls-bg-duration,6s) ease-in-out infinite alternate;transition:opacity .35s ease,visibility .35s}
       @keyframes ls-wave{0%{background-position:0% 0%}50%{background-position:100% 35%}100%{background-position:0% 100%}}
       #launch-splash .ls-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,22px);width:min(92vw,780px)}
-      #launch-splash .ls-glass{position:relative;z-index:1;display:block;box-sizing:border-box;max-width:calc(100vw - 24px);padding:10px;border:10px solid rgba(255,255,255,.96);border-radius:26%;background:radial-gradient(ellipse 75% 32% at 50% 6%,rgba(255,255,255,.94),transparent 100%),linear-gradient(155deg,rgba(203,216,255,.3),rgba(255,255,255,.54) 48%,rgba(255,197,221,.25));backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 3px 8px rgba(255,255,255,.98),inset 0 -15px 25px rgba(145,169,231,.44),inset 0 0 0 3px rgba(255,255,255,.52),0 0 0 3px rgba(158,181,244,.68),0 0 0 7px rgba(255,255,255,.5),0 0 0 10px rgba(128,148,220,.25),0 6px 0 rgba(174,190,225,.75),0 12px 0 rgba(119,139,181,.34),0 22px 38px rgba(45,61,105,.42),0 0 42px rgba(255,255,255,.78);animation:ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both}
-      #launch-splash .ls-glass img{display:block;width:min(48vw,240px,30vh);max-width:calc(100vw - 72px);max-height:min(30vh,240px);height:auto;border-radius:22.5%;border:6px solid rgba(255,255,255,.94);box-sizing:border-box;aspect-ratio:1;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 2px 10px rgba(255,255,255,.7),0 0 20px rgba(185,202,255,.34);animation:ls-logo-glow 2.4s ease-in-out .2s infinite alternate}
+      #launch-splash .ls-glass{position:relative;z-index:1;display:block;box-sizing:border-box;max-width:calc(100vw - 24px);padding:12px;border:12px solid rgba(255,255,255,.96);border-radius:32%;background:radial-gradient(ellipse 75% 32% at 50% 6%,rgba(255,255,255,.94),transparent 100%),linear-gradient(155deg,rgba(203,216,255,.3),rgba(255,255,255,.54) 48%,rgba(255,197,221,.25));backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 3px 8px rgba(255,255,255,.98),inset 0 -15px 25px rgba(145,169,231,.44),inset 0 0 0 3px rgba(255,255,255,.52),0 0 0 3px rgba(158,181,244,.68),0 0 0 7px rgba(255,255,255,.5),0 0 0 10px rgba(128,148,220,.25),0 16px 34px rgba(77,94,144,.34),0 0 42px rgba(255,255,255,.78);animation:ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+      #launch-splash .ls-glass img{display:block;width:min(62vw,300px);max-width:calc(100vw - 72px);max-height:min(36vh,300px);height:auto;border-radius:24%;box-shadow:0 2px 10px rgba(255,255,255,.7),0 0 20px rgba(185,202,255,.34);animation:ls-logo-glow 2.4s ease-in-out .2s infinite alternate}
       #launch-splash .ls-geometry{position:absolute;z-index:0;width:min(78vw,420px,64vh);height:auto;overflow:visible;pointer-events:none;opacity:var(--ls-geometry-opacity,.88);filter:drop-shadow(0 0 var(--ls-glow-strength,12px) var(--ls-neon)) drop-shadow(0 0 var(--ls-glow-strength-large,24px) var(--ls-neon2));animation:ls-ring 24s linear infinite}
       #launch-splash .ls-geometry :is(rect,polygon,circle){display:none;fill:none;stroke:var(--ls-neon);stroke-width:var(--ls-stroke-width,7px);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
       #launch-splash .ls-geometry .ls-accent{stroke:var(--ls-neon2);stroke-width:var(--ls-accent-width,3.2px);filter:drop-shadow(0 0 var(--ls-accent-glow,8px) var(--ls-neon2));animation:ls-stroke-pulse var(--ls-pulse-duration,1.8s) ease-in-out infinite alternate}
