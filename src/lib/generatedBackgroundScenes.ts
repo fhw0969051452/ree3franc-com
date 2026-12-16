@@ -133,20 +133,11 @@ import escouadeClip from '@/assets/background-december/escouade-nocturne.mp4.ass
 import escouadePoster from '@/assets/background-december/escouade-nocturne.jpg.asset.json';
 import carrefourClip from '@/assets/background-december/carrefour-heroique.mp4.asset.json';
 import carrefourPoster from '@/assets/background-december/carrefour-heroique.jpg.asset.json';
-import escalierClip from '@/assets/background-december/escalier-sous-la-pluie.mp4.asset.json';
-import escalierPoster from '@/assets/background-december/escalier-sous-la-pluie.jpg.asset.json';
-import toitsClip from '@/assets/background-december/course-sur-les-toits.mp4.asset.json';
-import toitsPoster from '@/assets/background-december/course-sur-les-toits.jpg.asset.json';
-import blindeeClip from '@/assets/background-december/porte-blindee.mp4.asset.json';
-import blindeePoster from '@/assets/background-december/porte-blindee.jpg.asset.json';
 
 /** `added` (YYYYMMDD) ranks recent uploads so the newest batch leads its theme. */
 export type BackgroundScene = { id: string; theme: string; url: string; poster: string; label?: string; fresh?: boolean; added?: number };
 
 export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
-  { id: 'uploaded-101', label: 'Escalier sous la pluie', theme: 'ville', url: escalierClip.url, poster: escalierPoster.url, fresh: true, added: 20261215 },
-  { id: 'uploaded-102', label: 'Course sur les toits', theme: 'femme', url: toitsClip.url, poster: toitsPoster.url, fresh: true, added: 20261215 },
-  { id: 'uploaded-103', label: 'Porte blindée', theme: 'heros', url: blindeeClip.url, poster: blindeePoster.url, fresh: true, added: 20261215 },
   { id: 'uploaded-97', label: 'Colosse urbain', theme: 'heros', url: colosseClip.url, poster: colossePoster.url, fresh: true, added: 20261208 },
   { id: 'uploaded-98', label: 'Profil d’une légende', theme: 'ville', url: legendeClip.url, poster: legendePoster.url, fresh: true, added: 20261208 },
   { id: 'uploaded-87', label: 'Relique des étoiles', theme: 'vaisseau-ciel', url: relicClip.url, poster: relicPoster.url, fresh: true, added: 20261207 },
@@ -233,7 +224,7 @@ export const GENERATED_BACKGROUND_SCENES: readonly BackgroundScene[] = [
 export const BACKGROUND_THEME_ROTATION = ['combat', 'femme', 'vaisseau-mer', 'heros', 'ville', 'vaisseau', 'voiture', 'jetski', 'vaisseau-ville', 'vaisseau-ciel'] as const;
 /** Themes the owner wants played after all the others, at the end of each cycle. */
 /** Owner-requested opening sequence: two new clips, the ice-cube relic, two more new clips, then the December 6 batch. */
-export const BACKGROUND_LEAD_SCENES = ['uploaded-101', 'uploaded-103', 'uploaded-102', 'uploaded-97', 'uploaded-98', 'uploaded-87', 'uploaded-99', 'uploaded-100', 'uploaded-90', 'uploaded-91', 'uploaded-92', 'uploaded-93', 'uploaded-94', 'uploaded-95'] as const;
+export const BACKGROUND_LEAD_SCENES = ['uploaded-97', 'uploaded-98', 'uploaded-87', 'uploaded-99', 'uploaded-100', 'uploaded-90', 'uploaded-91', 'uploaded-92', 'uploaded-93', 'uploaded-94', 'uploaded-95'] as const;
 export const BACKGROUND_DEFERRED_THEMES = ['loup'] as const;
 
 const adjacentRepeat = (ordered: readonly { theme: string }[]) =>
@@ -329,15 +320,11 @@ export function getMixedBackgroundScenes<T extends Scene>(scenes: readonly T[] =
       const ordered = stored.map(id => scenes.find(scene => scene.id === id));
       if (ordered.every((scene): scene is T => !!scene) && validOrder(ordered)) {
         const newest = [...scenes].filter(scene => !BACKGROUND_DEFERRED_THEMES.some(theme => theme === scene.theme)).sort((a, b) => recency(b) - recency(a))[0];
-        const opening = BACKGROUND_LEAD_SCENES.slice(0, 3).filter(id => scenes.some(scene => scene.id === id));
-        if ((!newest || recency(ordered[0]) === recency(newest)) && opening.every((id, index) => ordered[index]?.id === id)) return ordered;
+        if (!newest || recency(ordered[0]) === recency(newest)) return ordered;
       }
     }
   } catch { /* optional local storage */ }
-  const mixed = orderBackgroundScenes<T>(scenes);
-  const openingIds: readonly string[] = BACKGROUND_LEAD_SCENES.slice(0, 3);
-  const opening = openingIds.flatMap(id => mixed.filter(scene => scene.id === id));
-  const ordered = [...opening, ...mixed.filter(scene => !openingIds.includes(scene.id))];
+  const ordered = orderBackgroundScenes<T>(scenes);
   try { localStorage.setItem(ORDER_KEY, JSON.stringify(ordered.map(scene => scene.id))); } catch { /* session order */ }
   return ordered;
 }
