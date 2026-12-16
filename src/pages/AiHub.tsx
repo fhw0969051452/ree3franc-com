@@ -129,7 +129,7 @@ export const AiHub = () => {
         </div>
 
         <div className="ai-studio-player-banner mx-auto" data-testid="centralc20158-player">
-          <GlassMusicPlayer className="w-full" defaultLayout="horizontal" />
+          <GlassMusicPlayer className="w-full" defaultLayout="horizontal" emptyCatalogue />
         </div>
       </section>
     </PageShell>

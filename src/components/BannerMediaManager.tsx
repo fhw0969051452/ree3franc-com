@@ -3,7 +3,6 @@ import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Film, ImageIcon, Moon, P
 import { cn } from "@/lib/utils";
 import {
   BANNER_MEDIA_EVENT,
-  DEFAULT_BANNER_MEDIA,
   addBannerFile,
   getBannerMediaState,
   loadBannerMedia,
@@ -92,7 +91,6 @@ export default function BannerMediaManager() {
     setNote(await setBannerMediaShared({ items }));
   };
 
-  const hasDefault = state.items.some((m) => m.id === DEFAULT_BANNER_MEDIA.id);
 
   return (
     <>
@@ -116,11 +114,6 @@ export default function BannerMediaManager() {
           <button type="button" className={chip} onClick={() => inputRef.current?.click()} disabled={busy} data-testid="banner-media-add">
             <Plus className="h-3.5 w-3.5" /> {busy ? "Envoi…" : "Ajouter"}
           </button>
-          {!hasDefault && (
-            <button type="button" className={chip} onClick={async () => setNote(await setBannerMediaShared({ items: [DEFAULT_BANNER_MEDIA, ...state.items] }))}>
-              <RotateCcw className="h-3.5 w-3.5" /> Vidéo d'origine
-            </button>
-          )}
           <input ref={inputRef} type="file" accept="image/*,video/*" multiple className="hidden" onChange={onFiles} data-testid="banner-media-input" />
         </div>
         <p className="mb-2 text-[0.65rem] opacity-80">Les médias publiés sont les mêmes pour tous les visiteurs. Sans droit administrateur, vos changements restent sur votre appareil.</p>

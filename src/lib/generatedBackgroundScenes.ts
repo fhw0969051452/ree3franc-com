@@ -329,11 +329,15 @@ export function getMixedBackgroundScenes<T extends Scene>(scenes: readonly T[] =
       const ordered = stored.map(id => scenes.find(scene => scene.id === id));
       if (ordered.every((scene): scene is T => !!scene) && validOrder(ordered)) {
         const newest = [...scenes].filter(scene => !BACKGROUND_DEFERRED_THEMES.some(theme => theme === scene.theme)).sort((a, b) => recency(b) - recency(a))[0];
-        if (!newest || recency(ordered[0]) === recency(newest)) return ordered;
+        const opening = BACKGROUND_LEAD_SCENES.slice(0, 3).filter(id => scenes.some(scene => scene.id === id));
+        if ((!newest || recency(ordered[0]) === recency(newest)) && opening.every((id, index) => ordered[index]?.id === id)) return ordered;
       }
     }
   } catch { /* optional local storage */ }
-  const ordered = orderBackgroundScenes<T>(scenes);
+  const mixed = orderBackgroundScenes<T>(scenes);
+  const openingIds: readonly string[] = BACKGROUND_LEAD_SCENES.slice(0, 3);
+  const opening = openingIds.flatMap(id => mixed.filter(scene => scene.id === id));
+  const ordered = [...opening, ...mixed.filter(scene => !openingIds.includes(scene.id))];
   try { localStorage.setItem(ORDER_KEY, JSON.stringify(ordered.map(scene => scene.id))); } catch { /* session order */ }
   return ordered;
 }

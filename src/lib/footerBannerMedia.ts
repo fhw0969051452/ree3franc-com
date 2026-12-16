@@ -60,7 +60,7 @@ export const DEFAULT_BANNER_MEDIA: BannerMedia = {
 };
 
 type Shared = { items: BannerMedia[]; auto: boolean; deleted?: string[] };
-/** Vidéos du lecteur flottant, de la plus récente à la plus ancienne (l'image des loups reste en tête). */
+/** Vidéos du lecteur flottant, de la plus récente à la plus ancienne (l’image des loups est retirée). */
 export const PLAYER_CLIPS: BannerMedia[] = [
   { id: "banner-connexion-background-v2", kind: "video", name: "Connexion — néons 02", url: "/media/connexion/connexion-background-v2.mp4" },
   { id: "banner-connexion-background-v1", kind: "video", name: "Connexion — néons 01", url: "/media/connexion/connexion-background-v1.mp4" },
@@ -117,17 +117,15 @@ export const RETIRED_DRIVE_BANNER_VIDEOS = DRIVE_BANNER_MEDIA.filter((item) => i
 /** Images Drive portant le titre « yinwinwlo / Tokyo Squad » : retirées du lecteur. */
 export const RETIRED_DRIVE_BANNER_IMAGES = DRIVE_BANNER_MEDIA.filter((item) => item.kind === "image");
 
-export const BANNER_AUDIO_TRACKS = bannerMedia.audio.map((track) => ({
-  ...track,
-  url: getBannerAudioStaticUrl(track.id),
-}));
+export const BANNER_AUDIO_TRACKS: (typeof bannerMedia.audio[number] & { url: string })[] = [];
 
 /**
- * Anciens médias intégrés retirés du lecteur flottant (aucun ne montre de loup) :
+ * Anciens médias intégrés retirés du lecteur flottant (dont l’image des loups) :
  * ils restent proposés dans le panneau des fonds, mais disparaissent aussi du
  * lecteur sur les appareils qui les avaient gardés en mémoire.
  */
 export const RETIRED_FROM_PLAYER = [
+  { id: DEFAULT_BANNER_MEDIA.id, url: DEFAULT_BANNER_MEDIA.url },
   { id: undefined, url: retiredWalker.url },
   ...[...importedBackgroundVideos, ...additionalFloatingVideos, ...MIX_BANNER, ...DRIVE_MIX_VIDEOS].map(clip => ({ id: clip.id, url: clip.url })),
   { id: "banner-image-0612-1", url: img0612_1.url },
@@ -140,13 +138,14 @@ export const RETIRED_FROM_PLAYER = [
 ];
 const retiredIds = new Set([...RETIRED_BANNER_IDS, ...RETIRED_FROM_PLAYER.map(item => item.id)]);
 const retiredUrls = new Set(RETIRED_FROM_PLAYER.map(item => item.url).filter(Boolean));
-const BUILT_IN_MEDIA = [...PLAYER_CLIPS, ...PLAYER_IMAGES];
+const BUILT_IN_MEDIA = [...PLAYER_CLIPS];
 const builtInIds = new Set(BUILT_IN_MEDIA.map((item) => item.id));
 const builtInUrls = new Set(BUILT_IN_MEDIA.map((item) => item.url));
-const fallback: Shared = { items: [DEFAULT_BANNER_MEDIA, ...BUILT_IN_MEDIA], auto: true };
+const fallback: Shared = { items: [...BUILT_IN_MEDIA], auto: true };
 
 export const reconcileBuiltIns = (state: Shared): Shared => {
   const kept = state.items
+    .filter((item) => item.kind !== "image")
     .filter((item) => !retiredIds.has(item.id) && !(item.url && retiredUrls.has(item.url)))
     .filter((item) =>
       item.id !== "default-video"
@@ -155,7 +154,7 @@ export const reconcileBuiltIns = (state: Shared): Shared => {
       && !builtInUrls.has(item.url),
     );
   const seen = new Set<string>();
-  const unique = [{ ...DEFAULT_BANNER_MEDIA }, ...BUILT_IN_MEDIA, ...kept].filter((item) => {
+  const unique = [...BUILT_IN_MEDIA, ...kept].filter((item) => {
     const keys = [item.id, item.url, item.path, item.path?.split("/").pop()?.replace(/^\d+[-_]/, "")].filter(Boolean) as string[];
     if (keys.some((k) => seen.has(k))) return false;
     keys.forEach((k) => seen.add(k));

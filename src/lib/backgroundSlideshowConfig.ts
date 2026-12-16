@@ -7,6 +7,7 @@
 import { supabase } from '@/integrations/supabase/client';
 import {
   BACKGROUND_DEFERRED_THEMES,
+  BACKGROUND_LEAD_SCENES,
   BACKGROUND_THEME_ROTATION,
   GENERATED_BACKGROUND_SCENES,
   getMixedBackgroundScenes,
@@ -132,7 +133,9 @@ const recency = (scene: { added?: number; fresh?: boolean }) => scene.added ?? (
 
 /** Mode manuel : l'ordre de l'administrateur ; les vidéos absentes de cet ordre suivent, plus récentes d'abord. */
 export function applyManualOrder<T extends { id: string; added?: number; fresh?: boolean }>(scenes: readonly T[], order: readonly string[]): T[] {
-  const rank = new Map(order.map((id, index) => [id, index]));
+  const opening = BACKGROUND_LEAD_SCENES.slice(0, 3).filter(id => scenes.some(scene => scene.id === id));
+  const priority = [...opening, ...order.filter(id => !opening.includes(id as typeof opening[number]))];
+  const rank = new Map(priority.map((id, index) => [id, index]));
   const listed = scenes.filter(scene => rank.has(scene.id)).sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
   const rest = scenes.filter(scene => !rank.has(scene.id)).sort((a, b) => recency(b) - recency(a));
   return [...listed, ...rest];

@@ -127,6 +127,16 @@ describe('generated full-background playlist', () => {
     }
     expect(getMixedBackgroundScenes().some(scene => scene.id === 'uploaded-88')).toBe(true);
   });
+  it('replaces a saved cycle starting with only one of the three recent clips', () => {
+    const ordered = orderBackgroundScenes();
+    const rotated = [...ordered.slice(1), ordered[0]];
+    localStorage.setItem('central:uploaded-background-order:2026-12-07a', JSON.stringify(rotated.map(scene => scene.id)));
+    expect(getMixedBackgroundScenes().slice(0, 3).map(scene => scene.id)).toEqual(['uploaded-101', 'uploaded-103', 'uploaded-102']);
+  });
+  it('keeps the opening trio even when removals force the theme mixer fallback', () => {
+    const subset = GENERATED_BACKGROUND_SCENES.filter(scene => ['uploaded-101', 'uploaded-102', 'uploaded-103', 'uploaded-75'].includes(scene.id));
+    expect(getMixedBackgroundScenes(subset).slice(0, 3).map(scene => scene.id)).toEqual(['uploaded-101', 'uploaded-103', 'uploaded-102']);
+  });
   it('keeps the order across reloads', () => {
     const first = getMixedBackgroundScenes().map(scene => scene.id);
     expect(first[8]).toBe('uploaded-90');

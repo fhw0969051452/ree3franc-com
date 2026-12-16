@@ -14,17 +14,17 @@ describe("médias du lecteur flottant", () => {
     localStorage.clear();
   });
 
-  it("garde l'image des loups en tête puis place les clips et les médias Drive dans la bannière", async () => {
+  it("retire les loups et conserve les clips et images de la bannière", async () => {
     const lib = await import("@/lib/footerBannerMedia");
     const items = lib.getBannerMediaState().items;
+    expect(items.every(item => item.kind === "video")).toBe(true);
+    expect(lib.BANNER_AUDIO_TRACKS).toEqual([]);
     expect(items.map(item => item.id)).toEqual([
-      "default-video",
+      "banner-connexion-background-v2",
+      "banner-connexion-background-v1",
       'banner-relique-glace',
-      "banner-image-0612-1",
-      "banner-image-0612-2",
-      ...newImages,
     ]);
-    expect(items[0]).toMatchObject({ kind: "image", name: "Loups nacrés" });
+    expect(items.some(item => item.id === "default-video" || item.name === "Loups nacrés")).toBe(false);
     expect(items.slice(16).every(({ kind }) => kind === "image")).toBe(true);
     // Les images titrées « yinwinwlo / Tokyo Squad » ne reviennent jamais dans la bannière.
     expect(items.some(({ url }) => url?.startsWith("/media/banner/"))).toBe(false);
@@ -47,13 +47,13 @@ describe("médias du lecteur flottant", () => {
       auto: true,
     }));
     const lib = await import("@/lib/footerBannerMedia");
+    const cloned = { id: "old-wolf-copy", kind: "image" as const, name: "copie", url: lib.DEFAULT_BANNER_MEDIA.url };
+    expect(lib.reconcileBuiltIns({ items: [cloned], auto: true }).items.some(item => item.url === cloned.url)).toBe(false);
     const ids = lib.getBannerMediaState().items.map(item => item.id);
     expect(ids).toEqual([
-      "default-video",
+      "banner-connexion-background-v2",
+      "banner-connexion-background-v1",
       'banner-relique-glace',
-      "banner-image-0612-1",
-      "banner-image-0612-2",
-      ...newImages,
       "123-abc.mp4",
     ]);
   });
@@ -81,3 +81,4 @@ describe("médias du lecteur flottant", () => {
     }
   });
 });
+

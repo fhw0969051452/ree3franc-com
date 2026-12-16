@@ -131,3 +131,8 @@
 
 - [x] Image Actus IGN : traitement borné publié, original affiché à 3840 px dans l’article sans erreur 413 ; adresses privées bloquées et 4 tests validés.
 - Intégrer les hubs de salle (aperçus) dans les scènes des hubs du Studio IA, puis retirer les aperçus
+
+- [x] Placer les trois dernières vidéos en tête du diaporama, y compris avec un ordre mémorisé
+- [x] Retirer l’image des loups de la bannière flottante, y compris après rechargement
+
+- [x] Retirer toutes les images et musiques de la bannière et les musiques proposées au lecteur Studio IA, conserver les commandes

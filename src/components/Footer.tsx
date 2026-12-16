@@ -15,7 +15,7 @@ import { useMediaPreferences } from '@/lib/premiumMediaPrefs';
 import { loadSiteTheme } from "@/lib/siteAppearance";
 import { useLocale } from "@/contexts/LocaleContext";
 import type { UiKey } from "@/lib/uiI18n";
-import { clearFloatingBannerAudio, loadFloatingBannerAudio, saveFloatingBannerAudio } from "@/lib/floatingBannerAudio";
+import { clearFloatingBannerAudio, saveFloatingBannerAudio } from "@/lib/floatingBannerAudio";
 import {
   FOOTER_BANNER_BOX_KEY,
   FOOTER_BANNER_EVENT,
@@ -354,22 +354,7 @@ export const Footer = () => {
   const navRef = useRef<HTMLElement>(null);
   const inlineVideoRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    let active = true;
-    let objectUrl: string | undefined;
-    loadFloatingBannerAudio().then((track) => {
-      if (!track) return;
-      objectUrl = URL.createObjectURL(track.blob);
-      importedAudioUrlRef.current = objectUrl;
-      if (active) setUploadedAudio({ url: objectUrl });
-      else {
-        URL.revokeObjectURL(objectUrl);
-        importedAudioUrlRef.current = null;
-      }
-    }).catch((error: unknown) => {
-      if (active) setUploadedAudioError(error instanceof Error ? error.message : "Impossible de charger la piste audio locale.");
-    });
     return () => {
-      active = false;
       if (importedAudioUrlRef.current) URL.revokeObjectURL(importedAudioUrlRef.current);
       importedAudioUrlRef.current = null;
     };

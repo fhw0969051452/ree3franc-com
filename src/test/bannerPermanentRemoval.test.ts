@@ -8,7 +8,8 @@ describe("permanent banner removal and playback", () => {
     const state = reconcileBuiltIns({ items: [video, image, DEFAULT_BANNER_MEDIA], auto: true, deleted: [video.id, image.id] });
     expect(state.items.some(item => item.id === video.id)).toBe(false);
     expect(state.items.some(item => item.id === image.id)).toBe(false);
-    expect(state.items.some(item => item.id === DEFAULT_BANNER_MEDIA.id)).toBe(true);
+    expect(reconcileBuiltIns({ items: [{ id: "admin-image", kind: "image", name: "ancienne", url: "/old.jpg" }], auto: true }).items.some(item => item.kind === "image")).toBe(false);
+    expect(state.items.some(item => item.id === DEFAULT_BANNER_MEDIA.id)).toBe(false);
   });
   it("persists actual pause independently from automatic ordering", () => {
     setBannerPlaying(false);
