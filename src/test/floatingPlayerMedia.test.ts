@@ -33,7 +33,8 @@ describe("médias du lecteur flottant", () => {
     expect(items.some(({ url }) => url?.startsWith("/media/banner/"))).toBe(false);
 
     const { BANNER_AUDIO_TRACKS } = await import("@/lib/footerBannerMedia");
-    expect(BANNER_AUDIO_TRACKS.every(({ url, id }) => url === `/audio/banner/${id}.mp3`)).toBe(true);
+    expect(BANNER_AUDIO_TRACKS).toHaveLength(1);
+    expect(BANNER_AUDIO_TRACKS.every(({ url, id }) => url === `/audio/banner/${encodeURIComponent(id)}.mp3`)).toBe(true);
     expect(BANNER_AUDIO_TRACKS.every(({ url }) => url.startsWith("/audio/banner/"))).toBe(true);
   });
 

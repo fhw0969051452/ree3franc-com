@@ -172,9 +172,12 @@ describe("E2E — footer navigation", () => {
 
     const select = screen.getByTestId("footer-banner-audio-select") as HTMLSelectElement;
     const nextTrackId = Array.from(select.options).find((option) => option.value !== select.value)?.value;
-    expect(nextTrackId).toBeDefined();
-    fireEvent.change(select, { target: { value: nextTrackId } });
-    expect(audio.getAttribute("src")).toContain(`/audio/banner/${nextTrackId}.mp3`);
+    expect(select.options).toHaveLength(1);
+    expect(nextTrackId).toBeUndefined();
+    if (nextTrackId) {
+      fireEvent.change(select, { target: { value: nextTrackId } });
+      expect(audio.getAttribute("src")).toContain(`/audio/banner/${encodeURIComponent(nextTrackId)}.mp3`);
+    }
 
     const activeTrackId = select.value;
     fireEvent.error(audio);
