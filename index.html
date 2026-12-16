@@ -318,6 +318,7 @@
       <div class="ls-content">
         <span class="ls-glass"><img src="/launch-glass-logo-v3.png" alt="" width="512" height="512" /></span>
         <p class="ls-name">GTGWHTE : ↴</p>
+        <p class="ls-loading">Chargement…</p>
       </div>
       <svg class="ls-geometry" viewBox="0 0 480 480" aria-hidden="true">
         <rect class="ls-square" x="52" y="52" width="376" height="376" rx="20" />
@@ -337,6 +338,14 @@
     <script>
       (function(){try{
 var e=document.getElementById("launch-splash"),i=e.querySelector("img"),gl=e.querySelector(".ls-glass"),geo=e.querySelector(".ls-geometry"),label=e.querySelector(".ls-name");
+var loadingLabel=e.querySelector(".ls-loading");
+var splashLocales={fr:"Chargement…",en:"Loading…",es:"Cargando…",de:"Wird geladen…",it:"Caricamento…",pt:"Carregando…",ja:"読み込み中…",zh:"加载中…",ko:"불러오는 중…",ar:"جارٍ التحميل…",hi:"लोड हो रहा है…",ru:"Загрузка…",tr:"Yükleniyor…",nl:"Laden…",pl:"Ładowanie…",id:"Memuat…",th:"กำลังโหลด…",vi:"Đang tải…"};
+var browserLocale=(navigator.language||"fr").toLowerCase().split("-")[0];
+var locale="fr";
+try{var savedLocale=localStorage.getItem("lovanet.globalLang");if(savedLocale&&splashLocales[savedLocale])locale=savedLocale;else if(splashLocales[browserLocale])locale=browserLocale}catch(x){}
+document.documentElement.lang=locale;
+document.documentElement.dir=locale==="ar"?"rtl":"ltr";
+if(loadingLabel)loadingLabel.textContent=splashLocales[locale];
 var logoVariants=["/launch-glass-logo-v1.png","/launch-glass-logo-v2.png","/launch-glass-logo-v3.png","/launch-glass-logo-v4.jpg","/launch-glass-logo-v5.jpg","/launch-glass-logo-v6.jpg","/launch-glass-logo-v7.jpg"],logoKey="ls-logo-variant",lastLogo=-1;
 try{var storedLogo=localStorage.getItem(logoKey);if(storedLogo!==null)lastLogo=Number(storedLogo)}catch(x){}
 var logoIndex=Number.isInteger(lastLogo)&&lastLogo>=0&&lastLogo<logoVariants.length
@@ -478,6 +487,7 @@ animateText(textAnimationIndex);
       #launch-splash[data-shape="4"] .ls-geometry .ls-diamond,
       #launch-splash[data-shape="5"] .ls-geometry .ls-hexagon{display:block}
       #launch-splash .ls-name{position:relative;width:100%;margin:0;text-align:center;white-space:normal;font-family:"Orbitron",sans-serif;font-size:clamp(25px,4.8vw,46px);font-weight:800;line-height:1.2;letter-spacing:.055em;color:#4b4760;-webkit-font-smoothing:antialiased;text-shadow:0 2px 5px rgba(255,255,255,.9),0 0 16px rgba(170,190,255,.48),0 0 30px rgba(255,145,192,.34)}
+      #launch-splash .ls-loading{position:relative;width:100%;margin:0;text-align:center;font-family:"Inter",sans-serif;font-size:clamp(13px,3.2vw,18px);font-weight:600;line-height:1.2;letter-spacing:.08em;color:rgba(75,71,96,.72);-webkit-font-smoothing:antialiased}
       @media (max-width:600px){#launch-splash .ls-name{font-size:clamp(24px,6.7vw,32px);letter-spacing:.035em}}
       #launch-splash::before,#launch-splash::after{content:"";position:absolute;pointer-events:none}
       #launch-splash[data-decor="1"]::before{width:min(72vw,420px);aspect-ratio:1;border-radius:50%;border:3.5px solid var(--ls-neon);box-shadow:0 0 26px var(--ls-neon),inset 0 0 24px var(--ls-neon2);animation:ls-ring 8s linear infinite}
