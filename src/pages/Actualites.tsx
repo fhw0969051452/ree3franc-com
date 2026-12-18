@@ -162,12 +162,12 @@ function onNewsImageError(event: SyntheticEvent<HTMLImageElement>) {
   }
   if (img.dataset.fallback === "1") return;
   img.dataset.fallback = "1";
-  img.src = "/central-app-512-v42.png";
+  img.src = "/central-app-512-v43.png";
   img.style.objectFit = "contain";
 }
 
 function displayImage(image?: string | null) {
-  if (!image || image.includes("lovanet-og.svg")) return "/central-app-512-v42.png";
+  if (!image || image.includes("lovanet-og.svg")) return "/central-app-512-v43.png";
   if (image.startsWith("http")) return `${API}/news/image-proxy?url=${encodeURIComponent(image)}`;
   return image;
 }
