@@ -15,6 +15,7 @@ export default function BackgroundMediaPreview({ url, poster, image = false }: {
     return () => observer.disconnect();
   }, []);
   useEffect(() => { if (!visible) setPlaying(false); }, [visible]);
+  if (image && !url) return <div className="aspect-video w-full bg-gradient-to-br from-background via-muted to-background" aria-hidden="true" />;
   if (image) return <img src={url} alt="" loading="lazy" className="aspect-video w-full object-cover" />;
   return <div ref={container} className="relative aspect-video w-full overflow-hidden bg-muted">
     {playing && visible ? <video src={url} poster={poster || undefined} muted autoPlay playsInline controls onEnded={() => setPlaying(false)} className="h-full w-full object-contain" /> : <>

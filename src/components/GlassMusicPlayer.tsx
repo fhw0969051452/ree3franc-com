@@ -51,7 +51,7 @@ function shuffledIds(ids: string[]) {
   return result;
 }
 
-export default function GlassMusicPlayer({ className = "", ambienceCategory, defaultLayout }: { className?: string; ambienceCategory?: string; defaultLayout?: PlayerLayout }) {
+export default function GlassMusicPlayer({ className = "", ambienceCategory, defaultLayout, emptyCatalogue = false }: { className?: string; ambienceCategory?: string; defaultLayout?: PlayerLayout; emptyCatalogue?: boolean }) {
   const isAdmin = useIsAdmin();
   const { toast } = useToast();
 
@@ -91,9 +91,9 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory, def
 
   const ambientGenres = ambienceCategory ? SITE_AMBIENCE[ambienceCategory] ?? ["ambiance"] : null;
   const tracks = useMemo(() => {
-    const list = [...local, ...cloud, ...remote];
+    const list = emptyCatalogue ? [...local] : [...local, ...cloud, ...remote];
     return ambienceCategory ? list.filter(t => (SITE_AMBIENCE[ambienceCategory] ?? ["ambiance"]).includes(t.genre) || t.source === "local") : list;
-  }, [local, cloud, remote, ambienceCategory]);
+  }, [local, cloud, remote, ambienceCategory, emptyCatalogue]);
   useEffect(() => {
     if (!ambienceCategory) return;
     audioRef.current?.pause(); setPlaying(false); setIndex(0); setTone(null); setPage(1); setQuery(""); setSearch("");
@@ -129,6 +129,7 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory, def
   }, [visibleTracks]);
 
   useEffect(() => {
+    if (emptyCatalogue) { setRemote([]); setLoading(false); return; }
     let cancelled = false;
     setLoading(true);
     const apply = (list: MusicTrack[]) => {
@@ -139,15 +140,16 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory, def
       .then(apply)
       .finally(() => !cancelled && setLoading(false));
     return () => { cancelled = true; };
-  }, [genre, page, query]);
+  }, [genre, page, query, emptyCatalogue]);
 
   useEffect(() => {
+    if (emptyCatalogue) { setCloud([]); return; }
     let cancelled = false;
     getStoredCloudTracks().then((list) => { if (!cancelled && list.length) setCloud(list); }).catch(() => {});
     fetchCloudTracks().then((list) => { if (!cancelled) setCloud(list); }).catch(() => {});
     const idle = window.setTimeout(() => { if (!ambienceCategory) void prefetchAllGenres(); }, 2500);
     return () => { cancelled = true; window.clearTimeout(idle); };
-  }, [ambienceCategory]);
+  }, [ambienceCategory, emptyCatalogue]);
 
   const ensureGraph = useCallback(() => {
     const el = audioRef.current;

@@ -144,7 +144,7 @@ html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):
   color: hsl(var(--rubric-neon-white)) !important;
   -webkit-text-fill-color: currentColor !important;
   -webkit-text-stroke: 0 !important;
-  text-shadow: var(--rubric-pearl-letter-relief) !important;
+  text-shadow: var(--site-interactive-text-glow, 0 1px 2px rgb(0 0 0 / .55)) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   filter: none !important;
@@ -161,7 +161,7 @@ html:root:not([data-glass-finish="legacy"]):not(#pearl-control):not(#pearl-rim):
   -webkit-text-fill-color: currentColor !important;
   -webkit-text-stroke: 0 !important;
   background: none !important;
-  text-shadow: var(--rubric-pearl-letter-relief) !important;
+  text-shadow: var(--site-interactive-text-glow, 0 1px 2px rgb(0 0 0 / .55)) !important;
   filter: none !important;
   animation: none !important;
 }
@@ -436,13 +436,16 @@ html:root[data-button-glass="colored"]:not([data-glass-finish="legacy"]):not(#mi
   0% { background-position: 130% 0, 0 0, 0 0, center; }
   55%, 100% { background-position: -30% 0, 0 0, 0 0, center; }
 }
-/* Extruded glossy white lettering and icons (white face, steel-blue bevel, soft drop). */
+/* Keep lettering white and neutral while the capsule retains its glass finish. */
 html:root[data-button-glass="colored"]:not([data-glass-finish="legacy"]):not(#mirror-paint):not(#mirror-rim):not(#mirror-motion):not(#mirror-depth):not(#mirror-scope):not(#mirror-finish) body :is(button, a[role="button"], .capture-pill, .nav-theme-chip, .cinema-chrome-pill, .chrome-rgb-pill, .shop-rgb-button, .site-rgb-control, .site-navbar .nav-primary-links a, .site-navbar .mobile-suggestion-chip, .site-navbar [data-testid="menu-cart-link"], .rubrics-3d-stage a, .rubrics-grid a, .quicknav-card, .mnav-item, .mnav-chip-slim, .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card, .detached-bubble-panel--quick-access a):not(:where(.audio-shell *, [data-testid="footer-draggable-video"] *, [data-testid="footer-banner-audio-player"] *, [data-testid="footer-banner-menu"] *)):not(:has(video, img, canvas)):not([data-no-glass]):not(.login-orb-btn):not(.profile-pill):not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not([role="slider"]):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]):not(.nav-float-grip):not(.nav-grip-reveal) :is(.nav-rubric-label, span:not(:has(*)):not([class*="swatch"]):not(.sr-only)) {
-  background-image: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(0 0% 100%) 48%, hsl(210 20% 88%) 52%, hsl(0 0% 100%) 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 1px 0 hsl(212 20% 70%)) drop-shadow(0 1px 0 hsl(214 22% 50%)) drop-shadow(0 1px 0 hsl(218 26% 30%)) drop-shadow(0 2px 2px hsl(220 30% 6% / .7));
-  text-shadow: none !important;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--site-interactive-text, #fff) !important;
+  -webkit-text-fill-color: var(--site-interactive-text, #fff) !important;
+  filter: none !important;
+  text-shadow: var(--site-interactive-text-glow, 0 1px 2px rgb(0 0 0 / .55)) !important;
   font-weight: 800 !important;
 }
 html:root[data-button-glass="colored"]:not([data-glass-finish="legacy"]):not(#mirror-paint):not(#mirror-rim):not(#mirror-motion):not(#mirror-depth):not(#mirror-scope):not(#mirror-finish) body :is(button, a[role="button"], .capture-pill, .nav-theme-chip, .cinema-chrome-pill, .chrome-rgb-pill, .shop-rgb-button, .site-rgb-control, .site-navbar .nav-primary-links a, .site-navbar .mobile-suggestion-chip, .site-navbar [data-testid="menu-cart-link"], .rubrics-3d-stage a, .rubrics-grid a, .quicknav-card, .mnav-item, .mnav-chip-slim, .mnav-tile-slim, .mnav-drawer-row, .mnav-drawer-card, .detached-bubble-panel--quick-access a):not(:where(.audio-shell *, [data-testid="footer-draggable-video"] *, [data-testid="footer-banner-audio-player"] *, [data-testid="footer-banner-menu"] *)):not(:has(video, img, canvas)):not([data-no-glass]):not(.login-orb-btn):not(.profile-pill):not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not([role="slider"]):not([class*="swatch"]):not([class*="resize"]):not([class*="drag-handle"]):not(.rgb-color-exclusion):not([data-rgb-exclude="true"]):not(.nav-float-grip):not(.nav-grip-reveal) svg {

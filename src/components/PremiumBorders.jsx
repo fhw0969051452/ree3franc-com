@@ -31,6 +31,7 @@ import { useLocale } from '@/contexts/LocaleContext';
 import './BorderBackground.css';
 import { useMediaPreferences, getMediaPreferences } from '@/lib/premiumMediaPrefs';
 import { GeneratedBackgroundSlideshow } from './GeneratedBackgroundSlideshow';
+import { BackgroundImageSlideshow } from './BackgroundImageSlideshow';
 import { BACKGROUND_SLIDESHOW_EVENT } from '@/lib/backgroundSlideshowConfig';
 
 const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
@@ -70,6 +71,7 @@ export const PremiumBorders = () => {
   const [playing, setPlaying] = useState(() => isBackgroundVideoPlaying(pathname));
   const [resting, setResting] = useState(false);
   const backgroundVideoSequence = getBackgroundVideoSequence(backgroundVideoId, locale);
+  const backdropImages = backgroundVideoSequence.filter((item) => item.mediaType === 'image');
   const activeBackgroundVideo = backgroundVideoSequence[sequenceIndex] ?? backgroundVideoSequence[0] ?? getPausedStillBackground();
   const backgroundVideoUrl = activeBackgroundVideo.url;
   const isBackgroundImage = activeBackgroundVideo.mediaType === 'image';
@@ -339,12 +341,11 @@ export const PremiumBorders = () => {
   return (
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden" data-testid="global-video-background" data-home-page={isHome ? "true" : undefined} data-hidden={centerHidden ? "true" : "false"} style={{ visibility: centerHidden ? "hidden" : "visible" }}>
       {stillBackdrop ? (
-        <><img
-          src={getPausedStillBackground().url}
-          className="absolute inset-0 h-full w-full object-cover object-center"
-          alt=""
-          aria-hidden="true"
-          data-testid="paused-still-background"
+        <>
+        <BackgroundImageSlideshow
+          images={backdropImages}
+          fallbackUrl={getPausedStillBackground().url}
+          paused={!playing || isHubBandwidthRoute || mediaPreferences.tranquil || centerHidden}
         />
         <GeneratedBackgroundSlideshow suspended={!playing || isHubBandwidthRoute || mediaPreferences.tranquil || centerHidden} />
         </>

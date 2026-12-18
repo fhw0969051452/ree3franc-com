@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import { Images, X, Check, Play, Pause, Globe2, FileText, ImagePlus, Plus, Minus, Trash2, GripVertical, ArrowLeft, ArrowRight, ArrowDownToLine, Gem, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { LegacyAmbiencePalette } from "@/components/LegacyAmbiencePalette";
+import { AnimatedBackgroundPalette } from "@/components/AnimatedBackgroundPalette";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import "./SettingsPearlPanels.css";
 import BannerMediaManager from "@/components/BannerMediaManager";
@@ -16,6 +17,7 @@ import { saveBorderSettings } from "@/lib/borderBackgrounds";
 import { BorderModeButtons } from "@/components/BorderBackground";
 import { useLocale } from "@/contexts/LocaleContext";
 import { menuText } from "@/lib/menuI18n";
+import { getMenuPopoverPosition } from "@/components/menuPopoverPosition";
 import { UI_LANGUAGES } from "@/lib/uiI18n";
 import { SlideshowVisibilityToggles } from "@/components/SlideshowVisibilityToggles";
 import {
@@ -76,7 +78,36 @@ export const BackgroundVideoPicker = () => {
   const canRemove = user?.role === "admin";
   const [open, setOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [panelPosition, setPanelPosition] = useState<{ top: number; left: number; width: number; maxHeight: number } | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    if (!open) return;
+    const updatePosition = () => {
+      const trigger = triggerRef.current;
+      const panel = panelRef.current;
+      if (!trigger || !panel) return;
+      setPanelPosition(getMenuPopoverPosition(trigger, panel, 672));
+    };
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (triggerRef.current?.contains(target) || panelRef.current?.contains(target)) return;
+      setOpen(false);
+    };
+    window.addEventListener("pointerdown", closeOnOutsidePointer);
+    return () => window.removeEventListener("pointerdown", closeOnOutsidePointer);
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     const panel = panelRef.current;
@@ -281,6 +312,7 @@ export const BackgroundVideoPicker = () => {
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((value) => !value)}
         className="nav-theme-chip inline-flex h-11 w-11 items-center justify-center rounded-full"
@@ -294,13 +326,18 @@ export const BackgroundVideoPicker = () => {
       {open &&
         createPortal(
           <div
-            className="fixed inset-0 z-[120] flex items-end justify-center bg-transparent p-3 sm:items-center"
-            onClick={() => setOpen(false)}
+            className="pointer-events-none fixed inset-0 z-[10040]"
             data-testid="background-video-carousel"
           >
             <div
               ref={panelRef}
-              className="background-picker-panel glass-clear-panel w-full max-w-2xl max-h-[72vh] overflow-y-auto rounded-3xl p-4"
+              className="background-picker-panel glass-clear-panel pointer-events-auto fixed overflow-y-auto rounded-3xl p-4"
+              style={{
+                top: panelPosition?.top ?? -1000,
+                left: panelPosition?.left ?? 12,
+                width: panelPosition?.width,
+                maxHeight: panelPosition?.maxHeight,
+              }}
               data-panel-mode={lightPanel ? "light" : "dark"}
               onClick={(event) => event.stopPropagation()}
             >
@@ -429,6 +466,7 @@ export const BackgroundVideoPicker = () => {
                 <ThemeSwitcher />
               </div>
               <LegacyAmbiencePalette />
+              <AnimatedBackgroundPalette />
               <SlideshowVisibilityToggles />
 
               <div className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-white/15 p-3" data-testid="background-border-section">

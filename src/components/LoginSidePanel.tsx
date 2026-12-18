@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronRight, X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { LoginForm } from "@/pages/Login";
 import "@/pages/Login.css";
 import { LOGIN_BRAND_POSTER_URL, LOGIN_BRAND_VIDEO_URL } from "@/lib/loginMedia";
@@ -70,10 +70,12 @@ export function LoginSidePanel({ standalone = false }: { standalone?: boolean })
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Fermer le panneau de compte" : "Ouvrir le panneau de compte"}
+        aria-expanded={open}
+        data-open={open ? "true" : "false"}
         data-testid="login-side-panel-toggle"
-        className={`login-side-panel-toggle fixed top-1/2 z-[81] -translate-y-1/2 rounded-r-xl border border-l-0 px-1 py-4 transition-[left] duration-200 ${open ? "left-[min(88vw,340px)]" : "left-0"}`}
+        className="login-side-panel-toggle fixed top-1/2 z-[81] -translate-y-1/2 rounded-r-xl border border-l-0 px-1 py-4"
       >
-        <ChevronRight className={`h-4 w-4 text-foreground transition-transform ${open ? "rotate-180" : ""}`} />
+        <ChevronDown className="h-5 w-5 text-foreground" />
       </button>}
     </div>
   );

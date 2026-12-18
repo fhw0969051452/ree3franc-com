@@ -9,7 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
-import { ANNOUNCEMENT_LANGUAGES, VOICE_PROFILES } from "@/data/trainAnnouncements";
+import { ANNOUNCEMENT_LANGUAGES, getHubVoiceProfiles, getVoiceProfileOptionLabel, VOICE_PROFILES } from "@/data/trainAnnouncements";
 import type { ManualHubAnnouncement } from "@/lib/manualHubAnnouncements";
 import { toast } from "sonner";
 
@@ -71,6 +71,13 @@ export default function AnnouncementManager() {
     () => items.filter((item) => item.scheduled_date).map((item) => new Date(`${item.scheduled_date}T12:00:00`)),
     [items],
   );
+  const availableVoiceProfiles = useMemo(() => {
+    const profiles = getHubVoiceProfiles(form.hub_type).filter((voice) => voice.lang === form.language);
+    const selected = VOICE_PROFILES.find((voice) => voice.id === form.voice_id);
+    return selected && selected.lang === form.language && !profiles.some((voice) => voice.id === selected.id)
+      ? [selected, ...profiles]
+      : profiles;
+  }, [form.hub_type, form.language, form.voice_id]);
 
   if (authLoading) return <PageShell><div className="mx-auto max-w-6xl px-4 py-32 text-center text-muted-foreground">Chargement…</div></PageShell>;
   if (!user || user.role !== "admin") return <Navigate to="/login" replace />;
@@ -171,7 +178,7 @@ export default function AnnouncementManager() {
               <label className="grid gap-1.5 text-sm text-muted-foreground">Hub<select className={selectClass} value={form.hub_type} onChange={(e) => setForm({ ...form, hub_type: e.target.value as FormState["hub_type"] })}><option value="train">Train</option><option value="ferry">Baie</option><option value="both">Les deux</option></select></label>
               <label className="grid gap-1.5 text-sm text-muted-foreground">Ambiance<Input className={fieldClass} value={form.ambience} onChange={(e) => setForm({ ...form, ambience: e.target.value })} /></label>
               <label className="grid gap-1.5 text-sm text-muted-foreground">Langue<select className={selectClass} value={form.language} onChange={(e) => setForm({ ...form, language: e.target.value, voice_id: "auto" })}>{ANNOUNCEMENT_LANGUAGES.filter((item) => item.code !== "auto").map((item) => <option key={item.code} value={item.code}>{item.label}</option>)}</select></label>
-              <label className="grid gap-1.5 text-sm text-muted-foreground">Voix<select className={selectClass} value={form.voice_id} onChange={(e) => setForm({ ...form, voice_id: e.target.value })}><option value="auto">Voix locale automatique</option>{VOICE_PROFILES.filter((voice) => voice.lang === form.language).map((voice) => <option key={voice.id} value={voice.id}>{voice.label}</option>)}</select></label>
+              <label className="grid gap-1.5 text-sm text-muted-foreground">Voix<select className={selectClass} value={form.voice_id} onChange={(e) => setForm({ ...form, voice_id: e.target.value })}><option value="auto">Voix locale automatique</option>{availableVoiceProfiles.map((voice, index) => <option key={voice.id} value={voice.id}>{getVoiceProfileOptionLabel(voice, index)}</option>)}</select></label>
               <label className="grid gap-1.5 text-sm text-muted-foreground">Date<Input type="date" className={fieldClass} value={form.scheduled_date ?? ""} onChange={(e) => setForm({ ...form, scheduled_date: e.target.value || null })} /></label>
               <label className="grid gap-1.5 text-sm text-muted-foreground">Priorité<Input type="number" className={fieldClass} value={form.priority} onChange={(e) => setForm({ ...form, priority: Number(e.target.value) })} /></label>
               <label className="grid gap-1.5 text-sm text-muted-foreground">Début<Input type="time" className={fieldClass} value={form.start_time ?? ""} onChange={(e) => setForm({ ...form, start_time: e.target.value || null })} /></label>

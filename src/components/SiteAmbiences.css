@@ -31,18 +31,18 @@ html:root[data-button-style="pearl-rgb"] body :is(button, a[role="button"], .cap
   background-image: var(--pill-surface) !important;
   border-color: hsl(var(--pill-edge)) !important;
   box-shadow: var(--pill-raised-shadow) !important;
-  color: hsl(var(--pill-icon)) !important;
+  color: var(--site-interactive-text, #fff) !important;
   -webkit-text-fill-color: currentColor !important;
-  text-shadow: none !important;
+  text-shadow: var(--site-interactive-text-glow, 0 1px 2px rgb(0 0 0 / .55)) !important;
 }
 html:root[data-button-style="pearl-rgb"] body :is(.capture-pill-text, .nav-primary-links a > span, .chrome-rgb-text, .shop-rgb-text, .nav-theme-chip span:not(:has(svg)), .site-rgb-control span:not(:has(svg)), .neon-rgb-text, .neon-rgb-text-mini):not(#palette-colour-preview) {
-  background: var(--pill-label-spectrum) !important;
-  background-image: var(--pill-label-spectrum) !important;
-  background-clip: text !important;
-  -webkit-background-clip: text !important;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
-  text-shadow: none !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  color: var(--site-interactive-text, #fff) !important;
+  -webkit-text-fill-color: var(--site-interactive-text, #fff) !important;
+  text-shadow: var(--site-interactive-text-glow, 0 1px 2px rgb(0 0 0 / .55)) !important;
   -webkit-text-stroke: 0 !important;
   filter: none !important;
   animation: none !important;

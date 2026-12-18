@@ -69,6 +69,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import MobileMenuSkinBubble from "@/components/MobileMenuSkinBubble";
+import { MENU_POPOVER_SELECTOR } from "@/components/menuPopoverPosition";
 import "./MobileNavigation.css";
 
 const navTestIds: Record<string, string> = {
@@ -77,6 +78,17 @@ const navTestIds: Record<string, string> = {
   "/monde": "navbar-discover-link",
   "/magasin": "navbar-shop-link",
   "/actus": "navbar-news-link",
+};
+
+const keepMenuOpenForPortal = (event: { target: EventTarget | null; preventDefault: () => void }) => {
+  if (
+    event.target instanceof Element &&
+    event.target.closest(
+      MENU_POPOVER_SELECTOR,
+    )
+  ) {
+    event.preventDefault();
+  }
 };
 
 // Static per-rubric font colours (like platform pills), never animated.
@@ -185,7 +197,7 @@ export const Navbar = () => {
   const gripTapRef = useRef<{ time: number; pointerType: string } | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const { visible: navVisible, reveal: revealNav, schedule: scheduleNavCollapse } = useMenuRetraction(() => {
-    if (floatGesture.current || panelGestureRef.current || rubricsOpen || floatingMenuOpen || mobileMenuOpen) return false;
+    if (floatGesture.current || panelGestureRef.current || rubricsOpen || floatingMenuOpen || mobileMenuOpen || document.querySelector(MENU_POPOVER_SELECTOR)) return false;
     if (headerRef.current?.querySelector(":focus-visible") || document.querySelector('[role="dialog"][data-state="open"], [role="menu"][data-state="open"], [data-nav-position-panel]')) return false;
     return true;
   }, MENU_RETRACT_DELAY_MS);
@@ -494,10 +506,10 @@ export const Navbar = () => {
     >
       <span className="nav-logo-pin relative inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl p-1 sm:h-14 sm:w-14">
         <img
-          src="/central-app-512-v37.png"
+          src="/central-app-512-v42.png"
           onError={(event) => {
             event.currentTarget.onerror = null;
-            event.currentTarget.src = "/central-app-512-v37.png";
+            event.currentTarget.src = "/central-app-512-v42.png";
           }}
           alt="Central 20158"
           width={48}
@@ -661,6 +673,7 @@ export const Navbar = () => {
                 <HelpBubble label={menuText(locale, "appearance")} hint={menuText(locale, "appearance")}>
                   <ThemeSwitcher />
                 </HelpBubble>
+                <MobileMenuSkinBubble />
               </div>
               <HelpBubble
                 label={menuText(locale, "backgroundMedia")}
@@ -772,6 +785,7 @@ export const Navbar = () => {
           overlayClassName="mobile-menu-overlay"
           closeLabel={catalogText(locale, "close")}
           aria-describedby={undefined}
+          onInteractOutside={keepMenuOpenForPortal}
           data-testid="mobile-navigation-drawer"
         >
           <SheetHeader className="mobile-menu-drawer-header">
@@ -915,6 +929,7 @@ export const Navbar = () => {
           className={cn("rubrics-dialog glass-clear-panel", rubricsMinimized && "is-minimized")}
           aria-describedby={undefined}
           closeLabel={catalogText(locale, "close")}
+          onInteractOutside={keepMenuOpenForPortal}
           plainClose
           style={{ left: rubricsPanel.x, top: rubricsPanel.y, width: rubricsPanel.width, height: rubricsMinimized ? 72 : rubricsPanel.height, maxWidth: "none", transform: "none" }}
           data-testid="rubrics-movable-panel"

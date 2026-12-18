@@ -1,10 +1,13 @@
 # Presentation rules
+- Reuse ThemeSwitcher coded palettes for the compact mobile colour grid; exclude image/glass overlays from its real gradient thumbnails and retain saved legacy drawer colours.
+- Preload the default opening background poster in index.html with high priority, ahead of the lightweight splash logo; keep this hint aligned with the opening clip without changing saved playlists or playback.
 - Keep shared help time-bounded and dismiss it on page interaction; touch-generated focus must not leave sticky labels.
 - Fit the entire projected video row before positioning players and reserve a temporary strip below the phone banner; restore saved banner geometry when projections close.
 - Keep phone menu gestures device-local and separate phone layout preferences from desktop preferences; native scroll cancellation must not suppress the next link tap.
 - Do not animate inherited glass paint tokens on the document root; use local swatch or rail animation so all page controls are not repainted every frame.
 - Render polished lettering with static CSS tokens and no word overlays; preserve native form entry, error colours, legacy finishes and control geometry.
 - Paint rubric plates and their appearance swatch from one CDN GIF token under CSS gloss layers; preserve the full clip in an inset face behind stationary labels on site controls except MP3/floating-banner descendants, swatches and gesture/state controls; keep coloured margins and profile artwork intact.
+- Treat body-portalled appearance/background/mode menus as active navbar usage through MENU_POPOVER_SELECTOR so retraction never hides their trigger during selection.
 - Render the retracted-menu reveal control with the same grip icon and tokens as the in-bar grip; one shared delay constant governs retraction.
 - Renew media ordering only at complete cycle boundaries, preserving the incoming decoded clip; banner preloading must never rotate its order, so automatic advancement can reach the cycle end.
 
@@ -18,3 +21,4 @@
 - Scope visible editorial translation to Actus, archive and theme wrappers using browser-only free providers and cached original text, so hidden archive entries do not trigger server translation work.
 - Theme pages append daily Cloud-collected rows (theme_news_articles, function news-themes-daily, once a day, RSS only, no AI) before the published archive, deduplicated by link; counts are approximate since overlap with static files is resolved per page.
 - Site-wide glass depth (white rims, recessed text panel, button sheen) lives in SiteGlassDepth.css with media/MP3/floating-banner/swatch exclusions.
+- Pre-site hub rooms render only inside Studio IA hub scenes (StudioHubTour), never as a per-page bar.

@@ -1,6 +1,6 @@
 import { useState, useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { Wand2, Check, Save } from "lucide-react";
+import { Wand2, Check, Save, PanelsTopLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { useLocale } from "@/contexts/LocaleContext";
@@ -13,6 +13,7 @@ import { Switch } from "@/components/ui/switch";
 import { GLASS_FINISH_EVENT, POLISHED_MENU_CODE, SILVER_MENU_CODE, SAVED_SITE_STYLE_CODE, captureSiteStyle, readSavedSiteStyle, restoreSiteStyle, saveCurrentSiteStyle, newestAppearanceFirst, readButtonGlass, readGlassFinish, readMenuPlate, saveButtonGlass, saveGlassFinish, savePolishedMenu, PRISM_SKIN_CODE, readPrismSkin, savePrismSkin } from "@/lib/glassFinish";
 import { MENU_BAR_POSTERS_EVENT, readMenuBarPosters, saveMenuBarPosters } from "@/lib/menuBarPosters";
 import { ImageThemePicker } from "./ImageThemePicker";
+import { getMenuPopoverPosition } from "./menuPopoverPosition";
 import "./SiteAmbiences.css";
 
 type ThemeDef = {
@@ -112,7 +113,8 @@ function setEffective(effectiveId: string, animate: boolean) {
   else doApply();
 }
 
-export function ThemeSwitcher({ className }: { className?: string }) {
+export function ThemeSwitcher({ className, compact = false, triggerLabel }: { className?: string; compact?: boolean; triggerLabel?: string }) {
+  const panelId = compact ? "mobile-menu-skin-panel" : "site-ambience-options";
   const { locale } = useLocale();
   const [open, setOpen] = useState(false);
   const [glassFinish, setGlassFinish] = useState(readGlassFinish);
@@ -132,7 +134,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
   }, []);
   const [activeTheme, setActiveTheme] = useState("aurora");
   const [hovered, setHovered] = useState<ThemeDef | null>(null);
-  const [panelPosition, setPanelPosition] = useState<{ top: number; left: number } | null>(null);
+  const [panelPosition, setPanelPosition] = useState<{ top: number; left: number; width: number; maxHeight: number } | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const autoTimer = useRef<number | null>(null);
@@ -180,16 +182,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
       const trigger = triggerRef.current;
       const panel = panelRef.current;
       if (!trigger || !panel) return;
-      const rect = trigger.getBoundingClientRect();
-      const margin = 12;
-      const width = Math.min(224, window.innerWidth - margin * 2);
-      const height = Math.min(panel.getBoundingClientRect().height, window.innerHeight - margin * 2);
-      const left = Math.min(Math.max(margin, rect.right - width), window.innerWidth - width - margin);
-      const below = rect.bottom + 8;
-      const top = below + height <= window.innerHeight - margin
-        ? below
-        : Math.max(margin, rect.top - height - 8);
-      setPanelPosition({ top, left });
+      setPanelPosition(getMenuPopoverPosition(trigger, panel, compact ? 320 : 224));
     };
     updatePosition();
     window.addEventListener("resize", updatePosition);
@@ -198,7 +191,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
       window.removeEventListener("resize", updatePosition);
       window.removeEventListener("scroll", updatePosition, true);
     };
-  }, [open, hovered]);
+  }, [open, hovered, compact]);
 
   useEffect(() => {
     if (!open) return;
@@ -230,10 +223,10 @@ export function ThemeSwitcher({ className }: { className?: string }) {
           size="icon"
           onClick={() => setOpen(!open)}
           className="ambience-trigger nav-theme-chip h-11 w-11"
-          aria-label={menuText(locale, "appearance")}
+          aria-label={triggerLabel ?? menuText(locale, "appearance")}
           aria-expanded={open}
-          aria-controls="site-ambience-options"
-          data-testid="theme-switcher-button"
+          aria-controls={panelId}
+          data-testid={compact ? "mobile-menu-skin-button" : "theme-switcher-button"}
         >
           <motion.div
             animate={{
@@ -244,7 +237,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
             transition={{ duration: 0.4 }}
             className="relative z-10"
           >
-            <Wand2 className="h-5 w-5" strokeWidth={2.5} />
+            {compact ? <PanelsTopLeft className="h-5 w-5" /> : <Wand2 className="h-5 w-5" strokeWidth={2.5} />}
           </motion.div>
 
 
@@ -253,11 +246,16 @@ export function ThemeSwitcher({ className }: { className?: string }) {
       {open && typeof document !== "undefined" && createPortal(
         <div
           ref={panelRef}
-          id="site-ambience-options"
-          className="site-ambience-menu glass3d-panel glass3d-surface fixed z-[10020] max-h-[75dvh] w-56 overflow-y-auto rounded-lg p-2 shadow-2xl"
-          style={{ top: panelPosition?.top ?? -1000, left: panelPosition?.left ?? -1000 }}
+          id={panelId}
+          className={cn("site-ambience-menu glass3d-panel glass3d-surface pointer-events-auto fixed z-[10060] max-h-[75dvh] w-56 overflow-y-auto rounded-lg p-2 shadow-2xl", compact && "mobile-coded-palettes")}
+          style={{
+            top: panelPosition?.top ?? -1000,
+            left: panelPosition?.left ?? -1000,
+            width: panelPosition?.width,
+            maxHeight: panelPosition?.maxHeight,
+          }}
           onMouseLeave={() => setHovered(null)}
-          data-testid="site-ambience-options"
+          data-testid={panelId}
         >
           <div className="flex items-center gap-1">
             <Button variant="ghost" type="button" data-testid="theme-option-saved-site-style" className="ambience-choice min-h-11 min-w-0 flex-1 justify-between rounded-lg px-3 py-2" aria-pressed={activeTheme === savedStyle.theme && glassFinish === savedStyle.finish && buttonGlass === savedStyle.glass && menuPlate === savedStyle.plate} onClick={() => { restoreSiteStyle(savedStyle); selectTheme(savedStyle.theme); setOpen(false); }}>
@@ -315,6 +313,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
             <label htmlFor="menu-bar-posters" className="text-sm font-semibold text-foreground">Boutons en affiches</label>
             <Switch id="menu-bar-posters" data-no-glass data-testid="menu-bar-posters" checked={menuBarPosters === "on"} onCheckedChange={(checked) => saveMenuBarPosters(checked ? "on" : "off")} />
           </div>
+          <div className={compact ? "mobile-coded-palette-grid" : undefined}>
           {ORDERED_THEMES.map((t) => {
             const active = activeTheme === t.id;
             return (
@@ -328,7 +327,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
                   selectTheme(t.id);
                   setOpen(false);
                 }}
-                className={cn("ambience-choice w-full justify-between h-auto min-h-11 whitespace-normal rounded-lg px-3 py-2", active && "ring-1 ring-ring")}
+                className={cn("ambience-choice w-full justify-between h-auto min-h-11 whitespace-normal rounded-lg px-3 py-2", compact && "mobile-coded-palette-choice", active && "ring-1 ring-ring")}
                 aria-pressed={active}
                 data-testid={`theme-option-${t.id}`}
               >
@@ -348,6 +347,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
               </Button>
             );
           })}
+          </div>
         </div>,
         document.body,
       )}

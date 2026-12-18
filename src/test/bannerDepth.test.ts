@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bannerFlex } from '@/lib/bannerDepth';
-import { clampFooterBannerBox, footerBannerPreset } from '@/lib/footerBannerPrefs';
+import { clampFooterBannerBox, FOOTER_BANNER_BOX_KEY, FOOTER_BANNER_SIZE_KEY, footerBannerPreset, getFooterBannerSize, setFooterBannerSize } from '@/lib/footerBannerPrefs';
 
 describe('banner relief', () => {
   const rect = { left: 0, top: 0, width: 400, height: 200 };
@@ -17,7 +17,17 @@ describe('banner relief', () => {
     const original = window.innerWidth;
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
     expect(footerBannerPreset('normal').width).toBe(320);
+    expect(footerBannerPreset('compact').width).toBe(280);
     expect(clampFooterBannerBox({ width: 360, height: 230 }).width).toBe(360);
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: original });
+  });
+  it('defaults to the compact player but preserves a saved normal size', () => {
+    localStorage.removeItem(FOOTER_BANNER_SIZE_KEY);
+    localStorage.removeItem(FOOTER_BANNER_BOX_KEY);
+    expect(getFooterBannerSize()).toBe('compact');
+    localStorage.setItem(FOOTER_BANNER_SIZE_KEY, 'normal');
+    expect(getFooterBannerSize()).toBe('compact');
+    setFooterBannerSize('normal');
+    expect(getFooterBannerSize()).toBe('normal');
   });
 });

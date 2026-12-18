@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Accueil : attente fixe supprimée, logo 78 % plus léger et miniature du premier fond prioritaire ; 21 tests, lancement et lecture vidéo vérifiés sur ordinateur/téléphone simulé. Gain du LCP réel à confirmer après publication.
+- [ ] Retirer la mention de rotation du lien des hubs en français/anglais sans changer la cadence
+- [ ] Studio : arrivée sans texte/noir, rotation réactive et rendu mobile optimisé ; vérifier scène et médias
 - [x] Nettoyer les mots et séparateurs du référencement des rubriques, compléter Thématiques et vérifier les textes blancs d’Actus et des thèmes (navigateur et 11 tests).
 - [ ] Vérifier la mise en ligne des nouveaux logos/écrans : publication autorisée et demandée, en attente du déploiement
 - [x] Bannière flottante : deux projections maximum, sans croix ni commandes visibles ; tests et navigateur vérifiés
@@ -123,3 +126,13 @@
 - [x] Lettres du menu catégories en graisse normale et libellés français conservés sans traduction inutile, même avec un ancien cache
 - Import trailers officiels (en cours)
 - Shorts/verticaux des chaînes officielles : section à mettre en avant
+
+- [x] Menu mobile : véritables palettes et codes du panneau ordinateur dans les bordures brillantes ; ouverture Actus tactile/ordinateur et persistance vérifiées, repli suspendu pendant les panneaux (11 tests).
+
+- [x] Image Actus IGN : traitement borné publié, original affiché à 3840 px dans l’article sans erreur 413 ; adresses privées bloquées et 4 tests validés.
+- Intégrer les hubs de salle (aperçus) dans les scènes des hubs du Studio IA, puis retirer les aperçus
+
+- [x] Placer les trois dernières vidéos en tête du diaporama, y compris avec un ordre mémorisé
+- [x] Retirer l’image des loups de la bannière flottante, y compris après rechargement
+
+- [x] Retirer toutes les images et musiques de la bannière et les musiques proposées au lecteur Studio IA, conserver les commandes

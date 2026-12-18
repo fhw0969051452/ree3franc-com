@@ -50,6 +50,14 @@ describe('diaporama géré depuis la page admin', () => {
     expect(applyManualOrder(scenes, ['c', 'a', 'b']).map(s => s.id)).toEqual(['c', 'a', 'b', 'd']);
   });
 
+  it('plays the three newest supplied videos before an older manual order without duplicates', () => {
+    const scenes = buildBackgroundScenes(EMPTY_BACKGROUND_CONFIG, {});
+    const ordered = applyManualOrder(scenes, ['uploaded-87', 'uploaded-102', 'uploaded-101']);
+    expect(ordered.slice(0, 3).map(scene => scene.id)).toEqual(['uploaded-101', 'uploaded-103', 'uploaded-102']);
+    expect(ordered[3].id).toBe('uploaded-87');
+    expect(new Set(ordered.map(scene => scene.id)).size).toBe(scenes.length);
+  });
+
   it('une liste enregistrée invalide revient au mélange automatique sans rien retirer', () => {
     expect(normalizeBackgroundConfig({ mode: 'n’importe', hidden: [3, 'x'], uploads: [{ id: 1 }] }))
       .toEqual({ mode: 'auto', order: [], hidden: ['x'], themes: {}, uploads: [] });

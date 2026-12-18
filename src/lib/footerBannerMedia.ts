@@ -10,7 +10,7 @@ import { importedBackgroundVideos } from "@/lib/importedBackgroundVideos";
 import { additionalFloatingVideos } from "@/lib/additionalFloatingVideos";
 import { MIX_BANNER } from "@/lib/mixedVideos";
 import { DRIVE_MIX_VIDEOS } from "@/lib/driveMixVideos";
-import playerArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
+import retiredWolfArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
 import lionClip from "@/assets/player/lion-samourai-marche.mp4.asset.json";
 import heroineClip from "@/assets/player/heroine-ville-energie.mp4.asset.json";
 import squirrelClip from "@/assets/player/ecureuil-ville-neon.mp4.asset.json";
@@ -55,15 +55,12 @@ const ROW = "banner_media";
 export const DEFAULT_BANNER_MEDIA: BannerMedia = {
   id: "default-video",
   kind: "image",
-  name: "Loups nacrés",
-  url: playerArtwork.url,
+  name: "Fond neutre",
 };
 
 type Shared = { items: BannerMedia[]; auto: boolean; deleted?: string[] };
-/** Vidéos du lecteur flottant, de la plus récente à la plus ancienne (l'image des loups reste en tête). */
+/** Vidéos du lecteur flottant, de la plus récente à la plus ancienne. */
 export const PLAYER_CLIPS: BannerMedia[] = [
-  { id: "banner-connexion-background-v2", kind: "video", name: "Connexion — néons 02", url: "/media/connexion/connexion-background-v2.mp4" },
-  { id: "banner-connexion-background-v1", kind: "video", name: "Connexion — néons 01", url: "/media/connexion/connexion-background-v1.mp4" },
   { id: "banner-relique-glace", kind: "video", name: "Relique des étoiles", url: relicClip.url },
 ];
 /** Anciennes vidéos du lecteur, retirées le 8 décembre : rejouées sur la page Moments. */
@@ -91,8 +88,10 @@ export const PLAYER_IMAGES: BannerMedia[] = [
   id: `player-image-2612-${i + 1}`, kind: "image", name: `Image ${String(i + 1).padStart(2, "0")}`, url: img.url,
 }) as BannerMedia),
 ];
-/** Vidéos et clips retirés du lecteur le 1er décembre : gardés dans le panneau des fonds. */
+/** Clips retirés du lecteur flottant, mais conservés dans le panneau des fonds. */
 export const RETIRED_PLAYER_CLIPS = [
+  { id: "banner-connexion-background-v1", name: "Connexion — néons 01", url: "/media/connexion/connexion-background-v1.mp4" },
+  { id: "banner-connexion-background-v2", name: "Connexion — néons 02", url: "/media/connexion/connexion-background-v2.mp4" },
   { id: "player-lion-samourai", name: "Lion samouraï", url: lionClip.url },
   { id: "player-heroine-ville", name: "Héroïne ville", url: heroineClip.url },
   { id: "player-ecureuil-neon", name: "Écureuil néon", url: squirrelClip.url },
@@ -123,12 +122,9 @@ export const BANNER_AUDIO_TRACKS = bannerMedia.audio.map((track) => ({
   url: getBannerAudioStaticUrl(track.id),
 }));
 
-/**
- * Anciens médias intégrés retirés du lecteur flottant (aucun ne montre de loup) :
- * ils restent proposés dans le panneau des fonds, mais disparaissent aussi du
- * lecteur sur les appareils qui les avaient gardés en mémoire.
- */
+/** Anciens médias retirés du lecteur flottant; les fichiers restent conservés. */
 export const RETIRED_FROM_PLAYER = [
+  { id: undefined, url: retiredWolfArtwork.url },
   { id: undefined, url: retiredWalker.url },
   ...[...importedBackgroundVideos, ...additionalFloatingVideos, ...MIX_BANNER, ...DRIVE_MIX_VIDEOS].map(clip => ({ id: clip.id, url: clip.url })),
   { id: "banner-5865856868638", url: undefined },
@@ -258,7 +254,7 @@ const emit = () => window.dispatchEvent(new Event(BANNER_MEDIA_EVENT));
 const norm = (i: number) => (shared.items.length ? ((i % shared.items.length) + shared.items.length) % shared.items.length : 0);
 
 const PLAYING_KEY = "central20158.banner-playing.v2";
-export const getBannerMediaState = (): BannerMediaState => ({ items: shared.items, auto: shared.auto, index: norm(index), playing: localStorage.getItem(PLAYING_KEY) === "playing" });
+export const getBannerMediaState = (): BannerMediaState => ({ items: shared.items, auto: shared.auto, index: norm(index), playing: localStorage.getItem(PLAYING_KEY) !== "paused" });
 export const setBannerPlaying = (playing: boolean) => { localStorage.setItem(PLAYING_KEY, playing ? "playing" : "paused"); window.dispatchEvent(new Event(BANNER_MEDIA_EVENT)); };
 
 const applyShared = (next: Shared) => {

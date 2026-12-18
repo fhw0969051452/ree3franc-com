@@ -13,6 +13,8 @@ import "./components/UnifiedPearlGlass.css";
 import "./components/PrismSkin.css";
 import "./components/SiteGlassDepth.css";
 import "./components/ImageMenuTheme.css";
+import "./components/AnimatedBackgroundPalette.css";
+import "./components/InteractiveControlText.css";
 import { applyImageTheme } from "./lib/imageMenuTheme";
 import { initTilt3D } from "./lib/tilt3d";
 import { initNavSkin } from "./lib/navSkins";
@@ -24,7 +26,10 @@ import { applyButtonAppearance } from "./lib/buttonAppearance";
 import { applyButtonGlass, applyGlassFinish, applyPrismSkin } from "./lib/glassFinish";
 import { applyMenuMirror } from "./lib/menuMirror";
 import { applyMenuBarPosters } from "./lib/menuBarPosters";
+import { restoreAnimatedBackground } from "./lib/animatedBackgrounds";
+import { dismissLaunchSplashWhenReady } from "./lib/launchSplash";
 
+restoreAnimatedBackground();
 applyGlassFinish();
 applyPrismSkin();
 applyImageTheme();
@@ -120,19 +125,5 @@ registerServiceWorker();
 
 const splash = document.getElementById("launch-splash");
 if (splash) {
-  const startedAt = performance.now();
-  let hidden = false;
-  const hide = () => {
-    if (hidden) return;
-    hidden = true;
-    splash.classList.add("done");
-    window.setTimeout(() => splash.remove(), 450);
-  };
-  const hideAfterLoad = () => {
-    const remaining = Math.max(0, 1800 - (performance.now() - startedAt));
-    window.setTimeout(hide, remaining);
-  };
-  if (document.readyState === "complete") hideAfterLoad();
-  else window.addEventListener("load", hideAfterLoad, { once: true });
-  window.setTimeout(hide, 3500);
+  dismissLaunchSplashWhenReady(rootElement, splash);
 }

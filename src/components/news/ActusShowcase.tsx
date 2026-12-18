@@ -166,8 +166,8 @@ export default function ActusShowcase({ articles, categoryControl }: { articles?
 
       <article key={`${current.slug}-${layout}`} data-layout={layout} data-testid="actus-showcase-featured"
         className={`theme-panel-surface actus-feature-in grid overflow-hidden rounded-[1.9rem] border border-[var(--theme-border-soft)] ${vertical ? `mx-auto w-full ${layout === "vertical-wide" ? "max-w-5xl" : "max-w-3xl"}` : "md:grid-cols-[1.1fr_1fr]"}`}>
-        <ImageReel article={current} className={vertical ? "h-64 sm:h-80" : `min-h-[16rem] md:min-h-[26rem] ${layout === "horizontal-reverse" ? "md:order-2" : ""}`} />
-        <div className={`flex min-h-0 flex-col gap-3 p-5 ${vertical ? "h-[22rem]" : "h-[26rem]"}`}>
+        <ImageReel article={current} className={vertical ? "h-64 sm:h-80" : `min-h-[16rem] md:min-h-[34rem] ${layout === "horizontal-reverse" ? "md:order-2" : ""}`} />
+        <div className={`flex min-h-0 flex-col gap-3 p-5 ${vertical ? "h-[22rem]" : "h-[34rem]"}`}>
           <div className="flex flex-wrap items-center gap-2 text-xs text-white/65">
             {isUpcoming(current) && <span className="rounded-full bg-[var(--theme-link)]/25 px-2 py-0.5 font-bold text-white">À venir</span>}
             <span>{current.source}</span><span>·</span><span>{fmt(current.date)}</span>

@@ -17,7 +17,7 @@ button:not(:where(.ambience-swatch, [role="switch"], [role="slider"], [data-floa
   box-shadow: inset 0 2px 1px hsl(0 0% 100% / .9), inset 0 -2px 3px hsl(0 0% 100% / .5), 0 0 12px hsl(var(--primary) / .5) !important;
 }
 /* Floating-player rims (thick white, equal top/bottom/sides + centre glint) on login logo/panel, quick menu, other panels and Sélection/Bientôt cards & carousels. */
-:is([data-testid="login-side-panel"], [data-testid="login-side-panel-toggle"], .glass3d-panel, .glass3d-group, .theme-subpanel, .carousel-3d-card, .upcoming-glass-card, [data-testid="carousel-3d-section"], [data-testid="carousel-flat-fallback"] > button, main article):not(:where(.news-compact-grid *, [data-floating-banner] *, [data-floating-banner], .mp3-player, .mp3-player *, .ambience-swatch, video, iframe)) {
+:is([data-testid="login-side-panel"], [data-testid="login-side-panel-toggle"], .glass3d-panel, .glass3d-group, .theme-subpanel, .carousel-3d-card, .upcoming-glass-card, [data-testid="carousel-3d-section"], [data-testid="carousel-flat-fallback"] > button, main article):not(:where(.news-compact-grid *, [data-floating-banner] *, [data-floating-banner], .mp3-player, .mp3-player *, .ambience-swatch, video, iframe, .fixed, .absolute, .sticky)) {
   position: relative;
   border: 3px solid hsl(0 0% 100% / .88) !important;
   box-shadow: 0 0 0 1px hsl(0 0% 100% / .35), inset 0 0 0 1px hsl(0 0% 100% / .4), inset 0 3px 6px hsl(0 0% 100% / .35), inset 0 -3px 6px hsl(var(--background) / .3), 0 0 16px hsl(var(--primary) / .35), 0 12px 28px -12px hsl(var(--background) / .6) !important;

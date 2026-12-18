@@ -33,9 +33,9 @@ export function ImageThemePicker() {
           </div>
         ))}
       </div>
-      <button type="button" data-no-glass onClick={() => input.current?.click()}
+      <button type="button" data-no-glass aria-label="Mode libre : importer une image" title="Mode libre : importer une image" onClick={() => input.current?.click()}
         className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-md border border-border px-2 py-1.5 text-xs font-semibold text-foreground">
-        <ImagePlus className="h-4 w-4" /> Mode libre : importer une image
+        <ImagePlus className="h-4 w-4" />
       </button>
       <input ref={input} type="file" accept="image/*" hidden onChange={async (e) => {
         const f = e.target.files?.[0]; e.target.value = "";

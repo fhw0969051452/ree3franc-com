@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import bannerMedia from "../../supabase/functions/_shared/bannerMedia.json";
+import retiredWolfArtwork from "@/assets/player/wolves-glass-player.jpg.asset.json";
 
 const images = bannerMedia.media.filter(({ kind }) => kind === "image");
 const newImages = [1, 2, 3, 4, 5].map(n => `player-image-2612-${n}`);
@@ -14,7 +15,7 @@ describe("médias du lecteur flottant", () => {
     localStorage.clear();
   });
 
-  it("garde l'image des loups en tête puis place les clips et les médias Drive dans la bannière", async () => {
+  it("garde un fond neutre en tête et retire l’image du loup des listes mémorisées", async () => {
     const lib = await import("@/lib/footerBannerMedia");
     const items = lib.getBannerMediaState().items;
     expect(items.map(item => item.id)).toEqual([
@@ -24,13 +25,16 @@ describe("médias du lecteur flottant", () => {
       "banner-image-0612-2",
       ...newImages,
     ]);
-    expect(items[0]).toMatchObject({ kind: "image", name: "Loups nacrés" });
+    expect(items[0]).toMatchObject({ kind: "image", name: "Fond neutre" });
+    expect(items[0].url).toBeUndefined();
+    expect(items.some(({ url }) => url === retiredWolfArtwork.url)).toBe(false);
     expect(items.slice(16).every(({ kind }) => kind === "image")).toBe(true);
     // Les images titrées « yinwinwlo / Tokyo Squad » ne reviennent jamais dans la bannière.
     expect(items.some(({ url }) => url?.startsWith("/media/banner/"))).toBe(false);
 
     const { BANNER_AUDIO_TRACKS } = await import("@/lib/footerBannerMedia");
-    expect(BANNER_AUDIO_TRACKS.every(({ url, id }) => url === `/audio/banner/${id}.mp3`)).toBe(true);
+    expect(BANNER_AUDIO_TRACKS).toHaveLength(1);
+    expect(BANNER_AUDIO_TRACKS.every(({ url, id }) => url === `/audio/banner/${encodeURIComponent(id)}.mp3`)).toBe(true);
     expect(BANNER_AUDIO_TRACKS.every(({ url }) => url.startsWith("/audio/banner/"))).toBe(true);
   });
 

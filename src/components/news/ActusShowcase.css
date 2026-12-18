@@ -58,7 +58,7 @@ html body [data-testid="news-theme-panel"] :is(span,strong,p) { background: none
 html body .news-preview-close { position: absolute !important; height: 40px !important; width: 40px !important; flex: none !important; }
 .news-publication-image { width: 100%; aspect-ratio: 4 / 3; }
 .news-article-artwork { display: flex; align-items: center; justify-content: center; gap: 24px; background: hsl(var(--background)); color: hsl(var(--foreground)); padding: 24px; overflow: hidden; }
-.news-article-artwork .news-article-artwork-logo { position: static; width: 52%; height: auto; max-height: 75%; object-fit: contain; border-radius: 8px; }
+.news-article-artwork .news-article-artwork-logo { position: static; width: 52%; height: auto; max-height: 75%; object-fit: contain; border-radius: 22.5%; aspect-ratio: 1; object-fit: cover; border: 5px solid rgba(255,255,255,.92); box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 10px 28px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.8); }
 .news-article-artwork-label { display: flex; align-items: center; gap: 10px; font-weight: 700; }
 .news-article-artwork-label svg { width: 24px; height: 24px; flex-shrink: 0; }
 .news-article-artwork[data-variant="1"] { flex-direction: column; gap: 12px; }
@@ -240,3 +240,38 @@ html body .news-preview-close { position: absolute !important; height: 40px !imp
   .news-publications-grid.news-compact-grid > :nth-child(9n+3){ transform: translateY(8px); }
 }
 @media (max-width: 640px){ .news-publications-grid.news-compact-grid{ gap: 16px 12px; } .news-publications-grid.news-compact-grid > :nth-child(5n+1){ grid-column: span 2; } }
+
+/* iOS-style squarer cards: square images, continuous-looking corners, thick white rim */
+.news-compact-grid > a > .theme-panel-surface,
+.news-compact-grid > .contents > a > .theme-panel-surface,
+.news-compact-grid article.news-publication-card,
+.news-auto-rail article, .news-auto-rail a > .theme-panel-surface {
+  border-radius: 26px !important; border: 4px solid hsl(0 0% 100% / .9) !important;
+}
+.news-compact-grid .news-publication-image, .news-auto-rail .news-publication-image,
+.news-compact-grid .aspect-\[16\/10\], .news-compact-grid .aspect-\[4\/3\] { aspect-ratio: 1 / 1 !important; }
+.news-compact-grid .theme-panel-surface > div:first-child,
+.news-compact-grid article.news-publication-card > a > :first-child,
+.news-compact-grid article.news-publication-card > :first-child:not(a) {
+  border-radius: 20px; border: 3px solid hsl(0 0% 100% / .85);
+}
+
+/* Larger, balanced square cards with text sized to the square */
+.news-publications-grid.news-compact-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.news-auto-rail > a, .news-auto-rail > article, .news-auto-rail > .contents > a, .news-auto-rail > .contents > article { flex: 0 0 230px; width: 230px; }
+.news-compact-grid h2, .news-compact-grid h3 { font-size: 17px !important; line-height: 1.35 !important; font-weight: 800 !important; -webkit-line-clamp: 2; min-height: 2.7em; text-align: center; }
+.news-compact-grid p { font-size: 14px !important; line-height: 1.5 !important; font-weight: 700 !important; -webkit-line-clamp: 2; min-height: 3em; text-align: center; }
+.news-compact-grid p.text-xs { font-size: 12px !important; min-height: 0; }
+.news-compact-grid .space-y-2\.5, .news-compact-grid .space-y-3 { padding: 10px 12px 12px !important; }
+/* Shared featured-article typography, without changing media or layout. */
+[data-testid="actus-showcase-featured"] h3 { font-size: clamp(24px, 2.2vw, 30px) !important; line-height: 1.3 !important; font-weight: 900 !important; }
+[data-testid="actus-showcase-text"] { font-size: 18px !important; line-height: 1.65 !important; font-weight: 700 !important; }
+[data-testid="actus-showcase-featured"] > div > .text-xs { font-size: 13px !important; font-weight: 700 !important; }
+@media (max-width: 640px) {
+  .news-publications-grid.news-compact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .news-auto-rail > a, .news-auto-rail > article, .news-auto-rail > .contents > a, .news-auto-rail > .contents > article { flex-basis: 180px; width: 180px; }
+  .news-compact-grid h2, .news-compact-grid h3 { font-size: 15px !important; }
+  .news-compact-grid p { font-size: 13px !important; }
+  .news-compact-grid p.text-xs { font-size: 11px !important; }
+  [data-testid="actus-showcase-text"] { font-size: 16px !important; }
+}

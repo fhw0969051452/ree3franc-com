@@ -82,7 +82,7 @@ export function SiteModeScene({ category, version, accent, secondary, animate, i
     <directionalLight position={[4, 8, 8]} intensity={2} />
     <Environment resolution={64}><Lightformer intensity={2} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[15, 15, 1]} /><Lightformer color={palette.cyan} intensity={1} position={[-6, 2, 0]} rotation-y={Math.PI / 2} scale={[8, 4, 1]} /></Environment>
     <StudioEnvironment world={world} palette={palette} audioLinked={animate && category === "music"} />
-    <StudioPeople count={category === "music" ? 24 : 10 + version * 2} palette={palette} audioLinked={animate && category === "music"} variant={version + ["gaming", "cinema", "music", "sport", "pets", "exploration", "racing", "anime", "nature", "creation"].indexOf(category) * 5} animate={animate} />
+    <StudioPeople count={20} palette={palette} audioLinked={animate && category === "music"} animate={animate} />
     <ModeScenography category={category} version={version} palette={palette} animate={animate} intensity={intensity} />
     <CategoryDecor category={category} version={version} palette={palette} animate={animate} />
     {["pets", "nature"].includes(category) && <Suspense fallback={null}>

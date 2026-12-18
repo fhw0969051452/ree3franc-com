@@ -13,7 +13,7 @@ export const FOOTER_BANNER_EVENT = "central20158:footer-banner";
 export type FooterBannerSize = "compact" | "normal";
 export type FooterBannerBox = { width: number; height: number };
 
-export const FOOTER_BANNER_MIN_WIDTH = 320;
+export const FOOTER_BANNER_MIN_WIDTH = 280;
 export const FOOTER_BANNER_MAX_WIDTH = 1400;
 const PRESET_WIDTH: Record<FooterBannerSize, number> = { compact: 420, normal: 640 };
 
@@ -50,13 +50,16 @@ export const clampFooterBannerBox = (box: FooterBannerBox): FooterBannerBox => {
 };
 
 export const footerBannerPreset = (size: FooterBannerSize): FooterBannerBox => {
-  const ratio = window.innerWidth < 768 ? (size === "compact" ? 0.76 : 0.82) : (size === "compact" ? 0.86 : 0.94);
+  const ratio = window.innerWidth < 768 ? (size === "compact" ? 0.7 : 0.82) : (size === "compact" ? 0.86 : 0.94);
   const width = Math.min(window.innerWidth * ratio, PRESET_WIDTH[size]);
   return clampFooterBannerBox({ width, height: Math.round(width * PORTRAIT_RATIO) });
 };
 
-export const getFooterBannerSize = (): FooterBannerSize =>
-  read(SIZE_KEY) === "compact" ? "compact" : "normal";
+export const getFooterBannerSize = (): FooterBannerSize => {
+  const saved = read(SIZE_KEY);
+  if (saved === "compact") return "compact";
+  return read(BOX_KEY) ? "normal" : "compact";
+};
 
 export const getFooterBannerBox = (): FooterBannerBox => {
   const raw = read(BOX_KEY);
