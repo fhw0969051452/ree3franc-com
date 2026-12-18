@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="preload" as="image" href="/launch-glass-logo-v44.webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -316,7 +317,7 @@
     </script>
     <div id="launch-splash" aria-hidden="true">
       <div class="ls-content">
-        <span class="ls-glass"><img src="/launch-glass-logo-v43.png" alt="" width="512" height="512" /></span>
+        <span class="ls-glass"><img src="/launch-glass-logo-v44.webp" alt="" width="512" height="512" fetchpriority="high" decoding="sync" /></span>
         <p class="ls-name">GTGWHTE : ↴</p>
         <p class="ls-loading">Chargement…</p>
       </div>
@@ -346,12 +347,6 @@ try{var savedLocale=localStorage.getItem("lovanet.globalLang");if(savedLocale&&s
 document.documentElement.lang=locale;
 document.documentElement.dir=locale==="ar"?"rtl":"ltr";
 if(loadingLabel)loadingLabel.textContent=splashLocales[locale];
-var logoVariants=["/launch-glass-logo-v43.png"],logoKey="ls-logo-variant",lastLogo=-1;
-try{var storedLogo=localStorage.getItem(logoKey);if(storedLogo!==null)lastLogo=Number(storedLogo)}catch(x){}
-var logoIndex=Number.isInteger(lastLogo)&&lastLogo>=0&&lastLogo<logoVariants.length
- ?(lastLogo+1+Math.floor(Math.random()*(logoVariants.length-1)))%logoVariants.length
- :Math.floor(Math.random()*logoVariants.length);
-i.src=logoVariants[logoIndex];try{localStorage.setItem(logoKey,String(logoIndex))}catch(x){}
 /* Preserve the launch styles and 400 animated backgrounds; cycle 400 text colours across 100 motions. */
 var N=650,dk="ls-deck-650",d;try{d=JSON.parse(localStorage.getItem(dk)||"null")}catch(x){}
 if(!d||!Array.isArray(d.o)||d.o.length!==N||!Number.isInteger(d.p)||d.p<0||d.p>=d.o.length){var o=[];for(var a=0;a<N;a++)o.push(a);for(a=N-1;a>0;a--){var r=Math.floor(Math.random()*(a+1)),t=o[a];o[a]=o[r];o[r]=t}d={o:o,p:0}}
@@ -413,7 +408,7 @@ gl.style.setProperty("--ls-jelly-wide",(1+scale).toFixed(3));gl.style.setPropert
 gl.style.setProperty("--ls-motion-glow",glow+"px");gl.style.setProperty("--ls-motion-glow2",glow*1.7+"px");
 var A=["ls-float","ls-spin3d","ls-pulse","ls-tilt","ls-swing","ls-breathe","ls-drift","ls-rock","ls-glow","ls-jelly","ls-orbit","ls-lift","ls-flip3d","ls-logo-sheen","ls-squash","ls-settle"];
 var oldA=["ls-float","ls-spin3d","ls-pulse","ls-tilt","ls-swing"];
-gl.style.animation="ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both,"+(legacy?oldA[P%5]+" "+(3+P%4):A[B]+" "+(2.8+P*.22))+"s ease-in-out .7s infinite alternate";
+gl.style.animation=(legacy?oldA[P%5]+" "+(3+P%4):A[B]+" "+(2.8+P*.22))+"s ease-in-out infinite alternate";
 var G=["ls-ring","ls-geometry-orbit","ls-geometry-surge","ls-geometry-wave"],GM=G[P%G.length],isLinear=GM==="ls-ring"||GM==="ls-geometry-surge";
 geo.style.animation=GM+" "+(4.2+P%5*.55).toFixed(2)+"s "+(isLinear?"linear":"ease-in-out")+" infinite"+(isLinear?"":" alternate");
 var textAnimationIndex=n%100,textHue=(n%40)*9,textSaturation=[48,61,74,87,100][Math.floor(n/40)%5],textLightness=dark?(n<200?82:88):(n<200?18:23);
@@ -475,7 +470,7 @@ animateText(textAnimationIndex);
       #launch-splash{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:radial-gradient(70% 55% at 8% 18%,rgba(255,170,207,.34),transparent 62%),radial-gradient(65% 55% at 95% 22%,rgba(173,190,255,.3),transparent 60%),radial-gradient(70% 60% at 22% 96%,rgba(255,208,169,.26),transparent 62%),radial-gradient(60% 55% at 88% 88%,rgba(172,239,222,.28),transparent 60%),linear-gradient(160deg,#fff,#fff 50%,#fff);background-size:160% 160%;animation:ls-wave var(--ls-bg-duration,6s) ease-in-out infinite alternate;transition:opacity .35s ease,visibility .35s}
       @keyframes ls-wave{0%{background-position:0% 0%}50%{background-position:100% 35%}100%{background-position:0% 100%}}
       #launch-splash .ls-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,22px);width:min(92vw,780px)}
-      #launch-splash .ls-glass{position:relative;z-index:1;display:block;box-sizing:border-box;max-width:calc(100vw - 24px);padding:12px;border:12px solid rgba(255,255,255,.96);border-radius:32%;background:radial-gradient(ellipse 75% 32% at 50% 6%,rgba(255,255,255,.94),transparent 100%),linear-gradient(155deg,rgba(203,216,255,.3),rgba(255,255,255,.54) 48%,rgba(255,197,221,.25));backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 3px 8px rgba(255,255,255,.98),inset 0 -15px 25px rgba(145,169,231,.44),inset 0 0 0 3px rgba(255,255,255,.52),0 0 0 3px rgba(158,181,244,.68),0 0 0 7px rgba(255,255,255,.5),0 0 0 10px rgba(128,148,220,.25),0 16px 34px rgba(77,94,144,.34),0 0 42px rgba(255,255,255,.78);animation:ls-pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+      #launch-splash .ls-glass{position:relative;z-index:1;display:block;box-sizing:border-box;max-width:calc(100vw - 24px);padding:12px;border:12px solid rgba(255,255,255,.96);border-radius:32%;background:radial-gradient(ellipse 75% 32% at 50% 6%,rgba(255,255,255,.94),transparent 100%),linear-gradient(155deg,rgba(203,216,255,.3),rgba(255,255,255,.54) 48%,rgba(255,197,221,.25));backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 3px 8px rgba(255,255,255,.98),inset 0 -15px 25px rgba(145,169,231,.44),inset 0 0 0 3px rgba(255,255,255,.52),0 0 0 3px rgba(158,181,244,.68),0 0 0 7px rgba(255,255,255,.5),0 0 0 10px rgba(128,148,220,.25),0 16px 34px rgba(77,94,144,.34),0 0 42px rgba(255,255,255,.78)}
       #launch-splash .ls-glass img{display:block;width:min(62vw,300px);max-width:calc(100vw - 72px);max-height:min(36vh,300px);height:auto;border-radius:24%;box-shadow:0 2px 10px rgba(255,255,255,.7),0 0 20px rgba(185,202,255,.34);animation:ls-logo-glow 2.4s ease-in-out .2s infinite alternate}
       #launch-splash .ls-geometry{position:absolute;z-index:0;width:min(78vw,420px,64vh);height:auto;overflow:visible;pointer-events:none;opacity:var(--ls-geometry-opacity,.88);filter:drop-shadow(0 0 var(--ls-glow-strength,12px) var(--ls-neon)) drop-shadow(0 0 var(--ls-glow-strength-large,24px) var(--ls-neon2));animation:ls-ring 24s linear infinite}
       #launch-splash .ls-geometry :is(rect,polygon,circle){display:none;fill:none;stroke:var(--ls-neon);stroke-width:var(--ls-stroke-width,7px);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -540,7 +535,6 @@ animateText(textAnimationIndex);
       #launch-splash.done{opacity:0;visibility:hidden}
       @media (prefers-reduced-motion:reduce){#launch-splash{animation-duration:12s!important}#launch-splash::before{animation-duration:14s!important}#launch-splash .ls-glass{animation:none!important}#launch-splash .ls-glass img{animation:ls-logo-soft-glow 6s ease-in-out infinite alternate!important}#launch-splash::after{animation:ls-frame-soft-pulse 6s ease-in-out infinite alternate,ls-frame-hue 90s linear infinite!important}#launch-splash .ls-geometry{animation:ls-geometry-soft-pulse 8s ease-in-out infinite alternate!important}#launch-splash .ls-geometry .ls-accent{animation-duration:8s!important}#launch-splash .ls-name{animation:none!important}}
 
-      @keyframes ls-pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
     </style>
     <div id="root"></div>
     <noscript>
