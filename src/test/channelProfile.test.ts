@@ -8,7 +8,8 @@ describe('channel tabs', () => {
     expect(isShort({ kind: 'music', duration_sec: 45 })).toBe(false);
   });
   it('shows only tabs with content', () => {
-    expect(channelTabs([{ kind: 'video', duration_sec: 40 }], 0)).toEqual(['home', 'shorts', 'community']);
-    expect(channelTabs([{ kind: 'video', duration_sec: 400 }, { kind: 'music' }], 2)).toEqual(['home', 'videos', 'music', 'playlists', 'community']);
+    expect(channelTabs([{ kind: 'video', duration_sec: 40 }], 0)).toEqual(['home', 'shorts']);
+    expect(channelTabs([{ kind: 'video', duration_sec: 400 }, { kind: 'music' }], 2)).toEqual(['home', 'videos', 'music', 'playlists']);
+    expect(channelTabs([], 0, 1)).toEqual(['home', 'community']);
   });
 });

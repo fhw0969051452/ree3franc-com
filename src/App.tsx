@@ -214,6 +214,7 @@ const AppShell = () => {
   }
 
   const pathname = location.pathname;
+  const isChannelsRoute = normalizeRoute(pathname) === "/chaines";
   const isHubPreviewRoute = pathname.startsWith("/hub/") || LOCALE_PREFIXES.some((lang) => pathname.startsWith(`/${lang}/hub/`));
   const isStudioRoute = normalizeRoute(pathname) === "/studio-ia";
   const rootPaths = new Set(["/", ...LOCALE_PREFIXES.map((lang) => `/${lang}`)]);
@@ -262,7 +263,7 @@ const AppShell = () => {
               </Routes>
             </Suspense>
           </>
-      {!isHubPreviewRoute && <LoginSidePanel />}
+      {!isHubPreviewRoute && !isChannelsRoute && <LoginSidePanel />}
       {!isHubPreviewRoute && <CartDrawer />}
       {/* The floating player would cover the slideshow admin list and its previews. */}
       {!isHubPreviewRoute && pathname !== "/admin/diaporama" && <Footer />}

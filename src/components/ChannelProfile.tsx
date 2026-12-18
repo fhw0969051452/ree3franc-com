@@ -20,7 +20,7 @@ export function ChannelProfile({ channel, items, onOpen }: { channel: PublicChan
   const own = useMemo(() => items.filter(item => item.channel_id === channel.id && item.title.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())), [items, channel.id, query]);
   const profile = channel.profile ?? {};
   const playlists = profile.playlists ?? [];
-  const tabs = channelTabs(own, playlists.length);
+  const tabs = channelTabs(own, playlists.length, profile.posts?.length ?? 0);
   const current = tabs.includes(tab) ? tab : 'home';
   const handle = channelHandle(channel);
   const pick = (item: PublicChannelItem) => { setSelected(item.id); setActive(item.id); };
