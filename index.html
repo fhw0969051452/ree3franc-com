@@ -340,6 +340,12 @@
       (function(){try{
 var e=document.getElementById("launch-splash"),i=e.querySelector("img"),gl=e.querySelector(".ls-glass"),geo=e.querySelector(".ls-geometry"),label=e.querySelector(".ls-name");
 var loadingLabel=e.querySelector(".ls-loading");
+var logoVariants=["/launch-glass-logo-v1.webp","/launch-glass-logo-v2.webp","/launch-glass-logo-v3.webp","/launch-glass-logo-v4.webp","/launch-glass-logo-v5.webp","/launch-glass-logo-v6.webp","/launch-glass-logo-v7.webp","/launch-glass-logo-v44.webp"],logoKey="ls-logo-variant",lastLogo=-1;
+try{var storedLogo=localStorage.getItem(logoKey);if(storedLogo!==null)lastLogo=Number(storedLogo)}catch(x){}
+var logoIndex=Number.isInteger(lastLogo)&&lastLogo>=0&&lastLogo<logoVariants.length
+ ?(lastLogo+1+Math.floor(Math.random()*(logoVariants.length-1)))%logoVariants.length
+ :Math.floor(Math.random()*logoVariants.length);
+i.src=logoVariants[logoIndex];try{localStorage.setItem(logoKey,String(logoIndex))}catch(x){}
 var splashLocales={fr:"Chargement…",en:"Loading…",es:"Cargando…",de:"Wird geladen…",it:"Caricamento…",pt:"Carregando…",ja:"読み込み中…",zh:"加载中…",ko:"불러오는 중…",ar:"جارٍ التحميل…",hi:"लोड हो रहा है…",ru:"Загрузка…",tr:"Yükleniyor…",nl:"Laden…",pl:"Ładowanie…",id:"Memuat…",th:"กำลังโหลด…",vi:"Đang tải…"};
 var browserLocale=(navigator.language||"fr").toLowerCase().split("-")[0];
 var locale="fr";
