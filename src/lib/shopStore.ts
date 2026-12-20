@@ -43,7 +43,7 @@ export const DEFAULT_APPEARANCE: ShopAppearance = {
   dense: false,
   bgColor: "#1e293b",
   frameWidth: 1180,
-  storeTitle: "Boutique Central 20158",
+  storeTitle: "Boutique GTGWHTE",
   storeSubtitle: "Notre boutique officielle · paiement sécurisé par carte, PayPal, virement",
   showHero: true,
   showCampaignBanner: true,

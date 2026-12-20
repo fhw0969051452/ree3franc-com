@@ -212,7 +212,7 @@ export async function fetchCloudTracks(): Promise<MusicTrack[]> {
     .eq("is_published", true)
     .order("created_at", { ascending: false })
     .limit(300);
-  if (error || !data) return (await idbGet<MusicTrack[]>("music:cloud:v1")) ?? [];
+  if (error || !data) return getStoredCloudTracks();
   const tracks = await Promise.all(
     data.map(async (row) => {
       let url = row.url;
@@ -223,7 +223,7 @@ export async function fetchCloudTracks(): Promise<MusicTrack[]> {
       return {
         id: row.id,
         title: row.title,
-        artist: row.artist || "Bibliothèque Central 20158",
+        artist: row.artist === "Bibliothèque Central 20158" ? "Bibliothèque GTGWHTE" : row.artist || "Bibliothèque GTGWHTE",
         genre: row.genre || "ambiance",
         url,
         source: "cloud" as const,
@@ -237,7 +237,10 @@ export async function fetchCloudTracks(): Promise<MusicTrack[]> {
 
 /** Copie locale de la bibliothèque du site, disponible sans réseau. */
 export async function getStoredCloudTracks(): Promise<MusicTrack[]> {
-  return (await idbGet<MusicTrack[]>("music:cloud:v1")) ?? [];
+  const tracks = (await idbGet<MusicTrack[]>("music:cloud:v1")) ?? [];
+  return tracks.map((track) => track.artist === "Bibliothèque Central 20158"
+    ? { ...track, artist: "Bibliothèque GTGWHTE" }
+    : track);
 }
 
 /** Envoi admin : le fichier rejoint la bibliothèque partagée du site. */
@@ -253,7 +256,7 @@ export async function uploadCloudTrack(file: File, genre: string, artist: string
   const { data: userData } = await supabase.auth.getUser();
   const { error } = await supabase.from("music_tracks").insert({
     title: cleanTitle(file.name),
-    artist: artist || "Bibliothèque Central 20158",
+    artist: artist || "Bibliothèque GTGWHTE",
     genre,
     url: path,
     source: "upload",

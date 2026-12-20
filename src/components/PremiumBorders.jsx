@@ -33,6 +33,7 @@ import { useMediaPreferences, getMediaPreferences } from '@/lib/premiumMediaPref
 import { GeneratedBackgroundSlideshow } from './GeneratedBackgroundSlideshow';
 import { BackgroundImageSlideshow } from './BackgroundImageSlideshow';
 import { BACKGROUND_SLIDESHOW_EVENT } from '@/lib/backgroundSlideshowConfig';
+import { useGtgwhteSlideshow } from '@/lib/gtgwhteBackgrounds';
 
 const BACKGROUND_VIDEO_LOOP_DELAY_MS = 20000;
 const BACKGROUND_IMAGE_DISPLAY_MS = 8000;
@@ -61,6 +62,7 @@ export const PremiumBorders = () => {
   const backgroundVideoRef = useRef(null);
   const soundRef = useSiteVideoRef(SOUND_PRIORITY.foregroundBanner, (el) => { backgroundVideoRef.current = el; });
   const { locale } = useLocale();
+  const imageSlideshow = useGtgwhteSlideshow(locale);
   const location = useLocation();
   const pathname = location?.pathname;
   // Le Hub 3D du Magasin est GPU-intensif : mettre le fond en pause sur cette
@@ -69,9 +71,10 @@ export const PremiumBorders = () => {
   const [backgroundVideoId, setBackgroundVideoIdState] = useState(() => getStoredBackgroundVideoId(pathname));
   const [sequenceIndex, setSequenceIndex] = useState(0);
   const [playing, setPlaying] = useState(() => isBackgroundVideoPlaying(pathname));
+  const videoStarted = useRef(playing);
+  if (playing) videoStarted.current = true;
   const [resting, setResting] = useState(false);
   const backgroundVideoSequence = getBackgroundVideoSequence(backgroundVideoId, locale);
-  const backdropImages = backgroundVideoSequence.filter((item) => item.mediaType === 'image');
   const activeBackgroundVideo = backgroundVideoSequence[sequenceIndex] ?? backgroundVideoSequence[0] ?? getPausedStillBackground();
   const backgroundVideoUrl = activeBackgroundVideo.url;
   const isBackgroundImage = activeBackgroundVideo.mediaType === 'image';
@@ -343,11 +346,14 @@ export const PremiumBorders = () => {
       {stillBackdrop ? (
         <>
         <BackgroundImageSlideshow
-          images={backdropImages}
+          images={imageSlideshow.images}
           fallbackUrl={getPausedStillBackground().url}
-          paused={!playing || isHubBandwidthRoute || mediaPreferences.tranquil || centerHidden}
+          paused={!imageSlideshow.playing || isHubBandwidthRoute || mediaPreferences.tranquil || centerHidden}
+          intervalMs={imageSlideshow.duration}
         />
-        <GeneratedBackgroundSlideshow suspended={!playing || isHubBandwidthRoute || mediaPreferences.tranquil || centerHidden} />
+        {videoStarted.current && <div style={{ visibility: playing ? 'visible' : 'hidden' }}>
+          <GeneratedBackgroundSlideshow locale={locale} suspended={!playing || isHubBandwidthRoute || mediaPreferences.tranquil || centerHidden} />
+        </div>}
         </>
       ) : bannerHidden ? null : isBackgroundImage ? (
         <div ref={frameRef} className="central-slideshow-image soft-interior-frame"

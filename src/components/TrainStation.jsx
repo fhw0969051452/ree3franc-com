@@ -147,7 +147,7 @@ function StationBuilding() {
           anchorX="center"
           anchorY="middle"
         >
-          ⚡ Central 20158 ⚡
+          ⚡ GTGWHTE ⚡
         </Text>
       </Float>
       

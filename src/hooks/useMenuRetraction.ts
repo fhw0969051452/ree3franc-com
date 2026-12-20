@@ -4,8 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 export const MENU_RETRACT_DELAY_MS = 5 * 1000;
 
 /** Only menu activity wakes the bar; reading or playing media elsewhere does not. */
-export function useMenuRetraction(beforeCollapse: () => boolean, delay = 5000) {
-  const [visible, setVisible] = useState(true);
+export function useMenuRetraction(beforeCollapse: () => boolean, delay = 5000, initialVisible = true) {
+  const [visible, setVisible] = useState(initialVisible);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const guard = useRef(beforeCollapse);
   guard.current = beforeCollapse;

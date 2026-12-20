@@ -1,6 +1,7 @@
-import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
+import { mkdirSync, existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { writeFileAtomically } from "./lib/writeFileAtomically.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -104,11 +105,13 @@ function generate(videos: Video[]) {
     { loc: "/partenaires",  prio: "0.6", freq: "monthly" },
     { loc: "/podium",       prio: "0.5", freq: "weekly" },
     { loc: "/nous-ecrire",  prio: "0.6", freq: "monthly" },
+    { loc: "/a-propos.html", prio: "0.6", freq: "yearly" },
+    { loc: "/application.html", prio: "0.6", freq: "monthly" },
     { loc: "/legals",       prio: "0.3", freq: "yearly" },
   ];
 
   const shopImages = [
-    { loc: `${BASE_URL}/central-app-512-v42.png`, title: "Boutique Central 20158", caption: "Boutique principale Central 20158" },
+    { loc: `${BASE_URL}/central-app-512-v45.png`, title: "Boutique GTGWHTE", caption: "Boutique GTGWHTE" },
   ]
     .map((i) => `    <image:image>
       <image:loc>${escapeXml(i.loc)}</image:loc>
@@ -143,7 +146,7 @@ function generate(videos: Video[]) {
 ${urls.join("\n")}
 </urlset>
 `;
-  writeFileSync(resolve(PUB, "sitemap.xml"), xml);
+  writeFileAtomically(resolve(PUB, "sitemap.xml"), xml);
 }
 
 function parseProducts(): Product[] {

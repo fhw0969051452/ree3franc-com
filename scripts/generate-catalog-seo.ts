@@ -3,15 +3,15 @@
 // engines can index the catalogue's cards, trailers and thumbnails.
 // Runs before dev and build; failures are non-fatal and preserve existing files.
 
-import { writeFileSync, existsSync, rmSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
+import { writeFileAtomically } from "./lib/writeFileAtomically.mjs";
 
 const BASE_URL = "https://gtgwhte.com";
 const TARGET = 1500;
 const PER_PAGE = 50;
 const OUT_JSON = resolve("public/catalog-seo.json");
 const OUT_XML = resolve("public/sitemap-catalog.xml");
-
 type AniMedia = {
   id: number;
   title: { english: string | null; romaji: string | null };
@@ -128,7 +128,7 @@ async function main() {
     };
   });
 
-  writeFileSync(OUT_JSON, JSON.stringify(slim));
+  writeFileAtomically(OUT_JSON, JSON.stringify(slim));
 
   // NOTE: the catalog entries are anchors on /selection (e.g.
   // /selection#anime-123). Google strips fragments, so listing them in a
@@ -157,7 +157,7 @@ async function main() {
     `  <sitemap><loc>${BASE_URL}/sitemap-repertoire.xml</loc></sitemap>`,
     `</sitemapindex>`,
   ].join("\n");
-  writeFileSync(resolve("public/sitemap-index.xml"), idx);
+  writeFileAtomically(resolve("public/sitemap-index.xml"), idx);
 }
 
 main().catch((err) => {

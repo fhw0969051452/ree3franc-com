@@ -1,7 +1,7 @@
 // Builds the crawlable, JavaScript-free directory (public/repertoire*.html) from the
 // cached catalogue (scripts/data/repertoire-*.json, refreshed by fetch-repertoire-data.ts).
 // Rubrics stacked in order → categories → A-Z cards (poster + title + trailer), paginated.
-import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync, mkdirSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync, rmSync, mkdirSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import searchImage from "../src/assets/search/central-search-default.png.asset.json";
 import { SITE_ALIASES } from "../src/lib/siteAliases";
@@ -9,6 +9,7 @@ import { SITE_BRAND, cleanRubricSeo, cleanSearchMetadata } from "../src/lib/seoI
 import { loadState, saveState, syncState, signature, lastmodDate } from "./lib/trailer-state.mjs";
 import { youtubeVideoId } from "../src/lib/youtubeVideoId";
 import { writeTrailerDiscovery } from "./trailer-discovery.mjs";
+import { writeFileAtomically } from "./lib/writeFileAtomically.mjs";
 
 const BASE = "https://gtgwhte.com";
 const DEFAULT_SEARCH_IMAGE = `${BASE}${searchImage.url}`;
@@ -16,21 +17,6 @@ const PUB = resolve(process.env.REPERTOIRE_PUBLIC ?? "public");
 const DATA = resolve(process.env.REPERTOIRE_DATA ?? "scripts/data");
 const PER_PAGE = 100;
 const VERIFY = ["nRA_Yjav-lJh3q9ecwEhKlnszV76VzD1mlrFUX8fXak"];
-const writeRetryBuffer = new Int32Array(new SharedArrayBuffer(4));
-
-function writeTrailerPage(path: string, content: string) {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      writeFileSync(path, content);
-      return;
-    } catch (error) {
-      const code = error && typeof error === "object" && "code" in error ? error.code : undefined;
-      if (process.platform !== "win32" || (code !== "UNKNOWN" && code !== "EUNKNOWN") || attempt >= 4) throw error;
-      Atomics.wait(writeRetryBuffer, 0, 0, 50 * (attempt + 1));
-    }
-  }
-}
-
 function cleanStructuredMetadata(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(cleanStructuredMetadata);
   if (value && typeof value === "object") {
@@ -203,7 +189,7 @@ function shell(
     title = cleanRubricSeo(title);
     desc = cleanRubricSeo(desc);
   }
-  title = cleanSearchMetadata(`${title} | ${SITE_BRAND} | Central 20158`);
+  title = cleanSearchMetadata(`${title} | ${SITE_BRAND}`);
   desc = cleanSearchMetadata(`${desc} ${SITE_BRAND}.`);
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${BASE}${path}">
@@ -212,10 +198,10 @@ ${VERIFY.map((v) => `<meta name="google-site-verification" content="${v}">`).joi
 <meta name="naver-site-verification" content="1fbbdbcf7744eb4e111381c6fbb8f51be9350494c" />
 <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${path}"><meta property="og:type" content="${opts.type ?? "website"}"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="${SITE_BRAND}"><meta property="og:image" content="${esc(opts.image ?? DEFAULT_SEARCH_IMAGE)}"><meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(opts.image ?? DEFAULT_SEARCH_IMAGE)}"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="fr" href="${BASE}${path}"><link rel="alternate" hreflang="x-default" href="${BASE}${path}">${extraHead}
-<link rel="icon" href="/site-favicon-v42.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/site-favicon-32-v42.png"><link rel="apple-touch-icon" sizes="180x180" href="/central-app-180-v42.png">
+<link rel="icon" href="/site-favicon-v45.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/site-favicon-32-v45.png"><link rel="apple-touch-icon" sizes="180x180" href="/central-app-180-v45.png">
 <link rel="stylesheet" href="/repertoire-theme.css">
 ${[WEBSITE_LD, ...ld].map((x) => `<script type="application/ld+json">${JSON.stringify(cleanStructuredMetadata(x)).replace(/</g, "\\u003c")}</script>`).join("")}
-</head><body class="directory-page directory-static"><header><p class="directory-kicker">CENTRAL 20158 · COLLECTION</p><nav aria-label="Rubriques"><a href="/">Central 20158</a><a href="/repertoire">Répertoire</a>${RUBRICS.map((r) => `<a href="${pageUrl(r.slug, 1)}">${esc(r.name)}</a>`).join("")}<a href="/selection">Sélection</a><a href="/actus">Actus</a><a href="/magasin">Magasin</a><a href="/partenaires">Partenaires et services</a></nav><form class="directory-static-search" action="/repertoire" method="get" role="search"><input type="search" name="q" placeholder="Titre, résumé, année…" aria-label="Rechercher dans le Répertoire"><button type="submit">⌕ Rechercher</button></form></header><main>${body}${path.startsWith("/repertoire") || path.startsWith("/trailer") ? `<section aria-label="Services Central 20158"><h2>Services Central 20158</h2><nav class="cta"><a href="/magasin">Magasin →</a><a href="/selection">Sélection anime →</a><a href="/actus">Actus →</a><a href="/nous-ecrire">Contact →</a><a href="/partenaires">Partenaires et services →</a></nav></section>` : ""}</main><footer><p>© Central 20158 — <a href="/">Ouvrir le site</a> · <a href="/repertoire-plan.html">Plan du répertoire</a></p></footer></body></html>`;
+</head><body class="directory-page directory-static"><header><p class="directory-kicker">GTGWHTE · COLLECTION</p><nav aria-label="Rubriques"><a href="/">GTGWHTE</a><a href="/repertoire">Répertoire</a>${RUBRICS.map((r) => `<a href="${pageUrl(r.slug, 1)}">${esc(r.name)}</a>`).join("")}<a href="/selection">Sélection</a><a href="/actus">Actus</a><a href="/magasin">Magasin</a><a href="/partenaires">Partenaires et services</a></nav><form class="directory-static-search" action="/repertoire" method="get" role="search"><input type="search" name="q" placeholder="Titre, résumé, année…" aria-label="Rechercher dans le Répertoire"><button type="submit">⌕ Rechercher</button></form></header><main>${body}${path.startsWith("/repertoire") || path.startsWith("/trailer") ? `<section aria-label="Services GTGWHTE"><h2>Services GTGWHTE</h2><nav class="cta"><a href="/magasin">Magasin →</a><a href="/selection">Sélection anime →</a><a href="/actus">Actus →</a><a href="/nous-ecrire">Contact →</a><a href="/partenaires">Partenaires et services →</a></nav></section>` : ""}</main><footer><p>© GTGWHTE — <a href="/">Ouvrir le site</a> · <a href="/repertoire-plan.html">Plan du répertoire</a></p></footer></body></html>`;
 }
 
 let RUBRICS: Rubric[] = [];
@@ -227,14 +213,14 @@ function main() {
       slug: "films",
       name: "Films",
       schema: "Movie",
-      intro: "Films du Cinéma Central 20158.",
+      intro: "Films du Cinéma GTGWHTE.",
       items: load("films"),
     },
     {
       slug: "series",
       name: "Séries TV",
       schema: "TVSeries",
-      intro: "Séries TV suivies sur Central 20158, classées par genre avec affiche, année et résumé.",
+      intro: "Séries TV suivies sur GTGWHTE, classées par genre avec affiche, année et résumé.",
       items: [...load("series-trailers"), ...load("series")],
     },
     {
@@ -328,14 +314,14 @@ function main() {
     for (let n = 0; n < entries.length; n += 2000) {
       const name = `${r.slug}-part-${parts.length + 1}.json`;
       parts.push(`/directory-catalog/${name}`);
-      writeFileSync(resolve(PUB, `directory-catalog/${name}`), JSON.stringify(entries.slice(n, n + 2000)));
+      writeFileAtomically(resolve(PUB, `directory-catalog/${name}`), JSON.stringify(entries.slice(n, n + 2000)));
     }
-    writeFileSync(resolve(PUB, `directory-catalog/${r.slug}.json`), JSON.stringify({ parts, count: entries.length }));
+    writeFileAtomically(resolve(PUB, `directory-catalog/${r.slug}.json`), JSON.stringify({ parts, count: entries.length }));
   }
   for (const f of readdirSync(resolve(PUB, "trailer-catalog")))
     if (f.endsWith(".json")) rmSync(resolve(PUB, `trailer-catalog/${f}`));
   for (const g of trailerGroups) {
-    writeFileSync(
+    writeFileAtomically(
       resolve(PUB, `trailer-catalog/${g.rub.slug}.json`),
       JSON.stringify(
         g.items.map((i) => ({
@@ -415,7 +401,7 @@ function main() {
         158,
       );
       const vid = `<meta property="og:video" content="${embed}"><meta property="og:video:secure_url" content="${embed}"><meta property="og:video:type" content="text/html">`;
-      writeTrailerPage(
+      writeFileAtomically(
         resolve(PUB, path.replace(/^\//, "")),
         shell(
           `Bande-annonce ${i.title}${yr}`,
@@ -497,11 +483,11 @@ function main() {
         "@type": "CollectionPage",
         name: `${r.name} ${range}`,
         url: `${BASE}${path}`,
-        isPartOf: { "@type": "WebSite", name: "Central 20158", url: BASE },
+        isPartOf: { "@type": "WebSite", name: "GTGWHTE", url: BASE },
         breadcrumb: {
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Central 20158", item: BASE + "/" },
+            { "@type": "ListItem", position: 1, name: "GTGWHTE", item: BASE + "/" },
             { "@type": "ListItem", position: 2, name: "Répertoire", item: `${BASE}/repertoire` },
             { "@type": "ListItem", position: 3, name: r.name, item: `${BASE}${pageUrl(r.slug, 1)}` },
           ],
@@ -539,11 +525,11 @@ function main() {
       const head =
         (p > 1 ? `<link rel="prev" href="${BASE}${pageUrl(r.slug, p - 1)}">` : "") +
         (p < pages ? `<link rel="next" href="${BASE}${pageUrl(r.slug, p + 1)}">` : "");
-      writeFileSync(
+      writeFileAtomically(
         resolve(PUB, path.slice(1)),
         shell(
-          `${r.name} ${range}${p > 1 ? ` (page ${p})` : ""} : affiches et bandes-annonces | Central 20158`,
-          `${r.name} ${range} : ${chunk.length} titres avec affiche, résumé et bande-annonce sur Central 20158.`,
+          `${r.name} ${range}${p > 1 ? ` (page ${p})` : ""} : affiches et bandes-annonces | GTGWHTE`,
+          `${r.name} ${range} : ${chunk.length} titres avec affiche, résumé et bande-annonce sur GTGWHTE.`,
           path,
           body,
           [ld, ...heroLd],
@@ -560,23 +546,23 @@ function main() {
   }
 
   const idx =
-    `<h1>Répertoire Central 20158 : films, séries, anime et bandes-annonces</h1><p>${total.toLocaleString("fr-FR")} titres, dont ${trailers.toLocaleString("fr-FR")} avec bande-annonce, classés par rubrique puis par catégorie. Chaque fiche : affiche, nom, année, genre, résumé et bande-annonce.</p><ol>${RUBRICS.map((r) => `<li><a href="${pageUrl(r.slug, 1)}">${esc(r.name)}</a> — ${r.items.length.toLocaleString("fr-FR")} titres</li>`).join("")}</ol>` +
+    `<h1>Répertoire GTGWHTE : films, séries, anime et bandes-annonces</h1><p>${total.toLocaleString("fr-FR")} titres, dont ${trailers.toLocaleString("fr-FR")} avec bande-annonce, classés par rubrique puis par catégorie. Chaque fiche : affiche, nom, année, genre, résumé et bande-annonce.</p><ol>${RUBRICS.map((r) => `<li><a href="${pageUrl(r.slug, 1)}">${esc(r.name)}</a> — ${r.items.length.toLocaleString("fr-FR")} titres</li>`).join("")}</ol>` +
     RUBRICS.map((r) => {
       const sorted = [...r.items].filter((i) => i.trailer).slice(0, 12);
       return `<section><h2><a href="${pageUrl(r.slug, 1)}">${esc(r.name)}</a></h2><ul class="g">${sorted.map((i) => card(i, r)).join("")}</ul><p><a href="${pageUrl(r.slug, 1)}">Voir tous les ${esc(r.name.toLowerCase())} →</a></p></section>`;
     }).join("");
-  writeFileSync(
+  writeFileAtomically(
     resolve(PUB, "repertoire-plan.html"),
     shell(
-      "Plan du Répertoire films, séries, anime et bandes-annonces | Central 20158",
-      `${total.toLocaleString("fr-FR")} films, séries et anime avec affiches et bandes-annonces, classés par rubrique et catégorie sur Central 20158.`,
+      "Plan du Répertoire films, séries, anime et bandes-annonces | GTGWHTE",
+      `${total.toLocaleString("fr-FR")} films, séries et anime avec affiches et bandes-annonces, classés par rubrique et catégorie sur GTGWHTE.`,
       "/repertoire-plan.html",
       idx,
       [
         {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "Répertoire Central 20158",
+          name: "Répertoire GTGWHTE",
           url: `${BASE}/repertoire-plan.html`,
           hasPart: RUBRICS.map((r) => ({
             "@type": "CollectionPage",
@@ -593,7 +579,7 @@ function main() {
     for (let k = 0; k * 20 < urls.length; k++) {
       const name = `sitemap-repertoire-current-${slugName}-${signature(urls.slice(k * 20, (k + 1) * 20))}.xml`;
       files.push(name);
-      writeFileSync(resolve(PUB, name), `${head}${urls.slice(k * 20, (k + 1) * 20).join("")}</urlset>`);
+      writeFileAtomically(resolve(PUB, name), `${head}${urls.slice(k * 20, (k + 1) * 20).join("")}</urlset>`);
       sitemapUrls.push(name);
     }
   }
@@ -636,7 +622,7 @@ function main() {
   for (let k = 0; k * 5000 < trailerUrls.length; k++) {
     const name = `sitemap-trailer-current-${signature(trailerUrls.slice(k * 5000, (k + 1) * 5000))}.xml`;
     tFiles.push(name);
-    writeFileSync(resolve(PUB, name), `${head}${trailerUrls.slice(k * 5000, (k + 1) * 5000).join("")}</urlset>`);
+    writeFileAtomically(resolve(PUB, name), `${head}${trailerUrls.slice(k * 5000, (k + 1) * 5000).join("")}</urlset>`);
   }
   const allRepertoireMaps = readdirSync(PUB)
     .filter((f) => /^sitemap-repertoire-(?!index\.xml$).+\.xml$/.test(f))
@@ -644,11 +630,11 @@ function main() {
   const allTrailerMaps = readdirSync(PUB)
     .filter((f) => /^sitemap-trailer-(?:current-[a-f0-9]+|\d+)\.xml$/.test(f))
     .sort();
-  writeFileSync(
+  writeFileAtomically(
     resolve(PUB, "sitemap-repertoire.xml"),
     `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${BASE}/sitemap-repertoire-index.xml</loc></sitemap>${[...allRepertoireMaps, ...allTrailerMaps].map((f) => `<sitemap><loc>${BASE}/${f}</loc></sitemap>`).join("")}</sitemapindex>`,
   );
-  writeFileSync(
+  writeFileAtomically(
     resolve(PUB, "sitemap-repertoire-index.xml"),
     `${head}<url><loc>${BASE}/repertoire</loc></url><url><loc>${BASE}/repertoire-plan.html</loc></url></urlset>`,
   );
@@ -660,7 +646,7 @@ function main() {
     const kept = [...readFileSync(mainIndex, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)]
       .map((m) => m[1])
       .filter((u) => !/\/sitemap-(repertoire|trailer)[^/]*\.xml$/.test(u));
-    writeFileSync(
+    writeFileAtomically(
       mainIndex,
       `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set([...kept, ...kids])].map((u) => `  <sitemap><loc>${u}</loc></sitemap>`).join("\n")}\n</sitemapindex>\n`,
     );
@@ -671,18 +657,18 @@ function main() {
     .filter((f) => /banner|background/.test(f) && /\.(mp4|webm)$/i.test(f))
     .sort();
   const mediasBody =
-    `<h1>Médias en lecture — Central 20158</h1><p>Les vidéos d'ambiance du site, lisibles ici avec contrôle de lecture.</p>` +
+    `<h1>Médias en lecture — GTGWHTE</h1><p>Les vidéos d'ambiance du site, lisibles ici avec contrôle de lecture.</p>` +
     bannerVideos
       .map(
         (f) =>
           `<section><h2>${esc(f.replace(/\.(mp4|webm)$/i, "").replace(/[-_]/g, " "))}</h2><figure class="player"><video controls preload="metadata"><source src="${BASE}/${f}" type="video/${/\.webm$/i.test(f) ? "webm" : "mp4"}"></video></figure></section>`,
       )
       .join("");
-  writeFileSync(
+  writeFileAtomically(
     resolve(PUB, "medias.html"),
     shell(
-      "Médias en lecture | Central 20158",
-      "Vidéos d'ambiance de Central 20158, lisibles directement sur cette page de lecture.",
+      "Médias en lecture | GTGWHTE",
+      "Vidéos d'ambiance de GTGWHTE, lisibles directement sur cette page de lecture.",
       "/medias.html",
       mediasBody,
       [],

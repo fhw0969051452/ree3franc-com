@@ -13,13 +13,13 @@ vi.mock("@/lib/siteAppearance", async (importOriginal) => {
 // and asserts the router lands on the exact internal URL.
 
 const InternalSitelinks: Array<[RegExp, string]> = [
-  [/^Central$/i, "/"],
+  [/^GTGWHTE$/i, "/"],
   [/^\^\^=\^\^$/i, "/moments"],
   [/^Monde$/i, "/monde"],
   [/^Cinéma$/i, "/cinema"],
   [/^Bientôt -o- Nouveautés$/i, "/prochainement"],
   [/^Sélection$/i, "/selection"],
-  [/^Centralc20158$/i, "/studio-ia"],
+  [/^Studio GTGWHTE$/i, "/studio-ia"],
   [/^Actus$/i, "/actus"],
   [/^Magasin$/i, "/magasin"],
   [/^Contact$/i, "/nous-ecrire"],

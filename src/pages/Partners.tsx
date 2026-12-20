@@ -114,7 +114,7 @@ export default function Partners() {
     <PageShell>
       <header className="container mx-auto px-4 pt-32 pb-8">
         <h1 className="text-3xl font-bold text-foreground">{PARTNER_LABELS[locale]}</h1>
-        <p className="mt-4 text-primary">Central 20158</p>
+        <p className="mt-4 text-primary">GTGWHTE</p>
       </header>
       <section className="container mx-auto grid gap-6 px-4 pb-10">
         {admin && <PartnerForm onSaved={load} />}

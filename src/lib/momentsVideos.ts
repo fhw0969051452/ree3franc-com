@@ -8,7 +8,7 @@ const archivePointers = import.meta.glob<{ url: string }>("@/assets/moments-arch
 
 export type MomentsVideo = { id: string; name: string; description: string; url: string; poster?: string };
 
-const SITE = "Central 20158 · gtgwhte.com";
+const SITE = "GTGWHTE · gtgwhte.com";
 const ADJ = ["Néon", "Nacré", "Stellaire", "Nocturne", "Prismatique", "Urbain", "Céleste", "Électrique", "Aurore", "Cristal"];
 const NOUN = ["Envol", "Parade", "Écho", "Odyssée", "Rêverie", "Horizon", "Pulsation", "Mirage", "Sillage", "Lueur"];
 
@@ -32,7 +32,7 @@ export function buildMomentsVideos(extra: Raw[] = []): MomentsVideo[] {
     const title = v.name || `${ADJ[i % ADJ.length]} ${NOUN[Math.floor(i / ADJ.length) % NOUN.length]}`;
     const name = `${title} — Moment n°${String(i + 1).padStart(2, "0")} | ${SITE}`;
     return { id: v.id, url: v.url, poster: v.poster, name,
-      description: `${title} : vidéo originale complète de la page Moments de Central 20158 sur gtgwhte.com, ambiance animée néon et pop culture.` };
+      description: `${title} : vidéo originale complète de la page Moments de GTGWHTE sur gtgwhte.com, ambiance animée néon et pop culture.` };
   });
 }
 

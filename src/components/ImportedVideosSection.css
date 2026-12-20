@@ -1,0 +1,21 @@
+/* Cartes vidéo 16:9 façon Actus : un rail défile, la grille varie les tailles */
+.news-auto-rail.imported-videos-rail > .imported-video-card,
+.news-auto-rail.imported-videos-rail > .contents > .imported-video-card { flex: 0 0 clamp(260px, 34vw, 400px); width: clamp(260px, 34vw, 400px); }
+.imported-video-media { aspect-ratio: 16 / 9; }
+.imported-video-card img { animation: none !important; }
+
+.news-compact-grid.imported-videos-grid {
+  display: grid; gap: 20px 18px; grid-auto-flow: dense;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.imported-videos-grid > .imported-video-card { width: auto; }
+@media (min-width: 641px) {
+  .imported-videos-grid > :nth-child(5n+1) { grid-column: span 2; }
+  .imported-videos-grid > :nth-child(7n+4) { grid-column: span 2; }
+  .imported-videos-grid > :nth-child(4n+3) { transform: translateY(8px); }
+}
+@media (max-width: 640px) {
+  .news-compact-grid.imported-videos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .imported-videos-grid > :nth-child(5n+1) { grid-column: span 2; }
+}
+.imported-video-card .line-clamp-2 { font-size: 13px; }

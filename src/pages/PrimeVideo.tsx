@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { groupRecentTrailers } from "@/lib/recentTrailers";
 import { useEffect, useMemo, useState, useRef } from "react";
-import { TRAILER_CARD_IMAGE } from "@/lib/searchMedia";
 import { createPortal } from "react-dom";
 import { Helmet } from "react-helmet-async";
 import { getSiteOrigin } from "@/lib/siteOrigin";
@@ -683,7 +682,7 @@ const PrimeVideo = () => {
               "@context": "https://schema.org",
               "@type": "ItemList",
               "@id": `${PRIMARY_SITE}/cinema#anime-list`,
-              name: "Cinéma Central 20158",
+              name: "Cinéma GTGWHTE",
               numberOfItems: filteredPrime.length,
               itemListElement: filteredPrime.slice(0, 60).map((anime, i) => {
                 const image = anime.banner || anime.cover || `${PRIMARY_SITE}/lovanet-og.svg`;
@@ -692,26 +691,13 @@ const PrimeVideo = () => {
                   "@type": "ListItem",
                   position: i + 1,
                   url,
-                  item: anime.trailerId
-                    ? {
-                        "@type": "VideoObject",
-                        "@id": `${url}#trailer`,
-                        name: cleanSearchMetadata(`${anime.title} — Bande-annonce`),
-                        description: cleanSearchMetadata((anime.description || anime.title).slice(0, 500)),
-                        thumbnailUrl: TRAILER_CARD_IMAGE,
-                        uploadDate: anime.year ? `${anime.year}-01-01` : "2020-01-01",
-                        embedUrl: `https://www.youtube.com/embed/${anime.trailerId}`,
-                        contentUrl: `https://www.youtube.com/watch?v=${anime.trailerId}`,
-                        url,
-                      }
-                    : {
-                        "@type": "ImageObject",
-                        "@id": `${url}#image`,
-                        name: cleanSearchMetadata(anime.title),
-                        description: cleanSearchMetadata((anime.description || anime.title).slice(0, 500)),
-                        contentUrl: image,
-                        url,
-                      },
+                  item: {
+                    "@type": "Thing",
+                    "@id": `${url}#title`,
+                    name: cleanSearchMetadata(anime.title),
+                    image,
+                    url,
+                  },
                 };
               }),
             })}

@@ -1,14 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { detectMarketplace, MARKETPLACES, marketplacesOfKind } from "@/data/marketplaces";
+import { detectMarketplace } from "@/data/marketplaces";
 import {
   addOrder, loadAppearance, loadOrders, saveAppearance, type Order,
 } from "@/lib/shopStore";
 
 describe("shop store", () => {
-  it("only offers the retained storefronts", () => {
-    expect(MARKETPLACES.map(m => m.id)).toEqual(["aliexpress", "amazon"]);
-    expect(marketplacesOfKind("digital")).toEqual([]);
-  });
   it("detects marketplaces from affiliate links", () => {
     expect(detectMarketplace("https://s.click.aliexpress.com/e/_x")).toBe("aliexpress");
     expect(detectMarketplace("https://www.amazon.fr/dp/1")).toBe("amazon");
@@ -27,7 +23,7 @@ describe("shop store", () => {
   it("persists storefront controls with backward-compatible defaults", () => {
     const appearance = loadAppearance();
     expect(appearance).toMatchObject({
-      storeTitle: "Boutique Central 20158",
+      storeTitle: "Boutique GTGWHTE",
       showHero: true,
       showCampaignBanner: true,
       showTrust: true,

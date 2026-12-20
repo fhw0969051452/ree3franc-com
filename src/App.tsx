@@ -27,6 +27,9 @@ import { GlobalPiPWidget } from "./components/GlobalPiPWidget";
 import { OfflineIndicator } from "./components/OfflineIndicator";
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from "@/lib/seoI18n";
 import { usePushNotifications } from "./hooks/usePushNotifications";
+import { useAmbienceRotation } from "./hooks/useAmbienceRotation";
+import { useMenuImageRotation } from "./hooks/useMenuImageRotation";
+import { ApplicationPromo } from "./components/ApplicationPromo";
 import { Footer } from "./components/Footer";
 import ConnectionPage from "./pages/ConnectionPage";
 import AccountPaused from "./pages/AccountPaused";
@@ -65,6 +68,7 @@ const Podium = lazy(() => import("./pages/Leaderboard"));
 const HubFerryStandalone = lazy(() => import("./pages/HubFerryStandalone"));
 const Profile = lazy(() => import("./pages/Profile"));
 const Channels = lazy(() => import("./pages/Channels"));
+const ChannelBackupAdmin = lazy(() => import("./pages/ChannelBackupAdmin"));
 const IndustryTopics = lazy(() => import("./pages/IndustryTopics"));
 const Partners = lazy(() => import("./pages/Partners"));
 const AnnouncementManager = lazy(() => import("./pages/AnnouncementManager"));
@@ -89,6 +93,7 @@ const APP_ROUTES: Array<{ path: string; element: JSX.Element }> = [
   { path: "/hub-gare", element: <HubGare /> },
   { path: "/partenaires", element: <Partners /> },
   { path: "/chaines", element: <Channels /> },
+  { path: "/admin/chaines", element: <ChannelBackupAdmin /> },
   { path: "/nous-ecrire", element: <Contact /> },
   { path: "/profil", element: <Profile /> },
   { path: "/legals", element: <Legals /> },
@@ -144,6 +149,8 @@ const REDIRECTS: Array<{ from: string; to: string }> = [
 
 const AppShell = () => {
   usePushNotifications();
+  useAmbienceRotation();
+  useMenuImageRotation();
   const location = useLocation();
   const navigate = useNavigate();
   const { user, loading } = useAuth();
@@ -230,6 +237,7 @@ const AppShell = () => {
           <Toaster />
           <Sonner />
           {!isHubPreviewRoute && <GlobalPiPWidget />}
+          {isRootLandingRoute && <ApplicationPromo />}
           <OfflineIndicator />
           <>
             <Suspense fallback={isStudioRoute

@@ -61,7 +61,8 @@ const extraKeys: Partial<Record<UiKey, Partial<Record<Locale, string>>>> = {
 const keys = (Object.keys(fr) as UiKey[]).filter((key) => !(key in extraKeys));
 const packs = Object.fromEntries(Object.entries(rows).map(([locale, values]) => [locale, Object.fromEntries(keys.map((key, index) => [key, values[index] ?? fr[key]]))])) as Record<Exclude<Locale, "fr">, Pack>;
 export const uiText = (locale: Locale, key: UiKey) => {
-  if (key === "studio") return "Centralc20158";
+  if (key === "studio") return "Studio GTGWHTE";
+  if (key === "central" || key === "bannerTitle") return "GTGWHTE";
   const extra = extraKeys[key];
   if (extra) return extra[locale] ?? extra.fr ?? key;
   return (locale === "fr" ? fr : packs[locale])?.[key] ?? fr[key];

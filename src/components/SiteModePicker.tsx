@@ -47,7 +47,7 @@ export const getSiteModeProfile = (id: string) => {
     id,
     category,
     index,
-    title: "Central 20158",
+    title: "GTGWHTE",
     version: index + 1,
     summary: copy.summaries[index],
     links: copy.links,
@@ -201,7 +201,7 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
           onClick={openPicker}
           className="site-mode-toggle inline-flex h-11 w-11 items-center justify-center rounded-full"
           aria-label="Choisir un mode de site"
-          title={activePreset ? `Central 20158 · zone ${activePreset.category.label} · version ${activePreset.index + 1}` : "Choisir un mode de site"}
+          title={activePreset ? `GTGWHTE · zone ${activePreset.category.label} · version ${activePreset.index + 1}` : "Choisir un mode de site"}
           data-testid="site-mode-toggle"
         >
           <Sparkles className="h-4 w-4" />
@@ -231,7 +231,7 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
                 <p className="mb-1 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-200/75">
                   <Sparkles className="h-3.5 w-3.5" /> 10 zones à explorer · un seul monde
                 </p>
-                <h2 id="site-mode-title" className="text-lg font-semibold sm:text-xl">Central 20158</h2>
+                <h2 id="site-mode-title" className="text-lg font-semibold sm:text-xl">GTGWHTE</h2>
               </div>
               <button type="button" onClick={() => setOpen(false)} className="site-mode-close-button inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full" aria-label="Fermer">
                 <X className="h-4 w-4" />
@@ -239,10 +239,10 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
             </header>
 
             <div className="grid min-h-0 flex-1 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-              <nav aria-label="Quartiers de Central 20158, dans leur ordre d’origine" className="site-mode-zone-list flex flex-col gap-2 overflow-y-auto border-b border-white/10 p-3 md:border-b-0 md:border-r md:p-4">
+              <nav aria-label="Quartiers de GTGWHTE, dans leur ordre d’origine" className="site-mode-zone-list flex flex-col gap-2 overflow-y-auto border-b border-white/10 p-3 md:border-b-0 md:border-r md:p-4">
                 <div className="site-mode-category-heading flex shrink-0 items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-3 py-2.5 text-sm" data-testid="site-mode-category-central">
                   <Compass className="h-4 w-4" />
-                  <span>Central 20158</span>
+                  <span>GTGWHTE</span>
                   <span className="ml-auto text-[10px] text-white/65">10 quartiers</span>
                 </div>
                 {categories.map((zone, index) => {
@@ -292,7 +292,7 @@ export const SiteModePicker = ({ hideTrigger = false, eventScope = "global" }: {
                   className="site-mode-tour-link inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold"
                   data-testid="site-mode-hub-tour"
                 >
-                  <Compass className="h-4 w-4" /> Visiter les hubs
+                  <Compass className="h-4 w-4" /> Visiter les hubs · rotation 30 s
                 </Link>
               </div>
             </div>

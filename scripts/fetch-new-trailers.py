@@ -24,6 +24,7 @@ spec = importlib.util.spec_from_file_location("plat", ROOT / "scripts/fetch-plat
 plat = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(plat)
 norm, candidates, version_of, shard_of = plat.norm, plat.candidates, plat.version_of, plat.shard_of
+set_upload_date = plat.set_upload_date
 TRAILER, REJECT = plat.TRAILER, plat.REJECT
 
 DATA = ROOT / "scripts/data"
@@ -76,9 +77,11 @@ def get(url, body=None, t=30):
 def list_channel(handle):
     dest = CACHE / f"{handle}.tsv"
     if dest.exists() and dest.stat().st_size:
-        return handle, sum(1 for _ in dest.open())
+        cached = [line for line in dest.read_text().splitlines() if line]
+        if cached and all(len(line.split("\t", 2)) == 3 for line in cached):
+            return handle, len(cached)
     r = subprocess.run([sys.executable, "-m", "yt_dlp", "--flat-playlist", "--ignore-errors", "--playlist-end", str(RECENT),
-                        "--print", "%(id)s\t%(title)s", f"https://www.youtube.com/@{handle}/videos"],
+                        "--print", "%(id)s\t%(title)s\t%(timestamp)s", f"https://www.youtube.com/@{handle}/videos"],
                        capture_output=True, text=True, timeout=900)
     dest.write_text(r.stdout)
     return handle, r.stdout.count("\n")
@@ -251,7 +254,10 @@ def do_match():
         if not path.exists():
             continue
         for rank, line in enumerate(path.read_text().splitlines()):
-            vid, _, title = line.partition("\t")
+            fields = line.split("\t", 2)
+            vid = fields[0]
+            title = fields[1] if len(fields) > 1 else ""
+            timestamp = fields[2] if len(fields) > 2 else ""
             if len(vid) != 11 or not TRAILER.search(title) or REJECT.search(title) or STATUS.search(title) and not re.search(r"trailer|bande", title, re.I):
                 continue
             stats["trailers"] += 1
@@ -273,6 +279,8 @@ def do_match():
                 version(hit, vid, ver, lang, label, title, label in STREAMING)
                 fill(hit, vid)
                 it = index[hit][0][1]
+                for _, matched_item in index[hit]:
+                    set_upload_date(matched_item, vid, timestamp)
                 feed.append((rank, {"id": vid, "title": it["title"], "video": title[:140], "kind": feed_kind(it.get("kind")),
                                     "cover": it.get("image") or thumb(vid), "year": it.get("year") or "", "p": label, "ver": ver, "key": hit}))
             else:

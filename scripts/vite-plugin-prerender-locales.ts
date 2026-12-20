@@ -16,7 +16,7 @@ import { resolve, join } from "node:path";
 import type { Plugin } from "vite";
 import { organizationNode, shopNodes } from "../src/lib/seoGraph";
 import { MARKETPLACES } from "../src/data/marketplaces";
-import { cleanSearchMetadata, metaFor, SITE_BRAND, SUPPORTED_LOCALES, DEFAULT_LOCALE, ROUTES, type Locale, type RouteKey } from "../src/lib/seoI18n";
+import { cleanSearchMetadata, metaFor, SITE_BRAND, SUPPORTED_LOCALES, DEFAULT_LOCALE, ROUTES, SEO_NAVIGATION_ROUTES, type Locale, type RouteKey } from "../src/lib/seoI18n";
 import { SITE_ALIASES } from "../src/lib/siteAliases";
 
 const OG_LOCALE: Record<Locale, string> = {
@@ -28,11 +28,6 @@ const OG_LOCALE: Record<Locale, string> = {
 type Meta = { title: string; description: string };
 
 const SITE = "https://gtgwhte.com";
-const NAVIGATION_ROUTES: RouteKey[] = [
-  "/", "/monde", "/magasin", "/cinema", "/actus", "/podium",
-  "/thematiques", "/partenaires", "/connexion", "/nous-ecrire", "/legals", "/trailers",
-];
-
 function localizedPath(route: string, locale: Locale) {
   const suffix = route === "/" ? "" : route;
   return locale === DEFAULT_LOCALE ? (suffix || "/") : `/${locale}${suffix}`;
@@ -43,7 +38,7 @@ function esc(s: string) {
 }
 
 function navigationElements(locale: Locale) {
-  return NAVIGATION_ROUTES.map((route, index) => {
+  return SEO_NAVIGATION_ROUTES.map((route, index) => {
     const meta = metaFor(locale, route);
     return {
       "@type": "SiteNavigationElement",
@@ -104,7 +99,7 @@ function staticGraph(locale: Locale, route: string, meta: Meta, canonical: strin
     "@graph": [
       organizationNode(imageUrl),
       { "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: SITE_BRAND, alternateName: [...SITE_ALIASES], inLanguage: locale, publisher: { "@id": `${SITE}/#organization` },
-        potentialAction: { "@type": "SearchAction", target: `${SITE}/selection?q={search_term_string}`, "query-input": "required name=search_term_string" } },
+        potentialAction: { "@type": "SearchAction", target: `${SITE}/repertoire?q={search_term_string}`, "query-input": "required name=search_term_string" } },
       ...navigationElements(locale),
       { "@type": "WebPage", "@id": `${canonical}#webpage`, name: meta.title, headline: meta.title, description: meta.description, url: canonical, inLanguage: locale,
         isPartOf: { "@id": `${SITE}/#website` }, primaryImageOfPage: { "@type": "ImageObject", url: imageUrl }, image: imageUrl, breadcrumb: { "@id": `${canonical}#breadcrumb` } },
@@ -116,12 +111,13 @@ function staticGraph(locale: Locale, route: string, meta: Meta, canonical: strin
 
 /** Crawlable HTML for bots that do not run JS: page heading, description and links to every section. */
 function noscriptBlock(locale: Locale, route: string, meta: Meta): string {
-  const links = ROUTES.map((r) => `<li><a href="${SITE}${localizedPath(r, locale)}">${esc(metaFor(locale, r).title)}</a></li>`).join("");
+  const orderedRoutes = [...SEO_NAVIGATION_ROUTES, ...ROUTES.filter((r) => !SEO_NAVIGATION_ROUTES.includes(r))];
+  const links = orderedRoutes.map((r) => `<li><a href="${SITE}${localizedPath(r, locale)}">${esc(metaFor(locale, r).title)}</a></li>`).join("");
   const shop = route === "/magasin"
     ? `<h2>${esc(meta.title)}</h2><ul>${MARKETPLACES.map((m) => `<li><a href="${SITE}${localizedPath("/magasin", locale)}#${m.id}">${esc(m.label)}</a> — ${esc(m.tagline)}</li>`).join("")}</ul>`
     : "";
   const news = route === "/actus" ? '<p><a href="/actus-plan.html">Actus — articles et sources</a></p>' : "";
-  return `<noscript><main><h1>${esc(meta.title)}</h1><p>${esc(meta.description)}</p>${shop}${news}<nav aria-label="Central 20158"><ul>${links}</ul></nav></main></noscript>`;
+  return `<noscript><main><h1>${esc(meta.title)}</h1><p>${esc(meta.description)}</p>${shop}${news}<nav aria-label="GTGWHTE"><ul>${links}</ul></nav></main></noscript>`;
 }
 
 export function rewriteHead(html: string, locale: Locale, route: string, meta: Meta): string {
@@ -142,7 +138,7 @@ export function rewriteHead(html: string, locale: Locale, route: string, meta: M
   // Replace the sitewide description
   out = out.replace(
     /<meta\b[^>]*\bname="description"[^>]*>/,
-    `<meta name="description" content="${esc(seoMeta.description)}" />`,
+    `<meta name="description" content="${esc(seoMeta.description)}" data-rh="true" />`,
   );
   // Swap html lang
   out = out.replace(/<html lang="[^"]*">/, `<html lang="${locale}"${RTL_LOCALES.has(locale) ? ' dir="rtl"' : ""}>`);
@@ -150,9 +146,9 @@ export function rewriteHead(html: string, locale: Locale, route: string, meta: M
   const canonical = `${SITE}${localizedPath(route, locale)}`;
   out = out.replace(
     /<link\b[^>]*\brel="canonical"[^>]*>/,
-    `<link rel="canonical" href="${canonical}" />`,
+    `<link rel="canonical" href="${canonical}" data-rh="true" />`,
   );
-  if (!/<link\b[^>]*\brel="canonical"/.test(out)) out = out.replace("</head>", `<link rel="canonical" href="${canonical}" /></head>`);
+  if (!/<link\b[^>]*\brel="canonical"/.test(out)) out = out.replace("</head>", `<link rel="canonical" href="${canonical}" data-rh="true" /></head>`);
   // Drop the existing hreflang alternates block — we'll inject a fresh one.
   out = out.replace(/(\s*<link rel="alternate" hreflang="[^"]+"[^>]*>)+/g, "");
   // Replace og:title / og:description / og:url / twitter:title / twitter:description

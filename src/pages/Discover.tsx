@@ -15,6 +15,7 @@ import { useLocale } from "@/contexts/LocaleContext";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
 import { getCentralWorldAnnouncements } from "@/data/centralWorldAnnouncements";
 import { getSiteOrigin } from "@/lib/siteOrigin";
+import { SITE_BRAND } from "@/lib/seoI18n";
 
 const CATEGORY_WORLDS: Record<string, StudioWorld> = {
   gaming: "atrium",
@@ -44,7 +45,7 @@ const ZONE_LABELS: Record<string, { fr: string; en: string }> = {
 
 const VIEW_COPY = {
   fr: {
-    eyebrow: "Monde ouvert · Central 20158",
+    eyebrow: "Monde ouvert · GTGWHTE",
     title: "Un monde, dix quartiers",
     intro: "Parcours la ville, la gare, les jardins et les terrasses. Fais glisser pour changer l’angle, zoome pour observer les détails.",
     district: "Quartier",
@@ -73,10 +74,10 @@ const VIEW_COPY = {
     defaultVoice: "Voix par défaut du navigateur",
     voicesUnavailable: "Aucune voix installée pour cette langue",
     hint: "Glisse pour tourner · molette ou pincement pour zoomer",
-    description: "Explore Central 20158 : gare, ville, jardins, terrasses et quartiers inspirés des univers du site.",
+    description: "Explorez GTGWHTE : gare, ville, jardins, terrasses et quartiers inspirés des univers du site.",
   },
   en: {
-    eyebrow: "Open world · Central 20158",
+    eyebrow: "Open world · GTGWHTE",
     title: "One world, ten districts",
     intro: "Explore the city, station, gardens and terraces. Drag to change the view, zoom in to see the details.",
     district: "District",
@@ -105,7 +106,7 @@ const VIEW_COPY = {
     defaultVoice: "Browser default voice",
     voicesUnavailable: "No installed voices for this language",
     hint: "Drag to rotate · scroll or pinch to zoom",
-    description: "Explore Central 20158: station, city, gardens, terraces and districts inspired by the site.",
+    description: "Explore GTGWHTE: station, city, gardens, terraces and districts inspired by the site.",
   },
 } as const;
 
@@ -309,7 +310,8 @@ const Discover = () => {
   }, []);
 
   useEffect(() => {
-    document.title = "Monde Central 20158";
+    const pageTitle = `Monde ouvert | ${SITE_BRAND}`;
+    document.title = pageTitle;
     const primarySite = getSiteOrigin();
     const meta = (name: string, value: string, prop = false) => {
       const selector = prop ? `meta[property="${name}"]` : `meta[name="${name}"]`;
@@ -322,7 +324,7 @@ const Discover = () => {
       element.content = value;
     };
     meta("description", copy.description);
-    meta("og:title", "Monde Central 20158", true);
+    meta("og:title", pageTitle, true);
     meta("og:description", copy.description, true);
     meta("og:url", `${primarySite}/monde`, true);
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;

@@ -5,7 +5,7 @@ import { ArrowLeft, Calendar, Star, Clapperboard } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
-import { cleanSearchMetadata } from "@/lib/seoI18n";
+import { cleanSearchMetadata, SITE_BRAND } from "@/lib/seoI18n";
 
 const CACHE_KEY = "lovanet.cache.countdown.v2";
 const QUERY = `query ($id: Int) { Media(id: $id, type: ANIME) { id title { romaji english } coverImage { extraLarge large } bannerImage nextAiringEpisode { airingAt episode } genres format episodes duration season seasonYear averageScore description(asHtml: false) studios(isMain: true) { nodes { name } } trailer { id site } } }`;
@@ -36,16 +36,19 @@ export default function UpcomingDetail() {
   }, [id]);
 
   const title = media ? media.title?.english || media.title?.romaji : "";
+  const description = media
+    ? clean(media.description) || `Fiche de ${title} avec les informations et la prochaine diffusion lorsqu’elles sont disponibles.`
+    : "";
   const airing = media?.nextAiringEpisode?.airingAt ? new Date(media.nextAiringEpisode.airingAt * 1000) : null;
 
   return (
     <PageShell className="min-h-screen pb-20 nav-theme-shell">
       {title && (
         <Helmet>
-          <title>{cleanSearchMetadata(`${title} | Central 20158 · animeofficiel`)}</title>
-          <meta name="description" content={cleanSearchMetadata(`${clean(media.description).slice(0, 140)} — animeofficiel.com`)} />
-          <meta property="og:title" content={cleanSearchMetadata(`${title} | Central 20158 · animeofficiel`)} />
-          <meta property="og:description" content={cleanSearchMetadata(`${clean(media.description).slice(0, 140)} — animeofficiel.com`)} />
+          <title>{cleanSearchMetadata(`${title} | À venir · ${SITE_BRAND}`)}</title>
+          <meta name="description" content={cleanSearchMetadata(`${description.slice(0, 135)} — ${SITE_BRAND}`)} />
+          <meta property="og:title" content={cleanSearchMetadata(`${title} | À venir · ${SITE_BRAND}`)} />
+          <meta property="og:description" content={cleanSearchMetadata(`${description.slice(0, 135)} — ${SITE_BRAND}`)} />
           <meta property="og:url" content={`https://gtgwhte.com${location.pathname}`} />
           <link rel="canonical" href={`https://gtgwhte.com${location.pathname}`} />
         </Helmet>
@@ -60,6 +63,7 @@ export default function UpcomingDetail() {
           <article className="glass3d-panel nav-bar-shell flex flex-col gap-6 rounded-[2rem] border border-border p-5 backdrop-blur-xl md:flex-row" data-testid="upcoming-detail">
             <img src={media.coverImage?.extraLarge || media.coverImage?.large} alt={title} className="w-full rounded-2xl object-cover md:w-72" />
             <div className="min-w-0 flex-1 space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">{SITE_BRAND} · Prochaines diffusions</p>
               <h1 className="text-3xl font-black text-foreground md:text-4xl">{title}</h1>
               <div className="flex flex-wrap gap-3 text-sm text-muted-foreground">
                 {airing && <span className="inline-flex items-center gap-1"><Calendar className="h-4 w-4" /> Épisode {media.nextAiringEpisode.episode} · {airing.toLocaleString()}</span>}

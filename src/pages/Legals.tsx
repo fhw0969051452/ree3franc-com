@@ -1,14 +1,12 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
 import { PageShell } from "@/components/PageShell";
 import { getSiteOrigin } from "@/lib/siteOrigin";
-import { cleanSearchMetadata } from "@/lib/seoI18n";
+import { cleanSearchMetadata, SITE_BRAND } from "@/lib/seoI18n";
 
 const Legals = () => {
   useEffect(() => {
-    document.title = cleanSearchMetadata("Informations légales | Central 20158");
-    const desc =
-      "Informations légales et politique de confidentialité dédiées à Central 20158.";
+    document.title = cleanSearchMetadata(`Informations légales | ${SITE_BRAND}`);
+    const desc = `Informations légales et politique de confidentialité du site ${SITE_BRAND}.`;
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) {
       meta = document.createElement("meta");
@@ -34,17 +32,23 @@ const Legals = () => {
           <h1 className="font-display text-4xl md:text-5xl font-extrabold tracking-tight">
             Mentions légales
           </h1>
-          <p className="text-muted-foreground mt-4">
-            Dernière mise à jour : {new Date().toLocaleDateString("fr-FR", { year: "numeric", month: "long", day: "numeric" })}
-          </p>
         </header>
 
         <section className="space-y-10 text-sm md:text-base leading-relaxed text-foreground/90">
           <div>
+            <h2 className="text-xl font-semibold mb-2 text-primary">Identification de l’éditeur</h2>
+            <p>
+              Le site utilise le nom public {SITE_BRAND} et le domaine gtgwhte.com. L’identité juridique et l’adresse
+              du responsable de publication, ainsi que le nom de l’hébergeur, ne sont pas indiqués ici. Ces informations
+              doivent être complétées par l’éditeur ; elles ne sont pas déduites du nom de marque.
+            </p>
+          </div>
+
+          <div>
             <h2 className="text-xl font-semibold mb-2 text-primary">Propriété intellectuelle</h2>
             <p>
-              L’ensemble des éléments du site (textes, visuels, sons, logos, marque
-              Central 20158) est protégé par le droit d’auteur. Toute
+              L’ensemble des éléments du site (textes, visuels, sons, logos, marques
+              {` ${SITE_BRAND}`}) est protégé par le droit d’auteur. Toute
               reproduction, représentation ou diffusion sans autorisation écrite
               préalable est interdite. Les contenus tiers restent la propriété de
               leurs ayants droit respectifs.
@@ -54,14 +58,11 @@ const Legals = () => {
           <div>
             <h2 className="text-xl font-semibold mb-2 text-primary">Données personnelles &amp; cookies</h2>
             <p>
-              Central 20158 collecte uniquement les données strictement nécessaires au
-              fonctionnement du service (compte client, commandes via la magasin,
-              formulaire de contact). Conformément au RGPD, vous disposez d’un droit
-              d’accès, de rectification et de suppression de vos données en nous
-              contactant. Les cookies nécessaires assurent le fonctionnement du site.
-              Les publicités et la mesure d’audience ne sont activées qu’avec votre
-              accord. Vous pouvez modifier votre choix avec le bouton « Cookies » en
-              bas à gauche.
+              Certaines fonctionnalités peuvent traiter des données de compte et des préférences enregistrées dans le
+              navigateur. Les publicités et la mesure d’audience ne sont activées qu’avec votre accord ; vous pouvez
+              modifier ce choix avec le bouton « Cookies ». Les pages ou services tiers ouverts depuis le site
+              appliquent leurs propres politiques de confidentialité. Le formulaire de contact n’étant pas connecté,
+              aucun message ne doit y être saisi.
             </p>
           </div>
 
@@ -71,17 +72,15 @@ const Legals = () => {
               L’éditeur s’efforce d’assurer l’exactitude des informations publiées
               mais ne peut être tenu responsable des erreurs, omissions ou
               indisponibilités du service. Les liens vers des sites tiers ne
-              sauraient engager la responsabilité de Central 20158.
+              sauraient engager la responsabilité de l’éditeur de GTGWHTE.
             </p>
           </div>
 
           <div>
             <h2 className="text-xl font-semibold mb-2 text-primary">Contact</h2>
             <p>
-              Pour toute demande relative aux présentes mentions légales :{" "}
-              <Link to="/nous-ecrire" className="text-primary underline underline-offset-2 hover:opacity-80">
-                formulaire de contact
-              </Link>.
+              Aucun canal de contact vérifié n’est actuellement publié et le formulaire est désactivé. L’éditeur doit
+              renseigner un moyen de contact fonctionnel pour les demandes relatives au site et aux données personnelles.
             </p>
           </div>
         </section>

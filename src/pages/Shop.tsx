@@ -27,7 +27,7 @@ import { remoteDeleteProduct, remoteSaveSetting } from "@/lib/shopRemote";
 import { loadAppearance, loadMarketplaceConfigs, saveMarketplaceConfigs, SHOP_STORE_EVENT, type MarketplaceConfig } from "@/lib/shopStore";
 import { ShieldCheck, Truck as TruckIcon, RotateCcw, Headphones, Settings2, Star, ShoppingCart, EyeOff, ExternalLink, Heart } from "lucide-react";
 import { wishlistApi, recentApi } from "@/components/shop/WidgetDock";
-import { cleanSearchMetadata } from "@/lib/seoI18n";
+import { cleanSearchMetadata, metaFor } from "@/lib/seoI18n";
 import "./ShopPage.css";
 
 import { useGamification } from "@/contexts/GamificationContext";
@@ -134,7 +134,7 @@ const Shop = () => {
   return (
     <PageShell className="shop-pearl-page min-h-screen">
       <Helmet>
-        <title>{cleanSearchMetadata(`animeofficiel.com — ${t("shop")} | Central 20158`)}</title>
+        <title>{cleanSearchMetadata(metaFor(locale, "/magasin").title)}</title>
         
       </Helmet>
       <div className="directory-page relative isolate min-h-screen" style={{ backgroundColor: look.bgColor }} data-testid="shop-page-bg">
@@ -182,13 +182,13 @@ const Shop = () => {
         </div>
       </section>
 
-      {/* Sélecteur de vitrines : Central 20158 puis les marketplaces */}
+      {/* Sélecteur de vitrines : GTGWHTE puis les marketplaces */}
       <div className="space-y-2 px-3 pt-4 sm:px-5" data-testid="shop-tabs">
-        {([["own", "Boutique principale"], ["physical", "Marketplaces — Produits"], ["digital", "Marketplaces — Contenu numérique"]] as const).filter(([kind]) => kind === "own" || marketplacesOfKind(kind).length > 0).map(([kind, title]) => (
+        {([["own", "Boutique principale"], ["physical", "Marketplaces — Produits"], ["digital", "Marketplaces — Contenu numérique"]] as const).map(([kind, title]) => (
           <div key={kind} className="flex flex-wrap items-center gap-2">
             <span className="w-full shop-pearl-text text-[11px] uppercase tracking-wide sm:w-auto sm:min-w-[210px]">{title}</span>
             {kind === "own" ? (
-              <button type="button" onClick={() => setTab("own")} className={`shop-rgb-button inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold ${tab === "own" ? "shop-pearl-active" : ""}`}><span>Central 20158</span></button>
+              <button type="button" onClick={() => setTab("own")} className={`shop-rgb-button inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold ${tab === "own" ? "shop-pearl-active" : ""}`}><span>GTGWHTE</span></button>
             ) : marketplacesOfKind(kind).map((m) => (
               <button key={m.id} type="button" onClick={() => setTab(m.id)} className={`shop-rgb-button inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-xs font-bold ${tab === m.id ? "shop-pearl-active" : ""}`}>
                 <MarketplaceLogo m={m} size={24} /><span>{m.label}</span>
@@ -198,7 +198,7 @@ const Shop = () => {
         ))}
       </div>
 
-      <div className="px-3 pt-3 sm:px-5"><Link to={`/magasin/${tab}`} className="shop-login-glass inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold" data-testid="store-page-link">Ouvrir la page {tab === "own" ? "Central 20158" : marketplaceMeta(tab as Marketplace).label}<ExternalLink className="h-3.5 w-3.5" /></Link></div>
+      <div className="px-3 pt-3 sm:px-5"><Link to={`/magasin/${tab}`} className="shop-login-glass inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold" data-testid="store-page-link">Ouvrir la page {tab === "own" ? "GTGWHTE" : marketplaceMeta(tab as Marketplace).label}<ExternalLink className="h-3.5 w-3.5" /></Link></div>
       {tab === "own" ? (
         <CentralStorefront products={filtered.filter((p) => !p.marketplace || p.marketplace === "own")} look={look} isAdmin={isAdmin}
           onOpen={openProduct} onAdd={addToCart} onAddProduct={() => openStudioFor("own")} onOpenStudio={() => openStudioFor()} onRemoveProduct={removeProduct} />
@@ -300,7 +300,7 @@ const Shop = () => {
                     </TabsContent>
                     <TabsContent value="specs" className="mt-3">
                       <dl className="text-sm grid grid-cols-[max-content,1fr] gap-x-4 gap-y-1">
-                         {Object.entries(active.specs ?? { [t("reference")]: active.id, [t("brand")]: "Central 20158", [t("category")]: localizedCategoryLabel(active.category, locale), [t("tag")]: active.tag }).map(([k, v]) => (
+                         {Object.entries(active.specs ?? { [t("reference")]: active.id, [t("brand")]: "GTGWHTE", [t("category")]: localizedCategoryLabel(active.category, locale), [t("tag")]: active.tag }).map(([k, v]) => (
                           <div key={k} className="contents">
                             <dt className="text-muted-foreground">{k}</dt>
                             <dd>{v}</dd>

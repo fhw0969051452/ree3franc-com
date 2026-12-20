@@ -1,13 +1,17 @@
 .cookie-consent-anchor {
+  display: flex;
+  justify-content: flex-end;
   position: fixed;
   z-index: 2147482000;
-  left: max(12px, env(safe-area-inset-left, 0px));
+  right: max(12px, env(safe-area-inset-right, 0px));
   bottom: max(12px, env(safe-area-inset-bottom, 0px));
   width: min(340px, calc(100vw - 24px));
   pointer-events: none;
 }
 
 .cookie-consent-card {
+  animation: cookie-consent-open 180ms ease-out;
+  transform-origin: bottom right;
   pointer-events: auto;
   padding: 12px 14px 10px;
   color: #fff;
@@ -45,6 +49,8 @@
 
 .cookie-consent-button,
 .cookie-consent-manage {
+  animation: cookie-consent-retract 180ms ease-out;
+  transform-origin: bottom right;
   min-height: 36px;
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.44);
@@ -89,14 +95,36 @@
 
 .cookie-consent-manage {
   pointer-events: auto;
-  min-height: 32px;
-  padding: 0 12px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  min-height: 40px;
+  height: 40px;
+  margin-left: auto;
+  padding: 0;
+  border-right: 0;
+  border-radius: 999px 0 0 999px;
   background: rgba(35, 46, 68, 0.48);
   -webkit-backdrop-filter: blur(20px) saturate(1.5);
   backdrop-filter: blur(20px) saturate(1.5);
 }
 
+@keyframes cookie-consent-open {
+  from { opacity: 0; scale: 0.96; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes cookie-consent-retract {
+  from { opacity: 0; scale: 1.05; }
+  to { opacity: 1; scale: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .cookie-consent-card,
+  .cookie-consent-manage {
+    animation: none;
+  }
+
   .cookie-consent-button,
   .cookie-consent-manage {
     transition: none;

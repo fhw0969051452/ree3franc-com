@@ -1,10 +1,15 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { ChevronUp, Home, Sparkles, Film, Play, ShoppingBag, Compass } from "lucide-react";
+import { ChevronUp, Home, Sparkles, Film, Play, ShoppingBag, Compass, Download } from "lucide-react";
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/contexts/LocaleContext";
 import { mobileNavText, type MobileNavKey } from "@/lib/mobileNavI18n";
+import { menuText } from "@/lib/menuI18n";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+import BackgroundVideoPicker from "@/components/BackgroundVideoPicker";
+import { SiteModePicker } from "@/components/SiteModePicker";
+import HelpBubble from "@/components/HelpBubble";
 
 type SuggestionType = "trending" | "recommended" | "context" | "quick-link";
 
@@ -52,6 +57,7 @@ export function MobileNavFloater({ isOpen, onToggle }: { isOpen: boolean; onTogg
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [appearanceOpen, setAppearanceOpen] = useState(false);
 
   const suggestions = useMemo(() => {
     const path = Object.keys(contextualSuggestions).find((p) => pathname === p || pathname.startsWith(`${p}/`));
@@ -77,7 +83,7 @@ export function MobileNavFloater({ isOpen, onToggle }: { isOpen: boolean; onTogg
         />
 
         {/* Floater Panel */}
-        <div className="relative mx-2 mb-2 overflow-hidden rounded-t-3xl border border-white/15 bg-gradient-to-b from-white/8 to-black/40 shadow-2xl backdrop-blur-xl">
+        <div className="relative mx-2 mb-2 max-h-[min(82dvh,42rem)] overflow-y-auto rounded-t-3xl border border-white/15 bg-gradient-to-b from-white/8 to-black/40 shadow-2xl backdrop-blur-xl">
           {/* Header with minimize button */}
           <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
             <div>
@@ -139,6 +145,44 @@ export function MobileNavFloater({ isOpen, onToggle }: { isOpen: boolean; onTogg
                 </span>
               </motion.button>
             ))}
+          </div>
+
+          <div className="border-t border-white/10 px-3 py-3">
+            <HelpBubble
+              label={menuText(locale, "appearance")}
+              hint={`${menuText(locale, "backgroundMedia")} · ${menuText(locale, "siteMode")}`}
+              autoShowKey="mobile-bottom-appearance-v1"
+              autoShowDelayMs={900}
+              autoShowDurationMs={5500}
+              placement="top"
+            >
+              <button
+                type="button"
+                onClick={() => setAppearanceOpen((open) => !open)}
+                aria-expanded={appearanceOpen}
+                aria-controls="mobile-nav-appearance-controls"
+                className="flex min-h-10 w-full items-center justify-between rounded-xl border border-white/12 bg-white/6 px-3 text-left text-xs font-semibold text-white/85 transition-colors hover:bg-white/10"
+              >
+                <span className="flex items-center gap-2"><Sparkles className="h-4 w-4" />{menuText(locale, "appearance")}</span>
+                <ChevronUp className={cn("h-4 w-4 transition-transform", appearanceOpen && "rotate-180")} />
+              </button>
+            </HelpBubble>
+            {appearanceOpen && (
+              <div id="mobile-nav-appearance-controls" className="mobile-menu-quick-tools mt-3" aria-label={menuText(locale, "appearance")}>
+                <ThemeSwitcher />
+                <BackgroundVideoPicker />
+                <SiteModePicker />
+                <a
+                  href="/application/GTGWHTE-TEST-ARM64.apk"
+                  download
+                  aria-label="Télécharger l’APK Android"
+                  title="Télécharger l’APK Android"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/6 text-white/90 transition-colors hover:bg-white/12"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            )}
           </div>
 
           {/* Quick stats / footer */}

@@ -9,8 +9,6 @@ import { readStudioPalette } from "@/components/bots/studioPalette";
 import { siteModeCategories } from "@/data/siteModeCategories";
 import { useLocale } from "@/contexts/LocaleContext";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
-import { useInView } from "framer-motion";
-import { SiteModeScene } from "@/components/bots/SiteModeScene";
 
 const HUB_LABELS = {
   fr: ["Jeux vidéo", "Cinéma", "Musique", "Sport", "Animalerie", "Exploration", "Course", "Anime & manga", "Nature", "Création"],
@@ -20,7 +18,7 @@ const HUB_LABELS = {
 const COPY = {
   fr: {
     title: "Hubs importants",
-    intro: "Explorez les univers de Central 20158 directement depuis le Studio IA.",
+    intro: "Explorez les univers de GTGWHTE directement depuis le Studio IA.",
     selection: "Choisir un hub",
     auto: "Défilement auto · 30 s",
     free: "Défilement libre",
@@ -29,7 +27,7 @@ const COPY = {
   },
   en: {
     title: "Featured hubs",
-    intro: "Explore the Central 20158 worlds directly from AI Studio.",
+    intro: "Explore the GTGWHTE worlds directly from AI Studio.",
     selection: "Choose a hub",
     auto: "Auto-scroll · 30 s",
     free: "Free selection",
@@ -92,14 +90,9 @@ export function StudioHubTour() {
   const [activeIndex, setActiveIndex] = useState(() => Math.floor(Math.random() * siteModeCategories.length));
   const [autoScroll, setAutoScroll] = useState(true);
   const buttonRefs = useRef(new Map<string, HTMLButtonElement>());
-  const stageRef = useRef<HTMLDivElement>(null);
-  const stageVisible = useInView(stageRef);
   const [palette, setPalette] = useState(readStudioPalette);
   const { threeDSettings, shouldDisableHeavyEffects, isLowEndDevice, isLowPower, isMobile, isTablet, pixelRatio } = useMobileOptimization();
   const category = siteModeCategories[activeIndex];
-  const [roomVersion, setRoomVersion] = useState(1);
-  useEffect(() => { setRoomVersion(1); }, [category.id]);
-  const [roomAccent, roomSecondary] = category.colors[roomVersion - 1] ?? category.colors[0];
   const target = useMemo(() => getCentralWorldDistrictTarget(category.id), [category.id]);
   const detailScale = isLowEndDevice || isLowPower ? 0.5 : isMobile ? 0.65 : shouldDisableHeavyEffects ? 0.68 : 0.85;
   const hubDpr = isLowEndDevice ? Math.min(pixelRatio, 0.85) : isLowPower ? Math.min(pixelRatio, 1) : Math.min(pixelRatio, isMobile ? 1.35 : isTablet ? 1.4 : 1.5);
@@ -147,11 +140,11 @@ export function StudioHubTour() {
         </Button>
       </header>
 
-      <div ref={stageRef} className="studio-hub-tour-stage" data-testid="studio-hub-tour-canvas">
+      <div className="studio-hub-tour-stage" data-testid="studio-hub-tour-canvas">
         <Canvas
           shadows={Boolean(threeDSettings.shadows)}
           dpr={hubDpr}
-          frameloop={stageVisible ? "always" : "demand"}
+          frameloop="always"
           gl={{ antialias: !isLowEndDevice && !isLowPower, alpha: false, powerPreference: "high-performance" }}
           camera={{ position: [0, 250, 340], fov: 50, near: 0.1, far: 900 }}
           onCreated={({ gl, scene }) => {
@@ -185,29 +178,12 @@ export function StudioHubTour() {
                 setAutoScroll(false);
               }}
             />
-            <group position={[target[0], target[1] + 6, target[2]]} scale={2.4}>
-              <SiteModeScene category={category.id} version={roomVersion} accent={roomAccent} secondary={roomSecondary} animate={stageVisible} intensity={62} />
-            </group>
           </Suspense>
           <FocusedHubCamera target={target} />
         </Canvas>
       </div>
 
       <div className="studio-hub-tour-list-wrap">
-        <div className="studio-hub-tour-list" role="group" aria-label={language === "fr" ? "Salles du hub" : "Hub rooms"}>
-          {category.presets.map((_, index) => (
-            <button
-              key={index}
-              type="button"
-              className={`studio-hub-tour-option${roomVersion === index + 1 ? " is-active" : ""}`}
-              aria-pressed={roomVersion === index + 1}
-              onClick={() => { setRoomVersion(index + 1); setAutoScroll(false); }}
-              data-testid={`studio-hub-room-${index + 1}`}
-            >
-              <span className="studio-hub-tour-option-name">{language === "fr" ? "Salle" : "Room"} {index + 1}</span>
-            </button>
-          ))}
-        </div>
         <p className="studio-hub-tour-list-label">{text.selection}</p>
         <div className="studio-hub-tour-list" role="group" aria-label={text.selection}>
           {siteModeCategories.map((item, index) => {

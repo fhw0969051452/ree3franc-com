@@ -1,6 +1,11 @@
 // Offline palette recovered from the former navigation colour panel.
 export type ThemeMood = "all" | "neon" | "glass" | "cyber" | "glacier" | "pearl" | "prism" | "mono";
 
+export const DEFAULT_THEME_ID = "azure-soft-glasswave";
+export const NIGHT_THEME_ID = "azure-deep-velvet";
+export const automaticThemeId = (isDaytime: boolean) =>
+  isDaytime ? DEFAULT_THEME_ID : NIGHT_THEME_ID;
+
 export type ThemeOption = {
   id: string;
   label: string;
@@ -223,20 +228,17 @@ const pickReadableTextColor = (background: string, minimum = 4.5) => {
 const FAMILY_DEFS: FamilyDef[] = [
   { key: "azure", label: "Azur", hue: 205, tags: ["bleu", "ocean", "electrique"] },
   { key: "sakura", label: "Sakura", hue: 334, tags: ["rose", "anime", "dream"] },
-  { key: "emerald", label: "Émeraude", hue: 152, tags: ["vert", "nature", "luxe"] },
   { key: "violet", label: "Violet", hue: 272, tags: ["mystique", "electro", "nuit"] },
   { key: "ember", label: "Ember", hue: 16, tags: ["magma", "feu", "sunset"] },
   { key: "glacier", label: "Glacier", hue: 190, tags: ["ice", "froid", "cristal"] },
   { key: "gold", label: "Or", hue: 46, tags: ["gold", "royal", "collector"] },
   { key: "ruby", label: "Ruby", hue: 352, tags: ["ruby", "intense", "brillant"] },
-  { key: "mint", label: "Menthe", hue: 168, tags: ["mint", "fresh", "clean"] },
   { key: "cobalt", label: "Cobalt", hue: 224, tags: ["cobalt", "deep", "tech"] },
   { key: "amethyst", label: "Améthyste", hue: 286, tags: ["gemme", "neon", "crystal"] },
   { key: "teal", label: "Lagune", hue: 182, tags: ["lagoon", "cyan", "glass"] },
   { key: "sunrise", label: "Aube", hue: 28, tags: ["orange", "golden", "warm"] },
   { key: "pearl", label: "Perle", hue: 214, tags: ["pearl", "lunaire", "frost"] },
   { key: "obsidian", label: "Obsidienne", hue: 248, tags: ["mono", "shadow", "dark"] },
-  { key: "lime", label: "Lime", hue: 104, tags: ["lime", "arcade", "cyber"] },
 ];
 
 const VARIANT_DEFS: VariantDef[] = [

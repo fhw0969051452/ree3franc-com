@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { THEME_CATALOG } from "@/lib/legacyThemeCatalog";
+import { automaticThemeId, DEFAULT_THEME_ID, NIGHT_THEME_ID, THEME_CATALOG } from "@/lib/legacyThemeCatalog";
 import { SITE_AMBIENCES, selectDistinctAmbiences, applyLegacyAmbience, clearAmbienceTokens } from "@/lib/siteAmbiences";
 
 describe("recovered ambience catalogue", () => {
@@ -8,6 +8,18 @@ describe("recovered ambience catalogue", () => {
     expect(new Set(SITE_AMBIENCES.map((t) => t.id)).size).toBe(40);
     expect(SITE_AMBIENCES.every((t) => THEME_CATALOG.includes(t))).toBe(true);
     expect(THEME_CATALOG.length).toBeGreaterThan(40);
+  });
+  it("keeps green and mint families out of the shared palettes and automatic defaults", () => {
+    expect(THEME_CATALOG.some((theme) => /^(emerald|mint|lime)-/.test(theme.id))).toBe(false);
+    expect(automaticThemeId(true)).toBe(DEFAULT_THEME_ID);
+    expect(automaticThemeId(false)).toBe(NIGHT_THEME_ID);
+    expect(THEME_CATALOG.some((theme) => theme.id === DEFAULT_THEME_ID)).toBe(true);
+    expect(THEME_CATALOG.some((theme) => theme.id === NIGHT_THEME_ID)).toBe(true);
+  });
+  it("includes the light blue default palette", () => {
+    const theme = THEME_CATALOG.find((item) => item.id === "azure-soft-glasswave");
+    expect(theme).toBeDefined();
+    expect(theme?.family).toBe("Azur");
   });
   it("keeps distinct full palettes including bright light blue and multiple families", () => {
     expect(new Set(SITE_AMBIENCES.map((t) => [t.primaryHex, t.accentHex, t.tertiaryHex, t.backgroundHex].join())).size).toBe(40);

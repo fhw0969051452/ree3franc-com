@@ -4,7 +4,8 @@
 // Naver, Yep...). Ne fait jamais échouer le déploiement : toute erreur est
 // simplement journalisée.
 
-export const SITE = "https://gtgwhte.com";
+import { KEY_PATHS, SITE } from "./lib/indexingRoutes.mjs";
+export { KEY_PATHS, LOCALES, SITE } from "./lib/indexingRoutes.mjs";
 const HOST = new URL(SITE).host;
 const INDEXNOW_KEY = "b7f3c1d94e2a4f5aa1c6d80e39b27c4f";
 import { ALL_HOSTS, FEED_FILE } from "./lib/domains.mjs";
@@ -29,31 +30,6 @@ const SITEMAPS = [
 ];
 import { readdirSync } from "node:fs";
 import { loadState, saveState, pendingPaths, markNotified, nowSec } from "./lib/trailer-state.mjs";
-const REPERTOIRE = readdirSync("public").filter((f) => /^repertoire.*\.html$/.test(f)).map((f) => `/${f}`);
-const BASE_PATHS = [
-  "/",
-  "/moments",
-  "/cinema",
-  "/prochainement",
-  "/selection",
-  "/studio-ia",
-  "/monde",
-  "/actus",
-  "/magasin",
-  "/partenaires",
-  "/connexion",
-  "/thematiques",
-  "/nous-ecrire",
-  "/podium",
-];
-// Locales publiées (le français est servi à la racine).
-export const LOCALES = ["en", "es", "de", "it", "pt", "ja", "zh", "ko", "ar", "hi", "ru", "tr", "nl", "pl", "id", "vi", "th"];
-export const KEY_PATHS = [
-  ...BASE_PATHS,
-  ...REPERTOIRE,
-  ...LOCALES.flatMap((l) => BASE_PATHS.map((p) => (p === "/" ? `/${l}` : `/${l}${p}`))),
-];
-
 function chunk(arr, size) {
   const out = [];
   for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));

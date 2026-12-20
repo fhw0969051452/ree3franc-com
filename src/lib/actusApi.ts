@@ -1,8 +1,19 @@
 import { API_BASE } from "@/lib/apiBase";
 
-const BACKUP_URL = (import.meta.env.VITE_ACTUS_BACKUP_URL ||
-  "https://yyicrucipesxrjonhjvg.supabase.co").replace(/\/+$/, "");
-const BACKUP_KEY = import.meta.env.VITE_ACTUS_BACKUP_PUBLISHABLE_KEY || "";
+const DEFAULT_BACKUP_URL = "https://yyicrucipesxrjonhjvg.supabase.co";
+export const BACKUP_URL = (import.meta.env.VITE_ACTUS_BACKUP_URL ||
+  DEFAULT_BACKUP_URL).replace(/\/+$/, "");
+export const BACKUP_KEY = import.meta.env.VITE_ACTUS_BACKUP_PUBLISHABLE_KEY ||
+  (BACKUP_URL === DEFAULT_BACKUP_URL ? "sb_publishable_CJKz7fxAGPFDS54FaWWWXw_uJm-ImCt" : "");
+
+export function backupHeaders(key = BACKUP_KEY): Headers {
+  const headers = new Headers();
+  if (key) {
+    headers.set("apikey", key);
+    headers.set("Authorization", `Bearer ${key}`);
+  }
+  return headers;
+}
 
 type FetchConfig = {
   primaryBase: string;
@@ -24,6 +35,12 @@ function isAbortError(error: unknown) {
   return typeof error === "object" && error !== null && "name" in error && error.name === "AbortError";
 }
 
+function isSuccessfulJson(response: Response | undefined): response is Response {
+  if (!response?.ok) return false;
+  const contentType = response.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase();
+  return contentType === "application/json" || Boolean(contentType?.endsWith("+json"));
+}
+
 export async function fetchActus(
   path: string,
   init?: RequestInit,
@@ -35,26 +52,27 @@ export async function fetchActus(
 
   try {
     primaryResponse = await fetcher(appendPath(config.primaryBase, path), init);
-    if (primaryResponse.ok || !config.backupKey) return primaryResponse;
+    if (isSuccessfulJson(primaryResponse)) return primaryResponse;
   } catch (error) {
     if (isAbortError(error)) throw error;
     primaryError = error;
-    if (!config.backupKey) throw error;
   }
 
   const headers = new Headers(init?.headers);
-  headers.set("apikey", config.backupKey);
-  headers.set("Authorization", `Bearer ${config.backupKey}`);
+  headers.delete("apikey");
+  headers.delete("Authorization");
+  backupHeaders(config.backupKey).forEach((value, key) => headers.set(key, value));
 
   try {
     const backupResponse = await fetcher(
       appendPath(`${config.backupBase}/functions/v1/actus-backup`, path),
       { ...init, headers },
     );
-    return backupResponse.ok ? backupResponse : primaryResponse ?? backupResponse;
+    if (isSuccessfulJson(backupResponse)) return backupResponse;
+    return primaryResponse?.ok ? backupResponse : primaryResponse ?? backupResponse;
   } catch (error) {
     if (isAbortError(error)) throw error;
-    if (primaryResponse) return primaryResponse;
+    if (primaryResponse && !primaryResponse.ok) return primaryResponse;
     throw primaryError ?? error;
   }
 }

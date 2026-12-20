@@ -171,6 +171,7 @@ export default function AnimeCountdown() {
           >
             Bientôt -o- Nouveautés
           </h1>
+          <p className="mt-2 text-center text-sm text-white/75">Prochaines sorties et épisodes d’anime · GTGWHTE</p>
         </div>
 
       </header>

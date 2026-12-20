@@ -1,3 +1,7 @@
+import { CHANNEL_BACKUP_LIMITS, refreshChannels, type ChannelsPayload } from "./channels.ts";
+import { collectOfficialShorts, type OfficialShort } from "./officialShorts.ts";
+import officialSources from "../api/dailyChannels.json" with { type: "json" };
+
 type NewsSource = {
   id: string;
   name: string;
@@ -199,6 +203,66 @@ async function refreshNews() {
   return items.length;
 }
 
+async function readChannels(): Promise<{ payload: ChannelsPayload; updatedAt: string } | null> {
+  if (!DB_URL || !DB_KEY) return null;
+  const response = await fetch(
+    `${DB_URL}/rest/v1/news_cache?key=eq.channels&select=payload,updated_at`,
+    { headers: { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}` } },
+  );
+  if (!response.ok) throw new Error(`backup-cache-read-${response.status}`);
+  const [row] = await response.json();
+  return Array.isArray(row?.payload?.channels) && typeof row.updated_at === "string"
+    ? { payload: row.payload as ChannelsPayload, updatedAt: row.updated_at }
+    : null;
+}
+
+/** Channels refresh at most every few hours, however often the news refresh is called. */
+async function refreshChannelsCache(force: boolean) {
+  if (!DB_URL || !DB_KEY) throw new Error("backup-database-not-configured");
+  const previous = await readChannels();
+  const age = previous ? Date.now() - Date.parse(previous.payload.refreshed_at) : Infinity;
+  if (!force && age < CHANNEL_BACKUP_LIMITS.refreshHours * 3600_000) return { skipped: "fresh" };
+  const { payload, warnings } = await refreshChannels(previous?.payload ?? null);
+  if (!payload.channels.length) return { skipped: "no-channels-known-yet", warnings };
+  const response = await fetch(`${DB_URL}/rest/v1/rpc/backup_save_channels_refresh`, {
+    method: "POST",
+    headers: {
+      apikey: DB_KEY,
+      Authorization: `Bearer ${DB_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ expected_updated_at: previous?.updatedAt, next_payload: payload }),
+  });
+  if (!response.ok) throw new Error(`backup-cache-write-${response.status}: ${await response.text()}`);
+  if (!await response.json()) return { skipped: "concurrent-admin-change", warnings };
+  return { channels: payload.channels.length, items: payload.items.length, warnings };
+}
+
+async function readOfficialShorts(): Promise<{ items: OfficialShort[]; updatedAt: string } | null> {
+  if (!DB_URL || !DB_KEY) return null;
+  const response = await fetch(`${DB_URL}/rest/v1/news_cache?key=eq.official-shorts&select=payload,updated_at`, {
+    headers: { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}` },
+  });
+  if (!response.ok) throw new Error(`official-shorts-read-${response.status}`);
+  const [row] = await response.json();
+  return Array.isArray(row?.payload?.items) ? { items: row.payload.items, updatedAt: row.updated_at } : null;
+}
+
+async function refreshOfficialShorts(force: boolean) {
+  if (!DB_URL || !DB_KEY) throw new Error("backup-database-not-configured");
+  const previous = await readOfficialShorts();
+  if (!force && previous && Date.now() - Date.parse(previous.updatedAt) < CHANNEL_BACKUP_LIMITS.refreshHours * 3600_000) return { skipped: "fresh" };
+  const result = await collectOfficialShorts(officialSources, previous?.items ?? []);
+  if (!result.items.length) return { skipped: "no-shorts", warnings: result.warnings };
+  const response = await fetch(`${DB_URL}/rest/v1/news_cache?on_conflict=key`, {
+    method: "POST",
+    headers: { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
+    body: JSON.stringify([{ key: "official-shorts", payload: { items: result.items }, updated_at: new Date().toISOString() }]),
+  });
+  if (!response.ok) throw new Error(`official-shorts-write-${response.status}`);
+  return { count: result.items.length, warnings: result.warnings };
+}
+
 function sourcesPayload(items: NewsItem[], updatedAt: string) {
   return SOURCES.map((source) => {
     const count = items.filter((item) => item.source_id === source.id).length;
@@ -293,10 +357,31 @@ Deno.serve(async (request) => {
       if (!REFRESH_SECRET || request.headers.get("x-actus-refresh-secret") !== REFRESH_SECRET) {
         return json({ error: "unauthorized" }, 401);
       }
-      const count = await refreshNews();
-      return json({ ok: true, count });
+      // Each part keeps its own result: a failed news refresh must not block the channels.
+      const [news, channels, shorts] = await Promise.allSettled([
+        refreshNews(),
+        refreshChannelsCache(url.searchParams.get("channels") === "force"),
+        refreshOfficialShorts(url.searchParams.get("channels") === "force"),
+      ]);
+      if (channels.status === "rejected") console.error("Channels backup refresh failed", channels.reason);
+      if (shorts.status === "rejected") console.error("Official Shorts refresh failed", shorts.reason);
+      if (news.status === "rejected") throw news.reason;
+      return json({
+        ok: true,
+        count: news.value,
+        channels: channels.status === "fulfilled" ? channels.value : { error: String(channels.reason) },
+        shorts: shorts.status === "fulfilled" ? shorts.value : { error: String(shorts.reason) },
+      });
     }
     if (request.method !== "GET") return json({ error: "method-not-allowed" }, 405);
+    if (route === "channels") {
+      const cached = await readChannels();
+      return cached ? json(cached.payload) : json({ error: "backup-cache-empty" }, 503);
+    }
+    if (route === "official-shorts") {
+      const cached = await readOfficialShorts();
+      return cached ? json(cached) : json({ error: "backup-cache-empty" }, 503);
+    }
     return await handleNews(route, url);
   } catch (error) {
     console.error("Actus backup request failed", error);

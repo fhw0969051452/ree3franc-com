@@ -2,7 +2,7 @@
 // Writes public/sitemap-i18n.xml: one <url> per route per supported locale,
 // each with xhtml:link alternates for every language + x-default (French).
 
-import { writeFileSync } from "fs";
+import { renameSync, writeFileSync } from "fs";
 import { resolve } from "path";
 
 const BASE_URL = "https://gtgwhte.com";
@@ -13,20 +13,22 @@ import { SUPPORTED_LOCALES as LOCALES } from "../src/lib/seoI18n";
 const ROUTES: Array<{ path: string; changefreq: string; priority: string }> = [
   { path: "/", changefreq: "daily", priority: "1.0" },
   { path: "/moments", changefreq: "daily", priority: "0.9" },
+  { path: "/chaines", changefreq: "weekly", priority: "0.6" },
   { path: "/cinema", changefreq: "daily", priority: "0.9" },
-  { path: "/monde", changefreq: "weekly", priority: "0.9" },
-  { path: "/magasin", changefreq: "weekly", priority: "0.9" },
-  { path: "/hub-gare", changefreq: "weekly", priority: "0.7" },
-  { path: "/partenaires", changefreq: "monthly", priority: "0.5" },
-  { path: "/connexion", changefreq: "monthly", priority: "0.6" },
-  { path: "/selection", changefreq: "weekly", priority: "0.8" },
   { path: "/prochainement", changefreq: "weekly", priority: "0.7" },
-  { path: "/trailers", changefreq: "daily", priority: "0.7" },
-  { path: "/actus", changefreq: "daily", priority: "0.8" },
+  { path: "/selection", changefreq: "weekly", priority: "0.8" },
   { path: "/studio-ia", changefreq: "weekly", priority: "0.7" },
-  { path: "/podium", changefreq: "weekly", priority: "0.5" },
+  { path: "/monde", changefreq: "weekly", priority: "0.9" },
+  { path: "/actus", changefreq: "daily", priority: "0.8" },
+  { path: "/magasin", changefreq: "weekly", priority: "0.9" },
+  { path: "/trailers", changefreq: "daily", priority: "0.7" },
+  { path: "/repertoire", changefreq: "daily", priority: "0.8" },
+  { path: "/partenaires", changefreq: "monthly", priority: "0.5" },
   { path: "/thematiques", changefreq: "weekly", priority: "0.8" },
+  { path: "/podium", changefreq: "weekly", priority: "0.5" },
   { path: "/nous-ecrire", changefreq: "monthly", priority: "0.5" },
+  { path: "/hub-gare", changefreq: "weekly", priority: "0.7" },
+  { path: "/connexion", changefreq: "monthly", priority: "0.6" },
   { path: "/legals", changefreq: "yearly", priority: "0.3" },
 ];
 
@@ -61,9 +63,13 @@ const xml = [
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"`,
   `        xmlns:xhtml="http://www.w3.org/1999/xhtml">`,
   body,
+  `  <url><loc>${BASE_URL}/application.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
   `</urlset>`,
   ``,
 ].join("\n");
 
-writeFileSync(resolve("public/sitemap-i18n.xml"), xml);
+const outputPath = resolve("public/sitemap-i18n.xml");
+const temporaryPath = `${outputPath}.${process.pid}.tmp`;
+writeFileSync(temporaryPath, xml);
+renameSync(temporaryPath, outputPath);
 console.log(`sitemap-i18n.xml written (${LOCALES.length * ROUTES.length} URLs)`);

@@ -16,6 +16,7 @@ public/trailer-versions/<letter>.json (all versions per title, loaded on demand)
 """
 import json, re, subprocess, sys, time, unicodedata, urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -71,6 +72,23 @@ def norm(s):
     s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]", "", s)
 
+def video_id(url):
+    match = re.search(r"(?:[?&]v=|youtu\.be/|/embed/)([A-Za-z0-9_-]{11})", url or "")
+    return match.group(1) if match else None
+
+def parse_upload_timestamp(value):
+    try:
+        timestamp = int(value)
+        if timestamp <= 0:
+            return None
+        return datetime.fromtimestamp(timestamp, timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    except (TypeError, ValueError, OverflowError, OSError):
+        return None
+
+def set_upload_date(item, vid, timestamp):
+    upload_date = parse_upload_timestamp(timestamp)
+    if upload_date and video_id(item.get("trailer")) == vid:
+        item["uploadDate"] = upload_date
 
 def fetch(url, headers=None, t=30):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 Central20158", **(headers or {})})
@@ -80,8 +98,10 @@ def fetch(url, headers=None, t=30):
 def list_channel(handle):
     dest = CACHE / f"{handle}.tsv"
     if dest.exists() and dest.stat().st_size:
-        return handle, sum(1 for _ in dest.open())
-    r = subprocess.run([sys.executable, "-m", "yt_dlp", "--flat-playlist", "--ignore-errors", "--print", "%(id)s\t%(title)s",
+        cached = [line for line in dest.read_text().splitlines() if line]
+        if cached and all(len(line.split("\t", 2)) == 3 for line in cached):
+            return handle, len(cached)
+    r = subprocess.run([sys.executable, "-m", "yt_dlp", "--flat-playlist", "--ignore-errors", "--print", "%(id)s\t%(title)s\t%(timestamp)s",
                         f"https://www.youtube.com/@{handle}/videos"], capture_output=True, text=True, timeout=3000)
     dest.write_text(r.stdout)
     return handle, r.stdout.count("\n")
@@ -186,7 +206,10 @@ def do_match():
         if not path.exists():
             continue
         for line in path.read_text().splitlines():
-            vid, _, title = line.partition("\t")
+            fields = line.split("\t", 2)
+            vid = fields[0]
+            title = fields[1] if len(fields) > 1 else ""
+            timestamp = fields[2] if len(fields) > 2 else ""
             if not vid or len(vid) != 11 or not TRAILER.search(title) or REJECT.search(title):
                 continue
             found += 1
@@ -206,6 +229,8 @@ def do_match():
                     if not it.get("trailer"):
                         it["trailer"] = f"https://www.youtube.com/watch?v={vid}"
                         filled += 1
+            for _, it in index[hit]:
+                set_upload_date(it, vid, timestamp)
     # ADN catalogue: language availability, and shows missing from the anime rubric.
     adn = json.loads((CACHE / "adn.json").read_text()) if (CACHE / "adn.json").exists() else []
     anime_file = next((f for f in caches if f.name == "repertoire-anime.json"), None)

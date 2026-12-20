@@ -6,6 +6,7 @@ describe('channel tabs', () => {
     expect(isShort({ kind: 'video', duration_sec: 45 })).toBe(true);
     expect(isShort({ kind: 'video', duration_sec: 600 })).toBe(false);
     expect(isShort({ kind: 'music', duration_sec: 45 })).toBe(false);
+    expect(isShort({ kind: 'music', short: true })).toBe(true);
   });
   it('shows only tabs with content', () => {
     expect(channelTabs([{ kind: 'video', duration_sec: 40 }], 0)).toEqual(['home', 'shorts']);

@@ -1,7 +1,7 @@
 {
-  "name": "Films ↴ Séries ↴ Répertoire ↴ Actus ↴ Musique ↴ Vidéos ↴ Magasin ↴",
-  "short_name": "Films ↴ Séries ↴ Répertoire ↴ Actus ↴ Musique ↴ Vidéos ↴ Magasin ↴",
-  "description": "Central 20158 — anime, manga, cinéma",
+  "name": "GTGWHTE",
+  "short_name": "GTGWHTE",
+  "description": "GTGWHTE : films, séries et anime, sélection, bandes-annonces, actualités, chaînes vidéo et boutique.",
   "id": "/",
   "start_url": "/?source=pwa",
   "scope": "/",
@@ -17,31 +17,31 @@
   "background_color": "#ffffff",
   "icons": [
     {
-      "src": "/central-app-192-v43.png",
+      "src": "/central-app-192-v45.png",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "any"
     },
     {
-      "src": "/central-app-maskable-192-v43.png",
+      "src": "/central-app-maskable-192-v45.png",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "maskable"
     },
     {
-      "src": "/central-app-512-v43.png",
+      "src": "/central-app-512-v45.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any"
     },
     {
-      "src": "/central-app-maskable-512-v43.png",
+      "src": "/central-app-maskable-512-v45.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "maskable"
     },
     {
-      "src": "/central-app-1024-v43.png",
+      "src": "/central-app-1024-v45.png",
       "type": "image/png",
       "sizes": "1024x1024",
       "purpose": "any"
@@ -53,7 +53,7 @@
       "url": "/magasin",
       "icons": [
         {
-          "src": "/central-app-192-v43.png",
+          "src": "/central-app-192-v45.png",
           "sizes": "192x192"
         }
       ]
@@ -63,7 +63,7 @@
       "url": "/nous-ecrire",
       "icons": [
         {
-          "src": "/central-app-192-v43.png",
+          "src": "/central-app-192-v45.png",
           "sizes": "192x192"
         }
       ]

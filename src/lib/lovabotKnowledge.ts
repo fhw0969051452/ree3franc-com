@@ -1,4 +1,4 @@
-// Base de connaissances locale de l'assistant Central 20158 (100% offline, gratuite).
+// Base de connaissances locale de l'assistant GTGWHTE (100% offline, gratuite).
 export type BotId = "lova-bot" | "lova-ai" | "lova-king";
 
 export type KnowledgeEntry = {
@@ -13,8 +13,8 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     id: "accueil",
     keywords: ["central", "accueil", "home", "page principale", "landing", "demarrer", "commencer"],
     answer:
-      "Le Central est la page principale de Central 20158 : bannière vidéo, trailers en avant-première et accès rapide vers toutes les plateformes (Cinéma, Sélection, Magasin, Centralc20158).",
-    link: { label: "Aller au Central", to: "/" },
+      "L'accueil GTGWHTE présente une bannière vidéo, des bandes-annonces et les accès rapides aux rubriques Cinéma, Sélection, Magasin et Studio GTGWHTE.",
+    link: { label: "Aller à l'accueil", to: "/" },
   },
   {
     id: "catalogue",
@@ -76,8 +76,8 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     id: "aihub",
     keywords: ["ai", "ai hub", "ia", "intelligence", "hub"],
     answer:
-      "Centralc20158 réunit les outils et expériences IA de Central 20158, avec sa bannière vidéo immersive.",
-    link: { label: "Ouvrir l'Centralc20158", to: "/studio-ia" },
+      "Studio GTGWHTE réunit les outils et expériences IA de GTGWHTE, avec sa bannière vidéo immersive.",
+    link: { label: "Ouvrir Studio GTGWHTE", to: "/studio-ia" },
   },
   {
     id: "leaderboard",
@@ -97,7 +97,7 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     id: "theme",
     keywords: ["theme", "thème", "couleur", "couleurs", "palette", "personnaliser", "apparence", "sombre", "neon"],
     answer:
-      "La bulle Thème (barre de rattachement à gauche) change les couleurs du site. Le thème par défaut est « Menthe Vibrant Cypher ». Tu peux aussi activer/désactiver la teinte des panneaux avec l'icône palette dans l'entête d'un panneau.",
+      "La bulle Thème change les couleurs du site. Le thème initial est bleu clair et la rotation automatique des couleurs peut être activée ou désactivée dans le panneau d'apparence.",
   },
   {
     id: "panneaux",
@@ -109,7 +109,7 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     id: "navigation",
     keywords: ["menu", "navigation", "acces rapide", "accès rapide", "chercher", "trouver page"],
     answer:
-      "Le menu de navigation est accessible en haut (PC) et via l'accès rapide sur mobile : boutons Central, Sélection, Cinéma, Centralc20158, Magasin, Actus, Profil. Les listes de boutons défilent par simple glissement.",
+      "Le menu de navigation est accessible en haut sur ordinateur et via l'accès rapide sur mobile : accueil, Sélection, Cinéma, Studio GTGWHTE, Magasin, Actus et Profil.",
   },
   {
     id: "lecteur",
@@ -127,7 +127,7 @@ export const SITE_KNOWLEDGE: KnowledgeEntry[] = [
     id: "install",
     keywords: ["application", "app", "installer", "pwa", "mobile", "telephone", "hors ligne"],
     answer:
-      "Central 20158 s'installe comme application (PWA) : accepte l'invite d'installation ou utilise « Ajouter à l'écran d'accueil ». L'app garde tes réglages de thème et de panneaux.",
+      "GTGWHTE s'installe comme application web (PWA) : accepte l'invite d'installation ou utilise « Ajouter à l'écran d'accueil ». L'app garde tes réglages de thème et de panneaux.",
   },
   {
     id: "contact",
@@ -200,7 +200,7 @@ export function answerQuestion(question: string, botId: BotId = "lova-bot"): Bot
     return { text: BOT_GREETINGS[botId], matched: true };
   }
   if (/(merci|super|genial|parfait)/.test(raw)) {
-    return { text: "Avec plaisir ! Une autre question sur Central 20158 ?", matched: true };
+    return { text: "Avec plaisir ! Une autre question sur GTGWHTE ?", matched: true };
   }
 
   const tokens = tokenize(question);
@@ -222,7 +222,7 @@ export function answerQuestion(question: string, botId: BotId = "lova-bot"): Bot
   if (!best) {
     return {
       text:
-        "Je n'ai pas la réponse exacte à ça. Je peux t'aider sur : les pages du site (Central, Sélection, Cinéma, Magasin, Actus, Centralc20158), le lecteur et les langues, la personnalisation (thème, bulles, couleurs des cartes), les comptes et les commandes.",
+        "Je n'ai pas la réponse exacte à ça. Je peux t'aider sur : les pages du site (accueil, Sélection, Cinéma, Magasin, Actus, Studio GTGWHTE), le lecteur et les langues, la personnalisation, les comptes et les commandes.",
       matched: false,
     };
   }

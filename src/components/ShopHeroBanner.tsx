@@ -22,7 +22,7 @@ export const ShopHeroBanner = ({ height = 560, radius = 20 }: { height?: number;
       ref={ref}
       className="relative w-full overflow-hidden bg-background"
       role="img"
-      aria-label="Bandeau vidéo Central 20158"
+      aria-label="Bandeau vidéo GTGWHTE"
       style={{ height: Math.max(560, height), borderRadius: radius }}
     >
       <CrossfadeMedia

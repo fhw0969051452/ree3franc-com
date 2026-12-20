@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { getSiteOrigin } from "@/lib/siteOrigin";
-import { metaFor, normalizeRoute, SUPPORTED_LOCALES } from "@/lib/seoI18n";
+import { metaFor, normalizeRoute, SEO_NAVIGATION_ROUTES, SUPPORTED_LOCALES } from "@/lib/seoI18n";
 import { rewriteHead } from "../../scripts/vite-plugin-prerender-locales";
-import { LOCALES, KEY_PATHS, SITE } from "../../scripts/ping-search-engines.mjs";
+import { LOCALES, KEY_PATHS, SITE } from "../../scripts/lib/indexingRoutes.mjs";
 
 describe("Unified public indexing", () => {
   it("uses gtgwhte.com as the primary identity and keeps only brand aliases", () => {
@@ -15,13 +15,13 @@ describe("Unified public indexing", () => {
       const nodes = graphs.flatMap((graph) => graph["@graph"] ?? [graph]);
       const organization = nodes.find((node) => node["@type"] === "Organization");
       const website = nodes.find((node) => node["@type"] === "WebSite");
-      expect(organization.name).toBe("gtgwhte.com");
-      expect(organization.alternateName).toContain("Central 20158");
+      expect(organization.name).toBe("GTGWHTE");
+      expect(organization.alternateName).not.toContain("Central 20158");
       expect(organization.alternateName).not.toContain("webgtgwhte.com");
       expect(organization.alternateName).not.toContain("ree-3.com");
       expect(organization.alternateName).not.toContain("lovanet.fr");
-      expect(website.name).toBe("gtgwhte.com");
-      expect(website.alternateName).toContain("Central 20158");
+      expect(website.name).toBe("GTGWHTE");
+      expect(website.alternateName).not.toContain("Central 20158");
       expect(html).not.toMatch(/<meta\b[^>]*name="keywords"/i);
     }
   });
@@ -49,7 +49,7 @@ describe("Unified public indexing", () => {
     const source = readFileSync("index.html", "utf8");
     const html = rewriteHead(source, "fr", "/connexion", metaFor("fr", "/connexion"));
     expect(html).toContain('href="https://gtgwhte.com/connexion"');
-    expect(html).toContain('"Lovanet"');
+    expect(html).not.toContain('"Lovanet"');
     expect(html).not.toContain("lovanet.fr");
     expect(html).not.toContain("ree-3.com");
     const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
@@ -65,8 +65,8 @@ describe("Unified public indexing", () => {
     const source = readFileSync("index.html", "utf8");
     const html = rewriteHead(source, "en", "/connexion", metaFor("en", "/connexion"));
     expect(metaFor("en", "/connexion").title).toContain("Sign in or create an account");
-    expect(metaFor("en", "/connexion").description).toContain("create a Central 20158 account");
-    expect(html).toContain('<link rel="canonical" href="https://gtgwhte.com/en/connexion" />');
+    expect(metaFor("en", "/connexion").description).toContain("create a GTGWHTE account");
+    expect(html).toContain('<link rel="canonical" href="https://gtgwhte.com/en/connexion" data-rh="true" />');
     expect(html).toContain('hreflang="en" href="https://gtgwhte.com/en/connexion"');
     expect(html).toContain('hreflang="x-default" href="https://gtgwhte.com/connexion"');
     expect(html.match(/<h1\b/g)).toHaveLength(1);
@@ -84,22 +84,19 @@ describe("Unified public indexing", () => {
   });
   it("renders localized sitelink navigation for all 18 languages", () => {
     const source = readFileSync("index.html", "utf8");
-    const navigationRoutes = [
-      "/", "/monde", "/magasin", "/cinema", "/actus", "/podium",
-      "/thematiques", "/partenaires", "/connexion", "/nous-ecrire", "/legals",
-    ];
+    const navigationRoutes = SEO_NAVIGATION_ROUTES;
     for (const locale of SUPPORTED_LOCALES) {
       const html = rewriteHead(source, locale, "/connexion", metaFor(locale, "/connexion"));
       const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
         .map((match) => JSON.parse(match[1]));
       const navigation = graphs.flatMap((graph) => graph["@graph"] ?? [])
         .filter((node) => node["@type"] === "SiteNavigationElement");
-      expect(navigation).toHaveLength(11);
+      expect(navigation).toHaveLength(navigationRoutes.length);
       expect(navigation.map((node) => node.url)).toEqual(navigationRoutes.map((route) => {
         const localizedRoute = locale === "fr" ? route : route === "/" ? `/${locale}` : `/${locale}${route}`;
         return `https://gtgwhte.com${localizedRoute}`;
       }));
-      expect(navigation.find((node) => node.url.endsWith("/connexion"))?.name).toBe(metaFor(locale, "/connexion").title);
+      expect(navigation[0].name).toBe(metaFor(locale, "/").title);
     }
   });
   it("emits one current social title and self-referencing URL per section", () => {

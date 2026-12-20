@@ -32,7 +32,7 @@ const NAV_MODE_KEY = "lovanet:nav-theme-mode";
 const FLOATING_KEY = "lovanet:theme-panel-floating";
 // v3 key forces refresh from old overlapping positions
 const FLOATING_POSITION_KEY = "lovanet:theme-panel-pos-v5";
-const DEFAULT_THEME_ID = "mint-vibrant-cyber";
+const DEFAULT_THEME_ID = "azure-soft-glasswave";
 
 const THEME_PANEL_W = 480;
 const VIEWPORT_MARGIN = 16;
@@ -991,7 +991,7 @@ export const ThemeBubble = () => {
           <SheetContent side="right" className="w-full max-w-[480px] border-none bg-transparent p-3 shadow-none sm:max-w-[480px]" data-testid="theme-desktop-sheet">
             <SheetHeader className="sr-only">
               <SheetTitle>Catalogue des thèmes</SheetTitle>
-              <SheetDescription>Sélection de thèmes premium Central 20158.</SheetDescription>
+              <SheetDescription>Sélection de thèmes premium GTGWHTE.</SheetDescription>
             </SheetHeader>
             {panelBody}
           </SheetContent>
@@ -1001,7 +1001,7 @@ export const ThemeBubble = () => {
           <DrawerContent className="max-h-[90vh] border-none bg-transparent px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-none" data-testid="theme-mobile-drawer">
             <DrawerHeader className="sr-only">
               <DrawerTitle>Catalogue des thèmes</DrawerTitle>
-              <DrawerDescription>Sélection de thèmes premium Central 20158.</DrawerDescription>
+              <DrawerDescription>Sélection de thèmes premium GTGWHTE.</DrawerDescription>
             </DrawerHeader>
             {panelBody}
           </DrawerContent>

@@ -3,7 +3,7 @@ import { X as CloseIcon, ArrowRight as ArrowRightIcon } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { buildYouTubeEmbedUrl } from "@/lib/youtubeEmbed";
 import { Helmet } from "react-helmet-async";
-import { cleanSearchMetadata, metaFor } from "@/lib/seoI18n";
+import { cleanSearchMetadata, metaFor, SITE_BRAND } from "@/lib/seoI18n";
 import { useGamification } from "@/contexts/GamificationContext";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { usePiP } from "@/contexts/PiPContext";
@@ -162,12 +162,12 @@ function onNewsImageError(event: SyntheticEvent<HTMLImageElement>) {
   }
   if (img.dataset.fallback === "1") return;
   img.dataset.fallback = "1";
-  img.src = "/central-app-512-v43.png";
+  img.src = "/central-app-512-v45.png";
   img.style.objectFit = "contain";
 }
 
 function displayImage(image?: string | null) {
-  if (!image || image.includes("lovanet-og.svg")) return "/central-app-512-v43.png";
+  if (!image || image.includes("lovanet-og.svg")) return "/central-app-512-v45.png";
   if (image.startsWith("http")) return `${API}/news/image-proxy?url=${encodeURIComponent(image)}`;
   return image;
 }
@@ -561,8 +561,8 @@ function collectionJsonLd(items: NewsItem[]) {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Actus premium Central 20158",
-    description: "Flux premium anime, manga et culture pop japonaise alimentés par de vraies sources publiques.",
+    name: `Actualités ${SITE_BRAND}`,
+    description: "Articles et résumés d’actualité autour de l’anime, du manga et de la culture pop japonaise.",
     url: `${PRIMARY_SITE}/actus`,
     hasPart: items.slice(0, 18).map((item) => ({
       "@type": "NewsArticle",
@@ -573,8 +573,8 @@ function collectionJsonLd(items: NewsItem[]) {
       image: [seoImage(item.image)],
       datePublished: item.published_at,
       url: `${PRIMARY_SITE}/actus/${item.slug}.html`,
-      author: { "@type": "Organization", name: item.source_name || item.author || "Central 20158" },
-      publisher: { "@type": "Organization", name: "Central 20158", logo: { "@type": "ImageObject", url: `${PRIMARY_SITE}/favicon.png` } },
+      author: { "@type": "Organization", name: item.source_name || item.author || SITE_BRAND },
+      publisher: { "@type": "Organization", name: SITE_BRAND, logo: { "@type": "ImageObject", url: `${PRIMARY_SITE}/central-app-512-v45.png` } },
     })),
   };
 }
@@ -590,11 +590,11 @@ function articleJsonLd(item: NewsItem) {
     dateModified: item.published_at,
     url: `${PRIMARY_SITE}/actus/${item.slug}.html`,
     mainEntityOfPage: `${PRIMARY_SITE}/actus/${item.slug}.html`,
-    author: { "@type": "Organization", name: item.source_name || item.author || "Central 20158" },
+    author: { "@type": "Organization", name: item.source_name || item.author || SITE_BRAND },
     publisher: {
       "@type": "Organization",
-      name: "Central 20158",
-      logo: { "@type": "ImageObject", url: `${PRIMARY_SITE}/favicon.png` },
+      name: SITE_BRAND,
+      logo: { "@type": "ImageObject", url: `${PRIMARY_SITE}/central-app-512-v45.png` },
     },
     articleSection: item.categoryLabels?.join(", ") || item.categories?.join(", "),
     keywords: item.tags?.join(", ") || "actus anime, manga, pop culture japonaise",
@@ -775,7 +775,7 @@ function NewsArchiveSubPage() {
   return (
     <PageShell className="actualites-monochrome">
       <Helmet>
-        <title>{cleanSearchMetadata("Archives des actus | Central 20158")}</title>
+        <title>{cleanSearchMetadata(`Archives des articles | ${SITE_BRAND}`)}</title>
         <meta name="description" content="Retrouvez et relisez manuellement les articles déjà consultés, conservés sur votre appareil." />
         <meta name="robots" content="noindex,follow" />
       </Helmet>
@@ -791,7 +791,7 @@ function NewsArchiveSubPage() {
         <Card className="theme-panel-surface rounded-[1.9rem] border border-[var(--theme-border-soft)] bg-transparent text-white">
           <CardContent className="space-y-5 p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h1 className="font-display text-3xl font-black">Archives des articles</h1>
+              <h1 className="font-display text-3xl font-black">Archives des articles · {SITE_BRAND}</h1>
             </div>
             <div className="relative">
               <Input
@@ -1080,11 +1080,11 @@ function Actualites() {
   }, [detail?.item, newsLang]);
 
   const pageTitle = cleanSearchMetadata(detail?.item
-    ? `${detail.item.title} | Actus | gtgwhte.com | Central 20158`
+    ? `${detail.item.title} | Actus | ${SITE_BRAND}`
     : metaFor("fr", "/actus").title);
 
   const pageDescription = cleanSearchMetadata(detail?.item
-    ? `${stripHtml(detail.item.description || detail.item.excerpt || detail.item.content).slice(0, 150)} | gtgwhte.com`
+    ? `${stripHtml(detail.item.description || detail.item.excerpt || detail.item.content).slice(0, 135)} — ${SITE_BRAND}`
     : metaFor("fr", "/actus").description);
 
   const canonical = detail?.item ? `${PRIMARY_SITE}/actus/${detail.item.slug}.html` : `${PRIMARY_SITE}/actus`;
@@ -1387,7 +1387,7 @@ function Actualites() {
         <title>{pageTitle}</title>
         <meta name="description" key="actualites-description" content={pageDescription} />
         <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1" />
-        <meta name="news_keywords" content="anime, manga, pop culture japonaise, actus premium" />
+        <meta name="news_keywords" content="anime, manga, pop culture japonaise, actualités" />
         <link rel="canonical" key="actualites-canonical" href={canonical} />
         <link rel="alternate" type="application/rss+xml" href={`${PRIMARY_SITE}/rss.xml`} />
         <link rel="alternate" type="application/rss+xml" href={`${PRIMARY_SITE}/rss-videos-courtes.xml`} />
@@ -1404,6 +1404,11 @@ function Actualites() {
       <section className="w-full max-w-none space-y-6 px-3 py-8 sm:space-y-8 sm:px-6 sm:py-10 lg:px-10 2xl:px-14" data-testid="actualites-page">
 
         <div className="pt-20"><NewsLanguageBar /></div>
+
+        <header className="mx-auto w-full max-w-7xl px-1">
+          <h1 className="font-display text-3xl font-black text-white sm:text-4xl">Actualités anime, manga et cinéma · {SITE_BRAND}</h1>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-white/70">Retrouvez les nouveautés et articles d’actualité avec leurs liens vers les sources disponibles.</p>
+        </header>
 
         <ActusShowcase categoryControl={<NewsThemeButton />} />
 

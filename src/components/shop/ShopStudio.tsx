@@ -239,7 +239,7 @@ export const ShopStudio = ({ open, onOpenChange, catalog, onProductsChanged, pre
                     {SHOP_CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
                   </select>
                   <select className="h-10 rounded-md border bg-background px-2 text-sm" value={draft.marketplace ?? "own"} onChange={e => patch({ marketplace: e.target.value as Marketplace })}>
-                    <option value="own">Boutique Central 20158</option>
+                    <option value="own">Boutique GTGWHTE</option>
                     {MARKETPLACES.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
                   </select>
                   <Input type="number" step="0.01" min="0" placeholder="Prix" value={draft.price || ""} onChange={e => patch({ price: Number(e.target.value) })} />

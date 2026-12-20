@@ -13,7 +13,7 @@ import PosterCoverflow from '@/components/PosterCoverflow';
 import { buildYouTubeEmbedUrl } from '@/lib/youtubeEmbed';
 import { DIRECTORY_RUBRICS, directoryVideoId, filterDirectory, type DirectoryItem } from '@/lib/repertoire';
 import { cleanSynopsis, importedVersion, titleImages } from '@/lib/trailerPresentation';
-import { cleanSearchMetadata } from '@/lib/seoI18n';
+import { cleanSearchMetadata, SITE_BRAND } from '@/lib/seoI18n';
 import { useLocale } from '@/contexts/LocaleContext';
 import TrailerVersionChips, { useTrailerVersions } from '@/components/TrailerVersionChips';
 import { useVariedDiscoveryCards } from '@/lib/carouselVariety';
@@ -72,9 +72,14 @@ export default function Repertoire() {
     if (selected) void titleImages({ id: selected.id, title: selected.title, cover: selected.cover, format: selected.rubric.includes('films') ? 'MOVIE' : 'TV' }, selected.rubric.endsWith('-anime')).then(images => { if (live) setGallery(images); });
     return () => { live = false; };
   }, [selected]);
-  return <PageShell><Helmet><title>{cleanSearchMetadata("Répertoire films, séries et anime | Central 20158 · animeofficiel")}</title><meta name="description" content="Répertoire animeofficiel.com : plus de 80 000 films, séries et anime. Recherche par titre, année et genre." /><link rel="canonical" href="https://gtgwhte.com/repertoire" /><meta property="og:title" content="Répertoire · Central 20158" /><meta property="og:description" content="Films, séries et anime : recherche par titre, année et genre." /></Helmet>
+  const isEnglish = locale === 'en';
+  const pageTitle = isEnglish ? `Movies, series and anime directory | ${SITE_BRAND}` : `Répertoire de films, séries et anime | ${SITE_BRAND}`;
+  const pageDescription = isEnglish
+    ? `Browse films, series and anime by title, genre and year in the ${SITE_BRAND} directory.`
+    : `Parcourez les films, séries et anime du Répertoire ${SITE_BRAND} par titre, genre et année.`;
+  return <PageShell><Helmet><title>{cleanSearchMetadata(pageTitle)}</title><meta name="description" content={cleanSearchMetadata(pageDescription)} /><link rel="canonical" href="https://gtgwhte.com/repertoire" /><meta property="og:title" content={cleanSearchMetadata(pageTitle)} /><meta property="og:description" content={cleanSearchMetadata(pageDescription)} /></Helmet>
     <div className="directory-page repertoire-white-text" data-layout={layout} dir={locale === 'ar' ? 'rtl' : 'ltr'}><div className="directory-inner">
-      <header><p className="directory-kicker">CENTRAL 20158 · COLLECTION</p><h1 className="directory-title">Répertoire</h1><p className="directory-muted">Films, séries & animation</p></header>
+      <header><p className="directory-kicker">{SITE_BRAND} · COLLECTION</p><h1 className="directory-title">{isEnglish ? 'Directory' : 'Répertoire'}</h1><p className="directory-muted">{isEnglish ? 'Films, series and anime · posters and trailers' : 'Films, séries et anime · affiches et bandes-annonces'}</p></header>
       <DragScroller className="directory-rubrics flex gap-3 py-4" aria-label="Rubriques du Répertoire">{DIRECTORY_RUBRICS.map(r => <Button key={r.slug} variant="glass" className="directory-pill" aria-pressed={rubric === r.slug} onClick={() => { setParams({ rubric: r.slug }); setQuery(''); }}><Film />{r.name}</Button>)}</DragScroller>
       <div className="directory-toolbar"><div className="directory-search"><Search className="h-5 w-5" /><Input aria-label="Rechercher dans le Répertoire" placeholder="Titre, résumé, année…" value={query} onChange={e => setQuery(e.target.value)} /></div>
         <label className="flex items-center gap-2 text-sm"><Switch checked={onlyTrailers} onCheckedChange={setOnlyTrailers} />Bandes-annonces</label>

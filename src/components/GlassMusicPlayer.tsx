@@ -51,7 +51,7 @@ function shuffledIds(ids: string[]) {
   return result;
 }
 
-export default function GlassMusicPlayer({ className = "", ambienceCategory, defaultLayout, emptyCatalogue = false }: { className?: string; ambienceCategory?: string; defaultLayout?: PlayerLayout; emptyCatalogue?: boolean }) {
+export default function GlassMusicPlayer({ className = "", ambienceCategory, defaultLayout }: { className?: string; ambienceCategory?: string; defaultLayout?: PlayerLayout }) {
   const isAdmin = useIsAdmin();
   const { toast } = useToast();
 
@@ -91,9 +91,9 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory, def
 
   const ambientGenres = ambienceCategory ? SITE_AMBIENCE[ambienceCategory] ?? ["ambiance"] : null;
   const tracks = useMemo(() => {
-    const list = emptyCatalogue ? [...local] : [...local, ...cloud, ...remote];
+    const list = [...local, ...cloud, ...remote];
     return ambienceCategory ? list.filter(t => (SITE_AMBIENCE[ambienceCategory] ?? ["ambiance"]).includes(t.genre) || t.source === "local") : list;
-  }, [local, cloud, remote, ambienceCategory, emptyCatalogue]);
+  }, [local, cloud, remote, ambienceCategory]);
   useEffect(() => {
     if (!ambienceCategory) return;
     audioRef.current?.pause(); setPlaying(false); setIndex(0); setTone(null); setPage(1); setQuery(""); setSearch("");
@@ -129,7 +129,6 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory, def
   }, [visibleTracks]);
 
   useEffect(() => {
-    if (emptyCatalogue) { setRemote([]); setLoading(false); return; }
     let cancelled = false;
     setLoading(true);
     const apply = (list: MusicTrack[]) => {
@@ -140,16 +139,15 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory, def
       .then(apply)
       .finally(() => !cancelled && setLoading(false));
     return () => { cancelled = true; };
-  }, [genre, page, query, emptyCatalogue]);
+  }, [genre, page, query]);
 
   useEffect(() => {
-    if (emptyCatalogue) { setCloud([]); return; }
     let cancelled = false;
     getStoredCloudTracks().then((list) => { if (!cancelled && list.length) setCloud(list); }).catch(() => {});
     fetchCloudTracks().then((list) => { if (!cancelled) setCloud(list); }).catch(() => {});
     const idle = window.setTimeout(() => { if (!ambienceCategory) void prefetchAllGenres(); }, 2500);
     return () => { cancelled = true; window.clearTimeout(idle); };
-  }, [ambienceCategory, emptyCatalogue]);
+  }, [ambienceCategory]);
 
   const ensureGraph = useCallback(() => {
     const el = audioRef.current;
@@ -379,7 +377,7 @@ export default function GlassMusicPlayer({ className = "", ambienceCategory, def
     try {
       for (const file of Array.from(files)) {
         if (!file.type.startsWith("audio/")) continue;
-        await uploadCloudTrack(file, genre, "Bibliothèque Central 20158");
+        await uploadCloudTrack(file, genre, "Bibliothèque GTGWHTE");
       }
       setCloud(await fetchCloudTracks());
       toast({ title: "Musiques publiées", description: "Les titres sont disponibles pour tous les visiteurs." });

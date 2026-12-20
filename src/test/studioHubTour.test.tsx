@@ -15,7 +15,11 @@ vi.mock("@react-three/fiber", () => ({
 
 vi.mock("@react-three/drei", () => ({ OrbitControls: () => null }));
 vi.mock("@/components/bots/CentralWorldDistricts", () => ({
-  CentralWorldDistricts: () => null,
+  CentralWorldDistricts: ({ onSelectCategory }: { onSelectCategory?: (categoryId: string) => void }) => (
+    <button type="button" data-testid="studio-hub-scene-select" onClick={() => onSelectCategory?.("cinema")}>
+      select scene hub
+    </button>
+  ),
   getCentralWorldDistrictTarget: () => [0, 8, 0],
 }));
 vi.mock("@/components/bots/studioPalette", () => ({
@@ -58,5 +62,14 @@ describe("StudioHubTour", () => {
     expect(screen.getByTestId("studio-hub-rotation-toggle")).toHaveAttribute("aria-pressed", "false");
     act(() => vi.advanceTimersByTime(60_000));
     expect(screen.getByTestId("studio-hub-tour-cinema")).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("uses scene clicks to select a hub and removes the gray status caption", () => {
+    render(<StudioHubTour />);
+
+    fireEvent.click(screen.getByTestId("studio-hub-scene-select"));
+    expect(screen.getByTestId("studio-hub-tour-cinema")).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByTestId("studio-hub-rotation-toggle")).toHaveAttribute("aria-pressed", "false");
+    expect(screen.queryByText("Hub à l’écran")).not.toBeInTheDocument();
   });
 });

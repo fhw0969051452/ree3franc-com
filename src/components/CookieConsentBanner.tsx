@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { ChevronLeft } from "lucide-react";
 import { useLocale } from "@/contexts/LocaleContext";
 import "./CookieConsentBanner.css";
 
@@ -15,6 +16,7 @@ type ConsentCopy = {
 };
 
 const CONSENT_STORAGE_KEY = "gtgwhte.cookie-consent.v1";
+const RETRACT_DELAY_MS = 10_000;
 const CONSENT_COPY: Record<string, ConsentCopy> = {
   fr: {
     title: "Préférences cookies",
@@ -131,13 +133,21 @@ export function CookieConsentBanner() {
   const language = locale.split("-")[0];
   const copy = CONSENT_COPY[language] ?? CONSENT_COPY.en;
   const [choice, setChoice] = useState<ConsentChoice | null>(readConsentChoice);
-  const [editing, setEditing] = useState(false);
+  const [expanded, setExpanded] = useState(() => choice === null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [storageError, setStorageError] = useState(false);
 
   useEffect(() => {
     if (choice === "accepted") appendOptionalScripts();
     else removeOptionalScripts();
   }, [choice]);
+
+  useEffect(() => {
+    if (!expanded || hovered || focused || storageError) return;
+    const timer = window.setTimeout(() => setExpanded(false), RETRACT_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [expanded, hovered, focused, storageError]);
 
   const saveChoice = (next: ConsentChoice) => {
     const previous = choice;
@@ -150,16 +160,25 @@ export function CookieConsentBanner() {
     setStorageError(false);
     if (previous === "accepted" && next === "refused") removeOptionalScripts();
     setChoice(next);
-    setEditing(false);
+    setExpanded(false);
+    setHovered(false);
+    setFocused(false);
     if (previous === "accepted" && next === "refused") window.location.reload();
   };
 
-  const showBanner = choice === null || editing;
-
   return (
     <div className="cookie-consent-anchor" data-no-text-glow>
-      {showBanner ? (
-        <section className="cookie-consent-card" aria-label={copy.title}>
+      {expanded ? (
+        <section
+          className="cookie-consent-card"
+          aria-label={copy.title}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          onFocus={() => setFocused(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+          }}
+        >
           <h2 className="cookie-consent-title">{copy.title}</h2>
           <p className="cookie-consent-copy">{copy.message}</p>
           <div className="cookie-consent-actions">
@@ -178,9 +197,9 @@ export function CookieConsentBanner() {
           type="button"
           className="cookie-consent-manage"
           aria-label={copy.title}
-          onClick={() => setEditing(true)}
+          onClick={() => setExpanded(true)}
         >
-          {copy.manage}
+          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
         </button>
       )}
     </div>

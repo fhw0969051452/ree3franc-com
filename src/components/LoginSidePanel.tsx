@@ -2,9 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, X } from "lucide-react";
 import { LoginForm } from "@/pages/Login";
 import "@/pages/Login.css";
-import { LOGIN_BRAND_POSTER_URL, LOGIN_BRAND_VIDEO_URL } from "@/lib/loginMedia";
-
-export const LOGIN_SIDE_VIDEO_URL = LOGIN_BRAND_VIDEO_URL;
 
 /** Panneau de compte au bord gauche, ouvert/fermé par un chevron. */
 export function LoginSidePanel({ standalone = false }: { standalone?: boolean }) {
@@ -47,19 +44,15 @@ export function LoginSidePanel({ standalone = false }: { standalone?: boolean })
           <X className="h-4 w-4" />
         </button>}
         {open && !standalone && (
-          <div className="login-side-panel-media" role="group" aria-label="Vidéo de présentation de l’espace membre">
-            <div className="login-side-panel-video-frame">
-              <video
-                src={LOGIN_SIDE_VIDEO_URL}
-                poster={LOGIN_BRAND_POSTER_URL}
-                className="login-side-panel-video"
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                aria-label="Logo et marque GTGWHTE en mouvement"
-                data-testid="login-side-panel-video"
+          <div className="login-side-panel-media" role="group" aria-label="Logo GTGWHTE">
+            <div className="login-side-panel-brand-frame">
+              <img
+                src="/central-app-512-v45.png"
+                alt="GTGWHTE"
+                className="login-side-panel-brand-logo"
+                width={512}
+                height={512}
+                data-testid="login-side-panel-logo"
               />
             </div>
           </div>
@@ -75,7 +68,7 @@ export function LoginSidePanel({ standalone = false }: { standalone?: boolean })
         data-testid="login-side-panel-toggle"
         className="login-side-panel-toggle fixed top-1/2 z-[81] -translate-y-1/2 rounded-r-xl border border-l-0 px-1 py-4"
       >
-        <ChevronDown className="h-5 w-5 text-foreground" />
+        <ChevronDown className="h-4 w-4 text-foreground" />
       </button>}
     </div>
   );

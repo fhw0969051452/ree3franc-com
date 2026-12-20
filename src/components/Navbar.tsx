@@ -63,13 +63,13 @@ import { MENU_BUTTON_CLIP, rubricClip } from "@/lib/rubricClips";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { MobileNavFloater } from "@/components/MobileNavFloater";
 import { NavSuggestionsBar } from "@/components/NavSuggestionsBar";
+import { getLaunchFormat, setLaunchFormat, type LaunchFormat } from "@/components/LaunchFormatPicker";
 import { UI_LANGUAGES, type UiKey } from "@/lib/uiI18n";
 import { pageCopy } from "@/lib/pageCopy";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import MobileMenuSkinBubble from "@/components/MobileMenuSkinBubble";
-import { MENU_POPOVER_SELECTOR } from "@/components/menuPopoverPosition";
 import "./MobileNavigation.css";
 
 const navTestIds: Record<string, string> = {
@@ -84,7 +84,7 @@ const keepMenuOpenForPortal = (event: { target: EventTarget | null; preventDefau
   if (
     event.target instanceof Element &&
     event.target.closest(
-      MENU_POPOVER_SELECTOR,
+      '[data-testid="site-ambience-options"], [data-testid="background-video-carousel"], [data-testid="site-mode-picker"], [data-testid="mobile-menu-skin-panel"]',
     )
   ) {
     event.preventDefault();
@@ -182,6 +182,7 @@ export const Navbar = () => {
   const [floatingMenuOpen, setFloatingMenuOpen] = useState(false);
   const [rubricsOpen, setRubricsOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [launchFormat, setLaunchFormatState] = useState<LaunchFormat>(() => getLaunchFormat());
   const [rubricsMinimized, setRubricsMinimized] = useState(false);
   const [rubricsPanel, setRubricsPanel] = useState<PanelRect>(() => {
     if (typeof window === "undefined") return { x: 16, y: 16, width: 620, height: 650 };
@@ -197,10 +198,10 @@ export const Navbar = () => {
   const gripTapRef = useRef<{ time: number; pointerType: string } | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const { visible: navVisible, reveal: revealNav, schedule: scheduleNavCollapse } = useMenuRetraction(() => {
-    if (floatGesture.current || panelGestureRef.current || rubricsOpen || floatingMenuOpen || mobileMenuOpen || document.querySelector(MENU_POPOVER_SELECTOR)) return false;
+    if (floatGesture.current || panelGestureRef.current || rubricsOpen || floatingMenuOpen || mobileMenuOpen) return false;
     if (headerRef.current?.querySelector(":focus-visible") || document.querySelector('[role="dialog"][data-state="open"], [role="menu"][data-state="open"], [data-nav-position-panel]')) return false;
     return true;
-  }, MENU_RETRACT_DELAY_MS);
+  }, MENU_RETRACT_DELAY_MS, typeof window === "undefined" || !window.matchMedia("(max-width: 767px)").matches);
   const startFloat = (mode: "move" | "resize", edge: NavResizeEdge = "se") => (event: ReactPointerEvent<HTMLElement>) => {
     event.preventDefault();
     event.stopPropagation();
@@ -488,10 +489,39 @@ export const Navbar = () => {
   const rotatingNavItems = rotatingDestinations.filter(item => item.to !== "/chaines");
   // Barre inversée : les rubriques sont rendues dans l'autre sens (le conteneur de défilement garde son comportement).
   const displayedNavItems = menuMirror === "on" ? [...rotatingNavItems].reverse() : rotatingNavItems;
+  const renderLaunchFormatOptions = () => (
+    <fieldset className="min-w-0">
+      <legend className="mb-2 text-xs font-semibold text-white/75">{menuText(locale, "presentationFormat")}</legend>
+      <div className="grid grid-cols-2 gap-2">
+        {(["app", "browser"] as const).map((format) => (
+          <Button
+            key={format}
+            type="button"
+            variant="ghost"
+            className="capture-pill min-h-10 justify-center px-2 text-xs"
+            aria-pressed={launchFormat === format}
+            onClick={() => setLaunchFormat(format)}
+          >
+            {menuText(locale, format === "app" ? "appFormat" : "legacyFormat")}
+          </Button>
+        ))}
+      </div>
+    </fieldset>
+  );
 
   useEffect(() => {
     revealNav();
   }, [pathname, revealNav]);
+
+  useEffect(() => {
+    const syncLaunchFormat = () => setLaunchFormatState(getLaunchFormat());
+    window.addEventListener("lovanet:launch-format", syncLaunchFormat);
+    window.addEventListener("storage", syncLaunchFormat);
+    return () => {
+      window.removeEventListener("lovanet:launch-format", syncLaunchFormat);
+      window.removeEventListener("storage", syncLaunchFormat);
+    };
+  }, []);
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -501,17 +531,13 @@ export const Navbar = () => {
     <Link
       to="/"
       className="group inline-flex min-h-[52px] items-center rounded-full p-0.5"
-      aria-label={`Central 20158 — ${t("central")}`}
+      aria-label={`GTGWHTE — ${t("central")}`}
       data-testid="header-home-logo-link"
     >
       <span className="nav-logo-pin relative inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl p-1 sm:h-14 sm:w-14">
         <img
-          src="/central-app-512-v43.png"
-          onError={(event) => {
-            event.currentTarget.onerror = null;
-            event.currentTarget.src = "/central-app-512-v43.png";
-          }}
-          alt="Central 20158"
+          src="/central-app-512-v45.png"
+          alt="GTGWHTE"
           width={48}
           height={48}
           data-protected-media
@@ -790,7 +816,7 @@ export const Navbar = () => {
         >
           <SheetHeader className="mobile-menu-drawer-header">
             <SheetTitle className="mobile-menu-drawer-title">{menuText(locale, "menu")}</SheetTitle>
-            <span className="mobile-menu-drawer-brand">GTGWHTE · Central 20158</span>
+            <span className="mobile-menu-drawer-brand">GTGWHTE</span>
           </SheetHeader>
           <div className="mobile-menu-drawer-scroll">
             <div className="mobile-menu-account-row">
@@ -819,6 +845,7 @@ export const Navbar = () => {
                   <ThemeSwitcher />
                   <MenuFinishControl />
                   <MobileMenuSkinBubble />
+                  {renderLaunchFormatOptions()}
                 </div>
               </div>
             </details>
@@ -948,6 +975,7 @@ export const Navbar = () => {
           </div>
           <div className="rubrics-panel-body">
           <Rubrics3DCarousel items={[...rotatingDestinations, ...REPERTOIRE_LINKS.map((l) => ({ ...l, label: menuText(locale, l.label as "films") }))]} onPick={() => setRubricsOpen(false)} isActive={isActivePath} />
+          {renderLaunchFormatOptions()}
           <div className="rubrics-panel-settings">
           {isMobile && <>
             <div className="mobile-menu-quick-tools" aria-label={menuText(locale, "menu")}>

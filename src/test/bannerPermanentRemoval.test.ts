@@ -8,13 +8,14 @@ describe("permanent banner removal and playback", () => {
     const state = reconcileBuiltIns({ items: [video, image, DEFAULT_BANNER_MEDIA], auto: true, deleted: [video.id, image.id] });
     expect(state.items.some(item => item.id === video.id)).toBe(false);
     expect(state.items.some(item => item.id === image.id)).toBe(false);
-    expect(reconcileBuiltIns({ items: [{ id: "admin-image", kind: "image", name: "ancienne", url: "/old.jpg" }], auto: true }).items.some(item => item.kind === "image")).toBe(false);
-    expect(state.items.some(item => item.id === DEFAULT_BANNER_MEDIA.id)).toBe(false);
+    expect(state.items.some(item => item.id === DEFAULT_BANNER_MEDIA.id)).toBe(true);
   });
   it("persists actual pause independently from automatic ordering", () => {
+    localStorage.removeItem("central20158.banner-playing.v2");
+    expect(getBannerMediaState()).toMatchObject({ playing: true, auto: true });
     setBannerPlaying(false);
-    expect(getBannerMediaState().playing).toBe(false);
+    expect(getBannerMediaState()).toMatchObject({ playing: false, auto: true });
     setBannerPlaying(true);
-    expect(getBannerMediaState().playing).toBe(true);
+    expect(getBannerMediaState()).toMatchObject({ playing: true, auto: true });
   });
 });

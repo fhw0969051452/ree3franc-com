@@ -39,4 +39,17 @@ describe('BackgroundImageSlideshow', () => {
     act(() => vi.advanceTimersByTime(16000));
     expect(getByTestId('paused-still-background')).toHaveAttribute('src', '/fallback.jpg');
   });
+
+  it('uses the requested 80-second interval independently of video playback', () => {
+    const { getByTestId, rerender } = render(
+      <BackgroundImageSlideshow images={images} fallbackUrl="/fallback.jpg" paused={false} intervalMs={80000} />,
+    );
+    act(() => vi.advanceTimersByTime(79999));
+    expect(getByTestId('paused-still-background')).toHaveAttribute('src', '/one.webp');
+    act(() => vi.advanceTimersByTime(1));
+    expect(getByTestId('paused-still-background')).toHaveAttribute('src', '/two.webp');
+    rerender(<BackgroundImageSlideshow images={images} fallbackUrl="/fallback.jpg" paused intervalMs={80000} />);
+    act(() => vi.advanceTimersByTime(160000));
+    expect(getByTestId('paused-still-background')).toHaveAttribute('src', '/two.webp');
+  });
 });

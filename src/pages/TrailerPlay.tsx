@@ -9,17 +9,21 @@ import TrailerVersionChips, { useTrailerVersions } from "@/components/TrailerVer
 import { useVariedDiscoveryCards } from "@/lib/carouselVariety";
 import { dailyDirectoryItem, loadDailyCatalogue } from '@/lib/dailyCatalogue';
 import { titleImages } from '@/lib/trailerPresentation';
-import { cleanSearchMetadata } from "@/lib/seoI18n";
+import { cleanSearchMetadata, SITE_BRAND } from "@/lib/seoI18n";
+import { PageShell } from "@/components/PageShell";
+import "./TrailerPlay.css";
 
 // Dedicated playback page for the trailer long tail: reads the per-rubric
 // manifest generated at build time (public/trailer-catalog/<rubric>.json) and
 // plays the trailer inline (YouTube embed) or links to the distributor page.
-type Entry = { s: string; t: string; y?: string; i: string; g: string; tr: string; d?: string };
+type Entry = { s: string; t: string; y?: string; i: string; g: string; tr: string; d?: string; u?: string };
 
 const ytEmbed = (u = "") => {
   const id = youtubeVideoId(u);
   return id ? `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1` : null;
 };
+const hasVerifiedUploadDate = (value?: string) =>
+  Boolean(value && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value) && Number.isFinite(Date.parse(value)));
 
 const RUBRIC_LABEL: Record<string, string> = {
   films: "Films",
@@ -69,15 +73,15 @@ export default function TrailerPlay() {
   const displayTitle = entry?.t ?? itemSlug.split("-").filter(Boolean).map(word => `${word[0]?.toUpperCase() ?? ""}${word.slice(1)}`).join(" ");
 
   useEffect(() => {
-    if (!entry || !embed) return;
+    if (!entry || !embed || !hasVerifiedUploadDate(entry.u)) return;
     const ld = {
       "@context": "https://schema.org",
       "@type": "VideoObject",
       name: cleanSearchMetadata(`${entry.t} — bande-annonce`),
-      description: cleanSearchMetadata(entry.d || `Bande-annonce de ${entry.t} sur Central 20158.`),
+      description: cleanSearchMetadata(entry.d || `Bande-annonce de ${entry.t} sur ${SITE_BRAND}.`),
       thumbnailUrl: trailerSearchImage(entry.i),
-      ...(embed ? { embedUrl: embed } : {}),
-      uploadDate: `${entry.y || "2024"}-01-01`,
+      embedUrl: embed,
+      uploadDate: entry.u,
     };
     const el = document.createElement("script");
     el.type = "application/ld+json";
@@ -91,12 +95,13 @@ export default function TrailerPlay() {
   const shown = picked ? `https://www.youtube.com/embed/${picked}?rel=0&modestbranding=1&autoplay=1` : embed;
 
   return (
-    <main className="directory-page"><div className="directory-inner max-w-4xl">
+    <PageShell className="trailer-app-shell">
+    <div className="directory-page trailer-play-page"><div className="directory-inner max-w-4xl">
       <Helmet>
-        <title>{cleanSearchMetadata(`Bande-annonce ${entry?.t ?? displayTitle}${entry?.y ? ` (${entry.y})` : ""} | Central 20158 · animeofficiel`)}</title>
-        <meta name="description" content={cleanSearchMetadata(`${entry?.d?.slice(0, 150) || `Bande-annonce ${entry?.t ?? displayTitle}`} — animeofficiel.com`)} />
-        <meta property="og:title" content={cleanSearchMetadata(`Bande-annonce ${entry?.t ?? displayTitle} | Central 20158 · animeofficiel`)} />
-        <meta property="og:description" content={cleanSearchMetadata(`${entry?.d?.slice(0, 150) || `Bande-annonce ${entry?.t ?? displayTitle}`} — animeofficiel.com`)} />
+        <title>{cleanSearchMetadata(`Bande-annonce ${entry?.t ?? displayTitle}${entry?.y ? ` (${entry.y})` : ""} | ${SITE_BRAND}`)}</title>
+        <meta name="description" content={cleanSearchMetadata(`${entry?.d?.slice(0, 135) || `Bande-annonce de ${entry?.t ?? displayTitle}`} — ${SITE_BRAND}`)} />
+        <meta property="og:title" content={cleanSearchMetadata(`Bande-annonce ${entry?.t ?? displayTitle} | ${SITE_BRAND}`)} />
+        <meta property="og:description" content={cleanSearchMetadata(`${entry?.d?.slice(0, 135) || `Bande-annonce de ${entry?.t ?? displayTitle}`} — ${SITE_BRAND}`)} />
         {entry === null && <meta name="robots" content="noindex,follow" />}
         {entry === null && <meta name="googlebot" content="noindex,follow" />}
         <meta property="og:url" content={`https://gtgwhte.com/lecture/${rubricSlug}/${itemSlug}`} />
@@ -115,7 +120,7 @@ export default function TrailerPlay() {
       )}
       {entry && (
         <article className="space-y-4">
-          <p className="directory-kicker">CENTRAL 20158 · BANDE-ANNONCE</p>
+          <p className="directory-kicker">{SITE_BRAND} · BANDE-ANNONCE</p>
           <h1 className="directory-title">
             Bande-annonce {entry.t}
             {entry.y ? ` (${entry.y})` : ""}
@@ -143,7 +148,7 @@ export default function TrailerPlay() {
           <TrailerVersionChips data={versions} current={picked} onPick={setPicked} light />
           <p className="text-sm directory-muted">
             {entry.y ? `${entry.y} · ` : ""}
-            {entry.g} — lecture de la bande-annonce sur Central 20158.
+            {entry.g} — lecture de la bande-annonce sur GTGWHTE.
           </p>
           {entry.d && <p className="text-sm leading-relaxed opacity-90">{entry.d}</p>}
           {releaseDate && <p className="directory-muted">Sortie : {releaseDate}</p>}
@@ -163,6 +168,7 @@ export default function TrailerPlay() {
         </section>
       )}
       </div>
-    </main>
+    </div>
+    </PageShell>
   );
 }

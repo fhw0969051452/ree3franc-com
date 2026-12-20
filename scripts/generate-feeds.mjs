@@ -19,7 +19,7 @@ import { writeTrailerDiscovery } from "./trailer-discovery.mjs";
 const env = { ...loadEnv("production", process.cwd(), "VITE_"), ...process.env };
 
 const SITE = "https://gtgwhte.com";
-const SITE_NAME = "animeofficiel.com";
+const SITE_NAME = "GTGWHTE";
 const PUBLIC_DIR = resolve(process.cwd(), "public");
 const SUPABASE_URL = env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY;
@@ -103,7 +103,7 @@ function writeRssAtom(articles) {
   <channel>
     <title>${SITE_NAME} — Actualités anime, manga et cinéma</title>
     <link>${SITE}/actus</link>
-    <description>Actualités anime, manga et cinéma sur ${SITE_NAME} : prochaines sorties et sélections. Central 20158.</description>
+    <description>Actualités anime, manga et cinéma sur ${SITE_NAME} : prochaines sorties et sélections.</description>
     <language>fr</language>
     <lastBuildDate>${build}</lastBuildDate>
     <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
@@ -146,8 +146,8 @@ ${items
 }
 
 const PAGE_IMAGES = [
-  { page: "/", files: ["/favicon.png", "/icons/favicon-512.png"], caption: "animeofficiel.com — anime, manga et cinéma" },
-  { page: "/studio-ia", files: ["/images/aihub-player-bg.jpg", "/images/aihub-player-bottom.png"], caption: "Studio IA et Game Station animeofficiel.com" },
+  { page: "/", files: ["/favicon.png", "/icons/favicon-512.png"], caption: "GTGWHTE — anime, manga et cinéma" },
+  { page: "/studio-ia", files: ["/images/aihub-player-bg.jpg", "/images/aihub-player-bottom.png"], caption: "Studio IA et Game Station GTGWHTE" },
 ];
 
 function writeImageSitemap(articles, RUBRIC_DATA) {
@@ -174,7 +174,7 @@ function writeImageSitemap(articles, RUBRIC_DATA) {
   };
   addEntry(`${SITE}/`, [...new Set([...PAGE_IMAGES[0].files, ...localImages])].map((f) => ({
       loc: `${SITE}${f}`,
-      title: "animeofficiel.com — anime, manga et cinéma",
+      title: "GTGWHTE — anime, manga et cinéma",
     })));
   rubricImages(entries, RUBRIC_DATA.catalog, "/selection", 300);
   rubricImages(entries, RUBRIC_DATA.prime, "/cinema", 300);
@@ -356,9 +356,9 @@ const soonItems = RUBRIC_DATA.prime
     image: c.cover || c.banner,
   }));
 
-rubricRss("rss-selection.xml", "Sélection anime — animeofficiel.com", "/selection", catItems);
-rubricRss("rss-cinema.xml", "Cinéma anime — animeofficiel.com", "/cinema", primeItems);
-rubricRss("rss-prochainement.xml", "Prochaines sorties anime — animeofficiel.com", "/prochainement", soonItems);
+rubricRss("rss-selection.xml", "Sélection anime — GTGWHTE", "/selection", catItems);
+rubricRss("rss-cinema.xml", "Cinéma anime — GTGWHTE", "/cinema", primeItems);
+rubricRss("rss-prochainement.xml", "Prochaines sorties anime — GTGWHTE", "/prochainement", soonItems);
 const shortVideoItems = [
   ...RUBRIC_DATA.catalog.filter((x) => x.trailerId).slice(0, 140).map((x) => ({
     id: `trailer-cat-${x.id}`,

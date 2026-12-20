@@ -29,17 +29,17 @@ const stepsData = [
   {
     icon: <Bot className="w-4 h-4" />,
     orb: "linear-gradient(135deg,#67e8f9,#0ea5e9,#3b82f6)",
-    text: "Bienvenue sur Central 20158 ! Je t'accompagne dans tes premiers pas. N'hésite pas à explorer les vidéos et le magasin magique.",
+    text: "Bienvenue sur GTGWHTE ! Je t'accompagne dans tes premiers pas. N'hésite pas à explorer les vidéos et le magasin magique.",
   },
   {
     icon: <Cpu className="w-4 h-4" />,
     orb: "linear-gradient(135deg,#7dd3fc,#6366f1,#a855f7)",
-    text: "Je filtre et optimise tes recommandations pour un univers Central 20158 sur-mesure.",
+    text: "Je filtre et optimise tes recommandations pour un univers GTGWHTE sur-mesure.",
   },
   {
     icon: <Shield className="w-4 h-4" />,
     orb: "linear-gradient(135deg,#fbbf24,#34d399,#10b981)",
-    text: "Je protège l'écosystème et garantis la puissance de Central 20158.",
+    text: "Je protège l'écosystème et garantis la puissance de GTGWHTE.",
   }
 ];
 
@@ -109,7 +109,7 @@ export const Onboarding3D = () => {
       >
         <div
           className="glass3d-btn relative flex h-14 w-14 items-center justify-center rounded-full border border-white/35 bg-white/10 backdrop-blur-xl"
-          aria-label="Ouvrir l'assistant Central 20158"
+          aria-label="Ouvrir l'assistant GTGWHTE"
         >
           <MessagesSquare className="h-6 w-6 text-white/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]" strokeWidth={1.6} />
         </div>

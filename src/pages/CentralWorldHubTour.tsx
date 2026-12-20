@@ -19,7 +19,7 @@ const categoryNames = {
 
 const copy = {
   fr: {
-    eyebrow: "Visite guidée · Central 20158",
+    eyebrow: "Visite guidée · GTGWHTE",
     title: "Les hubs de chaque univers",
     intro: "Chaque quartier possède son hub principal et ses cinq pavillons intégrés. Choisissez un quartier ou laissez la visite passer au suivant toutes les 30 secondes.",
     return: "Retour au monde",
@@ -32,7 +32,7 @@ const copy = {
     hint: "Glissez pour changer l’angle · molette ou pincement pour zoomer",
   },
   en: {
-    eyebrow: "Guided tour · Central 20158",
+    eyebrow: "Guided tour · GTGWHTE",
     title: "Hubs for every world",
     intro: "Each district has one main hub with five integrated pavilions. Choose a district or let the tour move on every 30 seconds.",
     return: "Back to the world",
@@ -132,6 +132,12 @@ export default function CentralWorldHubTour() {
                   palette={palette}
                   animate
                   detailScale={shouldDisableHeavyEffects ? 0.65 : 1}
+                  onSelectCategory={(selectedCategoryId) => {
+                    const selectedIndex = siteModeCategories.findIndex((item) => item.id === selectedCategoryId);
+                    if (selectedIndex < 0) return;
+                    setActiveIndex(selectedIndex);
+                    setAutoTour(false);
+                  }}
                 />
               </Suspense>
               <FocusedCamera target={target} autoRotate={autoRotate} />
@@ -189,7 +195,10 @@ export default function CentralWorldHubTour() {
                         size="sm"
                         variant={index === activeIndex ? "glass" : "ghost"}
                         aria-pressed={index === activeIndex}
-                        onClick={() => setActiveIndex(index)}
+                        onClick={() => {
+                          setActiveIndex(index);
+                          setAutoTour(false);
+                        }}
                         data-testid={`monde-hub-tour-${item.id}`}
                       >
                         <Icon className="h-4 w-4" /> {categoryNames[language][index]}

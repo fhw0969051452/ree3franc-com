@@ -21,7 +21,7 @@ const Heading = ({ icon: I, title, sub }: { icon: typeof Flame; title: string; s
   </div>
 );
 
-/** Vitrine principale « Boutique Central 20158 » : rangées défilantes, espaces par rayon, catalogue complet. */
+/** Vitrine principale « Boutique GTGWHTE » : rangées défilantes, espaces par rayon, catalogue complet. */
 export const CentralStorefront = ({ products, look, isAdmin, onOpen, onAdd, onAddProduct, onOpenStudio, onRemoveProduct }: Props) => {
   const { locale } = useLocale();
   const [visible, setVisible] = useState(24);
@@ -36,7 +36,7 @@ export const CentralStorefront = ({ products, look, isAdmin, onOpen, onAdd, onAd
   return (
     <section id="own" className="space-y-6 px-3 py-4 sm:px-5" data-testid="storefront-own" style={{ ["--shop-accent" as string]: look.accent }}>
       <header className="central-store-hero relative flex min-h-[180px] flex-wrap items-center gap-5 overflow-hidden rounded-2xl p-5 text-white sm:min-h-[240px] sm:p-8">
-        <img src="/central-app-512-v43.png" alt="Logo Central 20158" width={112} height={112} className="central-store-logo h-20 w-20 rounded-[22.5%] border-[5px] border-white/90 sm:h-28 sm:w-28" />
+        <img src="/central-app-512-v45.png" alt="Logo GTGWHTE" width={112} height={112} className="central-store-logo h-20 w-20 rounded-[10%] sm:h-28 sm:w-28" />
         <div className="min-w-0 flex-1">
           <h2 className="central-store-title font-display text-3xl font-black tracking-wide sm:text-5xl">{look.storeTitle}</h2>
           <p className="central-store-subtitle mt-1 text-sm font-bold sm:text-base">{look.storeSubtitle}</p>
@@ -51,7 +51,7 @@ export const CentralStorefront = ({ products, look, isAdmin, onOpen, onAdd, onAd
 
       {products.length === 0 ? (
         <p className="shop-pearl rounded-xl p-8 text-center text-sm text-neutral-800">
-          La vitrine Central 20158 est prête. {isAdmin ? "Ajoutez vos premiers produits avec photos, vidéo et description." : "Nos produits arrivent bientôt."}
+          La vitrine GTGWHTE est prête. {isAdmin ? "Ajoutez vos premiers produits avec photos, vidéo et description." : "Nos produits arrivent bientôt."}
         </p>
       ) : (
         <>

@@ -154,13 +154,13 @@ export const InstallAppPrompt = () => {
       if (perm === "granted") {
         const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null;
         const options = {
-          body: "Vous recevrez les alertes Central 20158 : nouveautés, sorties et actus.",
-           icon: "/central-app-192-v43.png",
-           badge: "/central-app-192-v43.png",
+          body: "Vous recevrez les alertes GTGWHTE : nouveautés, sorties et actus.",
+           icon: "/central-app-192-v45.png",
+           badge: "/central-app-192-v45.png",
           tag: "lovanet-welcome",
         };
-        if (reg) await reg.showNotification("Alertes Central 20158 activées", options);
-        else new Notification("Alertes Central 20158 activées", options);
+        if (reg) await reg.showNotification("Alertes GTGWHTE activées", options);
+        else new Notification("Alertes GTGWHTE activées", options);
       } else if (perm === "denied") {
         setNotice("Alertes bloquées : réactivez-les dans les réglages du navigateur (icône cadenas).");
       }
@@ -176,14 +176,14 @@ export const InstallAppPrompt = () => {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[10050] flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-sm p-3 sm:p-4"
+      className="pointer-events-none fixed bottom-3 left-3 z-[10050] flex max-h-[calc(100dvh-1.5rem)] w-[min(94vw,22rem)] items-end"
       role="dialog"
-      aria-modal="true"
-      onClick={dismiss}
+      aria-label="Installer"
+      data-testid="install-app-prompt"
     >
       <div
-        className="glass3d-panel relative w-full max-w-sm px-5 pb-6 pt-6 text-center animate-in fade-in zoom-in-95 duration-300 sm:max-w-md"
-        style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom, 0px))" }}
+        className="glass3d-panel pointer-events-auto relative max-h-full w-full overflow-y-auto px-4 pb-4 pt-5 text-center animate-in fade-in slide-in-from-left-4 duration-300"
+        style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom, 0px))" }}
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -194,19 +194,19 @@ export const InstallAppPrompt = () => {
           <X className="h-4 w-4" />
         </button>
 
-        <div className="relative mx-auto flex h-28 w-28 items-center justify-center rounded-full border border-white/25 bg-white/[0.07] shadow-[0_10px_40px_-10px_rgba(255,255,255,0.35)] backdrop-blur-xl sm:h-36 sm:w-36">
+        <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-white/25 bg-white/[0.07] shadow-[0_10px_40px_-10px_rgba(255,255,255,0.35)] backdrop-blur-xl">
           <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_35%,rgba(255,255,255,0.28),transparent_65%)]" />
           <img
-            src="/central-app-512-v43.png"
-            alt="Logo Central 20158"
+            src="/central-app-512-v45.png"
+            alt="Logo GTGWHTE"
             width={192}
             height={192}
-            className="relative h-24 w-24 rounded-lg object-contain drop-shadow-[0_8px_20px_rgba(255,255,255,0.28)] sm:h-32 sm:w-32"
+            className="relative h-16 w-16 rounded-lg object-contain drop-shadow-[0_8px_20px_rgba(255,255,255,0.28)]"
           />
         </div>
 
           <p className="text-[10px] font-black uppercase tracking-[0.28em] text-white/65">Choix du format</p>
-          <h2 className="mt-2 text-2xl font-black tracking-tight text-white drop-shadow">Ouvrir Central 20158 comme…</h2>
+          <h2 className="mt-2 text-2xl font-black tracking-tight text-white drop-shadow">Ouvrir GTGWHTE comme…</h2>
           <p className="mt-2 text-sm text-white/75">Choisis le format de départ à chaque ouverture installée.</p>
 
         <div className="mt-5 rounded-2xl border border-white/15 bg-white/[0.05] p-3 text-left">

@@ -4,58 +4,67 @@ import { buildYouTubeEmbedUrl } from '@/lib/youtubeEmbed';
 import type { DailyImportedVideo } from '@/lib/dailyCatalogue';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import AutoRail from '@/components/news/AutoRail';
+import '@/components/news/ActusShowcase.css';
+import './ImportedVideosSection.css';
 import { useLocale } from '@/contexts/LocaleContext';
 import { importedVideoText } from '@/lib/importedVideosI18n';
 
-export default function ImportedVideosSection({ videos, heading, limit = 8, allHref }: {
+export default function ImportedVideosSection({ videos, heading, title, limit = 8, allHref, allLabel }: {
   videos: DailyImportedVideo[];
   heading: 'trailers' | 'vertical';
+  title?: string;
   limit?: number | null;
   allHref?: string;
+  allLabel?: string;
 }) {
   const { locale } = useLocale();
   const text = importedVideoText(locale);
-  const sectionHeading = heading === 'trailers' ? text.trailers : text.vertical;
+  const sectionHeading = title || (heading === 'trailers' ? text.trailers : text.vertical);
   const [selected, setSelected] = useState<DailyImportedVideo | null>(null);
+  const rail = heading === 'trailers';
   const shown = limit === null ? videos : videos.slice(0, limit);
 
+  const card = (video: DailyImportedVideo) => (
+    <article key={video.id} className="news-publication-card theme-panel-surface imported-video-card overflow-hidden rounded-lg border border-border text-foreground">
+      <button
+        type="button"
+        onClick={() => setSelected(video)}
+        className="block w-full text-left"
+        aria-label={`${text.play} ${video.title}`}
+        data-testid={`imported-video-${video.id}`}
+      >
+        <span className="imported-video-media block w-full overflow-hidden bg-black/50">
+          <img src={video.thumbnail} alt="" loading="lazy" className="h-full w-full object-cover" />
+        </span>
+        <span className="block space-y-1 p-3">
+          <span className="line-clamp-2 block text-sm font-bold">{video.title}</span>
+          <span className="line-clamp-1 block text-xs opacity-75">{video.platform}{video.workTitle !== video.title ? ` · ${video.workTitle}` : ''}</span>
+          {video.published && Number.isFinite(Date.parse(video.published)) && (
+            <time className="block text-xs opacity-70" dateTime={video.published}>{new Date(video.published).toLocaleDateString(locale)}</time>
+          )}
+        </span>
+      </button>
+    </article>
+  );
   return (
     <section className="glass3d-panel glass3d-surface space-y-4 rounded-3xl p-4 sm:p-6" aria-label={sectionHeading} data-testid="imported-videos-section">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-xl font-black sm:text-2xl">{sectionHeading}</h2>
         {allHref && <Button asChild variant="glass" className="capture-pill">
-          <Link to={allHref}>{text.all}</Link>
+          <Link to={allHref}>{allLabel || text.all}</Link>
         </Button>}
       </header>
       {shown.length ? (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {shown.map(video => (
-            <button
-              key={video.id}
-              type="button"
-              onClick={() => setSelected(video)}
-              className="glass3d-panel flex h-full flex-col overflow-hidden rounded-2xl bg-white/5 p-2 text-left"
-              aria-label={`${text.play} ${video.title}`}
-              data-testid={`imported-video-${video.id}`}
-            >
-              <span className={`block w-full overflow-hidden rounded-xl bg-black/50 ${video.orientation === 'vertical' ? 'aspect-[9/16]' : 'aspect-video'}`}>
-                <img
-                  src={video.thumbnail}
-                  alt=""
-                  loading="lazy"
-                  className={`h-full w-full ${video.orientation === 'vertical' ? 'object-contain' : 'object-cover'}`}
-                />
-              </span>
-              <span className="mt-2 line-clamp-2 text-sm font-bold">{video.title}</span>
-              <span className="mt-1 line-clamp-1 text-xs opacity-75">{video.platform}{video.workTitle !== video.title ? ` · ${video.workTitle}` : ''}</span>
-              {video.published && Number.isFinite(Date.parse(video.published)) && (
-                <time className="mt-1 text-xs opacity-70" dateTime={video.published}>
-                  {new Date(video.published).toLocaleDateString(locale)}
-                </time>
-              )}
-            </button>
-          ))}
-        </div>
+        rail ? (
+          <AutoRail className="imported-videos-rail" speed={0.45} testId="imported-videos-rail">
+            {shown.map(video => card(video))}
+          </AutoRail>
+        ) : (
+          <div className="news-compact-grid imported-videos-grid">
+            {shown.map(video => card(video))}
+          </div>
+        )
       ) : <p className="text-sm opacity-80">{text.empty}</p>}
 
       <Dialog open={Boolean(selected)} onOpenChange={open => { if (!open) setSelected(null); }}>

@@ -1,5 +1,4 @@
 import { createPortal } from "react-dom";
-import { TRAILER_CARD_IMAGE } from "@/lib/searchMedia";
 import { PageShell } from "@/components/PageShell";
 import { ServicePromotions } from "@/components/ServicePromotions";
 
@@ -16,7 +15,7 @@ import { TranslationToggleButton } from "@/components/TranslationToggleButton";
 import { StarRating } from "@/components/StarRating";
 import { AudioLanguageSwitcher } from "@/components/AudioLanguageSwitcher";
 import { API_BASE, API_HEADERS } from "@/lib/apiBase";
-import { cleanSearchMetadata } from "@/lib/seoI18n";
+import { cleanSearchMetadata, SITE_BRAND } from "@/lib/seoI18n";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -57,6 +56,11 @@ import { startFloatingVideoResize } from "@/lib/floatingVideoFrame";
 import { catalogText } from "@/lib/catalogI18n";
 import { dailyAnime, dailyVerticalVideos, mergeDailyItems, useDailyCatalogue } from '@/lib/dailyCatalogue';
 import ImportedVideosSection from '@/components/ImportedVideosSection';
+import { useChannelData } from '@/lib/channelData';
+import { youtubeId, posterFor } from '@/lib/channelMedia';
+import { isShort } from '@/lib/channelProfile';
+import { useOfficialShorts } from '@/lib/officialShorts';
+import { channelVideoText } from '@/lib/importedVideosI18n';
 
 
 type Media = {
@@ -81,7 +85,7 @@ const PRIMARY_SITE = getSiteOrigin();
 const FAVORITES_STORAGE_KEY = "lovanet.catalog.favorites.v2";
 
 function mediaTitle(media: Media | null | undefined) {
-  if (!media) return "Sélection Anime Central 20158";
+  if (!media) return "Sélection Anime GTGWHTE";
   return media.title.english || media.title.romaji || media.title.native || `Anime ${media.id}`;
 }
 
@@ -208,11 +212,25 @@ import { ErrorBoundary } from "react-error-boundary";
 export default function AnimeCatalog() {
   const { locale, t } = useLocale();
   const ct = (key: Parameters<typeof catalogText>[1]) => catalogText(locale, key);
+  const channelText = channelVideoText(locale);
   const [searchParams, setSearchParams] = useSearchParams();
   const [storedItems, setItems] = useState<Media[]>([]);
   const daily = useDailyCatalogue();
   const dailyAnimeItems = useMemo(() => daily.filter(i => i.rubric.endsWith('-anime')).map(dailyAnime), [daily]);
   const verticalVideos = useMemo(() => dailyVerticalVideos(daily.filter(i => i.rubric.endsWith('-anime'))), [daily]);
+  const officialShorts = useOfficialShorts();
+  const channelData = useChannelData();
+  const channelVideos = useMemo(() => {
+    const owned = new Map(channelData.channels.filter(channel => channel.audience !== 'discovery').map(channel => [channel.id, channel]));
+    const seen = new Set<string>();
+    return channelData.items.flatMap(item => {
+      const channel = item.channel_id ? owned.get(item.channel_id) : undefined;
+      const id = youtubeId(item.media_url);
+      if (!channel || !id || seen.has(id)) return [];
+      seen.add(id);
+      return [{ id, title: item.title, thumbnail: posterFor(item.media_url, item.poster_url) || '', published: item.published_at, platform: channel.name, workTitle: item.title, orientation: isShort(item) ? 'vertical' as const : 'landscape' as const }];
+    });
+  }, [channelData.channels, channelData.items]);
   const items = useMemo(() => mergeDailyItems<Media>(storedItems, dailyAnimeItems, mediaTitle), [storedItems, dailyAnimeItems]);
   const [storedGridItems, setGridItems] = useState<Media[]>([]);
   const gridItems = useMemo(() => mergeDailyItems<Media>(storedGridItems, dailyAnimeItems, mediaTitle), [storedGridItems, dailyAnimeItems]);
@@ -1164,9 +1182,8 @@ export default function AnimeCatalog() {
         return;
       }
 
-      const docPip = (window as Window & { documentPictureInPicture?: { requestWindow: (o: { width: number; height: number }) => Promise<Window> } }).documentPictureInPicture;
-      if (docPip?.requestWindow) {
-        const pipWindow = await docPip.requestWindow({ width: 430, height: 260 });
+      if (window.documentPictureInPicture?.requestWindow) {
+        const pipWindow = await window.documentPictureInPicture.requestWindow({ width: 430, height: 260 });
         pipWindowRef.current = pipWindow;
         pipWindow.document.head.innerHTML = `<style>
           body{margin:0;background:#050b16;color:#f7faff;font-family:Inter,Arial,sans-serif;display:flex;height:100vh;}
@@ -1186,7 +1203,7 @@ export default function AnimeCatalog() {
           </div>
           <div class="pip-meta">
             <p class="pip-title">${mediaTitle(activePlayer)}</p>
-            <p class="pip-sub">${activePlayer.format || "Anime"} · ${activePlayer.seasonYear || "Sélection Central 20158"}</p>
+            <p class="pip-sub">${activePlayer.format || "Anime"} · ${activePlayer.seasonYear || "Sélection GTGWHTE"}</p>
           </div>
         `;
         pipWindow.document.body.appendChild(shell);
@@ -1300,10 +1317,10 @@ export default function AnimeCatalog() {
     };
   }, []);
 
-  const seoTitle = cleanSearchMetadata(selectedSeoMedia ? `${mediaTitle(selectedSeoMedia)} | Sélection · Central 20158 · animeofficiel` : "Sélection anime : séries et films | Central 20158 · animeofficiel");
+  const seoTitle = cleanSearchMetadata(selectedSeoMedia ? `${mediaTitle(selectedSeoMedia)} | Sélection · ${SITE_BRAND}` : `Sélection de films, séries et anime | ${SITE_BRAND}`);
   const seoDescription = cleanSearchMetadata(selectedSeoMedia
-    ? `${mediaDescription(selectedSeoMedia)} — animeofficiel.com`
-    : "Sélection animeofficiel.com (Central 20158) : fiches, affiches et bandes-annonces de séries, films anime et manga.");
+    ? `${mediaDescription(selectedSeoMedia) || `Fiche de ${mediaTitle(selectedSeoMedia)} et informations disponibles sur ${SITE_BRAND}.`} — ${SITE_BRAND}`
+    : `Parcourez une sélection de films, séries et anime sur ${SITE_BRAND}, avec fiches et bandes-annonces disponibles.`);
   const seoCanonical = selectedSeoMedia ? `${PRIMARY_SITE}/selection?anime=${selectedSeoMedia.id}` : `${PRIMARY_SITE}/selection`;
 
   return (
@@ -1338,26 +1355,26 @@ export default function AnimeCatalog() {
               "@context": "https://schema.org",
               "@type": "ItemList",
               "@id": `${PRIMARY_SITE}/selection#anime-list`,
-              name: "Sélection anime Central 20158",
+              name: `Sélection anime ${SITE_BRAND}`,
               numberOfItems: pagedItems.length,
               itemListElement: pagedItems.slice(0, 60).map((media, i) => {
                 const title = cleanSearchMetadata(mediaTitle(media));
                 const image = mediaImage(media);
                 const url = `${PRIMARY_SITE}/selection?anime=${media.id}`;
+                const trailerId = hasTrailer(media) ? media.trailer?.id : undefined;
                 return {
                   "@type": "ListItem",
                   position: i + 1,
                   url,
-                  item: hasTrailer(media)
+                  item: trailerId
                     ? {
                         "@type": "VideoObject",
                         "@id": `${url}#trailer`,
-                        name: cleanSearchMetadata(`${title} — Bande-annonce`),
+                        name: cleanSearchMetadata(`${title} — bande-annonce`),
                         description: cleanSearchMetadata(mediaDescription(media)),
-                        thumbnailUrl: TRAILER_CARD_IMAGE,
-                        uploadDate: media.seasonYear ? `${media.seasonYear}-01-01` : "2020-01-01",
-                        embedUrl: `https://www.youtube.com/embed/${media.trailer!.id}`,
-                        contentUrl: `https://www.youtube.com/watch?v=${media.trailer!.id}`,
+                        thumbnailUrl: image,
+                        embedUrl: `https://www.youtube.com/embed/${trailerId}`,
+                        contentUrl: `https://www.youtube.com/watch?v=${trailerId}`,
                         url,
                       }
                     : {
@@ -1720,6 +1737,10 @@ export default function AnimeCatalog() {
               </TrailerPresentation>
             )}
             {verticalVideos.length > 0 && <ImportedVideosSection videos={verticalVideos} heading="vertical" allHref="/trailers" />}
+            <ImportedVideosSection videos={channelVideos} heading="trailers" title={channelText.channels} allHref="/chaines" allLabel={channelText.viewChannels} />
+            {channelData.error && <p role="status">{channelText.channelsError}</p>}
+            <ImportedVideosSection videos={officialShorts.videos} heading="vertical" title={channelText.official} limit={null} />
+            {officialShorts.error && <p role="status">{channelText.officialError}</p>}
 
             {showVideoPrompt && !!videoSuggestionItems.length && (
               <Card className="theme-panel-surface relative overflow-hidden rounded-[1.8rem] border border-[var(--theme-border-soft)] bg-transparent text-white" data-testid="catalog-video-selection-panel">
@@ -1810,6 +1831,9 @@ export default function AnimeCatalog() {
                 <h2 className="mt-2 font-display text-3xl font-black text-white" data-testid="catalog-grid-title">
                   {filteredSorted.length}
                 </h2>
+                <p className="text-xs text-white/65">
+                  {ct(filteredSorted.length === 1 ? "element" : "elements")}
+                </p>
               </div>
               {gridLoading && <span className="text-xs text-white/52" data-testid="catalog-grid-loading-label">{t("loading")}</span>}
             </div>

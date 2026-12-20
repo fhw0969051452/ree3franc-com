@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -21,6 +21,7 @@ describe("CookieConsentBanner", () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
     localStorage.clear();
     document.querySelectorAll('script[data-cookie-optional="true"]').forEach((script) => script.remove());
@@ -34,6 +35,35 @@ describe("CookieConsentBanner", () => {
     expect(screen.getByRole("button", { name: "Refuser" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Accepter" }).closest("[data-no-text-glow]")).not.toBeNull();
     expect(document.querySelectorAll('script[data-cookie-optional="true"]')).toHaveLength(0);
+  });
+
+  it("retracts after ten seconds without recording consent and can reopen", () => {
+    vi.useFakeTimers();
+    renderBanner();
+
+    act(() => vi.advanceTimersByTime(9_999));
+    expect(screen.getByRole("button", { name: "Accepter" })).toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(1));
+    expect(screen.queryByRole("button", { name: "Accepter" })).not.toBeInTheDocument();
+    expect(localStorage.getItem(CONSENT_KEY)).toBeNull();
+    expect(document.querySelectorAll('script[data-cookie-optional="true"]')).toHaveLength(0);
+
+    fireEvent.click(screen.getByRole("button", { name: "Préférences cookies" }));
+    expect(screen.getByRole("button", { name: "Refuser" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Refuser" }));
+    expect(localStorage.getItem(CONSENT_KEY)).toBe("refused");
+  });
+
+  it("does not retract while the visitor is using the popup", () => {
+    vi.useFakeTimers();
+    renderBanner();
+    const accept = screen.getByRole("button", { name: "Accepter" });
+    fireEvent.focus(accept);
+    act(() => vi.advanceTimersByTime(20_000));
+    expect(accept).toBeInTheDocument();
+    fireEvent.blur(accept);
+    act(() => vi.advanceTimersByTime(10_000));
+    expect(screen.queryByRole("button", { name: "Accepter" })).not.toBeInTheDocument();
   });
 
   it("loads optional scripts only after acceptance and remembers the choice", () => {

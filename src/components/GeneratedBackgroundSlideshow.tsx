@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { nextBackgroundScene } from '@/lib/generatedBackgroundScenes';
-import { BACKGROUND_SLIDESHOW_EVENT, getConfiguredBackgroundScenes, loadBackgroundSlideshowConfig } from '@/lib/backgroundSlideshowConfig';
+import { BACKGROUND_SLIDESHOW_EVENT, loadBackgroundSlideshowConfig } from '@/lib/backgroundSlideshowConfig';
+import { getSelectedBackgroundScenes, VIDEO_SELECTION_EVENT } from '@/lib/backgroundVideoSelection';
 import { registerSiteVideo, SOUND_PRIORITY } from '@/lib/siteSound';
 
 const FADE_MS = 800;
@@ -15,23 +16,44 @@ const hasFinished = (video: HTMLVideoElement) => video.ended &&
  * on its first frame (still paused) and only starts once fully visible, so no second of
  * either clip is hidden by the transition.
  */
-export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean }) {
+export function GeneratedBackgroundSlideshow({ suspended, locale = 'fr' }: { suspended: boolean; locale?: string }) {
   const refs = useRef<(HTMLVideoElement | null)[]>([null, null]);
-  const [scenes, setScenes] = useState(() => getConfiguredBackgroundScenes());
-  const [slots, setSlots] = useState([0, 1]);
+  const [scenes, setScenes] = useState(() => getSelectedBackgroundScenes(locale));
+  const [slots, setSlots] = useState(() => [0, scenes.length > 1 ? 1 : 0]);
   const [active, setActive] = useState(0);
   const [pending, setPending] = useState<number | null>(null);
   const [fading, setFading] = useState(false);
+  const suspendedRef = useRef(suspended);
+  suspendedRef.current = suspended;
   const listChanged = useRef(false);
   const total = scenes.length;
 
   // The admin-managed list (added, sorted or removed clips) is shared with every visitor.
   useEffect(() => {
-    const onChange = () => { listChanged.current = true; };
+    const onChange = () => {
+      listChanged.current = true;
+      if (total === 0) {
+        const next = getSelectedBackgroundScenes(locale);
+        setScenes(next);
+        setSlots([0, next.length > 1 ? 1 : 0]);
+        listChanged.current = false;
+      }
+    };
     window.addEventListener(BACKGROUND_SLIDESHOW_EVENT, onChange);
+    window.addEventListener(VIDEO_SELECTION_EVENT, onChange);
     void loadBackgroundSlideshowConfig();
-    return () => window.removeEventListener(BACKGROUND_SLIDESHOW_EVENT, onChange);
-  }, []);
+    return () => { window.removeEventListener(BACKGROUND_SLIDESHOW_EVENT, onChange); window.removeEventListener(VIDEO_SELECTION_EVENT, onChange); };
+  }, [locale, total]);
+  const previousLocale = useRef(locale);
+  useEffect(() => {
+    if (previousLocale.current === locale) return;
+    previousLocale.current = locale;
+    if (total === 0) {
+      const next = getSelectedBackgroundScenes(locale);
+      setScenes(next);
+      setSlots([0, next.length > 1 ? 1 : 0]);
+    } else listChanged.current = true;
+  }, [locale, total]);
 
   const transitionTimer = useRef<ReturnType<typeof setTimeout>>();
   const recovery = useRef<{ scene: string; time: number } | null>(null);
@@ -81,7 +103,7 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
       refs.current[outgoing]?.pause();
       const incomingScene = scenes[slots[slot]];
       if (listChanged.current && incomingScene) {
-        const configured = getConfiguredBackgroundScenes();
+        const configured = getSelectedBackgroundScenes(locale);
         // A just-starting clip must survive even if an admin removed it during the fade.
         const next = configured.some(scene => scene.id === incomingScene.id)
           ? configured : [incomingScene, ...configured];
@@ -91,7 +113,7 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
         listChanged.current = false;
       } else if (slots[slot] === total - 1 && incomingScene) {
         // Renew only after a full cycle; the last incoming clip keeps its decoded frames.
-        const next = getConfiguredBackgroundScenes(true);
+        const next = getSelectedBackgroundScenes(locale, true);
         const position = next.findIndex(scene => scene.id === incomingScene.id);
         if (position >= 0) {
           setScenes(next);
@@ -109,7 +131,7 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
       setFading(false);
       recovery.current = null;
       const incoming = refs.current[slot];
-      if (incoming && !suspended && !document.hidden) void incoming.play().catch(() => {});
+      if (incoming && !suspendedRef.current && !document.hidden) void incoming.play().catch(() => {});
     }, FADE_MS);
   };
 
@@ -149,7 +171,7 @@ export function GeneratedBackgroundSlideshow({ suspended }: { suspended: boolean
         video.load();
         video.addEventListener('loadedmetadata', () => {
           video.currentTime = resumeAt;
-          if (!suspended && !document.hidden) void video.play().catch(() => {});
+          if (!suspendedRef.current && !document.hidden) void video.play().catch(() => {});
         }, { once: true });
         return;
       }

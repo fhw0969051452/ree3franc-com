@@ -1,19 +1,5 @@
 import { PageShell } from "@/components/PageShell";
 import HomeTrailerShowcase from "@/components/HomeTrailerShowcase";
-import { MOMENTS_VIDEOS } from "@/lib/momentsVideos";
-import { cleanSearchMetadata } from "@/lib/seoI18n";
-
-const abs = (u: string) => (u.startsWith("http") ? u : `https://gtgwhte.com${u}`);
-const momentsJsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: cleanSearchMetadata("Moments — Central 20158 · gtgwhte.com"),
-  itemListElement: MOMENTS_VIDEOS.map((v, i) => ({
-    "@type": "VideoObject", position: i + 1, name: cleanSearchMetadata(v.name), description: cleanSearchMetadata(v.description),
-    thumbnailUrl: abs(v.poster ?? "/central-app-1024-v42.png"), contentUrl: abs(v.url), uploadDate: "2026-12-08",
-    embedUrl: "https://gtgwhte.com/moments", publisher: { "@type": "Organization", name: "Central 20158", url: "https://gtgwhte.com" },
-  })),
-});
 import momentsTopVideo from "@/assets/moments-wolves-oasis.mp4.asset.json";
 import momentsTopPoster from "@/assets/moments-wolves-oasis.jpg.asset.json";
 
@@ -22,7 +8,7 @@ const Index = () => {
     <PageShell>
       <section className="relative overflow-hidden">
         <h1 className="sr-only">
-          Central 20158 — Central anime, manga et pop culture japonaise
+          GTGWHTE · Anime Moments : extraits et scènes cultes
         </h1>
         <div
           className="absolute inset-0 -z-10"
@@ -49,7 +35,6 @@ const Index = () => {
         </div>
       </section>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: momentsJsonLd }} />
       <HomeTrailerShowcase />
     </PageShell>
   );

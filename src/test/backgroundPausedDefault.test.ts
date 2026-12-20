@@ -6,17 +6,13 @@ import {
 } from "@/lib/backgroundVideos";
 import { getBorderSettings } from "@/lib/borderBackgrounds";
 
-/**
- * Le diaporama de fond démarre seul dès l'ouverture de la page (demande du 10/11/2026) ;
- * une pause demandée par le visiteur reste mémorisée.
- */
-describe("background playback starts automatically", () => {
+describe("background video playback", () => {
   beforeEach(() => {
     localStorage.clear();
   });
 
-  it("plays the large background on first visit without any click", () => {
-    expect(isBackgroundVideoPlaying("/")).toBe(true);
+  it("starts paused on first visit", () => {
+    expect(isBackgroundVideoPlaying("/")).toBe(false);
     expect(localStorage.getItem(BACKGROUND_VIDEO_PLAYBACK_KEY)).toBeNull();
   });
 

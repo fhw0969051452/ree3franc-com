@@ -7,12 +7,7 @@ import { StudioPeople } from "./StudioPeople";
 import type { StudioPalette } from "./studioPalette";
 
 const FerryTrainCityPlaza = lazy(() =>
-  import("@/components/FerryTrainCityPlaza").then(({ FerryTrainCityPlaza: scene }) => ({
-    default: scene as React.ComponentType<{
-      night: boolean; position: number[]; scale: number[]; isMobile: boolean;
-      compactScene: boolean; animationsEnabled: boolean;
-    }>,
-  })),
+  import("@/components/FerryTrainCityPlaza").then(({ FerryTrainCityPlaza: scene }) => ({ default: scene })),
 );
 
 type Props = {

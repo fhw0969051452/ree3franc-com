@@ -31,6 +31,7 @@ import { DRIVE_MIX_VIDEOS } from "@/lib/driveMixVideos";
 import { MIX_BANNER } from "@/lib/mixedVideos";
 import { additionalFloatingVideos } from "@/lib/additionalFloatingVideos";
 import { RETIRED_PLAYER_CLIPS, RETIRED_DRIVE_BANNER_VIDEOS } from "@/lib/footerBannerMedia";
+import { GTGWHTE_IMAGES } from "@/lib/gtgwhteBackgrounds";
 import playerClip from "@/assets/banner-5865856868638.webm.asset.json";
 import playerGroup from "@/assets/7856586868.webp.asset.json";
 import playerTerrace from "@/assets/455555223.webp.asset.json";
@@ -68,6 +69,7 @@ export const PLAYER_ARCHIVE_MEDIA: BackgroundVideoOption[] = [
 ];
 
 export const BACKGROUND_VIDEOS: BackgroundVideoOption[] = [
+  ...GTGWHTE_IMAGES,
   { id: "bg-pix-11", label: "Fond anime 4", url: bg11.url, mediaType: "image" },
   { id: "bg-pix-15", label: "Fond anime 8", url: bg15.url, mediaType: "image" },
   { id: "bg-pix-16", label: "Fond anime 9", url: bg16.url, mediaType: "image" },
@@ -107,23 +109,9 @@ export const getPausedStillBackground = (): BackgroundVideoOption =>
 // Le diaporama image reprend au fond ; les clips importés sont dans la bannière flottante.
 const uniqueByUrl = (items: BackgroundVideoOption[]) =>
   items.filter((item, index) => items.findIndex((candidate) => candidate.url === item.url) === index);
-const SLIDESHOW_IMAGES = uniqueByUrl(BACKGROUND_VIDEOS.filter((item) => item.id.startsWith("bg-pix-") || item.id.startsWith("bg-garden-")));
-// Les 7 vidéos « Fond 1 à 7 » ouvrent le diaporama avec le fond d'origine.
-const CORE_CLIP_IDS = new Set(["bg-latest", "bg-new-default", "bg-1", "bg-2", "bg-3", "bg-4", "bg-5", "bg-legacy"]);
-const SLIDESHOW_CLIPS = uniqueByUrl(BACKGROUND_VIDEOS.filter((item) => /^bg-(mix|var|import|drive)-/.test(item.id) || CORE_CLIP_IDS.has(item.id)));
-// M\u00e9lange : une image ouvre la s\u00e9quence, les autres sont r\u00e9parties r\u00e9guli\u00e8rement entre les vid\u00e9os.
-export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = (() => {
-  const mixed: BackgroundVideoOption[] = [];
-  let placed = 0;
-  if (SLIDESHOW_IMAGES.length) mixed.push(SLIDESHOW_IMAGES[placed++]);
-  SLIDESHOW_CLIPS.forEach((clip, i) => {
-    mixed.push(clip);
-    const target = Math.floor(((i + 1) * (SLIDESHOW_IMAGES.length - 1)) / SLIDESHOW_CLIPS.length) + 1;
-    while (placed < target) mixed.push(SLIDESHOW_IMAGES[placed++]);
-  });
-  mixed.push(...SLIDESHOW_IMAGES.slice(placed));
-  return mixed.map((item) => item.id);
-})();
+export const DEFAULT_BACKGROUND_VIDEO_SEQUENCE = uniqueByUrl(
+  GTGWHTE_IMAGES.filter((image) => !isBackgroundMediaDeleted(image.url)),
+).map((image) => image.id);
 const BACKGROUND_LOCALES = ["fr", "en", "es", "de", "it", "pt", "ja", "zh", "ko", "ar", "hi", "ru", "tr", "nl", "pl", "id", "th", "vi"] as const;
 export const BACKGROUND_VIDEO_STORAGE_KEY = "lovanet:background-video";
 const BACKGROUND_VIDEO_DEFAULT_MIGRATION_KEY = "lovanet:background-video-default:v10";
@@ -211,13 +199,7 @@ const normalizeBackgroundLocale = (locale?: string): string =>
 const localizedStorageKey = (key: string, locale?: string): string =>
   `${key}:${LANGUAGE_BACKGROUNDS_VERSION}:${normalizeBackgroundLocale(locale)}`;
 
-const defaultSequenceForLocale = (locale?: string): string[] => {
-  const normalized = normalizeBackgroundLocale(locale);
-  if (normalized === "fr") return DEFAULT_BACKGROUND_VIDEO_SEQUENCE;
-  const localeIndex = BACKGROUND_LOCALES.indexOf(normalized as (typeof BACKGROUND_LOCALES)[number]);
-  const imageId = DEFAULT_BACKGROUND_VIDEO_SEQUENCE[localeIndex] ?? DEFAULT_BACKGROUND_VIDEO_SEQUENCE[0];
-  return imageId ? [imageId] : [];
-};
+const defaultSequenceForLocale = (_locale?: string): string[] => [...DEFAULT_BACKGROUND_VIDEO_SEQUENCE];
 
 const readJson = <T,>(key: string, fallback: T): T => {
   try {
@@ -244,7 +226,7 @@ export const getAllBackgrounds = (locale?: string): BackgroundVideoOption[] => [
 export const getSlideshowIds = (locale?: string): string[] => {
   const normalized = normalizeBackgroundLocale(locale);
   const all = getAllBackgrounds(normalized);
-  const restartKey = localizedStorageKey('central:foreground-slides-after-removal-v7', normalized);
+  const restartKey = localizedStorageKey('central:foreground-slides-after-removal-v8', normalized);
   if (readJson<boolean>(restartKey, false) !== true) {
     try {
       const ids = [...DEFAULT_BACKGROUND_VIDEO_SEQUENCE, ...getCustomBackgrounds(normalized).map(item => item.id)];
@@ -347,8 +329,8 @@ export const hasPageBackgroundVideo = (pathname?: string): boolean =>
 /** Lecture / pause, mémorisée par page. */
 export const isBackgroundVideoPlaying = (pathname?: string): boolean => {
   const value = readMap(BACKGROUND_VIDEO_PLAYBACK_KEY)[getPageKey(pathname)];
-  // Lecture automatique par défaut : seule une pause demandée par le visiteur l'arrête.
-  return value !== "paused";
+  // Les nouveaux visiteurs choisissent explicitement de lancer la vidéo.
+  return value === "playing";
 };
 
 export const setBackgroundVideoPlaying = (playing: boolean, pathname?: string) => {

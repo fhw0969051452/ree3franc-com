@@ -353,7 +353,7 @@ const DEPARTURE = {
 const INFO = {
   'fr-FR': [
     'Le {p} {n} à destination de {d} est annoncé avec un retard de {m} minutes voie {v}.',
-    'Bienvenue sur le réseau Central 20158. Le {p} {n} vers {d} circule normalement voie {v}.',
+    'Bienvenue sur le réseau GTGWHTE. Le {p} {n} vers {d} circule normalement voie {v}.',
   ],
   'en-GB': ['The {p} {n} to {d} is delayed by approximately {m} minutes. We apologise for the inconvenience.'],
   'en-US': ['Attention passengers: {p} train {n} to {d} is running {m} minutes behind schedule on track {v}.'],

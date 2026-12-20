@@ -26,7 +26,7 @@ import { videos } from "@/data/videos";
 import BannerMediaDeck from "@/components/BannerMediaDeck";
 
 const tags = [
-  "Central 20158",
+  "GTGWHTE",
   "Manga animé",
   "YouTube",
   "TikTok",
@@ -307,7 +307,7 @@ export const AnimeMomentsPresentation = () => {
 
   const shareUrl =
     typeof window !== "undefined" ? window.location.href : "https://gtgwhte.com";
-  const shareText = "Central 20158 — ^^=^^, catalogue & shop";
+  const shareText = "GTGWHTE — ^^=^^, catalogue & shop";
 
   const copyLink = async () => {
     try {
@@ -501,7 +501,7 @@ export const AnimeMomentsPresentation = () => {
           {/* Banner overlays */}
           <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-30 flex items-center gap-2">
             <span className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/[0.08] backdrop-blur border border-white/10 text-white/90 text-[10px] font-bold tracking-widest uppercase">
-              Officiel Central 20158
+              Officiel GTGWHTE
             </span>
             <button
               type="button"

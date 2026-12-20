@@ -29,6 +29,8 @@ export type RouteKey =
   | "/trailers"
   | "/cinema"
   | "/actus"
+  | "/chaines"
+  | "/repertoire"
   | "/studio-ia"
   | "/podium"
   | "/profil"
@@ -51,6 +53,8 @@ export const ROUTES: RouteKey[] = [
   "/trailers",
   "/cinema",
   "/actus",
+  "/chaines",
+  "/repertoire",
   "/studio-ia",
   "/podium",
   "/profil",
@@ -62,8 +66,27 @@ export const ROUTES: RouteKey[] = [
   "/legals",
 ];
 
+export const SEO_NAVIGATION_ROUTES: RouteKey[] = [
+  "/",
+  "/moments",
+  "/chaines",
+  "/cinema",
+  "/prochainement",
+  "/selection",
+  "/studio-ia",
+  "/monde",
+  "/actus",
+  "/magasin",
+  "/trailers",
+  "/repertoire",
+  "/partenaires",
+  "/thematiques",
+  "/podium",
+  "/nous-ecrire",
+];
+
 type Meta = { title: string; description: string };
-type BaseSeoRoute = Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare" | "/reset-password" | "/trailers">;
+type BaseSeoRoute = Exclude<RouteKey, "/thematiques" | "/partenaires" | "/connexion" | "/hub-gare" | "/reset-password" | "/trailers" | "/chaines" | "/repertoire">;
 
 const TRAILER_PAGE_META: Record<Locale, Meta> = {
   fr: { title: "Trailers, Shorts et vidéos verticales | Central 20158", description: "Retrouvez les bandes-annonces, Shorts et vidéos verticales importés automatiquement depuis les chaînes officielles." },
@@ -97,19 +120,18 @@ export function cleanRubricSeo(value: string): string {
     .trim();
 }
 
-/** Primary searchable site name; Central 20158 remains a public brand alias. */
-export const SITE_BRAND = "gtgwhte.com";
+/** Primary searchable site name. */
+export const SITE_BRAND = "GTGWHTE";
+
+const rebrandMetadata = (value: string) => value.replace(/Central\s*c?\s*20158|ree[\s-]*3(?:franc)?/gi, SITE_BRAND);
 
 export function cleanSearchMetadata(value: string): string {
-  return value.replace(/[|—]/g, " ").replace(/\s+/g, " ").trim();
+  return rebrandMetadata(value).replace(/[|—]/g, " ").replace(/\s+/g, " ").trim();
 }
 
-/**
- * Home-page title exactly as the owner wrote it: the brand, then the rubric rail.
- * It replaces the older "domain — topics | Central 20158" wording on every locale.
- */
-export const HOME_TITLE =
-  "GTGWHTE : Films ↴ Séries ↴ Actus ↴ Musique ↴ Vidéos ↴ Magasin ↴ Connexion.";
+/** Keep homepage titles branded, descriptive and within search display limits. */
+export const HOME_TITLE = "GTGWHTE : animés, cinéma et actualités";
+export const HOME_TITLE_EN = "GTGWHTE: Anime, Movies & News";
 
 const HOME_TOPIC: Partial<Record<Locale, string>> & { en: string } = {
   fr: "films, séries, anime, bandes-annonces et actus",
@@ -121,8 +143,8 @@ const HOME_TOPIC: Partial<Record<Locale, string>> & { en: string } = {
 };
 
 const HOME_DESCRIPTION: Partial<Record<Locale, string>> = {
-  fr: "Central 20158 : films, séries et anime, actus anime et manga, musique, vidéos et magasin en ligne : achat, vente et nouveautés.",
-  en: "Central 20158: film, series and anime directory, posters, trailers, anime and manga news, music, videos and shop.",
+  fr: "GTGWHTE réunit films, séries et anime : sélection, cinéma, prochaines sorties, actualités, chaînes vidéo, bandes-annonces, moments, Monde et boutique.",
+  en: "GTGWHTE brings together films, series and anime: selections, cinema, upcoming releases, news, video channels, trailers, moments, the World and the shop.",
 };
 
 // Route-level snippets used by search engines for each service page.
@@ -153,7 +175,7 @@ const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<BaseSeoRoute, string>> = {
     "/cinema": "Central 20158: anime films, series and streaming.",
     "/actus": "Anime news and the latest Central 20158 updates.",
     "/studio-ia": "Prepare your Game Station with the Central 20158 AI Studio and explore upcoming games, creations and benefits.",
-    "/podium": "The Central 20158 rankings.",
+    "/podium": "Explore the GTGWHTE community rankings.",
     "/profil": "Your Central 20158 account area: profile, preferences, favorites and account settings.",
     "/login": "Sign in or create a Central 20158 account to access your profile, favorites and personalized services.",
     "/nous-ecrire": "Customer support and technical assistance for the Central 20158 community.",
@@ -233,7 +255,7 @@ const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<BaseSeoRoute, string>> = {
     "/cinema": "Central 20158：アニメ映画、シリーズ、ストリーミング。",
     "/actus": "アニメニュースとCentral 20158の最新情報。",
     "/studio-ia": "Central 20158のAIスタジオでGame Stationを準備し、今後のゲームや作品、特典を探索しましょう。",
-    "/podium": "Central 20158のランキング。",
+    "/podium": "Central 20158のランキングとコミュニティスコアを確認できます。",
     "/profil": "Central 20158の会員ページ：プロフィール、設定、お気に入り、アカウント管理。",
     "/login": "Central 20158に安全にログインして、アカウント、お気に入り、パーソナルサービスを利用しましょう。",
     "/nous-ecrire": "Central 20158コミュニティ向けのカスタマーサポートと技術サポート。",
@@ -242,14 +264,14 @@ const ROUTE_DESCRIPTIONS: Record<BaseLocale, Record<BaseSeoRoute, string>> = {
   zh: {
     "/": "中心 20158",
     "/moments": "探索 Central 20158 动漫时刻：精选内容、精彩场景、新作以及你喜爱世界中的新发现。",
-    "/monde": "探索 Central 20158 的世界。",
+    "/monde": "探索 Central 20158 的世界，发现影片、目录与最新动态。",
     "/magasin": "在 Central 20158 购买动漫海报、收藏品和服饰。",
     "/selection": "浏览 Central 20158 动漫精选，查看作品信息、预告片并搜索系列和电影。",
     "/prochainement": "在 Central 20158 关注即将上线的动漫，并查看剧集和季度倒计时。",
     "/cinema": "Central 20158：动漫电影、系列和流媒体。",
     "/actus": "动漫新闻与 Central 20158 最新动态。",
     "/studio-ia": "使用 Central 20158 AI 工作室准备你的 Game Station，探索即将推出的游戏、作品和福利。",
-    "/podium": "Central 20158 排行榜。",
+    "/podium": "Central 20158 排行榜与社区成绩、活跃成员排名。",
     "/profil": "你的 Central 20158 用户空间：个人资料、偏好、收藏和账户设置。",
     "/login": "安全登录 Central 20158，访问你的账户、收藏和个性化服务。",
     "/nous-ecrire": "为 Central 20158 社区提供客户支持和技术协助。",
@@ -390,11 +412,102 @@ const TITLES: Record<BaseLocale, Record<BaseSeoRoute, string>> = {
   },
 };
 
+const FEATURED_ROUTE_META: Partial<Record<Locale, Partial<Record<RouteKey, Meta>>>> = {
+  fr: {
+    "/repertoire": {
+      title: "Répertoire de films, séries et anime | GTGWHTE",
+      description: "Parcourez le répertoire GTGWHTE de films, séries et anime par titre, genre et année, avec fiches et bandes-annonces disponibles.",
+    },
+    "/chaines": {
+      title: "Chaînes vidéo et musique | GTGWHTE",
+      description: "Retrouvez les chaînes vidéo et musicales listées sur GTGWHTE, leurs publications disponibles et les liens vers leurs sources.",
+    },
+    "/actus": {
+      title: "Actualités anime, manga et cinéma | GTGWHTE",
+      description: "Suivez les actualités anime, manga et cinéma sur GTGWHTE : résumés, nouveautés et liens vers les sources d’origine.",
+    },
+    "/prochainement": {
+      title: "Prochaines sorties et épisodes d’anime | GTGWHTE",
+      description: "Consultez les prochaines sorties d’anime et d’épisodes sur GTGWHTE, avec dates et horaires lorsqu’ils sont disponibles.",
+    },
+    "/selection": {
+      title: "Sélection de films, séries et anime | GTGWHTE",
+      description: "Parcourez la sélection GTGWHTE de films, séries et anime : fiches, filtres et bandes-annonces disponibles selon les titres.",
+    },
+    "/trailers": {
+      title: "Bandes-annonces et vidéos | GTGWHTE",
+      description: "Parcourez les bandes-annonces et vidéos répertoriées sur GTGWHTE, avec versions localisées et détails disponibles par titre.",
+    },
+    "/cinema": {
+      title: "Cinéma : films, séries et animés | GTGWHTE",
+      description: "Explorez le catalogue cinéma GTGWHTE : films et séries avec fiches, bandes-annonces, langues et sources de diffusion listées.",
+    },
+    "/moments": {
+      title: "Anime Moments : extraits et scènes cultes | GTGWHTE",
+      description: "Découvrez des extraits et scènes d’anime sélectionnés sur GTGWHTE, avec nouveautés vidéo et découvertes à explorer.",
+    },
+    "/magasin": {
+      title: "Boutique GTGWHTE – Produits Central 20158",
+      description: "Explorez les produits et contenus numériques répertoriés par GTGWHTE, puis consultez les détails et conditions sur la plateforme du vendeur.",
+    },
+  },
+  en: {
+    "/repertoire": {
+      title: "Movies, series and anime directory | GTGWHTE",
+      description: "Browse the GTGWHTE directory of films, series and anime by title, genre and year, with available listings and trailers.",
+    },
+    "/chaines": {
+      title: "Video and music channels | GTGWHTE",
+      description: "Browse video and music channels listed on GTGWHTE, their available posts and links to their sources.",
+    },
+    "/actus": {
+      title: "Anime, manga and movie news | GTGWHTE",
+      description: "Follow anime, manga and movie news on GTGWHTE, with summaries, updates and links to original sources.",
+    },
+    "/prochainement": {
+      title: "Upcoming anime releases and episodes | GTGWHTE",
+      description: "Check upcoming anime releases and episodes on GTGWHTE, with dates and times when available.",
+    },
+    "/selection": {
+      title: "Selected movies, series and anime | GTGWHTE",
+      description: "Browse the GTGWHTE selection of films, series and anime, with listings, filters and available trailers.",
+    },
+    "/trailers": {
+      title: "Trailers and videos | GTGWHTE",
+      description: "Browse trailers and videos listed on GTGWHTE, with localized versions and available title details.",
+    },
+    "/cinema": {
+      title: "Movies, series and anime catalog | GTGWHTE",
+      description: "Explore the GTGWHTE cinema catalog of films and series, with listings, trailers, languages and named sources.",
+    },
+    "/moments": {
+      title: "Anime Moments: clips and memorable scenes | GTGWHTE",
+      description: "Explore selected anime clips and moments on GTGWHTE, with new videos and related discoveries.",
+    },
+    "/magasin": {
+      title: "GTGWHTE Shop – Central 20158 Products",
+      description: "Browse products and digital content listed by GTGWHTE, then review the seller's details and terms on their platform.",
+    },
+  },
+};
+
 function buildLocale(locale: Locale): Record<RouteKey, Meta> {
   const out = {} as Record<RouteKey, Meta>;
   for (const r of ROUTES) {
     if (r === "/trailers") {
       out[r] = TRAILER_PAGE_META[locale];
+      continue;
+    }
+    if (r === "/repertoire") {
+      out[r] = locale === "en"
+        ? { title: "Movies, series and anime directory | GTGWHTE", description: "Browse films, series and anime by title, genre and year in the GTGWHTE directory." }
+        : { title: "Répertoire de films, séries et anime | GTGWHTE", description: "Parcourez les films, séries et anime du Répertoire GTGWHTE par titre, genre et année." };
+      continue;
+    }
+    if (r === "/chaines") {
+      out[r] = locale === "en"
+        ? { title: "Video and music channels | GTGWHTE", description: "Explore video and music channels presented in the GTGWHTE directory." }
+        : { title: "Chaînes vidéo et musique | GTGWHTE", description: "Explorez les chaînes vidéo et musique présentées dans le répertoire GTGWHTE." };
       continue;
     }
     if (r === "/hub-gare") {
@@ -437,17 +550,24 @@ function buildLocale(locale: Locale): Record<RouteKey, Meta> {
   }
   for (const route of ROUTES) {
     const meta = out[route];
-    const topic = meta.title.replace(/Central\s*20158/g, "").replace(/^\s*[|:—]\s*|\s*[|:—]\s*$/g, "").trim();
+    const topic = meta.title.replace(/Central\s*c?\s*20158|GTGWHTE/gi, "").replace(/^\s*[|:—]\s*|\s*[|:—]\s*$/g, "").trim();
     const home = route === "/";
+    const featuredMeta = FEATURED_ROUTE_META[locale]?.[route];
     out[route] = {
-      // The primary domain (animeofficiel.com) names every page so brand searches
-      // match it; legacy names (ree-3, ree3franc, Lovanet) remain secondary aliases.
       title: home
-        ? HOME_TITLE
-        : cleanRubricSeo(`${topic || HOME_TOPIC[locale] || HOME_TOPIC.en} | ${SITE_BRAND} | Central 20158`),
+        ? locale === "en" ? HOME_TITLE_EN : HOME_TITLE
+        : featuredMeta?.title ?? cleanRubricSeo(`${topic || HOME_TOPIC[locale] || HOME_TOPIC.en} | ${SITE_BRAND}`),
       description: home
-        ? cleanRubricSeo(`${(HOME_DESCRIPTION[locale] ?? out["/selection"].description).replace(/\s*[.。]?\s*$/, "")}. ${SITE_BRAND}`)
-        : cleanRubricSeo(`${meta.description.replace(/\s*[.。]?\s*$/, "")}. ${SITE_BRAND}`),
+        ? cleanRubricSeo(HOME_DESCRIPTION[locale] ?? out["/selection"].description)
+        : featuredMeta?.description ?? cleanRubricSeo(
+          rebrandMetadata(meta.description).includes(SITE_BRAND)
+            ? rebrandMetadata(meta.description)
+            : `${meta.description.replace(/\s*[.。]?\s*$/, "")}. ${SITE_BRAND}`,
+        ),
+    };
+    out[route] = {
+      title: rebrandMetadata(out[route].title),
+      description: rebrandMetadata(out[route].description),
     };
   }
   return out;
@@ -477,6 +597,11 @@ export function normalizeRoute(pathname: string): RouteKey {
   }
   if (key === "/reset-password") return key;
   if (key.startsWith("/actus/")) return "/actus";
+  if (key.startsWith("/magasin/")) return "/magasin";
+  if (key.startsWith("/prochainement/")) return "/prochainement";
+  if (key.startsWith("/lecture/") || key.startsWith("/trailer/")) return "/trailers";
+  if (key.startsWith("/monde/")) return "/monde";
+  if (key.startsWith("/hub/")) return "/hub-gare";
   return (ROUTES.includes(key as RouteKey) ? (key as RouteKey) : "/");
 }
 

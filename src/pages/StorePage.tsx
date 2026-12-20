@@ -14,7 +14,7 @@ import { useCart } from "@/context/CartContext";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { addBlock, BLOCK_LABELS, defaultStoreLayout, loadStoreLayout, moveBlock, publishStoreLayout, type StoreBlockType, type StoreLayout } from "@/lib/storeLayout";
 import type { ShopProduct } from "@/data/shopProducts";
-import { cleanSearchMetadata } from "@/lib/seoI18n";
+import { cleanSearchMetadata, SITE_BRAND } from "@/lib/seoI18n";
 import "./ShopPage.css";
 
 /** Page personnelle d'une boutique, construite par blocs ordonnables. */
@@ -49,7 +49,11 @@ const StorePage = () => {
 
   return (
     <PageShell className="shop-pearl-page min-h-screen">
-      <Helmet><title>{cleanSearchMetadata(`${meta.label} — Magasin | Central 20158`)}</title><link rel="canonical" href={`https://gtgwhte.com/magasin/${storeId}`} /></Helmet>
+      <Helmet>
+        <title>{cleanSearchMetadata(`${meta.label} — Magasin | ${SITE_BRAND}`)}</title>
+        <meta name="description" content={cleanSearchMetadata(`Consultez les produits proposés par ${meta.label} sur ${SITE_BRAND}. Les prix, disponibilités et conditions sont ceux affichés par le vendeur.`)} />
+        <link rel="canonical" href={`https://gtgwhte.com/magasin/${storeId}`} />
+      </Helmet>
       <div className="shop-neon-scope mx-auto max-w-6xl space-y-4 px-3 py-4 sm:px-5" data-testid={`store-page-${storeId}`} style={{ ["--store-accent" as string]: accent }}>
         <div className="flex flex-wrap items-center gap-2">
           <Link to="/magasin" className="shop-login-glass inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold"><ArrowLeft className="h-4 w-4" />Magasin</Link>
@@ -97,7 +101,7 @@ const StorePage = () => {
                 {config.banner && <img src={config.banner} alt="" className="absolute inset-0 h-full w-full object-cover" />}
                 <div className="absolute inset-0 bg-gradient-to-r from-black/55 to-transparent" />
                 <div className="relative flex min-h-[280px] flex-wrap items-center gap-6 p-6 sm:min-h-[420px] sm:p-12">
-                  {storeId === "own" ? <img src="/central-app-512-v43.png" alt="Logo Central 20158" width={128} height={128} className="h-24 w-24 rounded-[22.5%] border-[5px] border-white/90 shadow-[0_8px_24px_rgba(255,255,255,0.18)] sm:h-32 sm:w-32" /> : <MarketplaceLogo m={meta} size={120} />}
+                  {storeId === "own" ? <img src="/central-app-512-v45.png" alt="Logo GTGWHTE" width={128} height={128} className="h-24 w-24 rounded-[10%] shadow-[0_8px_24px_rgba(255,255,255,0.18)] sm:h-32 sm:w-32" /> : <MarketplaceLogo m={meta} size={120} />}
                   <div><h1 className="font-display text-4xl font-extrabold drop-shadow sm:text-6xl">{meta.label}</h1><p className="text-sm drop-shadow">{config.tagline || meta.tagline}</p></div>
                 </div>
               </header>);

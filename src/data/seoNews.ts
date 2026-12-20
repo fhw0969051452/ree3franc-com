@@ -638,6 +638,10 @@ const RAW_SEO_NEWS = [
 export const SEO_NEWS = RAW_SEO_NEWS.map((entry) => ({
   ...entry,
   url: entry.url.replace(/^https:\/\/lovanet\.fr/i, SITE_ORIGIN),
+  title: entry.title.replace(/Central 20158/g, "GTGWHTE"),
+  description: entry.description.replace(/Central 20158/g, "GTGWHTE"),
+  author: entry.author.replace(/Central 20158/g, "GTGWHTE"),
+  tags: entry.tags.map((tag) => tag === "Central 20158" ? "GTGWHTE" : tag),
 }));
 
 export type SeoNewsItem = (typeof SEO_NEWS)[number];

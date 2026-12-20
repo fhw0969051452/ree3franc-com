@@ -6,13 +6,13 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { LegacyAmbiencePalette } from "@/components/LegacyAmbiencePalette";
 import { AnimatedBackgroundPalette } from "@/components/AnimatedBackgroundPalette";
-import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import "./SettingsPearlPanels.css";
 import BannerMediaManager from "@/components/BannerMediaManager";
 import BackgroundSceneRemoval from "@/components/BackgroundSceneRemoval";
 import BackgroundMediaPreview from "@/components/BackgroundMediaPreview";
+import { BackgroundVideoSelectionPanel } from "@/components/BackgroundVideoSelectionPanel";
 import { useAuth } from "@/contexts/AuthContext";
-import { BACKGROUND_SLIDESHOW_EVENT, permanentlyDeleteBackgroundMedia } from "@/lib/backgroundSlideshowConfig";
+import { BACKGROUND_SLIDESHOW_EVENT, isBackgroundMediaDeleted, permanentlyDeleteBackgroundMedia } from "@/lib/backgroundSlideshowConfig";
 import { saveBorderSettings } from "@/lib/borderBackgrounds";
 import { BorderModeButtons } from "@/components/BorderBackground";
 import { useLocale } from "@/contexts/LocaleContext";
@@ -20,6 +20,7 @@ import { menuText } from "@/lib/menuI18n";
 import { getMenuPopoverPosition } from "@/components/menuPopoverPosition";
 import { UI_LANGUAGES } from "@/lib/uiI18n";
 import { SlideshowVisibilityToggles } from "@/components/SlideshowVisibilityToggles";
+import { GTGWHTE_IMAGES, setGtgwhteImageSelection, setImageSlideshowPlaying, useGtgwhteSlideshow } from "@/lib/gtgwhteBackgrounds";
 import {
   BUTTON_APPEARANCE_EVENT,
   getButtonStyle,
@@ -73,7 +74,7 @@ const shrinkImage = (file: File): Promise<string> =>
     img.src = src;
   });
 
-export const BackgroundVideoPicker = () => {
+export const BackgroundVideoPicker = ({ labeled = false }: { labeled?: boolean }) => {
   const { user } = useAuth();
   const canRemove = user?.role === "admin";
   const [open, setOpen] = useState(false);
@@ -138,6 +139,7 @@ export const BackgroundVideoPicker = () => {
     return () => panel.removeEventListener("wheel", wheel);
   }, [open]);
   const { locale } = useLocale();
+  const imageSlideshow = useGtgwhteSlideshow(locale);
   const languageLabel = UI_LANGUAGES.find((language) => language.code === locale)?.label ?? locale.toUpperCase();
   const location = useLocation();
   const pathname = location?.pathname;
@@ -160,7 +162,7 @@ export const BackgroundVideoPicker = () => {
 
   const manageableBackgrounds = useMemo(() => {
     const images = allBackgrounds.filter((item) =>
-      item.id.startsWith("bg-pix-") || item.id.startsWith("bg-garden-") || item.id.startsWith("custom-"),
+      item.id.startsWith("gtgwhte-image-") || item.id.startsWith("custom-"),
     );
     const byId = new Map(images.map((item) => [item.id, item]));
     const active = slideshow.map((id) => byId.get(id)).filter((item): item is (typeof images)[number] => Boolean(item));
@@ -205,6 +207,13 @@ export const BackgroundVideoPicker = () => {
     } catch {
       setButtonStyleNotice(menuText(locale, "buttonAppearanceStorageError"));
     }
+  };
+
+  const syncImageSequence = (ids: string[]) => {
+    setGtgwhteImageSelection(ids, locale);
+    const recentImageIds = new Set(GTGWHTE_IMAGES.map((image) => image.id));
+    const customIds = getSlideshowIds(locale).filter((id) => !recentImageIds.has(id));
+    setSlideshowIds([...ids, ...customIds], locale);
   };
 
   const onUpload = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -271,6 +280,7 @@ export const BackgroundVideoPicker = () => {
 
   const togglePlayback = () => {
     const next = !playing;
+    if (next) setBackgroundVideoId(DEFAULT_BACKGROUND_VIDEO_ID, scope, pathname);
     setBackgroundVideoPlaying(next, pathname);
     saveBorderSettings(locale, { playing: next });
     setPlaying(next);
@@ -315,12 +325,13 @@ export const BackgroundVideoPicker = () => {
         ref={triggerRef}
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="nav-theme-chip inline-flex h-11 w-11 items-center justify-center rounded-full"
+        className={cn("nav-theme-chip inline-flex h-11 items-center justify-center gap-2 rounded-full", labeled ? "px-4" : "w-11")}
         aria-label="Gérer les images de fond"
         title="Gérer les images de fond"
         data-testid="background-video-toggle"
       >
         <Images className="h-4 w-4" />
+        {labeled && <span className="text-xs">Choisir les médias</span>}
       </button>
 
       {open &&
@@ -356,23 +367,43 @@ export const BackgroundVideoPicker = () => {
                 </button>
               </div>
 
-              <BackgroundSceneRemoval backgrounds={allBackgrounds} />
+              <div className="mb-4 rounded-2xl border border-white/15 p-3" data-testid="gtgwhte-image-slideshow">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs uppercase tracking-[0.16em]">Images GTGWHTE · 1 min 20 s</p>
+                  <button type="button" className="nav-theme-chip rounded-full px-4 py-2 text-xs" aria-pressed={imageSlideshow.playing}
+                    onClick={() => { try { const next = !imageSlideshow.playing; setImageSlideshowPlaying(next); if (next) { choose(DEFAULT_BACKGROUND_VIDEO_ID); setBackgroundVideoPlaying(false, pathname); } setNotice(""); } catch { setNotice("Impossible d'enregistrer ce réglage sur cet appareil."); } }}>
+                    {imageSlideshow.playing ? "Mettre les images en pause" : "Lire les images"}
+                  </button>
+                  <button type="button" onClick={togglePlayback} className="nav-theme-chip inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs"
+                    data-testid="background-video-playback" aria-pressed={playing}
+                    aria-label={playing ? "Mettre le diaporama vidéo en pause" : "Lire le diaporama vidéo"}>
+                    {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                    {playing ? "Pause vidéo" : "Lire les vidéos"}
+                  </button>
+                </div>
+                <div className="flex gap-3 overflow-x-auto pb-1">
+                  {GTGWHTE_IMAGES.filter(image => !isBackgroundMediaDeleted(image.url)).map(image => {
+                    const selected = imageSlideshow.images.some(item => item.id === image.id);
+                    const selectedIds = imageSlideshow.images.map(item => item.id);
+                    return <div key={image.id} className="nav-theme-chip w-32 shrink-0 overflow-hidden rounded-xl p-1 text-xs">
+                      <img src={image.url} alt="" loading="lazy" className="aspect-video w-full rounded-lg object-cover" />
+                      <button type="button" className="w-full py-1" aria-pressed={selected} onClick={() => { try { syncImageSequence(selected ? selectedIds.filter((id) => id !== image.id) : [...selectedIds, image.id]); choose(DEFAULT_BACKGROUND_VIDEO_ID); setBackgroundVideoPlaying(false, pathname); setNotice(""); } catch { setNotice("Impossible d'enregistrer ce réglage sur cet appareil."); } }}>
+                        {image.label} · {selected ? "Activée" : "Désactivée"}
+                      </button>
+                      <button type="button" className="w-full py-1 underline" aria-label={`Afficher ${image.label} seule`} onClick={() => { try { syncImageSequence([image.id]); choose(DEFAULT_BACKGROUND_VIDEO_ID); setBackgroundVideoPlaying(false, pathname); setNotice(""); } catch { setNotice("Impossible d'enregistrer ce réglage sur cet appareil."); } }}>Afficher seule</button>
+                    </div>;
+                  })}
+                </div>
+                {notice && <p role="status" className="mt-2 text-xs text-foreground">{notice}</p>}
+              </div>
+
+              <BackgroundVideoSelectionPanel locale={locale} onPlay={() => { choose(DEFAULT_BACKGROUND_VIDEO_ID); setBackgroundVideoPlaying(true, pathname); }} />
+
+              <BackgroundSceneRemoval backgrounds={[...allBackgrounds, ...GTGWHTE_IMAGES.filter(image => !isBackgroundMediaDeleted(image.url))]} />
 
               <Button variant="ghost" className="mb-3 w-full" aria-expanded={settingsOpen} onClick={() => setSettingsOpen(value => !value)}>Autres réglages et aperçus</Button>
               {settingsOpen && <>
               <div className="mb-4 flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={togglePlayback}
-                  className="nav-theme-chip inline-flex items-center gap-2 rounded-full px-4 py-2 font-orbitron text-[0.65rem] uppercase tracking-[0.14em]"
-                  data-testid="background-video-playback"
-                  aria-pressed={!playing}
-                  aria-label={playing ? "Pause" : "Lecture"}
-                  title={playing ? "Pause" : "Lecture"}
-                >
-                  {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                </button>
-
                 <button
                   type="button"
                   onClick={() => applyScope("page")}
@@ -462,9 +493,6 @@ export const BackgroundVideoPicker = () => {
                 {buttonStyleNotice && <p className="mt-2 text-xs text-rose-700" role="status">{buttonStyleNotice}</p>}
               </section>
 
-              <div className="mb-4 flex items-center justify-end gap-3 md:hidden">
-                <ThemeSwitcher />
-              </div>
               <LegacyAmbiencePalette />
               <AnimatedBackgroundPalette />
               <SlideshowVisibilityToggles />
@@ -518,7 +546,7 @@ export const BackgroundVideoPicker = () => {
                       <div
                         key={item.id}
                         className={cn("background-picker-image-card relative w-36 shrink-0 overflow-hidden rounded-xl border border-white/15", draggedId === item.id && "opacity-50")}
-                        draggable={inShow}
+                        draggable={inShow && !item.id.startsWith("gtgwhte-image-")}
                         onDragStart={() => setDraggedId(item.id)}
                         onDragEnd={() => setDraggedId(null)}
                         onDragOver={(event) => inShow && event.preventDefault()}
@@ -537,7 +565,14 @@ export const BackgroundVideoPicker = () => {
                           {canRemove && <Button variant="ghost" size="icon" className="h-7 w-7" aria-label="Retirer définitivement cette image" title="Retirer définitivement" onClick={() => void removeMedia(item.url)}><Trash2 className="h-3 w-3" /></Button>}
                           <button
                             type="button"
-                             onClick={() => toggleSlideshowId(item.id, locale)}
+                             onClick={() => {
+                               if (item.id.startsWith("gtgwhte-image-")) {
+                                 const next = imageSlideshow.images.map((image) => image.id);
+                                 syncImageSequence(inShow ? next.filter((id) => id !== item.id) : [...next, item.id]);
+                                 return;
+                               }
+                               toggleSlideshowId(item.id, locale);
+                             }}
                             className="nav-theme-chip inline-flex items-center gap-1 rounded-full px-2 py-1 text-[0.6rem] text-foreground"
                             aria-pressed={inShow}
                             title={inShow ? "Retirer du défilement" : "Ajouter au défilement"}

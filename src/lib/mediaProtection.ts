@@ -78,6 +78,7 @@ export function installMediaProtection() {
     "-webkit-user-drag:none;",
     "-webkit-user-select:none;",
     "user-select:none;",
+    "pointer-events:auto;",
     "}",
     "body[data-capture-warning='true']::after{",
     "content:'Capture d’écran protégée';",

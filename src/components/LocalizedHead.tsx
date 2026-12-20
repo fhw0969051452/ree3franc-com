@@ -8,6 +8,7 @@ import {
   localeFromPathname,
   normalizeRoute,
   metaFor,
+  SEO_NAVIGATION_ROUTES,
 } from "@/lib/seoI18n";
 import { EXTRA_OG_LOCALE } from "@/lib/seoI18nExtra";
 import { getSiteOrigin } from "@/lib/siteOrigin";
@@ -21,7 +22,6 @@ const PRIMARY_SITE = getSiteOrigin();
 const SOCIAL_PROFILES = ["https://www.youtube.com/channel/UC0T9pcWA9_lpdB6-ZucZYmw"];
 const HOME_SOCIAL_IMAGE = DEFAULT_SEARCH_IMAGE;
 const DEFAULT_SOCIAL_IMAGE = DEFAULT_SEARCH_IMAGE;
-const LOGO = `${PRIMARY_SITE}/favicon.png`;
 const GOOGLE_SITE_VERIFICATION = (import.meta.env.VITE_GOOGLE_SITE_VERIFICATION || "nRA_Yjav-lJh3q9ecwEhKlnszV76VzD1mlrFUX8fXak");
 const BING_SITE_VERIFICATION = (import.meta.env.VITE_BING_SITE_VERIFICATION ?? "");
 const YANDEX_SITE_VERIFICATION = (import.meta.env.VITE_YANDEX_SITE_VERIFICATION ?? "");
@@ -41,7 +41,7 @@ const FEED_LINKS = [
   { file: "rss-monde.xml", title: "gtgwhte.com | Monde RSS" },
   { file: "rss-partenaires.xml", title: "gtgwhte.com | Partenaires RSS" },
   { file: "rss-contact.xml", title: "gtgwhte.com | Contact RSS" },
-  { file: "rss-centralc20158.xml", title: "gtgwhte.com | Centralc20158 RSS" },
+  { file: "rss-centralc20158.xml", title: "GTGWHTE RSS" },
 ];
 
 const BASE_OG_LOCALE: Record<string, string> = {
@@ -63,30 +63,30 @@ function breadcrumbFor(route: string, canonical: string) {
     "/": SITE_BRAND,
     "/moments": "^^=^^",
     "/chaines": "Nos chaînes",
-    "/monde": "Monde Central 20158",
+    "/monde": "Monde GTGWHTE",
     "/magasin": "Magasin",
     "/selection": "Sélection Anime",
     "/prochainement": "Bientôt Nouveautés",
     "/trailers": "Trailers, Shorts et vidéos verticales",
     "/cinema": "Cinéma",
     "/actus": "Actus",
-    "/studio-ia": "Centralc20158",
+    "/studio-ia": "Studio GTGWHTE",
     "/podium": "Classement",
     "/profil": "Espace client",
     "/login": "Connexion",
     "/connexion": "Connexion et inscription",
     "/nous-ecrire": "Contact",
-    "/thematiques": "Central 20158",
+    "/thematiques": "GTGWHTE",
     "/legals": "Mentions légales",
     "/partenaires": "Partenaires et services",
   };
   return {
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Central 20158", item: `${PRIMARY_SITE}/` },
+      { "@type": "ListItem", position: 1, name: "GTGWHTE", item: `${PRIMARY_SITE}/` },
       ...(route === "/"
         ? []
-        : [{ "@type": "ListItem", position: 2, name: labels[route] || "Page Central 20158", item: canonical }]),
+        : [{ "@type": "ListItem", position: 2, name: labels[route] || "Page GTGWHTE", item: canonical }]),
     ],
   };
 }
@@ -127,8 +127,7 @@ export function LocalizedHead() {
   const socialImage = route === "/" ? HOME_SOCIAL_IMAGE : DEFAULT_SOCIAL_IMAGE;
   const canonicalPath = isLoginAlias ? localizedPath("/", locale) : (location.pathname.replace(/\/+$/, "") || "/");
   const canonical = `${PRIMARY_SITE}${canonicalPath}${deepSeoQuery}`;
-  const serviceRoutes = ["/", "/monde", "/magasin", "/cinema", "/trailers", "/actus", "/podium", "/thematiques", "/partenaires", "/connexion", "/nous-ecrire", "/legals"] as const;
-  const serviceLinks = serviceRoutes.map((serviceRoute) => {
+  const serviceLinks = SEO_NAVIGATION_ROUTES.map((serviceRoute) => {
     const serviceMeta = metaFor(locale, serviceRoute);
     return {
       name: cleanSearchMetadata(serviceMeta.title),
@@ -144,7 +143,7 @@ export function LocalizedHead() {
         ...organizationNode(socialImage),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Catalogue des services Central 20158",
+          name: "Catalogue des services GTGWHTE",
           itemListElement: [
             { "@type": "Offer", name: "Magasin anime manga", url: `${PRIMARY_SITE}/magasin` },
             { "@type": "Offer", name: "Sélection anime", url: `${PRIMARY_SITE}/selection` },
@@ -164,14 +163,14 @@ export function LocalizedHead() {
         publisher: { "@id": `${PRIMARY_SITE}/#organization` },
         potentialAction: {
           "@type": "SearchAction",
-          target: `${PRIMARY_SITE}/selection?q={search_term_string}`,
+          target: `${PRIMARY_SITE}/repertoire?q={search_term_string}`,
           "query-input": "required name=search_term_string",
         },
       },
       {
         "@type": "ItemList",
         "@id": `${PRIMARY_SITE}/#services`,
-        name: "Services Central 20158",
+        name: "Services GTGWHTE",
         itemListOrder: "https://schema.org/ItemListOrderAscending",
         numberOfItems: serviceLinks.length,
         itemListElement: serviceLinks.map((item, idx) => ({

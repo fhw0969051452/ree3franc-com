@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { GeneratedBackgroundSlideshow } from '@/components/GeneratedBackgroundSlideshow';
 import { getConfiguredBackgroundScenes } from '@/lib/backgroundSlideshowConfig';
+import { setSelectedVideoIds } from '@/lib/backgroundVideoSelection';
 
 const state = vi.hoisted(() => ({ scenes: [
   { id: 'a', url: '/a.mp4', poster: '', theme: 'voiture' },
@@ -17,6 +18,7 @@ vi.mock('@/lib/siteSound', () => ({ registerSiteVideo: () => () => {}, SOUND_PRI
 
 beforeEach(() => {
   vi.clearAllMocks();
+  localStorage.clear();
   vi.useFakeTimers();
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
   vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
@@ -69,6 +71,16 @@ describe('Background clips play to completion', () => {
     expect(active.play).toHaveBeenCalled();
     expect(active.currentTime).toBe(time);
   });
+  it('does not start the incoming video if playback is paused during a fade', () => {
+    const { active, incoming, rerender } = setup();
+    active.currentTime = 270;
+    Object.defineProperty(active, 'ended', { value: true });
+    fireEvent.ended(active);
+    rerender(<GeneratedBackgroundSlideshow suspended={true} />);
+    vi.mocked(incoming.play).mockClear();
+    act(() => vi.advanceTimersByTime(800));
+    expect(incoming.play).not.toHaveBeenCalled();
+  });
   it('does not cut the last half-second even on an early ended event or watchdog tick', () => {
     const { active, getByTestId } = setup();
     Object.defineProperty(active, 'ended', { value: true, configurable: true });
@@ -106,6 +118,17 @@ describe('Background clips play to completion', () => {
     fireEvent.ended(active);
     act(() => vi.advanceTimersByTime(800));
     expect(getByTestId('animated-full-background').getAttribute('data-scene')).toBe('b');
+  });
+  it('applies a visitor selection after the current transition without cutting a clip', () => {
+    const { active, incoming, getByTestId } = setup();
+    act(() => setSelectedVideoIds('fr', ['c']));
+    expect(getByTestId('animated-full-background')).toBe(active);
+    active.currentTime = 270;
+    Object.defineProperty(active, 'ended', { value: true });
+    fireEvent.ended(active);
+    act(() => vi.advanceTimersByTime(800));
+    expect(getByTestId('animated-full-background')).toBe(incoming);
+    expect(getByTestId('next-full-background')).toHaveAttribute('data-scene', 'c');
   });
   it('does not advance when the duration is unknown', () => {
     const { active, getByTestId } = setup();
