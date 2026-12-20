@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import { readFileSync } from "node:fs";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
@@ -41,7 +42,19 @@ describe("CookieConsentBanner", () => {
 
     expect(localStorage.getItem(CONSENT_KEY)).toBe("accepted");
     expect(document.querySelectorAll('script[data-cookie-optional="true"]')).toHaveLength(2);
+    const adsense = document.querySelector<HTMLScriptElement>("#cookie-consent-ads");
+    expect(adsense?.src).toBe("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6377816269623272");
+    expect(adsense?.async).toBe(true);
+    expect(adsense?.crossOrigin).toBe("anonymous");
     expect(screen.getByRole("button", { name: "Préférences cookies" })).toBeInTheDocument();
+  });
+
+  it("publishes the AdSense account and ads.txt seller declaration", () => {
+    const appShell = readFileSync("index.html", "utf8");
+    const sellers = readFileSync("public/ads.txt", "utf8");
+
+    expect(appShell).toContain('<meta name="google-adsense-account" content="ca-pub-6377816269623272"');
+    expect(sellers.trim().split(/\r?\n/)).toContain("google.com, pub-6377816269623272, DIRECT, f08c47fec0942fa0");
   });
 
   it("remembers a refusal without loading optional scripts", () => {
