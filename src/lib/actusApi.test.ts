@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fetchActus } from "@/lib/actusApi";
+import { BACKUP_KEY, BACKUP_URL, fetchActus } from "@/lib/actusApi";
 
 const config = {
   primaryBase: "https://primary.example/functions/v1/api",
@@ -8,6 +8,11 @@ const config = {
 };
 
 describe("Actus API fallback", () => {
+  it("uses the backup Supabase anon key for the active relay", () => {
+    expect(BACKUP_URL).toBe("https://yyicrucipesxrjonhjvg.supabase.co");
+    expect(BACKUP_KEY).toMatch(/^eyJ[a-zA-Z0-9_-]+\./);
+  });
+
   it("uses the primary API when it succeeds", async () => {
     const fetcher = vi.fn().mockResolvedValue(Response.json({ source: "primary" }));
 

@@ -1,10 +1,13 @@
 import { API_BASE } from "@/lib/apiBase";
 
 const DEFAULT_BACKUP_URL = "https://yyicrucipesxrjonhjvg.supabase.co";
+const DEFAULT_BACKUP_ANON_KEY =
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5aWNydWNpcGVzeHJqb25oanZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5OTA1NDQsImV4cCI6MjExMjU2NjU0NH0.Y3XKkLjx55pl_i5_2zgRFoSud8mK-yoyYrfxuK_YEqE";
 export const BACKUP_URL = (import.meta.env.VITE_ACTUS_BACKUP_URL ||
   DEFAULT_BACKUP_URL).replace(/\/+$/, "");
-export const BACKUP_KEY = import.meta.env.VITE_ACTUS_BACKUP_PUBLISHABLE_KEY ||
-  (BACKUP_URL === DEFAULT_BACKUP_URL ? "sb_publishable_CJKz7fxAGPFDS54FaWWWXw_uJm-ImCt" : "");
+export const BACKUP_KEY =
+  import.meta.env.VITE_ACTUS_BACKUP_ANON_KEY ||
+  (BACKUP_URL === DEFAULT_BACKUP_URL ? DEFAULT_BACKUP_ANON_KEY : "");
 
 export function backupHeaders(key = BACKUP_KEY): Headers {
   const headers = new Headers();
