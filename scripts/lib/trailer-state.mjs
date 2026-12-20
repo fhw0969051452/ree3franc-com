@@ -47,8 +47,11 @@ export function syncState(previous, entries, now = nowSec()) {
       urls[path] = old;
     }
   }
-  const removed = previous ? Object.keys(previous.urls).filter((p) => !(p in urls)).length : 0;
-  return { state: { v: VERSION, urls }, added, changed, removed, baseline };
+  const retained = previous ? Object.keys(previous.urls).filter((p) => !(p in urls)).length : 0;
+  for (const [path, entry] of Object.entries(previous?.urls ?? {})) {
+    if (!(path in urls)) urls[path] = entry;
+  }
+  return { state: { v: VERSION, urls }, added, changed, retained, baseline };
 }
 
 export const pendingPaths = (state) => Object.entries(state?.urls ?? {}).filter(([, [, m, n]]) => !n || n < m).map(([p]) => p);
