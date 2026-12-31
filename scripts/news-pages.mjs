@@ -11,6 +11,10 @@ const safeUrl = (value) => {
 };
 export const articlePath = (slug) => `/actus/${slug}.html`;
 
+export function rssImageMarkup(image) {
+  return image ? `\n      <media:content url="${escapeHtml(image)}" medium="image" />` : "";
+}
+
 export function normalizeArticles(items) {
   return items.flatMap((item) => {
     if (!item || !/^[a-z0-9-]+$/.test(item.slug || "") || !plainText(item.title)) return [];
@@ -56,7 +60,7 @@ function documentHead(title, description, url, type = "website", date) {
 <meta property="og:title" content="${escapeHtml(seoTitle)}"><meta property="og:description" content="${escapeHtml(seoDescription)}"><meta property="og:url" content="${escapeHtml(url)}">
 ${date ? `<meta property="article:published_time" content="${escapeHtml(date)}">` : ""}
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="${escapeHtml(seoTitle)}"><meta name="twitter:description" content="${escapeHtml(seoDescription)}">
-<link rel="icon" href="/site-favicon-v45.ico" sizes="any"><link rel="stylesheet" href="/news-pages.css">`;
+<link rel="icon" href="/site-favicon-v47.ico" sizes="any"><link rel="stylesheet" href="/news-pages.css">`;
 }
 
 export function renderArticle(article, related = []) {
@@ -70,7 +74,7 @@ export function renderArticle(article, related = []) {
         ...(article.image ? { image: [article.image] } : {}),
         ...(article.sourceUrl ? { isBasedOn: article.sourceUrl } : {}),
         ...(article.source ? { author: { "@type": "Organization", name: article.source } } : {}),
-        publisher: { "@type": "Organization", name: SITE_BRAND, logo: { "@type": "ImageObject", url: `${SITE}/central-app-512-v45.png` } },
+        publisher: { "@type": "Organization", name: SITE_BRAND, logo: { "@type": "ImageObject", url: `${SITE}/central-app-512-v47.png` } },
       },
       { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Actus", item: `${SITE}/actus-plan.html` }, { "@type": "ListItem", position: 2, name: cleanSearchMetadata(article.title), item: url }] },
     ],

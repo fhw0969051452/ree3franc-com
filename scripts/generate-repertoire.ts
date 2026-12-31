@@ -10,6 +10,9 @@ import { loadState, saveState, syncState, signature, lastmodDate } from "./lib/t
 import { youtubeVideoId } from "../src/lib/youtubeVideoId";
 import { writeTrailerDiscovery } from "./trailer-discovery.mjs";
 import { writeFileAtomically } from "./lib/writeFileAtomically.mjs";
+import titleGalleries from "../src/data/titleGalleries.json";
+import { trailerRelatedShorts } from "../src/lib/trailerRelatedShorts";
+import { mediaDisplayTitle } from "../src/lib/mediaDisplayTitle";
 
 const BASE = "https://gtgwhte.com";
 const DEFAULT_SEARCH_IMAGE = `${BASE}${searchImage.url}`;
@@ -53,6 +56,27 @@ const esc = (s: unknown) =>
     (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;" })[c]!,
   );
 const clip = (s = "", n = 180) => (s.length > n ? s.slice(0, n).trim() + "…" : s);
+const clipMetaDescription = (value: string, max = 160) => {
+  if (value.length <= max) return value;
+  const clipped = value.slice(0, max - 1);
+  const boundary = clipped.lastIndexOf(" ");
+  return `${clipped.slice(0, boundary > 0 ? boundary : max - 1).trim()}…`;
+};
+function directoryDescription(name: string, count: number) {
+  const base = `${name} : ${count} titres GTGWHTE. Affiches et genres sur les fiches ; résumés et bandes-annonces selon disponibilité.`;
+  const endings = [
+    " Ouvrez chaque fiche pour plus de détails.",
+    " Découvrez le contenu des fiches.",
+    " Consultez les fiches.",
+    " Voir les fiches.",
+    " Explorez.",
+  ];
+  const ending = endings.find((candidate) => {
+    const length = base.length + candidate.length;
+    return length >= 150 && length <= 160;
+  });
+  return clipMetaDescription(ending ? `${base}${ending}` : base);
+}
 const slug = (s: string) =>
   s
     .normalize("NFD")
@@ -162,7 +186,7 @@ function card(i: Item, r: Rubric) {
   const label = r.slug.includes("film") ? "film" : "série";
   const video = ytId(i.trailer);
   const alt = `${i.title}${i.year ? ` (${i.year})` : ""} — affiche ${label}${video ? " et bande-annonce" : ""}`;
-  return `<li><img src="${esc(i.image)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="180" height="270"><h4>${esc(i.title)}</h4><p class="y">${i.year ? esc(i.year) + " · " : ""}${esc(fr(i.genre))}</p>${i.summary ? `<p>${esc(clip(i.summary))}</p>` : ""}${video ? `<a href="${esc(i._play || i.trailer)}">▶ Bande-annonce ${esc(i.title)}</a>` : ""}</li>`;
+  return `<li><img src="${esc(i.image)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="180" height="270"><h4>${esc(mediaDisplayTitle(i.title))}</h4><p class="y">${i.year ? esc(i.year) + " · " : ""}${esc(fr(i.genre))}</p>${i.summary ? `<p>${esc(clip(i.summary))}</p>` : ""}${video ? `<a href="${esc(i._play || i.trailer)}">▶ ${esc(mediaDisplayTitle(i.title))}</a>` : ""}</li>`;
 }
 
 const WEBSITE_LD = {
@@ -174,6 +198,16 @@ const WEBSITE_LD = {
   inLanguage: "fr-FR",
   publisher: { "@type": "Organization", name: SITE_BRAND, alternateName: [...SITE_ALIASES], url: BASE + "/" },
 };
+
+const staticTabs = [
+  ["/", "Accueil", "M3 10 12 3l9 7v10h-6v-6H9v6H3z"],
+  ["/actus", "Actus", "M4 4h16v16H4z M7 8h5v5H7z M15 8h2 M15 12h2 M7 16h10"],
+  ["/selection", "Catalogue", "M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z"],
+  ["/thematiques", "Rubriques", "M4 6h16 M4 12h16 M4 18h16"],
+].map(([href, label, icon]) => `<a href="${href}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icon}"></path></svg><span>${label}</span></a>`).join("");
+const trailerBrand = `<a class="trailer-brand" href="/" aria-label="Accueil GTGWHTE"><img src="/launch-glass-logo-v46.webp" width="48" height="48" alt="GTGWHTE"></a>`;
+const trailerTabs = `<nav class="trailer-tabbar" aria-label="Menu principal"><div>${staticTabs}</div></nav><script src="/trailer-rail.js" defer></script>`;
+const deviceDetection = `<script>if(/(?:^|\\s)GTGWHTEApp\\/1\\.0(?:\\s|$)/.test(navigator.userAgent))document.documentElement.classList.add("ls-app-loading")</script>`;
 
 function shell(
   title: string,
@@ -187,21 +221,75 @@ function shell(
   // Keep original work titles intact; only editorial rubric snippets are normalized.
   if (path.startsWith("/repertoire")) {
     title = cleanRubricSeo(title);
-    desc = cleanRubricSeo(desc);
   }
-  title = cleanSearchMetadata(`${title} | ${SITE_BRAND}`);
-  desc = cleanSearchMetadata(`${desc} ${SITE_BRAND}.`);
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  const isTrailer = path.startsWith("/trailer/");
+  title = cleanSearchMetadata(title);
+  if (!isTrailer && !title.includes(SITE_BRAND)) title = cleanSearchMetadata(`${title} ${SITE_BRAND}`);
+  desc = cleanSearchMetadata(desc);
+  if (!desc.includes(SITE_BRAND)) desc = cleanSearchMetadata(`${desc} ${SITE_BRAND}.`);
+  const header = isTrailer
+    ? trailerBrand
+    : `<p class="directory-kicker">GTGWHTE · COLLECTION</p><nav aria-label="Rubriques"><a href="/">GTGWHTE</a><a href="/repertoire">Répertoire</a>${RUBRICS.map((r) => `<a href="${pageUrl(r.slug, 1)}">${esc(r.name)}</a>`).join("")}<a href="/selection">Sélection</a><a href="/actus">Actus</a><a href="/magasin">Magasin</a><a href="/partenaires">Partenaires et services</a></nav><form class="directory-static-search" action="/repertoire" method="get" role="search"><input type="search" name="q" placeholder="Titre, résumé, année…" aria-label="Rechercher dans le Répertoire"><button type="submit">⌕ Rechercher</button></form>`;
+  return `<!doctype html><html lang="fr" class="directory-device-aware"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+${deviceDetection}
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${BASE}${path}">
 <meta name="google-adsense-account" content="ca-pub-6377816269623272">
 ${VERIFY.map((v) => `<meta name="google-site-verification" content="${v}">`).join("")}
 <meta name="naver-site-verification" content="1fbbdbcf7744eb4e111381c6fbb8f51be9350494c" />
 <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${path}"><meta property="og:type" content="${opts.type ?? "website"}"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="${SITE_BRAND}"><meta property="og:image" content="${esc(opts.image ?? DEFAULT_SEARCH_IMAGE)}"><meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(opts.image ?? DEFAULT_SEARCH_IMAGE)}"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="fr" href="${BASE}${path}"><link rel="alternate" hreflang="x-default" href="${BASE}${path}">${extraHead}
-<link rel="icon" href="/site-favicon-v45.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/site-favicon-32-v45.png"><link rel="apple-touch-icon" sizes="180x180" href="/central-app-180-v45.png">
+<link rel="icon" href="/site-favicon-v47.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/site-favicon-32-v47.png"><link rel="apple-touch-icon" sizes="180x180" href="/central-app-180-v47.png">
 <link rel="stylesheet" href="/repertoire-theme.css">
 ${[WEBSITE_LD, ...ld].map((x) => `<script type="application/ld+json">${JSON.stringify(cleanStructuredMetadata(x)).replace(/</g, "\\u003c")}</script>`).join("")}
-</head><body class="directory-page directory-static"><header><p class="directory-kicker">GTGWHTE · COLLECTION</p><nav aria-label="Rubriques"><a href="/">GTGWHTE</a><a href="/repertoire">Répertoire</a>${RUBRICS.map((r) => `<a href="${pageUrl(r.slug, 1)}">${esc(r.name)}</a>`).join("")}<a href="/selection">Sélection</a><a href="/actus">Actus</a><a href="/magasin">Magasin</a><a href="/partenaires">Partenaires et services</a></nav><form class="directory-static-search" action="/repertoire" method="get" role="search"><input type="search" name="q" placeholder="Titre, résumé, année…" aria-label="Rechercher dans le Répertoire"><button type="submit">⌕ Rechercher</button></form></header><main>${body}${path.startsWith("/repertoire") || path.startsWith("/trailer") ? `<section aria-label="Services GTGWHTE"><h2>Services GTGWHTE</h2><nav class="cta"><a href="/magasin">Magasin →</a><a href="/selection">Sélection anime →</a><a href="/actus">Actus →</a><a href="/nous-ecrire">Contact →</a><a href="/partenaires">Partenaires et services →</a></nav></section>` : ""}</main><footer><p>© GTGWHTE — <a href="/">Ouvrir le site</a> · <a href="/repertoire-plan.html">Plan du répertoire</a></p></footer></body></html>`;
+</head><body class="directory-page directory-static${isTrailer ? " directory-static-trailer" : ""}"><header>${header}</header><main>${body}${path.startsWith("/repertoire") || isTrailer ? `<section aria-label="Services GTGWHTE"><h2>Services GTGWHTE</h2><nav class="cta"><a href="/magasin">Magasin →</a><a href="/selection">Sélection anime →</a><a href="/actus">Actus →</a><a href="/nous-ecrire">Contact →</a><a href="/partenaires">Partenaires et services →</a></nav></section>` : ""}</main><footer><p>© GTGWHTE — <a href="/">Ouvrir le site</a> · <a href="/repertoire-plan.html">Plan du répertoire</a></p></footer>${isTrailer ? trailerTabs : ""}</body></html>`;
+}
+
+function refreshLegacyTrailer(html: string, path: string, related: (title: string, genre: string) => string): string | null {
+  const bodyPattern = /<main><h1>Bande-annonce ([^<]+) — gtgwhte\.com<\/h1>(<figure class="player"><iframe\b[^>]*><\/iframe><\/figure>)<p class="y">([^<]*?) — bande-annonce disponible sur gtgwhte\.com\.<\/p>(<p>[^<]*<\/p>)?<p>(<a href="\/repertoire-[^"]+">[^<]*<\/a> · <a href="\/(?:cinema|selection)">[^<]*<\/a>)<\/p>/;
+  const match = html.match(bodyPattern);
+  if (!match || !html.includes('<html lang="fr">') ||
+      !html.includes('<body class="directory-page directory-static">') ||
+      !html.includes('<link rel="stylesheet" href="/repertoire-theme.css">') ||
+      !/<header>[\s\S]*?<\/header>/.test(html) || !html.includes("</body>")) return null;
+
+  const decode = (value: string) => value.replace(/&(amp|lt|gt|quot|#39);/g, (entity) => ({
+    "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'",
+  })[entity]!);
+  const meta = decode(match[3]);
+  const year = meta.match(/^(\d{4}) · /)?.[1];
+  const title = decode(match[1]).replace(year ? new RegExp(` \\(${year}\\)$`) : /$^/, "");
+  const displayTitle = mediaDisplayTitle(title);
+  const safeTitle = esc(displayTitle);
+  const genre = meta.replace(/^\d{4} · /, "");
+  const iframe = match[2].replace(/ title="[^"]*"/, () => ` title="${safeTitle}"`).replace(/ loading="lazy"/, "");
+  const links = match[5].replace(/<a href="([^"]+)">/g, '<a href="$1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m7-7-7 7 7 7"/></svg>');
+  const content = `<main><section class="trailer-hero"><h1>${safeTitle}</h1>${iframe}<p class="y">${esc(meta)}</p></section>` +
+    (match[4] ? `<template>${match[4]}</template>` : "") +
+    `<nav class="trailer-actions" aria-label="Explorer">${links}</nav>${related(title, genre)}`;
+  let output = html.replace(bodyPattern, () => content)
+    .replace('<html lang="fr">', '<html lang="fr" class="directory-device-aware">')
+    .replace('<link rel="stylesheet" href="/repertoire-theme.css">', `${deviceDetection}<link rel="stylesheet" href="/repertoire-theme.css">`)
+    .replace('<body class="directory-page directory-static">', '<body class="directory-page directory-static directory-static-trailer">')
+    .replace(/<header>([\s\S]*?)<\/header>/, `<header>${trailerBrand}<template>$1</template></header>`)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${safeTitle}</title>`)
+    .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")/g, (_match, start: string, end: string) => `${start}${safeTitle}${end}`)
+    .replace("</body>", `${trailerTabs}</body>`);
+  let invalidJson = false;
+  output = output.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (original, json: string) => {
+    let data: unknown;
+    try { data = JSON.parse(json); }
+    catch (error) {
+      console.warn(`[repertoire] Invalid structured data in ${path}; page kept unchanged.`, error);
+      invalidJson = true;
+      return original;
+    }
+    if (!data || typeof data !== "object" || Array.isArray(data)) return original;
+    const object = data as Record<string, unknown>;
+    if (object["@type"] !== "VideoObject") return original;
+    object.name = displayTitle;
+    return `<script type="application/ld+json">${JSON.stringify(object).replace(/</g, "\\u003c")}</script>`;
+  });
+  return invalidJson ? null : output;
 }
 
 let RUBRICS: Rubric[] = [];
@@ -331,7 +419,7 @@ function main() {
           i: i.image,
           g: fr(i.genre),
           tr: ytId(i.trailer) ? i.trailer : undefined,
-          d: i.summary ? clip(i.summary, 160) : undefined,
+          d: i.summary || undefined,
           u: hasVerifiedUploadDate(i.uploadDate) ? i.uploadDate : undefined,
         })),
       ),
@@ -343,6 +431,14 @@ function main() {
   }
   const backUrl = (rub: Rubric, page: number) => pageUrl(rub.slug, page);
   for (const g of trailerGroups) {
+    const relatedByGenre = new Map<string, Item[]>();
+    for (const item of g.items) {
+      if (!item.genre?.trim()) continue;
+      const key = item.genre.trim().toLowerCase();
+      const group = relatedByGenre.get(key) ?? [];
+      group.push(item);
+      relatedByGenre.set(key, group);
+    }
     for (const i of g.items) {
       if (!chosen.has(i)) continue;
       const s = slugOf.get(i)!;
@@ -358,7 +454,7 @@ function main() {
           "@context": "https://schema.org",
           "@type": "VideoObject",
           "@id": `${BASE}${path}#video`,
-          name: `${i.title}${yr} — bande-annonce | ${SITE_BRAND}`,
+          name: mediaDisplayTitle(i.title),
           description: blurb,
           thumbnailUrl: i.image,
           embedUrl: embed,
@@ -386,16 +482,34 @@ function main() {
             { "@type": "ListItem", position: 1, name: SITE_BRAND, item: BASE + "/" },
             { "@type": "ListItem", position: 2, name: "Répertoire", item: `${BASE}/repertoire` },
             { "@type": "ListItem", position: 3, name: g.rub.name, item: `${BASE}${pageUrl(g.rub.slug, 1)}` },
-            { "@type": "ListItem", position: 4, name: `Bande-annonce ${i.title}`, item: `${BASE}${path}` },
+            { "@type": "ListItem", position: 4, name: mediaDisplayTitle(i.title), item: `${BASE}${path}` },
           ],
         },
       ];
+      const candidates = relatedByGenre.get(i.genre?.trim().toLowerCase()) ?? [];
+      const start = [...s].reduce((hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0, 0) % (candidates.length || 1);
+      const related: Item[] = [];
+      const seenTitles = new Set([i.title.trim().toLocaleLowerCase()]);
+      for (let n = 0; n < candidates.length && related.length < 12; n++) {
+        const item = candidates[(start + n) % candidates.length];
+        const title = item.title.trim().toLocaleLowerCase();
+        if (seenTitles.has(title)) continue;
+        seenTitles.add(title);
+        related.push(item);
+      }
+      const shorts = trailerRelatedShorts(g.rub.slug, s, ytId(i.trailer));
       const body =
-        `<h1>Bande-annonce ${esc(i.title)}${i.year ? ` (${esc(i.year)})` : ""} — ${esc(SITE_BRAND)}</h1>` +
-        `<figure class="player"><iframe src="${embed}" title="${esc(`${i.title} — bande-annonce`)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></figure>` +
-        `<p class="y">${i.year ? esc(i.year) + " · " : ""}${esc(fr(i.genre))} — bande-annonce disponible sur ${esc(SITE_BRAND)}.</p>` +
-        (i.summary ? `<p>${esc(clip(i.summary))}</p>` : "") +
-        `<p><a href="${esc(backUrl(g.rub, page))}">← Retour à ${esc(g.rub.name)}</a> · <a href="${esc(g.rub.slug.includes("film") && !g.rub.slug.includes("anime") ? "/cinema" : "/selection")}">Ouvrir la rubrique du site</a></p>`;
+        `<section class="trailer-hero"><p class="directory-kicker">${esc(g.rub.name)} · ${esc(gen)}</p><h1>${esc(mediaDisplayTitle(i.title))}</h1>` +
+        `<figure class="player"><iframe src="${embed}" title="${esc(mediaDisplayTitle(i.title))}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></figure>` +
+        `<p class="y">${i.year ? esc(i.year) + " · " : ""}${esc(fr(i.genre))}</p></section>` +
+        (() => {
+          const key = i.title.toLowerCase().replace(/[^\p{L}\p{N}_]/gu, "");
+          const images = [...new Set((titleGalleries as Record<string, string[]>)[key] || [])].filter((url) => /^https?:\/\//i.test(url)).slice(0, 8);
+          return images.length ? `<section class="trailer-gallery"><h2>Images</h2><div class="trailer-gallery-grid">${images.map((url, n) => `<img src="${esc(url)}" alt="${esc(`${i.title} · ${n + 1}`)}" loading="lazy" decoding="async">`).join("")}</div></section>` : "";
+        })() +
+        `<nav class="trailer-actions" aria-label="Explorer"><a href="${esc(backUrl(g.rub, page))}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Retour à ${esc(g.rub.name)}</a><a href="${esc(g.rub.slug.includes("film") && !g.rub.slug.includes("anime") ? "/cinema" : "/selection")}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4z"/></svg>Explorer la rubrique</a></nav>` +
+        (shorts.length ? `<section class="trailer-shorts"><h2>Shorts de la même œuvre</h2><ul class="trailer-shorts-grid">${shorts.map((video) => `<li><a href="https://www.youtube.com/shorts/${esc(video.id)}"><img src="https://i.ytimg.com/vi/${esc(video.id)}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span>${esc(mediaDisplayTitle(video.title))}</span><small>${esc(video.channel)} · YouTube</small></a></li>`).join("")}</ul></section>` : "") +
+        (related.length ? `<section class="trailer-related"><h2>À découvrir aussi · ${esc(gen)}</h2><ul class="trailer-related-grid">${related.map((item) => `<li><a href="${esc(item._play)}"><img src="${esc(item.image)}" alt="" loading="lazy" decoding="async" width="180" height="270"><span>${esc(mediaDisplayTitle(item.title))}</span></a></li>`).join("")}</ul></section>` : "");
       const metaDesc = clip(
         `Regardez la bande-annonce de ${i.title}${yr} (${gen}) sur ${SITE_BRAND}. ${i.summary ? clip(i.summary, 110) : "Affiche, résumé et vidéo."}`,
         158,
@@ -404,7 +518,7 @@ function main() {
       writeFileAtomically(
         resolve(PUB, path.replace(/^\//, "")),
         shell(
-          `Bande-annonce ${i.title}${yr}`,
+          mediaDisplayTitle(i.title),
           metaDesc,
           path,
           body,
@@ -417,6 +531,48 @@ function main() {
     }
   }
   const staticCount = chosen.size;
+
+  const legacyGenres = new Map<string, Map<string, Item[]>>();
+  for (const group of trailerGroups) {
+    const genres = new Map<string, Item[]>();
+    for (const item of group.items) {
+      const key = fr(item.genre).trim().toLocaleLowerCase();
+      const candidates = genres.get(key) ?? [];
+      candidates.push(item);
+      genres.set(key, candidates);
+    }
+    legacyGenres.set(group.rub.slug, genres);
+  }
+  let refreshedLegacy = 0;
+  let retainedLegacy = 0;
+  for (const file of protectedFiles) {
+    const path = file.replace(/\\/g, "/");
+    const parts = path.match(/^trailer\/([^/]+)\/([^/]+)\.html$/);
+    if (!parts || staticPlay.has(`${parts[1]}|${parts[2]}`)) continue;
+    const genres = legacyGenres.get(parts[1]);
+    if (!genres) continue;
+    const previous = readFileSync(resolve(PUB, file), "utf8");
+    const updated = refreshLegacyTrailer(previous, path, (title, genre) => {
+      const candidates = genres.get(genre.trim().toLocaleLowerCase()) ?? [];
+      const start = [...parts[2]].reduce((hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0, 0) % (candidates.length || 1);
+      const seen = new Set([title.trim().toLocaleLowerCase()]);
+      const items: Item[] = [];
+      for (let n = 0; n < candidates.length && items.length < 12; n++) {
+        const item = candidates[(start + n) % candidates.length];
+        const key = item.title.trim().toLocaleLowerCase();
+        if (seen.has(key) || item._play === `/${path}`) continue;
+        seen.add(key);
+        items.push(item);
+      }
+      return items.length ? `<section class="trailer-related"><h2>À découvrir aussi · ${esc(genre)}</h2><ul class="trailer-related-grid">${items.map((item) => `<li><a href="${esc(item._play)}"><img src="${esc(item.image)}" alt="" loading="lazy" decoding="async" width="180" height="270"><span>${esc(mediaDisplayTitle(item.title))}</span></a></li>`).join("")}</ul></section>` : "";
+    });
+    if (updated === null) retainedLegacy++;
+    else {
+      writeFileAtomically(resolve(PUB, file), updated);
+      refreshedLegacy++;
+    }
+  }
+  if (refreshedLegacy || retainedLegacy) console.log(`[repertoire] fiches archivées : ${refreshedLegacy} harmonisées, ${retainedLegacy} modèles différents conservés sans modification`);
 
   for (const r of RUBRICS) {
     // order: category (A-Z), then title (A-Z) — sections stacked
@@ -446,14 +602,14 @@ function main() {
       const path = pageUrl(r.slug, p);
       const hero = chunk.find((i) => ytId(i.trailer));
       const heroHtml = hero
-        ? `<figure class="player"><iframe src="https://www.youtube.com/embed/${ytId(hero.trailer)}" title="${esc(hero.title)} — bande-annonce" loading="lazy" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe><figcaption>${esc(hero.title)} — bande-annonce</figcaption></figure>`
+        ? `<figure class="player"><iframe src="https://www.youtube.com/embed/${ytId(hero.trailer)}" title="${esc(mediaDisplayTitle(hero.title))}" loading="lazy" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe><figcaption>${esc(mediaDisplayTitle(hero.title))}</figcaption></figure>`
         : "";
       const heroLd = hero && hasVerifiedUploadDate(hero.uploadDate)
         ? [
             {
               "@context": "https://schema.org",
               "@type": "VideoObject",
-              name: `${hero.title} — bande-annonce | ${SITE_BRAND}`,
+              name: mediaDisplayTitle(hero.title),
               description: clip(hero.summary || `Bande-annonce de ${hero.title} sur ${SITE_BRAND}.`, 200),
               thumbnailUrl: hero.image,
               embedUrl: `https://www.youtube.com/embed/${ytId(hero.trailer)}`,
@@ -463,7 +619,7 @@ function main() {
         : [];
       const reel = chunk.filter((i) => ytId(i.trailer)).slice(0, 24);
       const reelHtml = reel.length
-        ? `<section class="static-reel" aria-label="Carrousel de bandes-annonces">${reel.map((i) => `<a href="${esc(i._play || pageUrl(r.slug, p))}"><img src="${esc(i.image)}" alt="${esc(i.title)}" loading="lazy" width="180" height="270"><span>${esc(i.title)}</span></a>`).join("")}</section>`
+        ? `<section class="static-reel" aria-label="Carrousel de bandes-annonces">${reel.map((i) => `<a href="${esc(i._play || pageUrl(r.slug, p))}"><img src="${esc(i.image)}" alt="${esc(i.title)}" loading="lazy" width="180" height="270"><span>${esc(mediaDisplayTitle(i.title))}</span></a>`).join("")}</section>`
         : "";
       const pg = `<nav class="pg" aria-label="Pages">${Array.from({ length: pages }, (_, k) => (k + 1 === p ? `<b aria-current="page">${k + 1}</b>` : `<a href="${pageUrl(r.slug, k + 1)}">${k + 1}</a>`)).join("")}</nav>`;
       const body =
@@ -508,7 +664,7 @@ function main() {
                 ? {
                     trailer: {
                       "@type": "VideoObject",
-                      name: `${i.title} — bande-annonce`,
+                      name: mediaDisplayTitle(i.title),
                       description: clip(i.summary || `Bande-annonce de ${i.title}`, 140),
                       thumbnailUrl: i.image,
                       uploadDate: i.uploadDate,
@@ -529,7 +685,7 @@ function main() {
         resolve(PUB, path.slice(1)),
         shell(
           `${r.name} ${range}${p > 1 ? ` (page ${p})` : ""} : affiches et bandes-annonces | GTGWHTE`,
-          `${r.name} ${range} : ${chunk.length} titres avec affiche, résumé et bande-annonce sur GTGWHTE.`,
+          directoryDescription(r.name, chunk.length),
           path,
           body,
           [ld, ...heroLd],
@@ -615,7 +771,7 @@ function main() {
   const trailerUrls: string[] = [`<url><loc>${BASE}/medias.html</loc></url>`];
   for (const { path, i, loc } of trailerEntries) {
     trailerUrls.push(
-      `<url><loc>${loc}</loc><lastmod>${lastmodDate(sync.state.urls[path][1])}</lastmod><image:image><image:loc>${esc(i.image)}</image:loc></image:image>${i.trailer && ytId(i.trailer) ? `<video:video><video:thumbnail_loc>${esc(i.image)}</video:thumbnail_loc><video:title>${esc(`${i.title} — bande-annonce`)}</video:title><video:description>${esc(clip(i.summary || `Bande-annonce de ${i.title}`, 200))}</video:description><video:player_loc>https://www.youtube.com/embed/${ytId(i.trailer)}</video:player_loc><video:family_friendly>yes</video:family_friendly></video:video>` : ""}</url>`,
+      `<url><loc>${loc}</loc><lastmod>${lastmodDate(sync.state.urls[path][1])}</lastmod><image:image><image:loc>${esc(i.image)}</image:loc></image:image>${i.trailer && ytId(i.trailer) ? `<video:video><video:thumbnail_loc>${esc(i.image)}</video:thumbnail_loc><video:title>${esc(mediaDisplayTitle(i.title))}</video:title><video:description>${esc(clip(i.summary || `Bande-annonce de ${i.title}`, 200))}</video:description><video:player_loc>https://www.youtube.com/embed/${ytId(i.trailer)}</video:player_loc><video:family_friendly>yes</video:family_friendly></video:video>` : ""}</url>`,
     );
   }
   const tFiles: string[] = [];

@@ -3,6 +3,11 @@ import argparse
 from pathlib import Path
 from PIL import Image, ImageOps
 
+def save_icon(image, path, **options):
+    temporary = path.with_name(f"{path.stem}.tmp{path.suffix}")
+    image.save(temporary, **options)
+    temporary.replace(path)
+
 parser = argparse.ArgumentParser()
 parser.add_argument("--source", required=True, help="Original branding image, never an AI cut-out")
 parser.add_argument("--version", help="Generate one version instead of the legacy v29/v28 pair")
@@ -29,17 +34,17 @@ def maskable_icon(size):
 versions = ("v29", "v28") if args.version is None else (args.version, *args.compat_version)
 for size in (16, 32, 48, 64, 96, 128, 180, 192, 256, 384, 512, 1024):
     for version in versions:
-        icon(size).save(public / f"central-app-{size}-{version}.png", optimize=True)
+        save_icon(icon(size), public / f"central-app-{size}-{version}.png", optimize=True)
 for size in (192, 512):
     for version in versions:
-        maskable_icon(size).save(public / f"central-app-maskable-{size}-{version}.png", optimize=True)
+        save_icon(maskable_icon(size), public / f"central-app-maskable-{size}-{version}.png", optimize=True)
 
 if args.version is None:
-    icon(64).save(public / "favicon.png", optimize=True)
-    icon(64).save(public / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
-    source.save(public / "trailer-card-logo.jpg", quality=95)
+    save_icon(icon(64), public / "favicon.png", optimize=True)
+    save_icon(icon(64), public / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
+    save_icon(source, public / "trailer-card-logo.jpg", quality=95)
     for name, size in (("favicon-16x16.png",16), ("favicon-32x32.png",32)):
-        icon(size).save(public / name, optimize=True)
+        save_icon(icon(size), public / name, optimize=True)
 if args.version is None or args.update_apple_touch_icon:
-    icon(180).save(public / "apple-touch-icon.png", optimize=True)
+    save_icon(icon(180), public / "apple-touch-icon.png", optimize=True)
 print("Original intact logo: versioned and compatible icons generated")

@@ -5,14 +5,20 @@ from PIL import Image, ImageChops, ImageDraw, ImageOps
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "public" / "gtgwhte-logo-v45.png"
+SOURCE = ROOT / "public" / "launch-glass-logo-v46.webp"
 PUBLIC = ROOT / "public"
-VERSION = "v45"
-LEGACY_VERSIONS = ("v43", "v42", "v41")
+VERSION = "v47"
+LEGACY_VERSIONS = ("v46", "v45", "v43", "v42", "v41", "v40", "v39", "v38")
 SIZES = (16, 32, 48, 64, 192, 512)
 SUPERSAMPLE = 4
 ICON_SCALE = 1.0
 CIRCLE_BACKGROUND = (255, 255, 255, 255)
+
+
+def save_image(image: Image.Image, path: Path, **options) -> None:
+    temporary = path.with_name(f"{path.stem}.tmp{path.suffix}")
+    image.save(temporary, **options)
+    temporary.replace(path)
 
 
 def circular_icon(size: int) -> Image.Image:
@@ -32,7 +38,7 @@ def circular_icon(size: int) -> Image.Image:
 
 
 def save_icon(path: Path, size: int) -> None:
-    circular_icon(size).save(path, optimize=True)
+    save_image(circular_icon(size), path, optimize=True)
 
 
 for version in (*LEGACY_VERSIONS, VERSION):
@@ -48,4 +54,4 @@ for path in (
     PUBLIC / "favicon.ico",
     *(PUBLIC / f"site-favicon-{version}.ico" for version in (*LEGACY_VERSIONS, VERSION)),
 ):
-    ico.save(path, format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
+    save_image(ico, path, format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
